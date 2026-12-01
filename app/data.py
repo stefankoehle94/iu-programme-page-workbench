@@ -1,0 +1,228 @@
+"""Data layer for the workbench: reads and writes plain files only. No Streamlit here."""
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+from bs4 import BeautifulSoup, Comment, NavigableString
+
+from pipeline.fetch import verify_snapshot
+
+DECISIONS = ("approve", "reject")
+CLASSES = ("fact", "rule", "check", "page_specific")
+SOURCE_ID = re.compile(r"^src_[a-z0-9_-]+$")
+RUN_KIND = re.compile(r"^[a-z0-9_-]+$")
+NO_MARK_PARENTS = {"script", "style", "title", "noscript", "textarea", "head"}
+ACTIVE_TAGS = ["script", "iframe", "frame", "frameset", "object", "embed", "form", "applet"]
+URL_ATTRS = ("href", "src", "action", "formaction", "data", "xlink:href")
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ---------- sources ----------
+
+def list_sources(sources_dir: Path) -> list[dict]:
+    """One row per snapshot folder, with its check status."""
+    sources_dir = Path(sources_dir)
+    if not sources_dir.is_dir():
+        return []
+    rows = []
+    for d in sources_dir.iterdir():
+        if not d.is_dir():
+            continue
+        meta_path = d / "meta.json"
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+            problems = verify_snapshot(d)
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            meta, problems = {}, [f"meta.json unreadable: {e}"]
+        rows.append({
+            "id": d.name, "url": meta.get("url"), "programme": meta.get("programme"),
+            "role": meta.get("role") or "", "model": meta.get("model"),
+            "question": meta.get("question"), "tier": meta.get("tier"),
+            "fetched_at": meta.get("fetched_at"),
+            "hash_short": (meta.get("hash") or "").removeprefix("sha256:")[:12],
+            "status": "broken" if problems else "ok", "problems": problems,
+        })
+    return sorted(rows, key=lambda r: (r["programme"] or "", r["role"], r["id"]))
+
+
+def load_source(sources_dir: Path, source_id: str) -> dict:
+    """meta, text and html of one snapshot. Refuses ids that leave sources_dir."""
+    if not SOURCE_ID.match(source_id or ""):
+        raise ValueError(f"not a source id: {source_id!r}")
+    d = Path(sources_dir) / source_id
+    if not d.is_dir():
+        raise KeyError(source_id)
+    read = lambda name: (d / name).read_text(encoding="utf-8") if (d / name).exists() else ""
+    meta = json.loads(read("meta.json") or "{}")
+    return {"meta": meta, "text": read("text.txt"), "html": read("snapshot.html")}
+
+
+# ---------- preview ----------
+
+def preview_html(html: str, url: str, highlights: list[str]) -> str:
+    """Page ready to show: <base> for relative links, no scripts, hits in <mark>."""
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(ACTIVE_TAGS):
+        tag.decompose()
+    for tag in soup.find_all("meta"):
+        if (tag.get("http-equiv") or "").lower() == "refresh":
+            tag.decompose()
+    for tag in soup.find_all(True):
+        for attr in list(tag.attrs):
+            value = str(tag.get(attr, ""))
+            if attr.lower().startswith("on") or (
+                    attr.lower() in URL_ATTRS
+                    and re.sub(r"\s", "", value).lower().startswith(("javascript:", "vbscript:"))):
+                del tag[attr]
+    head = soup.head
+    if head is None:
+        head = soup.new_tag("head")
+        (soup.html or soup).insert(0, head)
+    head.insert(0, soup.new_tag("base", href=url))
+
+    words = sorted({h for h in highlights if h}, key=len, reverse=True)
+    if words:
+        pattern = re.compile("|".join(map(re.escape, words)))
+        for node in list(soup.find_all(string=True)):
+            if isinstance(node, Comment) or not isinstance(node, NavigableString):
+                continue
+            if any(p.name in NO_MARK_PARENTS for p in node.parents):
+                continue
+            text = str(node)
+            if not pattern.search(text):
+                continue
+            pieces, last = [], 0
+            for m in pattern.finditer(text):
+                pieces.append(NavigableString(text[last:m.start()]))
+                mark = soup.new_tag("mark")
+                mark.string = m.group(0)
+                pieces.append(mark)
+                last = m.end()
+            pieces.append(NavigableString(text[last:]))
+            for piece in reversed(pieces):
+                node.insert_after(piece)
+            node.extract()
+    return str(soup)
+
+
+# ---------- reviews ----------
+
+def add_decision(path: Path, target_type: str, target_id: str, decision: str,
+                 classification: str, comment: str, reviewer: str = "Stefan",
+                 source_hash: str | None = None) -> dict:
+    """Validate and append one review decision (Handover §3.5)."""
+    if decision not in DECISIONS:
+        raise ValueError(f"decision must be one of {DECISIONS}")
+    if classification not in CLASSES:
+        raise ValueError(f"classification must be one of {CLASSES}")
+    if not (target_id or "").strip():
+        raise ValueError("target_id is empty")
+    if decision == "reject" and not (comment or "").strip():
+        raise ValueError("a reject needs a reason in the comment")
+    rec = {"at": _now(), "reviewer": reviewer, "target_type": target_type,
+           "target_id": target_id, "decision": decision,
+           "classification": classification, "comment": comment,
+           "source_hash": source_hash}
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
+
+
+def load_decisions(path: Path, target_id: str | None = None) -> list[dict]:
+    path = Path(path)
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue   # a broken line must not hide the others
+    return [r for r in rows if target_id is None or r["target_id"] == target_id]
+
+
+# ---------- runs ----------
+
+def save_run(runs_dir: Path, kind: str, exit_code: int, output: str) -> dict:
+    if not RUN_KIND.match(kind or ""):
+        raise ValueError(f"bad run kind: {kind!r}")
+    rec = {"kind": kind, "at": _now(), "exit_code": exit_code, "ok": exit_code == 0,
+           "output_tail": "\n".join(output.splitlines()[-40:])}
+    runs_dir = Path(runs_dir)
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    (runs_dir / f"{kind}_latest.json").write_text(
+        json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rec
+
+
+def last_run(runs_dir: Path, kind: str) -> dict | None:
+    p = Path(runs_dir) / f"{kind}_latest.json"
+    return json.loads(p.read_text(encoding="utf-8")) if RUN_KIND.match(kind) and p.exists() else None
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def acquire_lock(runs_dir: Path, kind: str) -> bool:
+    """True if this run may start; False while another run of this kind is active."""
+    if not RUN_KIND.match(kind or ""):
+        raise ValueError(f"bad run kind: {kind!r}")
+    lock = Path(runs_dir) / f"{kind}.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    if lock.exists():
+        try:
+            if _alive(int(lock.read_text().strip())):
+                return False
+        except ValueError:
+            pass
+    lock.write_text(str(os.getpid()), encoding="utf-8")
+    return True
+
+
+def release_lock(runs_dir: Path, kind: str) -> None:
+    (Path(runs_dir) / f"{kind}.lock").unlink(missing_ok=True)
+
+
+# ---------- status ----------
+
+def phase_status(readme_path: Path) -> list[dict]:
+    """Rows of the session table in transcripts/README.md."""
+    p = Path(readme_path)
+    if not p.exists():
+        return []
+    rows = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.strip().startswith("|") or len(cells) != 4:
+            continue
+        if cells[0].lower() == "date" or set(cells[0]) <= set("-: "):
+            continue
+        rows.append(dict(zip(("date", "phase", "file", "outcome"), cells)))
+    return rows
+
+
+def gaps(facts_dir: Path) -> list[dict]:
+    """Missing facts per programme. Filled from Phase 2; empty until then."""
+    facts_dir = Path(facts_dir)
+    if not facts_dir.is_dir():
+        return []
+    out = []
+    for f in sorted(facts_dir.glob("*.json")):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for gap in doc.get("gaps", []) if isinstance(doc, dict) else []:
+            out.append({"file": f.name, **gap})
+    return out

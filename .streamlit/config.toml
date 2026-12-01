@@ -1,0 +1,9 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+address = "localhost"   # only this computer can open the workbench (Run buttons start commands)
+
+[client]
+toolbarMode = "minimal"

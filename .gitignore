@@ -17,3 +17,6 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+
+# Workbench run logs (local state)
+data/runs/

@@ -344,6 +344,10 @@ Repo skeleton, config files, `docs/principles.md`, `.env.example`, `transcripts/
 For every programme in `config/programmes.yaml`, fetch the hub page, discover its study-model pages from the links, and snapshot them all (use Playwright if FAQ answers need rendering). Write `data/sources/`. Re-verify §1 findings and update `docs/assumptions.md`.
 *Done when:* every snapshot has url/date/hash/tier; a short findings note lists what's confirmed or wrong in §1.
 
+**Workbench v1** (moved earlier by Stefan on 2026-12-01, so he can follow and review each phase; it grows with every phase, Phase 9 completes it)
+Streamlit app over plain files: Overview (phase status, last fetch and test run), Sources (all snapshots, status, text, meta), **full page preview** of any snapshot (later: our pages) with check hits highlighted, Checks (run the text checks on any page), Gaps (filled from Phase 2), Docs. Review: approve/reject + comment classified fact/rule/check/page-specific → `data/reviews/decisions.jsonl` (feeds §3.5). Buttons: Run fetch (asks before overwriting) and Run tests, with live log.
+*Done when:* Stefan can open the app, see all snapshots and a full preview of each, run the checks and see hits highlighted, store a classified review decision, and run fetch/tests from the UI.
+
 **Phase 2: Facts**
 Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowlist. Conflict detection. Auto-accept vs. review queue per §3.5.
 *Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed.

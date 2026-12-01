@@ -25,6 +25,7 @@ class CheckResult:
     score: float | None = None
     issues: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    hits: list[str] = field(default_factory=list)   # exact page text to highlight
 
 
 def load_rules(path: Path | None = None) -> dict:
@@ -82,14 +83,16 @@ def check_du(html: str, rules: dict) -> CheckResult:
     pattern = re.compile(rf"(?<![\wäöüÄÖÜß])({words})(?![\wäöüÄÖÜß])")
     soup = _soup(html)
     texts = _body_lines(html) + [_title(soup), _meta(soup, "description") or ""]
-    issues, warnings = [], []
+    issues, warnings, hits = [], [], []
     for line in (_protect_abbreviations(t, rules) for t in texts if t):
         for m in pattern.finditer(line):
             before = line[:m.start()].rstrip().rstrip(OPENERS).rstrip()
             at_start = before == "" or before[-1] in ".!?:"
             msg = f"'{m.group(1)}': {_snippet(line, m.start(), m.end())}"
             (warnings if at_start else issues).append(msg)
-    return CheckResult("du", "gate", not issues, None, issues, warnings)
+            if not at_start and m.group(1) not in hits:
+                hits.append(m.group(1))
+    return CheckResult("du", "gate", not issues, None, issues, warnings, hits)
 
 
 def check_one_primary_cta(html: str, rules: dict) -> CheckResult:
@@ -99,24 +102,31 @@ def check_one_primary_cta(html: str, rules: dict) -> CheckResult:
     return CheckResult("one_primary_cta", "gate", not issues, None, issues)
 
 
-def _has_phrase(text: str, phrase: str) -> bool:
-    """Whole-phrase, case-insensitive match; any whitespace between words."""
+def _find_phrase(text: str, phrase: str) -> list[str]:
+    """Whole-phrase, case-insensitive matches (as written in the page)."""
     body = r"\s+".join(map(re.escape, phrase.split()))
-    return re.search(rf"(?<![\wäöüÄÖÜß]){body}(?![\wäöüÄÖÜß])", text, re.I) is not None
+    return [m.group(0) for m in
+            re.finditer(rf"(?<![\wäöüÄÖÜß]){body}(?![\wäöüÄÖÜß])", text, re.I)]
 
 
 def check_pressure(html: str, rules: dict) -> CheckResult:
     """Pressure or banned phrases in visible text, <title> or meta description."""
     soup = _soup(html)
     text = " ".join(_body_lines(html) + [_title(soup), _meta(soup, "description") or ""])
-    issues = []
-    for kind in ("pressure_phrases", "banned_phrases"):
+    issues, warnings, hits = [], [], []
+    for kind in ("pressure_phrases", "banned_phrases", "warning_phrases"):
         for phrase in rules.get(kind) or []:
-            if _has_phrase(text, phrase):
+            found = _find_phrase(text, phrase)
+            if not found:
+                continue
+            if kind == "warning_phrases":
+                warnings.append(f"check in context: '{phrase}'")
+            else:
                 issues.append(f"{kind[:-1].replace('_', ' ')}: '{phrase}'")
-    warnings = [f"check in context: '{p}'" for p in rules.get("warning_phrases") or []
-                if _has_phrase(text, p)]
-    return CheckResult("no_pressure", "gate", not issues, None, issues, warnings)
+            for f in found:
+                if f not in hits:
+                    hits.append(f)
+    return CheckResult("no_pressure", "gate", not issues, None, issues, warnings, hits)
 
 
 # ---------- scores ----------
