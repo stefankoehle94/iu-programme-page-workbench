@@ -152,6 +152,13 @@ The human does **not** approve everything. Auto-accept when all of the following
 **Goes to the review queue:** conflicts, low judge confidence, new or unknown sources, high-risk facts, every final page, plus a **random 1-in-20 audit sample**.
 Every human decision is classified as **fact / rule / check / page-specific** and stored. Repeated decisions should become new rules or checks, so the queue shrinks over time.
 
+**Rule-improvement loop** (decided by Stefan 2026-12-01). Word lists and thresholds in `config/text_rules.yaml` improve from what the checks find:
+1. **Log every hit:** phrase, page, surrounding sentence → `data/check_log.jsonl`.
+2. **Find mistakes both ways:** a hit overruled by a human or the judge = false alarm → proposal to remove/narrow; a problem the judge or page-reviewer finds that no list caught = miss → proposal to add.
+3. **Report after every run:** which rules fired, how often they were overruled, proposed changes.
+4. **Stefan approves** each change before it reaches the config; the change log records who decided what and why.
+5. **Every approved change gets a test:** the real sentence becomes a planted error or a known-good case, so a fixed mistake cannot return unnoticed.
+
 ### 3.6 New programme with no public source
 Core facts (price, duration, modules, admission, recognition) are **decisions IU makes**; no AI can find them. Input is a **programme brief** (`briefs/<slug>.yaml`, ~10 fields) treated as a tier-1 internal source. The system reuses IU-wide facts (trial month, exam format, state recognition of the university), adds tier-2 context (job market), and outputs a **gap list** for missing facts instead of inventing them.
 
@@ -343,7 +350,8 @@ Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowli
 
 **Phase 3: Checks first** (before writing)
 Implement all gates and scores. Build the **planted-errors suite** (invented price, quote not in source, "Sie", second CTA, blocked source, urgency phrase, variant with a different fact, unsupported claim). Run **Review** mode on the current iu.de pages → `data/baseline/`.
-*Done when:* every planted error is caught, known-good content passes, and the baseline report for five current pages exists.
+Every check hit is logged to `data/check_log.jsonl` (§3.5 rule-improvement loop).
+*Done when:* every planted error is caught, known-good content passes, the baseline report for five current pages exists, and check hits are logged.
 
 **Phase 4: Write and loop (thin slice: ONE programme)**
 Writer → checks → reviser loop → page.json with claims → fact ids → render default HTML.
@@ -366,11 +374,11 @@ Experiment config with sample size fixed upfront, A/B split, report, flow propos
 *Done when:* one A/B test runs on simulated visitors, the report is generated automatically (marked "simulated"), and one proposed flow change has passed the gates and waits for Stefan's approval.
 
 **Phase 9: Workbench UI**
-Pages list with states, Create / Review / Fix, review queue with claim→source click-through, approve/reject + classified comments, approval queue for winning flow changes, experiment log.
+Pages list with states, Create / Review / Fix, review queue with claim→source click-through, approve/reject + classified comments, approval queue for winning flow changes and for proposed rule/word-list changes (§3.5), experiment log.
 *Done when:* a full loop works in the UI (create → review → reject with comment → fix → approve), and a winning flow change can be approved there.
 
 **Phase 10: Automation and reproducibility**
-Scheduled re-fetch → source hash changes → `needs_update` → regenerate → gates → queue. Docker + one command. CI runs `pytest` on every change.
+Scheduled re-fetch → source hash changes → `needs_update` → regenerate → gates → queue. After every run, the rule-improvement report (§3.5) proposes list changes for Stefan's approval. Docker + one command. CI runs `pytest` on every change.
 *Done when:* a changed source flows through to an updated page in the queue without manual steps, and a fresh clone runs end to end with one command.
 
 **Phase 11: Images, readme, presentation material**
