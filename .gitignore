@@ -1,0 +1,19 @@
+# Secrets
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Tools / OS
+.streamlit/secrets.toml
+.DS_Store
+.idea/
+.vscode/
