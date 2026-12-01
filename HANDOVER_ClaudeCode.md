@@ -41,7 +41,15 @@ IU Internationale Hochschule (Germany's largest university, about 130k students)
 | Study model | `…/psychologie/fernstudium/`, `…/soziale-arbeit/duales-studium/` | The facts: ECTS, duration, price, start dates, trial month, promo |
 | Conversion | brochure anchor `#info-material`, application `/obw/fs/`, callback, AI chat, WhatsApp | Leads, applications |
 
-**Study models per programme**
+> **The pipeline is programme-agnostic.** The five programmes are only the **demo set** the brief asks for. Nothing in the code may be specific to them. Any IU programme (Bachelor, Master, MBA, other study models, other languages) must run through the same pipeline by adding one entry to `config/programmes.yaml`, with no code changes.
+
+**Rules that follow from this**
+- Programmes, their URLs and their study models are **data, not code** (`config/programmes.yaml`, or discovered from the hub page).
+- Study models are **discovered from the sources**, not assumed. IU offers more than Fernstudium and Dual (e.g. campus/Präsenz, dual myStudium, English-taught), and each programme has its own mix.
+- The page blueprint, checks and personalisation rules work on **generic fields** (admission, cost, time model, recognition, career), not on programme names.
+- A programme with no public page uses a programme brief (§3.6).
+
+**Example from the demo set (observed Dec 2026; re-verify in Phase 1)**
 | Programme | Degree | Fernstudium | Dual |
 |---|---|---|---|
 | Soziale Arbeit | B.A. | ✓ | ✓ |
@@ -239,6 +247,7 @@ iu-page-workbench/
 ├── requirements.txt
 ├── config/
 │   ├── settings.yaml            # target_score, max_rounds, weights, feature flags
+│   ├── programmes.yaml          # one entry per programme: slug, name, degree, hub URL (models discovered)
 │   ├── models.yaml              # model per agent
 │   └── sources.yaml             # allowlist + tiers
 ├── docs/
@@ -303,7 +312,7 @@ Repo skeleton, config files, `docs/principles.md`, `.env.example`, `transcripts/
 *Done when:* repo runs `pytest` (empty) and the README explains setup.
 
 **Phase 1: Sources and baseline**
-Fetch and snapshot the hub + model pages for all five programmes (use Playwright if FAQ answers need rendering). Write `data/sources/`. Re-verify §1 findings and update `docs/assumptions.md`.
+For every programme in `config/programmes.yaml`, fetch the hub page, discover its study-model pages from the links, and snapshot them all (use Playwright if FAQ answers need rendering). Write `data/sources/`. Re-verify §1 findings and update `docs/assumptions.md`.
 *Done when:* every snapshot has url/date/hash/tier; a short findings note lists what's confirmed or wrong in §1.
 
 **Phase 2: Facts**
@@ -320,7 +329,7 @@ Writer → checks → reviser loop → page.json with claims → fact ids → re
 
 **Phase 5: Scale to five and compare**
 Run all five. Compare old vs. new on the §2 proxies.
-*Done when:* five pages are produced by one command, plus a comparison table.
+*Done when:* five pages are produced by one command, plus a comparison table, AND a sixth programme (e.g. a Master) runs end to end by only adding it to `config/programmes.yaml`, with no code changes.
 
 **Phase 6: Personalisation (Soziale Arbeit)**
 Blocks, variant config, intent via URL param (A), chips (B), decision helper (C, stretch), Q&A (D, stretch). Combination gates.
