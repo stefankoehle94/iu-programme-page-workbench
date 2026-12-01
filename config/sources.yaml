@@ -1,0 +1,16 @@
+# Source allowlist and reliability tiers (Handover §3.2).
+# STUB: domains are added with Stefan in Phase 2. Until then nothing is allowed.
+unknown_domain_policy: blocked   # unknown = blocked until a human adds it
+tiers:
+  1:
+    label: Official (any programme fact)
+    domains: []   # TODO Phase 2
+  2:
+    label: Public statistics (career and market context, always attributed)
+    domains: []   # TODO Phase 2
+  3:
+    label: Research (only when a claim needs it)
+    domains: []   # TODO Phase 2
+blocked:
+  label: Blogs, forums, portals, social media, competitors, AI-generated text
+  domains: []

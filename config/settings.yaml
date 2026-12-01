@@ -1,0 +1,8 @@
+# Pipeline settings (Handover §3.4, §7). Change values here, not in code.
+target_score: 80        # pass = all gates pass AND weighted score >= this
+max_rounds: 3           # writer/reviser rounds before a human takes over
+weights:
+  quality: 0.7
+  seo: 0.3
+images:
+  generate: false       # image generation is built but off by default

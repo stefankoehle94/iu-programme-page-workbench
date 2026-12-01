@@ -1,0 +1,25 @@
+# Programmes the pipeline runs on. Adding a programme = adding one entry here.
+# Study models are NOT listed: Phase 1 discovers them from each hub page.
+# Degrees are from Handover §1 (observed Dec 2026) and get re-verified in Phase 1.
+# Hub URLs checked on 2026-12-01 (HTTP 200).
+programmes:
+  - slug: soziale-arbeit
+    name: Soziale Arbeit
+    degree: B.A.
+    hub_url: https://www.iu.de/bachelor/soziale-arbeit/
+  - slug: psychologie
+    name: Psychologie
+    degree: B.Sc.
+    hub_url: https://www.iu.de/bachelor/psychologie/
+  - slug: betriebswirtschaftslehre
+    name: Betriebswirtschaftslehre
+    degree: B.A.
+    hub_url: https://www.iu.de/bachelor/betriebswirtschaftslehre/
+  - slug: gesundheitsmanagement
+    name: Gesundheitsmanagement
+    degree: B.A.
+    hub_url: https://www.iu.de/bachelor/gesundheitsmanagement/
+  - slug: wirtschaftspsychologie
+    name: Wirtschaftspsychologie
+    degree: B.Sc.
+    hub_url: https://www.iu.de/bachelor/wirtschaftspsychologie/

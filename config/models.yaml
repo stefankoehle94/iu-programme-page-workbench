@@ -1,0 +1,12 @@
+# Model per pipeline agent (Handover §8). Decided with Stefan on 2026-12-01:
+# writer and reviser on Sonnet, the claim judge on Opus (checker stronger than writer).
+agents:
+  extractor: claude-sonnet-5-5
+  writer: claude-sonnet-5-5
+  reviser: claude-sonnet-5-5
+  judge: claude-opus-5-5
+  vision_check: claude-sonnet-5-5       # image fit check (§7)
+  qa: claude-sonnet-5-5                 # fact-grounded visitor Q&A, mechanism D (§5.2, stretch)
+  image_brief: claude-haiku-5-5         # image brief from page content (§7)
+  conflict_explainer: claude-haiku-5-5  # explains source conflicts (§3.3)
+  intent: claude-haiku-5-5              # optional intent classifier; rules are the default (§5.3)
