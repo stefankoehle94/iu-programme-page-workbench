@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_psychologie_fernstudium",
+  "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+  "fetched_at": "2026-12-01T20:17:12Z",
+  "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "model",
+  "model": "fernstudium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

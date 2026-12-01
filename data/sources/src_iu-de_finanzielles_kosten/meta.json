@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_finanzielles_kosten",
+  "url": "https://www.iu.de/finanzielles/kosten/",
+  "fetched_at": "2026-12-01T20:17:30Z",
+  "hash": "sha256:7bb86d1b7ebcfddef94416e83069520d14a52c6c7657349d64e02eb86b0219c1",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "cost",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

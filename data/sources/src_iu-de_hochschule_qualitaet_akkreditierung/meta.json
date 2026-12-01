@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_hochschule_qualitaet_akkreditierung",
+  "url": "https://www.iu.de/hochschule/qualitaet/akkreditierung/",
+  "fetched_at": "2026-12-01T20:17:37Z",
+  "hash": "sha256:8dbf32e232353718489e13689bcb3bc0b0922d15f3794020a81d4c125471df8d",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "recognition",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

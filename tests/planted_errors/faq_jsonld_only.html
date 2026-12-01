@@ -1,0 +1,10 @@
+<!-- PLANTS: an FAQ answer that exists ONLY in JSON-LD (nested in @graph),
+     plus script code that must NOT leak into the extracted text. -->
+<html><head><style>.a{color:red}</style>
+<script type="application/ld+json">
+{"@graph":[{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Gibt es einen NC?",
+  "acceptedAnswer":{"@type":"Answer","text":"Nein, kein NC."}}]}]}
+</script>
+<script>var x=1;</script></head>
+<body><h1>Titel</h1><p>Sichtbarer Text</p></body></html>

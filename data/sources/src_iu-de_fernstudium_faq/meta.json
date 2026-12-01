@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_fernstudium_faq",
+  "url": "https://www.iu.de/fernstudium/faq/",
+  "fetched_at": "2026-12-01T20:17:40Z",
+  "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "general",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

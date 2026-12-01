@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_bachelor_wirtschaftspsychologie",
+  "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/",
+  "fetched_at": "2026-12-01T20:17:21Z",
+  "hash": "sha256:9d78ad6e9af9b029f89c9dd9cdd84f8cc6c1343fc22899a95e63295015f7f172",
+  "tier": 1,
+  "programme": "wirtschaftspsychologie",
+  "role": "hub",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

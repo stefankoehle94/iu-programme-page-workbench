@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
+  "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
+  "fetched_at": "2026-12-01T20:17:34Z",
+  "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "time_model",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

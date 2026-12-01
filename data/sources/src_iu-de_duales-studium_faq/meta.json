@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_duales-studium_faq",
+  "url": "https://www.iu.de/duales-studium/faq/",
+  "fetched_at": "2026-12-01T20:17:41Z",
+  "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "general",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

@@ -6,3 +6,6 @@ weights:
   seo: 0.3
 images:
   generate: false       # image generation is built but off by default
+fetch:
+  user_agent: "IU-Case-Workbench/0.1 (case study; polite snapshot bot)"
+  pause_seconds: 1.0    # wait between page requests, to be polite to iu.de

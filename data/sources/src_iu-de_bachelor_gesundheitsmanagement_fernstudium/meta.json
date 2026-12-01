@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium",
+  "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
+  "fetched_at": "2026-12-01T20:17:19Z",
+  "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+  "tier": 1,
+  "programme": "gesundheitsmanagement",
+  "role": "model",
+  "model": "fernstudium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

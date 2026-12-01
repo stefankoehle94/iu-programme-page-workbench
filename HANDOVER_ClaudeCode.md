@@ -203,14 +203,33 @@ Different prices per person · fake urgency or scarcity · claims about the pers
 
 ---
 
-## 6. Experiment design (owner plan, documented; not run in the case)
+## 6. Experiment design, tracking and learning loop (run in the case)
 
+> Changed 2026-12-01 by Stefan: A/B tests are **run**, and learnings feed back into the user flow. Stefan approves every winning change. **For the case, everything runs locally with simulated visitors** and our own simple tracking; no external host or tracking service. Real hosting/tracking (e.g. a static host + PostHog EU) is a later swap behind the same interface. Draft: `docs/proposal_handover_update_tracking.md`.
+
+### 6.1 Local test pages, own tracking, simulated visitors
+- **Hosting:** pages are served locally (one command). Every page carries `noindex` and a banner "Fallstudie – nicht die offizielle IU-Seite", so a later real deploy needs no change.
+- **Tracking:** our own small tracker: a tiny script in the page sends events to a local endpoint, which appends them to `data/tracking/events.jsonl`. No cookies, no personal data. Events: page view, scroll depth, deciding-question section reached, CTA click, entry intent, variant.
+- **Simulated visitors:** a simulator sends visits through the same tracker. Visitor types (intents) and their behaviour are **assumptions in config** (`config/simulation.yaml`), listed in `docs/assumptions.md`, with a fixed random seed so results are reproducible. Every simulated event is marked `simulated: true`, and every report says so on top. Simulated results show that the loop works; they prove nothing about real visitors.
+- **Control:** our copy of today's iu.de page vs. the new page; later variants vs. the default.
+- **CTAs:** tracked as clicks, lead to a "Danke – das ist eine Fallstudie" page. No form collects names or emails (principle 5).
+
+### 6.2 Learning loop (Stefan approves each winner)
+1. **Measure** per page and per intent.
+2. **Learn:** weekly report names weak spots.
+3. **Propose:** agent suggests a new flow (block order, hero, CTA) from already-verified blocks only → `variants/*.yaml`. Never new facts.
+4. **Check:** all gates re-run (one CTA, same core facts, no pressure words). The loop may never learn pressure tactics, even if they get more clicks.
+5. **Test:** A/B vs. the current winner. Minimum sample size fixed before the test starts.
+6. **Approve:** Stefan approves or rejects the winner in the workbench. No automatic bandit.
+7. **Log:** every change with its data, decision and result in `data/experiments/`.
+
+### 6.3 Test design
 1. **Test 1:** new default page vs. current page, 50/50. Primary metric: qualified sign-up rate (lead → enrolment once known). Guardrails: bounce, advisor load, unsubscribe/complaint rate.
 2. **Test 2+:** each intent variant vs. the default **within its own traffic** (e.g. only "ohne Abitur" ad traffic), never 5-way splits across all traffic.
 3. Decide metric, guardrails, minimum detectable effect and duration **before** starting; duration comes from the baseline traffic and conversion IU provides.
-4. Later: a bandit to shift traffic automatically, once there's enough traffic and logged data.
+4. No automatic bandit: Stefan approves each winner (decided 2026-12-01).
 
-Write this as `docs/experiment_plan.md` with placeholders for IU's baseline numbers.
+Write this as `docs/experiment_plan.md`; fill in real numbers from our own tracking as they come in.
 
 ---
 
@@ -237,6 +256,9 @@ Write this as `docs/experiment_plan.md` with placeholders for IU's baseline numb
 | Tests | pytest, including a **planted-errors suite** | Proves the checks work |
 | Secrets | `.env` with `ANTHROPIC_API_KEY`; `.env.example` committed | Shareable |
 | CMS | **None now.** `publishers/` interface with a `LocalPublisher`; Storyblok adapter later | Keeps the core independent |
+| Hosting | Local only for the case; static host (e.g. Cloudflare Pages) later as a second publisher | No setup, swap later |
+| Tracking + A/B | Own local tracker → `data/tracking/events.jsonl`, simulated visitors with fixed seed; PostHog EU later | No external service, reproducible |
+| Reproducibility | Docker + one command (`make all`); CI runs `pytest` on every change | Anyone can rerun it |
 
 ### Repository layout
 ```
@@ -335,11 +357,23 @@ Run all five. Compare old vs. new on the §2 proxies.
 Blocks, variant config, intent via URL param (A), chips (B), decision helper (C, stretch), Q&A (D, stretch). Combination gates.
 *Done when:* default + 3 variants render, core facts are identical, one CTA per variant, and reasoning is written in `docs/personalisation.md`.
 
-**Phase 7: Workbench UI**
-Pages list with states, Create / Review / Fix, review queue with claim→source click-through, approve/reject + classified comments.
-*Done when:* a full loop works in the UI (create → review → reject with comment → fix → approve).
+**Phase 7: Local serving, tracking and visitor simulator** (§6.1; can start on a dummy page after Phase 3, in parallel with Phases 4–6)
+Local server, banner, `noindex`, own tracker → `events.jsonl`, thank-you page, control page (copy of today's page), visitor simulator driven by `config/simulation.yaml`.
+*Done when:* pages run locally, every listed event lands in `events.jsonl`, simulated events are marked as simulated, the same seed gives the same events, and no personal data is collected.
 
-**Phase 8: Images, readme, presentation material**
+**Phase 8: A/B tests and learning loop** (§6.2)
+Experiment config with sample size fixed upfront, A/B split, report, flow proposals from verified blocks, gates re-run, change log in `data/experiments/`.
+*Done when:* one A/B test runs on simulated visitors, the report is generated automatically (marked "simulated"), and one proposed flow change has passed the gates and waits for Stefan's approval.
+
+**Phase 9: Workbench UI**
+Pages list with states, Create / Review / Fix, review queue with claim→source click-through, approve/reject + classified comments, approval queue for winning flow changes, experiment log.
+*Done when:* a full loop works in the UI (create → review → reject with comment → fix → approve), and a winning flow change can be approved there.
+
+**Phase 10: Automation and reproducibility**
+Scheduled re-fetch → source hash changes → `needs_update` → regenerate → gates → queue. Docker + one command. CI runs `pytest` on every change.
+*Done when:* a changed source flows through to an updated page in the queue without manual steps, and a fresh clone runs end to end with one command.
+
+**Phase 11: Images, readme, presentation material**
 Image reuse with provenance; generation stub behind flag; vision check. README (setup, run, what each step does, limits). Export the session log index. Note total time spent.
 *Done when:* someone else can clone, add a key, and reproduce the five pages.
 
@@ -360,3 +394,8 @@ Image reuse with provenance; generation stub behind flag; vision check. README (
 - Success metric and baseline (CTR, sign-ups, lead → enrolment) and benchmark pages
 - Main entry channels and landing pages per channel
 - Image rights for reusing current IU images
+
+**Open with Stefan (2026-12-01):**
+- Phase 1: may `www.iu.de` go into tier 1 in `config/sources.yaml` now?
+- Phase 1: snapshot IU-wide pages too (admission without Abitur, trial month, prices, recognition, FAQ)?
+- ~~Where do visitors come from?~~ Decided 2026-12-01: simulated, local (§6.1).

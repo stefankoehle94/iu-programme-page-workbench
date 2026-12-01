@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+  "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+  "fetched_at": "2026-12-01T20:17:18Z",
+  "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+  "tier": 1,
+  "programme": "gesundheitsmanagement",
+  "role": "model",
+  "model": "duales-studium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

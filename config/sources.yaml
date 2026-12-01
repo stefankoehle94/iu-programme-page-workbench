@@ -1,10 +1,11 @@
 # Source allowlist and reliability tiers (Handover §3.2).
-# STUB: domains are added with Stefan in Phase 2. Until then nothing is allowed.
+# Domains are added only with Stefan's OK. www.iu.de approved for tier 1 on 2026-12-01.
 unknown_domain_policy: blocked   # unknown = blocked until a human adds it
 tiers:
   1:
     label: Official (any programme fact)
-    domains: []   # TODO Phase 2
+    domains:
+      - www.iu.de   # approved by Stefan 2026-12-01
   2:
     label: Public statistics (career and market context, always attributed)
     domains: []   # TODO Phase 2

@@ -6,3 +6,4 @@ corrected, open issues, time spent.
 | Date | Phase | File | Outcome |
 |---|---|---|---|
 | 2026-12-01 | 0 | [2026-12-01_phase0.md](2026-12-01_phase0.md) | Setup ready for review |
+| 2026-12-01 | 1 | [2026-12-01_phase1.md](2026-12-01_phase1.md) | 28 snapshots, findings, handover widened; ready for review |

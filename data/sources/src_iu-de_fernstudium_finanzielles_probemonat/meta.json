@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_fernstudium_finanzielles_probemonat",
+  "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
+  "fetched_at": "2026-12-01T20:17:32Z",
+  "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "cost",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

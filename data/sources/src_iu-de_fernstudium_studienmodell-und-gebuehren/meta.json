@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_fernstudium_studienmodell-und-gebuehren",
+  "url": "https://www.iu.de/fernstudium/studienmodell-und-gebuehren/",
+  "fetched_at": "2026-12-01T20:17:31Z",
+  "hash": "sha256:dd3ac51b47466869b441ad419e132cb6b14e364d3e7cada2eb5623849f3849e9",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "cost",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

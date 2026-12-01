@@ -1,0 +1,38 @@
+# IU-wide pages: valid for every programme, snapshotted next to the programme pages.
+# Approved in principle by Stefan on 2026-12-01 ("include IU-wide pages").
+# URLs were taken from links on the hub pages (checked 2026-12-01, HTTP 200 for a sample).
+# Each page is tagged with the deciding question it mainly helps answer (Handover §2).
+pages:
+  # 1 Can I get in?
+  - url: https://www.iu.de/hochschule/wer-kann-an-der-iu-studieren/
+    question: admission
+  - url: https://www.iu.de/zulassung/studieren-ohne-abitur/
+    question: admission
+  - url: https://www.iu.de/fernstudium/einschreibung-und-zulassung/
+    question: admission
+  - url: https://www.iu.de/duales-studium/zulassung/
+    question: admission
+  # 2 Can I afford it?
+  - url: https://www.iu.de/finanzielles/kosten/
+    question: cost
+  - url: https://www.iu.de/fernstudium/studienmodell-und-gebuehren/
+    question: cost
+  - url: https://www.iu.de/fernstudium/finanzielles/probemonat/
+    question: cost
+  - url: https://www.iu.de/duales-studium/finanzierung/
+    question: cost
+  # 3 Can I manage it alongside my life?
+  - url: https://www.iu.de/fernstudium/lerntools-und-pruefungen/
+    question: time_model
+  - url: https://www.iu.de/duales-studium/studienmodell/
+    question: time_model
+  # 4 Is it recognised?
+  - url: https://www.iu.de/hochschule/qualitaet/akkreditierung/
+    question: recognition
+  # General FAQs (several questions)
+  - url: https://www.iu.de/hochschule/faq/
+    question: general
+  - url: https://www.iu.de/fernstudium/faq/
+    question: general
+  - url: https://www.iu.de/duales-studium/faq/
+    question: general
