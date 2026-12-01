@@ -1,4 +1,6 @@
 # Glossary: preferred terms, explanations, forbidden terms.
-# TODO: filled in Phase 3. Do not invent terms.
+# Filled by Stefan in the workbench (Rules & knowledge). Do not invent terms.
+# preferred: [{term: ..., explanation: ...}]
+# forbidden: [{term: ..., use_instead: ...}]   # a forbidden term on a page fails the glossary check
 preferred: []
 forbidden: []

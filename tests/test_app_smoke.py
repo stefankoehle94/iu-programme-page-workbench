@@ -5,7 +5,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 MAIN = str(Path(__file__).resolve().parents[1] / "app" / "main.py")
-SCREENS = ["Overview", "Sources & preview", "Checks", "Review decisions", "Gaps", "Docs"]
+SCREENS = ["Pages", "Page workspace", "Rules & knowledge", "System"]
 
 
 @pytest.mark.parametrize("screen", SCREENS)

@@ -198,3 +198,76 @@ def run_text_checks(html: str, rules: dict | None = None) -> list[CheckResult]:
     return [check_du(html, rules), check_one_primary_cta(html, rules),
             check_pressure(html, rules), check_readability(html, rules),
             check_seo(html, rules)]
+
+
+# ---------- v2: glossary, keywords, paragraph readability ----------
+
+GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "docs" / "glossary.yaml"
+
+
+def load_glossary(path: Path | None = None) -> dict:
+    data = yaml.safe_load(Path(path or GLOSSARY_PATH).read_text(encoding="utf-8")) or {}
+    data.setdefault("preferred", [])
+    data.setdefault("forbidden", [])
+    return data
+
+
+def check_glossary(html: str, glossary: dict) -> CheckResult:
+    """Gate: forbidden glossary terms in visible text, title or meta description."""
+    soup = _soup(html)
+    text = " ".join(_body_lines(html) + [_title(soup), _meta(soup, "description") or ""])
+    issues, hits = [], []
+    for entry in glossary.get("forbidden") or []:
+        found = _find_phrase(text, entry["term"])
+        if found:
+            issues.append(f"forbidden term '{entry['term']}', use '{entry.get('use_instead', '')}'")
+            hits += [f for f in dict.fromkeys(found) if f not in hits]
+    return CheckResult("glossary", "gate", not issues, None, issues, [], hits)
+
+
+def check_keywords(html: str, keywords: list[str]) -> CheckResult:
+    """Score: is each brief keyword in title, h1, meta description and body text?"""
+    if not keywords:
+        return CheckResult("keywords", "score", True, None, [], ["no keyword brief"])
+    soup = _soup(html)
+    h1 = " ".join(t.get_text(" ", strip=True) for t in soup.find_all("h1"))
+    for tag in soup.find_all("h1"):
+        tag.decompose()
+    places = {"title": _title(soup), "h1": h1,
+              "meta description": _meta(soup, "description") or "",
+              "body": " ".join(_body_lines(str(soup)))}
+    found_count, issues, hits, ok = 0, [], [], True
+    for kw in keywords:
+        here = {p: kw.lower() in t.lower() for p, t in places.items()}
+        found_count += sum(here.values())
+        issues += [f"keyword '{kw}' missing in {p}" for p, v in here.items() if not v]
+        if not ((here["title"] or here["h1"]) and here["body"]):
+            ok = False
+        m = re.search(re.escape(kw), places["body"], re.I)
+        if m and m.group(0) not in hits:
+            hits.append(m.group(0))
+    score = round(100 * found_count / (4 * len(keywords)), 1)
+    return CheckResult("keywords", "score", ok, score, issues, [], hits)
+
+
+def _flesch(text: str, rules: dict) -> float | None:
+    sentences = [re.findall(r"[A-Za-zÄÖÜäöüß]+", s)
+                 for s in re.split(r"[.!?]+", _protect_abbreviations(text, rules))]
+    sentences = [s for s in sentences if s]
+    words = [w for s in sentences for w in s]
+    if not words:
+        return None
+    asl = len(words) / len(sentences)
+    asw = sum(count_syllables(w) for w in words) / len(words)
+    return round(min(100.0, max(0.0, 180 - asl - 58.5 * asw)), 1)
+
+
+def paragraph_readability(html: str, rules: dict) -> list[dict]:
+    """Flesch-Amstad per <p> with at least 5 words."""
+    out = []
+    for p in _soup(html).find_all("p"):
+        text = re.sub(r"\s+", " ", p.get_text(" ")).strip()
+        if len(re.findall(r"[A-Za-zÄÖÜäöüß]+", text)) < 5:
+            continue
+        out.append({"text": text, "score": _flesch(text, rules)})
+    return out

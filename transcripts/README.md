@@ -9,3 +9,4 @@ corrected, open issues, time spent.
 | 2026-12-01 | 1 | [2026-12-01_phase1.md](2026-12-01_phase1.md) | 28 snapshots, findings, handover widened; ready for review |
 | 2026-12-01 | 3a | [2026-12-01_phase3a.md](2026-12-01_phase3a.md) | 5 text checks with planted errors; word lists DRAFT |
 | 2026-12-01 | UI v1 | [2026-12-01_workbench_v1.md](2026-12-01_workbench_v1.md) | Workbench v1 with full page preview and review; ready for review |
+| 2026-12-01 | UI v2 | [2026-12-01_workbench_v2.md](2026-12-01_workbench_v2.md) | Page journey, checks on the page, editable rules; ready for review |

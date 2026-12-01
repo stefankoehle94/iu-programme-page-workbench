@@ -1,0 +1,153 @@
+"""app.workflow: steps, page progress, adding a programme to the YAML."""
+import json
+
+import pytest
+import yaml
+
+from app.workflow import add_programme, load_steps, page_progress
+from pipeline.fetch import write_snapshot
+
+KEYS = ["define", "research", "facts", "seo", "write", "variants", "interact", "tracking"]
+SOURCES_CFG = {"tiers": {"1": {"domains": ["www.ok.test"]}}, "blocked": {"domains": []}}
+PROG = {"slug": "x", "name": "X-Kurs"}
+HTML = "<html><body><p>Hallo</p></body></html>"
+
+
+def steps(built=()):
+    return [{"id": i + 1, "key": k, "name": k, "phase": "1", "built": k in built}
+            for i, k in enumerate(KEYS)]
+
+
+def snap(tmp_path, url, slug, role="hub"):
+    return write_snapshot(tmp_path / "src", url, HTML, "2026-12-01T00:00:00Z", 1,
+                          {"programme": slug, "role": role})
+
+
+def progress(tmp_path, built=("define", "research", "facts", "write")):
+    return page_progress(PROG, steps(built), tmp_path / "src", tmp_path / "facts", tmp_path / "pages")
+
+
+# ---------- steps ----------
+
+def test_load_steps_real_file():
+    s = load_steps()
+    assert [x["id"] for x in s] == list(range(1, 9))
+    assert [x["key"] for x in s] == KEYS
+    assert all(x["name"] and x["phase"] and isinstance(x["built"], bool) for x in s)
+
+
+# ---------- progress ----------
+
+def test_progress_shape(tmp_path):
+    p = progress(tmp_path)
+    assert (p["slug"], p["name"]) == ("x", "X-Kurs")
+    assert list(p["steps"]) == KEYS
+
+
+def test_progress_define_done_and_missing_name(tmp_path):
+    assert progress(tmp_path)["steps"]["define"] == "done"
+    p = page_progress({"slug": "x", "name": ""}, steps(("define",)), tmp_path, tmp_path, tmp_path)
+    assert p["steps"]["define"] != "done"
+
+
+def test_progress_research_todo_done_failed(tmp_path):
+    assert progress(tmp_path)["steps"]["research"] == "todo"
+    d = snap(tmp_path, "https://www.ok.test/a/x/", "x")
+    assert progress(tmp_path)["steps"]["research"] == "done"
+    (d / "text.txt").unlink()
+    assert progress(tmp_path)["steps"]["research"] == "failed"
+
+
+def test_progress_plant_other_programme_snapshot_not_counted(tmp_path):
+    """PLANT: a snapshot of another programme must not count as research for x."""
+    snap(tmp_path, "https://www.ok.test/a/other/", "other")
+    assert progress(tmp_path)["steps"]["research"] == "todo"
+
+
+def test_progress_plant_other_programme_broken_not_counted(tmp_path):
+    """PLANT: a broken snapshot of another programme must not make x failed."""
+    d = snap(tmp_path, "https://www.ok.test/a/other/", "other")
+    (d / "text.txt").unlink()
+    snap(tmp_path, "https://www.ok.test/a/x/", "x")
+    assert progress(tmp_path)["steps"]["research"] == "done"
+
+
+def test_progress_facts_and_write(tmp_path):
+    assert progress(tmp_path)["steps"]["facts"] == "todo"
+    assert progress(tmp_path)["steps"]["write"] == "todo"
+    (tmp_path / "facts").mkdir()
+    (tmp_path / "facts" / "x.json").write_text(json.dumps({"facts": []}))
+    (tmp_path / "pages" / "x").mkdir(parents=True)
+    (tmp_path / "pages" / "x" / "default.html").write_text("<html></html>")
+    s = progress(tmp_path)["steps"]
+    assert s["facts"] == "done" and s["write"] == "done"
+
+
+def test_progress_not_built(tmp_path):
+    s = progress(tmp_path, built=("define", "research"))["steps"]
+    assert s["facts"] == "not_built" and s["write"] == "not_built"
+    assert s["seo"] == s["tracking"] == "not_built"
+
+
+def test_progress_other_steps_todo_when_built(tmp_path):
+    assert progress(tmp_path, built=KEYS)["steps"]["seo"] == "todo"
+
+
+# ---------- add_programme ----------
+
+CONFIG = "# keep me\nprogrammes:\n  - slug: old\n    name: Old\n    degree: B.A.\n    hub_url: https://www.ok.test/old/\n"
+
+
+@pytest.fixture
+def cfg(tmp_path):
+    p = tmp_path / "programmes.yaml"
+    p.write_text(CONFIG, encoding="utf-8")
+    return p
+
+
+def add(cfg, slug="x", name="X-Kurs", url="https://www.ok.test/x/"):
+    return add_programme(cfg, slug, name, "B.A.", url, SOURCES_CFG)
+
+
+def test_add_ok_keeps_comment_and_lists_slug(cfg):
+    rec = add(cfg)
+    assert rec["slug"] == "x"
+    assert "# keep me" in cfg.read_text(encoding="utf-8")
+    slugs = [p["slug"] for p in yaml.safe_load(cfg.read_text(encoding="utf-8"))["programmes"]]
+    assert slugs == ["old", "x"]
+
+
+def test_add_empty_hub_url_allowed(cfg):
+    add(cfg, url="")
+    assert "x" in cfg.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"slug": "Bad Slug"},                       # PLANT: bad slug
+    {"slug": "old"},                            # PLANT: duplicate slug
+    {"name": ""},                               # PLANT: empty name
+    {"url": "https://evil.test/x/"},            # PLANT: host not allowed
+    {"url": "http://www.ok.test/x/"},           # PLANT: not https
+])
+def test_add_plant_rejected_file_unchanged(cfg, kwargs):
+    """PLANT: bad slug, duplicate slug, empty name, blocked host, http URL."""
+    with pytest.raises(ValueError):
+        add(cfg, **kwargs)
+    assert cfg.read_text(encoding="utf-8") == CONFIG
+
+
+def test_plant_slug_with_newline_rejected(cfg):
+    """PLANT: 'x\\n' must not pass the slug rule."""
+    with pytest.raises(ValueError):
+        add(cfg, slug="x\n")
+    assert cfg.read_text(encoding="utf-8") == CONFIG
+
+
+def test_plant_programmes_not_last_block(tmp_path):
+    """PLANT: if another block follows programmes:, refuse instead of corrupting the file."""
+    p = tmp_path / "p.yaml"
+    text = CONFIG + "other:\n  - a\n"
+    p.write_text(text, encoding="utf-8")
+    with pytest.raises(ValueError):
+        add(p)
+    assert p.read_text(encoding="utf-8") == text

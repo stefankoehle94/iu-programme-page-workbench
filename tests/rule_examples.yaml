@@ -1,0 +1,5 @@
+# Example sentences that became tests. Each: check, text, expect (fail|pass|warn), reason, who, at.
+# Added via the workbench (Rules & knowledge) or from decisions already taken.
+- {check: no_pressure, text: "Nur noch ein Schritt bis zur Bewerbung.", expect: warn, reason: "nur noch is a warning phrase (Stefan 2026-12-01)", who: Stefan, at: "2026-12-01T00:00:00Z"}
+- {check: no_pressure, text: "Begrenzte Plätze im Herbst.", expect: fail, reason: "scarcity phrase is a gate (Stefan 2026-12-01)", who: Stefan, at: "2026-12-01T00:00:00Z"}
+- {check: du, text: "Wir beraten Sie gern.", expect: fail, reason: "formal Sie mid-sentence fails (Stefan 2026-12-01)", who: Stefan, at: "2026-12-01T00:00:00Z"}
