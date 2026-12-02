@@ -51,6 +51,7 @@ control_cta_labels:
   - "Studienberatung"
 
 # Other hosts the control page may load images, styles and fonts from (besides its own).
-# Empty = nothing from other hosts (Stefan 2026-12-02). Today's hub loads its photos from
-# res.cloudinary.com, so the control page shows them only if that host is added here.
-control_extra_hosts: []
+# Today's hub loads its photos from res.cloudinary.com (IU's image service). Stefan allowed
+# it on 2026-12-02 so the control page looks like the real one; that service then sees
+# the visitor's image requests. We still store nothing about them.
+control_extra_hosts: [res.cloudinary.com]

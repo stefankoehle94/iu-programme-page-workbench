@@ -342,14 +342,14 @@ def test_control_page_strips_css_svg_and_ping_leaks(cfg):
     assert "/img/own.png" in out  # own-host CSS stays
 
 
-def test_control_response_has_csp_allowing_only_own_hosts(site):
-    """The browser itself blocks loads from other hosts: CSP names only our server and the page's host."""
+def test_control_response_has_csp_allowing_only_own_hosts(site, cfg):
+    """The browser itself blocks loads from other hosts: CSP names only the page's host and control_extra_hosts."""
     port, _ = site
     _, _, resp = request(port, "GET", f"/p/{SLUG}/control")
     csp = resp.getheader("Content-Security-Policy")
     assert csp and "default-src 'none'" in csp and "form-action 'none'" in csp
     hosts = set(re.findall(r"https://([^\s;]+)", csp))
-    assert hosts == {"example.com"}
+    assert hosts == {"example.com", *cfg.get("control_extra_hosts", [])}
     _, _, resp = request(port, "GET", f"/p/{SLUG}/")
     assert "https://" not in resp.getheader("Content-Security-Policy")
 
@@ -387,3 +387,14 @@ def test_control_page_strips_imagesrcset_preload_and_honours_extra_hosts(cfg):
     kept = control_page(snap, "https://example.com/hub",
                         {**cfg, "control_extra_hosts": ["img.other-host.test"]}, SLUG)
     assert "img.other-host.test" in kept
+
+
+def test_control_page_keeps_commas_inside_srcset_urls(cfg):
+    """Planted: image-service URLs contain commas; srcset must keep each URL whole."""
+    u1 = "https://img.other-host.test/upload/q_auto:eco,c_fill,w_240/a.png"
+    u2 = "https://img.other-host.test/upload/q_auto:eco,c_fill,w_480/a.png"
+    snap = f'<html><body><picture><source srcset="{u1} 1x, {u2} 2x"><img src="{u1}"></picture></body></html>'
+    out = control_page(snap, "https://example.com/hub",
+                       {**cfg, "control_extra_hosts": ["img.other-host.test"]}, SLUG)
+    assert f'srcset="{u1} 1x, {u2} 2x"' in out
+    assert "example.com/hub/c_fill" not in out and "example.com/c_fill" not in out

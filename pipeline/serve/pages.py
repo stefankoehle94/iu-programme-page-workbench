@@ -20,6 +20,26 @@ BANNER_STYLE = ("background:#fff3c4;color:#1d1d1f;border-bottom:2px solid #1d1d1
                 "padding:0.5rem 1rem;font:600 0.95rem/1.4 system-ui,sans-serif;"
                 "text-align:center;position:relative;z-index:2147483647")
 LOADING_ATTRS = ("src", "srcset", "data-src", "data-srcset", "poster", "imagesrcset")
+SRCSET_ATTRS = ("srcset", "data-srcset", "imagesrcset")
+
+
+def _srcset(value: str) -> list[tuple[str, list[str]]]:
+    """Split a srcset into (url, descriptors). URLs may contain commas (image services
+    such as Cloudinary use them), so a comma only ends a candidate at the end of a word."""
+    out, url, desc = [], None, []
+    for word in value.split():
+        end = word.endswith(",")
+        word = word.rstrip(",")
+        if url is None:
+            url = word
+        elif word:
+            desc.append(word)
+        if end and url:
+            out.append((url, desc))
+            url, desc = None, []
+    if url:
+        out.append((url, desc))
+    return out
 
 
 def _soup(html: str) -> BeautifulSoup:
@@ -89,15 +109,10 @@ def control_page(snapshot_html: str, url: str, cfg: dict, slug: str) -> str:
             value = tag.get(attr)
             if isinstance(value, str) and value and not value.startswith("#"):
                 tag[attr] = urljoin(url, value.strip())
-        for attr in ("srcset", "data-srcset"):
+        for attr in SRCSET_ATTRS:
             if tag.get(attr):
-                parts = []
-                for item in str(tag[attr]).split(","):
-                    bits = item.strip().split()
-                    if bits:
-                        bits[0] = urljoin(url, bits[0])
-                        parts.append(" ".join(bits))
-                tag[attr] = ", ".join(parts)
+                tag[attr] = ", ".join(
+                    " ".join([urljoin(url, u), *d]) for u, d in _srcset(str(tag[attr])))
 
     # Nothing may load from a host other than the page's own (no tracking pixels, fonts…).
     # The browser enforces the same rule through the Content-Security-Policy header
@@ -117,10 +132,10 @@ def control_page(snapshot_html: str, url: str, cfg: dict, slug: str) -> str:
             continue
         if tag.name == "a":
             continue
-        targets = [tag.get(a) for a in LOADING_ATTRS if tag.get(a)]
-        targets += [tag.get(a) for a in ("href", "xlink:href") if tag.get(a)]
-        hosts = {urlparse(urljoin(url, u.strip().split()[0])).netloc
-                 for t in targets for u in str(t).split(",") if u.strip()}
+        targets = [str(tag[a]) for a in LOADING_ATTRS + ("href", "xlink:href")
+                   if tag.get(a) and a not in SRCSET_ATTRS]
+        targets += [u for a in SRCSET_ATTRS if tag.get(a) for u, _ in _srcset(str(tag[a]))]
+        hosts = {urlparse(urljoin(url, t.strip())).netloc for t in targets if t.strip()}
         if hosts - allowed_hosts:
             tag.decompose()
 
