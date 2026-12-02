@@ -234,3 +234,56 @@ def test_plant_page_link_keeps_which_page():
     n = resolve_nav({"screen": "workspace", "page": "x", "key": "study_model:fs"}, KEYS, STEPS)
     assert n["pid"] is None and n["key"] == "study_model:fs"
     assert resolve_nav({"page": "x"}, KEYS, STEPS)["pid"] is None
+
+
+# ---- design system audit (the user 2026-12-02: "very basic things are not considered") ----
+
+def _lum(hexv):
+    h = hexv.strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    ch = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    ch = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in ch]
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+
+
+def _ratio(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def test_plant_small_grey_text_is_readable_on_every_card_colour():
+    """PLANT: muted text on the grey and red cards fell below WCAG 4.5:1."""
+    from app.theme import load_tokens, workbench_css
+    t = load_tokens()
+    css = workbench_css(t)
+    import re
+    muted = re.search(r"--wb-muted:([^;]+);", css).group(1)
+    for bg in ("bg", "gray-50", "error-light", "accent-light", "success-light"):
+        assert _ratio(muted, t[bg]) >= 4.5, (bg, muted, t[bg])
+
+
+def test_plant_font_sizes_follow_the_iu_type_scale():
+    """PLANT: 11, 13, 15 and 22 px sat off the IU scale (12, 14, 16, 18, 20, 24, 30, 36)."""
+    import re
+    from app.theme import RULES
+    sizes = {int(x) for x in re.findall(r"(?<![\d.])(\d+)px", " ".join(
+        re.findall(r"font(?:-size)?:[^;}]*", RULES)))}
+    assert sizes <= {12, 14, 16, 18, 20, 24, 30, 36}, sizes - {12, 14, 16, 18, 20, 24, 30, 36}
+
+
+def test_plant_keyboard_focus_is_visible():
+    from app.theme import RULES
+    assert ":focus-visible" in RULES and "outline:2px solid var(--wb-text)" in RULES
+
+
+def test_plant_button_labels_are_never_cut():
+    """PLANT (screenshot 2026-12-02): 'CLOSE AS KNO…' was truncated."""
+    from app.theme import RULES
+    assert "text-overflow:clip" in RULES and "white-space:normal" in RULES
+    assert "white-space:nowrap}" not in RULES.split("[data-testid=stBaseButton-primary]{")[1].split("}")[0] + "}"
+
+
+def test_link_buttons_look_like_the_other_buttons():
+    from app.theme import RULES
+    assert "stBaseLinkButton-secondary" in RULES

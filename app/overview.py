@@ -292,7 +292,7 @@ def activity_html(items: list[dict]) -> str:
         f"{_e(i['text'])}{'</b>' if i['who'] == 'user' else ''}</li>" for i in items) + "</ul>"
 
 
-def pages_html(rows: list[dict]) -> str:
+def pages_html(rows: list[dict], show_programme: bool = True) -> str:
     """The Overview pages table: one link per page (opens its workspace), open items per page."""
     from urllib.parse import quote
     if not rows:
@@ -306,7 +306,9 @@ def pages_html(rows: list[dict]) -> str:
                  else f"<span class='wb-st-waits'>{n}</span>" if n else "—")
         score = f"{r['score']:.1f}" if isinstance(r.get("score"), (int, float)) else ""
         out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['label'])}</a></td>"
-                   f"<td>{_e(r['programme_name'])}</td><td>{_e(r['page_type'].replace('_', ' '))}</td>"
+                   + (f"<td>{_e(r['programme_name'])}</td>" if show_programme else "")
+                   + f"<td>{_e(r['page_type'].replace('_', ' '))}</td>"
                    f"<td>{_e(r['status'])}{' · ' + score if score else ''}</td><td>{items}</td></tr>")
-    return ("<table class='wb-pages'><tr><th>Page</th><th>Programme</th><th>Type</th>"
+    return ("<table class='wb-pages'><tr><th>Page</th>"
+            + ("<th>Programme</th>" if show_programme else "") + "<th>Type</th>"
             "<th>Status</th><th>Open items</th></tr>" + "".join(out) + "</table>")

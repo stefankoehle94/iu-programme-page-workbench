@@ -174,3 +174,32 @@ def test_plant_recheck_of_an_older_page_version_is_ignored():
     rc = {"page_sha256": "old", "checks": [{"name": "keyword_minimum", "kind": "gate", "status": "pass"}]}
     rows = {r["name"]: r for r in check_rows(REPORT, None, {}, recheck=rc, page_sha256="new")}
     assert rows["keyword_minimum"]["status"] == "fail"
+
+
+def test_summary_line_counts_and_names_the_failures():
+    from app.page_checks import summary_html
+    rows = check_rows(REPORT, None, {})
+    html = summary_html(rows)
+    assert "1 failed" in html and "Keyword minimum" in html and "passed" in html
+
+
+def test_all_checks_list_shows_every_row_escaped():
+    from app.page_checks import rows_html
+    rows = check_rows(REPORT, None, {})
+    html = rows_html(rows + [{**rows[0], "label": "<x>", "why": "a<b"}])
+    assert html.count("<tr>") == len(rows) + 2                 # header + rows
+    assert "&lt;x&gt;" in html and "a&lt;b" in html
+
+
+def test_plant_preview_bar_never_contradicts_the_pages_own_keyword_check():
+    """PLANT (browser 2026-12-02): the preview bar said 'Keywords used: FAIL (7.8)' on a study-model
+    page whose own keyword check reads 66.7 %: it used the programme's keywords."""
+    from app.page_checks import preview_checks
+    from pipeline.checks.text import CheckResult
+    res = [CheckResult("keywords", "score", False, 7.8, ["missing"]), CheckResult("du", "gate", True)]
+    out = {r.name: r for r in preview_checks(res, "study_model")}
+    assert out["keywords"].status == "not_run" and "Checks on this page" in out["keywords"].issues[0]
+    assert "above" not in out["keywords"].issues[0]              # the preview sits below the checks
+    assert out["du"].passed
+    same = {r.name: r for r in preview_checks(res, "overview")}
+    assert same["keywords"].score == 7.8

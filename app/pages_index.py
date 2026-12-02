@@ -187,11 +187,39 @@ def resolve_kwargs(exc: dict, choice: str, reason: str) -> list[dict]:
     if choice not in {c[0] for c in choices_for(exc)}:
         raise ValueError(f"{choice!r} isn't a choice for this item")
     reason = (reason or "").strip()
-    if not reason:
-        raise ValueError("a reason is required")
     action, word = CHOICES[choice]
+    if choice == "comment" and not reason:
+        raise ValueError("a comment needs text")
     if choice == "comment":
         return [{"step": exc["step"], "subject": exc["subject"], "action": action,
                  "reason": reason, "who": "user", "evidence": {"comment_on": exc["id"]}}]
-    return [{**kw, "action": action, "reason": f"{word}: {reason}"}
-            for kw in exception_view.resolve_lines(exc, reason)]
+    text = f"{word}: {reason}" if reason else f"{word} by the user"   # reason optional (2026-12-02)
+    return [{**kw, "action": action, "reason": text}
+            for kw in exception_view.resolve_lines(exc, reason or text)]
+
+
+def group_by_programme(rows: list[dict]) -> list[dict]:
+    """The Overview's pages grouped into one collapsible row per programme (the user
+    2026-12-02: 'group it into the programmes'), with counts."""
+    groups: dict[str, dict] = {}
+    for r in rows:
+        g = groups.setdefault(r["programme"], {"programme": r["programme"],
+                                               "name": r["programme_name"], "rows": []})
+        g["rows"].append(r)
+    for g in groups.values():
+        c = {"pages": len(g["rows"])}
+        for word in ("released", "published (local)", "held back", "not built", "status unknown",
+                     "waits for your decision", "removed"):
+            n = sum(r["status"] == word for r in g["rows"])
+            if n:
+                c[word] = n
+        items = sum(len(r["open_items"]) for r in g["rows"])
+        if items:
+            c["open items"] = items
+        g["counts"] = c
+        parts = [f"{c['pages']} page{'s' if c['pages'] != 1 else ''}"] + [
+            f"{n} {k}" for k, n in c.items() if k not in ("pages", "open items")]
+        if items:
+            parts.append(f"{items} open item{'s' if items != 1 else ''}")
+        g["summary"] = " · ".join(parts)
+    return list(groups.values())

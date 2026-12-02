@@ -138,6 +138,7 @@ def overview_screen() -> None:
     st.title("Pages")
     st.caption(f"Agents: last activity {exception_view.when(last) if last else 'none yet'} · "
                f"{t['programmes']} programmes · {t['built']} pages built")
+    waits_panel(summaries)                       # the user 2026-12-02: "further up"
     budget = overview.budget(ROOT)
     st.html(overview.kpis_html(t, budget))
     request_chat_panel(readable)
@@ -145,7 +146,6 @@ def overview_screen() -> None:
     left, right = st.columns([3, 2], gap="large")
     with left:
         pages_table_panel(readable)
-        waits_panel(summaries)
     with right:
         st.subheader("Patterns across pages")
         pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
@@ -271,32 +271,83 @@ def pages_table_panel(progs: list[dict]) -> None:
         st.error(msg)
     shown = pages_index.filter_pages(rows, prog, ptype, status, search, show_all)
     st.caption(f"{len(shown)} of {len(rows)} pages")
-    st.html(overview.pages_html(shown))
+    if not shown:
+        st.html(overview.pages_html([]))
+    filtered = bool(prog or ptype or status or search.strip())
+    ids = {r["page_id"] for r in shown}
+    groups = [g for g in pages_index.group_by_programme(rows)      # counts over all its pages
+              if any(r["page_id"] in ids for r in g["rows"])]
+    for g in groups:                              # the user 2026-12-02: "group it into the programmes"
+        mine = [r for r in g["rows"] if r["page_id"] in ids]
+        more = "" if len(mine) == len(g["rows"]) else f" · {len(mine)} shown"
+        with st.expander(f"**{g['name']}** · {g['summary']}{more}", expanded=filtered or len(groups) == 1):
+            st.html(overview.pages_html(mine, show_programme=False))
 
 
 def waits_panel(summaries: list[dict]) -> None:
-    st.subheader("Waits for you")
+    """At the top of the Overview (the user 2026-12-02). Plain buttons on each card; a reason is
+    optional and sits in a small 'Add a note' field; a comment needs text."""
     cards = overview.waits_across(summaries)
+    st.subheader(f"Waits for you ({len(cards)})" if cards else "Waits for you")
     if not cards:
         st.write("Nothing waits for you: the agents decided everything so far.")
     by_id = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
-    for i, c in enumerate(cards):
-        with st.container(key=f"wb-exc-ov-{i}"):
-            st.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>"
-                    f"<p class='wb-small'>{escape(c['title'])}</p>")
-            items = [by_id[x] for x in c["ids"] if x in by_id]
-            if not items:
-                page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
-                st.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
-                        f"{page}' target='_self'>Open this page to decide</a>")
-                continue
-            ident = c["ids"][0]                   # keyed by the item, never by its position
-            opts = pages_index.choices_for(items[0][1])
-            with st.popover("Decide", help="Your choice and reason are logged."):
-                reason = st.text_input("Your reason", key=f"ov-r-{ident}")
-                for col, (choice, label, tip) in zip(st.columns(len(opts)), opts):
-                    if col.button(label, key=f"ov-{choice}-{ident}", help=tip):
-                        _decide(items, choice, reason)
+    SHOWN = 4                                     # the rest one click away: the screen stays short
+    for c in cards[:SHOWN]:
+        _wait_card(c, by_id)
+    if len(cards) > SHOWN:
+        with st.expander(f"Show {len(cards) - SHOWN} more"):
+            for c in cards[SHOWN:]:
+                _wait_card(c, by_id)
+
+
+def _wait_card(c: dict, by_id: dict) -> None:
+    items = [by_id[x] for x in c["ids"] if x in by_id]
+    ident = c["ids"][0] if c["ids"] else f"{c['slugs'][0]}-{c.get('page', '')}"
+    with st.container(key=f"wb-exc-ov-{ident}"):
+        text, act = st.columns([3, 2], vertical_alignment="center")
+        text.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>"
+                  f"<p class='wb-small'>{escape(c['title'])}</p>")
+        if not items:
+            page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
+            act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
+                     f"{page}' target='_self'>Open this page to decide</a>")
+            return
+        _decision_buttons(act, items, f"ov-{ident}")
+
+
+def _decision_buttons(where, items: list[tuple[str, dict]], key: str) -> None:
+    """Plain buttons (the user 2026-12-02: not every decision needs a comment); an optional
+    note in a small popover. No label is ever cut."""
+    note_key = f"{key}-note"
+    try:
+        bar = where.container(horizontal=True)
+    except TypeError:
+        bar = where.container()
+    for choice, label, tip in pages_index.choices_for(items[0][1]):
+        if choice != "comment" and bar.button(label, key=f"{key}-{choice}", help=tip):
+            _decide(items, choice, st.session_state.get(note_key, ""))
+    if st.session_state.get("note_error"):
+        st.error(st.session_state.pop("note_error"))
+    with bar.popover("Add a note", help="Optional: logged with your decision, or on its own."):
+        st.text_input("Note", key=note_key, label_visibility="collapsed",
+                      placeholder="Why, or anything the agents should know")
+        st.button("Save note only", key=f"{key}-comment", on_click=_save_note,
+                  args=(items, note_key), help="Logs the note; the item stays open.")
+
+
+def _save_note(items: list[tuple[str, dict]], note_key: str) -> None:
+    """Callback: log the note, then empty the box, so the same note isn't sent again with
+    the next decision on this item (review 2026-12-02)."""
+    note = st.session_state.get(note_key, "")
+    try:
+        for slug, e in items:
+            for kw in pages_index.resolve_kwargs(e, "comment", note):
+                decisionlog.append_decision(DECISIONS, slug, **kw)
+    except ValueError as err:
+        st.session_state["note_error"] = f"Not saved: {err}."
+        return
+    st.session_state[note_key] = ""
 
 
 def _decide(items: list[tuple[str, dict]], choice: str, reason: str) -> None:
@@ -509,8 +560,9 @@ def workspace_screen() -> None:
                 f"<span>{escape(h['programme_name'])} · {escape(h['label'])}</span></a>" for h in hits)
                 or "<p class='wb-notrun'>No page matches.</p>")
         else:
-            st.html(page_checks.tree_html(page_checks.tree_nodes(rows), slug,
-                                          row["page_id"] if row else None))
+            with st.container(height=560, border=False):     # scrolls on its own: the page
+                st.html(page_checks.tree_html(page_checks.tree_nodes(rows), slug,  # stays short
+                                              row["page_id"] if row else None))
     with right:
         if row:
             page_detail(progs[slug], row)
@@ -520,6 +572,9 @@ def workspace_screen() -> None:
             st.subheader("Pick a page in the tree")
             st.caption("Every programme and page is in the tree on the left. Open a programme "
                        "to see its pages, or search.")
+    if row:                     # full content width (the user 2026-12-02: "the preview is too small")
+        st.subheader("The page")
+        page_preview(progs[slug], row)
 
 
 def programme_detail(prog: dict, rows: list[dict]) -> None:
@@ -623,22 +678,18 @@ def page_detail(prog: dict, row: dict) -> None:
             _set_page_switch(slug, row, False)
     for e in row["open_items"]:
         with st.container(key=f"wb-exc-pd-{e['id']}"):
-            st.html(f"<p class='wb-small'><b>Waits for you:</b> {escape(e.get('reason', ''))}</p>")
-            opts = pages_index.choices_for(e)
-            with st.popover("Decide", help="Your choice and reason are logged."):
-                reason = st.text_input("Your reason", key=f"pd-r-{e['id']}")
-                for col, (choice, label, tip) in zip(st.columns(len(opts)), opts):
-                    if col.button(label, key=f"pd-{choice}-{e['id']}", help=tip):
-                        _decide([(slug, e)], choice, reason)
+            text, act = st.columns([3, 2], vertical_alignment="center")
+            text.html(f"<p class='wb-small'><b>Waits for you:</b> {escape(e.get('reason', ''))}</p>")
+            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}")
     for kind in (f"rebuild-{pid}", f"recheck-{pid}"):
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
+    # Compact checks (the user 2026-12-02): one summary line; only failures open; all on a click.
     st.subheader("Checks on this page")
-    st.caption(f"{len(checks)} checks · {n['pass']} passed · {n['fail']} failed · "
-               f"{n['note']} score notes · {n['not_run']} not run")
-    for c in checks:
+    st.html(page_checks.summary_html(checks))
+    for c in [c for c in checks if c["status"] == "fail"]:
         title = f"{ICON[c['status']]} {c['label']}" + (f" · {c['checked']}" if c["checked"] else "")
-        with st.expander(title, expanded=c["status"] == "fail"):
+        with st.expander(title, expanded=True):
             parts = []
             if c["why"]:
                 parts.append(("Why", c["why"]))
@@ -649,10 +700,10 @@ def page_detail(prog: dict, row: dict) -> None:
             parts.append(("What happens next", c["next"]))
             st.html("<dl class='wb-check'>" + "".join(
                 f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in parts) + "</dl>")
+    with st.expander(f"All {len(checks)} checks"):
+        st.html(page_checks.rows_html(checks))
     if row["page_type"] == "overview":
         why_this_page(slug)
-    st.subheader("The page")
-    page_preview(prog, row)
 
 
 def page_preview(prog: dict, row: dict) -> None:
@@ -673,7 +724,7 @@ def page_preview(prog: dict, row: dict) -> None:
     def ours():
         if row["path"]:
             show_annotated(row["path"].read_text(encoding="utf-8"), "", slug,
-                           f"page:{slug}:{row['key']}", None)
+                           f"page:{slug}:{row['key']}", None, row["page_type"])
         else:
             st.info("Not built yet: no page to show.")
 
@@ -683,7 +734,7 @@ def page_preview(prog: dict, row: dict) -> None:
             return
         src = data.load_source(SOURCES, before["id"])
         show_annotated(src["html"], src["meta"].get("url", ""), slug, before["id"],
-                       src["meta"].get("hash"))
+                       src["meta"].get("hash"), row["page_type"])
     if view == "Our page":
         ours()
     elif view.startswith("Before"):
@@ -1219,14 +1270,15 @@ def preview_panel(prog: dict) -> None:
                        src["meta"].get("hash"))
 
 
-def show_annotated(html: str, url: str, slug: str, target_id: str, source_hash) -> None:
-    results = all_checks(html, slug)
+def show_annotated(html: str, url: str, slug: str, target_id: str, source_hash,
+                   page_type: str = "overview") -> None:
+    results = page_checks.preview_checks(all_checks(html, slug), page_type)
     st.caption("Checks on the page: green = pass, red = fail, yellow = warning, grey = not "
                "run (input missing). Hover a check in the dark bar for what it checks and "
                "this page's numbers; click it to jump to the first mark.")
     rules = load_rules()
     # annotate() strips every page script and on* attribute; only our own wb-script stays
-    st.iframe(annotate(html, url, results, rules), height=800)
+    st.iframe(annotate(html, url, results, rules), height=1100)
     with st.expander("What the checks mean", expanded=False):
         rows = []
         for r in results:
