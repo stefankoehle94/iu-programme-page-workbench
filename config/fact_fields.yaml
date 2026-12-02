@@ -37,7 +37,7 @@ rules:
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
   option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
                        contents, specialisations, modules_per_semester, learning_method,
-                       admission_legal_basis]
+                       admission_legal_basis, public_funding]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
   # of these phrases is rejected; the extractor must find a plain quote or leave it out.
   # Case-insensitive, whole words. "100 %" also matches "100%".
@@ -65,6 +65,11 @@ rules:
 institution_names: ["IU", "IUBH", "IU Internationale Hochschule", "IUBH Internationale Hochschule"]
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
+# An IU-wide page under one of these first path segments is about that study model; a fact
+# from it without a model gets that model (fact-auditor, 2026-12-02).
+model_url_segments:
+  fernstudium: Fernstudium
+  duales-studium: Duales Studium
 study_models:
   Fernstudium:               [Fernstudium]
   Fernstudium Vollzeit:      [Vollzeit, Fernstudium Vollzeit]

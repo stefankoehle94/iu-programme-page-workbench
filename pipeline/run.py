@@ -59,15 +59,22 @@ def cmd_fetch(args) -> int:
     return 1 if (manifest["failures"] or bad) else 0
 
 
-def _sources_for(slug: str) -> list[str]:
+def _sources_for(slug: str, selected: set[str] | None = None) -> list[str]:
     """This programme's own snapshots, all IU-wide ones and the independent pages for this
-    programme or for all programmes (ok snapshots only)."""
+    programme or for all programmes (ok snapshots only). With `selected` (the URLs this run's
+    discovery chose), an older independent snapshot no rule picks any more is left out;
+    hand-saved pages always count."""
     import json
     out = []
     for d in sorted(SOURCES_DIR.iterdir()):
         meta = d / "meta.json"
         if d.is_dir() and meta.exists() and not verify_snapshot(d):
             m = json.loads(meta.read_text(encoding="utf-8"))
+            if m.get("role") == "search":          # search result lists are never extracted
+                continue
+            if (m.get("role") == "independent" and selected is not None
+                    and m.get("fetch_method") != "hand-saved" and m.get("url") not in selected):
+                continue
             if (m.get("programme") == slug or m.get("role") == "iu_wide"
                     or (m.get("role") == "independent"
                         and m.get("for_programme") in (None, slug))):
@@ -76,6 +83,60 @@ def _sources_for(slug: str) -> list[str]:
 
 
 def cmd_facts(args) -> int:
+    """One programme (--programme) or all (--all). --fetch also takes fresh snapshots of the
+    IU pages first; independent sources are always found by config/source_rules.yaml."""
+    programmes = _load("programmes.yaml")["programmes"]
+    slugs = [p["slug"] for p in programmes] if args.all else [args.programme]
+    if not args.all and args.programme not in {p["slug"] for p in programmes}:
+        print(f"Unknown programme: {args.programme}")
+        return 2
+    if args.fetch:
+        sources_cfg, settings = _load("sources.yaml"), _load("settings.yaml").get("fetch", {})
+        m = fetch_all([p for p in programmes if p["slug"] in slugs],
+                      _load("iu_wide_pages.yaml").get("pages", []), sources_cfg, SOURCES_DIR,
+                      only=None if args.all else args.programme,
+                      user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
+                      pause_seconds=settings.get("pause_seconds", 1.0))
+        for f in m["failures"]:
+            print(f"FETCH FAILED {f['url']}: {f['reason']}")
+    worst = 0
+    for slug in slugs:
+        print(f"=== {slug}")
+        worst = max(worst, _facts_one(slug, args))
+    if args.all and not args.dry_run:
+        from pipeline.facts import render_summary
+        out = ROOT / "data" / "facts" / "summary.md"
+        out.write_text(render_summary(slugs, ROOT / "data" / "facts"), encoding="utf-8")
+        print(f"summary: {out}")
+    return worst
+
+
+def _discover_sources(slug: str) -> tuple[list[dict], set[str]]:
+    """Find, fetch and check the independent pages for one programme by rule; log why."""
+    from pipeline.decisions import DECISIONS_DIR, append_decision, latest, load_decisions
+    from pipeline.discover import discover, load_rules
+    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
+    settings = _load("settings.yaml").get("fetch", {})
+    res = discover(prog, load_rules(), _load("sources.yaml"), SOURCES_DIR,
+                   renderer=playwright_renderer(),
+                   pause_seconds=settings.get("pause_seconds", 1.0),
+                   backoff_seconds=settings.get("backoff_seconds", 2.0),
+                   user_agent=settings.get("user_agent", DEFAULT_USER_AGENT))
+    now = latest(load_decisions(DECISIONS_DIR, slug))
+    for d in res["decisions"]:
+        subject = f"source:{d['rule']}:{d['field']}"
+        prev, reason = now.get(subject), d["reason"] + "."
+        if prev and prev["action"] == d["action"] and prev["reason"] == reason:
+            continue
+        append_decision(DECISIONS_DIR, slug, step="research", subject=subject,
+                        action=d["action"], reason=reason,
+                        evidence={"rule": d["rule"], "fields": d["fields"],
+                                  "url": d.get("url")})
+        print(f"  source rule {d['rule']}: {d['action']} — {d['reason']}")
+    return res["decisions"], {p["url"] for p in res["pages"]}
+
+
+def _facts_one(slug: str, args) -> int:
     import json
 
     from pipeline.extract import Extractor
@@ -83,16 +144,13 @@ def cmd_facts(args) -> int:
                                 merge_with_previous, render_report, visible_text)
     from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
-    slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
-    if args.programme not in slugs:
-        print(f"Unknown programme: {args.programme}")
-        return 2
+    discovery, selected = ([], None) if args.dry_run else _discover_sources(slug)
     hand = import_hand_saved(_load("sources.yaml").get("hand_saved_pages") or [],
                              _load("sources.yaml"), SOURCES_DIR, ROOT)
     for w in hand["waiting"]:
         print(f"WAITING for hand-saved page: save {w['url']} as {w['file']} ({', '.join(w['fields'])})")
-    sources = _sources_for(args.programme)
-    print(f"{len(sources)} sources for {args.programme}")
+    sources = _sources_for(slug, selected)
+    print(f"{len(sources)} sources for {slug}")
     if args.dry_run:
         print("\n".join(sources))
         return 0
@@ -125,19 +183,26 @@ def cmd_facts(args) -> int:
         except Exception as e:  # noqa: BLE001 - report and continue with the other sources
             failed.append(sid)
             print(f"  {sid}: FAILED ({e})")
-    doc = build_fact_file(args.programme, raws, fields, SOURCES_DIR, _load("sources.yaml"))
+    doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
+                          selected=selected)
     doc["failed_sources"] = failed
-    out = ROOT / "data" / "facts" / f"{args.programme}.json"
+    doc["source_rules"] = discovery
+    doc["discovery_none"] = {}
+    for d in discovery:
+        if d["action"] == "none":
+            for key in d["fields"]:
+                doc["discovery_none"].setdefault(key, []).append(f"{d['rule']}: {d['reason']}")
+    out = ROOT / "data" / "facts" / f"{slug}.json"
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"),
                               SOURCES_DIR)
     # the pipeline decides every fact itself and logs why (docs/decision_log.md)
     from pipeline.decisions import DECISIONS_DIR
     from pipeline.fact_decide import auto_decide, log_new_decisions
-    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == args.programme)
+    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
     doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
                                  _load("settings.yaml").get("top_facts") or [])
-    logged = log_new_decisions(DECISIONS_DIR, args.programme, decisions)
+    logged = log_new_decisions(DECISIONS_DIR, slug, decisions)
     reasons = {d["subject"]: d for d in decisions}
     for f in doc["facts"]:                 # the report shows why, next to each fact
         if f["id"] in reasons:
@@ -146,8 +211,10 @@ def cmd_facts(args) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     from pipeline.decisions import load_decisions, open_exceptions
-    still_open = [e for e in open_exceptions(load_decisions(DECISIONS_DIR, args.programme))
+    still_open = [e for e in open_exceptions(load_decisions(DECISIONS_DIR, slug))
                   if e["step"] == "facts"]
+    doc["open_exceptions"] = len(still_open)
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     out.with_suffix(".report.md").write_text(render_report(doc, still_open), encoding="utf-8")
     status = {}
     for f in doc["facts"]:
@@ -238,7 +305,9 @@ def main(argv=None) -> int:
                    help="only the independent official pages in config/sources.yaml")
     f.set_defaults(func=cmd_fetch)
     x = sub.add_parser("facts", help="extract and gate facts for one programme")
-    x.add_argument("--programme", required=True)
+    x.add_argument("--programme", help="one programme slug")
+    x.add_argument("--all", action="store_true", help="every programme in config/programmes.yaml")
+    x.add_argument("--fetch", action="store_true", help="take fresh snapshots of the IU pages first")
     x.add_argument("--dry-run", action="store_true", help="only list the sources")
     x.set_defaults(func=cmd_facts)
     i = sub.add_parser("import-source", help="store an official page the user saved by hand")
@@ -270,6 +339,8 @@ def main(argv=None) -> int:
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)
     args = parser.parse_args(argv)
+    if args.command == "facts" and not (args.all or args.programme):
+        parser.error("facts needs --programme <slug> or --all")
     return args.func(args)
 
 

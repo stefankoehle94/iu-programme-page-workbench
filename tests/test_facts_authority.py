@@ -504,7 +504,9 @@ def test_log_writes_decisions_with_accept_evidence(sources_dir, fields, tmp_path
     lost = [d for d in on_disk if d["action"] == "reject"
             and d["reason"].startswith("Lost a conflict")]
     assert len(lost) == 1
-    gap_lines = [d for d in on_disk if d["action"] == "gap"]
+    # field-level gaps (subject "field:<key>"); per-model gaps ("field:<key>:<model>") are
+    # covered in tests/test_model_gaps.py
+    gap_lines = [d for d in on_disk if d["action"] == "gap" and d["subject"].count(":") == 1]
     assert sorted(d["subject"] for d in gap_lines) == sorted(
         f"field:{g['field']}" for g in doc["gaps"])
     assert all("authority" in d["evidence"] for d in gap_lines)

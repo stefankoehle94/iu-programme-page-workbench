@@ -166,3 +166,32 @@ def test_plant_404_page_is_not_retried(tmp_path):
     m, calls = _run(tmp_path, _flaky([404]), [{"url": IND, "programme": None}], retries=2)
     assert len(_page_calls(calls)) == 1
     assert "404" in m["failures"][0]["reason"] and not m["independent"][0]["id"]
+
+
+def _robots_network_errors(n):
+    """robots.txt raises a network error n times, then answers; the page always answers."""
+    state = {"robots": 0}
+
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            state["robots"] += 1
+            if state["robots"] <= n:
+                raise httpx.ConnectTimeout("timed out", request=request)
+            return httpx.Response(200, text="User-agent: *\nDisallow:\n")
+        return httpx.Response(200, text=HTML)
+    return handler
+
+
+def test_known_good_robots_network_error_is_retried(tmp_path):
+    """A one-off timeout on robots.txt (seen on kmk.org, 2026-12-02) must not lose the page."""
+    m, calls = _run(tmp_path, _robots_network_errors(1), [{"url": IND, "programme": None}],
+                    retries=2)
+    assert m["independent"][0]["id"] and not m["failures"]
+
+
+def test_plant_robots_network_error_every_time_fails_closed(tmp_path):
+    """PLANT: robots.txt never answers -> the page is NOT requested (fail closed)."""
+    m, calls = _run(tmp_path, _robots_network_errors(99), [{"url": IND, "programme": None}],
+                    retries=2)
+    assert not m["independent"][0]["id"] and "robots.txt" in m["failures"][0]["reason"]
+    assert not _page_calls(calls)

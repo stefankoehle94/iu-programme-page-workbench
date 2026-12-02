@@ -1,6 +1,6 @@
 # Fact report: soziale-arbeit
 
-45 accepted facts · 5 gaps · 0 unresolved conflicts · 103 rejected proposals
+45 accepted facts · 4 gaps · 0 unresolved conflicts · 100 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -8,10 +8,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 - **admission_abitur**: Zugangsberechtigung in Form eines Abiturs oder Fachabiturs  
   „Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
-- **admission_legal_basis**: erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
-  „erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
-- **admission_legal_basis**: werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
-  „werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
+- **admission_legal_basis**: Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
+  „Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
+- **admission_legal_basis**: Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
+  „Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung  
   „Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
@@ -29,11 +29,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **admission_ohne_abitur**: Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.  
   „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-01, an IU-wide page
 - **career_fields**: Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe  
-  „leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe“ — https://web.arbeitsagentur.de/berufenet/beruf/58775, 2026-12-02, an independent official source
-- **career_fields**: An Kindertagesstätten, Horten und Schulen übernehmen sie pädagogische Aufgaben  
+  „Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.“ — https://web.arbeitsagentur.de/berufenet/beruf/58775, 2026-12-02, an independent official source
+- **career_fields**: An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.  
   „An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.“ — https://web.arbeitsagentur.de/berufenet/beruf/58775, 2026-12-02, an independent official source
-- **career_fields**: In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln Hilfen  
-  „In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln die entsprechenden Hilfen.“ — https://web.arbeitsagentur.de/berufenet/beruf/58775, 2026-12-02, an independent official source
 - **contents**: Sozialpädagogik, Sozialrecht, Sozialwirtschaft, Psychologie, Ethik und Recht  
   „Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
@@ -80,6 +78,8 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Vollzeit): 399 € mtl.  
   „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
+  „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
 - **semester_abroad** (Fernstudium): Optional  
   „Auslandssemester Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **specialisations**: Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität  
@@ -99,14 +99,26 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Gaps (stay off the page)
 
-- **public_funding** (external): no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it
-- **accreditation** (external): waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it
+- **accreditation** (external): independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it
 - **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 
+## Gaps per study model
+
+- **price** (Duales Studium): no accepted fact for this study model
+- **price** (Duales myStudium): no accepted fact for this study model
+- **practice** (Fernstudium Vollzeit): no accepted fact for this study model
+- **practice** (Fernstudium Teilzeit I): no accepted fact for this study model
+- **practice** (Fernstudium Teilzeit II): no accepted fact for this study model
+- **practice** (Duales myStudium): no accepted fact for this study model
+- **semester_abroad** (Duales Studium): no accepted fact for this study model
+- **semester_abroad** (Duales myStudium): no accepted fact for this study model
+
 ## Open exceptions (wait for the user)
 
+- top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
+- top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
@@ -237,6 +249,3 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - accreditation: 'Akkreditierte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - funding: 'Studiengebühren werden vom Praxispartner übernommen' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - study_models: 'Fernstudium und Duales Studium (auch Präsenz genannt)' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Fernstudium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
-- accreditation: 'IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution
-- accreditation: 'Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution
-- accreditation: 'Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('auf zehn Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution

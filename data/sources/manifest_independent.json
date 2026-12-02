@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-02T02:11:27Z",
+  "run_at": "2026-12-02T02:18:26Z",
   "programmes": {},
   "iu_wide": [],
   "independent": [
@@ -14,6 +14,10 @@
     {
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
       "id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html"
+    },
+    {
+      "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+      "id": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
     }
   ],
   "failures": []

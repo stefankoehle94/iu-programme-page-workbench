@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from pipeline.facts import _match_norm, visible_text
+from pipeline.facts import _match_norm, model_page_model, visible_text
 
 STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
         "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
@@ -103,7 +103,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     authority_bad += external_claim_problems(field, fact.get("value", "")) if field else []
     marketing_bad = marketing_problems(fact.get("value", ""), fact.get("quote", ""))
     claim_bad = model_claim_problems(fact.get("value", ""), model, fact.get("quote", ""),
-                                     meta.get("model"))
+                                     meta.get("model") or model_page_model(meta))
     promo_bad = price_problems(field, fact.get("value", ""), fact.get("quote", ""),
                                fact.get("source_id"), sources_dir) if field else []
     if field and field["key"] == "price" and not model:
@@ -200,7 +200,7 @@ def _trim_blocked(f: dict, sources_dir: Path) -> list[str]:
     field = next((x for x in load_fields() if x["key"] == f.get("field")), None)
     meta = _meta(f.get("source_id"), sources_dir)
     return value_problems(field, f.get("quote", ""), f.get("quote", ""), f.get("model"),
-                          f.get("source_id"), sources_dir, meta.get("model"))
+                          f.get("source_id"), sources_dir, meta.get("model") or model_page_model(meta))
 
 
 def _user_fact(f: dict) -> bool:
@@ -347,7 +347,8 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         why = "conflict unresolved" if fld["key"] in conflicted else \
             _gap_reason(fld, [f for f in facts if f.get("status") in ACCEPTED],
                         doc.get("rejected", []), doc.get("independent_checked"),
-                        doc.get("waiting_for_hand_saved"), doc.get("independent_unfetched"))
+                        doc.get("waiting_for_hand_saved"), doc.get("independent_unfetched"),
+                        doc.get("discovery_none"))
         gaps.append({"field": fld["key"], "label": fld["label"], "question": fld["question"],
                      "authority": fld.get("authority", "iu"), "risk": fld.get("risk"),
                      "reason": why})
@@ -365,6 +366,15 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                 subject, "exception", f"Top fact missing: {fld['label']}. The page can't "
                 "answer its deciding question without it." + ask, exc_ev, "top_fact_gap")
     doc["gaps"] = gaps
+    # gaps per study model (high-risk, model-scoped fields): logged, never an exception
+    from pipeline.facts import model_gaps, offered_models
+    doc["model_gaps"] = model_gaps(facts, fields, offered_models(facts))
+    for g in doc["model_gaps"]:
+        subject = f"field:{g['field']}:{g['model']}"
+        decisions[subject] = _dec(subject, "gap", f"No accepted fact for {g['label']} in the "
+                                  f"study model {g['model']}; the page shows it as a gap for "
+                                  "that model, never a guess.",
+                                  {"field": g["field"], "model": g["model"], "why": g["reason"]})
     # only conflicts that are still open (settled-by-rank ones are decisions, not conflicts)
     doc["conflicts"] = [{**c, "fact_ids": [i for i in c["fact_ids"] if i in unresolved]}
                         for c in held_groups
@@ -403,8 +413,9 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
             if prev and prev["who"] == "user":
                 continue                          # the user's overrule stands
             if prev and prev["action"] == d["action"] and \
-                    prev["evidence"].get("value") == d["evidence"].get("value"):
-                continue
+                    prev["evidence"].get("value") == d["evidence"].get("value") and \
+                    (d["action"] != "gap" or prev["reason"] == d["reason"]):
+                continue                          # a gap whose reason changed is logged again
         append_decision(base_dir, slug, **d)
         n += 1
     for e in open_exceptions(old):

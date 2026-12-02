@@ -1,0 +1,36 @@
+# Source rules (2026-12-02): how independent official sources are FOUND for any programme in
+# config/programmes.yaml. No programme name or hand-picked per-programme URL belongs here.
+# Every found page is then fetched with the same safety rules as iu.de (allowlist in
+# config/sources.yaml, robots.txt, hash, date) and may prove only the fields its host is listed
+# for there. The only manual escape is hand_saved_pages in config/sources.yaml (empty by default).
+#
+# kind: search   = an official search page filled with the programme's name; exactly one result
+#                  must match `pick`, otherwise the fields stay gaps with the reason.
+# kind: topic    = fixed official pages that state general rules, the same for every programme.
+# kind: disabled = no reproducible source yet; the gap says why.
+rules:
+  - id: berufenet_study_subject
+    fields: [career_fields]         # next_degree: host not listed for it (sources.yaml)
+    kind: search
+    # BERUFENET public search, filtered to "Studienfach grundständig" (berufsgruppen=301)
+    search_url: "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter={name}&berufsgruppen=301&page=0"
+    render: true
+    result_link: "^/berufenet/beruf/\\d+$"
+    pick: title_equals_name         # title head before ',' or ' (' equals the name
+    page_suffix: "#perspektiven"          # tab with "Tätigkeitsfelder" and "weiterführende Studienfächer"
+  - id: kmk_hochschulzugang
+    fields: [admission_legal_basis]
+    kind: topic
+    urls: ["https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html"]
+  - id: bafoeg_was_wird_gefoerdert
+    fields: [public_funding]
+    kind: topic
+    urls: ["https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html"]
+  - id: hochschulkompass_institution
+    fields: [state_recognition]
+    kind: disabled
+    reason: "www.hochschulkompass.de answers 503 to robots; no verifiable search address"
+  - id: akkreditierungsrat_programme
+    fields: [accreditation]
+    kind: disabled
+    reason: "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"

@@ -42,25 +42,10 @@ independent_fields:
 # The pipeline never requests these hosts (their robots.txt blocks robots). Only a person saves
 # a page there; `python -m pipeline.run import-source` stores it as hand-saved (Stefan, 2026-12-02).
 hand_saved_only_hosts: [antrag.akkreditierungsrat.de]
-# Independent pages to snapshot (fetched with the same rules as iu.de: allowlist,
-# robots.txt, hash, date; HTTP 429/503 retried with backoff). programme: null = valid for every
-# programme. render: true = the page needs a browser (Playwright, pipeline/browser.py).
-# Checked 2026-12-02:
-#  - www.hochschulkompass.de answers 503 even after retries; robots.txt unreadable = skipped.
-#  - zfu.de/lehrgangssuche: needs a search in a browser; backs no field, so not fetched.
-#  - Thüringen science ministry: no public recognition notice found.
-independent_pages:
-  - url: https://web.arbeitsagentur.de/berufenet/beruf/58775     # Sozialarbeiter/in / Sozialpädagoge/-pädagogin
-    programme: soziale-arbeit
-    render: true
-  - url: https://www.wissenschaftsrat.de/SharedDocs/Pressemitteilungen/DE/PM_2021/PM_0421.html
-    programme: null                                              # IUBH/IU institutional reaccreditation 2021
-  - url: https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html
-    programme: null                                              # Hochschulzugang über berufliche Bildung
-# Pages only a person can save (open the url in a browser, "Save as… > Web page, HTML only",
-# store it under `file`). Until the file exists, its fields are gaps "waiting for hand-saved source".
-hand_saved_pages:
-  - url: https://antrag.akkreditierungsrat.de/   # TODO: the Soziale Arbeit B.A. entry; the user picks the exact page
-    programme: soziale-arbeit
-    file: data/hand_saved/akkreditierungsrat_soziale-arbeit.html
-    fields: [accreditation]
+# Independent pages are FOUND by rule for every programme: config/source_rules.yaml
+# (pipeline/discover.py). No hand-picked per-programme URLs (Stefan, 2026-12-02).
+independent_pages: []
+# Accreditation stays a gap for now (the user, 2026-12-02: "Leave it as a gap"). To fill it
+# later, add an entry: {url: <exact register page>, programme: <slug>, file: data/hand_saved/<name>.html,
+# fields: [accreditation]}.
+hand_saved_pages: []

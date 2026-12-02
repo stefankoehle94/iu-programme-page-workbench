@@ -1,0 +1,165 @@
+"""Rule-based discovery of independent official sources (Stefan, 2026-12-02: "rather than
+looking things up, write a system that is reproducible").
+
+config/source_rules.yaml says, per external field, how to FIND a source for any programme:
+a search page filled with the programme's name, fixed topic pages, or "disabled" with a reason.
+Every page is fetched through fetch_all, so the allowlist, robots.txt, hand-saved-only hosts,
+redirect checks, hash and date apply unchanged. Each rule gives one decision per programme
+(source found and why, or none and why). No programme name lives in code or rules.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from urllib.parse import quote, urljoin, urlsplit
+
+import yaml
+from bs4 import BeautifulSoup
+
+from pipeline.fetch import fetch_all, source_id
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES_PATH = ROOT / "config" / "source_rules.yaml"
+KINDS = ("search", "topic", "disabled")
+PICKS = ("title_equals_name",)
+
+
+def load_rules(path: Path | None = None) -> list[dict]:
+    rules = yaml.safe_load(Path(path or RULES_PATH).read_text(encoding="utf-8"))["rules"]
+    fields = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    external = {f["key"] for f in fields["fields"] if f.get("authority") == "external"}
+    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    listed = {h.lower(): set(v or []) for h, v in (sources.get("independent_fields") or {}).items()}
+    for r in rules:
+        problems = []
+        if not r.get("id"):
+            problems.append("rule without id")
+        if r.get("kind") not in KINDS:
+            problems.append(f"kind must be one of {KINDS}")
+        bad = [f for f in r.get("fields") or [] if f not in external]
+        if not r.get("fields") or bad:
+            problems.append(f"fields must be external fields (bad: {bad})")
+        if r.get("kind") == "search" and not ("{name}" in r.get("search_url", "")
+                                              and r.get("result_link") and r.get("pick")):
+            problems.append("search rule needs search_url with {name}, result_link and pick")
+        if r.get("kind") == "search" and r.get("pick") not in PICKS:
+            problems.append(f"pick must be one of {PICKS}")
+        if r.get("kind") == "topic" and not r.get("urls"):
+            problems.append("topic rule needs urls")
+        hosts = ([r.get("search_url", "")] if r.get("kind") == "search" else
+                 r.get("urls") or [] if r.get("kind") == "topic" else [])
+        for host in {urlsplit(u).netloc.lower() for u in hosts}:
+            unlisted = [f for f in r.get("fields") or [] if f not in listed.get(host, set())]
+            if unlisted:
+                problems.append(f"{host} is not listed for {unlisted} in config/sources.yaml "
+                                "independent_fields")
+        if problems:
+            raise ValueError(f"source rule {r.get('id')!r}: " + "; ".join(problems))
+    # programme-agnostic: no programme name or slug inside the rules
+    text = Path(path or RULES_PATH).read_text(encoding="utf-8").lower()
+    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    named = [t for p in progs["programmes"] for t in (p.get("slug"), p.get("name"))
+             if t and re.search(rf"(?<![\w-]){re.escape(t.lower())}(?![\w-])", text)]
+    if named:
+        raise ValueError(f"source rules name a programme: {named}; rules must work for any programme")
+    return rules
+
+
+def search_url_for(rule: dict, programme: dict) -> str:
+    return rule["search_url"].replace("{name}", quote(programme["name"]))
+
+
+def _title_key(text: str) -> str:
+    """'<Name>, <English name> (grundständig)' -> '<name>': the head before ',' or ' ('."""
+    return re.split(r",| \(", re.sub(r"\s+", " ", text or "").strip(), maxsplit=1)[0].strip().lower()
+
+
+def pick_result(rule: dict, programme: dict, html: str, base_url: str):
+    """(url, reason): the one result whose title head (before ',' or ' (') IS the programme
+    name, on the search page's own host; otherwise None and why."""
+    pattern = re.compile(rule["result_link"])
+    name = re.sub(r"\s+", " ", programme["name"]).strip().lower()
+    own_host = urlsplit(base_url).netloc.lower()
+    hits, other, seen = [], [], set()
+    for a in BeautifulSoup(html or "", "html.parser").find_all("a", href=True):
+        href = a["href"].split("#")[0]
+        path = re.sub(r"^https?://[^/]+", "", href)
+        if not pattern.search(path) or href in seen:
+            continue
+        seen.add(href)
+        title = a.get_text(" ", strip=True)
+        if rule.get("pick") == "title_equals_name" and _title_key(title) == name:
+            full = urljoin(base_url, href)
+            (hits if urlsplit(full).netloc.lower() == own_host else other).append((title, full))
+    if not hits and other:
+        return None, "the matching result is on another host than the search page (other host): " \
+            + "; ".join(u for _, u in other)
+    if not hits:
+        return None, f"no result on the search page starts with {programme['name']!r}"
+    if len(hits) > 1:
+        return None, "ambiguous: " + "; ".join(t for t, _ in hits)
+    title, url = hits[0]
+    return url + (rule.get("page_suffix") or ""), f"the one result whose title is the name: {title!r}"
+
+
+def discover(programme: dict, rules: list[dict], sources_cfg: dict, out_dir: Path, *,
+             renderer=None, transport=None, pause_seconds: float = 1.0,
+             backoff_seconds: float = 2.0, user_agent: str | None = None) -> dict:
+    """Find, fetch and check the independent pages for one programme."""
+    kw = {"transport": transport, "pause_seconds": pause_seconds, "renderer": renderer,
+          "backoff_seconds": backoff_seconds, "manifest_name": "manifest_discover.json"}
+    if user_agent:
+        kw["user_agent"] = user_agent
+    pages, decisions = [], []
+    slug = programme["slug"]
+    for rule in rules:
+        base = {"rule": rule["id"], "fields": rule["fields"]}
+        if rule["kind"] == "disabled":
+            decisions.append({**base, "action": "none", "reason": rule.get("reason", "disabled")})
+            continue
+        if rule["kind"] == "topic":
+            for url in rule["urls"]:
+                m = fetch_all([], [], sources_cfg, out_dir, independent=[
+                    {"url": url, "programme": None, "render": bool(rule.get("render")),
+                     "rule": rule["id"]}], **kw)
+                ok = m["independent"][0]["id"]
+                if ok:
+                    pages.append({"url": url, "programme": None,
+                                  "render": bool(rule.get("render")), "rule": rule["id"],
+                                  "term": None})
+                decisions.append({**base, "action": "source" if ok else "none", "url": url,
+                                  "reason": "topic page for every programme" if ok else
+                                  _failure(m, url)})
+            continue
+        search = search_url_for(rule, programme)
+        m = fetch_all([], [], sources_cfg, out_dir, independent=[
+            {"url": search, "programme": slug, "render": bool(rule.get("render")),
+             "role": "search", "rule": rule["id"]}], **kw)
+        sid = m["independent"][0]["id"]
+        if not sid:
+            decisions.append({**base, "action": "none", "url": search,
+                              "reason": "search page not fetched: " + _failure(m, search)})
+            continue
+        html = (Path(out_dir) / sid / "snapshot.html").read_text(encoding="utf-8")
+        url, why = pick_result(rule, programme, html, search)
+        if not url:
+            decisions.append({**base, "action": "none", "url": search, "reason": why})
+            continue
+        m = fetch_all([], [], sources_cfg, out_dir, independent=[
+            {"url": url, "programme": slug, "render": bool(rule.get("render")),
+             "rule": rule["id"], "term": programme["name"]}], **kw)
+        ok = m["independent"][0]["id"]
+        if ok:
+            pages.append({"url": url, "programme": slug, "render": bool(rule.get("render")),
+                          "rule": rule["id"], "term": programme["name"]})
+        decisions.append({**base, "action": "source" if ok else "none", "url": url,
+                          "reason": why if ok else "found but not fetched: " + _failure(m, url)})
+    per_field = [{**{k: v for k, v in d.items() if k != "fields"}, "field": f, "fields": [f]}
+                 for d in decisions for f in d["fields"]]
+    return {"pages": pages, "decisions": per_field}
+
+
+def _failure(manifest: dict, url: str) -> str:
+    for f in manifest.get("failures", []):
+        return f"{f['reason']} ({f['url']})"
+    return f"not fetched ({url})"
