@@ -13,6 +13,8 @@
 - Phase 7: clicking through the real page in a browser found a dark-mode bug on the thank-you page that no test could see.
 - Phase 7: a browser-enforced rule (Content-Security-Policy) found a leak my HTML filter missed (imagesrcset). For privacy, add a second guard the browser enforces.
 
+- Step 4 keywords: running on the real config and facts right after the tests passed found 3 bugs the fixture tests missed (missing topic, a question backed by the wrong fact, wrong field).
+
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.
@@ -27,6 +29,9 @@
 - Phase 4: the build was done before a real page could run: 1 usable fact, and the Claude Code CLI was too old for the configured model. Check the real inputs and the tools before planning a "Done when".
 - Phase 7: code and tests were written in parallel, so the tests never failed first. Start the test-engineer before the code, or mutate the code afterwards.
 - Phase 7: a privacy fix (strip all inline styles) broke the control page layout; only the browser recheck showed it. Re-open the page after every security fix.
+
+- Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
+- Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
 
 ## Change for the real run
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.
