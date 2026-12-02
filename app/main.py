@@ -484,8 +484,9 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
             is_version = bool(refresh_view.refreshed_versions([e]))
             st.markdown("**New version ready**" if is_version else
                         f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
-            st.write(e["reason"])
-            note = st.text_input("Your reason", key=f"exc_note_{e['id']}",
+            if spend_view.show_reason(e):     # the spend card says the cost itself, once
+                st.write(e["reason"])
+            note = st.text_input("Your reason (optional)", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
             if e.get("exception_kind") == "unresolved_conflict":
                 ids = e["evidence"].get("fact_ids", [])
@@ -502,7 +503,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
             elif e.get("exception_kind") == "top_fact_gap":
                 gap_card(slug, e, note, log)
             elif e.get("exception_kind") == "spend_approval":
-                spend_card(slug, e, "inbox")
+                spend_card(slug, e, "inbox", note)
             elif is_version:
                 version = (e.get("evidence") or {}).get("version", "")
                 st.caption(f"The daily source check found changes and built a new version "
@@ -614,7 +615,7 @@ def _save_proof(slug: str, e: dict, url: str, upload, note: str, hosts: list[str
                 "(click Run again when it ends).")
 
 
-def spend_card(slug: str, req: dict, where: str) -> None:
+def spend_card(slug: str, req: dict, where: str, note: str | None = None) -> None:
     """A paid search-volume request (written by the pipeline): estimate, caps, age, and one
     'Approve $X' button that calls pipeline.keywords.spend.approve. Then the keyword run can
     start here and spends exactly the approved amount."""
@@ -637,9 +638,30 @@ def spend_card(slug: str, req: dict, where: str) -> None:
     elif not c["within_cap"]:
         st.caption("The estimate is above what is left of the cap or above the per-run cap: "
                    "raise the cap in the keyword settings first.")
-    key = f"_approved_{req['id']}"
-    done = st.session_state.get(key, False)
-    if st.button(f"Approve {money(c['estimate_usd'])}", key=f"spend_{where}_{req['id']}",
+    if note is None:                      # step 4 has no inbox reason field of its own
+        note = st.text_input("Your reason (optional)", key=f"spend_note_{where}_{req['id']}",
+                             placeholder="Why you decide this (logged)")
+    key, nokey = f"_approved_{req['id']}", f"_declined_{req['id']}"
+    done = st.session_state.get(key, False) or st.session_state.get(nokey, False)
+    try:                                  # both buttons at full width, one row
+        row = st.container(horizontal=True)                   # Streamlit 1.46+
+        b1, b2 = row.empty(), row.empty()
+    except TypeError:                     # older Streamlit (requirements say >=1.40)
+        b1, b2, _ = st.columns([2, 1, 2])
+    if b2.button("Decline", key=f"spend_no_{where}_{req['id']}", disabled=done,
+                 help="No paid lookup: these keywords get no search volume, and the same set "
+                      "isn't asked again for 30 days."):
+        st.session_state[nokey] = True                  # one click = one answer
+        try:
+            spend_view.decline_request(req, DECISIONS, slug, spend_view.decline_api(),
+                                       reason=note)
+        except RuntimeError as err:
+            st.session_state[nokey] = False
+            st.error(str(err))
+        else:
+            st.success("Declined and logged. These keywords stay without search volume; "
+                       "you won't be asked about them again for 30 days.")
+    if b1.button(f"Approve {money(c['estimate_usd'])}", key=f"spend_{where}_{req['id']}",
                  type="primary",
                  disabled=done or c["expired"] or not c["valid"] or not c["within_cap"]):
         st.session_state[key] = True                    # one click = one approval

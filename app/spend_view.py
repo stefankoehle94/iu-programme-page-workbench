@@ -20,6 +20,30 @@ def spend_api():
     return getattr(spend, "approve", None)
 
 
+def decline_api():
+    """pipeline.keywords.spend.decline, or None while it isn't on main."""
+    try:
+        from pipeline.keywords import spend
+    except ImportError:
+        return None
+    return getattr(spend, "decline", None)
+
+
+ANSWERED = "This spend request was already answered."
+
+
+def _answered(err: Exception) -> bool:
+    """approve()/decline() refuse an id that was answered or replaced (ValueError)."""
+    m = str(err).lower()
+    return any(w in m for w in ("already answered", "already approved", "was replaced",
+                                "is replaced", "replaced by"))
+
+
+def show_reason(exc: dict) -> bool:
+    """The spend card says the cost itself; the pipeline's own sentence would repeat it."""
+    return exc.get("exception_kind") != "spend_approval"
+
+
 def money(v) -> str:
     """Dollars; under $1 with 4 decimals so a $0.0125 request is never shown as $0.01."""
     if not isinstance(v, (int, float)) or isinstance(v, bool):
@@ -96,7 +120,7 @@ def approve_request(req: dict, decisions_dir, slug: str, approve,
         from pipeline.decisions import load_decisions
         log = load_decisions(decisions_dir, slug)
     if already_handled(req, log):
-        raise RuntimeError("This spend request was already approved or closed.")
+        raise RuntimeError(ANSWERED)
     if approve is None:
         raise RuntimeError("Approving spend in the Workbench is not available yet "
                            "(pipeline/keywords/spend.py is not on main).")
@@ -104,9 +128,32 @@ def approve_request(req: dict, decisions_dir, slug: str, approve,
     try:
         approve(decisions_dir, slug, amount_usd=ev.get("estimate_usd"),
                 keywords=ev.get("keywords"), request_id=req["id"])
-    except ValueError as e:          # approve() refuses a repeated request_id (64e826a)
-        if "already approved" in str(e):
-            raise RuntimeError("This spend request was already approved.") from e
+    except ValueError as e:          # approve() refuses an answered or replaced request
+        if _answered(e):
+            raise RuntimeError(ANSWERED) from e
         raise RuntimeError(f"Approval not saved: {e}") from e
     except Exception as e:           # noqa: BLE001 - shown to the user, never a crash
         raise RuntimeError(f"Approval not saved: {e}") from e
+
+
+def decline_request(req: dict, decisions_dir, slug: str, decline, reason: str | None = None,
+                    log: list[dict] | None = None) -> None:
+    """The user declines the paid lookup (pipeline.keywords.spend.decline): those keywords get
+    no volume and the same set isn't asked again for 30 days. Reason optional."""
+    if log is None:
+        from pipeline.decisions import load_decisions
+        log = load_decisions(decisions_dir, slug)
+    if already_handled(req, log):
+        raise RuntimeError(ANSWERED)
+    if decline is None:
+        raise RuntimeError("Declining spend in the Workbench is not available yet "
+                           "(pipeline/keywords/spend.py has no decline() yet).")
+    try:
+        decline(decisions_dir, slug, request_id=req["id"],
+                reason=(reason or "").strip() or None)
+    except ValueError as e:
+        if _answered(e):
+            raise RuntimeError(ANSWERED) from e
+        raise RuntimeError(f"Decline not saved: {e}") from e
+    except Exception as e:           # noqa: BLE001 - shown to the user, never a crash
+        raise RuntimeError(f"Decline not saved: {e}") from e

@@ -178,7 +178,7 @@ def test_repeat_approval_from_approve_says_already_approved(tmp_path):
     """PLANT: approve() raises 'request X is already approved' -> plain words, no crash."""
     def approve(*a, **k):
         raise ValueError(f"request {k['request_id']} is already approved")
-    with pytest.raises(RuntimeError, match="already approved") as e:
+    with pytest.raises(RuntimeError, match="already answered") as e:   # covers decline too
         approve_request(REQ, tmp_path, "x", approve, log=[])
     assert "not saved" not in str(e.value)
 
@@ -212,3 +212,74 @@ def test_plant_same_cause_listed_once_on_the_version_card(tmp_path):
            "evidence": {"top_fact_gaps": ["x"]}}
     ok, reasons = version_ready(tmp_path, "x", "v1", [card, gap, rel], card)
     assert reasons == ["Still open: Top fact missing: X"]
+
+
+# ---- Decline (the user, 2026-12-02: "I cant decline this"; decline() from Keyword research) ----
+
+from app.spend_view import decline_request, show_reason  # noqa: E402
+
+
+def test_decline_calls_the_pipeline_with_the_request_id_and_reason(tmp_path):
+    seen = {}
+
+    def decline(decisions_dir, slug, request_id, reason=None):
+        seen.update(slug=slug, request_id=request_id, reason=reason)
+        return {}
+    decline_request(REQ, tmp_path, "x", decline, reason="too early", log=[])
+    assert seen == {"slug": "x", "request_id": REQ["id"], "reason": "too early"}
+
+
+def test_decline_reason_is_optional(tmp_path):
+    seen = {}
+    decline_request(REQ, tmp_path, "x", lambda d, s, request_id, reason=None:
+                    seen.update(reason=reason), reason="  ", log=[])
+    assert seen == {"reason": None}
+
+
+@pytest.mark.parametrize("msg", ["request d_req1 was already answered",
+                                 "request d_req1 was replaced by a newer request",
+                                 "request d_req1 is already approved"])
+def test_plant_answered_request_says_already_answered(tmp_path, msg):
+    def decline(*a, **k):
+        raise ValueError(msg)
+    with pytest.raises(RuntimeError, match="already answered"):
+        decline_request(REQ, tmp_path, "x", decline, log=[])
+
+
+def test_answered_request_is_refused_before_calling(tmp_path):
+    log = [{"id": "d_no", "action": "decline_spend", "overrules": REQ["id"]}]
+    with pytest.raises(RuntimeError, match="already answered"):
+        decline_request(REQ, tmp_path, "x", lambda *a, **k: 1 / 0, log=log)
+
+
+def test_decline_unavailable_says_so(tmp_path):
+    with pytest.raises(RuntimeError, match="not available"):
+        decline_request(REQ, tmp_path, "x", None, log=[])
+
+
+def test_other_decline_error_is_not_saved(tmp_path):
+    def decline(*a, **k):
+        raise ValueError("unknown request id")
+    with pytest.raises(RuntimeError, match="not saved"):
+        decline_request(REQ, tmp_path, "x", decline, log=[])
+
+
+def test_approve_says_already_answered_after_a_decline(tmp_path):
+    def approve(*a, **k):
+        raise ValueError("request d_req1 was already answered")
+    with pytest.raises(RuntimeError, match="already answered"):
+        approve_request(REQ, tmp_path, "x", approve, log=[])
+
+
+def test_plant_cost_is_said_once_on_the_spend_card():
+    """PLANT: the inbox printed the pipeline's cost sentence and the card's cost line."""
+    assert show_reason({"exception_kind": "spend_approval", "reason": "costs $0.0125"}) is False
+    assert show_reason({"exception_kind": "top_fact_gap", "reason": "x"}) is True
+
+
+def test_plant_unrelated_error_mentioning_already_is_not_answered(tmp_path):
+    """PLANT: a slug or id echoed in an error must not read as 'already answered'."""
+    def decline(*a, **k):
+        raise ValueError("no spend request d_req1 for slug 'already-done'")
+    with pytest.raises(RuntimeError, match="not saved"):
+        decline_request(REQ, tmp_path, "x", decline, log=[])
