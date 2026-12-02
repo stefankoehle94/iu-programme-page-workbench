@@ -1,19 +1,21 @@
 # Fact report: soziale-arbeit
 
-44 accepted facts · 5 gaps · 0 unresolved conflicts · 103 rejected proposals
+45 accepted facts · 5 gaps · 0 unresolved conflicts · 103 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
 ## Accepted facts
 
 - **admission_abitur**: Zugangsberechtigung in Form eines Abiturs oder Fachabiturs  
-  „Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-01, the programme's own IU page
+  „Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
+- **admission_legal_basis**: Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meister, Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
+  „erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_legal_basis**: werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
   „werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung  
-  „Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-01, the programme's own IU page
+  „Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
-  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: abgeschlossene mindestens zweijährige Berufsausbildung*  
   „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
 - **admission_ohne_abitur**: Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.  
@@ -33,27 +35,27 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **career_fields**: In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln Hilfen  
   „In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln die entsprechenden Hilfen.“ — https://web.arbeitsagentur.de/berufenet/beruf/58775, 2026-12-02, an independent official source
 - **contents**: Sozialpädagogik, Sozialrecht, Sozialwirtschaft, Psychologie, Ethik und Recht  
-  „Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
-  „die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-01, the programme's own IU page
+  „die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
 - **duration** (Duales Studium): 7 Semester  
-  „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **duration** (Duales myStudium): 7 Semester  
-  „Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Teilzeit I): 48 Monate  
-  „In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Teilzeit II): 72 Monate  
-  „Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Vollzeit): 36 Monate  
-  „Im Vollzeit-Bachelor studierst Du 36 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Im Vollzeit-Bachelor studierst Du 36 Monate“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **ects** (Duales Studium): 180 ECTS  
-  „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **ects** (Duales myStudium): 210 ECTS  
-  „Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS  
-  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **exam_format**: Prüfungen online oder an einem Prüfungszentrum, je nach Modul  
-  „Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **exam_format**: Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
   „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
 - **exam_format**: Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
@@ -61,39 +63,39 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **exam_format**: Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz  
   „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren (0€)  
-  „An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren  
   „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
 - **learning_method**: Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht  
   „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
 - **learning_method** (Duales Studium): Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online  
-  „Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **nc**: ohne NC  
-  „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **practice** (Duales Studium): 20 h/Woche bei Praxispartner-Unternehmen  
-  „Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit I): 344 € mtl.  
-  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit II): 259 € mtl.  
-  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Vollzeit): 399 € mtl.  
-  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **semester_abroad** (Fernstudium): Optional  
-  „Auslandssemester Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Auslandssemester Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **specialisations**: Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität  
-  „Dazu gehören unter anderem“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-01, the programme's own IU page
+  „Dazu gehören unter anderem“ — https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-02, the programme's own IU page
 - **specialisations**: In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen  
-  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **specialisations**: Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik  
-  „Während der letzten Semester wählst Du Deine Schwerpunkte aus vielfältigen Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Während der letzten Semester wählst Du Deine Schwerpunkte aus vielfältigen Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **study_models**: Duales Studium, Duales myStudium  
-  „Im Dualen Studium oder im Dualen myStudium“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Im Dualen Studium oder im Dualen myStudium“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **study_start** (Duales Studium): 2x im Jahr: 1. April, 1. Oktober  
-  „Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-01, the programme's own IU page
+  „Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **study_start** (Fernstudium): Ab heute, Comfort Start oder Wunschtermin  
-  „ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **trial_month** (Fernstudium): 1 Monat kostenlos testen  
-  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-01, the programme's own IU page
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 
 ## Gaps (stay off the page)
 
@@ -131,7 +133,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
-- admission_legal_basis: 'Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meister, Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.' (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html) — Same meaning as 'werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.'; kept that version (the user's, or the one closest to its quote).
 
 ## Rejected proposals (failed the gates)
 
@@ -143,12 +144,12 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - degree: 'B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — external claim: 'Staatlich anerkannte' in a 'degree' value is a claim about the outside world; it needs an independent official source
 - practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - state_recognition: 'IU ist staatlich anerkannt' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- accreditation: 'systemakkreditiert; Duales Studium als duales Präsenzstudium, Duales myStudium als duales Fernstudium akkreditiert' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'systemakkreditiert; Duales Studium als duales Präsenzstudium, Duales myStudium als duales Fernstudium akkreditiert' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - learning_method: 'Selbstständige Online-Theorie über myCampus, optionale Begleitveranstaltungen per Live-Videokonferenz' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - career_fields: 'Kindheitspädagogik, Handlungsfeld Schule, Soziale Arbeit mit Erwachsenen' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - degree: 'B.A. (Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in)' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — external claim: 'Staatlich anerkannte' in a 'degree' value is a claim about the outside world; it needs an independent official source
-- state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- accreditation: 'Akkreditiert, AR-Siegel, ZFU: 169216' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Akkreditiert, AR-Siegel, ZFU: 169216' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - practice: 'Praktikum von 100 Tagen für die staatliche Anerkennung' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — external claim: 'staatliche Anerkennung' in a 'practice' value is a claim about the outside world; it needs an independent official source
 - career_fields: 'Kinder- und Jugendhilfe, Gemeinwesenarbeit, Erwachsene in besonderen Lebenslagen, öffentlicher Dienst, Krankenhäuser, Schulen' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - study_models: 'Vollzeit, Teilzeit I, Teilzeit II (Fernstudium)' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not; claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not; claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not
@@ -180,10 +181,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'practice' is a programme fact; IU-wide pages may not back it
 - practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales myStudium', but the quote does not; scope: 'practice' is a programme fact; IU-wide pages may not back it
 - funding: 'Studiengebühren übernimmt der Praxispartner (0€)' (src_iu-de_duales-studium_studienmodell) — number(s) in value not in quote: 0
-- accreditation: 'Duales Präsenzstudium / Duales Fernstudium' (src_iu-de_duales-studium_studienmodell) — scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Duales Präsenzstudium / Duales Fernstudium' (src_iu-de_duales-studium_studienmodell) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - public_funding: 'Mediendesign/Architektur: BAföG-förderfähig erst nach bestandener Eingangsprüfung' (src_iu-de_duales-studium_zulassung) — scope: 'public_funding' is a programme fact; IU-wide pages may not back it; authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- state_recognition: 'Alle Studienprogramme staatlich anerkannt' (src_iu-de_fernstudium_faq) — authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- accreditation: 'Alle Studienprogramme akkreditiert' (src_iu-de_fernstudium_faq) — scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- state_recognition: 'Alle Studienprogramme staatlich anerkannt' (src_iu-de_fernstudium_faq) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Alle Studienprogramme akkreditiert' (src_iu-de_fernstudium_faq) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - duration: '36 Monate Regelstudienzeit (Bachelor)' (src_iu-de_fernstudium_faq) — claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not; scope: 'duration' is a programme fact; IU-wide pages may not back it
 - duration: '48 oder 72 Monate (Bachelor)' (src_iu-de_fernstudium_faq) — scope: 'duration' is a programme fact; IU-wide pages may not back it
 - exam_format: 'Online-Klausuren oder Präsenzklausuren an Prüfungszentren' (src_iu-de_fernstudium_faq) — marketing: the quote contains the marketing phrase '100%'
@@ -211,7 +212,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - duration: '48 Monate (Bachelor)' (src_iu-de_hochschule_faq) — scope: 'duration' is a programme fact; IU-wide pages may not back it
 - duration: '72 Monate (Bachelor)' (src_iu-de_hochschule_faq) — scope: 'duration' is a programme fact; IU-wide pages may not back it
 - funding: 'Studiengebühren werden im dualen Studium in der Regel vom Praxisunternehmen übernommen' (src_iu-de_hochschule_faq) — claim: the fact names the study model 'Duales Studium', but the quote does not
-- state_recognition: 'staatlich anerkannter und akkreditierter Bachelor- oder Masterabschluss' (src_iu-de_hochschule_faq) — authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- state_recognition: 'staatlich anerkannter und akkreditierter Bachelor- oder Masterabschluss' (src_iu-de_hochschule_faq) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - accreditation: 'Die IU wurde 2021 für 5 Jahre reakkreditiert' (src_iu-de_hochschule_faq) — scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - ects: '30 ECTS pro Semester im Vollzeitstudium' (src_iu-de_hochschule_faq) — scope: 'ects' is a programme fact; IU-wide pages may not back it
 - study_models: 'Fernstudium und duales Studium' (src_iu-de_hochschule_faq) — marketing: the quote contains the marketing phrase '100%'; claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
@@ -231,10 +232,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - admission_ohne_abitur: 'Abgeschlossene mind. 2-jährige Berufsausbildung und mind. 3 Jahre Berufserfahrung (Vollzeit); Eingangsprüfung oder Probestudium' (src_iu-de_zulassung_studieren-ohne-abitur) — number(s) in value not in quote: 2, 3
 - admission_ohne_abitur: 'Aufstiegsfortbildung (mindestens DQR 6) gilt als Hochschulzugangsberechtigung' (src_iu-de_zulassung_studieren-ohne-abitur) — number(s) in value not in quote: 6; external claim: 'gilt als' states the general legal rule; that belongs in 'admission_legal_basis' and needs an independent official source
 - admission_legal_basis: 'Handwerksmeister ersetzt die Hochschulreife; gleiche Regeln wie mit Abitur' (src_iu-de_zulassung_studieren-ohne-abitur) — authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- state_recognition: 'Staatlich anerkannte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- accreditation: 'Akkreditierte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- state_recognition: 'Staatlich anerkannte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Akkreditierte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - funding: 'Studiengebühren werden vom Praxispartner übernommen' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - study_models: 'Fernstudium und Duales Studium (auch Präsenz genannt)' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Fernstudium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
-- accreditation: 'IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired
-- accreditation: 'Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired
-- accreditation: 'Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021
+- accreditation: 'IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution
+- accreditation: 'Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution
+- accreditation: 'Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution

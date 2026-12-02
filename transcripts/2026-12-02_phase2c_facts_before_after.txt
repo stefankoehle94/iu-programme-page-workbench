@@ -1,0 +1,79 @@
+accepted before: 37  after: 45
+per field before/after:
+  admission_abitur           1 ->   1
+  admission_legal_basis      0 ->   2
+  admission_ohne_abitur      8 ->   8
+  career_fields              0 ->   3
+  contents                   0 ->   1
+  degree                     1 ->   1
+  duration                   5 ->   5
+  ects                       3 ->   3
+  exam_format                3 ->   4
+  funding                    2 ->   2
+  learning_method            1 ->   2
+  nc                         1 ->   1
+  practice                   1 ->   1
+  price                      3 ->   3
+  semester_abroad            1 ->   1
+  specialisations            3 ->   3
+  study_models               1 ->   1
+  study_start                2 ->   2
+  trial_month                1 ->   1
+
+LOST (12):
+- admission_abitur [None] 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_faq)
+    why: rejected
+- admission_ohne_abitur [None] 'auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen' (src_iu-de_hochschule_faq)
+    why: not proposed again this run
+- admission_ohne_abitur [None] 'Meistertitel ersetzt Hochschulreife' (src_iu-de_zulassung_studieren-ohne-abitur)
+    why: not proposed again this run
+- admission_ohne_abitur [None] 'Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast' (src_iu-de_zulassung_studieren-ohne-abitur)
+    why: not proposed again this run
+- exam_format [None] 'ob Du Deine Klausuren 24/7 online oder lieber klassisch vor Ort an einem unserer über 45 Prüfungszentren ablegst.' (src_iu-de_fernstudium_lerntools-und-pruefungen)
+    why: not proposed again this run
+- exam_format [None] 'Online-Klausur mit Proctor (Videoaufsicht)' (src_iu-de_fernstudium_lerntools-und-pruefungen)
+    why: not proposed again this run
+- funding [Duales Studium] 'Praxispartner übernimmt die Studiengebühren (0€)' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- learning_method [Duales Studium] 'Lehrveranstaltungen am Campus an zwei Tagen pro Woche, vereinzelt online' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- practice [Duales Studium] '20 h/Woche bei Praxispartner' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- semester_abroad [Fernstudium] 'Optional möglich' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- study_models [None] 'Duales Studium und Duales myStudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- study_start [Fernstudium] 'Ab heute, oder zum Wunschtermin' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+
+NEW (20):
+- admission_abitur [None] 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs' (src_iu-de_bachelor_soziale-arbeit)
+- admission_legal_basis [None] 'Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meister, Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.' (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html)
+- admission_legal_basis [None] 'werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.' (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html)
+- admission_ohne_abitur [None] 'abgeschlossene mindestens zweijährige Berufsausbildung*' (src_iu-de_duales-studium_zulassung)
+- admission_ohne_abitur [None] 'haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen' (src_iu-de_hochschule_faq)
+- admission_ohne_abitur [None] 'Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.' (src_iu-de_duales-studium_zulassung)
+- career_fields [None] 'An Kindertagesstätten, Horten und Schulen übernehmen sie pädagogische Aufgaben' (src_web-arbeitsagentur-de_berufenet_beruf_58775)
+- career_fields [None] 'Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe' (src_web-arbeitsagentur-de_berufenet_beruf_58775)
+- career_fields [None] 'In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln Hilfen' (src_web-arbeitsagentur-de_berufenet_beruf_58775)
+- contents [None] 'Sozialpädagogik, Sozialrecht, Sozialwirtschaft, Psychologie, Ethik und Recht' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- exam_format [None] 'Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum' (src_iu-de_duales-studium_faq)
+- exam_format [None] 'Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz' (src_iu-de_fernstudium_lerntools-und-pruefungen)
+- exam_format [None] 'Prüfungen online oder an einem Prüfungszentrum, je nach Modul' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- funding [Duales Studium] 'Praxispartner übernimmt Studiengebühren (0€)' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- learning_method [Duales Studium] 'Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- learning_method [None] 'Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht' (src_iu-de_fernstudium_faq)
+- practice [Duales Studium] '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- semester_abroad [Fernstudium] 'Optional' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- study_models [None] 'Duales Studium, Duales myStudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- study_start [Fernstudium] 'Ab heute, Comfort Start oder Wunschtermin' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+
+GAPS before: ['accreditation', 'career_fields', 'contents', 'modules_per_semester', 'next_degree', 'public_funding', 'state_recognition']
+GAPS after:
+- public_funding: only IU's own pages say this; it needs an independent official source, and none was found
+- state_recognition: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; only IU's own pages say it
+- accreditation: waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again
+- next_degree: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
+- modules_per_semester: proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
+
+independent sources used: ['src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html', 'src_web-arbeitsagentur-de_berufenet_beruf_58775']
