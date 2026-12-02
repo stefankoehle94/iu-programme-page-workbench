@@ -296,3 +296,35 @@ def test_plant_log_line_that_is_not_an_object_counts_as_broken(root):
     s = programme_summary(PROGS[1], root)
     assert s["log_broken"] and s["state"] == "waits for you"
     activity(PROGS, root)
+
+
+def test_pattern_carries_its_proof(root):
+    """Control 2026-12-02: each pattern opens its proof: which pages, which check, examples, why."""
+    km = {p["name"]: p for p in diagnosis_patterns(root)}["keyword_minimum"]
+    assert km["check"] == "keyword_minimum"
+    assert {(x["programme"], x["page"]) for x in km["proof"]} == {("a", ""), ("a", "study_model/fs"), ("b", "")}
+    ex = next(x for x in km["proof"] if x["page"] == "study_model/fs")
+    assert ex["rounds"] == [1, 3] and ex["still_failing"] is True and ex["cause"] == "keyword_minimum cause"
+    assert "3 or more pages" in km["why"]
+
+
+def test_pages_html_links_each_page_and_escapes():
+    from app.overview import pages_html
+    html = pages_html([{"page_id": "p<1>", "programme": "a", "programme_name": "A&B", "label": "L",
+                        "page_type": "study_model", "status": "held back", "score": 70.0,
+                        "open_items": [{"reason": "x"}], "log_broken": False}])
+    assert "?screen=workspace&amp;page=a&amp;pid=p%3C1%3E" in html and "A&amp;B" in html
+    assert "study model" in html and "held back" in html and ">1<" in html
+
+
+def test_plant_pages_html_broken_log_never_shows_zero_items():
+    from app.overview import pages_html
+    html = pages_html([{"page_id": "x", "programme": "a", "programme_name": "A", "label": "L",
+                        "page_type": "overview", "status": "released", "score": 80.0,
+                        "open_items": [], "log_broken": True}])
+    assert "log can't be read" in html and ">—<" not in html
+
+
+def test_pages_html_empty_says_so():
+    from app.overview import pages_html
+    assert "No page matches" in pages_html([])

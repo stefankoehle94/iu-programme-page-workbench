@@ -127,6 +127,20 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-pchip{border:2px solid var(--wb-gray-200);border-radius:9999px;padding:4px 12px;
   font:13px/1.4 var(--wb-font);color:var(--wb-text);text-decoration:none}
 .wb-pchip:hover,.wb-pchip-on{border-color:var(--wb-text)}.wb-pchip-on{font-weight:700}
+.wb-small{margin:0;font:14px/1.4 var(--wb-font);color:var(--wb-text)}
+[class*=st-key-wb-exc-ov]{padding:10px 14px}
+.wb-tree{display:flex;flex-direction:column;gap:2px;font:14px/1.35 var(--wb-font)}
+.wb-tprog,.wb-tnode{display:block;padding:4px 8px;border-radius:6px;color:var(--wb-text);
+  text-decoration:none;overflow-wrap:anywhere}
+.wb-tprog span,.wb-tnode span{display:block}
+.wb-tprog{font-weight:700;margin-top:6px}
+.wb-tnode-on{background:var(--wb-accent-light);font-weight:700}
+.wb-tprog:hover,.wb-tnode:hover{background:var(--wb-gray-50)}
+.wb-tprog span:last-child,.wb-tnode span:last-child{font-size:12px;font-weight:400;white-space:nowrap}
+.wb-t-bad{color:var(--wb-error);font-weight:700}.wb-t-ok{color:var(--wb-muted)}.wb-t-nb{color:var(--wb-muted)}
+.wb-tadd{display:block;padding:3px 8px;font-size:13px;color:var(--wb-muted);text-decoration:none}
+.wb-check{margin:0;font:14px/1.45 var(--wb-font);color:var(--wb-text)}
+.wb-check dt{font-weight:700;margin-top:6px}.wb-check dd{margin:0}
 .wb-row-why{font:13px/1.45 var(--wb-font);color:var(--wb-muted)}
 """
 
@@ -138,7 +152,10 @@ def resolve_nav(qp: dict, screens, steps) -> dict:
     screen = qp.get("screen") if qp.get("screen") in screens else (
         "workspace" if qp.get("page") and "workspace" in screens else "pages")
     step = qp.get("step") if qp.get("step") in steps else None
-    return {"screen": screen, "page": qp.get("page") or None, "open_step": step}
+    return {"screen": screen, "page": qp.get("page") or None, "open_step": step,
+            "pid": qp.get("pid") or None, "key": None if qp.get("pid") else (qp.get("key") or None),
+            "ask": qp.get("ask") if qp.get("ask") in ("new", "improve") else None,
+            "programme": qp.get("programme") or None, "parent": qp.get("parent") or None}
 
 
 def nav_html(screens: dict[str, str], current: str, slug: str | None,

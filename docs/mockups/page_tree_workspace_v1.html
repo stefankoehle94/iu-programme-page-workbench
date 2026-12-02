@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page workspace · tree + checks (Part 1 step 5)</title>
+<style>
+  :root{--ink:#1d1d1f;--accent:#00f9ff;--accent-l:#d2fafb;--g50:#f3f3f5;--g100:#e7e7ea;--g300:#cacacf;
+        --g500:#a5a5ab;--g700:#75757b;--ok:#1c9b1a;--ok-l:#edf8ed;--err:#ff4757;--err-l:#fff0f2;--warn-l:#fff8e1}
+  *{box-sizing:border-box} body{margin:0;font-family:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif;color:var(--ink)}
+  .note{border-left:4px solid var(--accent);background:var(--accent-l);padding:10px 14px;border-radius:8px;font-size:13px;margin:16px 24px}
+  .screen{display:flex;min-height:860px;border-top:1px solid var(--g100)}
+  .side{width:190px;background:var(--g50);padding:20px 14px;flex:none;font-size:15px}
+  .side a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+  .side a.on{background:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+  .tree{width:300px;flex:none;border-right:1px solid var(--g100);padding:18px 12px;font-size:14px}
+  .tree .label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 10px}
+  .search{border:1px solid var(--g300);border-radius:8px;padding:6px 10px;color:var(--g500);margin-bottom:10px}
+  .node{display:flex;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+  .node.on{background:var(--accent-l);font-weight:700}
+  .node .st{font-size:11px;white-space:nowrap}
+  .l1{padding-left:8px}.l2{padding-left:24px}.l3{padding-left:42px}
+  .add{display:block;padding:4px 8px;color:var(--g700);font-size:13px;text-decoration:none}
+  .st.bad{color:var(--err);font-weight:700}.st.ok{color:var(--ok)}.st.nb{color:var(--g700)}
+  main{flex:1;padding:22px 30px;min-width:0}
+  .crumb{font-size:13px;color:var(--g700)}
+  h1{font-size:26px;margin:4px 0} .muted{color:var(--g700);font-size:14px}
+  .act{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:700;margin:6px 6px 0 0;background:#fff;position:relative}
+  .act.primary{background:var(--accent)}
+  .tip{display:block;font-size:11px;color:var(--g700);margin:2px 0 0 4px}
+  .btns{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 18px}
+  .btns div{display:flex;flex-direction:column}
+  h2{font-size:18px;margin:22px 0 8px}
+  .checks{border:1px solid var(--g100);border-radius:12px;overflow:hidden}
+  .row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:10px 14px;border-top:1px solid var(--g100);font-size:14px;align-items:start}
+  .row:first-child{border-top:0}
+  .ic{font-weight:700}.ic.ok{color:var(--ok)}.ic.bad{color:var(--err)}.ic.nr{color:var(--g500)}.ic.note{color:#b58900}
+  .row small{display:block;color:var(--g700);font-size:12px}
+  .row.open{background:var(--err-l)}
+  .detail{grid-column:2/4;font-size:13px;background:#fff;border-radius:8px;padding:10px 12px;margin-top:6px}
+  .detail dt{font-weight:700;margin-top:6px}.detail dd{margin:0 0 0 0;color:var(--ink)}
+  .sum{font-size:13px;color:var(--g700);margin:0 0 8px}
+  .q{border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;margin:10px 0}
+  .preview{border:2px solid var(--g100);border-radius:14px;height:150px;display:flex;align-items:center;justify-content:center;color:var(--g500)}
+  .ddown{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-weight:700;font-size:13px}
+  .agg{background:var(--g50);border-radius:12px;padding:12px 16px;font-size:14px}
+</style></head><body>
+<div class="note">Mock for Part 1 step 5 (layout A+C, approved). Data: Psychologie · Fernstudium, build report of 2026-12-02, kept round 3. Lighthouse reads “not run” because no result exists for this page yet. One question is in the dashed box.</div>
+<section class="screen">
+  <aside class="side"><a href="#">Overview</a><a class="on" href="#">Page workspace</a><a href="#">How it works</a><a href="#">Rules &amp; knowledge</a><a href="#">System</a></aside>
+  <nav class="tree">
+    <p class="label">Pages</p>
+    <div class="search">Search pages…</div>
+    <a class="node l1" href="#"><span>▾ Psychologie</span><span class="st bad">1 of 10 blocked</span></a>
+    <a class="node l2" href="#"><span>Overview</span><span class="st ok">released</span></a>
+    <a class="node l2 on" href="#"><span>▾ Fernstudium</span><span class="st bad">held back</span></a>
+    <a class="node l3" href="#"><span>180 ECTS</span><span class="st ok">released</span></a>
+    <a class="node l3" href="#"><span>Kinder- und Jugendpsych.</span><span class="st ok">released</span></a>
+    <a class="node l3" href="#"><span>… 6 more</span><span class="st ok"></span></a>
+    <a class="add l3" href="#">+ Add sub-page under Fernstudium</a>
+    <a class="add l2" href="#">+ Add page under Psychologie</a>
+    <a class="node l1" href="#"><span>▸ Soziale Arbeit</span><span class="st bad">4 of 5 blocked</span></a>
+    <a class="node l1" href="#"><span>▸ Betriebswirtschaftslehre</span><span class="st bad">1 of 1 blocked</span></a>
+    <a class="node l1" href="#"><span>▸ Gesundheitsmanagement</span><span class="st ok">all released</span></a>
+    <a class="node l1" href="#"><span>▸ Wirtschaftspsychologie</span><span class="st bad">1 of 1 blocked</span></a>
+    <a class="add l1" href="#">+ Add programme</a>
+    <p class="muted" style="font-size:12px;margin-top:14px">Folded by default: only open the branch you're in. The “+ Add …” links open the request chat with the parent filled in.</p>
+  </nav>
+  <main>
+    <div class="crumb">Psychologie › Fernstudium</div>
+    <h1>Fernstudium</h1>
+    <p class="muted">Study model · held back · score 84.9 (target 80) · built today 17:59 by the agents, 3 rounds · 2 checks failing, 1 not run</p>
+    <div class="btns">
+      <div><span class="act primary">Rebuild this page</span><span class="tip">Writer + reviser run again on this page only.</span></div>
+      <div><span class="act">Re-run checks on this page</span><span class="tip">Checks again, no new text.</span></div>
+      <div><span class="act">Accept as is</span><span class="tip">Releases it despite the failing checks; your reason is logged.</span></div>
+      <div><span class="act">Improve with the agent</span><span class="tip">Opens the request chat about this page.</span></div>
+    </div>
+
+    <h2>Checks on this page</h2>
+    <p class="sum">19 checks · 15 passed · 2 failed · 2 not run · open a row for the details</p>
+    <div class="checks">
+      <div class="row open"><span class="ic bad">✕</span><div><b>Keyword minimum</b><small>this page's 12 keywords in the visible text</small>
+        <dl class="detail">
+          <dt>Why it failed</dt><dd>66.7 % of the page's keywords appear; the minimum is 75 %.</dd>
+          <dt>Evidence</dt><dd>Missing: 4 keywords, listed with the place each should appear.</dd>
+          <dt>Auto-fix history</dt><dd>Round 1 writer: 66.7 % · Round 2 reviser: 66.7 % · Round 3 reviser: 66.7 % → stopped after 3 rounds.</dd>
+          <dt>What happens next</dt><dd>The page stays held back. It waits for you: Accept as is, or Improve with the agent.</dd>
+        </dl></div><span class="muted">blocks release</span></div>
+      <div class="row"><span class="ic note">!</span><div><b>Keyword fit</b><small>10 must-appear keywords at their places · score note</small></div><span class="muted">lowers the score</span></div>
+      <div class="row"><span class="ic note">!</span><div><b>Readability 54.2</b><small>our sentences, target 60 · score note</small></div><span class="muted">lowers the score</span></div>
+      <div class="row"><span class="ic nr">○</span><div><b>Outside-world framing</b><small>not run: no sentence cites an outside-world fact</small></div><span class="muted">not run</span></div>
+      <div class="row"><span class="ic nr">○</span><div><b>Lighthouse (mobile + desktop)</b><small>not run: no Lighthouse result for this page yet</small></div><span class="muted">not run</span></div>
+      <div class="row"><span class="ic ok">✓</span><div><b>Claims cited</b><small>21 sentences, 20 with a fact</small></div><span class="muted">passed</span></div>
+      <div class="row"><span class="ic ok">✓</span><div><b>Price label</b><small>price sentences · fixed in round 3 (was missing “regulär” in round 2)</small></div><span class="muted">passed</span></div>
+      <div class="row"><span class="ic ok">✓</span><div><b>Numbers in facts</b><small>21 sentences + title/meta + 6 fact-box values</small></div><span class="muted">passed</span></div>
+      <div class="row"><span class="ic ok">✓</span><div><b>… 12 more passed</b><small>Du, one next step, no pressure, glossary, facts allowed, top facts, placement, headings, links…</small></div><span class="muted">passed</span></div>
+    </div>
+    <div class="q"><b>Question · order of the rows.</b> Failed first, then not run, then passed (shown). The other choice is the build order. Failed-first puts what needs you at the top.</div>
+
+    <h2>The page</h2>
+    <p class="muted"><span class="ddown">Our page ▾</span> &nbsp;the dropdown stays here only (Our page · Before on iu.de · Side by side)</p>
+    <div class="preview">page preview with the check marks (as today)</div>
+
+    <h2 style="margin-top:30px">When a programme is selected in the tree</h2>
+    <div class="agg"><b>Psychologie</b> · 1 of 10 pages blocked · 9 released · last run today 17:56–18:17<br>
+      <span class="muted">Only this sum; the checks are on each page. The blocked page is listed with a link: Fernstudium (keyword minimum).</span></div>
+  </main>
+</section></body></html>

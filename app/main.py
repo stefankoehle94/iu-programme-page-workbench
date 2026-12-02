@@ -10,18 +10,24 @@ from datetime import date
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+import os  # noqa: E402
+
+CODE = Path(__file__).resolve().parent.parent
+if str(CODE) not in sys.path:
+    sys.path.insert(0, str(CODE))
+# Data + config folder. Tests point it at a copy with a made-up programme (Part 1 step 3:
+# every screen renders for any programme); the app itself always uses the project folder.
+ROOT = Path(os.environ.get("WORKBENCH_ROOT") or CODE).resolve()
 
 from html import escape  # noqa: E402
+from urllib.parse import quote  # noqa: E402
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, monitor, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, monitor, page_checks, pages_index, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -111,8 +117,9 @@ def review_form(target_type: str, target_id: str, key: str, source_hash: str | N
 # ---------- screen 1: pages ----------
 
 def overview_screen() -> None:
-    """Overview across all programmes (v3, approved 2026-12-02): what the agents did, what waits
-    for the user, patterns, budget, activity. Replaces the Pages list."""
+    """Overview (Part 1 step 4, approved by the user via Control 2026-12-02): a pages table with
+    filters (only what's relevant by default), counts, budget, what waits for the user (decided in
+    place), patterns with their proof, activity. No programme is pre-listed."""
     progs = programmes()
     summaries = []
     for p in progs:
@@ -120,52 +127,164 @@ def overview_screen() -> None:
             summaries.append(overview.programme_summary(p, ROOT))
         except (OSError, ValueError, TypeError, KeyError) as err:  # one broken programme never hides the rest
             st.warning(f"{p.get('name', p.get('slug'))}: could not be read ({err}).")
+    readable = [p for p in progs if p["slug"] in {s["slug"] for s in summaries}]
     t = overview.totals(summaries)
     last = max((s["last_run"] for s in summaries if s["last_run"]), default=None)
-    st.html("<p class='wb-eyebrow'>Overview · all programmes</p>")
-    st.title("All programmes")
+    st.html("<p class='wb-eyebrow'>Overview</p>")
+    st.title("Pages")
     st.caption(f"Agents: last activity {exception_view.when(last) if last else 'none yet'} · "
                f"{t['programmes']} programmes · {t['built']} pages built")
     budget = overview.budget(ROOT)
     st.html(overview.kpis_html(t, budget))
-
-    with st.container(key="wb-ask"):
-        st.markdown("**Add or improve a page**")
-        st.caption("Pick a programme to improve, or add a new one. The agents build and check "
-                   "the pages; you only answer what they can't decide.")
-        st.html(" · ".join(f"<a href='?screen=workspace&amp;page={escape(s['slug'])}' "
-                           f"target='_self'>Improve: {escape(s['name'])}</a>"
-                           for s in summaries))
-        with st.expander("+ New programme"):
-            new_page_form()
+    request_chat_panel(readable)
 
     left, right = st.columns([3, 2], gap="large")
     with left:
-        st.subheader("Waits for you")
-        cards = overview.waits_across(summaries)
-        if not cards:
-            st.write("Nothing waits for you: the agents decided everything so far.")
-        for i, c in enumerate(cards):
-            with st.container(key=f"wb-exc-ov-{i}"):
-                st.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>")
-                st.write(c["title"])
-                st.html(" · ".join(f"<a href='?screen=workspace&amp;page={escape(sl)}' "
-                                   f"target='_self'>Open {escape(n)}</a>"
-                                   for sl, n in zip(c["slugs"], c["programmes"])))
-        st.subheader("Programmes")
-        st.html(overview.programmes_html(summaries))
+        pages_table_panel(readable)
+        waits_panel(summaries)
     with right:
-        st.subheader("Patterns across programmes")
-        st.html(overview.patterns_html(patterndb.diagnosis_patterns(
-            ROOT, slugs=[s["slug"] for s in summaries])))
+        st.subheader("Patterns across pages")
+        pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
+        if not pats:
+            st.html("<p class='wb-notrun'>No pattern across pages yet.</p>")
+        for pat in pats:
+            st.html(overview.patterns_html([pat]))
+            with st.expander(f"Proof: {pat['pages']} pages"):
+                st.caption(pat["why"])
+                st.dataframe(pd.DataFrame([{
+                    "Programme": x["programme"], "Page": x["label"],
+                    "Rounds with it": ", ".join(map(str, x["rounds"])),
+                    "Now": "still failing" if x["still_failing"] else "fixed",
+                    "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
         st.subheader("Budget")
         st.write("Keyword volumes (paid): " + overview.money_line(budget))
         st.caption(f"Model calls run on the Claude Code login: no API bill. "
                    f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
         st.subheader("Recent agent activity")
-        readable = {s["slug"] for s in summaries}
-        st.html(overview.activity_html(overview.activity(
-            [p for p in progs if p["slug"] in readable], ROOT)))
+        st.html(overview.activity_html(overview.activity(readable, ROOT)))
+
+
+def request_chat_panel(progs: list[dict]) -> None:
+    """Part 1 step 6: the request chat (Sonnet). Asks new or improve, finds the page by URL or
+    search, infers what it can, proposes defaults and saves only after the user confirms."""
+    from app import request_agent
+    from pipeline.build.request import load_page_types
+    from pipeline.llm import claude_code_runner
+    rows = pages_index.list_pages(progs, ROOT)
+    pt = load_page_types(ROOT)
+    ask = st.session_state.pop("ask", None)
+    if ask or "chat" not in st.session_state:
+        chat = request_agent.Chat(pt, rows, runner=claude_code_runner,
+                                  model=load_yaml("config/models.yaml")["agents"]["request_agent"])
+        chat.state = request_agent.preset(ask, st.session_state.get("pid"),
+                                          st.session_state.pop("ask_programme", None),
+                                          st.session_state.pop("ask_parent", None), rows)
+        st.session_state["chat"] = chat
+    chat = st.session_state["chat"]
+    chat.rows = rows
+    with st.container(key="wb-ask"):
+        st.markdown("**Add or improve a page**")
+        st.caption("Tell the agent what you need. It asks back when something is unclear and "
+                   "never adds facts: those come only from sources.")
+        if chat.state:
+            st.caption("Starting from: " + request_agent.summary(chat.state, pt, rows).split("\n")[0])
+        for said, reply in chat.history:
+            st.chat_message("user").write(said)
+            st.chat_message("assistant").write(reply)
+        text = st.chat_input("e.g. “Make the Fernstudium page more about part-time study”",
+                             key="ask-input")
+        if text:
+            with st.spinner("The agent is reading your request…"):
+                chat.say(text)
+            st.rerun()
+        if chat.state and not request_agent.missing(chat.state, pt):
+            st.markdown("**Confirm**")
+            st.text(request_agent.summary(chat.state, pt, rows))
+            if chat.state["mode"] == "improve":
+                role = st.selectbox("Who asks for it (a role, never a name)",
+                                    briefs.load_roles(ROOT / "config" / "briefs.yaml"), key="ask-role")
+                if st.button("Save this wish for the page", type="primary", key="ask-save",
+                             help="Saved as a writer instruction (never a fact); the next "
+                                  "rebuild of this page uses it."):
+                    row = next(r for r in rows if r["page_id"] == chat.state["page"])
+                    try:
+                        briefs.add_instruction(ROOT, row["programme"], chat.state["goal"],
+                                               row["scope"], role,
+                                               briefs.load_roles(ROOT / "config" / "briefs.yaml"),
+                                               load_yaml("config/fact_fields.yaml"),
+                                               request_id=row["page_id"])
+                    except ValueError as err:
+                        st.error(f"Not saved: {err}.")
+                    else:
+                        st.success("Saved. The next rebuild of this page uses it.")
+                        del st.session_state["chat"]
+            else:
+                st.button("Save this new page", disabled=True, key="ask-save-new",
+                          help="Not available yet: new pages are saved through the page "
+                               "registry the Page builder is adding.")
+        if chat.history or chat.state:
+            if st.button("Start over", key="ask-reset", help="Clears this conversation; nothing saved is changed."):
+                del st.session_state["chat"]
+                st.rerun()
+        with st.expander("+ New programme (form)"):     # until the registry saves new programmes
+            new_page_form()
+
+
+def pages_table_panel(progs: list[dict]) -> None:
+    rows = pages_index.list_pages(progs, ROOT)
+    st.subheader("Pages")
+    names = {p["slug"]: p.get("name") or p["slug"] for p in progs}
+    c = st.columns([2, 2, 2, 3])
+    prog = c[0].selectbox("Programme", [None, *names], format_func=lambda s: names.get(s, "All"),
+                          key="ov-f-prog")
+    ptype = c[1].selectbox("Type", [None, *sorted({r["page_type"] for r in rows})],
+                           format_func=lambda s: s.replace("_", " ") if s else "All", key="ov-f-type")
+    status = c[2].selectbox("Status", [None, *sorted({r["status"] for r in rows})],
+                            format_func=lambda s: s or "All", key="ov-f-status")
+    search = c[3].text_input("Search", key="ov-f-q", placeholder="page or programme")
+    show_all = st.toggle("Show all pages", key="ov-f-all",
+                         help="Off: only pages that aren't released, have open items, or are out of date "
+                         "(known only for pages built with source tracking).")
+    shown = pages_index.filter_pages(rows, prog, ptype, status, search, show_all)
+    st.caption(f"{len(shown)} of {len(rows)} pages")
+    st.html(overview.pages_html(shown))
+
+
+def waits_panel(summaries: list[dict]) -> None:
+    st.subheader("Waits for you")
+    cards = overview.waits_across(summaries)
+    if not cards:
+        st.write("Nothing waits for you: the agents decided everything so far.")
+    by_id = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
+    for i, c in enumerate(cards):
+        with st.container(key=f"wb-exc-ov-{i}"):
+            st.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>"
+                    f"<p class='wb-small'>{escape(c['title'])}</p>")
+            items = [by_id[x] for x in c["ids"] if x in by_id]
+            if not items:
+                page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
+                st.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
+                        f"{page}' target='_self'>Open this page to decide</a>")
+                continue
+            ident = c["ids"][0]                   # keyed by the item, never by its position
+            opts = pages_index.choices_for(items[0][1])
+            with st.popover("Decide", help="Your choice and reason are logged."):
+                reason = st.text_input("Your reason", key=f"ov-r-{ident}")
+                for col, (choice, label, tip) in zip(st.columns(len(opts)), opts):
+                    if col.button(label, key=f"ov-{choice}-{ident}", help=tip):
+                        _decide(items, choice, reason)
+
+
+def _decide(items: list[tuple[str, dict]], choice: str, reason: str) -> None:
+    try:
+        lines = [(slug, kw) for slug, e in items
+                 for kw in pages_index.resolve_kwargs(e, choice, reason)]
+    except ValueError as err:
+        st.error(f"Not saved: {err}.")
+        return
+    for slug, kw in lines:
+        decisionlog.append_decision(DECISIONS, slug, **kw)
+    st.rerun()
 
 
 def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
@@ -354,83 +473,194 @@ def pages_table(rows: list[dict], steps: list[dict]) -> str:
 # ---------- screen 2: page workspace ----------
 
 def workspace_screen() -> None:
+    """Page workspace (Part 1 step 5, mock page_tree_workspace_v1 approved by the user
+    2026-12-02, check rows failed first): the page tree on the left, the selected page or
+    programme on the right. No programme is picked by default."""
     progs = {p["slug"]: p for p in programmes()}
     if not progs:
-        st.info("No pages yet.")
+        st.info("No programme yet. Add one from the Overview.")
         return
-    current = st.session_state.get("page") if st.session_state.get("page") in progs \
-        else next(iter(progs))
-    st.html("<p class='wb-eyebrow'>Programme monitor</p>")
-    slug = st.selectbox("Programme", list(progs), index=list(progs).index(current),
-                        format_func=lambda s: f"{progs[s]['name']} ({progs[s].get('degree', '')})")
-    st.session_state["page"] = slug
-    prog = progs[slug]
-    summaries = []
-    for p in progs.values():
-        try:
-            summaries.append(overview.programme_summary(p, ROOT))
-        except (OSError, ValueError, TypeError, KeyError):
-            summaries.append({"slug": p["slug"], "name": p.get("name") or p["slug"],
-                              "state": "can't be read", "waits": 0})
-    st.html(monitor.chips_html(summaries, slug))
+    rows = pages_index.list_pages(list(progs.values()), ROOT)
+    slug = st.session_state.get("page") if st.session_state.get("page") in progs else None
+    pid = st.session_state.get("pid")
+    if not pid and st.session_state.get("page_key") and slug:        # link by page key
+        pid = next((r["page_id"] for r in rows if r["programme"] == slug
+                    and r["key"] == st.session_state["page_key"]), None)
+    row = next((r for r in rows if r["page_id"] == pid), None)
+    if row:
+        slug = row["programme"]
+    st.session_state.update(page=slug, pid=row["page_id"] if row else None)
+    left, right = st.columns([2, 5], gap="medium")
+    with left:
+        st.html("<p class='wb-eyebrow'>Pages</p>")
+        q = st.text_input("Search pages", key="ws-q", label_visibility="collapsed",
+                          placeholder="Search pages…")
+        if q.strip():
+            hits = pages_index.filter_pages(rows, search=q, show_all=True)
+            st.html("".join(
+                f"<a class='wb-tnode' href='?screen=workspace&amp;page={escape(quote(h['programme'], safe=''))}"
+                f"&amp;pid={escape(quote(h['page_id'], safe=''))}' target='_self'>"
+                f"<span>{escape(h['programme_name'])} · {escape(h['label'])}</span></a>" for h in hits)
+                or "<p class='wb-notrun'>No page matches.</p>")
+        else:
+            st.html(page_checks.tree_html(page_checks.tree_nodes(rows), slug,
+                                          row["page_id"] if row else None))
+    with right:
+        if row:
+            page_detail(progs[slug], row)
+        elif slug:
+            programme_detail(progs[slug], [r for r in rows if r["programme"] == slug])
+        else:
+            st.subheader("Pick a page in the tree")
+            st.caption("Every programme and page is in the tree on the left. Open a programme "
+                       "to see its pages, or search.")
+
+
+def programme_detail(prog: dict, rows: list[dict]) -> None:
+    """A programme node shows only an aggregate; the checks are on each page."""
+    slug = prog["slug"]
+    node = page_checks.tree_nodes(rows)[0] if rows else {"summary": "no pages yet"}
+    st.html(f"<p class='wb-eyebrow'>Programme</p>")
     st.header(f"{prog['name']} ({prog.get('degree', '')})")
-    rows = monitor.agent_rows(slug, ROOT)
-    st.caption(monitor.run_line(rows))
-    create_page_button(slug)               # first, so everything below shows the run's outcome
-    steps = workflow.load_steps()
-    status = workflow.page_progress(prog, steps, SOURCES, FACTS, PAGES)["steps"]
-    log = decisionlog.load_decisions(DECISIONS, slug)
-    open_exc = decisionlog.open_exceptions(log)
-    lines = step_lines(prog, open_exc)
-    st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
-    cards = exception_view.merge_causes(open_exc)
-    held = sum(bool(exception_view.waiting(c, log)) for c in cards)
-    mine = next((x for x in summaries if x["slug"] == slug), {})
-    extra = monitor.waits_caption(mine) if "held_pages" in mine else ""
-    st.caption(((f"{len(cards) - held} exception(s) wait for you"
-                 + (f" · {held} waiting for a source" if held else "")) if cards
-                else "" if extra else
-                "Nothing waits for you: the pipeline decided everything so far.")
-               + (" · " if cards and extra else "") + extra)
-    open_step = st.session_state.get("open_step")
-    st.html(workflow.progress_strip_html(slug, steps, status, lines,
-                                         {e["step"] for e in open_exc}, open_step))
+    st.caption(f"{node['summary']} · " + monitor.run_line(monitor.agent_rows(slug, ROOT)))
+    create_page_button(slug)
+    blocked = [r for r in rows if r["status"] != "removed"
+               and (r["status"] in page_checks.BLOCKED or r["open_items"])]
+    if blocked:
+        st.markdown("**Blocked pages**")
+        st.html("<ul class='wb-feed'>" + "".join(
+            f"<li><a href='?screen=workspace&amp;page={escape(quote(slug, safe=''))}"
+            f"&amp;pid={escape(quote(r['page_id'], safe=''))}' target='_self'>{escape(r['label'])}</a>"
+            f" · {escape(r['status'])}"
+            + (f" · {len(r['open_items'])} open item(s)" if r["open_items"] else "") + "</li>"
+            for r in blocked) + "</ul>")
+    log, _broken = decisionlog.load_decisions_safe(DECISIONS, slug)
+    open_exc = decisionlog.open_exceptions(log or [])
     exception_inbox(prog, open_exc)
-    agents_did(slug, rows)
-    step = next((x for x in steps if x["key"] == open_step), None)
-    if step:                       # the clicked chip's details, directly under the strip
-        with st.container(key=f"wb-card-step-{step['key']}"):
-            st.html(f"<p class='wb-eyebrow'>Step {step['id']} · click the chip again to close</p>")
+    with st.expander("Programme steps: brief, sources, facts, keywords"):
+        steps = workflow.load_steps()
+        status = workflow.page_progress(prog, steps, SOURCES, FACTS, PAGES)["steps"]
+        st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
+        open_step = st.session_state.get("open_step")
+        st.html(workflow.progress_strip_html(slug, steps, status, step_lines(prog, open_exc),
+                                             {e["step"] for e in open_exc}, open_step))
+        step = next((x for x in steps if x["key"] == open_step), None)
+        if step:
             st.markdown(f"**{step['name']}**")
             step_panel(step, prog)
-    why_this_page(prog["slug"])
-    st.subheader("Page with checks")
-    preview_panel(prog)
 
 
-def agents_did(slug: str, rows: list[dict]) -> None:
-    """v3 monitor table: what the agents did per page and why. Overrides sit behind '⋯'."""
-    st.subheader("What the agents did")
-    if not rows:
-        st.html("<p class='wb-notrun'>No page tree yet: the agents haven't built this programme.</p>")
-        return
-    widths = [3, 2, 2, 6, 1]
-    for col, head in zip(st.columns(widths), ["Page", "Last action", "Result", "Why (from the report)", ""]):
-        col.markdown(f"**{head}**")
-    for i, r in enumerate(rows):
-        c = st.columns(widths, vertical_alignment="top")
-        c[0].write(r["label"])
-        c[1].write(r["action"])
-        c[2].write(r["result"] + (f" · {r['score']:.1f}" if isinstance(r["score"], (int, float)) else ""))
-        c[3].html(f"<span class='wb-row-why'>{escape(r['why'])}</span>")
-        if r["page_type"] in ("study_model", "variant"):
-            with c[4].popover("⋯", help="Overrides"):
-                st.caption("Overrides: the agents decide by default.")
-                if r["switch"] in ("off", "waits"):
-                    if st.button("Add back", key=f"wb-add-{i}"):
-                        _set_page_switch(slug, r, True)
-                elif st.button("Remove", key=f"wb-rm-{i}"):
-                    _set_page_switch(slug, r, False)
+ICON = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
+NOT_YET = "Not available yet: the Page builder is adding this command."
+
+
+def page_detail(prog: dict, row: dict) -> None:
+    slug = prog["slug"]
+    rep = page_picker._report(row["path"].parent) if row["path"] else None
+    from pipeline.checks.lighthouse import load_result
+    lh = load_result(row["path"].parent) if row["path"] else None
+    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"))
+    n = {k: sum(c["status"] == k for c in checks) for k in ICON}
+    st.html(f"<p class='wb-eyebrow'>{escape(prog['name'])} › {escape(row['label'])}</p>")
+    st.header(row["label"])
+    score = f" · score {row['score']:.1f}" if isinstance(row.get("score"), (int, float)) else ""
+    built = rep.get("built_at") if isinstance(rep, dict) else None
+    st.caption(f"{row['page_type'].replace('_', ' ')} · {row['status']}{score}"
+               + (f" · built {exception_view.when(built)} by the agents" if built else "")
+               + f" · {n['fail']} failing, {n['not_run']} not run")
+    if row.get("stale") is True:
+        st.warning(f"Out of date: {row.get('stale_reason') or 'a source changed since the build'}")
+    elif row.get("stale") is None and row["built"]:
+        st.caption("Freshness: not run (built before source tracking).")
+    try:
+        bar = st.container(horizontal=True)
+    except TypeError:                       # older Streamlit: one per line
+        bar = st.container()
+    b = [bar] * 4
+    b[0].button("Rebuild this page", disabled=True, key="pd-rebuild",
+                help=f"Writer + reviser run again on this page only. {NOT_YET}")
+    b[1].button("Re-run checks on this page", disabled=True, key="pd-recheck",
+                help=f"Runs every check again, no new text. {NOT_YET}")
+    b[2].link_button("Improve with the agent", f"?screen=pages&ask=improve&pid={quote(row['page_id'], safe='')}",
+                     help="Opens the request chat about this page.")
+    if row["page_type"] in ("study_model", "variant"):
+        if row["status"] in ("removed", "waits for your decision"):
+            if b[3].button("Add this page to the build", key="pd-add",
+                           help="The agents build it on the next programme rebuild; logged as your decision."):
+                _set_page_switch(slug, row, True)
+        elif b[3].button("Remove this page from the build", key="pd-rm",
+                         help="The agents stop building it; logged as your decision."):
+            _set_page_switch(slug, row, False)
+    for e in row["open_items"]:
+        with st.container(key=f"wb-exc-pd-{e['id']}"):
+            st.html(f"<p class='wb-small'><b>Waits for you:</b> {escape(e.get('reason', ''))}</p>")
+            opts = pages_index.choices_for(e)
+            with st.popover("Decide", help="Your choice and reason are logged."):
+                reason = st.text_input("Your reason", key=f"pd-r-{e['id']}")
+                for col, (choice, label, tip) in zip(st.columns(len(opts)), opts):
+                    if col.button(label, key=f"pd-{choice}-{e['id']}", help=tip):
+                        _decide([(slug, e)], choice, reason)
+    st.subheader("Checks on this page")
+    st.caption(f"{len(checks)} checks · {n['pass']} passed · {n['fail']} failed · "
+               f"{n['note']} score notes · {n['not_run']} not run")
+    for c in checks:
+        title = f"{ICON[c['status']]} {c['label']}" + (f" · {c['checked']}" if c["checked"] else "")
+        with st.expander(title, expanded=c["status"] == "fail"):
+            parts = []
+            if c["why"]:
+                parts.append(("Why", c["why"]))
+            if c["evidence"]:
+                parts.append(("Evidence", " · ".join(map(str, c["evidence"][:5]))))
+            if c["history"]:
+                parts.append(("Auto-fix history", " · ".join(c["history"])))
+            parts.append(("What happens next", c["next"]))
+            st.html("<dl class='wb-check'>" + "".join(
+                f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in parts) + "</dl>")
+    if row["page_type"] == "overview":
+        why_this_page(slug)
+    st.subheader("The page")
+    page_preview(prog, row)
+
+
+def page_preview(prog: dict, row: dict) -> None:
+    """The only dropdown left: which view of this page (ours, today's iu.de, side by side)."""
+    slug = prog["slug"]
+    own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug and s["status"] == "ok"]
+    try:
+        from pipeline.build.request import load_layers
+        layers = load_layers(slug, ROOT)
+    except (OSError, ValueError):
+        layers = None
+    pages = {p["key"]: p for p in page_picker.our_pages(slug, ROOT, layers, own, None)}
+    page = pages.get(row["key"]) or {}
+    before = next((s for s in own if s["id"] == page.get("before")), None)
+    view = st.selectbox("View", ["Our page", "Before: today's iu.de page", "Side by side"],
+                        key=f"view-{row['page_id']}", label_visibility="collapsed")
+
+    def ours():
+        if row["path"]:
+            show_annotated(row["path"].read_text(encoding="utf-8"), "", slug,
+                           f"page:{slug}:{row['key']}", None)
+        else:
+            st.info("Not built yet: no page to show.")
+
+    def theirs():
+        if not before:
+            st.html("<p class='wb-notrun'>not run: no saved iu.de page for this one.</p>")
+            return
+        src = data.load_source(SOURCES, before["id"])
+        show_annotated(src["html"], src["meta"].get("url", ""), slug, before["id"],
+                       src["meta"].get("hash"))
+    if view == "Our page":
+        ours()
+    elif view.startswith("Before"):
+        theirs()
+    else:
+        c1, c2 = st.columns(2)
+        with c1:
+            ours()
+        with c2:
+            theirs()
 
 
 def _set_page_switch(slug: str, r: dict, build: bool) -> None:
@@ -1197,7 +1427,8 @@ if not st.session_state.get("_nav_from_url"):
     nav = theme.resolve_nav(dict(st.query_params), SCREENS,
                             {s["key"] for s in workflow.load_steps()})
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
-                            _nav_from_url=True)
+                            pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
+                            ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
@@ -1208,7 +1439,9 @@ def draw_nav() -> None:
     """Sidebar links + URL from the current state. Drawn before the screen (so a running or
     crashing screen never hides them) and again after it (a page just picked)."""
     page, step = st.session_state.get("page"), st.session_state.get("open_step")
+    pid = st.session_state.get("pid") if screen == "workspace" else None
     st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
+                               **({"pid": pid} if pid else {}),
                                **({"step": step} if step and screen == "workspace" else {})})
     nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
                                  page, step))

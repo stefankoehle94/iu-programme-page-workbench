@@ -131,7 +131,9 @@ def _saved_shape(brief: dict) -> dict:
             "degree": str(brief.get("degree", "")).strip(),
             "provided_by": str(brief.get("provided_by", "")).strip(),
             "provided_at": str(brief.get("provided_at", "")).strip(),
-            "fields": _clean_fields(brief.get("fields")), "images": images}
+            "fields": _clean_fields(brief.get("fields")), "images": images,
+            # contracts owned by other screens: kept as they are (intake_pages_contract.md)
+            **{k: brief[k] for k in ("pages", "instructions") if k in brief}}
 
 
 def _write_brief(briefs_dir: Path, brief: dict) -> Path:
@@ -340,3 +342,55 @@ def collect_brief(slug: str, name: str, degree: str, raw: dict,
                         **({"files": files} if raw["mode"] == "upload" else {}),
                         **({"topics": topics} if raw["mode"] == "pool" and topics else {})}}
     return brief, uploaded, None
+
+
+# ---------- request chat 'improve': the user's wish as a writer instruction ----------
+
+import re as _re  # noqa: E402
+
+_FACTLIKE = _re.compile(r"\d|€|\beuro\b|%", _re.I)
+# Number and price words a wish can't carry either (the review 2026-12-02): facts only from sources.
+_FACT_WORDS = _re.compile(
+    r"(?<!\w)(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|hundert|tausend|"
+    r"one|two|three|four|five|six|seven|eight|nine|ten|twelve|hundred|thousand|"
+    r"kostenlos|gratis|free|günstig\w*|billig\w*|"
+    r"cheap\w*)(?!\w)", _re.I)
+
+
+def add_instruction(root: Path, slug: str, text: str, scope: str, role: str,
+                    roles: list[str], fact_fields: dict, today: str | None = None,
+                    request_id: str | None = None) -> dict:
+    """Append {text, scope?, provided_by, provided_at} to data/briefs/<slug>.yaml `instructions:`
+    (contract agreed 2026-12-02), keeping every other key. A wish is never a fact: a number,
+    price, date or outside-world word is refused (ValueError), and nothing is written."""
+    from datetime import date as _date
+    text = (text or "").strip()
+    if not text or len(text) > 300:
+        raise ValueError("a wish needs 1 to 300 characters")
+    if role not in roles:
+        raise ValueError("provided_by must be a role from config/briefs.yaml, never a name")
+    words = (fact_fields.get("rules") or {}).get("external_claim_words") or []
+    hit = [w for w in words if _re.search(rf"(?<!\w){_re.escape(w)}(?!\w)", text, _re.I)]
+    if not hit and _FACT_WORDS.search(text):
+        hit = [_FACT_WORDS.search(text).group(0)]
+    if _FACTLIKE.search(text) or hit:
+        raise ValueError("this reads like a fact (a number, price, date or "
+                         + (f"the word '{hit[0]}'" if hit else "amount")
+                         + "). Facts come only from sources; say the wish without it")
+    path = Path(root) / "data" / "briefs" / f"{slug}.yaml"
+    brief = load_brief(root, slug) if path.exists() else {"programme": slug}
+    if brief is None:
+        raise ValueError(f"{path.name} can't be read; not changed")
+    entry = {"text": text, **({"scope": scope} if scope else {}),
+             "provided_by": role, "provided_at": today or _date.today().isoformat()}
+    brief["instructions"] = list(brief.get("instructions") or []) + [entry]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(yaml.safe_dump(brief, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    tmp.replace(path)
+    from pipeline.decisions import append_decision
+    append_decision(Path(root) / "data" / "decisions", slug, step="write",
+                    subject=f"page:{request_id}" if request_id else "brief:instructions",
+                    action="add_wish", reason=text, who="user",
+                    evidence={"request_id": request_id, "scope": scope, "provided_by": role})
+    return entry

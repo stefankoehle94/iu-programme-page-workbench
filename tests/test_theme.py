@@ -176,7 +176,8 @@ STEPS = {"facts", "seo"}
 
 def test_sidebar_link_keeps_page_and_open_step():
     n = resolve_nav({"screen": "workspace", "page": "x", "step": "seo"}, KEYS, STEPS)
-    assert n == {"screen": "workspace", "page": "x", "open_step": "seo"}
+    assert n == {"screen": "workspace", "page": "x", "open_step": "seo", "pid": None, "key": None,
+                 "ask": None, "programme": None, "parent": None}
 
 
 def test_chip_link_without_screen_opens_workspace_and_closing_chip_closes():
@@ -223,3 +224,13 @@ def test_sidebar_is_drawn_before_the_screen_runs():
     order = []
     render_with_nav(lambda: order.append("nav"), lambda: order.append("screen"))
     assert order[0] == "nav" and order[-1] == "nav" and "screen" in order
+
+
+def test_plant_page_link_keeps_which_page():
+    """PLANT (review 2026-12-02): ?pid= from an Overview row was dropped; the workspace opened
+    the programme with no sign of the page."""
+    n = resolve_nav({"screen": "workspace", "page": "x", "pid": "x__sm__fs"}, KEYS, STEPS)
+    assert n["pid"] == "x__sm__fs"
+    n = resolve_nav({"screen": "workspace", "page": "x", "key": "study_model:fs"}, KEYS, STEPS)
+    assert n["pid"] is None and n["key"] == "study_model:fs"
+    assert resolve_nav({"page": "x"}, KEYS, STEPS)["pid"] is None

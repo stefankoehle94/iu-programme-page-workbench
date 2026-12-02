@@ -1,0 +1,151 @@
+"""Pages index for the Overview (Part 1 step 4, approved by the user via Control 2026-12-02).
+
+  list_pages(progs, root)  -> one row per page across programmes, with its open items
+  filter_pages(rows, ...)  -> programme / type / status / search; by default only what's
+                              relevant (not released, open items, broken log, out of date)
+  resolve_kwargs(exc, choice, reason) -> decision lines for approve / reject / comment in place
+
+Today it reads tree.json through page_picker; it switches to the Page builder's page
+registry when that lands (same row shape). Nothing missing is ever shown as settled.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from app import exception_view, page_picker
+
+ROOT = Path(__file__).resolve().parent.parent
+
+STATUS = {"auto_released": "released", "published": "published (local)"}
+SWITCH = {"off": "removed", "waits": "waits for your decision"}
+SETTLED = {"released", "published (local)", "removed"}
+
+
+def _status(p: dict) -> str:
+    if p.get("switch") in SWITCH:
+        return SWITCH[p["switch"]]
+    if not p["built"]:
+        return "not built"
+    if not p.get("status"):
+        return "status unknown"
+    return STATUS.get(p["status"], "held back")
+
+
+def _names(e: dict, p: dict) -> bool:
+    ev = e.get("evidence") or {}
+    if ev.get("request_id"):
+        return ev["request_id"] == p.get("request_id")
+    if ev.get("page"):
+        return ev["page"] == p["key"]
+    subj = str(e.get("subject") or "")
+    if subj.startswith("page:") and p.get("request_id"):
+        return subj[5:] == p["request_id"]
+    return False
+
+
+def _log(slug: str, root: Path) -> tuple[list[dict], bool]:
+    from pipeline.decisions import load_decisions_safe
+    log, broken = load_decisions_safe(root / "data" / "decisions", slug)
+    if log is None or broken or not all(isinstance(d, dict) for d in log):
+        return [], True
+    return log, False
+
+
+def _urls(slug: str, root: Path, prog: dict) -> dict[str, str]:
+    """scope -> today's iu.de address (the 'before' page), from the layers file; none = None."""
+    import json
+    try:
+        layers = json.loads((root / "data" / "sources" / f"layers_{slug}.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        layers = []
+    out = {str(x.get("scope") or "").strip("/"): x["url"] for x in layers if isinstance(layers, list)
+           and isinstance(x, dict) and isinstance(x.get("url"), str)}
+    if "" not in out and isinstance(prog.get("hub_url"), str) and prog["hub_url"]:
+        out[""] = prog["hub_url"]
+    return out
+
+
+def list_pages(progs: list[dict], root=ROOT) -> list[dict]:
+    from pipeline.decisions import open_exceptions
+    root = Path(root)
+    rows = []
+    for prog in progs:
+        slug = prog["slug"]
+        pages = page_picker.our_pages(slug, root, None, [], None)
+        urls = _urls(slug, root, prog)
+        log, broken = _log(slug, root)
+        cards = exception_view.merge_causes(open_exceptions(log))
+        placed: set[str] = set()
+        for p in pages:
+            p["_items"] = [c for c in cards if _names(c, p)]
+            placed |= {c["id"] for c in p["_items"]}
+        rest = [c for c in cards if c["id"] not in placed]   # programme-wide: on the overview
+        for p in pages:
+            items = p["_items"] + (rest if p["page_type"] == "overview" else [])
+            rows.append({
+                "page_id": p.get("request_id") or f"{slug}:{p['key']}",
+                "programme": slug, "programme_name": prog.get("name") or slug,
+                "page_type": p["page_type"], "scope": p["scope"], "key": p["key"],
+                "label": p["label"], "status": _status(p), "score": p.get("score") if p["built"] else None,
+                "built": p["built"], "path": p["path"] if p["built"] else None,
+                "open_items": items, "log_broken": broken, "stale": p.get("stale"),
+                "stale_reason": p.get("stale_reason"), "url": urls.get(p["scope"]),
+            })
+    return rows
+
+
+def _relevant(r: dict) -> bool:
+    return (r["status"] not in SETTLED or bool(r["open_items"]) or r["log_broken"]
+            or r.get("stale") is True)
+
+
+def filter_pages(rows: list[dict], programme: str | None = None, page_type: str | None = None,
+                 status: str | None = None, search: str = "", show_all: bool = False) -> list[dict]:
+    q = (search or "").strip().lower()
+    out = []
+    for r in rows:
+        if programme and r["programme"] != programme:
+            continue
+        if page_type and r["page_type"] != page_type:
+            continue
+        if status and r["status"] != status:
+            continue
+        if q and q not in f"{r['label']} {r['programme_name']}".lower():
+            continue
+        if not (show_all or status or q or _relevant(r)):
+            continue
+        out.append(r)
+    return out
+
+
+CHOICES = {"approve": ("accept", "Approved"), "reject": ("reject", "Rejected"),
+           "accept_gap": ("accept", "Closed as a known gap"), "comment": ("comment", "Comment")}
+
+# (choice, button label, one-line tooltip). A missing fact has no agent result to approve.
+_GAP = [("accept_gap", "Close as known gap", "No source exists: the page keeps it as a gap; "
+         "your reason is logged."),
+        ("comment", "Comment", "Add a note; the item stays open.")]
+_DEFAULT = [("approve", "Approve", "Accept the agents' result and close this item; your reason "
+             "is logged."),
+            ("reject", "Reject", "Don't accept it; close this item with your reason."),
+            ("comment", "Comment", "Add a note; the item stays open.")]
+
+
+def choices_for(exc: dict) -> list[tuple[str, str, str]]:
+    return _GAP if exc.get("exception_kind") == "top_fact_gap" else _DEFAULT
+
+
+def resolve_kwargs(exc: dict, choice: str, reason: str) -> list[dict]:
+    """Approve / reject close the item (and any folded into it) with the user's reason;
+    a comment is logged next to it and leaves it open."""
+    if choice not in {c[0] for c in choices_for(exc)}:
+        raise ValueError(f"{choice!r} isn't a choice for this item")
+    reason = (reason or "").strip()
+    if not reason:
+        raise ValueError("a reason is required")
+    action, word = CHOICES[choice]
+    if choice == "comment":
+        return [{"step": exc["step"], "subject": exc["subject"], "action": action,
+                 "reason": reason, "who": "user", "evidence": {"comment_on": exc["id"]}}]
+    return [{**kw, "action": action, "reason": f"{word}: {reason}"}
+            for kw in exception_view.resolve_lines(exc, reason)]

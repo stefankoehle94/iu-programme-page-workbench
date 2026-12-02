@@ -21,9 +21,9 @@ from pathlib import Path
 
 def button_label(page_built: bool) -> tuple[str, str]:
     if not page_built:
-        return ("Create page", "Research → facts → keywords → write + checks → release "
+        return ("Build all pages of this programme", "Research → facts → keywords → write + checks → release "
                 "decision. Stops only for exceptions.")
-    return ("Run again", "Runs the same steps again. Saved pages and saved model answers are "
+    return ("Rebuild all pages of this programme", "Runs the same steps again for every page. Saved pages and saved model answers are "
             "reused, so only what changed takes time. Stops only for exceptions.")
 
 

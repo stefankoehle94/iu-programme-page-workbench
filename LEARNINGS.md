@@ -1,6 +1,7 @@
 # Learnings: test run
 
 ## What worked
+- Part 1 (2026-12-02): rendering every screen against a made-up programme in a temporary data folder (WORKBENCH_ROOT) caught paths that only worked for the real programmes.
 - Workbench v2: asking for the owner's job-to-be-done (8 steps) gave a better UI than building from the file structure. Ask for the JTBD before the first screen.
 - Workbench v1: building the UI early made the pipeline visible; the live preview showed a highlight bug (duplicate hits) that no test had caught.
 - Phase 3a: running new checks on real iu.de snapshots right away found a false alarm the planted tests missed. Real pages belong in the known-good set.
@@ -31,6 +32,8 @@
 - Variant content: reading IU's own page markup by rule (section ids, accordion items) beat the LLM extractor for lists. It ran unchanged on 5 programmes and gave every specialisation its own modules and roles.
 
 ## What went wrong
+- Part 1 (2026-12-02): the Workbench kept growing screens while the pages stayed poor; the user stopped it ("back to the drawing board"). Check each new screen against the goal (agents build and maintain pages) before drawing it.
+- A browser check after each step found what tests missed: the chat asked for a new-page goal on an improve request, and the tree listed an add link under every page.
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.
 - Workbench v1: "remove scripts" looked safe but missed javascript: links, iframes and forms; only code review caught it. Security cleaning needs a planted test per attack route.

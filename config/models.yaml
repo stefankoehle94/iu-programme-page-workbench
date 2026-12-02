@@ -10,3 +10,4 @@ agents:
   image_brief: claude-haiku-5-5         # image brief from page content (§7)
   conflict_explainer: claude-haiku-5-5  # explains source conflicts (§3.3)
   intent: claude-haiku-5-5              # optional intent classifier; rules are the default (§5.3)
+  request_agent: claude-sonnet-5-5      # request chat: new/improve a page (Part 1 step 6; Sonnet approved 2026-12-02)

@@ -123,6 +123,9 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
                     and not isinstance(idx.get("score"), bool)
                     and math.isfinite(idx["score"]) else _score(rep),
                     "reason": dec.get("reason") or "",
+                    "stale": idx.get("stale") if isinstance(idx.get("stale"), bool) else None,
+                    "stale_reason": idx.get("stale_reason") if isinstance(idx.get("stale_reason"), str)
+                    else None,
                     "before": by_url.get(_norm(url_of.get(scope))) if scope in url_of else
                     (by_url.get(_norm(url_of.get(""))) if ptype == "overview" else None)})
     return out
