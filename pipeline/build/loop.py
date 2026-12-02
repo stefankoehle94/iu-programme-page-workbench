@@ -398,6 +398,27 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
     return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1]}
 
 
+def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str]) -> list[dict]:
+    """Top-fact gaps the user accepted in the Workbench ("Accept as gap"; Stefan: "Publish
+    without it"): a who=user resolve that overrules a top_fact_gap exception of that field and
+    programme. A pipeline resolve, another field, programme or exception kind doesn't count."""
+    log = [d for d in decisions or [] if d.get("slug") in (None, slug)]
+    by_id = {d.get("id"): d for d in log}
+    out = []
+    for d in log:
+        if d.get("who") != "user" or d.get("action") != "resolve":
+            continue
+        e = by_id.get(d.get("overrules")) or {}
+        if e.get("action") != "exception" or e.get("exception_kind") != "top_fact_gap":
+            continue
+        field = (e.get("evidence") or {}).get("field") or \
+            str(e.get("subject") or "").removeprefix("field:")
+        if field in gaps and field not in {a["field"] for a in out}:
+            out.append({"field": field, "who": "user", "when": d.get("at"),
+                        "reason": d.get("reason"), "decision_id": d.get("id")})
+    return out
+
+
 def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
                models: dict, source_urls: dict, sources_cfg: dict,
                source_info: dict | None = None, keyword_map: dict | None = None,
@@ -418,7 +439,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                    if f["field"] in (pl.get("fields") or [])
                                    and not is_regular_price(f)]}
     top = settings.get("top_facts")
-    top_gaps = sorted(set(top or []) - {f["field"] for f in usable})   # independent of sections
+    all_top_gaps = sorted(set(top or []) - {f["field"] for f in usable})  # independent of sections
+    report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps)
+    top_gaps = [g for g in all_top_gaps
+                if g not in {a["field"] for a in report["accepted_gaps"]}]
     if not top:
         top_check = not_run("top_facts", "gate", "no top_facts list in config/settings.yaml"
                             if top is None else "the top_facts list is empty")
@@ -496,7 +520,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                    f"; keywords still missing ({len(kw.issues)}), see keyword_fit")
         decide("auto_released", f"all gates passed in round {n}, no unsupported claim, "
                                 f"score {sc['total']} ≥ {settings['target_score']}, "
-                                f"no top-fact gap{kw_note}")
+                                f"no top-fact gap{kw_note}" + (
+                                    "; top-fact gap accepted by the user: "
+                                    + ", ".join(a["field"] for a in report["accepted_gaps"])
+                                    if report["accepted_gaps"] else ""))
         return {"status": "auto_released", "page": page, "html": html, "report": report}
 
     for n in range(1, settings["max_rounds"] + 1):

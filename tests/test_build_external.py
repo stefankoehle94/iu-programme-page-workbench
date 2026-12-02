@@ -252,9 +252,10 @@ def test_run_gates_without_config_never_passes_the_gate():
 def test_config_has_the_external_framing_section():
     cfg = fx.real_build_cfg()["external_framing"]
     want = fx.EXTERNAL_FRAMING_CFG
-    assert cfg["fields"] == want["fields"] and cfg["forbid"] == want["forbid"]
+    # fields may grow (next_degree, 2026-12-02); the spec's fields stay in
+    assert set(cfg["fields"]) >= set(want["fields"]) and cfg["forbid"] == want["forbid"]
     # require_any per field since the code review (2026-12-02); careers still need "typisch"
-    assert set(cfg["require_any"]) == set(want["fields"])
+    assert set(cfg["require_any"]) == set(cfg["fields"])
     assert "typisch" in cfg["require_any"]["career_fields"]
 
 
@@ -631,3 +632,29 @@ def test_eyebrow_uses_only_facts_with_the_configured_marker():
 
 def test_config_names_the_eyebrow_marker():
     assert fx.real_build_cfg()["eyebrow"]["proposed_by"] == "rule:model_page"
+
+
+# ---------- next_degree is an outside-world field too (Stefan via Control, 2026-12-02) ----------
+
+def test_config_frames_next_degree_with_its_own_words():
+    cfg = fx.real_build_cfg()["external_framing"]
+    assert "next_degree" in cfg["fields"]
+    assert set(cfg["require_any"]["next_degree"]) >= {"typisch", "weiterführend", "möglich"}
+
+
+def test_planted_next_degree_sentence_said_as_an_iu_outcome_fails():
+    # PLANTS: a BERUFENET next_degree fact said as a promise ("Du wirst danach … Master …").
+    # Must fail external_framing with the real config.
+    f = fx.external_fact("f_next_ext", field="next_degree")
+    page = ext_page("Nach dem Studium machst Du den Master.", fact_ids=["f_next_ext"])
+    from pipeline.build.gates import check_external_framing
+    r = check_external_framing(page, {"f_next_ext": f}, fx.real_build_cfg()["external_framing"])
+    assert status(r) == "fail"
+
+
+def test_a_well_framed_next_degree_sentence_passes():
+    f = fx.external_fact("f_next_ext", field="next_degree")
+    page = ext_page("Ein weiterführender Master ist möglich.", fact_ids=["f_next_ext"])
+    from pipeline.build.gates import check_external_framing
+    r = check_external_framing(page, {"f_next_ext": f}, fx.real_build_cfg()["external_framing"])
+    assert status(r) == "pass", r.issues

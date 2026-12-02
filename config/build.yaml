@@ -36,10 +36,11 @@ question_words: [was, wie, welche, kann, ist, passt, wann, wo, wer, gibt, hat]
 # phrase (case-insensitive, matched from a word start). Not required: not_run without such a
 # sentence; a failing one still blocks the release.
 external_framing:
-  fields: [career_fields, public_funding]
+  fields: [career_fields, public_funding, next_degree]
   require_any:                       # per field (code review 2026-12-02: a BAföG fact reads
     career_fields: [typisch]         # naturally with "BAföG" itself, not with "typisch")
     public_funding: [typisch, BAföG]
+    next_degree: [typisch, weiterführend, möglich]   # BERUFENET proves it (Stefan, 2026-12-02)
   forbid: [IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach]
 
 # Prices (Stefan: "Regular price, labelled", 2026-12-02): a price is shown only when IU · 2's

@@ -274,3 +274,50 @@ The readability score measures the text the writer and reviser can change: every
 - Known limit: the gate checks code-built values and sentences that cite a price fact. A price written in a sentence that cites another fact, or in title/meta, is caught by numbers_in_facts (a number must be in the cited quotes) and by the writer rule "no numbers in title/meta", not by price_label.
 - `is_regular_price` lives once in pipeline/build/inputs.py.
 - Eyebrow (Control 2026-12-02): only study_models facts whose `proposed_by` equals config `eyebrow.proposed_by` ("rule:model_page"), one per model page.
+
+## Diagnose → targeted reviser loop + refinement rubric (Stefan: loops "need to run without specific promting"; Control brief 2026-12-02)
+After every round, code (no model) says what lost points and why. The reviser gets that diagnosis with the matching guideline rows, quoted word for word. Nothing new is added to the facts.
+
+**`pipeline/build/diagnose.py`**: `diagnose(round_entry, page, build_cfg, rules, settings) -> list[dict]`. Each item: `{kind: "gate" | "score" | "rubric", name, cause, where: [section keys or sentence ids], instruction, rules: [rows]}`.
+- A failing gate gives one item: its issues are the cause; `where` is the sentence ids or sections named in the issues.
+- A score part below full marks gives one item each:
+  - support: sentences judged partly/unsupported → "cut the sentence to what its quote says, or delete it";
+  - coverage: question sections judged partly/no → "make the first sentence answer the heading with a fact";
+  - readability: prose score below `readability.target_min` → the 3 hardest prose paragraphs → "split sentences: under 12 words, one idea each";
+  - keyword_fit below 100: the missing keywords with targets.
+  - glossary is a gate already.
+- `rules` come from config/build.yaml `guidelines` (pipeline/build/guidelines.py), keyed by the item `name`.
+  - New mapping rows: readability → docs/style_guide.md "Short sentences, everyday words"; coverage and rubric answer_first → docs/seo_rules.md "Direct answer first"; headings → "Visitor-question headings".
+  - A row that is not found → "not run: rule … not found in …" (never empty).
+
+**Refinement rubric** (coded, from the guidelines). Each question section is scored on 4 checks (config `rubric:` holds the numbers):
+- `answer_first`: the first sentence is a fact sentence (docs/seo_rules.md "Direct answer first");
+- `short_sentences`: no sentence over `rubric.max_words` (12, writer rule 5);
+- `scannable`: 2–5 sentences (writer rule 9; `rubric.min_sentences` / `max_sentences`);
+- `concrete_fact`: at least one fact sentence.
+The next_step section has one more check, `cta_clarity`: exactly one sentence, a framing one.
+- Section score = share of checks passed. Page rubric = mean over the scored sections, 0–100.
+- Sections below `rubric.min_section` (DRAFT 75) are "weak". Each weak section is one rubric diagnosis item.
+- The rubric does NOT change the total score or its weights (a product decision; not asked). It goes in the round report as `refinement: {score, sections: {key: {score, failed: [...]}}}`.
+
+**Loop**:
+- The reviser input gets `failures.diagnosis` (the items above), every round.
+- A round that passes every gate and the target score but has weak sections or missing keywords becomes a candidate: one more round is tried while rounds remain, and the best candidate is released (ranked by missing keywords, then weak sections, then total).
+- The round report gets `diagnosis` and `refinement`.
+- On an exception, `report["decision"]["diagnosis"]` holds the kept round's items (name + cause).
+
+**Logged**: command.build() appends one decision per round with a diagnosis to data/decisions/<slug>.jsonl (step "write", action "diagnose", subject "round <n>", who pipeline, reason = the item names and causes in one line, evidence = the items). This happens before the rationale is built, so the rationale's decisions list shows them.
+
+**Planted errors**:
+- A writer page with long sentences, and a reviser that returns short sentences only when its input holds a readability diagnosis with the style-guide row. Must improve and release without outside input. Readability must rise from round 1 to round 2, and the reviser input must contain the instruction and the row word for word.
+- A question section whose first sentence is framing → answer_first weak → a rubric item for that section.
+- A missing guideline row → "not run: rule … not found …" in the item.
+- An exception carries the diagnosis.
+
+## Accepted gaps (Stefan: "Publish without it", via Control 2026-12-02)
+A top-fact gap that the user accepted in the Workbench ("Accept as gap") no longer blocks release.
+- Accepted = a decision in data/decisions/<slug>.jsonl with `who: "user"`, `action: "resolve"`, that overrules a `top_fact_gap` exception whose `evidence.field` (or subject `field:<name>`) is the gap's field. The log is per programme, and a decision with a `slug` for another programme doesn't count.
+- A resolve by `who: "pipeline"`, a resolve of another exception kind or field, or no resolve: the gap still blocks.
+- Void when the field has a usable fact again: then it's not a gap, so nothing is accepted.
+- build_page(decisions=…): the `top_facts` check fails only for gaps that aren't accepted. report.json `accepted_gaps: [{field, who, when, reason, decision_id}]`; the release reason names them ("top-fact gap accepted by the user: state_recognition").
+- Rationale: one decisions row per accepted gap (action "gap accepted", the user's reason); the gap's fact row says "gap accepted by the user".

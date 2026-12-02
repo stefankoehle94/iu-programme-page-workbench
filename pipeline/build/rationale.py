@@ -167,9 +167,13 @@ def _facts(report, fact_doc, decisions, build_cfg) -> list:
             row["note"] = f"{st}: " + (hit[-1].get("reason") if hit else
                                        "not run: no decision for this fact in the log")
         rows.append(row)
+    accepted = {a["field"] for a in report.get("accepted_gaps") or []}
     for g in report.get("gaps") or []:
+        note = f"{g.get('reason')} (section {g.get('section')})"
+        if g.get("field") in accepted:
+            note += "; gap accepted by the user"
         rows.append({"field": g.get("field"), "value": "gap", "source": "—", "status": "gap",
-                     "used": False, "note": f"{g.get('reason')} (section {g.get('section')})"})
+                     "used": False, "note": note})
     return rows or ["not run: no facts in data/facts/<slug>.json"]
 
 
@@ -192,6 +196,9 @@ def _decisions(slug, report, decisions, derived) -> list:
                 rows.append({"subject": f"routine {action} decisions", "action": action,
                              "reason": f"{n} routine {action} decisions, not listed one by one",
                              "step": "summary"})
+    for a in report.get("accepted_gaps") or []:
+        rows.append({"subject": a["field"], "action": "gap accepted",
+                     "reason": a.get("reason") or "", "step": "facts"})
     dec = report.get("decision") or {}
     rows.append({"subject": f"page {slug}", "action": dec.get("status") or report.get("status"),
                  "reason": dec.get("reason") or report.get("reason") or "", "step": "build"})
