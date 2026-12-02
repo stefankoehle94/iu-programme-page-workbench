@@ -1,0 +1,11 @@
+{
+  "id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html",
+  "url": "https://www.wissenschaftsrat.de/SharedDocs/Pressemitteilungen/DE/PM_2021/PM_0421.html",
+  "fetched_at": "2026-12-02T01:46:16Z",
+  "hash": "sha256:e6ca7812a6ab3fb1104d247e4ac07f5dde3571d8e492f7b100e194b4698530b8",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": null,
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

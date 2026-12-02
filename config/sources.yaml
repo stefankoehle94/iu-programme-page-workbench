@@ -20,6 +20,9 @@ tiers:
       - www.xn--bafg-7qa.de      # bafög.de (punycode host)
       - web.arbeitsagentur.de    # BERUFENET, Entgeltatlas
       - www.kmk.org
+      - www.wissenschaftsrat.de    # approved 2026-12-02 (institutional accreditation)
+      - www.hochschulkompass.de    # approved 2026-12-02 (HRK register; 503 to robots so far)
+      - antrag.akkreditierungsrat.de   # approved 2026-12-02, HAND-SAVED ONLY (robots block)
   3:
     label: Research (only when a claim needs it; backs no field yet)
     domains: []
@@ -28,18 +31,36 @@ blocked:
   domains: []
 # Which external field each independent domain may prove. A domain proves nothing else.
 independent_fields:
-  akkreditierungsrat.de:   [accreditation]
-  zfu.de:                  []               # ZFU approval is not one of our fields yet
-  www.xn--bafg-7qa.de:     [public_funding]
-  web.arbeitsagentur.de:   [career_fields]
-  www.kmk.org:             [next_degree, state_recognition]
+  akkreditierungsrat.de:         [accreditation]
+  antrag.akkreditierungsrat.de:  [accreditation]
+  zfu.de:                        []         # ZFU approval is not one of our fields yet
+  www.xn--bafg-7qa.de:           [public_funding]
+  web.arbeitsagentur.de:         [career_fields]
+  www.kmk.org:                   [next_degree, state_recognition, admission_legal_basis]
+  www.wissenschaftsrat.de:       [accreditation]
+  www.hochschulkompass.de:       [state_recognition]
+# The pipeline never requests these hosts (their robots.txt blocks robots). Only a person saves
+# a page there; `python -m pipeline.run import-source` stores it as hand-saved (Stefan, 2026-12-02).
+hand_saved_only_hosts: [antrag.akkreditierungsrat.de]
 # Independent pages to snapshot (fetched with the same rules as iu.de: allowlist,
-# robots.txt, hash, date). programme: null = valid for every programme.
-# Checked 2026-12-02 — none of the programme-specific registers can be fetched today:
-#  - antrag.akkreditierungsrat.de (programme database): robots.txt disallows all robots.
-#  - zfu.de/lehrgangssuche: results load by script (Livewire), the page itself has none.
-#  - web.arbeitsagentur.de/berufenet: script-only app, needs a browser (Playwright: not approved).
-#  - www.hochschulkompass.de: answers 503 to the robot, robots.txt unreadable = skipped.
-# So accreditation, career fields, state recognition, public funding stay gaps until a
-# fetchable official page is added here.
-independent_pages: []
+# robots.txt, hash, date; HTTP 429/503 retried with backoff). programme: null = valid for every
+# programme. render: true = the page needs a browser (Playwright, pipeline/browser.py).
+# Checked 2026-12-02:
+#  - www.hochschulkompass.de answers 503 even after retries; robots.txt unreadable = skipped.
+#  - zfu.de/lehrgangssuche: needs a search in a browser; backs no field, so not fetched.
+#  - Thüringen science ministry: no public recognition notice found.
+independent_pages:
+  - url: https://web.arbeitsagentur.de/berufenet/beruf/58775     # Sozialarbeiter/in / Sozialpädagoge/-pädagogin
+    programme: soziale-arbeit
+    render: true
+  - url: https://www.wissenschaftsrat.de/SharedDocs/Pressemitteilungen/DE/PM_2021/PM_0421.html
+    programme: null                                              # IUBH/IU institutional reaccreditation 2021
+  - url: https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html
+    programme: null                                              # Hochschulzugang über berufliche Bildung
+# Pages only a person can save (open the url in a browser, "Save as… > Web page, HTML only",
+# store it under `file`). Until the file exists, its fields are gaps "waiting for hand-saved source".
+hand_saved_pages:
+  - url: https://antrag.akkreditierungsrat.de/   # TODO: the Soziale Arbeit B.A. entry; the user picks the exact page
+    programme: soziale-arbeit
+    file: data/hand_saved/akkreditierungsrat_soziale-arbeit.html
+    fields: [accreditation]

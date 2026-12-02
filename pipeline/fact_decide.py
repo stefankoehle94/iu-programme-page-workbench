@@ -93,7 +93,8 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     # authority rule (Stefan, 2026-12-02): IU proves only its own offer
     import yaml
     from pipeline.facts import (ROOT, authority_problems, external_claim_problems,
-                                marketing_problems, model_claim_problems, price_problems)
+                                marketing_problems, model_claim_problems, price_problems,
+                                time_limit_problems)
     sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     authority_bad = (authority_problems(field, url, sources_cfg) if url != "?" else
                      ["source page not found"]) if field else []
@@ -105,6 +106,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
                                fact.get("source_id"), sources_dir) if field else []
     if field and field["key"] == "price" and not model:
         promo_bad.append("price: a price needs its study model")
+    time_bad = time_limit_problems(fact.get("value", ""), fact.get("quote", ""))
     return [
         {"check": "quote on page", "passed": found,
          "detail": f"found word for word on {url}" if found else f"not found on {url} any more"},
@@ -114,6 +116,8 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
          if not authority_bad else authority_bad[0]},
         {"check": "no marketing", "passed": not marketing_bad,
          "detail": "plain wording" if not marketing_bad else marketing_bad[0]},
+        {"check": "still valid", "passed": not time_bad,
+         "detail": "no time limit, or still running" if not time_bad else time_bad[0]},
         {"check": "no promo price", "passed": not promo_bad,
          "detail": "regular price (or not a price)" if not promo_bad else promo_bad[0]},
         {"check": "model named in quote", "passed": not claim_bad,
@@ -335,7 +339,8 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         from pipeline.facts import _gap_reason
         why = "conflict unresolved" if fld["key"] in conflicted else \
             _gap_reason(fld, [f for f in facts if f.get("status") in ACCEPTED],
-                        doc.get("rejected", []))
+                        doc.get("rejected", []), doc.get("independent_checked"),
+                        doc.get("waiting_for_hand_saved"))
         gaps.append({"field": fld["key"], "label": fld["label"], "question": fld["question"],
                      "authority": fld.get("authority", "iu"), "risk": fld.get("risk"),
                      "reason": why})
@@ -344,9 +349,14 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         decisions[subject] = _dec(subject, "gap", f"No accepted fact for {fld['label']} ({why}); "
                                   "the page shows it as a gap, never a guess.", evidence)
         if fld["key"] in top_facts and why != "conflict unresolved":
+            wait = (doc.get("waiting_for_hand_saved") or {}).get(fld["key"])
+            ask = (f" To fill it: open {wait[0]['url']} in your browser, save the page as "
+                   f"{wait[0]['file']} (Save as… > Web page, HTML only), then run the facts step "
+                   "again." if wait else "")
+            exc_ev = {**evidence, **({"url": wait[0]["url"], "file": wait[0]["file"]} if wait else {})}
             decisions[subject + ":exception"] = _dec(
                 subject, "exception", f"Top fact missing: {fld['label']}. The page can't "
-                "answer its deciding question without it.", evidence, "top_fact_gap")
+                "answer its deciding question without it." + ask, exc_ev, "top_fact_gap")
     doc["gaps"] = gaps
     # only conflicts that are still open (settled-by-rank ones are decisions, not conflicts)
     doc["conflicts"] = [{**c, "fact_ids": [i for i in c["fact_ids"] if i in unresolved]}

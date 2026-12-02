@@ -197,6 +197,7 @@ def robots_allows(robots_txt: str, url: str, user_agent: str = "*") -> bool:
 
 # ---------- network ----------
 
+RETRY_STATUSES = (429, 503)
 DEFAULT_USER_AGENT = "IU-Case-Workbench/0.1 (case study; polite snapshot bot)"
 
 
@@ -207,12 +208,17 @@ def _now() -> str:
 def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
               out_dir: Path, only: str | None = None, *, user_agent: str = DEFAULT_USER_AGENT,
               pause_seconds: float = 1.0, transport=None,
-              independent: list[dict] | None = None) -> dict:
+              independent: list[dict] | None = None, renderer=None, retries: int = 2,
+              backoff_seconds: float = 2.0, manifest_name: str | None = None) -> dict:
     """Fetch hubs, discovered model pages, IU-wide pages and independent official pages;
     write snapshots + manifest.
 
-    Independent pages ({url, programme}: programme None = valid for all) must be on a
-    tier-2 host: IU's own pages are never independent (Stefan, 2026-12-02).
+    Independent pages ({url, programme, render}: programme None = valid for all) must be on a
+    tier-2 host: IU's own pages are never independent (Stefan, 2026-12-02). A page with
+    render: true comes from renderer(url, user_agent) -> (final_url, html), a real browser
+    (pipeline/browser.py), after the same allowlist and robots.txt checks. HTTP 429/503 is
+    retried `retries` times with backoff. Hosts in sources.yaml hand_saved_only_hosts are
+    never requested: only a person saves those pages (import_source).
 
     Safety rules: blocked/unknown hosts are never requested; a page is skipped when
     robots.txt cannot be read (except 404 = no rules) or disallows it; a redirect to a
@@ -221,6 +227,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     import httpx
 
     out_dir = Path(out_dir)
+    hand_only = {h.lower() for h in sources_cfg.get("hand_saved_only_hosts") or []}
     manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "independent": [],
                 "failures": []}
     robots: dict[str, str | None] = {}
@@ -234,10 +241,19 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     with httpx.Client(headers={"User-Agent": user_agent}, follow_redirects=True,
                       timeout=30, transport=transport) as client:
 
+        def get(url: str):
+            """GET with retries on 429/503 (busy servers), never on other statuses."""
+            for attempt in range(retries + 1):
+                r = client.get(url)
+                if r.status_code not in RETRY_STATUSES or attempt == retries:
+                    return r
+                time.sleep(backoff_seconds * 2 ** attempt)
+            return r
+
         def robots_txt(host: str) -> str | None:
             if host not in robots:
                 try:
-                    r = client.get(host + "/robots.txt")
+                    r = get(host + "/robots.txt")
                     robots[host] = r.text if r.status_code == 200 else (
                         "" if r.status_code == 404 else None)
                 except httpx.HTTPError:
@@ -250,6 +266,9 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             tier = tier_for(url, sources_cfg)
             if tier == "blocked":
                 return fail(url, "host not allowed in config/sources.yaml")
+            if urlsplit(url).netloc.lower() in hand_only:
+                return fail(url, "hand-saved only: the pipeline never requests this host; "
+                                 "the user saves the page (import-source)")
             sid = source_id(url)
             if sid in ids and ids[sid] != url:
                 return fail(url, f"source id {sid} already used by {ids[sid]}")
@@ -260,19 +279,30 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             if not robots_allows(rules, url, user_agent):
                 return fail(url, "robots.txt disallows")
             time.sleep(pause_seconds)
-            try:
-                r = client.get(url)
-            except httpx.HTTPError as e:
-                return fail(url, f"network error: {e}")
-            if r.status_code != 200:
-                return fail(url, f"HTTP {r.status_code}")
-            final = str(r.url)
-            if tier_for(final, sources_cfg) != tier:
-                return fail(url, f"redirected to {final} (different tier)")
-            info = {**extra, "http_status": r.status_code, "fetch_method": "httpx"}
+            render = extra.pop("render", False)
+            if render:
+                if renderer is None:
+                    return fail(url, "needs a browser renderer (pip install playwright)")
+                try:
+                    final, html = renderer(url, user_agent)
+                except Exception as e:  # noqa: BLE001 - browser errors are many kinds
+                    return fail(url, f"browser error: {e}")
+                info = {**extra, "fetch_method": "browser"}
+            else:
+                try:
+                    r = get(url)
+                except httpx.HTTPError as e:
+                    return fail(url, f"network error: {e}")
+                if r.status_code != 200:
+                    return fail(url, f"HTTP {r.status_code}")
+                final, html = str(r.url), r.text
+                info = {**extra, "http_status": r.status_code, "fetch_method": "httpx"}
+            if tier_for(final, sources_cfg) != tier or \
+                    urlsplit(final).netloc.lower() != urlsplit(url).netloc.lower() and render:
+                return fail(url, f"redirected to {final} (different host or tier)")
             if _clean(final) != _clean(url):
                 info["redirected_to"] = final
-            d = write_snapshot(out_dir, url, r.text, _now(), tier, info)
+            d = write_snapshot(out_dir, url, html, _now(), tier, info)
             ids[sid] = url
             done[url] = d.name
             return d.name
@@ -308,11 +338,48 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                                   "(config/sources.yaml)")
                 sid = None
             else:
-                sid = snap(page["url"], {"role": "independent", "for_programme": prog})
+                sid = snap(page["url"], {"role": "independent", "for_programme": prog,
+                                         "render": bool(page.get("render"))})
             manifest["independent"].append({"url": page["url"], "id": sid})
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = "manifest.json" if not only else f"manifest_{only}.json"
+    name = manifest_name or ("manifest.json" if not only else f"manifest_{only}.json")
     (out_dir / name).write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
                                 encoding="utf-8")
     return manifest
+
+
+# ---------- hand-saved official pages (Stefan, 2026-12-02) ----------
+
+def import_source(url: str, html_path, sources_cfg: dict, out_dir: Path,
+                  programme: str | None = None, saved_at: str | None = None) -> Path:
+    """Store an official page the user saved by hand (robots.txt is for robots, not people).
+    No network. Only independent (tier-2) hosts; IU's own pages are never independent.
+    Labelled saved_by=user, fetch_method=hand-saved, with the original url, date and hash."""
+    tier = tier_for(url, sources_cfg)
+    if tier == 1:
+        raise ValueError(f"{url}: IU's own page cannot be an independent source")
+    if tier != 2:
+        raise ValueError(f"{url}: host is not an allowed independent source in config/sources.yaml")
+    html = Path(html_path).read_text(encoding="utf-8", errors="replace") \
+        if Path(html_path).exists() else ""
+    if not html.strip():
+        raise ValueError(f"{html_path}: file is empty or missing")
+    return write_snapshot(out_dir, url, html, saved_at or _now(), tier,
+                          {"role": "independent", "for_programme": programme,
+                           "fetch_method": "hand-saved", "saved_by": "user",
+                           "saved_file": Path(html_path).name})
+
+
+def import_hand_saved(pages: list[dict], sources_cfg: dict, out_dir: Path, root: Path) -> dict:
+    """Import every hand-saved page whose file exists; list the missing ones as waiting."""
+    out = {"imported": [], "waiting": []}
+    for page in pages or []:
+        f = Path(root) / page["file"]
+        if f.exists():
+            d = import_source(page["url"], f, sources_cfg, out_dir, page.get("programme"))
+            out["imported"].append(d.name)
+        else:
+            out["waiting"].append({"url": page["url"], "file": page["file"],
+                                   "fields": page.get("fields") or []})
+    return out

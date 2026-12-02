@@ -6,7 +6,8 @@ from pathlib import Path
 
 import yaml
 
-from pipeline.fetch import DEFAULT_USER_AGENT, fetch_all, verify_snapshot
+from pipeline.browser import playwright_renderer
+from pipeline.fetch import DEFAULT_USER_AGENT, fetch_all, import_hand_saved, verify_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -25,9 +26,16 @@ def cmd_fetch(args) -> int:
     iu_wide = _load("iu_wide_pages.yaml").get("pages", [])
     settings = _load("settings.yaml").get("fetch", {})
     sources_cfg = _load("sources.yaml")
+    if args.independent_only:             # leave the iu.de snapshots as they are
+        programmes, iu_wide = [], []
     manifest = fetch_all(programmes, iu_wide, sources_cfg, SOURCES_DIR,
+                         manifest_name="manifest_independent.json" if args.independent_only
+                         else None,
                          only=args.programme,
                          independent=sources_cfg.get("independent_pages") or [],
+                         renderer=playwright_renderer(),
+                         retries=settings.get("retries", 2),
+                         backoff_seconds=settings.get("backoff_seconds", 2.0),
                          user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
                          pause_seconds=settings.get("pause_seconds", 1.0))
     for slug, entry in manifest["programmes"].items():
@@ -66,14 +74,18 @@ def cmd_facts(args) -> int:
     import json
 
     from pipeline.extract import Extractor
-    from pipeline.facts import (build_fact_file, load_fields, merge_with_previous,
-                                render_report, visible_text)
+    from pipeline.facts import (build_fact_file, fields_for_source, load_fields,
+                                merge_with_previous, render_report, visible_text)
     from pipeline.llm import ClaudeUnavailable, claude_code_runner
 
     slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
     if args.programme not in slugs:
         print(f"Unknown programme: {args.programme}")
         return 2
+    hand = import_hand_saved(_load("sources.yaml").get("hand_saved_pages") or [],
+                             _load("sources.yaml"), SOURCES_DIR, ROOT)
+    for w in hand["waiting"]:
+        print(f"WAITING for hand-saved page: save {w['url']} as {w['file']} ({', '.join(w['fields'])})")
     sources = _sources_for(args.programme)
     print(f"{len(sources)} sources for {args.programme}")
     if args.dry_run:
@@ -82,6 +94,9 @@ def cmd_facts(args) -> int:
     fields = load_fields()
     model = _load("models.yaml")["agents"]["extractor"]
     extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw")
+    ind_extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw",
+                              prompt_path=ROOT / "prompts" / "extractor_independent.md")
+    sources_cfg = _load("sources.yaml")
     raws, failed = [], []
     for sid in sources:
         text = (visible_text(sid, SOURCES_DIR) or "").strip()
@@ -90,7 +105,13 @@ def cmd_facts(args) -> int:
             print(f"  {sid}: SKIPPED (no visible text)")
             continue
         try:
-            found = extractor.extract(sid, text, fields)
+            meta = json.loads((SOURCES_DIR / sid / "meta.json").read_text(encoding="utf-8"))
+            own = fields_for_source(meta, fields, sources_cfg)
+            if not own:
+                print(f"  {sid}: no field to look for")
+                continue
+            ex = ind_extractor if own is not fields else extractor
+            found = ex.extract(sid, text, own)
             raws += found
             print(f"  {sid}: {len(found)} proposed")
         except ClaudeUnavailable as e:     # not installed / not logged in: stop, nothing saved
@@ -133,6 +154,19 @@ def cmd_facts(args) -> int:
     return 1 if failed else 0
 
 
+def cmd_import_source(args) -> int:
+    """The user saved an official page by hand (e.g. a register that blocks robots)."""
+    from pipeline.fetch import import_source
+    try:
+        d = import_source(args.url, args.file, _load("sources.yaml"), SOURCES_DIR,
+                          programme=args.programme)
+    except ValueError as e:
+        print(f"REFUSED: {e}")
+        return 2
+    print(f"saved {d.name} (hand-saved by the user, {args.url})")
+    return 0
+
+
 def cmd_build(args) -> int:
     from pipeline.build.command import build
     from pipeline.llm import ClaudeUnavailable, claude_code_runner
@@ -154,11 +188,18 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     f = sub.add_parser("fetch", help="snapshot hub, model and IU-wide pages")
     f.add_argument("--programme", help="only this programme slug")
+    f.add_argument("--independent-only", action="store_true",
+                   help="only the independent official pages in config/sources.yaml")
     f.set_defaults(func=cmd_fetch)
     x = sub.add_parser("facts", help="extract and gate facts for one programme")
     x.add_argument("--programme", required=True)
     x.add_argument("--dry-run", action="store_true", help="only list the sources")
     x.set_defaults(func=cmd_facts)
+    i = sub.add_parser("import-source", help="store an official page the user saved by hand")
+    i.add_argument("--url", required=True, help="the page's original address")
+    i.add_argument("--file", required=True, help="the saved .html file")
+    i.add_argument("--programme", help="programme slug, or leave out for all programmes")
+    i.set_defaults(func=cmd_import_source)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)

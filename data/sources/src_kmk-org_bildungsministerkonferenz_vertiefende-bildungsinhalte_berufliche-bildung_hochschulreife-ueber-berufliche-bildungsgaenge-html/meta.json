@@ -1,0 +1,11 @@
+{
+  "id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
+  "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
+  "fetched_at": "2026-12-02T01:46:17Z",
+  "hash": "sha256:4027304de84ccd0780e059b4ce61bd1b724a1bbf640491ee1cd405244759c9fd",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": null,
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

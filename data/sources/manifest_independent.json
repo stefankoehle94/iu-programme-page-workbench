@@ -1,0 +1,20 @@
+{
+  "run_at": "2026-12-02T01:46:03Z",
+  "programmes": {},
+  "iu_wide": [],
+  "independent": [
+    {
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
+      "id": "src_web-arbeitsagentur-de_berufenet_beruf_58775"
+    },
+    {
+      "url": "https://www.wissenschaftsrat.de/SharedDocs/Pressemitteilungen/DE/PM_2021/PM_0421.html",
+      "id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
+    },
+    {
+      "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
+      "id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html"
+    }
+  ],
+  "failures": []
+}

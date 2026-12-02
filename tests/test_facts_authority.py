@@ -88,9 +88,9 @@ def sources_dir(tmp_path):
     iu("hochschule", "<p>IU ist eine staatlich anerkannte Hochschule.</p>", wide)
     iu("bachelor/x/recognition", "<p>Der Studiengang ist akkreditiert bis 2030 laut IU.</p>")
     write_snapshot(d, "https://akkreditierungsrat.de/register/x/",
-                   page("<p>Der Studiengang ist akkreditiert bis 2030.</p>"), NOW, 2)
+                   page("<p>Der Studiengang der IU ist akkreditiert bis 2030.</p>"), NOW, 2)
     write_snapshot(d, "https://akkreditierungsrat.de/register/y/",
-                   page("<p>Der Studiengang ist akkreditiert bis 2031.</p>"), NOW, 2)
+                   page("<p>Der Studiengang der IU ist akkreditiert bis 2031.</p>"), NOW, 2)
     write_snapshot(d, "https://www.kmk.org/berufe/",
                    page("<p>Berufsfeld Sozialarbeit und Sozialpädagogik</p>"), NOW, 2)
     write_snapshot(d, "https://www.kmk.org/master/",
@@ -112,7 +112,7 @@ def raw(**kw):
 
 def accreditation_raw(sid="src_akkreditierungsrat-de_register_x", **kw):
     return raw(field="accreditation", value="akkreditiert bis 2030",
-               quote="akkreditiert bis 2030", source_id=sid, model=None, **kw)
+               quote="der IU ist akkreditiert bis 2030", source_id=sid, model=None, **kw)
 
 
 def problems_of(r, sources_dir, fields, cfg=CFG):
@@ -412,7 +412,7 @@ def test_same_numbers_other_wording_is_accepted_not_conflict(sources_dir, fields
 def test_independent_sources_that_disagree_stay_conflict(sources_dir, fields):
     """Top rank (independent) disagrees with itself: no winner, nobody rejected, exception."""
     second = accreditation_raw("src_akkreditierungsrat-de_register_y")
-    second.update(value="akkreditiert bis 2031", quote="akkreditiert bis 2031")
+    second.update(value="akkreditiert bis 2031", quote="der IU ist akkreditiert bis 2031")
     doc, dec = _decided([accreditation_raw(), second], sources_dir, fields)
     assert [f["status"] for f in doc["facts"]] == ["conflict", "conflict"]
     assert len(doc["conflicts"]) == 1

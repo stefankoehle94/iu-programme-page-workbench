@@ -6,3 +6,4 @@ beautifulsoup4>=4.12
 streamlit>=1.40
 pydantic>=2
 watchdog>=4             # lets the workbench reload changed helper files
+playwright>=1.49            # renders script-built official pages (BERUFENET); then: python -m playwright install chromium

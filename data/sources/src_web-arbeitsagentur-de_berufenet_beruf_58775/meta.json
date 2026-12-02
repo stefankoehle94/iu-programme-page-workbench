@@ -1,0 +1,10 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
+  "fetched_at": "2026-12-02T01:46:14Z",
+  "hash": "sha256:058622f600d2e25dbaeca228e118d11c11ae955501beac06bc3acfda018cf8ad",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "soziale-arbeit",
+  "fetch_method": "browser"
+}

@@ -44,7 +44,7 @@ class Extractor:
         return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
     def _request(self, text: str, fields: list[dict]) -> dict:
-        field_list = "\n".join(f"- {f['key']}: {f['label']} (scope: {f['scope']})"
+        field_list = "\n".join(f"- {f['key']}: {f.get('hint') or f['label']} (scope: {f['scope']})"
                                for f in fields)
         return {"model": self.model, "system": self.prompt, "schema": SCHEMA,
                 "user": f"Field list:\n{field_list}\n\n"

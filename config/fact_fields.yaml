@@ -2,6 +2,7 @@
 # plus "content" (what you learn) and "basics".
 # Approved by Stefan on 2026-12-01; content fields approved 2026-12-02.
 # risk: high = a wrong value hurts the visitor most; it decides which gaps are exceptions.
+# label = short display text (the page's fact box shows it); hint = longer text for the extractor.
 # scope: programme = per programme · model = per study model · iu = IU-wide (same for all)
 #
 # authority (Stefan, 2026-12-02) — who may prove the fact:
@@ -14,6 +15,14 @@
 rules:
   quote_min_words: 2        # shorter quotes ("359 €") match almost anywhere
   quote_min_chars: 8
+    # Admission split (Stefan, 2026-12-02): "IU admits you with a Meister" is IU's own rule; the
+  # general legal rule behind it ("Meister ersetzt Hochschulreife") is external
+  # (admission_legal_basis). These words in an IU admission VALUE reject it as an external claim.
+  legal_rule_words_by_field:
+    admission_ohne_abitur: ["ersetzt", "ersetzen", "gleichgestellt", "gleichgestellte",
+                            "Hochschulzugangsberechtigung", "Hochschulreife gleich", "gilt als"]
+    admission_abitur:      ["ersetzt", "ersetzen", "gleichgestellt", "gleichgestellte",
+                            "Hochschulzugangsberechtigung", "gilt als"]
   # Conflict between equally reliable sources: this page kind wins first (2026-12-02).
   # independent = independent official source (only ever backs external fields).
   conflict_page_order: [independent, programme, iu, external]
@@ -27,7 +36,8 @@ rules:
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
   option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
-                       contents, specialisations, modules_per_semester, learning_method]
+                       contents, specialisations, modules_per_semester, learning_method,
+                       admission_legal_basis]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
   # of these phrases is rejected; the extractor must find a plain quote or leave it out.
   # Case-insensitive, whole words. "100 %" also matches "100%".
@@ -50,6 +60,9 @@ rules:
                          "Akkreditierung", "Akkreditierungen", "gleichwertig", "gleichwertige",
                          "gleichwertigen", "Arbeitsmarkt", "Jobchancen", "Berufsaussichten",
                          "Fachkräftemangel"]
+# Facts about the institution itself (fields with about: institution) must name it in the
+# quote: an official page often reports on several universities (2026-12-02).
+institution_names: ["IU", "IUBH", "IU Internationale Hochschule", "IUBH Internationale Hochschule"]
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 study_models:
@@ -65,20 +78,21 @@ fields:
   # 1 Can I get in?
   - {key: admission_abitur,      question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
   - {key: admission_ohne_abitur, question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung ohne Abitur"}
+  - {key: admission_legal_basis, question: admission,   authority: external, risk: low,  scope: iu,        label: "Rechtsgrundlage Hochschulzugang", hint: "Rechtsgrundlage des Hochschulzugangs (z. B. Meister = Hochschulreife)"}
   - {key: nc,                    question: admission,   authority: iu,       risk: high, scope: programme, label: "Numerus clausus (NC)"}
   # 2 Can I afford it?
   - {key: price,                 question: cost,        authority: iu,       risk: high, scope: model,     label: "Preis je Studien- und Zeitmodell"}
   - {key: trial_month,           question: cost,        authority: iu,       risk: low,  scope: model,     label: "Probemonat"}
-  - {key: funding,               question: cost,        authority: iu,       risk: low,  scope: model,     label: "IU-eigene Finanzierung / Kostenübernahme (z. B. Praxispartner, Förderung der IU)"}
-  - {key: public_funding,        question: cost,        authority: external, risk: high, scope: programme, label: "Staatliche Förderung (BAföG, Studienkredit)"}
+  - {key: funding,               question: cost,        authority: iu,       risk: low,  scope: model,     label: "Finanzierung / Kostenübernahme", hint: "IU-eigene Finanzierung / Kostenübernahme (z. B. Praxispartner, Förderung der IU)"}
+  - {key: public_funding,        question: cost,        authority: external, risk: high, scope: programme, label: "Staatliche Förderung", hint: "Staatliche Förderung (BAföG, Studienkredit)"}
   # 3 Can I manage it alongside my life?
   - {key: duration,              question: time_model,  authority: iu,       risk: high, scope: model,     label: "Studiendauer je Zeitmodell"}
   - {key: study_start,           question: time_model,  authority: iu,       risk: low,  scope: model,     label: "Studienstart"}
   - {key: exam_format,           question: time_model,  authority: iu,       risk: low,  scope: iu,        label: "Prüfungsform"}
   # 4 Is it recognised?
-  - {key: state_recognition,     question: recognition, authority: external, risk: high, scope: iu,        label: "Staatliche Anerkennung"}
-  - {key: accreditation,         question: recognition, authority: external, risk: high, scope: programme, label: "Akkreditierung"}
-  - {key: degree,                question: recognition, authority: iu,       risk: high, scope: programme, label: "Abschluss (Titel, z. B. B.A.)"}
+  - {key: state_recognition,     question: recognition, authority: external, risk: high, scope: iu,        label: "Staatliche Anerkennung", about: institution}
+  - {key: accreditation,         question: recognition, authority: external, risk: high, scope: programme, label: "Akkreditierung", about: institution}
+  - {key: degree,                question: recognition, authority: iu,       risk: high, scope: programme, label: "Abschluss", hint: "Abschluss (Titel, z. B. B.A.)"}
   - {key: ects,                  question: recognition, authority: iu,       risk: high, scope: model,     label: "ECTS-Punkte"}
   # 5 Where does it lead?
   - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder"}
