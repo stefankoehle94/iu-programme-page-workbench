@@ -553,7 +553,7 @@ def decide_status(fact: dict, conflict_ids: set, audit_every: int | None = None,
 
 def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
                 checked: dict | None = None, waiting: dict | None = None,
-                unfetched: dict | None = None) -> str:
+                unfetched: dict | None = None, no_source: dict | None = None) -> str:
     key = field["key"]
     mine = [r for r in rejected if (r.get("raw") or {}).get("field") == key]
     problems = [p for r in mine for p in r.get("problems", [])]
@@ -566,7 +566,9 @@ def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
                         if not str((r.get("raw") or {}).get("source_id", "")).startswith("src_iu-de")]
         if ind_rejected:
             extra.append("independent proposals rejected: " + ind_rejected[0])
-        if (unfetched or {}).get(key):
+        if (no_source or {}).get(key):
+            extra.append("no source by rule: " + "; ".join(no_source[key]))
+        elif (unfetched or {}).get(key):
             extra.append("listed but not fetched yet: " + ", ".join(unfetched[key]))
         if iu_only:
             extra.append("only IU's own pages say it")
@@ -578,7 +580,7 @@ def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
         if (checked or {}).get(key):
             return (f"independent source checked ({', '.join(checked[key])}), no matching "
                     f"statement{tail}")
-        if iu_only and not (unfetched or {}).get(key):
+        if iu_only and not (unfetched or {}).get(key) and not (no_source or {}).get(key):
             return ("only IU's own pages say this; it needs an independent official source, "
                     "and none was found")
         return "no independent official source checked" + tail
@@ -610,9 +612,11 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
     return [f for f in fields if f["key"] in listed]
 
 
-def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict) -> dict:
+def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
+                        selected: set[str] | None = None) -> dict:
     """{field: [source ids]} of the independent snapshots that could prove it for this
-    programme (host listed for the field; page for all programmes or this one)."""
+    programme (host listed for the field; page for all programmes or this one). With
+    `selected`, only pages this run's discovery chose (hand-saved pages always count)."""
     listed = sources_cfg.get("independent_fields") or {}
     out: dict[str, list[str]] = {}
     for d in sorted(Path(sources_dir).iterdir()) if Path(sources_dir).exists() else []:
@@ -621,6 +625,9 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict) ->
             continue
         meta = json.loads(m.read_text(encoding="utf-8"))
         if meta.get("role") != "independent" or meta.get("for_programme") not in (None, programme):
+            continue
+        if (selected is not None and meta.get("fetch_method") != "hand-saved"
+                and meta.get("url") not in selected):
             continue
         for key in listed.get(urlsplit(meta.get("url", "")).netloc.lower()) or []:
             out.setdefault(key, []).append(d.name)
@@ -672,7 +679,8 @@ def independent_unfetched(programme: str, sources_dir: Path, sources_cfg: dict) 
     have = {urlsplit(json.loads((d / "meta.json").read_text(encoding="utf-8")).get("url", ""))
             .netloc.lower()
             for d in (Path(sources_dir).iterdir() if Path(sources_dir).exists() else [])
-            if (d / "meta.json").exists()}
+            if (d / "meta.json").exists()
+            and json.loads((d / "meta.json").read_text(encoding="utf-8")).get("role") != "search"}
     out: dict[str, list[str]] = {}
     for host, keys in (sources_cfg.get("independent_fields") or {}).items():
         if host not in have:
@@ -709,7 +717,7 @@ def _settle(facts: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
 
 
 def build_fact_file(programme: str, raws: list[dict], fields: list[dict], sources_dir: Path,
-                    sources_cfg: dict) -> dict:
+                    sources_cfg: dict, selected: set[str] | None = None) -> dict:
     """All proposed facts → accepted facts (with status), conflicts, gaps, rejected."""
     facts, rejected, seen = [], [], set()
     for raw in raws:
@@ -722,7 +730,7 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
     facts, conflicts, variants = _settle(facts)
-    checked = independent_checked(programme, sources_dir, sources_cfg)
+    checked = independent_checked(programme, sources_dir, sources_cfg, selected)
     waiting = waiting_for_hand_saved(programme, sources_dir, sources_cfg)
     unfetched = independent_unfetched(programme, sources_dir, sources_cfg)
     return {"programme": programme, "facts": facts, "conflicts": conflicts,
@@ -852,4 +860,37 @@ def render_report(doc: dict, open_exceptions: list[dict] | None = None) -> str:
         raw = r.get("raw") or {}
         lines.append(f"- {raw.get('field')}: {raw.get('value')!r} ({raw.get('source_id')}) — "
                      + "; ".join(r.get("problems") or []))
+    return "\n".join(lines) + "\n"
+
+
+def render_summary(slugs: list[str], facts_dir: Path) -> str:
+    """One table for all programmes (fields x programmes): number of accepted facts, or the
+    gap's reason, so programmes built by the same rules can be compared."""
+    fields = load_fields()
+    docs = {}
+    for slug in slugs:
+        f = Path(facts_dir) / f"{slug}.json"
+        docs[slug] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    lines = ["# Facts for all programmes", "",
+             "Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, "
+             "config/source_rules.yaml). Number = accepted facts; otherwise the gap's reason.", "",
+             "| field | authority | " + " | ".join(slugs) + " |",
+             "|---|---|" + "---|" * len(slugs)]
+    for fld in fields:
+        row = []
+        for slug in slugs:
+            d = docs[slug]
+            n = sum(1 for f in d.get("facts", []) if f.get("field") == fld["key"]
+                    and f.get("status") in ("auto_accepted", "approved"))
+            gap = next((g for g in d.get("gaps", []) if g["field"] == fld["key"]), None)
+            row.append(str(n) if n else ("gap: " + gap["reason"][:90].replace("|", "/")
+                                         if gap else "–"))
+        lines.append(f"| {fld['key']} | {fld.get('authority', 'iu')} | " + " | ".join(row) + " |")
+    lines += ["", "## Totals", "",
+              "| programme | accepted | gaps | per-model gaps | open exceptions |", "|---|---|---|---|---|"]
+    for slug in slugs:
+        d = docs[slug]
+        acc = sum(1 for f in d.get("facts", []) if f.get("status") in ("auto_accepted", "approved"))
+        lines.append(f"| {slug} | {acc} | {len(d.get('gaps', []))} | "
+                     f"{len(d.get('model_gaps', []))} | {d.get('open_exceptions', '–')} |")
     return "\n".join(lines) + "\n"

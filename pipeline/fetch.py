@@ -385,13 +385,18 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             prog = page.get("programme")
             if only and prog not in (None, only):
                 continue
-            if tier_for(page["url"], sources_cfg) != 2:
-                fail(page["url"], "independent pages must be on a tier-2 host "
-                                  "(config/sources.yaml)")
+            t = tier_for(page["url"], sources_cfg)
+            if t != 2:
+                fail(page["url"], "host not allowed in config/sources.yaml" if t == "blocked"
+                     else "independent pages must be on a tier-2 host (config/sources.yaml)")
                 sid = None
             else:
-                sid = snap(page["url"], {"role": "independent", "for_programme": prog,
-                                         "render": bool(page.get("render"))})
+                extra = {"role": page.get("role", "independent"), "for_programme": prog,
+                         "render": bool(page.get("render"))}
+                for k in ("rule", "term"):           # which source rule found it (discover.py)
+                    if page.get(k):
+                        extra[k] = page[k]
+                sid = snap(page["url"], extra)
             manifest["independent"].append({"url": page["url"], "id": sid})
 
     out_dir.mkdir(parents=True, exist_ok=True)

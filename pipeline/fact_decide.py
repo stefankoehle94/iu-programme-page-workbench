@@ -347,7 +347,8 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         why = "conflict unresolved" if fld["key"] in conflicted else \
             _gap_reason(fld, [f for f in facts if f.get("status") in ACCEPTED],
                         doc.get("rejected", []), doc.get("independent_checked"),
-                        doc.get("waiting_for_hand_saved"), doc.get("independent_unfetched"))
+                        doc.get("waiting_for_hand_saved"), doc.get("independent_unfetched"),
+                        doc.get("discovery_none"))
         gaps.append({"field": fld["key"], "label": fld["label"], "question": fld["question"],
                      "authority": fld.get("authority", "iu"), "risk": fld.get("risk"),
                      "reason": why})
