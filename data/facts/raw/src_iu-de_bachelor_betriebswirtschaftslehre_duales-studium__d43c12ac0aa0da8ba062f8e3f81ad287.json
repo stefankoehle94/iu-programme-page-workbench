@@ -1,0 +1,92 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Betriebswirtschaftslehre (B.A.)",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "systemakkreditiert; Studiengänge einzeln akkreditiert, Siegel des Akkreditierungsrates",
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung",
+    "quote": "Accounting & Controlling Artificial Intelligence Digital Business Handelsmanagement International Management Logistikmanagement Nachhaltigkeitsmanagement Pflegemanagement Projektmanagement Sozialmanagement Steuerberatung Unternehmensführung",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Duales myStudium",
+    "quote": "Im Dualen Studium oder im Dualen myStudium",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt die Studiengebühren (0€)",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, teils online per Live-Videokonferenz",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbstständige Aneignung der Theorie online über myCampus, optionale Begleitveranstaltungen",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "model": "Duales myStudium"
+  }
+]

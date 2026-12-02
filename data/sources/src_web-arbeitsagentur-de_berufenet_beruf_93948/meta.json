@@ -1,0 +1,12 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
+  "fetched_at": "2026-12-02T11:59:08Z",
+  "hash": "sha256:065d7c37fda4ab74f757de644d15b0cf3a76873489cc5f9ed7681c99f137891e",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "soziale-arbeit",
+  "rule": "berufenet_study_subject",
+  "term": "Soziale Arbeit",
+  "fetch_method": "browser"
+}

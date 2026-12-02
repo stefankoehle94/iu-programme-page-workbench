@@ -1,0 +1,56 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Zulassung ohne Abitur mit Aufstiegsfortbildung, Meisterbrief oder zweijähriger Berufsausbildung plus drei Jahre Berufserfahrung",
+    "quote": "Wirtschaftspsychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "in der Regel 7 Semester",
+    "quote": "Das\nduale Studium\ndauert in der Regel 7 Semester.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Science (B.Sc.)",
+    "quote": "Wirtschaftspsychologie (B.Sc.)",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "Deinen Wirtschaftspsychologie Bachelor kannst Du in verschiedenen Studienformen studieren.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Personalberatung, Unternehmensberatung, Coaching/Mediation",
+    "quote": "Mit Deinem Studium Wirtschaftspsychologie wirst Du zur gefragten Ansprechperson, um unternehmerische Prozesse mit Menschen gezielt zu steuern. Zum Beispiel:",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Führung und Karriereplanung, Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Kaufentscheidung, Coaching und Personalentwicklung",
+    "quote": "Außerdem kannst Du Dein Wissen ganz individuell vertiefen in ausgewählten Spezialisierungen wie",
+    "model": null
+  }
+]

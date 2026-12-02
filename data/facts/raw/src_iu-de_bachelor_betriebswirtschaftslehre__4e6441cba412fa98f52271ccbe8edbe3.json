@@ -1,0 +1,56 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet komplett auf einen Numerus Clausus (NC).",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zugangsberechtigung mit Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+    "quote": "Betriebswirtschaftslehre kannst Du ohne Abitur studieren, wenn Du einen Meisterbrief besitzt, eine Aufstiegsfortbildung (z. B. als IHK-Fachwirt:in) absolviert hast oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "in der Regel 7 Semester",
+    "quote": "dauert in der Regel 7 Semester.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Betriebswirtschaftslehre (B.A.)",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "Deinen Bachelor Betriebswirtschaftslehre kannst Du in verschiedenen Studienformen studieren.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Logistik, Marketing, E-Commerce, Industrie, Finanzdienstleistung",
+    "quote": "In der Logistik, im Marketing, im E-Commerce, in der Industrie, in der Finanzdienstleistung und so weiter.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit starten",
+    "quote": "Jederzeit starten:",
+    "model": "Fernstudium"
+  }
+]
