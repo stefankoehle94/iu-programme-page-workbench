@@ -87,7 +87,21 @@ def _has_word(hint: str, text: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(hint.lower())}", text) is not None
 
 
-def _match_topic(question: str, topics: dict, sections: dict):
+def not_for_degree(degree) -> set[str]:
+    """Fact fields that do not apply to this degree (config/fact_fields.yaml `degrees`), e.g.
+    Abitur fields on a Master. An unknown degree level excludes nothing."""
+    from pipeline.facts import fields_for_degree, load_fields
+    fields = load_fields()
+    return {f["key"] for f in fields} - {f["key"] for f in fields_for_degree(fields, degree)}
+
+
+def _template_applies(t: dict, level: str | None, excluded: set[str]) -> bool:
+    if level and t.get("degrees") and level not in t["degrees"]:
+        return False
+    return not any(n["field"] in excluded for n in t["needs"])
+
+
+def _match_topic(question: str, topics: dict, sections: dict, excluded: set[str] = frozenset()):
     """First topic with a hint in the question -> (topic, fact fields that can answer it).
 
     hints as a dict {word: [fields]} name the answering fields; as a plain list, any field of
@@ -100,6 +114,7 @@ def _match_topic(question: str, topics: dict, sections: dict):
             fields = [f for h, fs in hints.items() if _has_word(h, q) for f in fs]
         else:
             fields = sections.get(cfg["section"], []) if any(_has_word(h, q) for h in hints) else []
+        fields = [f for f in fields if f not in excluded]     # only fields of this degree
         if fields:
             return topic, list(dict.fromkeys(fields))
     return None
@@ -123,10 +138,13 @@ def build_candidates(programme: dict, templates: dict, sources_dir: Path,
     # Search names: short names people type instead of the full name (config/programmes.yaml
     # search_names, e.g. an abbreviation). Used for search phrases only; questions keep the
     # full name. Same facts back them; search volume decides which one leads.
+    from pipeline.facts import degree_level
+    level, excluded = degree_level(programme.get("degree")), not_for_degree(programme.get("degree"))
+    applicable = [t for t in templates["templates"] if _template_applies(t, level, excluded)]
     search_names = [n.strip() for n in programme.get("search_names") or [] if n.strip()]
-    variants = [(t, name.lower(), f"template:{t['pattern']}") for t in templates["templates"]]
+    variants = [(t, name.lower(), f"template:{t['pattern']}") for t in applicable]
     variants += [(t, n.lower(), f"template:{t['pattern']} (search name {n})")
-                 for n in search_names for t in templates["templates"]
+                 for n in search_names for t in applicable
                  if "{name}" in t["pattern"] and "{Name}" not in t["pattern"]]
     for t, spelled, source in variants:
         if t["topic"] not in topics:
@@ -145,7 +163,7 @@ def build_candidates(programme: dict, templates: dict, sources_dir: Path,
         text = (d / "text.txt").read_text(encoding="utf-8")
         for q in re.findall(r"^F: (.+)$", text, re.M):
             q = re.sub(r"\s+", " ", q).strip()
-            match = _match_topic(q, topics, sections)
+            match = _match_topic(q, topics, sections, excluded)
             if match is None:
                 continue
             topic, fields = match
