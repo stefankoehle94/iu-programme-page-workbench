@@ -28,7 +28,7 @@ Hold: control stays. Difference not clear enough: cta_rate 4.4% (control) vs 2.6
 
 ## Weakest spot
 
-Entry intent 'quereinstieg' has the lowest CTA rate (2.4% of 166 views). Its own question is answered in section 'career', which is not near the top, so the proposal moves it directly under the hero.
+Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own question is answered in section 'admission', which is not near the top, so the proposal moves it directly under the hero.
 
 ## Not measured
 
@@ -38,13 +38,13 @@ Entry intent 'quereinstieg' has the lowest CTA rate (2.4% of 166 views). Its own
 
 ## Flow proposal
 
-Status: **blocked**. Blocked: the default page itself fails gates facts_allowed, numbers_in_facts (rebuild it from the current facts). No flow is proposed until then; afterwards run `python -m pipeline.experiments propose t1-soziale-arbeit-default-vs-control`.
+Status: **blocked**. Blocked: the page has open exceptions: release_blocked (run:write) (the user resolves them first). No flow is proposed until then; afterwards run `python -m pipeline.experiments propose t1-soziale-arbeit-default-vs-control`.
 
 | gate | result | issues |
 |---|---|---|
 | same_core_facts | pass | – |
-| facts_allowed | FAIL | s3: f_src_iu-de_duales-studium_faq_funding_all_1695c4: unknown fact id; s4: f_src_iu-de_finanzielles_kosten_funding_Duales-Studium_d5cabc: unknown fact id; s6: f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_7b48d3: unknown fact id; s9: f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_7af582: unknown fact id; s10: f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_f7e9fd: unknown fact id; table cost: f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_1695c4: unknown fact id; table cost: f_src_iu-de_bachelor_soziale-arbeit_fernstudium_funding_Fernstudium_341410: unknown fact id |
-| numbers_in_facts | FAIL | s4: number(s) 0 not in the cited facts: 'Im Dualen Studium zahlst Du ab 0 €, weil Dein Praxispartner finanziert.' |
+| facts_allowed | pass | – |
+| numbers_in_facts | pass | – |
 | du | pass | – |
 | one_primary_cta | pass | – |
 | no_pressure | pass | – |
