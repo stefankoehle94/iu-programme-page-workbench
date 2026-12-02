@@ -158,7 +158,10 @@ def _facts_one(slug: str, args) -> int:
     if args.dry_run:
         print("\n".join(sources))
         return 0
-    fields = load_fields()
+    from pipeline.facts import fields_for_degree, top_facts_for
+    programme = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
+    all_fields = load_fields()
+    fields = fields_for_degree(all_fields, programme.get("degree", ""))   # option A
     model = _load("models.yaml")["agents"]["extractor"]
     extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw")
     ind_extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw",
@@ -197,6 +200,7 @@ def _facts_one(slug: str, args) -> int:
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
+    doc["degree"] = programme.get("degree", "")
     doc["brief"] = {"source_id": brief_id, "problems": brief_problems}
     doc["source_rules"] = discovery
     doc["discovery_none"] = {}
@@ -213,7 +217,8 @@ def _facts_one(slug: str, args) -> int:
     from pipeline.fact_decide import auto_decide, log_new_decisions
     prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
     doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
-                                 _load("settings.yaml").get("top_facts") or [])
+                                 top_facts_for(_load("settings.yaml").get("top_facts") or [],
+                                               prog.get("degree", ""), all_fields))
     logged = log_new_decisions(DECISIONS_DIR, slug, decisions)
     reasons = {d["subject"]: d for d in decisions}
     for f in doc["facts"]:                 # the report shows why, next to each fact

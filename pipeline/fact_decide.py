@@ -47,7 +47,8 @@ def warning_codes(fact: dict, degree: str, context: str | None = None) -> list[t
                     + ", ".join(dict.fromkeys(extra))))
     if NEGATION.search(fact.get("value") or "") and not PAGE_NEGATION.search(known):
         out.append(("negation", "The value says no/not, but the page text does not."))
-    is_bachelor = (degree or "").upper().startswith("B")
+    from pipeline.facts import degree_level
+    is_bachelor = degree_level(degree) == "bachelor"
     if is_bachelor and MASTER.search(f"{fact.get('value', '')} {quote}"):
         out.append(("master", "Mentions a Master programme, but this page is a Bachelor."))
     return out
