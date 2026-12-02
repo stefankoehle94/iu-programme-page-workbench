@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<!-- Mockup only (2026-12-02), for the user's OK before building the chat intake. Replaces the
-     brief form in step 1 "Define" for a NEW programme. Same IU tokens as workbench_v3.html.
-     Not wired to anything. Example data is made up for the mockup (programme "Pflegemanagement"). -->
+<!-- Mockup only (2026-12-02, v2), for the user's OK before building the chat intake.
+     The user: "the chat should sit under pages, instead of the new page form". So the chat is on
+     the PAGES screen, below the pages list, replacing "+ New page". Two screens:
+       A) a new programme  B) improving an existing one (picked in the chat).
+     Same IU tokens as workbench_v3.html. Not wired to anything. Example answers, prices and the
+     programme "Pflegemanagement" are made up for the mockup. -->
 <html lang="en"><head><meta charset="utf-8"><title>Chat intake mockup</title>
 <style>
   :root{--ink:#1d1d1f;--accent:#00f9ff;--accent-l:#d2fafb;--g50:#f3f3f5;--g100:#e7e7ea;
@@ -10,25 +13,26 @@
   *{box-sizing:border-box}
   body{margin:0;font-family:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff}
   .label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px}
-  .screen{display:flex;min-height:900px}
+  .screen{display:flex;min-height:900px;border-bottom:8px solid var(--g100)}
   .side{width:220px;background:var(--g50);padding:24px 16px;flex:none}
   .brand{font-weight:700;font-size:18px;margin-bottom:24px}
   .brand span{background:var(--accent);padding:0 6px;border-radius:4px}
   .nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
   .nav a.on{background:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
   main{flex:1;padding:32px 40px;max-width:1280px}
-  h1{font-size:32px;margin:0 0 4px}
+  h1{font-size:32px;margin:0 0 4px} h2{font-size:22px;margin:28px 0 4px}
   .muted{color:var(--g700);font-size:14px}
-  .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:20px 0 16px}
-  .chip{border-radius:12px;padding:10px 12px;background:var(--g50);border:2px solid transparent;font-size:13px}
-  .chip b{display:block;font-size:14px} .chip.open{border-color:var(--ink)} .chip.nb{color:var(--g500)}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  table.pages{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+  .pages th,.pages td{padding:8px 10px;border-bottom:1px solid var(--g100);text-align:left}
+  .pages th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--g700)}
+  .pages td b{text-decoration:underline}
+  .waits{color:var(--err);font-weight:700}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin-top:12px}
   .chat{border-radius:16px;background:var(--g50);padding:20px 24px}
-  .msg{max-width:80%;padding:12px 16px;border-radius:16px;margin:10px 0;font-size:15px;line-height:1.45}
+  .msg{max-width:82%;padding:12px 16px;border-radius:16px;margin:10px 0;font-size:15px;line-height:1.45}
   .bot{background:#fff;border:1px solid var(--g100);border-top-left-radius:4px}
   .me{background:var(--accent-l);margin-left:auto;border-top-right-radius:4px}
-  .who{font-size:12px;color:var(--g700);margin:14px 0 -6px}
-  .who.r{text-align:right}
+  .who{font-size:12px;color:var(--g700);margin:14px 0 -6px} .who.r{text-align:right}
   .check{background:var(--warn-l);border:1px solid #f0d58a}
   .choices{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
   .pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:2px solid var(--ink);
@@ -41,38 +45,44 @@
   .input div{flex:1;height:48px;border:1px solid var(--g300);border-radius:12px;background:#fff;
              padding:0 14px;display:flex;align-items:center;color:var(--g500)}
   .card{border-radius:16px;background:var(--g50);padding:16px 20px;margin-bottom:16px;font-size:14px}
-  .todo li{margin:4px 0;list-style:none;padding-left:0}
-  .todo{padding:0;margin:8px 0 0}
-  .done{color:var(--ok)} .todo .open{color:var(--err)}
+  .todo{padding:0;margin:8px 0 0} .todo li{margin:4px 0;list-style:none}
+  .todo .done{color:var(--ok)} .todo .open{color:var(--err)}
   .summary{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 20px;margin:10px 0}
   .summary table{border-collapse:collapse;width:100%;font-size:14px}
   .summary td{padding:5px 8px;border-bottom:1px solid var(--g100);vertical-align:top}
-  .summary td:first-child{color:var(--g700);width:34%}
+  .summary td:first-child{color:var(--g700);width:30%}
+  .how{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .how.fact{background:var(--ok-l);color:var(--ok)} .how.src{background:var(--err-l);color:var(--err)}
+  .how.writer{background:var(--accent-l)}
   .tree{font:14px/1.7 ui-monospace,monospace;margin:4px 0 0}
   .note{background:#fffe00;font-size:12px;padding:4px 8px;border-radius:4px;display:inline-block;margin:6px 0}
 </style></head><body>
+
+<!-- ============ SCREEN A: Pages screen, new programme ============ -->
 <section class="screen">
   <nav class="side">
     <div class="brand"><span>IU</span> Workbench</div>
-    <div class="nav"><a href="#">Pages</a><a href="#" class="on">Page workspace</a><a href="#">How it works</a>
+    <div class="nav"><a href="#" class="on">Pages</a><a href="#">Page workspace</a><a href="#">How it works</a>
       <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
   </nav>
   <main>
-    <p class="label">New page · Pflegemanagement</p>
-    <h1>Pflegemanagement (B.A.)</h1>
-    <p class="muted">No iu.de page yet. Tell the intake what IU offers; it writes the brief.</p>
+    <p class="label">Pages · A: new programme</p>
+    <h1>Pages</h1>
+    <table class="pages">
+      <tr><th>Page</th><th>Status</th><th>Progress</th><th>Checked</th></tr>
+      <tr><td><b>Soziale Arbeit</b></td><td class="waits">Waits for you</td><td>5/8</td><td>today 13:13</td></tr>
+      <tr><td><b>Betriebswirtschaftslehre</b></td><td>Ready to publish (local)</td><td>5/8</td><td>today 09:02</td></tr>
+      <tr><td>…</td><td></td><td></td><td></td></tr>
+    </table>
 
-    <div class="strip">
-      <div class="chip open"><b>1 Define</b>Intake running</div>
-      <div class="chip nb"><b>2 Research</b>Waits for the brief</div>
-      <div class="chip nb"><b>3 Facts</b>—</div><div class="chip nb"><b>4 SEO</b>—</div>
-      <div class="chip nb"><b>5 Write</b>—</div><div class="chip nb"><b>6 Variants</b>Not built yet</div>
-      <div class="chip nb"><b>7 Personalise</b>Not built yet</div><div class="chip nb"><b>8 Track</b>—</div>
-    </div>
-
+    <h2>Add or improve a page</h2>
+    <p class="muted">Replaces the “+ New page” form. Tell the intake what IU offers, or pick a page to improve.</p>
     <div class="grid">
       <div class="chat">
-        <p class="label">Step 1 · Intake (replaces the brief form)</p>
+        <p class="who">Intake</p>
+        <div class="msg bot">Add a new programme, or improve one that exists?</div>
+        <div class="choices"><span class="pill on">New programme</span><span class="pill">Improve: Soziale Arbeit</span>
+          <span class="pill">Improve: Betriebswirtschaftslehre</span><span class="pill">…</span></div>
 
         <p class="who">Intake</p>
         <div class="msg bot">Who provides this information? I save a role, never a name.</div>
@@ -94,11 +104,6 @@
         <p class="who r">You</p>
         <div class="msg me">Fernstudium Vollzeit 319 € pro Monat. Dual zahlt der Praxispartner.</div>
 
-        <p class="who">Intake</p>
-        <div class="msg bot">Noted: 319 € per month (Fernstudium Vollzeit); dual: the practice partner pays.<br>
-          Is Pflegemanagement <b>state-recognised</b>? I can't take that from the chat: it needs an
-          official source (e.g. Akkreditierungsrat). It stays a gap until one is found.</div>
-
         <p class="who">Intake · here is what I understood</p>
         <div class="summary">
           <table>
@@ -108,35 +113,89 @@
             <tr><td>Price</td><td>Fernstudium Vollzeit: 319 € pro Monat · Duales Studium: Praxispartner zahlt</td></tr>
             <tr><td>Page tree</td><td><div class="tree">Pflegemanagement (overview)<br>├─ Fernstudium Vollzeit<br>└─ Duales Studium</div></td></tr>
             <tr><td>Gaps (need a source)</td><td>Staatliche Anerkennung · Akkreditierung</td></tr>
-            <tr><td>Images</td><td>None for now</td></tr>
           </table>
           <div style="display:flex;gap:12px;margin-top:14px"><span class="btn primary">Save brief</span><span class="btn">Change something</span></div>
         </div>
-        <span class="note">Each value links back to the chat line it came from (hover). Nothing is saved before “Save brief”.</span>
-
+        <span class="note">Each value links back to the chat line it came from. Nothing is saved before “Save brief”; then the page opens in the workspace with “Create page”.</span>
         <div class="input"><div>Answer, or ask what a question means…</div><span class="btn">Send</span></div>
       </div>
-
       <div>
         <div class="card">
           <p class="label">Still open</p>
           <ul class="todo">
-            <li class="done">✓ Name, degree</li>
-            <li class="done">✓ Provided by (role)</li>
-            <li class="done">✓ Study models → page tree</li>
-            <li class="done">✓ Duration per model</li>
-            <li class="done">✓ Price per model</li>
-            <li class="open">○ Admission (with / without Abitur)</li>
-            <li class="open">○ Study start</li>
-            <li class="open">○ Exam format</li>
-            <li class="open">○ Images</li>
+            <li class="done">✓ Name, degree</li><li class="done">✓ Provided by (role)</li>
+            <li class="done">✓ Study models → page tree</li><li class="done">✓ Duration per model</li>
+            <li class="done">✓ Price per model</li><li class="open">○ Admission</li>
+            <li class="open">○ Study start</li><li class="open">○ Exam format</li><li class="open">○ Images</li>
           </ul>
-          <p class="muted" style="margin:10px 0 0">The list comes from config (fields per degree), not from the chat model.</p>
+          <p class="muted" style="margin:10px 0 0">From config (fields per degree), not from the chat model.</p>
         </div>
+        <div class="card"><p class="label">Never from the chat</p>
+          State recognition, accreditation, careers, BAföG: need an official source; gaps until one is found.</div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============ SCREEN B: Pages screen, improve an existing programme ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav"><a href="#" class="on">Pages</a><a href="#">Page workspace</a><a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
+  </nav>
+  <main>
+    <p class="label">Pages · B: improve an existing programme</p>
+    <h1>Pages</h1>
+    <table class="pages">
+      <tr><th>Page</th><th>Status</th><th>Progress</th><th>Checked</th></tr>
+      <tr><td><b>Soziale Arbeit</b></td><td class="waits">Waits for you</td><td>5/8</td><td>today 13:13</td></tr>
+      <tr><td>…</td><td></td><td></td><td></td></tr>
+    </table>
+
+    <h2>Add or improve a page</h2>
+    <div class="grid">
+      <div class="chat">
+        <p class="who">Intake</p>
+        <div class="msg bot">Add a new programme, or improve one that exists?</div>
+        <div class="choices"><span class="pill">New programme</span><span class="pill on">Improve: Soziale Arbeit</span><span class="pill">…</span></div>
+
+        <p class="who">Intake · what the pipeline already knows</p>
+        <div class="msg bot">Soziale Arbeit: <b>56 facts</b> accepted, page tree from iu.de
+          (overview · Duales Studium with Duales myStudium and Duales Studium · ds · Fernstudium).<br>
+          Still open: <b>Staatliche Anerkennung</b> (top fact, needs an official source) and 2 more gaps.<br>
+          What do you want to change?</div>
+
+        <p class="who r">You</p>
+        <div class="msg me">Bitte den Preis für die 180-ECTS-Variante ergänzen: 339 € im Monat. Und Duales Studium stärker hervorheben. Außerdem ist der Studiengang staatlich anerkannt.</div>
+
+        <p class="who">Intake · here is what I understood</p>
+        <div class="summary">
+          <table>
+            <tr><td>Price, Fernstudium · 180 ECTS</td><td>339 € pro Monat <span class="how fact">fact · your words</span><br>
+              <span class="muted">Saved as IU's own offer from you; the facts step checks it like any source.</span></td></tr>
+            <tr><td>Staatliche Anerkennung</td><td>not saved <span class="how src">needs an official source</span><br>
+              <span class="muted">An outside claim can't come from the chat. Add the proof by hand on the gap card, or it stays a gap.</span></td></tr>
+            <tr><td>Emphasis</td><td>Duales Studium more prominent <span class="how writer">instruction to the writer</span><br>
+              <span class="muted">Changes order and weight, never adds a fact.</span></td></tr>
+            <tr><td>Provided by</td><td>IU Produktmanagement</td></tr>
+          </table>
+          <div style="display:flex;gap:12px;margin-top:14px"><span class="btn primary">Save and run again</span><span class="btn">Save only</span><span class="btn">Change something</span></div>
+        </div>
+        <span class="note">Saved as a supplement to the brief (logged who=user). “Run again” rebuilds the page with it.</span>
+        <div class="input"><div>What should change on the page?</div><span class="btn">Send</span></div>
+      </div>
+      <div>
         <div class="card">
-          <p class="label">Never from the chat</p>
-          State recognition, accreditation, careers, BAföG: these need an official source and stay gaps until one is found.
+          <p class="label">How each change is handled</p>
+          <ul class="todo">
+            <li><span class="how fact">fact · your words</span> IU's own offer you state (price, duration, admission)</li>
+            <li style="margin-top:8px"><span class="how src">needs an official source</span> recognition, accreditation, careers, BAföG</li>
+            <li style="margin-top:8px"><span class="how writer">instruction to the writer</span> emphasis, order, tone; no facts</li>
+          </ul>
         </div>
+        <div class="card"><p class="label">Open for this page</p>
+          Staatliche Anerkennung (top fact) · 2 more gaps · 1 spend request</div>
       </div>
     </div>
   </main>
