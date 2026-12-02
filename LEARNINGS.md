@@ -32,6 +32,7 @@
 
 - Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
 - Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
+- Step 4 keywords: my own check run (free mode) overwrote volumes we had paid for. Any mode that writes the shared output must keep data it did not fetch itself.
 
 ## Change for the real run
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.

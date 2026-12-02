@@ -32,12 +32,12 @@ def backing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
     return ids
 
 
-def _missing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
+def missing_fields(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
     usable = [f for f in facts if is_usable_fact(f, allowed_statuses)]
     return [n["field"] for n in candidate["needs"] if not any(_meets(n, f) for f in usable)]
 
 
-def _score(c: dict, n_facts: int, weights: dict) -> float:
+def pick_score(c: dict, n_facts: int, weights: dict) -> float:
     s = weights.get(c["search_intent"], 1) * 10 + min(n_facts, 3)
     if c.get("volume"):
         s += round(math.log10(c["volume"] + 1), 2)
@@ -59,9 +59,9 @@ def pick_keywords(candidates, facts, templates, allowed_statuses):
     for c in candidates:
         ids = backing(c, facts, allowed_statuses)
         if ids:
-            backed.append({**c, "fact_ids": ids, "score": _score(c, len(ids), weights)})
+            backed.append({**c, "fact_ids": ids, "score": pick_score(c, len(ids), weights)})
         else:
-            gaps.append({**c, "missing_fields": _missing(c, facts, allowed_statuses)})
+            gaps.append({**c, "missing_fields": missing_fields(c, facts, allowed_statuses)})
     backed.sort(key=lambda c: (-c["score"], c["keyword"]))
 
     picked, used = [], set()

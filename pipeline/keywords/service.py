@@ -9,9 +9,10 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pipeline.decisions import EXCEPTION_KINDS, append_decision, latest, load_decisions
+from pipeline.decisions import (EXCEPTION_KINDS, append_decision, latest, load_decisions,
+                                open_exceptions)
 from pipeline.keywords.candidates import build_candidates
-from pipeline.keywords.pick import backing, is_usable_fact, pick_keywords
+from pipeline.keywords.pick import missing_fields, backing, is_usable_fact, pick_keywords, pick_score
 from pipeline.keywords.volume import _valid_volume, apply_volumes
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
@@ -123,6 +124,58 @@ def _volume_decisions(provider, picked: list[dict], cands: list[dict]) -> list[d
              "evidence": {**evidence, "picked_without_volume": no_volume}}]
 
 
+USER_ACTIONS = ("drop", "keep_as_primary", "keep_as_secondary")
+
+
+def _missing_fields(kw, cands, facts, allowed_statuses):
+    c = next(c for c in cands if c["keyword"] == kw)
+    return missing_fields(c, facts, allowed_statuses)
+
+
+def user_overrules(decisions: list[dict]) -> dict[str, dict]:
+    """Per keyword, the user's latest seo overrule. Binding even if pipeline lines follow it.
+
+    Only the LAST keep_as_primary in the log is primary (one per page); an earlier
+    keep_as_primary on another keyword counts as keep_as_secondary.
+    """
+    out: dict[str, dict] = {}
+    for d in decisions:
+        if d.get("step") == "seo" and d.get("who") == "user" and d.get("action") in USER_ACTIONS:
+            out.pop(d["subject"], None)              # re-insert: dict order = log order
+            out[d["subject"]] = d
+    primaries = [k for k, d in out.items() if d["action"] == "keep_as_primary"]
+    for k in primaries[:-1]:
+        out[k] = {**out[k], "action": "keep_as_secondary"}
+    return out
+
+
+def _apply_overrules(cands, picked, facts, templates, allowed_statuses, overrules):
+    """Make the picks follow the user's keep overrules. Returns (picked, conflicts)."""
+    by_kw = {c["keyword"]: c for c in cands}
+    field_of = {f["id"]: f["field"] for f in facts}
+    conflicts = []
+    for kw, o in overrules.items():
+        if o["action"] == "drop" or kw not in by_kw:
+            continue
+        want = "primary" if o["action"] == "keep_as_primary" else "secondary"
+        ids = backing(by_kw[kw], facts, allowed_statuses)
+        picked = [p for p in picked if p["keyword"] != kw]
+        if not ids:
+            conflicts.append((kw, o))
+            continue
+        c = by_kw[kw]
+        fields = list(dict.fromkeys(field_of[i] for i in ids))
+        extra = {"target": "title", "section": "head"} if want == "primary" else {}
+        if want == "secondary" and c["section"] in ("head", "next_step"):
+            extra = {}
+        picked.append({**c, **extra, "fact_ids": ids, "priority": want, "must_appear": True,
+                       "score": pick_score(c, len(ids), templates["intent_weight"]),
+                       "user_overrule": o["id"],
+                       "reason": (f"Kept as {want} by the user's overrule ({o['id']}); backed by "
+                                  f"usable fact(s) for {', '.join(fields)}.")})
+    return sorted(picked, key=lambda p: PRIORITIES.index(p["priority"])), conflicts
+
+
 def _same(prev: dict, action: str, reason: str, evidence: dict) -> bool:
     return (prev["action"], prev["reason"], prev["evidence"]) == (action, reason, evidence)
 
@@ -134,11 +187,25 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     log and the file. A failed check writes nothing (log and file stay in step)."""
     slug = programme["slug"]
     facts = json.loads(Path(facts_path).read_text(encoding="utf-8"))["facts"]
-    cands = build_candidates(programme, templates, sources_dir, sections)
+    existing = load_decisions(decisions_dir, slug)
+    overrules = user_overrules(existing)
+    dropped = {k for k, o in overrules.items() if o["action"] == "drop"}
+    keep_primary = [k for k, o in overrules.items() if o["action"] == "keep_as_primary"]
+    cands = [c for c in build_candidates(programme, templates, sources_dir, sections)
+             if c["keyword"] not in dropped]                      # the user's drop is final
+    for c in cands:              # the user's choice of primary decides who may be primary
+        if keep_primary:
+            c["primary_candidate"] = c["keyword"] == keep_primary[-1]
+        elif overrules.get(c["keyword"], {}).get("action") == "keep_as_secondary":
+            c["primary_candidate"] = False
     shortlist = set(volume_shortlist(cands, facts, templates, allowed_statuses, max_keywords))
+    shortlist |= {c["keyword"] for c in cands if c["keyword"] in overrules}   # kept ones too
     cands = apply_volumes(cands, provider, only=shortlist)
     picked, gaps = pick_keywords(cands, facts, templates, allowed_statuses)
-    picked = sorted(picked, key=lambda p: PRIORITIES.index(p["priority"]))
+    picked, conflicts = _apply_overrules(cands, picked, facts, templates, allowed_statuses,
+                                         {k: o for k, o in overrules.items() if k not in dropped})
+    conflict_kw = {kw for kw, _ in conflicts}
+    gaps = [g for g in gaps if g["keyword"] not in conflict_kw]
     picked_kw, gap_kw = {p["keyword"] for p in picked}, {g["keyword"] for g in gaps}
 
     plan: list[dict] = []          # decisions to log: subject, action, reason, evidence
@@ -151,7 +218,18 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
                                   "source": p["source"], "volume": p["volume"],
                                   "volume_source": p["volume_source"],
                                   "allowed_statuses": list(allowed_statuses),
-                                  "intent_weight": templates["intent_weight"]}})
+                                  "intent_weight": templates["intent_weight"]}
+                     | ({"user_overrule": p["user_overrule"]} if p.get("user_overrule") else {})})
+    open_exc = {(e["subject"], e.get("exception_kind")) for e in open_exceptions(existing)}
+    for kw, o in conflicts:
+        if (kw, "unresolved_conflict") not in open_exc:
+            plan.append({"subject": kw, "action": "exception",
+                         "exception_kind": "unresolved_conflict",
+                         "reason": (f"The user kept this keyword ({o['action']}), but no usable "
+                                    "fact backs it any more, so it is not on the page."),
+                         "evidence": {"user_overrule": o["id"],
+                                      "missing_fields": _missing_fields(kw, cands, facts,
+                                                                        allowed_statuses)}})
     for g in gaps:
         plan.append({"subject": g["keyword"], "action": "gap",
                      "reason": (f"Not used: no usable fact for {', '.join(g['missing_fields'])}. "
@@ -160,13 +238,12 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
                                   "search_intent": g["search_intent"], "source": g["source"],
                                   "allowed_statuses": list(allowed_statuses)}})
     for c in cands:
-        if c["keyword"] not in picked_kw | gap_kw:
+        if c["keyword"] not in picked_kw | gap_kw | conflict_kw:
             plan.append({"subject": c["keyword"], "action": "skip",
                          "reason": "Backed by facts but ranked below the limits for this page.",
                          "evidence": {"limits": templates["limits"], "topic": c["topic"],
                                       "search_intent": c["search_intent"]}})
-    current = {d["subject"] for d in plan}
-    existing = load_decisions(decisions_dir, slug)
+    current = {d["subject"] for d in plan} | set(overrules)   # never "drop" what the user ruled on
     now_latest = latest([d for d in existing if d["step"] == "seo"])
     for subject, d in now_latest.items():
         if (d["action"] in ("pick", "gap", "skip") and subject not in current

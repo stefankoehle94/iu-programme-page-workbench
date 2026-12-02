@@ -610,3 +610,32 @@ def test_dollar_sign_in_password_is_kept(tmp_path):
     f = tmp_path / ".env"
     f.write_text("DATAFORSEO_LOGIN=l\nDATAFORSEO_PASSWORD=ab$HOME\n", encoding="utf-8")
     assert load_credentials([f], environ={}) == ("l", "ab$HOME")
+
+
+def test_planted_cache_only_mode_keeps_paid_volumes_and_never_calls(tmp_path):
+    # PLANTED: the free default run must not throw away volumes already paid for.
+    spy = Spy({"a": 7})
+    p = make(tmp_path, spy)
+    p.lookup(["a"])
+    free = make(tmp_path, spy)
+    free.cache_only = True
+    assert free.lookup(["a", "b"]) == {"a": 7, "b": None}
+    assert len(spy.calls) == 1 and "a" in free.answered and "b" not in free.answered
+    assert [e["kind"] for e in free.events] == ["cache_only"]
+
+
+def test_planted_cache_only_survives_broken_ledger_and_keeps_old_volumes(tmp_path):
+    # PLANTED: free mode must not read the ledger (a broken line must not crash it) and must
+    # keep a paid volume even after cache_days.
+    p = make(tmp_path, Spy({}), max_age=30)
+    p.cache.put("a", 12, [], "2026-01-01")                    # older than 30 days
+    (tmp_path / "ledger.jsonl").write_text("{broken\n", encoding="utf-8")
+    p.cache_only = True
+    assert p.lookup(["a"]) == {"a": 12} and "a" in p.answered
+
+
+def test_planted_broken_cache_file_is_a_miss_not_a_crash(tmp_path):
+    c = VolumeCache(tmp_path / "c", 30, 2276, "de")
+    c.put("a", 1, [], "2026-12-01")
+    next((tmp_path / "c").glob("*.json")).write_text("{half", encoding="utf-8")
+    assert c.get("a", TODAY) is None

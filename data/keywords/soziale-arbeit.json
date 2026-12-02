@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T01:30:13Z",
+  "decided_at": "2026-12-02T01:33:45Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -13,7 +13,7 @@
       "priority": "primary",
       "source": "template:{name} studieren",
       "must_appear": true,
-      "decision_id": "d_246dad35f437"
+      "decision_id": "d_0f089d294d5c"
     },
     {
       "keyword": "soziale arbeit studieren ohne abitur",
@@ -26,7 +26,7 @@
       "priority": "secondary",
       "source": "template:{name} studieren ohne abitur",
       "must_appear": true,
-      "decision_id": "d_c3efb08464ea"
+      "decision_id": "d_37f438d49482"
     },
     {
       "keyword": "soziale arbeit studium start",
@@ -39,7 +39,7 @@
       "priority": "secondary",
       "source": "template:{name} studium start",
       "must_appear": true,
-      "decision_id": "d_2e1a924acdda"
+      "decision_id": "d_49e61c03c23c"
     },
     {
       "keyword": "soziale arbeit studium kosten",
@@ -52,7 +52,7 @@
       "priority": "secondary",
       "source": "template:{name} studium kosten",
       "must_appear": true,
-      "decision_id": "d_421c1f2063a6"
+      "decision_id": "d_6a1afcfaa6ef"
     },
     {
       "keyword": "soziale arbeit duales studium",
@@ -65,7 +65,7 @@
       "priority": "secondary",
       "source": "template:{name} duales studium",
       "must_appear": true,
-      "decision_id": "d_f01c9ef974eb"
+      "decision_id": "d_702b3353fe76"
     },
     {
       "keyword": "soziale arbeit staatlich anerkannt",
@@ -78,7 +78,7 @@
       "priority": "secondary",
       "source": "template:{name} staatlich anerkannt",
       "must_appear": true,
-      "decision_id": "d_6b12429c0acb"
+      "decision_id": "d_cc2c782d8b58"
     },
     {
       "keyword": "Kann ich Soziale Arbeit ohne Abitur studieren?",
@@ -91,7 +91,7 @@
       "priority": "long_tail",
       "source": "template:Kann ich {Name} ohne Abitur studieren?",
       "must_appear": true,
-      "decision_id": "d_d7463692bd68"
+      "decision_id": "d_89886aed530a"
     },
     {
       "keyword": "soziale arbeit studium ohne nc",
@@ -104,7 +104,7 @@
       "priority": "long_tail",
       "source": "template:{name} studium ohne nc",
       "must_appear": false,
-      "decision_id": "d_2f528d79fdc7"
+      "decision_id": "d_f13ad604357b"
     },
     {
       "keyword": "soziale arbeit teilzeit studieren",
@@ -117,7 +117,7 @@
       "priority": "long_tail",
       "source": "template:{name} teilzeit studieren",
       "must_appear": false,
-      "decision_id": "d_2e728e5b83f6"
+      "decision_id": "d_3aa4b5869527"
     },
     {
       "keyword": "soziale arbeit fernstudium kostenlos testen",
@@ -130,7 +130,7 @@
       "priority": "long_tail",
       "source": "template:{name} fernstudium kostenlos testen",
       "must_appear": false,
-      "decision_id": "d_7535650341e3"
+      "decision_id": "d_783d659364b6"
     },
     {
       "keyword": "soziale arbeit studium",
@@ -143,7 +143,7 @@
       "priority": "long_tail",
       "source": "template:{name} studium",
       "must_appear": false,
-      "decision_id": "d_8711042bdd33"
+      "decision_id": "d_5e4bfd1679af"
     },
     {
       "keyword": "soziale arbeit fernstudium",
@@ -156,7 +156,7 @@
       "priority": "long_tail",
       "source": "template:{name} fernstudium",
       "must_appear": false,
-      "decision_id": "d_31b69a4a1ce1"
+      "decision_id": "d_e6e6bc58ece8"
     },
     {
       "keyword": "soziale arbeit online studieren",
@@ -169,7 +169,7 @@
       "priority": "long_tail",
       "source": "template:{name} online studieren",
       "must_appear": false,
-      "decision_id": "d_e6cbe240bbc7"
+      "decision_id": "d_f12da4f94979"
     },
     {
       "keyword": "soziale arbeit bachelor",
@@ -182,7 +182,7 @@
       "priority": "long_tail",
       "source": "template:{name} bachelor",
       "must_appear": false,
-      "decision_id": "d_b29a444a9802"
+      "decision_id": "d_1e1c7b04f9e6"
     },
     {
       "keyword": "Was kostet das Studium Soziale Arbeit?",
@@ -195,7 +195,7 @@
       "priority": "long_tail",
       "source": "template:Was kostet das Studium {Name}?",
       "must_appear": true,
-      "decision_id": "d_ca73e801adcc"
+      "decision_id": "d_db70fd65b2e6"
     },
     {
       "keyword": "soziale arbeit studium finanzieren",
@@ -208,7 +208,7 @@
       "priority": "long_tail",
       "source": "template:{name} studium finanzieren",
       "must_appear": false,
-      "decision_id": "d_5495c6cdfdad"
+      "decision_id": "d_2e08e3c0f989"
     }
   ]
 }

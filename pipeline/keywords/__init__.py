@@ -15,7 +15,7 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
                       approve_usd: float | None = None) -> dict:
     """Run the keyword step for one programme with the project's config.
 
-    volume "none": no volume data (free). "live": DataForSEO within the budget caps
+    volume "none": no paid call (free); volumes already saved in the cache are used. "live": DataForSEO within the budget caps
     (config/keyword_volume.yaml). "dry-run": writes nothing, calls nothing; returns
     {"dry_run": <cost plan>, "keywords": [...]} for the keywords that would be looked up.
     Otherwise returns the keyword file (data/keywords/<slug>.json) as a dict.
@@ -29,7 +29,6 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
 
     from pipeline.keywords.candidates import ROOT, build_candidates, build_sections
     from pipeline.keywords.service import run_keywords, volume_shortlist
-    from pipeline.keywords.volume import NoVolumeProvider
 
     root = Path(root or ROOT)
     cfg = lambda p: yaml.safe_load((root / p).read_text(encoding="utf-8"))
@@ -43,19 +42,16 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     vcfg = cfg("config/keyword_volume.yaml")
     max_kw = vcfg["max_keywords_per_run"]
 
-    if volume == "none":
-        provider = NoVolumeProvider()
-    else:
-        from pipeline.keywords.dataforseo import (Budget, DataForSEOProvider, VolumeCache,
-                                                  default_env_files, load_credentials,
-                                                  main_checkout)
-        shared = main_checkout(root)      # one ledger and cache for all worktrees (one account)
-        provider = DataForSEOProvider(
-            vcfg, load_credentials(default_env_files(root)),
-            Budget(shared / vcfg["ledger"], vcfg["total_cap_usd"], vcfg["per_run_cap_usd"]),
-            VolumeCache(shared / vcfg["cache_dir"], vcfg["cache_days"], vcfg["location_code"],
-                        vcfg["language_code"]),
-            dry_run=(volume == "dry-run"), approved_usd=approve_usd)
+    # One provider for every mode; the mode limits what it may do.
+    from pipeline.keywords.dataforseo import (Budget, DataForSEOProvider, VolumeCache,
+                                              default_env_files, load_credentials, main_checkout)
+    shared = main_checkout(root)          # one ledger and cache for all worktrees (one account)
+    provider = DataForSEOProvider(
+        vcfg, load_credentials(default_env_files(root)),
+        Budget(shared / vcfg["ledger"], vcfg["total_cap_usd"], vcfg["per_run_cap_usd"]),
+        VolumeCache(shared / vcfg["cache_dir"], vcfg["cache_days"], vcfg["location_code"],
+                    vcfg["language_code"]),
+        dry_run=(volume == "dry-run"), approved_usd=approve_usd, cache_only=(volume == "none"))
     if volume == "dry-run":
         facts = json.loads(facts_path.read_text(encoding="utf-8"))["facts"]
         cands = build_candidates(prog, templates, root / "data" / "sources", sections)

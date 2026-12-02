@@ -115,13 +115,17 @@ class VolumeCache:
         key = f"{self.loc}|{self.lang}|{norm(keyword)}"
         return self.dir / f"{hashlib.sha1(key.encode()).hexdigest()[:16]}.json"
 
-    def get(self, keyword: str, today: str) -> dict | None:
+    def get(self, keyword: str, today: str, any_age: bool = False) -> dict | None:
+        """Saved answer, or None. any_age: also older than max_age (free runs keep paid data)."""
         f = self._file(keyword)
         if not f.exists():
             return None
-        rec = json.loads(f.read_text(encoding="utf-8"))
-        age = (date.fromisoformat(today) - date.fromisoformat(rec["fetched_at"])).days
-        if age > self.max_age:
+        try:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            age = (date.fromisoformat(today) - date.fromisoformat(rec["fetched_at"])).days
+        except (ValueError, KeyError, TypeError):    # broken file: a miss, never a crash
+            return None
+        if age > self.max_age and not any_age:
             return None
         return {"volume": rec["volume"], "monthly": rec["monthly"], "fetched_at": rec["fetched_at"]}
 
@@ -146,13 +150,14 @@ class DataForSEOProvider:
 
     def __init__(self, cfg: dict, credentials, budget: Budget, cache: VolumeCache,
                  transport=None, today: str | None = None, dry_run: bool = False,
-                 approved_usd: float | None = None):
+                 approved_usd: float | None = None, cache_only: bool = False):
         self.cfg, self._creds = cfg, credentials
         self.budget, self.cache = budget, cache
         self._transport = transport or _httpx_transport
         self.today = today or date.today().isoformat()
         self.dry_run = dry_run
         self.approved_usd = approved_usd      # the user's OK'd amount for this call, if given
+        self.cache_only = cache_only          # free mode: saved volumes only, never a call
         self.answered: set[str] = set()
         self.events: list[dict] = []
 
@@ -165,17 +170,20 @@ class DataForSEOProvider:
 
     def plan(self, keywords: list[str]) -> dict:
         too_long = [k for k in keywords if self._too_long(k)]
-        cached = [k for k in keywords if k not in too_long and self.cache.get(k, self.today)]
+        cached = [k for k in keywords if k not in too_long
+                  and self.cache.get(k, self.today, any_age=self.cache_only)]
         to_fetch, seen = [], set()
         for k in keywords:                    # one entry per normalised keyword
             if k not in too_long and k not in cached and norm(k) not in seen:
                 seen.add(norm(k))
                 to_fetch.append(k)
         estimate = estimate_cost(len(to_fetch), self.cfg["price_usd"])
-        spent = self.budget.spent()
+        spent = 0.0 if self.cache_only else self.budget.spent()   # free mode never reads it
         reason = None
         if to_fetch:
-            if self._creds is None:
+            if self.cache_only:
+                reason = "cache only"
+            elif self._creds is None:
                 reason = "no credentials"
             else:
                 reason = self.budget.block_reason(estimate)
@@ -199,7 +207,8 @@ class DataForSEOProvider:
         plan = self.plan(keywords)
         out: dict[str, int | None] = {k: None for k in keywords}
         for k in keywords:
-            hit = None if k in plan["too_long"] else self.cache.get(k, self.today)
+            hit = (None if k in plan["too_long"]
+                   else self.cache.get(k, self.today, any_age=self.cache_only))
             if hit is not None:
                 out[k] = hit["volume"]
                 self.answered.add(k)
@@ -212,6 +221,10 @@ class DataForSEOProvider:
         reason = plan["block_reason"]
         evidence = {k: plan[k] for k in ("estimate_usd", "spent_usd", "total_cap_usd",
                                          "per_run_cap_usd")} | {"n_keywords": len(fetch)}
+        if reason == "cache only":
+            self._event("cache_only", f"No paid call in this mode; {len(fetch)} keyword(s) "
+                        "have no saved volume.", n_keywords=len(fetch))
+            return out
         if reason == "no credentials":
             self._event("no_credentials", "DataForSEO login or password missing in .env; "
                         "no call made.", n_keywords=len(fetch))
