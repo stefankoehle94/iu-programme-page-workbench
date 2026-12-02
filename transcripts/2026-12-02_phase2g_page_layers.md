@@ -33,3 +33,6 @@ The user: "the pipeline should be able to work on all layers", "and also SEA pag
 
 ## Time spent
 About 2.5 hours.
+
+## Follow-up: trial conflict settled by the user's rule
+The user (typed here, and in Control's window): "Use '1 Monat'" for every Fernstudium variant, decided once. Built as one rule: config/fact_fields.yaml `conflict_preferences.trial_month` (prefer "1 Monat" / "einen Monat", reason = the user's decision); auto_decide applies it to every matching conflict and rejects the 4-week wording with that reason. No match -> the conflict stays open (nothing made up). Result: all 5 programmes "1 Monat kostenlos testen"; the same 3 gaps everywhere (accreditation, modules_per_semester, state_recognition); 1 open exception each (state recognition). pytest: 3458 passed. The user also decided: only study models get their own pages; variants are sections.

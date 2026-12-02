@@ -1,6 +1,6 @@
 # Fact report: betriebswirtschaftslehre
 
-144 accepted facts · 4 gaps · 4 unresolved conflicts · 143 rejected proposals
+148 accepted facts · 3 gaps · 0 unresolved conflicts · 143 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -294,10 +294,17 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/logistikmanagement/, 2026-12-02, the programme's own IU page
 - **study_start** (Fernstudium): Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
   „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen  
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen  
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen  
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen  
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
 
 ## Gaps (stay off the page)
 
-- **trial_month** (iu): conflict unresolved
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
@@ -311,20 +318,17 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Open exceptions (wait for the user)
 
-- unresolved_conflict: conflict:trial_month:Fernstudium — trial_month (Fernstudium): sources of the same strength contradict each other.
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
 
 ## Unresolved conflicts
 
-- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
-- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
-- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
-- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
+- none
 
 ## Rejected by the decision step
 
 - practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — Same meaning as 'Berufliche Erfahrung sammelst Du 20 Stunden pro Woche bei Deinem Praxispartner-Unternehmen'; kept that version (the user's, or the one closest to its quote).
 - ects: '180 ECTS-Punkte' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — Same meaning as '180 ECTS'; kept that version (the user's, or the one closest to its quote).
+- trial_month: '1 Monat kostenlos testen' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
 - study_start: 'ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — Same meaning as 'Zugangsberechtigung mit Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote).
 - study_start: 'Ab heute mit Comfort Start oder jederzeit zum Wunschtermin' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-customer-experience-management) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
@@ -333,7 +337,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — Same meaning as 'Die IU verzichtet komplett auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Die IU verzichtet komplett auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
+- trial_month: 'Einen Monat kostenlos testen' (src_iu-de_fernstudium_einschreibung-und-zulassung) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
+- trial_month: 'Vier Wochen kostenlos und unverbindlich testen' (src_iu-de_fernstudium_faq) — Lost a conflict by rule: the user decided on 2026-12-02: use '1 Monat' (not 'vier Wochen') for every Fernstudium variant (kept '1 Monat kostenlos testen').
 - study_start: 'Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich' (src_iu-de_fernstudium_faq) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
+- trial_month: 'Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
 - study_start: 'Comfort Start oder Classic Start' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Zugangsberechtigung mit Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).

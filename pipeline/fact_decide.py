@@ -10,7 +10,8 @@ import json
 import re
 from pathlib import Path
 
-from pipeline.facts import _match_norm, apply_valid_until, model_page_model, visible_text
+from pipeline.facts import (_match_norm, apply_valid_until, load_rules, model_page_model,
+                            visible_text)
 
 STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
         "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
@@ -273,6 +274,18 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                     outcome.setdefault(f["id"], set()).add("lost")
                     note[f["id"]] = (f"Contradicts {users[0]['value']!r}, which the user "
                                      "approved.")
+            continue
+        pref = (load_rules().get("conflict_preferences") or {}).get(c["field"])
+        liked = [f for f in group if pref and re.search(pref["prefer"], f.get("value") or "",
+                                                        re.IGNORECASE)]
+        if liked and len(liked) < len(group):        # the user's one-time rule settles it
+            for f in group:
+                if f in liked:
+                    outcome.setdefault(f["id"], set()).add("won")
+                else:
+                    outcome.setdefault(f["id"], set()).add("lost")
+                    note[f["id"]] = (f"Lost a conflict by rule: {pref['decided']} "
+                                     f"(kept {liked[0]['value']!r}).")
             continue
         rank = {f["id"]: KIND_RANK.get(_kind(f, sources_dir), 9) for f in group}
         best = min(rank.values())
