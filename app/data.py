@@ -67,6 +67,70 @@ def load_source(sources_dir: Path, source_id: str) -> dict:
 
 # ---------- preview ----------
 
+def _trigger(soup, panel):
+    """The element that opens this panel: one of its aria-labelledby ids that is a button or
+    carries aria-expanded / aria-controls (a toggle, not just a heading)."""
+    for tid in str(panel.get("aria-labelledby") or "").split():
+        t = soup.find(id=tid)
+        if t is not None and (t.name == "button" or t.has_attr("aria-expanded")
+                              or t.has_attr("aria-controls")):
+            return t
+    return None
+
+
+def _is_panel(soup, tag) -> bool:
+    """A collapsible panel a script would open: accordion/collapsible content, a tab panel, or
+    a region labelled by a toggle (a plain landmark region, e.g. a cookie banner, is not one)."""
+    slot = str(tag.get("data-slot") or "")
+    if tag.get("role") == "tabpanel":
+        return True
+    if slot.endswith("-content") and ("accordion" in slot or "collapsible" in slot):
+        return True
+    return tag.get("role") == "region" and _trigger(soup, tag) is not None
+
+
+HIDING = re.compile(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?=;|$)",
+                    re.I)
+
+
+def open_collapsed(soup) -> None:
+    """Scripts stay stripped, so content hidden behind accordions and tabs is made readable
+    without them (the user, 2026-12-02). An accordion becomes a native <details open> whose
+    <summary> is its trigger (no button inside, so the native toggle works); a tab panel is
+    simply shown. Only such panels change: other hidden parts (menus, dialogs) stay hidden."""
+    for panel in [t for t in soup.find_all(True) if _is_panel(soup, t)]:
+        if panel.has_attr("hidden"):
+            del panel["hidden"]
+        panel["data-state"] = "open"
+        style = HIDING.sub("", str(panel.get("style") or "")).strip("; ")
+        panel["style"] = (style + ";" if style else "") + "height:auto;overflow:visible"
+        trigger = _trigger(soup, panel)
+        if trigger is None or panel.get("role") == "tabpanel" or panel.find_parent("details"):
+            continue
+        up = {id(a) for a in trigger.parents}
+        item = next((a for a in panel.parents if id(a) in up), None)
+        if item is None or item.name in ("body", "html", "[document]"):
+            continue
+        head = next((c for c in item.children if getattr(c, "name", None) and
+                     (c is trigger or any(x is c for x in trigger.parents))), None)
+        if head is None:
+            continue
+        details = soup.new_tag("details", attrs={"open": "", "class": "wb-opened"})
+        summary = soup.new_tag("summary")
+        for el in item.find_all(attrs={"data-state": "closed"}):
+            el["data-state"] = "open"
+        for btn in ([trigger] if trigger.name == "button" else []) + head.find_all("button"):
+            btn.name = "span"
+            for attr in ("type", "aria-expanded", "aria-controls"):
+                if btn.has_attr(attr):
+                    del btn[attr]
+        for child in list(item.children):
+            child.extract()
+            (summary if child is head else details).append(child)
+        details.insert(0, summary)
+        item.append(details)
+
+
 def preview_html(html: str, url: str, highlights: list[str]) -> str:
     """Page ready to show: <base> for relative links, no scripts, hits in <mark>."""
     soup = BeautifulSoup(html, "html.parser")
@@ -82,6 +146,7 @@ def preview_html(html: str, url: str, highlights: list[str]) -> str:
                     attr.lower() in URL_ATTRS
                     and re.sub(r"\s", "", value).lower().startswith(("javascript:", "vbscript:"))):
                 del tag[attr]
+    open_collapsed(soup)
     head = soup.head
     if head is None:
         head = soup.new_tag("head")

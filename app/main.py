@@ -22,7 +22,7 @@ import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
 from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
-                 exception_view, refresh_view, review, spend_view,
+                 exception_view, page_picker, refresh_view, review, spend_view,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -828,23 +828,49 @@ def keyword_panel(prog: dict) -> None:
 
 
 def preview_panel(prog: dict) -> None:
+    """'Our page': every page of the tree with its own status and score (the user, 2026-12-02);
+    'Before': the iu.de page, preset to the one paired with the page picked in 'Our page'."""
+    from pipeline.build.request import load_layers, load_page_types
     slug = prog["slug"]
-    ours = PAGES / slug / "default.html"
     own_sources = [s for s in data.list_sources(SOURCES)
                    if s["programme"] == slug and s["status"] == "ok"]
+    try:
+        layers = load_layers(slug, ROOT)
+    except (OSError, ValueError):            # a broken layers file: overview only
+        layers = None
+    pages = page_picker.our_pages(slug, ROOT, layers, own_sources, load_page_types(ROOT))
+    names = review.layer_labels(layers)
     tab_ours, tab_before = st.tabs(["Our page", "Before: today's iu.de page"])
     with tab_ours:
-        if ours.exists():
-            show_annotated(ours.read_text(encoding="utf-8"), "", slug, f"page:{slug}", None)
+        keys = [p["key"] for p in pages]
+        by_key = {p["key"]: p for p in pages}
+        pick = st.selectbox("Which page", keys, key=f"ours_{slug}", format_func=lambda k: (
+            by_key[k]["label"] + ("" if by_key[k]["built"] else " (not built yet)")))
+        page = by_key[pick]
+        st.caption(page_picker.status_line(page))
+        if page["built"]:
+            show_annotated(page["path"].read_text(encoding="utf-8"), "", slug,
+                           f"page:{slug}:{pick}", None)
         else:
-            st.info("Our page is not built yet (step 5, Phases 4–5). Until then, the "
-                    "'before' tab shows the same checks on today's iu.de page.")
+            st.info("This page is not built yet. Run again builds every page of the tree; "
+                    "until then, the 'before' tab shows the same checks on today's iu.de page.")
     with tab_before:
         if not own_sources:
             st.info("No saved iu.de page yet. Run step 2 (research).")
             return
-        labels = {s["id"]: f"{s['role']} {s['model'] or ''}".strip() for s in own_sources}
-        sid = st.selectbox("Which page", list(labels), format_func=labels.get)
+        by_url = {page_picker._norm(x.get("url")): str(x.get("scope") or "").strip("/")
+                  for x in (layers if isinstance(layers, list) else []) if isinstance(x, dict)}
+
+        def name(s):
+            scope = by_url.get(page_picker._norm(s.get("url")))
+            if scope is not None:
+                return "Overview" if scope == "" else names.get(scope) or scope
+            return f"{s['role']} {s['model'] or ''}".strip()
+        labels = {s["id"]: name(s) for s in own_sources}
+        ids = list(labels)
+        paired = page.get("before")
+        sid = st.selectbox("Which page", ids, format_func=labels.get, key=f"before_{slug}_{pick}",
+                           index=ids.index(paired) if paired in ids else 0)
         src = data.load_source(SOURCES, sid)
         show_annotated(src["html"], src["meta"].get("url", ""), slug, sid,
                        src["meta"].get("hash"))
