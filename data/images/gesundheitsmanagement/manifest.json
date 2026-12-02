@@ -1,0 +1,54 @@
+{
+  "programme": "gesundheitsmanagement",
+  "note": "IU's own pictures, reused with Stefan's OK (2026-12-02). Chosen by IU · Design system: this programme's own people photos only; no seals, logos, portraits, other programmes' heroes, or pictures implying a job the degree may not lead to (e.g. therapy for Psychologie). Alt text describes the picture only.",
+  "images": [
+    {
+      "slot": "hero",
+      "file": "hero.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2602-Web-Medium-Hero-Bachelor-Gesundheitsmanagement_hkrxj2.webp",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement",
+      "alt": "Frau steht im Flur einer Gesundheitseinrichtung",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "432fd1bc57aae7fcb2da6e36c083ae5b24640a6c7610a109524e7fa83e46e3af",
+      "fetched_at": "2026-12-02T02:18:38Z"
+    },
+    {
+      "slot": "content",
+      "file": "content.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/Gesundheitsmanagement_120_Hero-bg_kmwouu.jpg",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement",
+      "alt": "Junge Frau lächelt vor einer Wand mit Zimmerpflanzen",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "d10ae2aa526b7a480dfd597a39436bdf9f44f0294c2a9cef98bb1d248d856661",
+      "fetched_at": "2026-12-02T02:18:39Z"
+    },
+    {
+      "slot": "time_model",
+      "file": "time_model.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2301_MS_Gesundheitsmanagement_csybwy.jpg",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "alt": "Junger Mann mit Namensschild spricht mit einem älteren Mann auf einem Sofa",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "e52829008936385758e29e8a36cf8169c15a2b6fea9596b781f5791921101b20",
+      "fetched_at": "2026-12-02T02:18:40Z"
+    },
+    {
+      "slot": "career",
+      "file": "career.jpg",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Gesundheitsmanagement/2010-gesundheitsmanagement-karriere-3_mael7o.jpg",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "alt": "Frau hält einen Vortrag vor Publikum",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label for this picture; not labelled",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "1a639d17f0c558e36fde3fe0982f2a54dad92618c38c8298fbcf0d6932cb8900",
+      "fetched_at": "2026-12-02T02:18:41Z"
+    }
+  ]
+}
