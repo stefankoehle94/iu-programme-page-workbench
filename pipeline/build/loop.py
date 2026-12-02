@@ -442,10 +442,11 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["faq_dropped"] = faq_dropped
         read_score = round(100 * sc["parts"]["readability"], 1)
-        if read_target is not None and read_score < read_target:
+        if read_target is not None:
             hard = sorted((p for p in paragraph_readability(html, rules) if p["score"] is not None),
                           key=lambda p: p["score"])[:3]
             prev_failures["readability"] = {"score": read_score, "target": read_target,
+                                            "below_target": read_score < read_target,
                                             "hardest": hard}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
 
