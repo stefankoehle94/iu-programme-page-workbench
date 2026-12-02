@@ -55,7 +55,10 @@ def _row(name, status, checked="", why="", evidence=(), history=()) -> dict:
             "history": list(history), "next": NEXT[status]}
 
 
-def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict) -> list[dict]:
+def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
+               recheck: dict | None = None, page_sha256: str | None = None) -> list[dict]:
+    """recheck: <page>/recheck.json from 'Re-run checks on this page'. Its results replace the
+    build's statuses only when it was made on this version of the page (same sha256)."""
     rows = []
     rounds = _rounds(report)
     if not rounds:
@@ -97,6 +100,24 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict) -> 
         st = "note"
     rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
                      why="; ".join(lh.issues) if st != "pass" else ""))
+    if (isinstance(recheck, dict) and page_sha256 and recheck.get("page_sha256") == page_sha256
+            and isinstance(recheck.get("checks"), list)):
+        by = {r["name"]: r for r in rows}
+        for c in recheck["checks"]:
+            if not isinstance(c, dict) or not isinstance(c.get("name"), str):
+                continue
+            st = _status(c)
+            old = by.get(c["name"])
+            issues = "; ".join(str(x) for x in c.get("issues") or [])
+            new = _row(c["name"], st, checked=(old or {}).get("checked", ""),
+                       why=issues if st != "pass" else "",
+                       evidence=(old or {}).get("evidence", []),
+                       history=[*(old or {}).get("history", []), f"re-check: {HIST_WORD[st]}"])
+            if old:
+                rows[rows.index(old)] = new
+            else:
+                rows.append(new)
+            by[c["name"]] = new
     return sorted(rows, key=lambda r: ORDER.index(r["status"]))
 
 

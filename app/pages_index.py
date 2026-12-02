@@ -65,13 +65,57 @@ def _urls(slug: str, root: Path, prog: dict) -> dict[str, str]:
     return out
 
 
+_SWITCH_WORD = {"on": "on", "off": "off", "waits": "waits"}
+
+
+def _pages(slug: str, root: Path) -> tuple[list[dict], bool]:
+    """The programme's pages: the Page builder's registry once synced, else tree.json (same
+    shape). A broken registry falls back to tree.json and is flagged, never shown as no pages."""
+    from pipeline import registry
+    tree = page_picker.our_pages(slug, root, None, [], None)
+    try:
+        entries = registry.pages(slug, root=root)
+    except registry.RegistryBroken as err:
+        return tree, f"The page list file can't be read: {err}"
+    if not entries:                               # not synced yet
+        return tree, False
+    if not all(isinstance(e, dict) and isinstance(e.get("id"), str)
+               and isinstance(e.get("page_type"), str) for e in entries):
+        return tree, (f"The page list file data/registry/{slug}.json is damaged (an entry has "
+                      "no id or page type): this list may be out of date")
+    short = {p["key"]: p["label"] for p in tree}
+    from app import review
+    trimmed = review.layer_labels([{"scope": e.get("scope") or "", "label": e.get("label")}
+                                   for e in entries])
+    out = []
+    for e in entries:
+        b = e.get("build") if isinstance(e.get("build"), dict) else None
+        path = (root / b["path"]) if b and isinstance(b.get("path"), str) else None
+        built = bool(path and path.is_file())
+        key = f"{e['page_type']}:{e.get('scope') or ''}"
+        score = b.get("score") if b else None
+        out.append({"request_id": e["id"], "key": key, "page_type": e["page_type"],
+                    "scope": e.get("scope") or "",
+                    "label": short.get(key) or ("Overview" if e["page_type"] == "overview" else
+                                                trimmed.get(e.get("scope") or "") or e.get("label") or key),
+                    "switch": None if e["page_type"] == "overview" else
+                    _SWITCH_WORD.get((e.get("switch") or {}).get("build")),
+                    "built": built, "path": path,
+                    "status": b.get("status") if b else None,
+                    "score": score if isinstance(score, (int, float)) and not isinstance(score, bool) else None,
+                    "stale": b.get("stale") if b and isinstance(b.get("stale"), bool) else None,
+                    "stale_reason": b.get("stale_reason") if b else None,
+                    "url": (e.get("origin") or {}).get("url")})
+    return out, False
+
+
 def list_pages(progs: list[dict], root=ROOT) -> list[dict]:
     from pipeline.decisions import open_exceptions
     root = Path(root)
     rows = []
     for prog in progs:
         slug = prog["slug"]
-        pages = page_picker.our_pages(slug, root, None, [], None)
+        pages, reg_broken = _pages(slug, root)
         urls = _urls(slug, root, prog)
         log, broken = _log(slug, root)
         cards = exception_view.merge_causes(open_exceptions(log))
@@ -89,13 +133,15 @@ def list_pages(progs: list[dict], root=ROOT) -> list[dict]:
                 "label": p["label"], "status": _status(p), "score": p.get("score") if p["built"] else None,
                 "built": p["built"], "path": p["path"] if p["built"] else None,
                 "open_items": items, "log_broken": broken, "stale": p.get("stale"),
-                "stale_reason": p.get("stale_reason"), "url": urls.get(p["scope"]),
+                "stale_reason": p.get("stale_reason"),
+                "url": p.get("url") or urls.get(p["scope"]), "registry_broken": reg_broken,
             })
     return rows
 
 
 def _relevant(r: dict) -> bool:
     return (r["status"] not in SETTLED or bool(r["open_items"]) or r["log_broken"]
+            or r.get("registry_broken")
             or r.get("stale") is True)
 
 

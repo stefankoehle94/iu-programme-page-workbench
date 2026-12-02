@@ -18,7 +18,7 @@ ROWS = [{"page_id": "p__overview", "programme": "p", "programme_name": "Psych", 
 
 
 def test_new_page_needs_type_parent_goal_audience_market():
-    assert missing({"mode": "new"}, PT) == ["page_type", "parent", "goal", "audience_intent", "market"]
+    assert missing({"mode": "new"}, PT) == ["page_type", "label", "parent", "goal", "audience_intent", "market"]
 
 
 def test_improve_needs_the_page_and_the_goal_only():
@@ -60,8 +60,8 @@ def test_improve_finds_the_page_by_url_or_search_never_a_list():
 
 
 def test_defaults_are_proposed_and_marked_in_the_summary():
-    st = {"mode": "new", "page_type": "study_model", "parent": "p__overview", "goal": "start_application",
-          "audience_intent": "no_abitur"}
+    st = {"mode": "new", "page_type": "study_model", "label": "Teilzeit", "parent": "p__overview",
+          "goal": "start_application", "audience_intent": "no_abitur"}
     text = summary(st, PT, ROWS)
     assert "Market: DE (proposed default)" in text and "Audience: no_abitur" in text
     assert "under Psych · Overview" in text
@@ -150,3 +150,39 @@ def test_plant_improve_takes_the_users_sentence_as_the_change():
 def test_improve_prompt_says_goal_is_the_change_in_own_words():
     from app.request_agent import SYSTEM
     assert "improve" in SYSTEM and "own words" in SYSTEM
+
+
+
+NEW = {"mode": "new", "page_type": "study_model", "label": "Teilzeit Plus", "parent": "p__overview",
+       "goal": "start_application", "audience_intent": "no_abitur", "market": "DE"}
+
+
+def test_save_new_page_goes_through_the_registry_with_the_request():
+    from app.request_agent import save_new
+    calls = []
+
+    def add_page(parent_id, page_type, segment, **kw):
+        calls.append((parent_id, page_type, segment, kw))
+        return {"id": f"{parent_id}__x"}
+
+    entry = save_new(NEW, PT, add_page, root="R")
+    parent, ptype, seg, kw = calls[0]
+    assert (parent, ptype, seg) == ("p__overview", "study_model", "teilzeit-plus")
+    assert kw["label"] == "Teilzeit Plus" and kw["model"] == "Teilzeit Plus" and kw["who"] == "user"
+    assert kw["goal"] == "start_application" and kw["audience_intent"] == "no_abitur" and kw["root"] == "R"
+    assert entry["id"] == "p__overview__x"
+
+
+def test_plant_save_new_refuses_incomplete_or_new_programme():
+    from app.request_agent import save_new
+    with pytest.raises(ValueError):
+        save_new({**NEW, "label": ""}, PT, lambda *a, **k: None, root="R")
+    with pytest.raises(ValueError, match="New programme"):
+        save_new({**NEW, "parent": {"new_programme": {"name": "X", "degree": "B.A."}}}, PT,
+                 lambda *a, **k: None, root="R")
+
+
+def test_segment_is_a_clean_url_slug():
+    from app.request_agent import segment
+    assert segment("Duales Studium – Plus (B.A.)") == "duales-studium-plus-b-a"
+    assert segment("Übergänge & Größe") == "uebergaenge-groesse"

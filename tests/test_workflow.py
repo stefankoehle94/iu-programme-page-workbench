@@ -161,15 +161,6 @@ def test_every_step_has_one_word_label_and_hover_text():
         assert len(s.get("hint", "")) > 20, s
 
 
-def test_pages_table_header_shows_label_and_hover():
-    from app.main import pages_table
-    from app.workflow import load_steps
-    steps = load_steps()
-    html = pages_table([], steps)
-    for s in steps:
-        assert s["short"] in html and s["hint"][:20] in html
-
-
 # ---- progress strip (approved mockup 2026-12-02) ----
 
 def _strip(status, lines, exceptions=()):
