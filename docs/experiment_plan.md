@@ -70,6 +70,11 @@ Each intent variant vs the default **within its own traffic** (e.g. only `ohne-a
 ## Test 1 result (simulated, 2026-12-02)
 Hold: today's page (control) stays. CTA rate 4.4 % (control, 815 views) vs 2.6 % (default, 833 views), p = 0.0504. Our page lost fewer visitors at once (bounce 13.3 % vs 22.8 %) and more read to the end (19.3 % vs 6.5 %). The numbers come from made-up visitor behaviour in `config/simulation.yaml`, where the control CTA sits near the top. Flow proposal: **blocked**, because the default page on main cites 7 fact ids that are no longer in the fact file (it was built from an older one).
 
+## Flow proposal on the released page (simulated, 2026-12-02, provisional)
+`flow-ohne-abitur`: the admission section moves to the top, directly after the hero block (hero + fact box; the template always draws the fact box there). All 6 gates pass; it waits for the user as `ready_to_publish`. Section band colours alternate by position, so they swap with the order; that is layout, not content. Provisional: the fact-checking merge will force a rebuild, then `propose` runs again.
+
+**Which open exceptions block a proposal (engineering decision, 2026-12-02):** the starting page's `report.json` must say `auto_released`. A run exception (`pipeline.create.RUN_KINDS`) logged before that build is not counted: it belongs to a replaced build (the same rule `create.py` applies on its own runs). Every other open exception counts, however old. Ignored exceptions are listed in the decision's evidence.
+
 ## Known limits
 - Guardrails compare the two rates directly, without a test of their own; a small change on a few hundred visitors can tip them by chance.
 - With an uneven split the smaller arm still gets the minimum sample, so power is at least as planned; the bigger arm is simply larger.

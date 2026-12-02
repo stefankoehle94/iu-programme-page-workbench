@@ -48,7 +48,8 @@ def weak_spot(intent_rates: dict, intent_sections: dict, page: dict,
     return {"intent": intent, "section": section, "cta_rate": rate, "views": views,
             "reason": f"Entry intent '{intent}' has the lowest CTA rate ({rate:.1%} of {views} "
                       f"views). Its own question is answered in section '{section}', which is "
-                      f"not near the top, so the proposal moves it directly under the hero."}
+                      f"not near the top, so the proposal moves it to the top, directly after the hero block "
+                      f"(hero and fact box)."}
 
 
 def reorder(page: dict, section: str) -> dict:

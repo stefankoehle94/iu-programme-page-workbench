@@ -24,7 +24,10 @@ def decision(action="hold"):
             "reason": "r", "evidence": {}}
 
 
-def call(tmp_path, action="hold", rates=None, page=None, flow=None):
+RELEASED = {"status": "auto_released", "built_at": "2026-12-02T11:00:00+00:00"}
+
+
+def call(tmp_path, action="hold", rates=None, page=None, flow=None, report=RELEASED):
     page = page or bfx.good_page()
     kw = dict(exp_dir=tmp_path / "experiments", decisions_dir=tmp_path / "decisions",
               variants_path=tmp_path / "variants" / f"{fx.SLUG}.yaml")
@@ -32,7 +35,7 @@ def call(tmp_path, action="hold", rates=None, page=None, flow=None):
                        facts_by_id=bfx.facts_by_id(), allowed=bfx.ALLOWED,
                        source_urls=bfx.make_sources(tmp_path), sources_cfg=bfx.SOURCES_CFG,
                        rules=load_rules(), flow_cfg=flow or FLOW, at="2026-12-02T12:00:00Z",
-                       **kw)
+                       page_report=report, **kw)
     return out, kw
 
 
@@ -224,3 +227,44 @@ def test_resolved_page_exception_no_longer_blocks(tmp_path):
                     overrules=exc["id"])
     out, _ = call(tmp_path)
     assert out["status"] == "proposed"
+
+
+# ---------- the starting page must be released (Stefan 2026-12-02: wait for score 80) ----------
+
+def run_exception(d, kind="release_blocked", at="2026-12-02T10:00:00Z"):
+    from pipeline.decisions import append_decision
+    append_decision(d, fx.SLUG, step="write", subject="run:write", action="exception",
+                    exception_kind=kind, reason="Not released: score 77.9, target 80", evidence={},
+                    at=at)
+
+
+def test_planted_page_not_released_blocks_the_proposal(tmp_path):
+    out, kw = call(tmp_path, report={"status": "exception", "built_at": RELEASED["built_at"]})
+    assert out["status"] == "blocked" and "not released" in out["reason"]
+    assert not kw["variants_path"].exists()
+
+
+def test_missing_page_report_is_not_run_never_a_pass(tmp_path):
+    out, kw = call(tmp_path, report=None)
+    assert out["status"] == "blocked" and "not run" in out["reason"]
+    assert not kw["variants_path"].exists()
+
+
+def test_run_exception_from_an_older_build_does_not_block_a_released_page(tmp_path):
+    run_exception(tmp_path / "decisions", at="2026-12-02T10:00:00Z")   # before built_at 11:00
+    out, kw = call(tmp_path)
+    assert out["status"] == "proposed"
+    d = [x for x in load_decisions(kw["decisions_dir"], fx.SLUG) if x["action"] == "propose"][0]
+    assert d["evidence"]["ignored_page_exceptions"]   # says what it did not count, and why
+
+
+def test_run_exception_from_after_the_build_still_blocks(tmp_path):
+    run_exception(tmp_path / "decisions", at="2026-12-02T11:30:00Z")   # after built_at 11:00
+    out, _ = call(tmp_path)
+    assert out["status"] == "blocked" and "release_blocked" in out["reason"]
+
+
+def test_older_top_fact_gap_still_blocks_a_released_page(tmp_path):
+    run_exception(tmp_path / "decisions", kind="top_fact_gap", at="2026-12-02T10:00:00Z")
+    out, _ = call(tmp_path)
+    assert out["status"] == "blocked" and "top_fact_gap" in out["reason"]
