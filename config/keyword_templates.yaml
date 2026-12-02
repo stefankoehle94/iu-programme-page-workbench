@@ -1,0 +1,71 @@
+# Keyword templates for the keyword service (pipeline/keywords/). DRAFT 2026-12-02.
+# A template is a search phrase pattern. It becomes a keyword only when the facts it
+# `needs` exist with an allowed status (config/build.yaml allowed_statuses). A keyword never
+# adds a fact: no fact -> no keyword, logged as a gap in data/decisions/<slug>.jsonl.
+# {name} = programme name lowercased (search style), {Name} = as written (questions).
+# search_intent is a rule-based label per pattern; edit here if it is wrong.
+# needs_mode: all (default) = every need met; any = one is enough.
+# value_contains must name what the fact has to SAY (the promise), not just a related word.
+# Equal scores are broken alphabetically (primary: "{name} studieren" before "{name} studium").
+
+topics:   # topic -> page section (config/build.yaml key)
+  # hints: words that put an FAQ question found on IU's pages into this topic, each with the
+  # fact field(s) that can answer it. The question is kept only if one of those facts is usable.
+  basics:       {section: hero, hints: {}}
+  navigational: {section: hero, hints: {}}
+  admission:
+    section: admission
+    hints: {abitur: [admission_abitur, admission_ohne_abitur], nc: [nc], numerus: [nc],
+            zulassung: [admission_abitur, admission_ohne_abitur], voraussetzung: [admission_abitur, admission_ohne_abitur]}
+  cost:
+    section: cost
+    hints: {kosten: [price], kostet: [price], gebühr: [price], preis: [price], bafög: [funding], finanz: [funding]}
+  time_model:
+    section: time_model
+    hints: {dauer: [duration], dauert: [duration], lange: [duration], teilzeit: [study_models],
+            start: [study_start], beginn: [study_start], prüfung: [exam_format]}
+  recognition:
+    section: recognition
+    hints: {anerkannt: [state_recognition], anerkennung: [state_recognition], akkredit: [accreditation], ects: [ects]}
+  career:
+    section: career
+    hints: {beruf: [career_fields], karriere: [career_fields], job: [career_fields], arbeiten: [career_fields], danach: [career_fields]}
+
+templates:
+  # basics: what and how you study
+  - {pattern: "{name} studieren",         topic: basics, search_intent: commercial, target: title,   primary_candidate: true, needs: [{field: study_models}]}
+  - {pattern: "{name} studium",           topic: basics, search_intent: commercial, target: h1,      primary_candidate: true, needs: [{field: study_models}]}
+  - {pattern: "{name} bachelor",          topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}]}
+  - {pattern: "{name} fernstudium",       topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Fernstudium"}]}
+  - {pattern: "{name} duales studium",    topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Dual"}]}
+  - {pattern: "{name} online studieren",  topic: basics, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Fernstudium"}]}
+  - {pattern: "iu {name}",                topic: navigational, search_intent: navigational, target: meta, needs: [{field: degree}]}
+  # admission
+  - {pattern: "{name} studieren ohne abitur",          topic: admission, search_intent: transactional, target: section, needs: [{field: admission_ohne_abitur}]}
+  - {pattern: "Kann ich {Name} ohne Abitur studieren?", topic: admission, search_intent: transactional, target: faq,     needs: [{field: admission_ohne_abitur}]}
+  - {pattern: "{name} studium ohne nc",                topic: admission, search_intent: transactional, target: section, needs: [{field: nc}]}
+  - {pattern: "{name} studium voraussetzungen",        topic: admission, search_intent: informational, target: heading, needs: [{field: admission_abitur}]}
+  # cost
+  - {pattern: "{name} studium kosten",                 topic: cost, search_intent: commercial,    target: heading, needs: [{field: price}]}
+  - {pattern: "Was kostet das Studium {Name}?",        topic: cost, search_intent: commercial,    target: faq,     needs: [{field: price}]}
+  - {pattern: "{name} studium finanzieren",            topic: cost, search_intent: commercial,    target: section, needs: [{field: funding}]}
+  - {pattern: "{name} studium bafög",                  topic: cost, search_intent: commercial,    target: section, needs: [{field: bafoeg_eligible}]}   # a "BAföG check" tool is not eligibility
+  - {pattern: "{name} fernstudium kostenlos testen",   topic: cost, search_intent: transactional, target: cta,     needs: [{field: trial_month}]}
+  # time model
+  - {pattern: "{name} studium dauer",                  topic: time_model, search_intent: informational, target: section, needs: [{field: duration}]}
+  - {pattern: "Wie lange dauert das Studium {Name}?",  topic: time_model, search_intent: informational, target: faq,     needs: [{field: duration}]}
+  - {pattern: "{name} teilzeit studieren",             topic: time_model, search_intent: transactional, target: section, needs: [{field: study_models, value_contains: "Teilzeit"}]}
+  - {pattern: "{name} studium neben dem beruf",        topic: time_model, search_intent: transactional, target: section, needs: [{field: study_models, value_contains: "berufsbegleitend"}]}   # the promise itself must be in a fact
+  - {pattern: "{name} studium start",                  topic: time_model, search_intent: transactional, target: section, needs: [{field: study_start}]}
+  - {pattern: "{name} prüfungen online",               topic: time_model, search_intent: informational, target: section, needs: [{field: exam_format}]}
+  - {pattern: "Wie laufen die Prüfungen im Studium {Name} ab?", topic: time_model, search_intent: informational, target: faq, needs: [{field: exam_format}]}
+  # recognition
+  - {pattern: "{name} staatlich anerkannt",            topic: recognition, search_intent: commercial, target: heading, needs: [{field: state_recognition}]}
+  - {pattern: "Ist der Abschluss in {Name} staatlich anerkannt?", topic: recognition, search_intent: commercial, target: faq, needs: [{field: state_recognition}]}
+  - {pattern: "{name} studium akkreditiert",           topic: recognition, search_intent: commercial, target: section, needs: [{field: accreditation}]}
+  # career
+  - {pattern: "{name} berufsfelder",                   topic: career, search_intent: informational, target: heading, needs: [{field: career_fields}]}
+  - {pattern: "Was kann ich nach dem Studium {Name} beruflich machen?", topic: career, search_intent: informational, target: faq, needs: [{field: career_fields}]}
+
+limits: {max_secondary: 5, max_long_tail: 10}
+intent_weight: {transactional: 3, commercial: 2, informational: 1, navigational: 1}   # conversion first

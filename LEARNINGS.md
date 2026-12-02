@@ -10,6 +10,8 @@
 - Phase 2: a fact-auditor pass on the real output found 2 gate bugs that unit tests missed (line breaks before punctuation, model-less facts on model pages). Audit real output, not only plants.
 - Phase 4: the code-reviewer found 4 ways an unbacked claim could pass every check (title/meta unchecked, judge skipping a sentence, wrong-type verdicts). Treat anything the judge did not explicitly clear as a fail.
 
+- Step 4 keywords: running on the real config and facts right after the tests passed found 3 bugs the fixture tests missed (missing topic, a question backed by the wrong fact, wrong field).
+
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.
@@ -22,6 +24,9 @@
 - Phase 2: the first run flagged 114 of 135 facts as conflicts. Comparing raw text is too crude; compare what can contradict (numbers) and route wording differences to a human.
 - A running Streamlit without watchdog keeps old helper modules: "has no attribute" errors after edits. Watchdog is now in requirements.
 - Phase 4: the build was done before a real page could run: 1 usable fact, and the Claude Code CLI was too old for the configured model. Check the real inputs and the tools before planning a "Done when".
+
+- Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
+- Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
 
 ## Change for the real run
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.
