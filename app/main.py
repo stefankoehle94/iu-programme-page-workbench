@@ -167,17 +167,24 @@ def new_page_form() -> None:
                             format_func=lambda m: {
                                 "none": "none: IU design without photos (cyan hero, icons)",
                                 "upload": "upload: IU's own photos attached to this brief",
-                                "generate": "generate: AI-generated, labelled 'KI-generiert' "
-                                            "(not built yet: falls back to none)",
-                                "pool": "pool: photos from other IU pages, picked by rule"}[m])
+                                "pool": "pool: photos from other IU pages, picked by rule",
+                                "generate": "generate: AI pictures (not available yet)"}[m])
+        topics = st.text_input("Picture topics (only for pool, comma separated)",
+                               placeholder="e.g. campus, studierende, beratung")
         photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
                                   accept_multiple_files=True)
-        photo_source = st.text_input("Photo source (only for upload)",
-                                     placeholder="e.g. IU Marketing, image archive")
-        photo_alts = st.text_area("Alt text, one line per photo (only for upload)")
+        st.caption("One row per uploaded photo: its file name exactly as uploaded, the place on "
+                   "the page, who took it and when, a German alt text that only describes the "
+                   "picture, and the rights.")
+        photo_rows = st.data_editor(
+            pd.DataFrame({c: pd.Series(dtype="str") for c in
+                          ("file name", "slot", "source", "alt", "rights")}),
+            num_rows="dynamic", key="brief_photos", **WIDE,
+            column_config={"slot": st.column_config.SelectboxColumn(
+                "slot", options=list(briefs.SLOTS), required=True)})
         if st.form_submit_button("Add page"):
             add_new_page(new_slug, name, degree, hub, provided_by, provided_at, models, rows,
-                         label_to_key, mode, photos, photo_source, photo_alts, fact_fields)
+                         label_to_key, mode, topics, photos, photo_rows, fact_fields)
 
 
 def safe_name(filename: str) -> str:
@@ -188,7 +195,7 @@ def safe_name(filename: str) -> str:
 
 
 def add_new_page(slug, name, degree, hub, provided_by, provided_at, models, rows, label_to_key,
-                 mode, photos, photo_source, photo_alts, fact_fields) -> None:
+                 mode, topics, photos, photo_rows, fact_fields) -> None:
     model_set = {m.strip() for m in (models or "").split(",") if m.strip()}
     fields: dict[str, list] = {}
     bad_models = set()
@@ -208,13 +215,29 @@ def add_new_page(slug, name, degree, hub, provided_by, provided_at, models, rows
         return
     brief = None
     if fields:
-        alts = [a.strip() for a in (photo_alts or "").splitlines() if a.strip()]
-        files = [{"path": f"data/briefs/{slug}/images/{safe_name(p.name)}", "source": photo_source,
-                  "alt": alts[i] if i < len(alts) else ""} for i, p in enumerate(photos or [])]
-        brief = {"programme": slug, "provided_by": provided_by,
+        uploaded = {safe_name(p.name): p for p in photos or []}
+        files = []
+        for r in photo_rows.to_dict("records"):
+            if not str(r.get("file name") or "").strip():
+                continue
+            fname = safe_name(str(r["file name"]))
+            if fname not in uploaded:
+                st.error(f"Photo row '{r['file name']}': no uploaded file with that name")
+                return
+            files.append({"slot": r.get("slot") or "", "file": f"data/briefs/{slug}/{fname}",
+                          "source": str(r.get("source") or "").strip(),
+                          "alt": str(r.get("alt") or "").strip(),
+                          "rights": str(r.get("rights") or "").strip(), "ai_generated": False})
+        if mode == "upload" and set(uploaded) - {f["file"].rsplit("/", 1)[1] for f in files}:
+            st.error("Every uploaded photo needs a row (slot, source, alt, rights).")
+            return
+        brief = {"programme": slug, "name": name, "degree": degree, "provided_by": provided_by,
                  "provided_at": provided_at.isoformat() if provided_at else "",
-                 "fields": fields, "images": {"mode": mode, **({"files": files} if mode ==
-                                                               "upload" else {})}}
+                 "fields": fields,
+                 "images": {"mode": mode,
+                            **({"files": files} if mode == "upload" else {}),
+                            **({"topics": [t.strip() for t in topics.split(",") if t.strip()]}
+                               if mode == "pool" and topics.strip() else {})}}
         problems = briefs.validate_brief(brief, fact_fields)
         if problems:
             st.error("Brief not saved: " + "; ".join(problems))
@@ -226,7 +249,7 @@ def add_new_page(slug, name, degree, hub, provided_by, provided_at, models, rows
     try:
         if brief:
             if mode == "upload":
-                folder = ROOT / "data" / "briefs" / slug / "images"
+                folder = ROOT / "data" / "briefs" / slug
                 folder.mkdir(parents=True, exist_ok=True)
                 for ph in photos or []:
                     target = folder / safe_name(ph.name)
@@ -365,7 +388,8 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
              "ready_to_publish": "Ready to publish",
              "release_blocked": "Page not released", "step_failed": "A step failed",
-             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget"}
+             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
+             "stale_data": "Data out of date"}
 
 
 def _facts_doc(slug: str) -> dict:

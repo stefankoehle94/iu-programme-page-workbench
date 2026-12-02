@@ -28,9 +28,8 @@ STEP_LABEL = {"research": "Research", "facts": "Facts", "images": "Images", "seo
               "write": "Write"}
 # exit codes a step may return and still let the run go on
 OK_CODES = {"research": {0}, "facts": {0, 1}, "images": {0}, "seo": {0}, "write": {0, 1}}
-# Rule-based image selection, owned by Design system (replaces reuse.py fetch/write).
-# Entry point to confirm with Design system via Control.
-IMAGES_MODULE = ROOT / "pipeline" / "images" / "select.py"
+# Rule-based image selection, owned by Design system (on main since 6073bec):
+# python -m pipeline.images.select <slug>; exit 1 = image problems (listed in its output).
 RUN_KINDS = ("step_failed", "not_built", "release_blocked", "hard_fail_3x", "ready_to_publish")
 
 
@@ -46,7 +45,7 @@ def step_args(step: str, slug: str, volume: str | None = None,
     fetch = ["-m", "pipeline.run", "fetch", "--programme", slug] + ([] if refresh else ["--reuse"])
     return {"research": fetch,
             "facts": ["-m", "pipeline.run", "facts", "--programme", slug],
-            "images": ["-m", "pipeline.images.select", "--programme", slug],
+            "images": ["-m", "pipeline.images.select", slug],       # per programme
             "seo": seo,
             "write": ["-m", "pipeline.run", "build", "--programme", slug]}[step]
 
@@ -84,7 +83,8 @@ def _close_run_exceptions(decisions_dir: Path, slug: str, keep: tuple = ()) -> N
 
 def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
     """Log this run's outcome. Older run outcomes are closed; the same one already open is kept
-    (re-runs don't duplicate)."""
+    (re-runs don't duplicate). Images is part of Workbench step 'write'."""
+    step = {"images": "write"}.get(step, step)
     key = (f"run:{step}", kind, reason)
     _close_run_exceptions(decisions_dir, slug, keep=(key,))
     for e in open_exceptions(load_decisions(decisions_dir, slug)):
@@ -95,35 +95,18 @@ def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
                            evidence=evidence)
 
 
-def _log_images_skip(decisions_dir: Path, slug: str) -> None:
-    """No rule-based image selector yet: the build uses the committed image sets. Logged once
-    (not again while it is the latest word on run:images)."""
-    reason = ("The rule-based image selector (pipeline/images/select.py) is not built yet; "
-              "the page uses the image sets already in the repository.")
-    last = [d for d in load_decisions(decisions_dir, slug) if d["subject"] == "run:images"]
-    if not last or (last[-1]["action"], last[-1]["reason"]) != ("skip", reason):
-        append_decision(decisions_dir, slug, step="write", subject="run:images", action="skip",
-                        reason=reason, evidence={"module": "pipeline/images/select.py"})
-
-
 def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
                 decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
-                log=lambda line: None, images_available: bool | None = None,
+                log=lambda line: None,
                 volume: str | None = None, approve_usd: float | None = None,
                 refresh: bool = False) -> dict:
     """Run the whole process for one page. Returns {status, stopped_at, outputs}.
     status: 'ready_to_publish' (released, waits for the user to publish) or 'exception'."""
     built = built if built is not None else built_steps()
     built = {"images": built.get("write", False), **built}
-    if images_available is None:
-        images_available = IMAGES_MODULE.exists()
     outputs = {}
     write_started = None
     for step in STEP_ORDER:
-        if step == "images" and not images_available:
-            _log_images_skip(decisions_dir, slug)
-            log("▷ Images: selector not built yet, using the committed image sets")
-            continue
         if not built.get(step):
             _exception(decisions_dir, slug, step, "not_built",
                        f"{STEP_LABEL[step]} is not built yet, so the page can't be made "

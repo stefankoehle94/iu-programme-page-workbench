@@ -13,7 +13,8 @@ FIELDS = {"fields": [
 
 
 def good(**kw):
-    return {"programme": "informatik", "provided_by": "IU Produktmanagement",
+    return {"programme": "informatik", "name": "Informatik", "degree": "B.Sc.",
+            "provided_by": "IU Produktmanagement",
             "provided_at": "2026-12-02",
             "fields": {"price": [{"model": "fernstudium", "text": "Das Studium kostet 299 € im Monat."}]},
             "images": {"mode": "none"}, **kw}
@@ -49,30 +50,49 @@ def test_plant_personal_name_in_provided_by_is_refused():
     assert any("role" in p for p in validate_brief(good(provided_by="Max Mustermann"), FIELDS))
 
 
-def test_upload_images_need_source_and_alt():
-    b = good(images={"mode": "upload", "files": [{"path": "a.jpg", "source": "", "alt": ""}]})
-    p = validate_brief(b, FIELDS)
-    assert any("source" in x for x in p) and any("alt" in x for x in p)
+PHOTO = {"slot": "hero", "file": "data/briefs/informatik/hero.jpg",
+         "source": "IU Marketing, 2026-11", "alt": "Studierende im Hörsaal",
+         "rights": "IU-eigenes Foto", "ai_generated": False}
+
+
+def test_upload_photo_needs_slot_source_alt_and_rights():
+    for key in ("slot", "source", "alt", "rights", "file"):
+        b = good(images={"mode": "upload", "files": [{**PHOTO, key: ""}]})
+        assert any(key in p for p in validate_brief(b, FIELDS)), key
     assert validate_brief(good(images={"mode": "upload", "files": []}), FIELDS)
-    ok = good(images={"mode": "upload", "files": [
-        {"path": "a.jpg", "source": "IU Marketing, Bildarchiv", "alt": "Studierende im Hörsaal"}]})
-    assert validate_brief(ok, FIELDS) == []
+    assert validate_brief(good(images={"mode": "upload", "files": [PHOTO]}), FIELDS) == []
 
 
-def test_files_only_for_upload():
-    b = good(images={"mode": "pool", "files": [{"path": "a.jpg", "source": "x", "alt": "y"}]})
+def test_plant_unknown_slot_and_file_outside_the_brief_folder():
+    b = good(images={"mode": "upload", "files": [{**PHOTO, "slot": "banner"}]})
+    assert any("slot" in p for p in validate_brief(b, FIELDS))
+    b = good(images={"mode": "upload", "files": [{**PHOTO, "file": "data/pages/x/evil.jpg"}]})
+    assert any("data/briefs/informatik/" in p for p in validate_brief(b, FIELDS))
+
+
+def test_files_only_for_upload_and_topics_only_for_pool():
+    b = good(images={"mode": "pool", "files": [PHOTO]})
     assert any("only for upload" in p for p in validate_brief(b, FIELDS))
+    b = good(images={"mode": "none", "topics": ["campus"]})
+    assert any("only for pool" in p for p in validate_brief(b, FIELDS))
+    assert validate_brief(good(images={"mode": "pool", "topics": ["campus"]}), FIELDS) == []
+
+
+@pytest.mark.parametrize("key", ["name", "degree"])
+def test_name_and_degree_are_required(key):
+    assert any(key in p for p in validate_brief(good(**{key: ""}), FIELDS))
 
 
 def test_image_modes_and_default():
-    assert IMAGE_MODES == ("none", "upload", "generate", "pool")      # first = form default
+    assert IMAGE_MODES == ("none", "upload", "pool", "generate")      # first = form default
 
 
 def test_save_writes_the_agreed_format(tmp_path):
     path = save_brief(tmp_path, good(), FIELDS)
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert path.name == "informatik.yaml"
-    assert set(data) == {"programme", "provided_by", "provided_at", "fields", "images"}
+    assert list(data) == ["programme", "name", "degree", "provided_by", "provided_at",
+                          "fields", "images"]
     assert data["fields"]["price"][0] == {"model": "fernstudium",
                                           "text": "Das Studium kostet 299 € im Monat."}
 
@@ -95,8 +115,6 @@ def test_save_is_atomic_no_temp_left(tmp_path):
     assert [p.name for p in tmp_path.iterdir()] == ["informatik.yaml"]
 
 
-def test_plant_two_photos_with_the_same_path_are_refused():
-    b = good(images={"mode": "upload", "files": [
-        {"path": "data/briefs/informatik/images/a_b.jpg", "source": "s", "alt": "a"},
-        {"path": "data/briefs/informatik/images/a_b.jpg", "source": "s", "alt": "b"}]})
-    assert any("same file name" in p for p in validate_brief(b, FIELDS))
+def test_plant_two_photos_with_the_same_file_are_refused():
+    b = good(images={"mode": "upload", "files": [PHOTO, {**PHOTO, "slot": "content"}]})
+    assert any("same file" in p for p in validate_brief(b, FIELDS))

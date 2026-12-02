@@ -1,17 +1,23 @@
-"""Programme brief (format agreed with Control and IU · 2, 2026-12-02).
+"""Programme brief (format settled by Control with IU · 2 and Design system, 2026-12-02).
 
 data/briefs/<slug>.yaml:
   programme: <slug>
+  name: <programme name>
+  degree: <e.g. B.Sc.>
   provided_by: <role from config/briefs.yaml, never a personal name>
   provided_at: YYYY-MM-DD
   fields:
     <field key>:        # only fields with authority: iu in config/fact_fields.yaml
-      - {model: <study model or null>, text: "<statement as IU states it>"}
+      - {model: <study model or null>, text: "<full sentence IU states>"}
   images:
-    mode: none | upload | generate | pool       # form default: none
-    files: [{path, source, alt}]                 # only for upload
+    mode: none | upload | pool | generate        # form default: none; generate not built yet
+    topics: [..]                                 # pool only
+    files:                                       # upload only; files in data/briefs/<slug>/
+      - {slot: hero|content|time_model|career, file, source: "who/when",
+         alt: "German, describes the picture only", rights, ai_generated: false}
 
-IU · 2 Fact checking reads it as an IU-internal source the pipeline quotes like a page.
+The form writes only this file (plus the programmes.yaml entry). IU · 2's facts step turns it
+into the source snapshot src_brief-<slug>; a brief edited as a file works the same.
 """
 from __future__ import annotations
 
@@ -23,7 +29,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 BRIEFS_DIR = ROOT / "data" / "briefs"
-IMAGE_MODES = ("none", "upload", "generate", "pool")
+IMAGE_MODES = ("none", "upload", "pool", "generate")
+SLOTS = ("hero", "content", "time_model", "career")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -74,24 +81,35 @@ def validate_brief(brief: dict, fact_fields: dict, roles: list[str] | None = Non
                             "official source, not a brief")
     if not _clean_fields(raw):
         problems.append("no field filled in: a brief needs at least one statement")
+    for key in ("name", "degree"):
+        if not str(brief.get(key) or "").strip():
+            problems.append(f"{key} is required")
     img = brief.get("images") or {"mode": "none"}
     mode = img.get("mode")
     if mode not in IMAGE_MODES:
         problems.append(f"images.mode must be one of {', '.join(IMAGE_MODES)}")
     files = img.get("files") or []
+    if img.get("topics") and mode != "pool":
+        problems.append("images.topics is only for pool")
     if mode == "upload":
         if not files:
             problems.append("images: upload needs at least one photo")
+        folder = f"data/briefs/{brief.get('programme')}/"
         for i, f in enumerate(files, 1):
-            if not str(f.get("source") or "").strip():
-                problems.append(f"images: photo {i} needs its source")
-            if not str(f.get("alt") or "").strip():
-                problems.append(f"images: photo {i} needs an alt text")
+            if f.get("slot") not in SLOTS:
+                problems.append(f"images: photo {i} needs a slot ({', '.join(SLOTS)})")
+            for key, what in (("file", "its file"), ("source", "its source (who/when)"),
+                              ("alt", "an alt text"), ("rights", "its rights")):
+                if not str(f.get(key) or "").strip():
+                    problems.append(f"images: photo {i} needs {what} ({key})")
+            file = str(f.get("file") or "")
+            if file and (not file.startswith(folder) or ".." in file):
+                problems.append(f"images: photo {i} must be in {folder}")
+        names = [f.get("file") for f in files]
+        if len(names) != len(set(names)):
+            problems.append("images: two photos use the same file")
     elif files:
         problems.append("images.files is only for upload")
-    paths = [f.get("path") for f in files]
-    if len(paths) != len(set(paths)):
-        problems.append("images: two photos have the same file name")
     return problems
 
 
@@ -103,11 +121,18 @@ def save_brief(briefs_dir: Path, brief: dict, fact_fields: dict,
     if problems:
         raise ValueError("; ".join(problems))
     img = brief.get("images") or {"mode": "none"}
-    out = {"programme": brief["programme"], "provided_by": brief["provided_by"].strip(),
+    images = {"mode": img["mode"]}
+    if img["mode"] == "pool" and img.get("topics"):
+        images["topics"] = list(img["topics"])
+    if img["mode"] == "upload":
+        images["files"] = [{"slot": f["slot"], "file": f["file"], "source": f["source"],
+                            "alt": f["alt"], "rights": f["rights"],
+                            "ai_generated": bool(f.get("ai_generated", False))}
+                           for f in img["files"]]
+    out = {"programme": brief["programme"], "name": brief["name"].strip(),
+           "degree": brief["degree"].strip(), "provided_by": brief["provided_by"].strip(),
            "provided_at": str(brief["provided_at"]).strip(),
-           "fields": _clean_fields(brief.get("fields")),
-           "images": {"mode": img["mode"], **({"files": img["files"]}
-                                              if img["mode"] == "upload" else {})}}
+           "fields": _clean_fields(brief.get("fields")), "images": images}
     path = Path(briefs_dir) / f"{brief['programme']}.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.tmp")

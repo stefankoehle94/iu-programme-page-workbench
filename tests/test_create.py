@@ -27,7 +27,7 @@ def report(tmp_path, status, reason="all checks passed (score 86)", **extra):
         "status": status, "reason": reason}, **extra}), encoding="utf-8")
 
 
-def go(tmp_path, runner, built=ALL_BUILT, images_available=False):
+def go(tmp_path, runner, built=ALL_BUILT):
     def run(step, args):
         nxt = tmp_path / "next_report.json"
         if step == "write" and nxt.exists():
@@ -36,16 +36,14 @@ def go(tmp_path, runner, built=ALL_BUILT, images_available=False):
             (d / "report.json").write_text(nxt.read_text(encoding="utf-8"), encoding="utf-8")
         return runner(step, args)
     return create_page("x", runner=run, built=built, decisions_dir=tmp_path / "dec",
-                       pages_dir=tmp_path / "pages", images_available=images_available)
+                       pages_dir=tmp_path / "pages")
 
 
 def test_runs_all_steps_in_order(tmp_path):
     report(tmp_path, "auto_released")
     r = FakeRunner()
     go(tmp_path, r)
-    # images is skipped (and logged) while pipeline/images/select.py does not exist
-    assert r.calls == [st for st in STEP_ORDER if st != "images"] == [
-        "research", "facts", "seo", "write"]
+    assert r.calls == list(STEP_ORDER) == ["research", "facts", "images", "seo", "write"]
 
 
 def test_released_page_waits_only_for_publish(tmp_path):
@@ -92,7 +90,7 @@ def test_facts_partial_failure_continues(tmp_path):
     report(tmp_path, "auto_released")
     r = FakeRunner({"facts": 1})
     go(tmp_path, r)
-    assert r.calls == ["research", "facts", "seo", "write"]
+    assert r.calls == list(STEP_ORDER)
 
 
 def test_missing_report_after_build_is_an_exception(tmp_path):
@@ -190,21 +188,15 @@ def test_images_step_runs_between_facts_and_keywords(tmp_path):
     report(tmp_path, "auto_released")
     r = FakeRunner()
     create_page("x", runner=r, built={**ALL_BUILT, "images": True},
-                decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages",
-                images_available=True)
+                decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages")
     assert r.calls == ["research", "facts", "images", "seo", "write"]
 
 
-def test_missing_images_command_is_logged_not_silent(tmp_path):
-    """Until the rule-based image selector exists, the run goes on with the committed image
-    sets, and says so in the decision log (a pipeline decision, not a silent skip)."""
-    report(tmp_path, "auto_released")
-    r = FakeRunner()
-    go(tmp_path, r)
-    assert "images" not in r.calls
-    log = load_decisions(tmp_path / "dec", "x")
-    skip = [d for d in log if d["subject"] == "run:images"]
-    assert skip and skip[-1]["action"] == "skip" and "image" in skip[-1]["reason"]
+def test_image_problems_stop_the_run(tmp_path):
+    """PLANT: the selector reports image problems (exit 1) -> step_failed, no build."""
+    r = FakeRunner({"images": 1})
+    out = go(tmp_path, r)
+    assert out["stopped_at"] == "images" and "write" not in r.calls
 
 
 def test_keyword_volume_flags_reach_the_keyword_step():
@@ -279,3 +271,8 @@ def test_two_summaries_in_the_same_second_do_not_overwrite(tmp_path):
     create_all(["a"], create=ok, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
     create_all(["a"], create=ok, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
     assert len(list(tmp_path.glob("create-all_*.json"))) == 2
+
+
+def test_images_step_uses_the_selectors_per_programme_form():
+    from pipeline.create import step_args
+    assert step_args("images", "x") == ["-m", "pipeline.images.select", "x"]
