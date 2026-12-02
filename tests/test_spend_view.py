@@ -129,3 +129,74 @@ def test_version_gate_survives_odd_reports(tmp_path):
     ok, reasons = version_ready(tmp_path, "x", "v1", [{"id": "e", "exception_kind": "stale_data"}],
                                 {"id": "d_v"})
     assert not ok and all(reasons)
+
+
+# ---- requests saved as "hold" before spend_approval was an exception kind (2026-12-02) ----
+
+from app.spend_view import pending_holds  # noqa: E402
+
+HOLD = {"id": "d_hold1", "who": "pipeline", "step": "seo", "subject": "search_volume_spend",
+        "action": "hold", "evidence": {"keywords": ["a"], "estimate_usd": 0.0125}}
+
+
+def test_unanswered_spend_hold_is_a_request():
+    """PLANT: the live Soziale Arbeit request is a hold -> without this no card shows."""
+    assert [r["id"] for r in pending_holds([HOLD])] == ["d_hold1"]
+
+
+def test_answered_or_other_holds_are_not_requests():
+    approved = {"id": "d_ok", "action": "approve_spend", "overrules": "d_hold1"}
+    other = {**HOLD, "id": "d_x", "subject": "search_volume"}
+    by_user = {**HOLD, "id": "d_u", "who": "user"}
+    assert pending_holds([HOLD, approved]) == []
+    assert pending_holds([other, by_user]) == []
+
+
+from app.spend_view import money  # noqa: E402
+
+
+@pytest.mark.parametrize("v,shown", [(0.0125, "$0.0125"), (0.0906, "$0.0906"), (0.5, "$0.50"),
+                                     (2, "$2.00"), (None, "unknown"), (True, "unknown")])
+def test_money_never_rounds_a_small_amount_away(v, shown):
+    """PLANT: 'Approve $0.01' for a $0.0125 request (seen 2026-12-02)."""
+    assert money(v) == shown
+
+
+# ---- Control 2026-12-02: keyword-spend exceptions never block publishing a version ----
+
+@pytest.mark.parametrize("kind", ["stale_data", "budget_cap", "spend_approval"])
+def test_keyword_spend_exceptions_do_not_block_publishing(tmp_path, kind):
+    version(tmp_path, "auto_released")
+    card = {"id": "d_v", "exception_kind": "ready_to_publish", "subject": "refresh:x"}
+    other = {"id": "d_o", "exception_kind": kind, "reason": "about volumes"}
+    assert version_ready(tmp_path, "x", "v1", [card, other], card) == (True, [])
+
+
+# ---- Keyword research 64e826a: approve() refuses a repeated request_id ----
+
+def test_repeat_approval_from_approve_says_already_approved(tmp_path):
+    """PLANT: approve() raises 'request X is already approved' -> plain words, no crash."""
+    def approve(*a, **k):
+        raise ValueError(f"request {k['request_id']} is already approved")
+    with pytest.raises(RuntimeError, match="already approved") as e:
+        approve_request(REQ, tmp_path, "x", approve, log=[])
+    assert "not saved" not in str(e.value)
+
+
+# ---- review: one request, one card ----
+
+def test_only_the_newest_unanswered_hold_is_shown():
+    older = {**HOLD, "id": "d_h0"}
+    newer = {**HOLD, "id": "d_h2"}
+    assert [r["id"] for r in pending_holds([older, newer])] == ["d_h2"]
+
+
+def test_plant_hold_and_newer_exception_give_one_card():
+    """PLANT: the pipeline re-asked as a spend_approval exception; the old hold must go."""
+    from app.spend_view import all_requests
+    exc = {**HOLD, "id": "d_e", "action": "exception", "exception_kind": "spend_approval"}
+    assert [r["id"] for r in all_requests([HOLD, exc], [exc])] == ["d_e"]
+
+
+def test_hold_from_another_step_is_not_a_request():
+    assert pending_holds([{**HOLD, "step": "write"}]) == []

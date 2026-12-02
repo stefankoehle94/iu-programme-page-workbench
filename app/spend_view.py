@@ -20,8 +20,30 @@ def spend_api():
     return getattr(spend, "approve", None)
 
 
+def money(v) -> str:
+    """Dollars; under $1 with 4 decimals so a $0.0125 request is never shown as $0.01."""
+    if not isinstance(v, (int, float)) or isinstance(v, bool):
+        return "unknown"
+    return f"${v:.4f}" if abs(v) < 1 and round(v, 2) != v else f"${v:.2f}"
+
+
 def spend_requests(open_exc: list[dict]) -> list[dict]:
     return [e for e in open_exc if e.get("exception_kind") == "spend_approval"]
+
+
+def pending_holds(log: list[dict]) -> list[dict]:
+    """The newest request the pipeline saved as action "hold" (before spend_approval was an
+    exception kind) that nobody answered. Same evidence, so the same card and approve()."""
+    answered = {d.get("overrules") for d in log if d.get("overrules")}
+    holds = [d for d in log if d.get("action") == "hold" and d.get("who") == "pipeline"
+             and d.get("step") == "seo" and d.get("subject") == "search_volume_spend"
+             and d.get("id") not in answered]
+    return holds[-1:]
+
+
+def all_requests(log: list[dict], open_exc: list[dict]) -> list[dict]:
+    """One card per open request: a real spend_approval exception replaces an older hold."""
+    return spend_requests(open_exc) or pending_holds(log)
 
 
 def _t(s) -> datetime | None:
@@ -82,5 +104,9 @@ def approve_request(req: dict, decisions_dir, slug: str, approve,
     try:
         approve(decisions_dir, slug, amount_usd=ev.get("estimate_usd"),
                 keywords=ev.get("keywords"), request_id=req["id"])
+    except ValueError as e:          # approve() refuses a repeated request_id (64e826a)
+        if "already approved" in str(e):
+            raise RuntimeError("This spend request was already approved.") from e
+        raise RuntimeError(f"Approval not saved: {e}") from e
     except Exception as e:           # noqa: BLE001 - shown to the user, never a crash
         raise RuntimeError(f"Approval not saved: {e}") from e
