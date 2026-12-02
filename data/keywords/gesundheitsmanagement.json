@@ -1,0 +1,290 @@
+{
+  "programme": "gesundheitsmanagement",
+  "decided_at": "2026-12-02T12:03:55Z",
+  "keywords": [
+    {
+      "keyword": "gesundheitsmanagement studieren",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "template:{name} studieren",
+      "must_appear": true,
+      "decision_id": "d_d63c109fc617",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "template:{name} studium",
+      "must_appear": true,
+      "decision_id": "d_c3eae76ac07b",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studieren ohne abitur",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "admission",
+      "priority": "secondary",
+      "source": "template:{name} studieren ohne abitur",
+      "must_appear": true,
+      "decision_id": "d_6dc3a0279c51",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_ohne_abitur_all_5a32b6",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_de4f11",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_5a32b6",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_5c08af",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studium start",
+      "topic": "time_model",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "time_model",
+      "priority": "secondary",
+      "source": "template:{name} studium start",
+      "must_appear": true,
+      "decision_id": "d_91a12a6eca58",
+      "fact_ids": [
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studium finanzieren",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "cost",
+      "priority": "secondary",
+      "source": "template:{name} studium finanzieren",
+      "must_appear": true,
+      "decision_id": "d_9074f5b4b125",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_ef3ee7",
+        "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_9ccf48",
+        "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement duales studium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "hero",
+      "priority": "secondary",
+      "source": "template:{name} duales studium",
+      "must_appear": true,
+      "decision_id": "d_cd0354cf4dc2",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement berufsfelder",
+      "topic": "career",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "none",
+      "target": "heading",
+      "section": "career",
+      "priority": "secondary",
+      "source": "template:{name} berufsfelder",
+      "must_appear": true,
+      "decision_id": "d_7f0104eeacb2",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_38674e",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_225992"
+      ]
+    },
+    {
+      "keyword": "Kann ich Gesundheitsmanagement ohne Abitur studieren?",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:Kann ich {Name} ohne Abitur studieren?",
+      "must_appear": true,
+      "decision_id": "d_bc57c17e3a90",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_ohne_abitur_all_5a32b6",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_de4f11",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_5a32b6",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_5c08af",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement fernstudium kostenlos testen",
+      "topic": "cost",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "cta",
+      "section": "next_step",
+      "priority": "long_tail",
+      "source": "template:{name} fernstudium kostenlos testen",
+      "must_appear": false,
+      "decision_id": "d_62892b750a47",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_1fa9de"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studium ohne nc",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium ohne nc",
+      "must_appear": false,
+      "decision_id": "d_14020cb421f0",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_nc_all_4fc3fd"
+      ]
+    },
+    {
+      "keyword": "Was kostet das Studium Gesundheitsmanagement?",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "cost",
+      "priority": "long_tail",
+      "source": "template:Was kostet das Studium {Name}?",
+      "must_appear": true,
+      "decision_id": "d_4c065e94daad",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement studium kosten",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "heading",
+      "section": "cost",
+      "priority": "long_tail",
+      "source": "template:{name} studium kosten",
+      "must_appear": false,
+      "decision_id": "d_de9a6a86be7d",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement bachelor",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "meta",
+      "section": "head",
+      "priority": "long_tail",
+      "source": "template:{name} bachelor",
+      "must_appear": false,
+      "decision_id": "d_823a925ebf18",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_degree_all_f4282f",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_degree_all_f4282f"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement fernstudium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "hero",
+      "priority": "long_tail",
+      "source": "template:{name} fernstudium",
+      "must_appear": false,
+      "decision_id": "d_87bc04fc1198",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "gesundheitsmanagement online studieren",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "hero",
+      "priority": "long_tail",
+      "source": "template:{name} online studieren",
+      "must_appear": false,
+      "decision_id": "d_70ba0221df30",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "Wie lange dauert das Studium Gesundheitsmanagement?",
+      "topic": "time_model",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "time_model",
+      "priority": "long_tail",
+      "source": "template:Wie lange dauert das Studium {Name}?",
+      "must_appear": true,
+      "decision_id": "d_94e6c9b387bf",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duration_Fernstudium_d27f51",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ]
+    }
+  ]
+}
