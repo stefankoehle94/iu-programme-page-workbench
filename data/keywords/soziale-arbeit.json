@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T01:43:34Z",
+  "decided_at": "2026-12-02T01:48:00Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -26,7 +26,7 @@
       "priority": "primary_variant",
       "source": "template:{name} studium",
       "must_appear": true,
-      "decision_id": "d_ed511424614a"
+      "decision_id": "d_8ecca575439d"
     },
     {
       "keyword": "soziale arbeit studieren ohne abitur",
