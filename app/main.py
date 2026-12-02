@@ -451,6 +451,17 @@ def _segments() -> dict:
     return load_yaml("config/fact_fields.yaml").get("model_url_segments") or {}
 
 
+def _labels(slug: str | None) -> dict:
+    """Short page names per scope from the layers file ('Duales myStudium'); {} when none."""
+    if not slug:
+        return {}
+    try:
+        from pipeline.build.request import load_layers
+        return review.layer_labels(load_layers(slug, ROOT))
+    except (OSError, ValueError, ImportError):   # a broken layers file never breaks the page
+        return {}
+
+
 def _facts_doc(slug: str) -> dict:
     path = FACTS / f"{slug}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -499,7 +510,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                 for fid in ids:
                     f = facts.get(fid, {})
                     c1, c2 = st.columns([3, 1])
-                    c1.caption(f"{review.value_with_scope(f, _segments()) if f else fid} — "
+                    c1.caption(f"{review.value_with_scope(f, _segments(), _labels(slug)) if f else fid} — "
                                f"“{f.get('quote', '')}”")
                     if c2.button("Keep this one", key=f"keep_{e['id']}_{fid}"):
                         _user_resolves(slug, e, note or "kept by the user",
@@ -718,11 +729,11 @@ def decision_log_panel(prog: dict) -> None:
     st.write(f"**{acc} accepted** · {sum(f.get('status') == 'rejected' for f in facts.values())} "
              f"rejected or merged · gaps: "
              f"{', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
-    rows = []
+    rows, labels = [], _labels(slug)
     for subj, d in now.items():
         f = facts.get(subj, {})
         what = (f"{labels.get(f.get('field'), f.get('field'))} · "
-                f"{review.scope_label(f, _segments()) or f.get('model') or 'all'}"
+                f"{review.scope_label(f, _segments(), labels) or f.get('model') or 'all'}"
                 if f else labels.get(subj, subj))
         rows.append({"fact": what, "decision": d["action"], "value": f.get("value", ""),
                      "reason": d["reason"], "by": d["who"], "id": subj})
@@ -764,11 +775,12 @@ def how_it_works_screen() -> None:
 
 
 def rejected_panel(doc: dict) -> None:
+    labels = _labels(doc.get("programme"))
     summary = review.rejected_summary(doc)
     for g in summary:
         st.write(f"{g['count']} × {g['why']}")
     rows = [{"why": g["why"], "field": e.get("field"),
-             "value": review.value_with_scope(e, _segments()),
+             "value": review.value_with_scope(e, _segments(), labels),
              "detail": e.get("problem")} for g in summary for e in g["examples"]]
     st.dataframe(pd.DataFrame(rows), height=220, **WIDE)
 

@@ -26,22 +26,54 @@ OPEN = {"needs_review", "conflict", "needs_source"}
 UPPER = {"ects", "ba", "ma", "mba"}
 
 
-def scope_label(f: dict, segments: dict | None = None) -> str:
-    """Which study model or variant a fact belongs to, for people: 'duales-studium/dms' ->
-    'Duales Studium / dms' (study-model names from fact_fields.yaml model_url_segments).
+def layer_labels(layers) -> dict:
+    """{scope: short label} from the layers file (Fact checking reads each page's H1). The
+    programme's own name is dropped ('Duales myStudium Bachelor <Programme>' -> 'Duales
+    myStudium'); a label that would read like another scope's keeps its code ('Duales Studium
+    · ds'). Scopes without a label are left out. Never raises on odd data."""
+    rows = [x for x in layers or [] if isinstance(x, dict) and isinstance(x.get("label"), str)
+            and x["label"].strip()]
+    prog = next((x["label"].strip() for x in rows if not str(x.get("scope") or "").strip("/")),
+                "")
+    short = {}
+    for x in rows:
+        scope = str(x.get("scope") or "").strip("/")
+        if not scope:
+            continue
+        text = x["label"].strip()
+        if prog and text.endswith(" " + prog):
+            text = text[: -len(prog) - 1].strip()
+        short[scope] = text or scope
+    seen: dict[str, list[str]] = {}
+    for scope, text in short.items():
+        seen.setdefault(text, []).append(scope)
+    for text, scopes in seen.items():
+        if len(scopes) > 1:
+            for scope in scopes:
+                if "/" in scope:                      # the deeper one carries its code
+                    short[scope] = f"{text} · {scope.rsplit('/', 1)[1]}"
+    return short
+
+
+def scope_label(f: dict, segments: dict | None = None, labels: dict | None = None) -> str:
+    """Which study model or variant a fact belongs to, for people. The page's own name from the
+    layers file when there is one ('Duales myStudium'); else 'duales-studium/dms' -> 'Duales
+    Studium / dms' (study-model names from fact_fields.yaml model_url_segments).
     '' for a programme-wide fact. Unknown parts are shown as they are."""
     scope = str(f.get("scope") or "").strip("/")
     if not scope:
         return ""
+    if labels and labels.get(scope):
+        return labels[scope]
     head, *rest = scope.split("/")
     parts = [(segments or {}).get(head, head)]
     parts += [" ".join(w.upper() if w in UPPER else w for w in r.split("-")) for r in rest]
     return " / ".join(parts)
 
 
-def value_with_scope(f: dict, segments: dict | None = None) -> str:
+def value_with_scope(f: dict, segments: dict | None = None, labels: dict | None = None) -> str:
     """'7 Semester (Duales Studium)'; a programme-wide value stays as it is."""
-    label = scope_label(f, segments)
+    label = scope_label(f, segments, labels)
     value = str(f.get("value", ""))
     return f"{value} ({label})" if label else value
 

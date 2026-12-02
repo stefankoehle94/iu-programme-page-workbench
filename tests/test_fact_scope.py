@@ -44,4 +44,49 @@ def test_main_lists_values_with_scope():
     from pathlib import Path
     src = (Path(__file__).parent.parent / "app" / "main.py").read_text(encoding="utf-8")
     assert src.count("value_with_scope(") >= 2
-    assert "review.scope_label(f, _segments())" in src
+    assert "review.scope_label(f, _segments(), labels)" in src
+    assert src.count("_labels(") >= 3                 # layer labels on all three
+
+
+# ---- labels from the layers file (Fact checking, main 7e89d71) ----
+
+from app.review import layer_labels  # noqa: E402
+
+LAYERS = [
+    {"layer": "programme", "scope": "", "label": "Bachelor Soziale Arbeit"},
+    {"layer": "study_model", "scope": "duales-studium",
+     "label": "Duales Studium Bachelor Soziale Arbeit"},
+    {"layer": "variant", "scope": "duales-studium/dms",
+     "label": "Duales myStudium Bachelor Soziale Arbeit"},
+    {"layer": "variant", "scope": "duales-studium/ds",
+     "label": "Duales Studium Bachelor Soziale Arbeit"},
+    {"layer": "study_model", "scope": "fernstudium"},                       # no label
+]
+
+
+def test_layer_labels_drop_the_programme_name():
+    labels = layer_labels(LAYERS)
+    assert labels["duales-studium"] == "Duales Studium"
+    assert labels["duales-studium/dms"] == "Duales myStudium"
+
+
+def test_plant_variant_reading_like_its_model_keeps_its_code():
+    """PLANT: 'ds' would read exactly like its study model 'Duales Studium'."""
+    assert layer_labels(LAYERS)["duales-studium/ds"] == "Duales Studium · ds"
+
+
+def test_scope_without_label_is_left_out():
+    assert "fernstudium" not in layer_labels(LAYERS)
+
+
+@pytest.mark.parametrize("bad", [None, [], [{"scope": "x"}], ["junk"], [{"label": 5, "scope": "x"}]])
+def test_layer_labels_never_crash(bad):
+    assert isinstance(layer_labels(bad), dict)
+
+
+def test_scope_label_prefers_the_layer_label_and_falls_back():
+    labels = layer_labels(LAYERS)
+    assert scope_label({"scope": "duales-studium/dms"}, SEG, labels) == "Duales myStudium"
+    assert scope_label({"scope": "fernstudium"}, SEG, labels) == "Fernstudium"           # fallback
+    assert value_with_scope({"value": "7 Semester", "scope": "duales-studium/dms"}, SEG,
+                            labels) == "7 Semester (Duales myStudium)"
