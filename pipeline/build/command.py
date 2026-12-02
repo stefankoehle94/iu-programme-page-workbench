@@ -31,13 +31,14 @@ def _sha(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16] if path.exists() else None
 
 
+def source_info(sources_dir: Path) -> dict:
+    """source_id → its meta.json (url, fetched_at, …)."""
+    return {meta.parent.name: json.loads(meta.read_text(encoding="utf-8"))
+            for meta in sorted(sources_dir.glob("*/meta.json"))}
+
+
 def source_urls(sources_dir: Path) -> dict:
-    out = {}
-    for meta in sorted(sources_dir.glob("*/meta.json")):
-        url = json.loads(meta.read_text(encoding="utf-8")).get("url")
-        if url:
-            out[meta.parent.name] = url
-    return out
+    return {sid: m["url"] for sid, m in source_info(sources_dir).items() if m.get("url")}
 
 
 def _plain(o):
@@ -45,7 +46,7 @@ def _plain(o):
 
 
 def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
-    """Returns (exit code, one-line summary). 0 = in_review, 1 = needs_human, 2 = bad input."""
+    """Returns (exit code, one-line summary). 0 = auto_released, 1 = exception, 2 = bad input."""
     programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
     if slug not in programmes:
         return 2, f"Unknown programme: {slug}"
@@ -56,9 +57,15 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
     settings = _yaml(root / "config/settings.yaml")
     agents = _yaml(root / "config/models.yaml")["agents"]
     models = {k: agents[k] for k in ("writer", "judge", "reviser")}
+    kw_path = root / "data" / "keywords" / f"{slug}.json"
+    keyword_map = json.loads(kw_path.read_text(encoding="utf-8")) if kw_path.exists() else None
+    if not isinstance(keyword_map, dict):        # other files in data/keywords are lists
+        keyword_map = None
     result = build_page(programmes[slug], fact_doc, runner, settings=settings,
                         build_cfg=load_build_config(root / "config/build.yaml"), models=models,
                         source_urls=source_urls(root / "data" / "sources"),
+                        source_info=source_info(root / "data" / "sources"),
+                        keyword_map=keyword_map,
                         sources_cfg=_yaml(root / "config/sources.yaml"))
     report = {**result["report"], "status": result["status"],
               "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -82,4 +89,4 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
                   if last else "")
                + f"usable facts {report['usable_facts']} · gaps {len(report['gaps'])}"
                + (f" · {report['reason']}" if report.get("reason") else ""))
-    return (0 if result["status"] == "in_review" else 1), summary
+    return (0 if result["status"] == "auto_released" else 1), summary

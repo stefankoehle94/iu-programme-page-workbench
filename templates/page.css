@@ -1,27 +1,79 @@
-/* Plain page style (Stefan 2026-12-02: plain CSS in one file until the design system is
-   decided; docs/design_system.md §3.4 q4). Swap the variables to restyle the page. */
+/* IU design language (Stefan 2026-12-02, Phase 4b step 2). Values from docs/design_system.md
+   Part 1 (iu.de Tailwind build, fetched 2026-12-01). No web font, logo or images are loaded.
+   Swap a variable here to restyle every page. */
 :root {
-  --text: #1d1d1f;
-  --muted: #59595e;
+  --text: #1d1d1f;          /* gray-1000 */
+  --muted: #59595e;         /* gray-800 */
   --bg: #ffffff;
-  --block: #f3f3f5;
-  --line: #d9d9dd;
-  --accent: #1d1d1f;
-  --accent-text: #ffffff;
-  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gray-50: #f3f3f5;       /* section theme "gray" */
+  --gray-200: #d9d9dd;      /* strokes */
+  --accent: #00f9ff;        /* default accent (blue) */
+  --accent-light: #d2fafb;  /* scheme-light, hover */
+  --font: "Source Sans Pro", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.5 var(--font); color: var(--text); background: var(--bg); }
-main { max-width: 48rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
-h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
-section { border-top: 1px solid var(--line); }
-section.hero { border-top: 0; }
-p { margin: 0 0 0.75rem; }
+html { background: var(--bg); }
+body { margin: 0; font: 400 1rem/1.5 var(--font); color: var(--text); background: var(--bg);
+       -webkit-font-smoothing: antialiased; }
+main { margin: 0; }
+
+/* sections: full-width bands, content in a container */
+section { padding: 3rem 0; }
+section[data-theme="white"] { background: var(--bg); }
+section[data-theme="gray"] { background: var(--gray-50); }
+section[data-theme="scheme-light"] { background: var(--accent-light); }
+.container { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+.measure { max-width: 48rem; }
+
+/* type scale (rich-text h1/h2: 2xl → 3xl → 4xl; weights 400/700 only) */
+h1, h2 { font-weight: 700; line-height: 1.2; margin: 0 0 1rem; }
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; line-height: 1.556; font-weight: 700; }
+p { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.hero p { font-size: 1.25rem; }
+
+/* fact box "Kurz und knapp" */
+.factbox dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+              gap: 1rem; margin: 0; }
+.factbox .tile { background: var(--bg); border: 1px solid var(--gray-200); border-radius: 1rem;
+                 padding: 1rem 1.25rem; }
+.factbox dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+              color: var(--muted); margin-bottom: 0.25rem; }
+.factbox dd { margin: 0 0 0.25rem; font-weight: 700; }
+.factbox dd .model { font-weight: 400; color: var(--muted); }
+
+/* tables (per study model) */
+table { width: 100%; max-width: 48rem; border-collapse: collapse; margin: 1rem 0;
+        background: var(--bg); border: 1px solid var(--gray-200); border-radius: 1rem; overflow: hidden; }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+/* the one primary CTA: accent pill, dark border, uppercase, bold */
+.cta { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 1rem 1.5rem;
+       border: 2px solid var(--text); border-radius: 9999px; background: var(--accent);
+       color: var(--text); font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+       letter-spacing: 0.02em; text-decoration: none; margin-top: 0.5rem; }
+.cta:hover { background: var(--accent-light); }
+.cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* links in text: bold, underlined; underline removed on hover */
+a { color: inherit; }
+.measure a, section.sources a { font-weight: 700; }
+a:hover { text-decoration: none; }
+
+/* claims and footnotes */
 .claim[data-fact-ids] { cursor: help; }
-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; background: var(--block); }
-th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-weight: 600; }
-.cta { display: inline-block; margin-top: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 999px;
-       background: var(--accent); color: var(--accent-text); font-weight: 700; text-decoration: none; }
-.cta:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+@media (min-width: 40rem) { .container { padding: 0 1.5rem; } }
+@media (min-width: 48rem) {
+  section { padding: 4rem 0; }
+  h1 { font-size: 2.25rem; } h2 { font-size: 1.875rem; }
+}
+@media (min-width: 64rem) {
+  .container { padding: 0 2rem; }
+  h1 { font-size: 3rem; max-width: 48rem; } h2 { font-size: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.table-scroll { overflow-x: auto; max-width: 100%; }

@@ -200,6 +200,10 @@ def main(argv=None) -> int:
     i.add_argument("--file", required=True, help="the saved .html file")
     i.add_argument("--programme", help="programme slug, or leave out for all programmes")
     i.set_defaults(func=cmd_import_source)
+    c = sub.add_parser("create", help="the whole process for one page: research, facts, "
+                       "keywords, write + checks, release decision (stops only for exceptions)")
+    c.add_argument("--programme", required=True)
+    c.set_defaults(func=lambda a: __import__("pipeline.create", fromlist=["main"]).main(a.programme))
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)

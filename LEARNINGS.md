@@ -14,6 +14,8 @@
 - Phase 7: a browser-enforced rule (Content-Security-Policy) found a leak my HTML filter missed (imagesrcset). For privacy, add a second guard the browser enforces.
 
 - Step 4 keywords: running on the real config and facts right after the tests passed found 3 bugs the fixture tests missed (missing topic, a question backed by the wrong fact, wrong field).
+- Phase 8: running the new loop on the real page right away showed the default page was built from an older fact file; the proposal gates caught it. Gate the starting page too, so a stale base is "blocked", not blamed on the change.
+- Phase 8: deliberate breaks (6 mutations) plus code review found that "same core facts" ignored headings and sentence placement. A "nothing new" gate must compare everything a reader sees.
 
 - Phase 2b: switching each gate off and re-running its tests (mutation check) proved every planted error in minutes; do it for every new check.
 - Phase 2b: the real re-run found 3 bugs the plants missed (prices quoted without amounts, "im Dualen Studium" inflection, "staatliche Anerkennung" in a practice fact). Run real data before calling a gate done.
@@ -35,6 +37,8 @@
 
 - Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
 - Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
+- Step 4 keywords: my own check run (free mode) overwrote volumes we had paid for. Any mode that writes the shared output must keep data it did not fetch itself.
+- Phase 8: the A/B "Done when" depended on a page another session owns; its staleness only showed at the end. Check that upstream outputs are current (input hashes) before planning a phase on them.
 
 - Phase 2b: two sessions built the same decision step in parallel (fact_decide vs log_decisions) because ownership moved mid-task. Move ownership before work starts, not during.
 - Phase 2b: the first fact rule let IU's own pages prove claims about the outside world; Stefan had to point it out. Ask "who is the authority for this claim?" per field up front.

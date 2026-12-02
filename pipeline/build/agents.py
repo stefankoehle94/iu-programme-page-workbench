@@ -26,6 +26,10 @@ WRITER_SCHEMA = {
         "sections": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["key", "sentences"],
             "properties": {"key": {"type": "string"},
+                           "sentences": {"type": "array", "items": _SENTENCE}}}},
+        "faq": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["question", "sentences"],
+            "properties": {"question": {"type": "string", "minLength": 1},
                            "sentences": {"type": "array", "items": _SENTENCE}}}}},
 }
 

@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import math
+import re
+
+SUFFIXES = ("ieren", "ungen", "ium", "ien", "ung", "en", "er", "es", "e", "s", "n")
 
 
 def is_usable_fact(fact: dict, allowed_statuses) -> bool:
@@ -13,7 +16,8 @@ def _meets(need: dict, fact: dict) -> bool:
     if fact.get("field") != need["field"]:
         return False
     want = need.get("value_contains")
-    return not want or want.lower() in str(fact.get("value", "")).lower()
+    said = f"{fact.get('value', '')} {fact.get('model') or ''}".lower()   # value or its study model
+    return not want or want.lower() in said
 
 
 def backing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
@@ -31,12 +35,12 @@ def backing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
     return ids
 
 
-def _missing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
+def missing_fields(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
     usable = [f for f in facts if is_usable_fact(f, allowed_statuses)]
     return [n["field"] for n in candidate["needs"] if not any(_meets(n, f) for f in usable)]
 
 
-def _score(c: dict, n_facts: int, weights: dict) -> float:
+def pick_score(c: dict, n_facts: int, weights: dict) -> float:
     s = weights.get(c["search_intent"], 1) * 10 + min(n_facts, 3)
     if c.get("volume"):
         s += round(math.log10(c["volume"] + 1), 2)
@@ -58,9 +62,9 @@ def pick_keywords(candidates, facts, templates, allowed_statuses):
     for c in candidates:
         ids = backing(c, facts, allowed_statuses)
         if ids:
-            backed.append({**c, "fact_ids": ids, "score": _score(c, len(ids), weights)})
+            backed.append({**c, "fact_ids": ids, "score": pick_score(c, len(ids), weights)})
         else:
-            gaps.append({**c, "missing_fields": _missing(c, facts, allowed_statuses)})
+            gaps.append({**c, "missing_fields": missing_fields(c, facts, allowed_statuses)})
     backed.sort(key=lambda c: (-c["score"], c["keyword"]))
 
     picked, used = [], set()
@@ -87,3 +91,36 @@ def pick_keywords(candidates, facts, templates, allowed_statuses):
     for c in rest[:limits["max_long_tail"]]:
         take(c, "long_tail", c["target"] == "faq")
     return picked, gaps
+
+
+def stem_list(keyword: str) -> list[str]:
+    """Word stems in order: lowercase, letters only, the longest listed suffix removed when at
+    least 3 letters remain ("studieren" and "studium" -> "stud")."""
+    out = []
+    for w in re.findall(r"[^\W\d_]+", keyword.lower()):
+        for suf in SUFFIXES:
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                w = w[:-len(suf)]
+                break
+        out.append(w)
+    return out
+
+
+def stems(keyword: str) -> frozenset[str]:
+    return frozenset(stem_list(keyword))
+
+
+def is_close_variant(candidate: dict, primary: dict) -> str | None:
+    """Reason text when the candidate is a close variant of the primary (same meaning, other
+    word form): other keyword, same topic, same search intent, same word stems. Else None."""
+    if candidate["keyword"].lower() == primary["keyword"].lower():
+        return None
+    if (candidate["topic"], candidate["search_intent"]) != (primary["topic"],
+                                                             primary["search_intent"]):
+        return None
+    a, b = stem_list(candidate["keyword"]), stem_list(primary["keyword"])
+    if not a or a != b:                 # same stems, same order, same number of words
+        return None
+    return (f"Close variant of the primary {primary['keyword']!r}: same topic "
+            f"({primary['topic']}), same search intent ({primary['search_intent']}), same word "
+            f"stems ({', '.join(a)}).")

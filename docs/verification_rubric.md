@@ -44,7 +44,15 @@ Every verdict comes with a one-line reason, which the reviser sees.
 - **Pass** = all coded gates pass AND no `unsupported` AND total ≥ `target_score` (80).
 - Gaps lower decision coverage. They never block a pass on their own. *(proposal)*
 
-## 6. Loop stop
-- Pass → stop, page status `in_review` (every final page goes to Stefan, Handover §3.5).
-- After `max_rounds` (3) without a pass → status `needs_human`. The kept round is the one with the fewest failed gates, then the highest score.
+## 6. Loop stop and release (changed 2026-12-02: the pipeline decides, the user handles exceptions)
+- Pass (all coded gates, no `unsupported`, total ≥ `target_score`) and no top fact (`config/settings.yaml` → `top_facts`) is a gap → status `auto_released`, reason logged in `report.json` → `decision`.
+- Pass but a top fact is a gap → status `exception` (rewriting can't fix a missing fact, so no extra rounds).
+- After `max_rounds` (3) without a pass → status `exception`. The kept round is the one with the fewest failed gates, then the highest score.
+- No usable facts → `exception`, no model call.
+- The user is asked only on an exception, and for the final publish.
 - The reviser may reword sentences and drop them. It may only cite fact ids the writer was given. It never adds facts.
+
+## 7. References on the page (Phase 4b, 2026-12-02)
+- Every cited fact gets a footnote number; a "Quellen" list after the next step shows a short quote (first 25 words, word for word), the source link and the fetch date.
+- Gate `sources_listed`: each cited fact has exactly one entry, every footnote lands on an entry, every entry quote is word for word in the fact's quote, no entry for an uncited fact.
+- Du, pressure, glossary and readability judge our own words only: the Quellen section is left out of those checks.
