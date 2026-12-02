@@ -1,6 +1,6 @@
 {
   "programme": "psychologie",
-  "decided_at": "2026-12-02T12:29:29Z",
+  "decided_at": "2026-12-02T14:07:15Z",
   "keywords": [
     {
       "keyword": "psychologie studieren",
@@ -118,12 +118,10 @@
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_29efe04accd8",
+      "decision_id": "d_ac508f9edd52",
       "fact_ids": [
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bb2059",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_6bd435",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_4a696f",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_502532"
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_abd281",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_d38435"
       ]
     },
     {

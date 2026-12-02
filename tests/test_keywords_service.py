@@ -526,7 +526,12 @@ def test_real_templates_file_builds():
     from pipeline.keywords.candidates import ROOT
     t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
     cands = build_candidates(PROG, t, ROOT / "does-not-exist")
-    assert len(cands) == len(t["templates"])
+    from pipeline.keywords.candidates import not_for_degree
+    excluded = not_for_degree(PROG["degree"])          # PROG is a Bachelor
+    expected = [x for x in t["templates"]
+                if "bachelor" in x.get("degrees", ["bachelor"])
+                and not any(n["field"] in excluded for n in x["needs"])]
+    assert len(cands) == len(expected)
 
 
 def test_planted_faq_question_needs_a_fact_that_answers_it(tmp_path):
@@ -772,3 +777,48 @@ def test_planted_heading_target_with_foreign_words_flagged():
     probs = validate_keyword_file(ok, SECTION_KEYS, [decision(k["keyword"]) for k in ok["keywords"]],
                                   FACTS, ALLOWED, heading_words=words, programme_words={"x", "kurs"})
     assert not has(probs, "heading words")
+
+
+# ---------- degree-scoped templates (Master: first degree, not Abitur) ----------
+
+def _real_templates():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    return yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+
+
+def test_planted_master_gets_no_abitur_keywords(tmp_path):
+    # PLANTED: a Master programme must not get keywords that need Bachelor-only fields.
+    master = {"slug": "m", "name": "Y-Kurs", "degree": "M.Sc."}
+    kws = build_candidates(master, _real_templates(), tmp_path / "none")
+    fields = {n["field"] for c in kws for n in c["needs"]}
+    assert not fields & {"admission_abitur", "admission_ohne_abitur"}
+    assert not any("abitur" in c["keyword"].lower() or c["keyword"].endswith(" bachelor")
+                   for c in kws)
+    assert any(n["field"] == "admission_first_degree" for c in kws for n in c["needs"])
+    assert any(c["keyword"] == "y-kurs master" for c in kws)
+
+
+def test_bachelor_keeps_abitur_keywords_and_gets_no_master_ones(tmp_path):
+    bachelor = {"slug": "b", "name": "Y-Kurs", "degree": "B.A."}
+    kws = build_candidates(bachelor, _real_templates(), tmp_path / "none")
+    fields = {n["field"] for c in kws for n in c["needs"]}
+    assert "admission_ohne_abitur" in fields and "admission_first_degree" not in fields
+    assert not any(c["keyword"] == "y-kurs master" for c in kws)
+
+
+def test_unknown_degree_level_keeps_all_templates(tmp_path):
+    other = {"slug": "o", "name": "Y-Kurs", "degree": "MBA"}
+    t = _real_templates()
+    assert len(build_candidates(other, t, tmp_path / "none")) == len(t["templates"])
+
+
+def test_planted_faq_hint_does_not_map_to_field_of_other_degree(tmp_path):
+    # PLANTED: an "Abitur" FAQ question on a Master page must not need Bachelor-only fields.
+    d = tmp_path / "s"
+    write_snapshot(d, "https://example.test/m", faq_html("Welche Voraussetzung gilt für Y-Kurs?"),
+                   "2026-12-01", 1, extra={"programme": "m"})
+    master = {"slug": "m", "name": "Y-Kurs", "degree": "M.A."}
+    q = next(c for c in build_candidates(master, _real_templates(), d) if c["target"] == "faq"
+             and c["keyword"].startswith("Welche Voraussetzung"))
+    assert {n["field"] for n in q["needs"]} == {"admission_first_degree"}

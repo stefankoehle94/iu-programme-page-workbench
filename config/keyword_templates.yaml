@@ -5,6 +5,8 @@
 # {name} = programme name lowercased (search style), {Name} = as written (questions).
 # search_intent is a rule-based label per pattern; edit here if it is wrong.
 # needs_mode: all (default) = every need met; any = one is enough.
+# degrees (optional): [bachelor] / [master] (fact_fields.yaml degree_levels). A template also drops
+# out when it needs a fact field that doesn't apply to the programme's degree.
 # value_contains / value_contains_any must name what the fact has to SAY (the promise), not just a
 # related word. E.g. "IU ist staatlich anerkannt" (the university) does not back a degree promise.
 # "Master" is left out on purpose: these are Bachelor pages.
@@ -17,8 +19,11 @@ topics:   # topic -> page section (config/build.yaml key)
   navigational: {section: hero, hints: {}}
   admission:
     section: admission
+    # Fields that don't apply to the programme's degree (fact_fields.yaml `degrees`) are dropped.
     hints: {abitur: [admission_abitur, admission_ohne_abitur], nc: [nc], numerus: [nc],
-            zulassung: [admission_abitur, admission_ohne_abitur], voraussetzung: [admission_abitur, admission_ohne_abitur]}
+            zulassung: [admission_abitur, admission_ohne_abitur, admission_first_degree],
+            voraussetzung: [admission_abitur, admission_ohne_abitur, admission_first_degree],
+            erststudium: [admission_first_degree], hochschulabschluss: [admission_first_degree]}
   cost:
     section: cost
     hints: {kosten: [price], kostet: [price], gebühr: [price], preis: [price], bafög: [funding], finanz: [funding]}
@@ -37,7 +42,8 @@ templates:
   # basics: what and how you study
   - {pattern: "{name} studieren",         topic: basics, search_intent: commercial, target: title,   primary_candidate: true, needs: [{field: study_models}]}
   - {pattern: "{name} studium",           topic: basics, search_intent: commercial, target: h1,      primary_candidate: true, needs: [{field: study_models}]}
-  - {pattern: "{name} bachelor",          topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}]}
+  - {pattern: "{name} bachelor",          topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}], degrees: [bachelor]}
+  - {pattern: "{name} master",            topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}], degrees: [master]}
   - {pattern: "{name} fernstudium",       topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Fernstudium"}]}
   - {pattern: "{name} duales studium",    topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Dual"}]}
   - {pattern: "{name} online studieren",  topic: basics, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Fernstudium"}]}
@@ -47,6 +53,9 @@ templates:
   - {pattern: "Kann ich {Name} ohne Abitur studieren?", topic: admission, search_intent: transactional, target: faq,     needs: [{field: admission_ohne_abitur}]}
   - {pattern: "{name} studium ohne nc",                topic: admission, search_intent: transactional, target: section, needs: [{field: nc}]}
   - {pattern: "{name} studium voraussetzungen",        topic: admission, search_intent: informational, target: heading, needs: [{field: admission_abitur}]}
+  # Master: admission by first degree (fact field admission_first_degree, Master only)
+  - {pattern: "{name} master voraussetzungen",         topic: admission, search_intent: informational, target: heading, needs: [{field: admission_first_degree}]}
+  - {pattern: "Welchen Abschluss brauche ich für den Master {Name}?", topic: admission, search_intent: transactional, target: faq, needs: [{field: admission_first_degree}]}
   # cost
   - {pattern: "{name} studium kosten",                 topic: cost, search_intent: commercial,    target: heading, needs: [{field: price}]}
   - {pattern: "Was kostet das Studium {Name}?",        topic: cost, search_intent: commercial,    target: faq,     needs: [{field: price}]}

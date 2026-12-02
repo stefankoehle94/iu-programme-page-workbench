@@ -1,6 +1,6 @@
 {
   "programme": "wirtschaftspsychologie",
-  "decided_at": "2026-12-02T12:29:30Z",
+  "decided_at": "2026-12-02T14:07:16Z",
   "keywords": [
     {
       "keyword": "wirtschaftspsychologie studieren",
@@ -121,12 +121,12 @@
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_2a90a53eb171",
+      "decision_id": "d_eb15f9c54131",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_5a2097",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_84de5b",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_114df4"
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_157197"
       ]
     },
     {
@@ -277,12 +277,12 @@
       "priority": "long_tail",
       "source": "template:Was kann ich nach dem Studium {Name} beruflich machen?",
       "must_appear": true,
-      "decision_id": "d_64b3045d365f",
+      "decision_id": "d_8397baebf828",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_5a2097",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_84de5b",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_114df4"
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_157197"
       ]
     }
   ]
