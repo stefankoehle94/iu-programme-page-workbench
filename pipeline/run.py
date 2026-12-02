@@ -277,7 +277,8 @@ def cmd_build(args) -> int:
             print(summary)
             return code
         if getattr(args, "tree", False):        # the whole page tree, one page per page
-            rows = command.build_tree(args.programme, cached_runner(claude_code_runner))
+            rows = command.build_tree(args.programme, cached_runner(claude_code_runner),
+                                      lighthouse=not getattr(args, "no_lighthouse", False))
             for r in rows:
                 print(r["summary"] + (f" · ERROR {r['error']}" if r.get("error") else "")
                       + (f" · broken links {r['broken_links']}" if r.get("broken_links") else ""))
@@ -401,6 +402,8 @@ def main(argv=None) -> int:
     b.add_argument("--tree", action="store_true",
                    help="build the whole page tree (overview, study models, variants), linked")
     b.add_argument("--page", help="rebuild ONE page by its registry id (request_id)")
+    b.add_argument("--no-lighthouse", action="store_true",
+                   help="tree run without the Lighthouse audit and its fix round")
     b.set_defaults(func=cmd_build)
     rc = sub.add_parser("recheck", help="re-run every check on ONE built page without "
                         "rewriting it (no model call); Lighthouse unless --no-lighthouse")

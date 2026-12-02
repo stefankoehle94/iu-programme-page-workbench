@@ -530,7 +530,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                models: dict, source_urls: dict, sources_cfg: dict,
                source_info: dict | None = None, keyword_map: dict | None = None,
                rules: dict | None = None, glossary: dict | None = None,
-               decisions: list[dict] | None = None) -> dict:
+               decisions: list[dict] | None = None, revise_from: dict | None = None) -> dict:
+    """revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
+    on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
+    loop, gates and max_rounds as any build."""
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
     allowed = set(build_cfg["allowed_statuses"])
@@ -682,7 +685,11 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         return {"status": "auto_released", "page": page, "html": html, "report": report}
 
     for n in range(1, settings["max_rounds"] + 1):
-        if n == 1:
+        if n == 1 and revise_from is not None:
+            out = agents.revise(runner, models["reviser"],
+                                {"page": _page_for_reviser(revise_from["page"]),
+                                 "failures": revise_from["failures"], "facts": writer_facts})
+        elif n == 1:
             out = agents.write(runner, models["writer"], given)
         else:
             out = agents.revise(runner, models["reviser"],

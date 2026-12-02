@@ -127,7 +127,8 @@ def test_switched_off_logs_one_decision_with_keys(troot):
     assert d["step"] == "write" and d["subject"] == "pages"
     assert d["reason"].startswith("skipped: ") and K2 in d["reason"]
     assert d["reason"].endswith("(switched off / waits for the user's switch)")
-    assert d["evidence"] == {"off": [K2], "waits": []}
+    assert {k: d["evidence"][k] for k in ("off", "waits")} == {"off": [K2], "waits": []}
+    assert d["evidence"]["request_ids"]  # STEP 7: every write decision names its pages
 
 
 def test_a_second_build_tree_logs_its_own_single_decision(troot):
@@ -162,7 +163,8 @@ def test_plant_layer_found_after_the_seed_waits_and_is_not_built(troot):
     assert request_id(by[V2]) not in _ids(rows)
     assert [e for e in rows if e.get("error")] == []
     (d,) = _skip_decisions(troot)
-    assert d["evidence"] == {"off": [], "waits": [K2]}
+    assert {k: d["evidence"][k] for k in ("off", "waits")} == {"off": [], "waits": [K2]}
+    assert d["evidence"]["request_ids"]  # STEP 7: every write decision names its pages
     assert ps.state(ps.load(TSLUG, troot), "variant", V2) == "waits"   # seed never turns it on
 
 
@@ -171,7 +173,8 @@ def test_off_and_waits_are_told_apart_in_one_decision(troot):
                              "url": "https://x.test/9", "model": None}]
     _run(troot, layers=layers, off=[K1], seed_layers=TREE_LAYERS)
     (d,) = _skip_decisions(troot)
-    assert d["evidence"] == {"off": [K1], "waits": [ps.key("variant", "fernstudium/90-ects-de")]}
+    assert {k: d["evidence"][k] for k in ("off", "waits")} == {"off": [K1], "waits": [ps.key("variant", "fernstudium/90-ects-de")]}
+    assert d["evidence"]["request_ids"]  # STEP 7: every write decision names its pages
 
 
 # ---------- B5 tree.json lists every page ----------

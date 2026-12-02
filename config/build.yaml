@@ -183,3 +183,10 @@ iu_framing:
   fields: [career_roles]
   require_any: [laut Studienschwerpunkt, nennt die IU, beschreibt die IU, Typische Tätigkeiten laut]
   forbid: [Du wirst, garantiert, sicher, Jobgarantie]
+
+# Lighthouse after a tree run (`build --tree`; agreed with IU · 7, Control STEP 7): a score,
+# never a gate. A page failing only on audits the writer can fix (config/lighthouse.yaml
+# fixable_audits) gets this many reviser rounds from that page; a fix that un-releases a
+# page is thrown away. 0 = audit only.
+lighthouse_fix:
+  rounds: 1

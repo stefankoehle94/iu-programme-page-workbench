@@ -100,7 +100,8 @@ def _page_types(root: Path) -> dict:
 
 
 def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
-          links: list[dict] | None = None, link_targets: list[str] | None = None
+          links: list[dict] | None = None, link_targets: list[str] | None = None,
+          revise_from: dict | None = None, max_rounds: int | None = None
           ) -> tuple[int, str]:
     """Returns (exit code, one-line summary). 0 = auto_released, 1 = exception, 2 = bad input.
     request None = today's overview page in data/pages/<slug>/; a page request (pipeline/build/
@@ -114,6 +115,8 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
         return 2, f"No fact file {facts_path.relative_to(root)}: run `facts --programme {slug}` first"
     fact_doc = json.loads(facts_path.read_text(encoding="utf-8"))
     settings = _yaml(root / "config/settings.yaml")
+    if max_rounds is not None:
+        settings = {**settings, "max_rounds": max_rounds}
     agents = _yaml(root / "config/models.yaml")["agents"]
     models = {k: agents[k] for k in ("writer", "judge", "reviser")}
     kw_path = root / "data" / "keywords" / f"{slug}.json"
@@ -139,7 +142,8 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
                         source_urls=source_urls(root / "data" / "sources"),
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
-                        sources_cfg=_yaml(root / "config/sources.yaml"))
+                        sources_cfg=_yaml(root / "config/sources.yaml"),
+                        revise_from=revise_from)
     report = {**result["report"], "status": result["status"],
               "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "inputs": {"facts": {"path": str(facts_path.relative_to(root)),
@@ -201,9 +205,51 @@ def _log_built(slug: str, req: dict, rid: str, overview: bool, root: Path) -> No
                     who="pipeline", reason=dec.get("reason") or status or "",
                     evidence={"request_id": rid, "status": status, "score": score,
                               "blocked_by": dec.get("blocked_by")})
+    _page_exception(slug, rid, status, dec, root)
 
 
-def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
+# A page the pipeline could not release after its own fix rounds goes to the user as ONE
+# exception of a known kind (Control STEP 7: only EXCEPTION_KINDS reach the user).
+PAGE_EXCEPTION_KIND = {"top_fact_gap": "top_fact_gap", "gates": "hard_fail_3x",
+                       "near_duplicate": "release_blocked"}
+
+
+def _page_exception(slug: str, rid: str, status: str | None, dec: dict, root: Path) -> None:
+    """Open one exception for a page that ends as an exception (deduped: the same kind and
+    reason already open is kept); a page that is released again resolves its open ones."""
+    from pipeline.decisions import EXCEPTION_KINDS, open_exceptions
+    base = root / "data" / "decisions"
+    mine = [e for e in open_exceptions(load_decisions(base, slug))
+            if e.get("subject") == f"page:{rid}"]
+    if status != "exception":
+        for e in mine:
+            append_decision(base, slug, step="write", subject=f"page:{rid}", action="resolve",
+                            who="pipeline", overrules=e["id"],
+                            reason=f"page rebuilt: {status}", evidence={"request_id": rid})
+        return
+    kind = PAGE_EXCEPTION_KIND.get(dec.get("blocked_by"), "release_blocked")
+    assert kind in EXCEPTION_KINDS, kind
+    reason = dec.get("reason") or "the page could not be released"
+    if any(e.get("exception_kind") == kind and e.get("reason") == reason for e in mine):
+        return
+    log = load_decisions(base, slug)
+    by_id = {d["id"]: d for d in log}
+    user_closed = {(by_id[d["overrules"]].get("exception_kind"), by_id[d["overrules"]]["reason"])
+                   for d in log if d.get("who") == "user" and d.get("overrules") in by_id
+                   and by_id[d["overrules"]].get("subject") == f"page:{rid}"}
+    if (kind, reason) in user_closed:
+        return              # the user already decided on this exact outcome: no new card
+    for e in mine:                               # an older outcome of this page is replaced
+        append_decision(base, slug, step="write", subject=f"page:{rid}", action="resolve",
+                        who="pipeline", overrules=e["id"], reason="replaced by a newer build",
+                        evidence={"request_id": rid})
+    append_decision(base, slug, step="write", subject=f"page:{rid}", action="exception",
+                    exception_kind=kind, who="pipeline", reason=reason,
+                    evidence={"request_id": rid, "blocked_by": dec.get("blocked_by")})
+
+
+def build_tree(slug: str, runner, *, root: Path = ROOT, lighthouse: bool = False,
+               audit=None) -> list[dict]:
     """The whole page tree of a programme (the user 2026-12-02): one page per page of the tree
     (data/sources/layers_<slug>.json, else the brief's `pages:`), cross-linked, each built with
     the same gates. The overview goes to data/pages/<slug>/. No tree → the overview only, and
@@ -229,7 +275,10 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
     if skipped["off"] or skipped["waits"]:     # not an error: the user's choice / not chosen yet
         keys = skipped["off"] + skipped["waits"]
         append_decision(root / "data" / "decisions", slug, step="write", subject="pages",
-                        action="skip", who="pipeline", evidence=skipped,
+                        action="skip", who="pipeline",
+                        evidence={**skipped, "request_ids": [
+                            e["id"] for e in entries if e["switch"]["build"] != "on"
+                            and e.get("in_discovery") is not False]},
                         reason=f"skipped: {', '.join(keys)} (switched off / waits for the "
                                "user's switch)")
     links = links_for(reqs, name)
@@ -282,6 +331,22 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
             row = rows.get(d["request_id"])
             if row is not None:
                 row.update(near_duplicate_of=d["near_duplicate_of"], code=1)
+        write_tree_index(slug, root=root)
+    if lighthouse:      # once per built page, after the tree (about 40 s a page)
+        for e in registry.pages(slug, root=root):
+            row = next((r for r in out if r["request_id"] == e["id"]), None)
+            # only pages built AND released in this run: an exception page waits for its
+            # own fix first (no audit time or model spend on a blocked page)
+            if row is None or row.get("error") or row.get("code") != 0 \
+                    or not registry.buildable(e) or not e.get("build"):
+                continue
+            try:
+                lh = lighthouse_fix(e["id"], runner, root=root, audit=audit)
+                if row is not None:
+                    row["lighthouse"] = lh["status"]
+            except Exception as ex:     # noqa: BLE001 - a score; never stops the tree
+                if row is not None:
+                    row["lighthouse"] = f"not run: {type(ex).__name__}: {ex}"[:200]
         write_tree_index(slug, root=root)
     return out
 
@@ -377,6 +442,7 @@ def _mark_near_duplicate(d: dict, req: dict, root: Path) -> None:
                        "blocked_by": "near_duplicate", "reason": reason}
     rep["reason"] = reason
     path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _page_exception(req["programme"], d["request_id"], "exception", rep["decision"], root)
 
 
 def _build_status(folder: Path, root: Path, *, on: bool = True) -> dict | None:
@@ -572,3 +638,101 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
                     evidence={"request_id": page_id, "failed": out["failed"],
                               "lighthouse": lh_note})
     return out
+
+
+# ---------- Lighthouse after the tree (agreed with IU · 7; Control STEP 7) ----------
+
+FIX_FILES = ("page.json", "default.html", "report.json", "rationale.json", "rationale.md")
+
+
+def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> dict:
+    """Audit ONE built page with Lighthouse (score, not a gate). When it fails on audits the
+    writer can fix (config/lighthouse.yaml fixable_audits), the existing reviser gets
+    config/build.yaml lighthouse_fix.rounds round(s) from this page with those audits as its
+    failures; a revised page that is no longer released is thrown away (the earlier page is
+    kept). The result goes into report.json["lighthouse"]; logged with request_id."""
+    from pipeline import registry
+    from pipeline.build.request import links_for, request_id
+    from pipeline.checks.lighthouse import check_lighthouse, load_result
+    from pipeline.lighthouse import audit_built_page, load_lighthouse_config
+    root = Path(root)
+    slug, entry = _page_entry(page_id, root)
+    folder = _page_folder(entry, root)
+    if not registry.buildable(entry) or not (folder / "report.json").is_file():
+        raise ValueError(f"{page_id} is not built")
+    cfg = load_lighthouse_config()
+    base = root / "data" / "pages" / slug
+    rel = "" if folder == base else str(folder.relative_to(base))
+
+    def run_audit():
+        from pipeline.build.gates import not_run as _not_run
+        try:
+            (audit or audit_built_page)(root, slug, rel, cfg)
+        except Exception as e:     # noqa: BLE001 - no Chrome = not run, never a pass
+            note = f"audit failed: {type(e).__name__}: {e}"[:200]
+            # an older lighthouse.json must not stand in for this run
+            return _not_run("lighthouse", cfg.get("check_kind", "score"), note), None, note
+        res = load_result(folder)
+        return check_lighthouse(res, cfg), res, "audited"
+
+    chk, res, note = run_audit()
+    fixable = {}
+    for r in ((res or {}).get("results") or {}).values():
+        for a in (r or {}).get("failing") or []:
+            if a.get("fixable"):
+                fixable.setdefault(a["id"], {"id": a["id"], "plain": a.get("plain") or a["id"]})
+    rounds = int(((load_build_config(root / "config/build.yaml").get("lighthouse_fix") or {})
+                  .get("rounds", 1)))
+    outcome = {"request_id": page_id, "status": status(chk), "audit": note,
+               "fixable": sorted(fixable), "revised": None}
+    if status(chk) == "fail" and fixable and rounds > 0 and (folder / "page.json").is_file():
+        before = {n: (folder / n).read_bytes() for n in FIX_FILES if (folder / n).is_file()}
+        old = json.loads(before["report.json"]).get("status")
+        page = json.loads(before["page.json"])
+
+        def restore():
+            for n in FIX_FILES:
+                (folder / n).unlink(missing_ok=True)
+            for n, data in before.items():
+                (folder / n).write_bytes(data)
+        reqs = registry.requests(slug, root=root)
+        name = next((p.get("name", slug) for p in _yaml(root / "config/programmes.yaml")
+                     ["programmes"] if p["slug"] == slug), slug)
+        overview = entry["page_type"] == "overview" and \
+            entry["request"].get("shape", "layered") == "layered"
+        try:
+            build(slug, runner, root=root, request=None if overview else entry["request"],
+                  links=links_for(reqs, name).get(page_id),
+                  link_targets=[request_id(r) for r in reqs],
+                  revise_from={"page": page, "failures": {"lighthouse": list(fixable.values())}},
+                  max_rounds=rounds)
+        except BaseException:          # a model error mid-fix never leaves the page broken
+            restore()
+            raise
+        new = json.loads((folder / "report.json").read_text(encoding="utf-8")).get("status")
+        worse = (old == "auto_released" and new != "auto_released") \
+            or not (folder / "default.html").is_file()
+        if worse:
+            restore()
+            outcome["revised"] = f"thrown away ({new}); kept the earlier page"
+        else:
+            outcome["revised"] = f"kept ({new})"
+            _log_built(slug, entry["request"], page_id, overview, root)
+            chk, res, note = run_audit()          # only a changed page is audited again
+            outcome.update(status=status(chk), audit=note)
+    rep_path = folder / "report.json"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["lighthouse"] = {"status": status(chk), "score": chk.score, "issues": list(chk.issues)[:5],
+                         "fixable": outcome["fixable"], "revised": outcome["revised"],
+                         "audit": outcome["audit"],
+                         "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    rep_path.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
+                        encoding="utf-8")
+    append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{page_id}",
+                    action="lighthouse", who="pipeline",
+                    reason=f"Lighthouse {outcome['status']}"
+                           + (f"; fixable {', '.join(outcome['fixable'])}: revised "
+                              f"{outcome['revised']}" if outcome["revised"] else "")
+                           + f" ({outcome['audit']})",
+                    evidence=outcome)
+    return outcome
