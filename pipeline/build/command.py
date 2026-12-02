@@ -85,6 +85,15 @@ def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out) -
     report["rationale_check"] = to_report(check)
 
 
+def source_hash(root: Path, source_id: str) -> str | None:
+    """sha256 of a source's saved text (text.txt, else snapshot.html); None when missing."""
+    d = root / "data" / "sources" / source_id
+    for name in ("text.txt", "snapshot.html"):
+        if (d / name).is_file():
+            return hashlib.sha256((d / name).read_bytes()).hexdigest()
+    return None
+
+
 def _page_types(root: Path) -> dict:
     from pipeline.build.request import load_page_types
     return load_page_types(root if (root / "config/page_types.yaml").is_file() else ROOT)
@@ -148,6 +157,10 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
     # Plain data, exactly as written to report.json (nothing reads result["report"] after this).
     # A failing rationale check flags the explanation, it doesn't block the page (spec).
     report = json.loads(json.dumps(report, default=_plain))
+    # the sources this page's facts cite, as they were at build time (stale check, tree.json)
+    cited = sorted({f.get("source_id") for t in report.get("trace") or []
+                    for f in t.get("facts") or [] if isinstance(f, dict) and f.get("source_id")})
+    report["source_hashes"] = {sid: h for sid in cited if (h := source_hash(root, sid))}
     from pipeline.build.request import request_id as _request_id
     _log_diagnoses(slug, report, root, _request_id(req))   # before the rationale (it lists them)
     # the rationale explains the page from the facts the page was built from (its scope)
@@ -158,7 +171,8 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
     # the round that decided: the released one, else the kept one, else the last
     n = report.get("passed_round") or report.get("kept_round") or len(rounds)
     last = rounds[n - 1] if rounds else None
-    summary = (f"{slug}: {result['status']} · round {n} of {len(rounds)} · "
+    who = slug if request is None else _request_id(req)
+    summary = (f"{who}: {result['status']} · round {n} of {len(rounds)} · "
                + (f"score {last['score']['total']} · failed gates {last['failed'] or 'none'} · "
                   if last else "")
                + f"usable facts {report['usable_facts']} · gaps {len(report['gaps'])}"
@@ -167,6 +181,26 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
 
 
 NO_TREE = "layer pages not run: no page tree (no layers file and no pages in the brief)"
+
+
+def _log_built(slug: str, req: dict, rid: str, overview: bool, root: Path) -> None:
+    """One decision per tree page and build, naming the page (Workbench agent monitor)."""
+    from pipeline.build.request import output_dir
+    folder = root / "data" / "pages" / slug if overview else output_dir(req, root)
+    rp = folder / "report.json"
+    if not rp.is_file():
+        return
+    rep = json.loads(rp.read_text(encoding="utf-8"))
+    rounds = rep.get("rounds") or []
+    n = rep.get("passed_round") or rep.get("kept_round") or len(rounds)
+    score = rounds[n - 1]["score"]["total"] if rounds else None
+    status = rep.get("status")
+    dec = rep.get("decision") or {}
+    append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{rid}",
+                    action="built",            # not "exception": that opens a user card
+                    who="pipeline", reason=dec.get("reason") or status or "",
+                    evidence={"request_id": rid, "status": status, "score": score,
+                              "blocked_by": dec.get("blocked_by")})
 
 
 def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
@@ -181,8 +215,27 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
     programmes = _yaml(root / "config/programmes.yaml")["programmes"]
     name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
     page_types = _page_types(root)
+    from pipeline import page_selection
     layers = load_layers(slug, root)
-    reqs = requests_for(slug, layers, page_types)
+    selection = None
+    if layers is not None:           # the user's per-page switches (today's pages start "on")
+        page_selection.seed(slug, layers, root)
+        selection = page_selection.load(slug, root)
+    every = requests_for(slug, layers, page_types)
+    reqs = requests_for(slug, layers, page_types, selection=selection)
+    kept = {request_id(r) for r in reqs}
+    skipped = {"off": [], "waits": []}
+    for r in every:
+        if request_id(r) not in kept:
+            st = page_selection.state(selection, r["page_type"], r["scope"])
+            skipped["off" if st == "off" else "waits"].append(page_selection.key(r["page_type"],
+                                                                                 r["scope"]))
+    if skipped["off"] or skipped["waits"]:     # not an error: the user's choice / not chosen yet
+        keys = skipped["off"] + skipped["waits"]
+        append_decision(root / "data" / "decisions", slug, step="write", subject="pages",
+                        action="skip", who="pipeline", evidence=skipped,
+                        reason=f"skipped: {', '.join(keys)} (switched off / waits for the "
+                               "user's switch)")
     links = links_for(reqs, name)
     targets = [request_id(r) for r in reqs]
     out = []
@@ -200,6 +253,7 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
             code, summary = build(slug, runner, root=root, request=None if overview else req,
                                   links=links.get(rid), link_targets=targets)
             row.update(code=code, summary=summary)
+            _log_built(slug, req, rid, overview, root)
         except Exception as e:     # noqa: BLE001 - one page must not stop the others
             row.update(summary=f"{rid}: crashed", error=f"{type(e).__name__}: {e}"[:300])
         out.append(row)
@@ -217,7 +271,116 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
         out.append({"request_id": None, "page_type": None, "scope": None, "code": None,
                     "summary": NO_TREE})
     write_tree_index(slug, root=root)
+    try:
+        flagged = check_distinct(slug, root) if layers is not None else []
+    except Exception as e:     # noqa: BLE001 - the pages are built; report, don't crash
+        flagged = []
+        out.append({"request_id": None, "page_type": None, "scope": None, "code": 1,
+                    "summary": "distinct_pages: not run (crashed)",
+                    "error": f"{type(e).__name__}: {e}"[:300]})
+    flagged = [d for d in flagged if d["request_id"] in by_id]
+    if flagged:
+        rows = {r["request_id"]: r for r in out}
+        for d in flagged:
+            _mark_near_duplicate(d, by_id[d["request_id"]], root)
+            row = rows.get(d["request_id"])
+            if row is not None:
+                row.update(near_duplicate_of=d["near_duplicate_of"], code=1)
+        write_tree_index(slug, root=root)
     return out
+
+
+def _sibling_group(page: dict) -> tuple | None:
+    """Pages are compared only with siblings: all study-model pages; variants with the same
+    first scope segment. The overview has none."""
+    seg = [x for x in str(page.get("scope") or "").split("/") if x]
+    if page["page_type"] == "study_model":
+        return ("study_model",)
+    if page["page_type"] == "variant" and seg:
+        return ("variant", seg[0])
+    return None
+
+
+def _snapshot_by_url(root: Path) -> dict:
+    out = {}
+    for meta in (root / "data" / "sources").glob("*/meta.json"):
+        try:
+            url = json.loads(meta.read_text(encoding="utf-8")).get("url")
+        except (OSError, ValueError):
+            continue
+        text = meta.parent / "text.txt"
+        if url:
+            out[url] = text.read_text(encoding="utf-8") if text.is_file() else None
+    return out
+
+
+def check_distinct(slug: str, root: Path = ROOT, threshold: float | None = None) -> list[dict]:
+    """Near-duplicate sibling pages (real tree run 2026-12-02: 8 variants 90-99 % the same).
+    Reads the built pages (tree.json order) and writes nothing. A pair is flagged when its
+    text similarity (difflib ratio over the sentence WORDS; quick_ratio only compares letter
+    counts and puts unrelated German paragraphs at ~0.8, code review 2026-12-02) is above the
+    threshold (config/build.yaml distinct_pages.max_similarity) AND its inputs differ: the
+    iu.de snapshot of the layer url, or the own-scope facts. Both pages of a pair come back as
+    {request_id, near_duplicate_of, similarity, own_facts}."""
+    import difflib
+    from pipeline.build.request import load_layers
+    if threshold is None:
+        threshold = float(((_yaml(root / "config/build.yaml") or {}).get("distinct_pages") or {})
+                          .get("max_similarity", 0.9))
+    index_path = root / "data" / "pages" / slug / "tree.json"
+    if not index_path.is_file():
+        return []
+    pages = [p for p in json.loads(index_path.read_text(encoding="utf-8"))["pages"]
+             if p.get("built") and _sibling_group(p)]
+    urls = {"/".join(x for x in str(e.get("scope") or "").split("/") if x): e.get("url")
+            for e in load_layers(slug, root) or []}
+    snapshots = _snapshot_by_url(root)
+    fact_doc = json.loads((root / "data/facts" / f"{slug}.json").read_text(encoding="utf-8"))
+    allowed = set(load_build_config(root / "config/build.yaml").get("allowed_statuses") or [])
+
+    def own(scope):
+        return sorted((f.get("field"), str(f.get("value"))) for f in fact_doc.get("facts") or []
+                      if (f.get("scope") or "") == scope and (not allowed or f.get("status") in allowed))
+
+    def prose(p):
+        page = json.loads((root / Path(p["path"]).parent / "page.json").read_text(encoding="utf-8"))
+        return " ".join(s["text"] for sec in page["sections"] for s in sec["sentences"])
+
+    texts = {p["request_id"]: prose(p).lower().split() for p in pages}
+    out, seen = [], set()
+    for i, a in enumerate(pages):
+        for b in pages[i + 1:]:
+            if _sibling_group(a) != _sibling_group(b):
+                continue
+            sim = difflib.SequenceMatcher(None, texts[a["request_id"]], texts[b["request_id"]],
+                                          autojunk=False).ratio()
+            if sim <= threshold:
+                continue
+            differ = (snapshots.get(urls.get(a["scope"])) != snapshots.get(urls.get(b["scope"]))
+                      or own(a["scope"]) != own(b["scope"]))
+            if not differ:
+                continue
+            for x, y in ((a, b), (b, a)):
+                if x["request_id"] in seen:
+                    continue
+                seen.add(x["request_id"])
+                out.append({"request_id": x["request_id"], "near_duplicate_of": y["request_id"],
+                            "similarity": round(sim, 4), "own_facts": len(own(x["scope"]))})
+    return out
+
+
+def _mark_near_duplicate(d: dict, req: dict, root: Path) -> None:
+    """A flagged page becomes an exception (blocked_by near_duplicate) in its report."""
+    from pipeline.build.request import output_dir
+    path = output_dir(req, root) / "report.json"
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    reason = (f"near-duplicate of {d['near_duplicate_of']} ({d['similarity'] * 100:.1f} % same "
+              f"text); own facts: {d['own_facts']}")
+    rep["status"] = "exception"
+    rep["decision"] = {**(rep.get("decision") or {}), "status": "exception",
+                       "blocked_by": "near_duplicate", "reason": reason}
+    rep["reason"] = reason
+    path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def write_tree_index(slug: str, *, root: Path = ROOT) -> dict:
@@ -230,23 +393,41 @@ def write_tree_index(slug: str, *, root: Path = ROOT) -> dict:
     layers = load_layers(slug, root)
     labels = {"/".join(x for x in str(e.get("scope") or "").split("/") if x): e.get("label")
               for e in layers or []}
+    from pipeline import page_selection
+    sel = page_selection.load(slug, root) if layers is not None else None
     pages = []
     for req in requests_for(slug, layers, _page_types(root)):
+        switch = page_selection.state(sel, req["page_type"], req["scope"]) if sel else "on"
         overview = req["page_type"] == "overview" and req.get("shape", "layered") == "layered"
         folder = root / "data" / "pages" / slug if overview else output_dir(req, root)
         rep_path, html = folder / "report.json", folder / "default.html"
         rep = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.is_file() else None
-        built = rep is not None and html.is_file()
+        built = switch == "on" and rep is not None and html.is_file()
         score = None
         if built and rep.get("rounds"):
             n = rep.get("passed_round") or rep.get("kept_round") or len(rep["rounds"])
             score = rep["rounds"][n - 1]["score"]["total"]
+        stale, stale_reason, stale_sources = None, None, []
+        if built:
+            recorded = rep.get("source_hashes")
+            if recorded is None:
+                stale_reason = "not run: this page was built before source hashes were recorded"
+            else:
+                stale_sources = sorted(sid for sid, h in recorded.items()
+                                       if source_hash(root, sid) != h)
+                stale = bool(stale_sources)
+                stale_reason = (", ".join(stale_sources) + " changed since build ("
+                                + str(rep.get("built_at", ""))[:10] + ")") if stale else None
         scope = req["scope"]
         label = labels.get(scope) or (name if overview else (req.get("model") or scope))
         pages.append({"request_id": request_id(req), "page_type": req["page_type"],
                       "scope": scope, "model": req.get("model"), "label": label,
                       "path": str(html.relative_to(root)), "built": built,
-                      "status": rep.get("status") if built else "not built", "score": score})
+                      "status": rep.get("status") if built else
+                      {"off": "switched off", "waits": "waits for the user's switch"}
+                      .get(switch, "not built"), "score": score,
+                      "stale": stale, "stale_reason": stale_reason,
+                      "stale_sources": stale_sources})
     index = {"programme": slug, "pages": pages,
              "layer_pages": NO_TREE.replace("layer pages not run", "not run") if layers is None
              else "built from " + ("the layers file" if (root / f"data/sources/layers_{slug}.json")

@@ -77,8 +77,11 @@ def test_overview_scope_without_model_still_returns_every_fact():
 def test_a_fact_without_model_stays_a_wildcard_on_a_layer_page():
     facts = [{"id": "w", "model": None, "scope": ""}, {"id": "n", "scope": "fernstudium"},
              {"id": "f", "model": FERN, "scope": "fernstudium"},
-             {"id": "d", "model": DUAL, "scope": "fernstudium"}]
-    assert [f["id"] for f in facts_for_scope(facts, "fernstudium", FERN)] == ["w", "n", "f"]
+             {"id": "d", "model": DUAL, "scope": ""},
+             # changed 2026-12-02 (variant pages fix): the scope decides, the model filter only
+             # applies to programme-wide facts; a scoped fact of a time model stays
+             {"id": "t", "model": "Fernstudium Vollzeit", "scope": "fernstudium"}]
+    assert [f["id"] for f in facts_for_scope(facts, "fernstudium", FERN)] == ["w", "n", "f", "t"]
 
 
 # ---------- 2. model_gaps follow the page's model ----------

@@ -110,8 +110,8 @@ def test_cta_target_reads_the_cta_label_and_the_next_step_section():
 
 def test_hero_has_no_h2_so_heading_and_section_targets_both_read_the_hero_text():
     # hero sentence: "Du schließt das Studium mit dem Abschluss B.A. ab."
-    assert found([fx.keyword_entry("schließt Abschluss", "heading", section="hero")])
-    assert found([fx.keyword_entry("schließt Abschluss", "section", section="hero")])
+    assert found([fx.keyword_entry("Studium Abschluss", "heading", section="hero")])
+    assert found([fx.keyword_entry("Studium Abschluss", "section", section="hero")])
     assert not found([fx.keyword_entry("Fachabitur", "heading", section="hero")])
 
 

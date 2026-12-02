@@ -169,6 +169,8 @@ def visible_text(html: str) -> str:
     return " ".join(" ".join(parts).split())
 
 
+from pipeline.build.keyword_match import count as kw_count, matches as kw_matches, stems as kw_stems
+
 WORD = re.compile(r"[a-zäöüß0-9]+")
 
 
@@ -225,11 +227,12 @@ def _keyword_text(entry: dict, t: dict) -> tuple[str, str] | None:
     if target in ("section", "heading"):
         if not sec or sec not in t["sections"]:
             return None
-        return (f"heading of {sec}", t["headings"][sec]) if target == "heading" \
-            else (sec, t["sections"][sec])
+        h1 = (t["h1"] + " ") if sec == "hero" else ""      # the hero holds the H1
+        return (f"heading of {sec}", h1 + t["headings"][sec]) if target == "heading" \
+            else (sec, h1 + t["sections"][sec])
     where = target or sec                   # old maps: the target is a section key
     if where and where in t["sections"] and (not sec or sec == where):
-        return where, t["sections"][where]
+        return where, ((t["h1"] + " ") if where == "hero" else "") + t["sections"][where]
     return None
 
 
@@ -260,11 +263,11 @@ def _fit(html: str, keyword_map: dict, skipped) -> tuple[list, list, list]:
             missing.append(f"keyword '{kw}' has no target in the map: counts as missing")
         else:
             where, text = place
-            ok = _words(kw) <= _words(text)
+            ok = kw_matches(kw, text)
             if not ok and where == "h1" and primary is not None and variant is not None \
                     and (k is variant or k is primary):         # either-or H1 slot, both ways
                 other = primary if k is variant else variant
-                ok = _words(other["keyword"]) <= _words(t["h1"])
+                ok = kw_matches(other["keyword"], t["h1"])
             if ok:
                 continue
             missing.append(f"keyword '{kw}' missing at {where}")
@@ -351,6 +354,39 @@ def check_external_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> C
     return CheckResult("external_framing", "gate", not issues, None, issues,
                        input={"sentences": hits, "fields": sorted(fields)},
                        checked=f"{hits} sentences citing outside-world facts")
+
+
+def check_iu_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckResult:
+    """A career role is said as what IU's study focus describes ("Typische Tätigkeiten laut
+    Studienschwerpunkt …"), never as a promise ("Du wirst …", "garantiert"). The user chose
+    "Allow, clearly framed" (2026-12-02). Any authority counts. not_run without the config
+    block or when no fact sentence cites a fact of a listed field."""
+    if not cfg:
+        return not_run("iu_framing", "gate", "no iu_framing config")
+    fields = set(cfg.get("fields") or [])
+    need, forbid = cfg.get("require_any") or [], cfg.get("forbid") or []
+    hits, issues = 0, []
+    for sec in page.get("sections") or []:
+        for snt in sec.get("sentences") or []:
+            cited = [facts_by_id.get(i) or {} for i in snt.get("fact_ids") or []]
+            if snt.get("type") != "fact" or not any(f.get("field") in fields for f in cited):
+                continue
+            hits += 1
+            text = snt.get("text") or ""
+            # word order is free ("Die IU nennt …" = "nennt die IU"); whole words only
+            if not any(kw_matches(w, text, max_gap=0) for w in need):
+                issues.append(f"{snt['id']}: career role not framed as IU's description (needs "
+                              f"one of {', '.join(need)}): '{text}'")
+            bad = [w for w in forbid if _phrase_at_word_start(w, text)]
+            if bad:
+                issues.append(f"{snt['id']}: career role said as a promise "
+                              f"({', '.join(bad)}): '{text}'")
+    if not hits:
+        return not_run("iu_framing", "gate",
+                       f"no fact sentence cites a fact of {', '.join(sorted(fields)) or 'a listed field'}")
+    return CheckResult("iu_framing", "gate", not issues, None, issues,
+                       input={"sentences": hits, "fields": sorted(fields)},
+                       checked=f"{hits} sentences citing {', '.join(sorted(fields))}")
 
 
 PRICE_AMOUNT = re.compile(r"\d|€|\bEuro\b", re.I)
@@ -473,22 +509,21 @@ def check_keyword_placement(page: dict, html: str, keyword_map: dict | None) -> 
         return not_run("keyword_placement", "gate", "the keyword map has no primary keyword")
     t = _targets(html)
     p, issues = primary["keyword"].strip(), []
-    if not _words(p) <= _words(t["title"]):
+    if not kw_matches(p, t["title"]):
         issues.append(f"primary keyword '{p}' is not in the <title>")
-    in_h1 = _words(p) <= _words(t["h1"])
+    in_h1 = kw_matches(p, t["h1"])
     if variant is None:
         if not in_h1:
             issues.append(f"H1 lacks the primary keyword '{p}' (no variant 1 in the map)"
                           + H1_NOTE)
     else:
         v = variant["keyword"].strip()
-        pw, vw = _words(p), _words(v)
+        pw, vw = set(kw_stems(p)), set(kw_stems(v))
         # a layer page's H1 names its study model ("… – Duales Studium"); words that only come
         # from that name don't count as variant 1 (offline tree run 2026-12-02)
-        model_words = _words((page.get("meta") or {}).get("model") or "")
-        h1_words = _words(t["h1"])
+        model_words = set(kw_stems((page.get("meta") or {}).get("model") or ""))
         extra = vw - pw
-        v_in_h1 = vw <= h1_words and not (model_words and extra and extra <= model_words)
+        v_in_h1 = kw_matches(v, t["h1"]) and not (model_words and extra and extra <= model_words)
         if pw <= vw or vw <= pw:
             # One keyword's words hold the other's ("X" / "X Studium"):
             # words can't tell "both" from "the longer one", so the longer one counts alone.
@@ -542,10 +577,8 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
     sections = _targets(str(soup))["sections"]
     issues = []
     for key, text in sections.items():
-        low = " ".join(text.lower().split())
         for kw in dict.fromkeys(kws):
-            n = len(re.findall(r"(?<![\wäöüß])" + r"\s+".join(map(re.escape, kw.lower().split()))
-                               + r"(?![\wäöüß])", low))
+            n = kw_count(kw, text, max_gap=0)   # counted as a phrase, not 5 words apart
             if n > limit:
                 issues.append(f"keyword '{kw}' appears {n}× in section {key} (max {limit})")
     return CheckResult("no_keyword_stuffing", "gate", not issues, None, issues)
@@ -605,6 +638,7 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_headings(page, html, keyword_map, build_cfg, programme_name),
             check_external_framing(page, facts_by_id, external_framing
                                    or (build_cfg or {}).get("external_framing")),
+            check_iu_framing(page, facts_by_id, (build_cfg or {}).get("iu_framing")),
             check_price_label(page, facts_by_id,
                               price_label or (build_cfg or {}).get("price_label")),
             check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),

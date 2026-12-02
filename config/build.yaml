@@ -89,6 +89,9 @@ required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported,
 keywords:
   stuffing_max: 3
   min_fit: 75
+  # filler tokens allowed between keyword words (a degree, "im", an article); brackets
+  # like "(B.A.)" don't count. pipeline/build/keyword_match.py (check-quality audit 2026-12-02)
+  max_gap: 3
 
 # Guideline rows the reviser gets per failing check, quoted word for word from the rule docs
 # (pipeline/build/guidelines.py). A row that can't be found is sent as "not run: …".
@@ -155,3 +158,28 @@ compare:
 # price is "like a top-fact gap"). The check stays listed in decision.not_run.
 not_run_when_gap:
   price_label: [price]
+
+# Words a title or meta description may use besides the programme name, the page's keywords
+# and backed study models / degree. When the judge calls such a text a claim, code overrules it
+# to framing_ok and logs round["judge_overruled"] (pipeline/build/loop._overrule_framing;
+# check-quality audit 2026-12-02). Empty or missing = nothing is overruled.
+framing_vocab: [infos, kosten, zeitmodell, prüfung, start, studium, beruf, studieren,
+                hier, findest, du, zu, und, dein, alles, über]
+# Words that make a title or meta a claim even when a page keyword holds them: the judge's
+# framing_has_claim then stands (code review 2026-12-02).
+framing_never: [kostenlos, gratis, günstig, ohne, nc, staatlich, anerkannt, akkreditiert,
+                garantiert, garantie, sicher, beste, schnell, schneller, jobgarantie, bafög]
+
+# Sibling pages (variants of one study model, or the study-model pages) whose sentence text is
+# more alike than this, while their sources or own facts differ, become exceptions
+# (pipeline/build/command.check_distinct; 8 near-identical variants, real tree run 2026-12-02).
+distinct_pages:
+  max_similarity: 0.9
+
+# Career roles (the user 2026-12-02: "Allow, clearly framed"): a sentence citing such a fact says
+# it is IU's description of the study focus, never a job-market fact or promise
+# (pipeline/build/gates.check_iu_framing). Not in required_checks; a failure still blocks.
+iu_framing:
+  fields: [career_roles]
+  require_any: [laut Studienschwerpunkt, nennt die IU, beschreibt die IU, Typische Tätigkeiten laut]
+  forbid: [Du wirst, garantiert, sicher, Jobgarantie]

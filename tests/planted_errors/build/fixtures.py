@@ -693,7 +693,7 @@ def gate_cfg() -> dict:
 # Gates that are "not run" by design on a page without what they check (external_framing:
 # no sentence cites an outside-world fact; links: the page has no page-tree links). Full-page
 # tests don't count that as a problem.
-NOT_APPLICABLE_OK = {"external_framing", "links"}
+NOT_APPLICABLE_OK = {"external_framing", "links", "iu_framing"}
 
 
 def counts(g) -> bool:

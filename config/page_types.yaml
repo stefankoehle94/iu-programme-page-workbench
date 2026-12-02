@@ -67,9 +67,13 @@ page_types:
   variant:             # e.g. /<programme>/fernstudium/180-ects-de/
     goal: start_application
     scope_level: variant
-    sections: [hero, cost, time_model, recognition, next_step]
-    h1: "{name} studieren – {model}"
-    h1_with_degree: "{name} ({degree}) studieren – {model}"
+    # content + career: what makes this variant its own page (8 near-identical variants in
+    # the real tree run 2026-12-02); {label} = the layers entry's label, else the scope slug
+    sections: [hero, content, cost, time_model, recognition, career, next_step]
+    h1: "{name} studieren – {label}"
+    h1_with_degree: "{name} ({degree}) studieren – {label}"
+    h1_short: "{short} studieren: {name} ({degree}) – {label}"
+    h1_short_no_degree: "{short} studieren: {name} – {label}"
     next_step: {exploring: brochure, comparing: advisor, deciding: apply}
   sea_landing:         # paid search: message match, short proof, key facts, form
     goal: capture_lead

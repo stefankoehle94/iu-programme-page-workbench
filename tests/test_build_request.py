@@ -203,7 +203,8 @@ def test_real_page_types_layers_define_an_h1_with_name_studieren_and_model(page_
     pt = yaml.safe_load((ROOT / "config/page_types.yaml").read_text(encoding="utf-8"))
     tpl = pt["page_types"][page_type].get(key)
     assert tpl, f"{page_type} has no {key}"
-    assert "{name}" in tpl and "studieren" in tpl and "{model}" in tpl
+    # a variant names its own label (tests/test_variant_pages.py, 2026-12-02); a study model its model
+    assert "{name}" in tpl and "studieren" in tpl and ("{label}" if page_type == "variant" else "{model}") in tpl
 
 
 # ---------- 3. render(): tracking ids ----------

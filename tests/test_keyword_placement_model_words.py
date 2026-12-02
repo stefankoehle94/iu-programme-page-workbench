@@ -18,12 +18,20 @@ def test_model_name_words_dont_make_a_both_failure():
     assert status(r) == "pass", r.issues
 
 
+# "studieren" / "studium" share a stem since the keyword matcher (check-quality audit
+# 2026-12-02: one keyword, never "both"); the "both" plants use a distinct variant 1.
+KMAP_DISTINCT = {"keywords": [KMAP["keywords"][0],
+                              {"keyword": "testfach bachelor", "priority": "primary_variant",
+                               "target": "h1"}]}
+
+
 def test_planted_both_keywords_still_fail_without_a_model_name():
-    r = check_keyword_placement({}, html("Testfach studieren und Testfach Studium"), KMAP)
+    r = check_keyword_placement({}, html("Testfach studieren und Testfach Bachelor"), KMAP_DISTINCT)
     assert status(r) == "fail" and "both" in r.issues[0]
 
 
 def test_planted_both_keywords_still_fail_when_the_model_name_doesnt_explain_them():
     page = {"meta": {"model": "Fernstudium"}}
-    r = check_keyword_placement(page, html("Testfach studieren: Testfach Studium – Fernstudium"), KMAP)
+    r = check_keyword_placement(page, html("Testfach studieren: Testfach Bachelor – Fernstudium"),
+                                KMAP_DISTINCT)
     assert status(r) == "fail" and "both" in r.issues[0]

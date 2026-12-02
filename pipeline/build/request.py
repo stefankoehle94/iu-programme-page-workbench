@@ -52,12 +52,15 @@ def _segments(scope) -> list[str]:
     return [s for s in str(scope or "").split("/") if s]
 
 
+EXTRA_KEYS = ("model", "label")    # besides REQUEST_INPUTS; never part of the request id
+
+
 def validate(req: dict, page_types: dict, programmes: list[dict],
              build_cfg: dict | None = None) -> list[str]:
     build_cfg = build_cfg if build_cfg is not None else _build_cfg()
     errors = [f"{k}: missing" for k in REQUEST_INPUTS if k not in req]
-    errors += [f"{k}: unknown input (allowed: {', '.join(REQUEST_INPUTS)}, model)"
-               for k in req if k not in REQUEST_INPUTS and k != "model"]
+    errors += [f"{k}: unknown input (allowed: {', '.join(REQUEST_INPUTS)}, model, label)"
+               for k in req if k not in REQUEST_INPUTS and k not in EXTRA_KEYS]
     slugs = {p.get("slug") for p in programmes or []}
     if "programme" in req and req["programme"] not in slugs:
         errors.append(f"programme: '{req['programme']}' is not in config/programmes.yaml")
@@ -190,7 +193,7 @@ def load_layers(slug: str, root: Path = ROOT) -> list[dict] | None:
 
 
 def requests_for(slug: str, layers: list[dict] | None, page_types: dict | None = None, *,
-                 shape: str = "layered") -> list[dict]:
+                 shape: str = "layered", selection: dict | None = None) -> list[dict]:
     """layered: overview, one request per study_model/variant layer (file order, each scope
     once), sea_landing. Without layers: overview + sea_landing. dynamic: one overview request."""
     pt = page_types or load_page_types()
@@ -209,9 +212,15 @@ def requests_for(slug: str, layers: list[dict] | None, page_types: dict | None =
         req = make_request(slug, layer, scope=scope, page_types=pt)
         req["model"] = entry.get("model") or (parent_model.get(_segments(scope)[0])
                                                if layer == "variant" and scope else None)
+        if layer == "variant":     # the H1 names the variant (real tree run 2026-12-02)
+            label = str(entry.get("label") or "").strip()
+            req["label"] = label or (_segments(scope)[-1].replace("-", " ") if scope else "")
         out.append(req)
     for extra in pt.get("extra_pages") or []:       # e.g. sea_landing (deferred)
         out.append(make_request(slug, extra, page_types=pt))
+    if selection is not None:      # the user's per-page switches: only pages switched on
+        from pipeline.page_selection import state
+        out = [r for r in out if state(selection, r["page_type"], r["scope"]) == "on"]
     return out
 
 
@@ -274,17 +283,21 @@ def _is_parent_or_same(parent, child) -> bool:
 
 def facts_for_scope(facts: list[dict], scope: str, model: str | None = None, *,
                     children: bool = False) -> list[dict]:
-    """Facts at this scope or a parent scope (whole slug segments), and of this study model
-    (a fact or page without a model matches any). Never adds or alters a fact. The overview
-    (scope "", no model) keeps every fact: it shows the facts of every study model, as today."""
+    """Facts at this scope or a parent scope (whole slug segments; with children=True also
+    child scopes). The scope decides: the model filter applies only to programme-wide facts
+    (scope ""), so a variant keeps its own facts even when their model names a time model
+    ("Fernstudium Vollzeit" on a "Fernstudium" page; real tree run 2026-12-02). Siblings never.
+    Never adds or alters a fact. The overview (scope "", no model) keeps every fact."""
     if not _segments(scope) and model is None:
         return list(facts)
     if model is None:     # only the overview may take every model's facts
         raise ValueError(f"facts_for_scope: a layer page (scope '{scope}') needs its model")
-    return [f for f in facts
-            if (_is_parent_or_same(f.get(FACT_SCOPE) or "", scope)
-                or (children and _is_parent_or_same(scope, f.get(FACT_SCOPE) or "")))
-            and (f.get(FACT_MODEL) is None or model is None or f.get(FACT_MODEL) == model)]
+    def keep(f):
+        fs = f.get(FACT_SCOPE) or ""
+        if not _segments(fs):          # programme-wide: only this page's model (or none)
+            return f.get(FACT_MODEL) is None or f.get(FACT_MODEL) == model
+        return _is_parent_or_same(fs, scope) or (children and _is_parent_or_same(scope, fs))
+    return [f for f in facts if keep(f)]
 
 
 # ---------- step 4: build any page type from a request with the same build and gates ----------
@@ -313,5 +326,6 @@ def adapt(req: dict, build_cfg: dict, fact_doc: dict, page_types: dict) -> tuple
                              if not g.get("model") or g.get("model") == req["model"]]
     meta = {"page_type": req["page_type"], "shape": req.get("shape", "layered"),
             "scope": req.get("scope") or "", "model": req.get("model"),
-            "request_id": request_id(req), "next_step": step["key"]}
+            "request_id": request_id(req), "next_step": step["key"],
+            **({"label": req["label"]} if req.get("label") else {})}
     return cfg, doc, meta

@@ -18,7 +18,7 @@ from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, 
                                   visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.guidelines import rules_for
-from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
+from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, layer_keyword_skips, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
@@ -238,18 +238,19 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
     short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
     model = (build_cfg.get("page_meta") or {}).get("model") or ""   # layer pages
+    label = (build_cfg.get("page_meta") or {}).get("label") or model   # variant pages
     deg = (short[0] if short else degree[0]["value"]) if degree else None
     # optional short_name (config/programmes.yaml, the user 2026-12-02: "Short name in
     # heading"), e.g. when the primary keyword uses an abbreviation of the programme name
     short_name = str(programme.get("short_name") or "").strip()
     if short_name:
-        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg, model=model)
+        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg, model=model, label=label)
               if degree else build_cfg["h1_short_no_degree"].format(short=short_name,
                                                                    name=programme["name"],
-                                                                   model=model))
+                                                                   model=model, label=label))
     else:
-        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg, model=model)
-              if degree else build_cfg["h1"].format(name=programme["name"], model=model))
+        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg, model=model, label=label)
+              if degree else build_cfg["h1"].format(name=programme["name"], model=model, label=label))
     return {"programme": programme["slug"], "title": out["title"],
             "meta_description": out["meta_description"], "h1": h1,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
@@ -290,8 +291,36 @@ def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict],
     return page, dropped, judge
 
 
+def _regular_label() -> str | None:
+    import yaml
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[2] / "config" / "build.yaml")
+                         .read_text(encoding="utf-8")) or {}
+    return (cfg.get("price_label") or {}).get("regular")
+
+
 def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
-                   question_sections: list[dict] | None = None) -> dict:
+                   question_sections: list[dict] | None = None,
+                   regular_label: str | None = None) -> dict:
+    """What the judge sees. Each sentence also carries "facts": the facts it cites with id,
+    quote and, for a price, IU · 2's price_kind and the regular label (check-quality
+    audit 2026-12-02: the judge rejected "regulär" when only box items had that evidence)."""
+    label = regular_label if regular_label is not None else _regular_label()
+
+    def facts(ids):
+        out = []
+        for i in ids:
+            f = facts_by_id.get(i)
+            if f is None:
+                continue
+            price = f.get("field") == "price"
+            # no "value": the extractor's summary can say more than the quote, so it never
+            # reaches the judge (first real run 2026-12-02; kept over the payload test's value)
+            out.append({"id": i, "quote": f.get("quote"),
+                        "price_kind": (f.get("evidence") or {}).get("price_kind") if price else None,
+                        "label": label if price else None})
+        return out
+
     def cited(ids):
         return [{"id": i, "field": facts_by_id[i]["field"], "model": facts_by_id[i].get("model"),
                  "quote": facts_by_id[i]["quote"], "authority": facts_by_id[i].get("authority"),
@@ -313,8 +342,54 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
             "question_sections": list(question_sections or []),
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
                                   "type": s["type"], "cited_facts": cited(s["fact_ids"]),
+                                  "facts": facts(s["fact_ids"]),
                                   **({"question": question_of[s["id"]]} if s["id"] in question_of else {})}
                                  for sec in page["sections"] for s in sec["sentences"]] + copied}
+
+
+HEAD_IDS = ("title", "meta_description")
+
+
+def _overrule_framing(verdict: dict, page: dict, programme: dict, keyword_map: dict | None,
+                      usable, build_cfg: dict) -> tuple[dict, list[dict]]:
+    """Coded cross-check on the judge for title and meta description (check-quality audit
+    2026-12-02: the judge called "Infos zu Kosten, Zeitmodellen …" a claim). A
+    framing_has_claim there becomes framing_ok only when every word (normalised, stemmed) is
+    the programme name, a keyword of the page's map, a study model named by a usable fact, the
+    degree of a usable degree fact, or config framing_vocab. Body sentences are never
+    overruled; no framing_vocab = nothing is overruled. Returns (verdict, [{id, why}])."""
+    from pipeline.build.keyword_match import normalize, stem
+    vocab = build_cfg.get("framing_vocab")
+    if not vocab:
+        return verdict, []
+
+    def words(text, keep_brackets=False):
+        if keep_brackets:
+            text = re.sub(r"[()\[\]]", " ", text or "")
+        return {stem(t) for t in normalize(text)}
+
+    allowed = words(" ".join(map(str, vocab))) | words(programme.get("name") or "")
+    allowed |= words(" ".join(k.get("keyword") or "" for k in (keyword_map or {}).get("keywords") or []))
+    facts = usable.values() if isinstance(usable, dict) else usable
+    for f in facts:
+        if f.get("field") in ("study_models", "degree"):
+            allowed |= words(str(f.get("value") or ""), keep_brackets=True)
+    # claim words never count as framing, even when a keyword holds them ("kostenlos",
+    # "ohne NC"; code review 2026-12-02)
+    allowed -= words(" ".join(map(str, build_cfg.get("framing_never") or [])))
+    overruled = []
+    for v in verdict.get("sentences") or []:
+        if v.get("id") not in HEAD_IDS or v.get("verdict") != "framing_has_claim":
+            continue
+        key = "meta_description" if v["id"] == "meta_description" else "title"
+        toks = words(page.get(key) or "")
+        if toks and toks <= allowed:
+            why = (f"every word of the {key.replace('_', ' ')} is the programme name, a page "
+                   f"keyword, a backed study model or degree, or framing_vocab "
+                   f"(judge said: {v.get('reason') or 'claim'})")
+            v["verdict"], v["reason"] = "framing_ok", "overruled by code: " + why
+            overruled.append({"id": v["id"], "why": why})
+    return verdict, overruled
 
 
 FACT_VERDICTS = {"supported", "partly", "unsupported"}
@@ -520,6 +595,11 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
             if keyword_map is not None else None)
     # Headings shown on this page (config template with the programme name, or the plain
     # deciding question). The base question stays in heading_base for the headings gate.
+    if plan is not None:      # keywords this page type can't hold (layer pages); this reason
+        # is the more basic one, so it replaces an earlier skip of the same keyword
+        extra = layer_keyword_skips(keyword_map, build_cfg)
+        mine = {k["keyword"] for k in extra}
+        plan["skipped"] = [k for k in plan["skipped"] if k["keyword"] not in mine] + extra
     plan_skipped = [k["keyword"] for k in (plan or {}).get("skipped", [])]
     shown, report["headings"] = [], []
     for sec in build_cfg["sections"]:
@@ -539,6 +619,14 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
     writable = [f for f in usable if _price_rule(build_cfg, f)[0]]
     given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan)
+    page_meta = build_cfg.get("page_meta") or {}
+    if page_meta.get("page_type") not in (None, "overview"):
+        # a layer page leads with its own facts (scope == page scope); the rest is context
+        # from parent scopes (8 near-identical variants, real tree run 2026-12-02)
+        scope_of = {f["id"]: f.get("scope") or "" for f in usable}
+        for s in given["sections"]:
+            for f in s["facts"]:
+                f["own"] = scope_of.get(f["id"]) == (page_meta.get("scope") or "")
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}
@@ -607,7 +695,11 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                 report["faq_dropped"].append(d)
         verdict = _complete_judge(agents.judge(runner, models["judge"],
                                                _judge_payload(page, facts_by_id, source_urls,
-                                                              question_sections)), page)
+                                                              question_sections,
+                                                              (build_cfg.get("price_label") or {})
+                                                              .get("regular"))), page)
+        verdict, overruled = _overrule_framing(verdict, page, programme, keyword_map, usable,
+                                               build_cfg)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
         page["study_models"] = study_models(
             page.get("fact_box"), fact_doc.get("model_gaps"),
@@ -647,7 +739,7 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                  "gates": [_entry(g, page, verdict, glossary, keyword_map,
                                                   facts_by_id, top) for g in checks],
                                  "failed": failed, "not_run": list(round_not_run),
-                                 "score": sc, "judge": verdict})
+                                 "score": sc, "judge": verdict, "judge_overruled": overruled})
         rnd = report["rounds"][-1]
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
