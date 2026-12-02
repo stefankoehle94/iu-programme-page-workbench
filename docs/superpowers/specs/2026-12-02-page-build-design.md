@@ -166,3 +166,8 @@ Shape (extra keys allowed; the Workbench shows nested values as text):
   - It fails when a picked keyword has an empty reason.
   - It fails when tldr has more than 5 lines.
   - The check result goes into `rationale.json` → `checks` and into `report.json`.
+- **Decisions after code review (page builder, 2026-12-02):**
+  - `derived` rows are `{value, what}`. Only `value` counts for the number guard; the `what` text never whitelists a number.
+  - Known limit of the number guard: a number passes when it occurs anywhere in the inputs. So a wrong count that equals some other input number is not caught by the guard. The exact counts are pinned by unit tests instead. Reason: per-row source tracing would double the module for an explanation file.
+  - A failing `rationale` check flags the explanation (in `report.json` → `rationale_check` and in the Workbench checks). It does not block the page or change the exit code. Reason: the rationale explains the page, it is not part of the page.
+  - A keyword without `decision_id` gets "not run: the keyword has no decision_id", never another decision's reason.

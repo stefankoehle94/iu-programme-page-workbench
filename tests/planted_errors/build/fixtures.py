@@ -414,3 +414,100 @@ def page_with_repeated_keyword(keyword="Studienstart", times=4, section="admissi
         sec["sentences"].append({"id": f"s{n + 1 + i}", "text": f"{keyword} ist bei Dir flexibel.",
                                  "type": "framing", "fact_ids": []})
     return page
+
+
+# ---------- "Why this page" rationale (spec section '"Why this page" rationale') ----------
+# Helpers only. build_rationale / check_rationale live in pipeline/build/rationale.py.
+
+KW_DECISION_IDS = ["d_kw_1", "d_kw_2", "d_kw_3", "d_kw_4"]
+DROPPED_KEYWORD = "Testprogramm Gehalt"
+MAIN_KEYWORD_VOLUME = 1900
+REJECT_REASON = "Quote not found word for word on the allowed page: the fact is rejected."
+
+
+def keyword_map_with_decisions(volume=MAIN_KEYWORD_VOLUME) -> dict:
+    """keyword_map() whose entries point at logged decisions d_kw_1..d_kw_4 (see decision_log()).
+    The first entry is the primary keyword and has a search volume; the others have none."""
+    m = keyword_map()
+    for i, (entry, did) in enumerate(zip(m["keywords"], KW_DECISION_IDS)):
+        entry["decision_id"] = did
+        entry["priority"] = "primary" if i == 0 else "secondary"
+        entry["volume"] = volume if i == 0 else None
+        entry["volume_source"] = "dataforseo" if i == 0 else "none"
+    return m
+
+
+def _decision(did, step, subject, action, reason, evidence=None, **extra) -> dict:
+    """One decision-log line in the format of pipeline/decisions.py."""
+    return {"at": "2026-12-02T00:55:23Z", "slug": "testprogramm", "step": step, "subject": subject,
+            "action": action, "reason": reason, "evidence": evidence or {}, "who": "pipeline",
+            "id": did, **extra}
+
+
+def decision_log() -> list:
+    """A small log for testprogramm: 4 keyword picks (ids match keyword_map_with_decisions()),
+    2 fact accepts and 1 merge (routine), a fact reject, a fact gap, a seo skip, a seo drop."""
+    return [
+        _decision("d_kw_1", "seo", "Testprogramm", "pick",
+                  "Picked as primary: backed by usable fact(s) for degree; search intent "
+                  "informational; volume 1900.", {"priority": "primary", "volume": 1900}),
+        _decision("d_kw_2", "seo", "Zugang", "pick",
+                  "Picked as secondary: backed by usable fact(s) for admission_abitur; "
+                  "no search volume data.", {"priority": "secondary"}),
+        _decision("d_kw_3", "seo", "Abitur", "pick",
+                  "Picked as secondary: the admission question uses this word; "
+                  "no search volume data.", {"priority": "secondary"}),
+        _decision("d_kw_4", "seo", "fernstudium", "pick",
+                  "Picked as secondary: the cost section names the study model; "
+                  "no search volume data.", {"priority": "secondary"}),
+        _decision("d_acc_1", "facts", "f_deg", "accept",
+                  "All checks pass: quote word for word on an allowed page."),
+        _decision("d_acc_2", "facts", "f_abitur", "accept",
+                  "All checks pass: quote word for word on an allowed page."),
+        _decision("d_mrg_1", "facts", "f_nc", "merge",
+                  "Same meaning as 'ohne NC'; kept that version."),
+        _decision("d_rej_1", "facts", "f_rejected", "reject", REJECT_REASON),
+        _decision("d_gap_1", "facts", "field:next_degree", "gap",
+                  "No accepted fact for Weiterführender Abschluss (not found in sources)."),
+        _decision("d_skip_1", "seo", "iu testprogramm", "skip",
+                  "Backed by facts but ranked below the limits for this page."),
+        _decision("d_drop_1", "seo", DROPPED_KEYWORD, "drop",
+                  "No longer picked: it is not a candidate any more.",
+                  {"previous_decision": "d_kw_old"}),
+    ]
+
+
+def facts_all_unusable() -> dict:
+    """fact_doc() without any fact whose status is allowed: the build ends as an exception."""
+    doc = fact_doc()
+    doc["facts"] = [f for f in doc["facts"] if f["status"] not in ALLOWED]
+    return doc
+
+
+_KEEP = object()
+
+
+def rationale_ctx(tmp_path, *, keyword_map=_KEEP, decisions=_KEEP, doc=None) -> dict:
+    """The nine inputs of build_rationale for a finished build of testprogramm, made with the
+    FakeRunner (tests/test_build_loop.py). Defaults: known-good page, keyword map with decision
+    ids, the decision_log(). Pass keyword_map=None or decisions=[] for a missing input."""
+    from tests.test_build_loop import FakeRunner, run     # late import: that module imports us
+    km = keyword_map_with_decisions() if keyword_map is _KEEP else keyword_map
+    result = run(FakeRunner(), doc=doc, tmp_path=tmp_path, keyword_map=km)
+    return {"slug": "testprogramm", "report": {**result["report"], "status": result["status"]},
+            "page": result["page"], "fact_doc": doc or fact_doc(), "keyword_map": km,
+            "decisions": decision_log() if decisions is _KEEP else decisions,
+            "build_cfg": build_cfg(), "settings": settings()}
+
+
+def rationale_for(ctx: dict) -> dict:
+    from pipeline.build.rationale import build_rationale
+    return build_rationale(ctx["slug"], ctx["report"], ctx["page"], ctx["fact_doc"],
+                           ctx["keyword_map"], ctx["decisions"], ctx["build_cfg"], ctx["settings"])
+
+
+def rationale_inputs_text(ctx: dict) -> str:
+    """All input data as one text: what check_rationale compares numbers against."""
+    return "\n".join(json.dumps(ctx[k], ensure_ascii=False, sort_keys=True, default=str)
+                     for k in ("report", "page", "fact_doc", "keyword_map", "decisions",
+                               "build_cfg", "settings"))
