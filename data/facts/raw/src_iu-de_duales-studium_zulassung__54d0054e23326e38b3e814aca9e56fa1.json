@@ -1,0 +1,32 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine oder fachgebundene Hochschulreife (Abitur) berechtigt direkt zur Zulassung zum dualen Bachelorstudium",
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf, fachlich passend; zunächst Probestudium",
+    "quote": "abgeschlossene mindestens zweijährige Berufsausbildung*",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Auch mit Meister:innenprüfung oder Fortbildung zur staatlich geprüften Techniker:in/Betriebswirt:in möglich",
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+    "model": null
+  },
+  {
+    "field": "public_funding",
+    "value": "Mediendesign/Architektur: BAföG-förderfähig erst nach bestandener Eingangsprüfung",
+    "quote": "Bitte beachte, dass Dein Studium erst nach Bestehen der Eingangsprüfung BAföG förderfähig ist!",
+    "model": null
+  }
+]

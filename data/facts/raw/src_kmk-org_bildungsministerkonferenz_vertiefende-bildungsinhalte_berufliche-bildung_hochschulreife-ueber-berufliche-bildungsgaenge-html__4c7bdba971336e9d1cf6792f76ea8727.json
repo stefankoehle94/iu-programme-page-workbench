@@ -1,0 +1,20 @@
+[
+  {
+    "field": "admission_legal_basis",
+    "value": "Meister, Techniker, Fachwirte erhalten allgemeine Hochschulzugangsberechtigung für alle Studiengänge",
+    "quote": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine Hochschulreife (Abitur) ermöglicht Zugang zu allen Studiengängen an Universitäten und Fachhochschulen; Fachhochschulreife berechtigt zum Studium an jeder Fachhochschule",
+    "quote": "Wer die Fachoberschule erfolgreich abschließt, erwirbt damit die Berechtigung zum Studium an jeder Fachhochschule in Deutschland.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Beruflich Qualifizierte mit dualer Berufsausbildung (mind. zweijährig) werden unter bestimmten Bedingungen zu einem fachgebundenen Studium zugelassen",
+    "quote": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+    "model": null
+  }
+]

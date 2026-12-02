@@ -1,0 +1,62 @@
+[
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+    "quote": "Duales Studium Virtuelles Duales Studium Duales myStudium",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Arts, Bachelor of Science, Bachelor of Engineering",
+    "quote": "Bachelor of Engineering",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "ECTS-Punkte 180 180 210",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Studiendauer 7 Semester* 7 Semester 7 Semester",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "1. Oktober und 1. April (2x im Jahr)",
+    "quote": "Studienstart (2x im Jahr*)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen*",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Studiengebühren übernimmt der Praxispartner (0€)",
+    "quote": "denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Duales Präsenzstudium / Duales Fernstudium",
+    "quote": "Studiengänge im Studienmodell akkreditiert als Duales Präsenzstudium Duales Fernstudium Duales Fernstudium",
+    "model": null
+  }
+]
