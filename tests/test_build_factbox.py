@@ -221,9 +221,12 @@ def test_sections_alternate_white_and_gray_hero_gray(with_box):
     assert all(a != b for a, b in zip(themes, themes[1:]))
 
 
-def test_no_images_and_no_scripts():
+def test_no_scripts_and_only_embedded_images():
+    # Changed 2026-12-02 (IU · Design system): Stefan now allows IU's pictures and logo
+    # ("you are also allowed to reuse the pictures"). They are embedded, never loaded from a host.
     soup = soup_of(html_of())
-    assert not soup.find("img") and not soup.find("script")
+    assert not soup.find("script")
+    assert all(img["src"].startswith("data:image/") for img in soup.find_all("img"))
 
 
 def test_rendered_page_with_fact_box_has_the_page_css_inline():

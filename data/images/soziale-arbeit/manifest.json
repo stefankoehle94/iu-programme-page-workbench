@@ -1,0 +1,54 @@
+{
+  "programme": "soziale-arbeit",
+  "note": "IU's own pictures, reused with Stefan's OK (2026-12-02). Chosen by IU · Design system: people photos only, no seals, logos or partner marks (those would be claims). Alt text describes the picture only.",
+  "images": [
+    {
+      "slot": "hero",
+      "file": "hero.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Soziale-Arbeit_tuxal3.webp",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "alt": "Frau mit einer Gruppe von Kindern",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page ends with 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "79b65cc84e42e1562bc2438d422c96564fb4ae8f5270c1cdf2a1641ae66ceab5",
+      "fetched_at": "2026-12-02T01:58:27Z"
+    },
+    {
+      "slot": "content",
+      "file": "content.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2406_ds_soziale-arbeit_hero_wklygk.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "alt": "Junger Mann lächelt vor einer Wand mit Graffiti",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page is ', AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "704179382115da79684911162ff8570d1a14a32e028de8189bba3843d4a0673a",
+      "fetched_at": "2026-12-02T01:58:28Z"
+    },
+    {
+      "slot": "time_model",
+      "file": "time_model.jpg",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2106_ba_soziale_arbeit_karriere_soziale_dienste_wsc4uu.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "alt": "Frau im Gespräch an einem Schreibtisch",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text on the source page is ', AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "a5e502b3f940c6427217e1affa9513353cbc2a34f536e530ec9526f7e063f6a5",
+      "fetched_at": "2026-12-02T01:58:29Z"
+    },
+    {
+      "slot": "career",
+      "file": "career.jpg",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Soziale%20Arbeit/2106_ba_soziale_arbeit_karriere_jugendsozialarbeit.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "alt": "Frau streicht mit einem Jungen eine Holzbank im Freien",
+      "ai_generated": false,
+      "ai_basis": "IU gives no alt text and no AI label for this picture; unknown, so not labelled",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "86dcfb43bbbc9671f1061d6c862445a31d982a4c64dbf265421754217c2429da",
+      "fetched_at": "2026-12-02T01:58:30Z"
+    }
+  ]
+}

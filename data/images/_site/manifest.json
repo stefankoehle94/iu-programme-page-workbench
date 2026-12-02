@@ -1,0 +1,37 @@
+{
+  "programme": "_site",
+  "note": "Shared by every programme page: IU logo (as in the header of every iu.de snapshot) and the Source Sans Pro files iu.de serves (SIL Open Font License 1.1).",
+  "images": [
+    {
+      "slot": "logo",
+      "file": "iu-logo.svg",
+      "source_url": "https://www.iu.de/iu-logo.svg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "alt": "IU Internationale Hochschule",
+      "ai_generated": false,
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "sha256": "5768430c08b0fea722b93af3657a570700af5e6f2c7afb9ada035b06e9044b9b",
+      "fetched_at": "2026-12-02T01:58:32Z"
+    }
+  ],
+  "fonts": [
+    {
+      "weight": 400,
+      "file": "sourcesanspro-regular.woff2",
+      "source_url": "https://www.iu.de/build/assets/sourcesanspro-regular-webfont-DJzoQIb1.woff2",
+      "found_in": "https://www.iu.de/build/assets/app-Ytm5Iq1Y.css @font-face",
+      "rights": "SIL Open Font License 1.1",
+      "sha256": "6cfcb32974a1520975add082f088fa227bc66d264bed0a930944cb0df57a6343",
+      "fetched_at": "2026-12-02T01:58:33Z"
+    },
+    {
+      "weight": 700,
+      "file": "sourcesanspro-bold.woff2",
+      "source_url": "https://www.iu.de/build/assets/sourcesanspro-bold-webfont-D7-0d-05.woff2",
+      "found_in": "https://www.iu.de/build/assets/app-Ytm5Iq1Y.css @font-face",
+      "rights": "SIL Open Font License 1.1",
+      "sha256": "c9566e71ac3b9a3b8a4e5ebe7d35432696e3b1cdf13601a421ab52fd683e8e06",
+      "fetched_at": "2026-12-02T01:58:34Z"
+    }
+  ]
+}
