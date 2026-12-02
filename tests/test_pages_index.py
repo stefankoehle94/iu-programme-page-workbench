@@ -108,11 +108,18 @@ def test_resolve_in_place_logs_reason_and_closes_only_on_a_decision(root, choice
     assert (exc["id"] not in {e["id"] for e in open_exceptions(log)}) is closes
 
 
-def test_plant_decision_without_reason_is_refused(root):
-    """PLANT: approve/reject without a reason must not be logged."""
+def test_decision_reason_is_optional_and_a_plain_default_is_logged(root):
+    """The user 2026-12-02: 'not all need a decision comment'. No reason -> a plain default."""
+    exc = open_exceptions(load_decisions(root / "data/decisions", "p1"))[0]
+    lines = resolve_kwargs(exc, "approve", "  ")
+    assert lines[0]["reason"] == "Approved by the user" and lines[0]["overrules"] == exc["id"]
+
+
+def test_plant_comment_without_text_is_refused(root):
+    """PLANT: an empty comment would log nothing useful."""
     exc = open_exceptions(load_decisions(root / "data/decisions", "p1"))[0]
     with pytest.raises(ValueError):
-        resolve_kwargs(exc, "approve", "  ")
+        resolve_kwargs(exc, "comment", "")
 
 
 def test_plant_stale_released_page_shows_by_default(root):
@@ -227,3 +234,15 @@ def test_plant_damaged_registry_entry_never_crashes_the_page_list(root, bad):
 def test_healthy_registry_is_not_flagged(root):
     _registry(root, [_entry("p1__overview", "overview", "", "B")])
     assert _by_id(root)["p1__overview"]["registry_broken"] is False
+
+
+
+def test_pages_grouped_by_programme_with_counts(root):
+    from app.pages_index import group_by_programme
+    groups = group_by_programme(list_pages(PROGS, root))
+    assert [g["programme"] for g in groups] == ["p1", "p2"]
+    g = groups[0]
+    assert g["name"] == "Programme One" and len(g["rows"]) == 3
+    assert g["counts"] == {"pages": 3, "released": 1, "held back": 1, "not built": 1,
+                           "open items": 1}
+    assert g["summary"] == "3 pages · 1 released · 1 held back · 1 not built · 1 open item"

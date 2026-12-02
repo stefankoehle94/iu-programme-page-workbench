@@ -90,21 +90,27 @@ def test_workspace_tree_and_programme_node(root):
 
 def test_page_detail_shows_its_checks_failed_first(root):
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    titles = [e.proto.label for e in at.expander]
-    checks = [x for x in titles if x[:1] in "✕○!✓"]
-    assert checks[0].startswith("✕ Keyword minimum")
-    assert any(x.startswith("○ Lighthouse") for x in checks)    # every check on every page
-    assert any(x.startswith("○ Outside-world framing") for x in checks)
+    titles = [e.proto.label for e in at.expander if e.proto.label[:1] in "✕○!✓"]
+    assert titles and titles[0].startswith("✕ Keyword minimum")     # only failures open
+    t = _text(at)
+    assert "✕ 1 failed" in t and "○ " in t                          # compact summary line
+    assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
 
 
 def test_plant_unbuilt_page_of_new_programme_reads_not_run(root):
     """PLANT: a page the agents haven't built must show 'not run', never passed checks."""
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__study_model__vollzeit")
-    titles = [e.proto.label for e in at.expander]
-    assert titles and all(not x.startswith("✓") for x in titles if x[:1] in "✕○!✓")
     t = _text(at)
-    assert "not built" in t or "waits for your decision" in t       # never "released"
-    assert "released" not in t.split("The page")[0].split("</nav>")[-1]
+    summary = t.split("wb-checksum")[1].split("</div>")[0]
+    assert "not run" in summary and "✓" not in summary
+    assert "not built" in t or "waits for your decision" in t        # never "released"
+
+
+def test_overview_has_waits_first_and_pages_grouped(root):
+    at = _run(screen="pages")
+    subs = [h.proto.body for h in at.subheader]
+    assert subs[0].startswith("Waits for you")
+    assert any(e.proto.label.startswith(f"**{NAME}**") for e in at.expander)
 
 
 @pytest.mark.parametrize("screen", ["how", "rules", "system"])

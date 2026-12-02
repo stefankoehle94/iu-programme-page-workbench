@@ -210,3 +210,40 @@ def tree_html(nodes: list[dict], programme: str | None, pid: str | None) -> str:
             out.append(_add(f"+ Add page under {p['name']}", p["programme"], None, 1))
     out.append("<a class='wb-tadd' href='?screen=pages&amp;ask=new' target='_self'>+ Add programme</a>")
     return "".join(out) + "</nav>"
+
+
+# ---------- compact check views (the user 2026-12-02: "too long ... scroll forever") ----------
+
+WORD = {"fail": "failed", "not_run": "not run", "note": "score notes", "pass": "passed"}
+ICONS = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
+
+
+def summary_html(rows: list[dict]) -> str:
+    n = {k: sum(r["status"] == k for r in rows) for k in ORDER}
+    failed = [r["label"] for r in rows if r["status"] == "fail"]
+    parts = [f"<span><b>{ICONS[k]} {n[k]} {WORD[k]}</b>"
+             + (f": {_e(', '.join(failed))}" if k == "fail" and failed else "") + "</span>"
+             for k in ORDER if n[k]]
+    return "<div class='wb-checksum'>" + "".join(parts) + "</div>"
+
+
+def rows_html(rows: list[dict]) -> str:
+    body = "".join(
+        f"<tr><td>{ICONS[r['status']]}</td><td><b>{_e(r['label'])}</b>"
+        + (f"<br><span class='wb-checked'>{_e(r['checked'])}</span>" if r["checked"] else "")
+        + f"</td><td>{_e(r['why'] or ('—' if r['status'] == 'pass' else ''))}</td>"
+        f"<td class='wb-checked'>{_e(' · '.join(r['history']))}</td></tr>" for r in rows)
+    return ("<table class='wb-pages'><tr><th></th><th>Check</th><th>Why</th><th>Rounds</th></tr>"
+            + body + "</table>")
+
+
+def preview_checks(results: list, page_type: str) -> list:
+    """The preview bar's results for one page. Its keyword check uses the programme's keyword
+    list, which only fits the overview page; on other pages it reads 'not run' and points to
+    the page's own keyword check, so the screen never shows two answers."""
+    if page_type == "overview":
+        return results
+    from pipeline.checks.text import not_run
+    return [not_run("keywords", "score", "checked against this page's own keyword set: see "
+                    "'Checks on this page'", {"keywords": "page"}) if r.name == "keywords"
+            else r for r in results]

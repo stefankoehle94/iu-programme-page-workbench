@@ -328,3 +328,11 @@ def test_plant_pages_html_broken_log_never_shows_zero_items():
 def test_pages_html_empty_says_so():
     from app.overview import pages_html
     assert "No page matches" in pages_html([])
+
+
+def test_pages_html_inside_a_programme_group_drops_the_programme_column():
+    from app.overview import pages_html
+    row = {"page_id": "x", "programme": "a", "programme_name": "Prog A", "label": "L",
+           "page_type": "overview", "status": "released", "score": 80.0, "open_items": [],
+           "log_broken": False}
+    assert "Prog A" in pages_html([row]) and "Prog A" not in pages_html([row], show_programme=False)
