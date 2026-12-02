@@ -42,6 +42,18 @@ external_framing:
     public_funding: [typisch, BAföG]
   forbid: [IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach]
 
+# Prices (Stefan: "Regular price, labelled", 2026-12-02): a price is shown only when IU · 2's
+# price gate marked the fact as the regular amount (evidence.price_kind: regular), always with
+# this label. Discounts stay off the page. Gate "price_label".
+price_label:
+  fields: [price]
+  regular: "Regulärer Preis pro Monat"
+
+# Hero eyebrow (Control 2026-12-02): only study_models facts proposed by IU · 2's model-page
+# rule, one per model page; the combined list from one page never counts.
+eyebrow:
+  proposed_by: "rule:model_page"
+
 # Per-study-model tiles (page.json study_models): the fact-box fields each tile shows.
 study_models:
   fields: [duration, price, ects]
@@ -61,7 +73,8 @@ fact_box:
 # no check passes without its input). A required check that is "not run" → exception.
 required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
                   du, one_primary_cta, no_pressure, glossary, top_facts, keyword_fit,
-                  no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings]
+                  no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings,
+                  price_label]
 
 # Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
 # section (DRAFT, docs/seo_rules.md). FAQ questions don't count.

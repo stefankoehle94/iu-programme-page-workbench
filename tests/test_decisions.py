@@ -101,3 +101,12 @@ def test_every_exception_kind_has_an_inbox_title_and_a_doc_line():
     for kind in EXCEPTION_KINDS:
         assert f'"{kind}"' in titles, kind
         assert f"`{kind}`" in doc, kind
+
+
+def test_open_exceptions_safe_returns_none_on_a_broken_log(tmp_path):
+    """The Pages screen reads every programme's log: one half-written line must not take the
+    whole screen down. The broken log is reported, never silently skipped."""
+    from pipeline.decisions import load_decisions_safe
+    (tmp_path / "x.jsonl").write_text('{"id": "d_1", "action": "accept"}\n{"broken\n')
+    rows, err = load_decisions_safe(tmp_path, "x")
+    assert rows is None and "line 2" in err

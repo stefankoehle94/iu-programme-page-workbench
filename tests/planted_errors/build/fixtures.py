@@ -35,9 +35,12 @@ MODELS = {"writer": "fake-writer", "judge": "fake-judge", "reviser": "fake-revis
 
 
 def _fact(fid, field, value, quote, status, model=None, source_id=GOOD_SRC):
-    return {"id": fid, "field": field, "value": value, "quote": quote, "source_id": source_id,
-            "model": model, "risk": "high", "tier": 1, "programme": "testprogramm",
-            "status": status}
+    f = {"id": fid, "field": field, "value": value, "quote": quote, "source_id": source_id,
+         "model": model, "risk": "high", "tier": 1, "programme": "testprogramm",
+         "status": status}
+    if field == "price":   # IU · 2's price gate marks the regular amount (2026-12-02)
+        f["evidence"] = {"price_kind": "regular", "markup": f"<s>{value}</s>"}
+    return f
 
 
 def fact_doc() -> dict:
@@ -48,7 +51,7 @@ def fact_doc() -> dict:
         _fact("f_abitur", "admission_abitur", "Abitur oder Fachabitur",
               "Zugang mit Abitur oder Fachabitur.", "approved"),
         _fact("f_price_fern", "price", "359 €",
-              "Das Fernstudium kostet 359 € im Monat.", "auto_accepted", "Fernstudium"),
+              "Regulär kostet das Fernstudium 359 € im Monat.", "auto_accepted", "Fernstudium"),
         _fact("f_price_dual", "price", "699 €",
               "Im Dualen Studium zahlst Du 699 € im Monat.", "approved", "Duales Studium"),
         _fact("f_dur", "duration", "36, 48 oder 72 Monate",
@@ -116,7 +119,7 @@ def good_writer_output(title="Testprogramm studieren: Zugang, Kosten, Dauer") ->
             {"key": "hero", "sentences": [_s("Du schließt das Studium mit dem Abschluss B.A. ab.", ["f_deg"])]},
             {"key": "admission", "sentences": [_s("Du kannst mit Abitur oder Fachabitur starten.", ["f_abitur"])]},
             {"key": "cost", "sentences": [_s("Hier siehst Du die Kosten."),
-                                          _s("Das Fernstudium kostet 359 € im Monat.", ["f_price_fern"])]},
+                                          _s("Regulär kostet das Fernstudium 359 € im Monat.", ["f_price_fern"])]},
             {"key": "time_model", "sentences": [_s("Das Studium dauert 36, 48 oder 72 Monate.", ["f_dur"])]},
             {"key": "recognition", "sentences": [_s("Der Abschluss ist staatlich anerkannt.", ["f_recog"])]},
             {"key": "career", "sentences": [
@@ -140,9 +143,9 @@ def good_page() -> dict:
         sections.append({"key": sec["key"], "heading": heading[sec["key"]], "sentences": sents, "table": []})
     cost = next(s for s in sections if s["key"] == "cost")
     cost["table"] = [
-        {"model": "Fernstudium", "field": "price", "label": "Preis pro Monat",
+        {"model": "Fernstudium", "field": "price", "label": "Regulärer Preis pro Monat",
          "value": "359 €", "fact_id": "f_price_fern"},
-        {"model": "Duales Studium", "field": "price", "label": "Preis pro Monat",
+        {"model": "Duales Studium", "field": "price", "label": "Regulärer Preis pro Monat",
          "value": "699 €", "fact_id": "f_price_dual"},
     ]
     return {"programme": "testprogramm", "title": out["title"],
@@ -257,7 +260,7 @@ def source_entries(soup: BeautifulSoup) -> list:
 
 FIELD_LABELS = {"degree": "Abschluss", "study_models": "Angebotene Studienmodelle",
                 "duration": "Studiendauer je Zeitmodell",
-                "price": "Preis je Studien- und Zeitmodell", "ects": "ECTS-Punkte"}
+                "price": "Regulärer Preis pro Monat", "ects": "ECTS-Punkte"}
 
 
 def facts_with_ects() -> dict:
@@ -365,7 +368,7 @@ def good_writer_output_faq() -> dict:
         {"question": FAQ_Q_ADMISSION,
          "sentences": [_s("Du kannst mit Abitur oder Fachabitur starten.", ["f_abitur"])]},
         {"question": FAQ_Q_COST,
-         "sentences": [_s("Das Fernstudium kostet 359 € im Monat.", ["f_price_fern"])]},
+         "sentences": [_s("Regulär kostet das Fernstudium 359 € im Monat.", ["f_price_fern"])]},
     ]
     return out
 

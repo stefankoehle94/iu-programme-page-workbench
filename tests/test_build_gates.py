@@ -184,7 +184,7 @@ def test_facts_allowed_follows_the_allowed_set(env):
 # ---------- numbers_in_facts ----------
 
 def test_numbers_invented_names_the_number_and_sentence(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
     r = check_numbers(page, env["facts"])
     assert not r.passed and any("299" in i for i in r.issues)
 
@@ -236,13 +236,13 @@ def test_no_unsupported_passes_with_partly_and_framing_verdicts():
 # ---------- run_gates ----------
 
 def test_run_gates_reports_each_planted_failure_once_and_keeps_others_green(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
     results = gates(page, env)
     assert [n for n, g in results.items() if fx.counts(g)] == ["numbers_in_facts"]
 
 
 def test_run_gates_catches_two_errors_at_once(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
     page = fx.edit_sentence(page, "s2", text="Du kannst starten, wenn Sie Abitur haben.")
     failed = {n for n, g in gates(page, env).items() if fx.counts(g)}
     assert failed == {"numbers_in_facts", "du"}

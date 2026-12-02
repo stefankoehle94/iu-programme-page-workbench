@@ -37,6 +37,23 @@ def load_decisions(base_dir: Path, slug: str) -> list[dict]:
     return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
 
 
+def load_decisions_safe(base_dir: Path, slug: str) -> tuple[list[dict] | None, str]:
+    """(decisions, "") or (None, what is broken). For screens that read many logs at once:
+    a broken line is reported, never silently skipped."""
+    p = _path(base_dir, slug)
+    if not p.exists():
+        return [], ""
+    rows = []
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            return None, f"data/decisions/{slug}.jsonl line {n} can't be read"
+    return rows, ""
+
+
 def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, action: str,
                     reason: str, evidence: dict, who: str = "pipeline",
                     overrules: str | None = None, exception_kind: str | None = None,

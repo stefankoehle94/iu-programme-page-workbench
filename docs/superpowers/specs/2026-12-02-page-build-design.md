@@ -246,3 +246,31 @@ Headings may carry the programme keyword through config templates, filled by cod
 - `headings`: not_run without a programme name; a question section without an h2 is an issue.
 - `page_design`: not_run when the page has no header, CTA or image to check.
 - `study_models.fields` lives in config/build.yaml; a model that only has gaps still gets a tile (all values null, its gaps listed).
+
+## Regular price, labelled (Stefan: "Regular price, labelled", via Control 2026-12-02)
+The page shows the regular monthly price per study model, e.g. "Regulärer Preis pro Monat: 399 €". Discounts stay off the page.
+- Evidence comes from IU · 2's price gate on the fact: `evidence: {price_kind: "regular", markup: "<the struck-through amount snippet>"}`. Shape assumed until IU · 2 lands it; the code reads only `evidence.price_kind` and passes `evidence.markup` on.
+- config/build.yaml (page builder's call, the label belongs to the page, not to the fact): `price_label: {fields: [price], regular: "Regulärer Preis pro Monat"}`.
+- Code-built values (fact box, tables, study_models):
+  - a price fact with `price_kind: "regular"` gets the regular label (`label` of its box entry and table row; study_models gets `price_label`);
+  - a price fact without it is not shown (it can't be told apart from a promo amount) and is logged in report.json `price_unlabelled`.
+- Judge: each copied price item carries its label and `evidence` (price_kind, markup). judge.md v6: a regular price whose evidence marks it regular is `supported` with that label; a price shown without the regular label, or labelled regular without the evidence, is `partly`.
+- Writer: `_brief` of a price fact carries `price_kind`. writer.md v6: a price sentence names it as the regular price ("Regulär kostet … 399 € im Monat"); never a discount.
+- **New gate `price_label`** (required):
+  - every code-built price value on the page comes from a fact with `price_kind: "regular"` and is shown with the configured regular label;
+  - every fact sentence that cites a price fact contains "regulär" (start-of-word match, like external_framing);
+  - not_run when the page shows no price and cites none (price is a top fact, so that page is an exception anyway).
+  - Planted errors: a price shown without the label; a promo amount (a fact without price_kind regular) shown as the price; a price sentence without "regulär".
+
+## Readability on our own prose (page builder's decision, 2026-12-02; logged)
+The readability score measures the text the writer and reviser can change: every sentence of the page (section sentences and FAQ answers). Copied fact values (fact box, tables, study_models), headings, labels and the CTA are IU source wording or code text the reviser can't rewrite.
+- loop.score(): readability = check_readability on an html made only of our sentences (one `<p>` per section's sentences, in page order). The hardest paragraphs sent to the reviser come from the same prose html.
+- report.json round `readability`: `{prose_score, page_score, prose_words, copied_words}`. `page_score` is the old whole-page value, kept for comparison and labelled "IU source wording, not rewritable" in the rationale.
+- No prose (no sentences) → readability not_run (unchanged rule: never full marks by default).
+- Planted error: a page whose fact box is long, hard IU wording but whose sentences are short must score readability on the sentences only (prose_score > page_score), and a page with hard sentences must still score low.
+
+### Decisions after code review (price label, 2026-12-02)
+- The writer and reviser never get a price fact without regular-price evidence; `price_label` also fails a sentence that cites one, even if it says "regulär", and a study_models price whose fact isn't regular.
+- Known limit: the gate checks code-built values and sentences that cite a price fact. A price written in a sentence that cites another fact, or in title/meta, is caught by numbers_in_facts (a number must be in the cited quotes) and by the writer rule "no numbers in title/meta", not by price_label.
+- `is_regular_price` lives once in pipeline/build/inputs.py.
+- Eyebrow (Control 2026-12-02): only study_models facts whose `proposed_by` equals config `eyebrow.proposed_by` ("rule:model_page"), one per model page.

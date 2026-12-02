@@ -37,11 +37,17 @@ def _brief(f: dict) -> dict:
     """The quote is the evidence. The value (the extractor's summary) can say more than the
     quote, so it never reaches the writer, reviser or judge (first real run, 2026-12-02)."""
     return {"id": f["id"], "field": f["field"], "model": f.get("model"), "quote": f["quote"],
-            "authority": f.get("authority")}
+            "authority": f.get("authority"),
+            "price_kind": (f.get("evidence") or {}).get("price_kind")}
 
 
 HEAD_TARGETS = {"title", "h1", "meta", "head"}
 SECTION_TARGETS = {"section", "heading", "cta"}
+
+
+def is_regular_price(fact: dict) -> bool:
+    """IU · 2's price gate marks the regular (struck-through) amount on the fact."""
+    return ((fact or {}).get("evidence") or {}).get("price_kind") == "regular"
 
 
 def _backing_ids(entry: dict, decisions: list[dict]) -> list[str]:

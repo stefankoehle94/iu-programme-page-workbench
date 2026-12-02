@@ -387,10 +387,8 @@ def test_text_gates_do_not_pass_on_a_page_without_visible_text():
 
 def test_score_parts_without_input_are_listed(scoring):
     from pipeline.build.loop import score
-    page = fx.good_page()
-    for sec in page["sections"]:
-        for s in sec["sentences"]:
-            s.update(type="framing", fact_ids=[])
+    # readability is scored on our sentences since 2026-12-02, so "no input" = no sentences
+    page = fx.page_without_sentences()
     judge = {"sentences": [], "coverage": []}
     s = score(judge, page, EMPTY_HTML, load_rules(), fx.CLEAN_GLOSSARY,
               {**fx.build_cfg(), **fx.settings()}, keyword_map=fx.keyword_map_primary())
