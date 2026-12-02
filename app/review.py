@@ -7,7 +7,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from pipeline.facts import _match_norm, visible_text
+from pipeline.fact_decide import (_context, _meta, _words, proof, quote_context,  # noqa: F401
+                                  value_warnings)
 
 REASON_TEXT = {
     "conflict": "Numbers contradict another fact for the same field and study model.",
@@ -22,13 +23,6 @@ REASON_TEXT = {
 ORDER = {"conflict": 0, "needs_source": 1, "high_risk": 1, "same_meaning": 2, "not_tier1": 3,
          "audit": 4, "not_refound": 5, "unknown": 6}
 OPEN = {"needs_review", "conflict", "needs_source"}
-STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
-        "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
-        "auf", "aus", "zum", "zur", "im", "in", "an", "am", "je", "pro", "bis", "ab", "mind",
-        # common paraphrase words that add no information
-        "möglich", "plus", "alternativ", "zusätzlich", "jeweils", "sowie", "bzw"}
-
-
 def _is_open(f: dict) -> bool:
     return f.get("status") in OPEN and not f.get("decided_by")
 
@@ -76,91 +70,6 @@ def review_queue(doc: dict) -> list[dict]:
     items.sort(key=lambda it: (it["priority"], kind_rank[it["kind"]], it["field"],
                                it.get("model") or ""))
     return items
-
-
-def _words(text: str) -> list[str]:
-    return [w for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", text or "") if w.lower() not in STOP]
-
-
-# "Deinen Master", "zum Masterstudium": the fact is about a Master programme. "Bachelor oder
-# Master", "Mastercard", "nach dem Bachelor den Master" are not.
-MASTER = re.compile(r"\b(Deinen|Dein|einen|zum|ins|im|für den)\s+Master(studium|studiengang|"
-                    r"programm)?\b")
-NEGATION = re.compile(r"\b(kein|keine|keinen|keiner|nicht|ohne)\b", re.I)
-
-
-def value_warnings(fact: dict, degree: str, context: str | None = None) -> list[str]:
-    """Coded warnings shown on a card (they never decide, Stefan does).
-    context = page text around the quote. It counts only for low-risk fields; high-risk
-    values must be covered by the quote itself."""
-    out = []
-    quote = fact.get("quote") or ""
-    known = quote if fact.get("risk") == "high" else f"{quote} {context or ''}"
-    extra = [w for w in _words(fact.get("value")) if w.lower()[:5] not in known.lower()]
-    if extra:
-        out.append("The value says more than the quote: " + ", ".join(dict.fromkeys(extra)))
-    if NEGATION.search(fact.get("value") or "") and not NEGATION.search(known):
-        out.append("The value says no/not, but the page text does not.")
-    is_bachelor = (degree or "").upper().startswith("B")
-    if is_bachelor and MASTER.search(f"{fact.get('value', '')} {quote}"):
-        out.append("Mentions a Master programme, but this page is a Bachelor.")
-    return out
-
-
-def quote_context(quote: str, source_id: str, sources_dir: Path, width: int = 160):
-    """(before, quote, after) from the page's visible text, or None if not found."""
-    text = visible_text(source_id, sources_dir)
-    if not text:
-        return None
-    page, q = _match_norm(text), _match_norm(quote)
-    m = re.search(rf"(?<!\w){re.escape(q)}(?!\w)", page)
-    if not m:
-        return None
-    return page[max(0, m.start() - width):m.start()], m.group(0), page[m.end():m.end() + width]
-
-
-# ---------- proof + recommendation (Stefan, 2026-12-02: trust through proof, minimum review) --
-
-def _meta(source_id: str, sources_dir: Path) -> dict:
-    import json
-    p = Path(sources_dir) / str(source_id) / "meta.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-
-
-def proof(fact: dict, sources_dir: Path) -> list[dict]:
-    """The coded checks behind a fact, re-run now against the saved page: check, passed, detail."""
-    from pipeline.facts import MODEL_NAMES, numbers_missing
-    meta = _meta(fact.get("source_id"), sources_dir)
-    url = meta.get("url", "?")
-    found = quote_context(fact.get("quote", ""), fact.get("source_id"), sources_dir) is not None
-    missing = numbers_missing(fact.get("value", ""), fact.get("quote", ""))
-    model = fact.get("model")
-    from pipeline.facts import load_fields, scope_problems
-    field = next((f for f in load_fields() if f["key"] == fact.get("field")), None)
-    scope_bad = scope_problems(field, meta, fact.get("programme")) if field else \
-        [f"unknown field {fact.get('field')!r}"]
-    kind = "the programme's own page" if meta.get("programme") else (
-        "an IU-wide page" if meta.get("role") == "iu_wide" else "an outside page")
-    return [
-        {"check": "quote on page", "passed": found,
-         "detail": f"found word for word on {url}" if found else f"not found on {url} any more"},
-        {"check": "official source", "passed": fact.get("tier") == 1,
-         "detail": "tier 1 (official IU page)" if fact.get("tier") == 1
-         else f"tier {fact.get('tier')}"},
-        {"check": "right page kind", "passed": not scope_bad,
-         "detail": f"from {kind}: " + ("allowed for this field" if not scope_bad
-                                       else scope_bad[0])},
-        {"check": "numbers match", "passed": not missing,
-         "detail": "every number in the value is in the quote" if not missing
-         else "missing in quote: " + ", ".join(missing)},
-        {"check": "study model", "passed": model is None or model in MODEL_NAMES,
-         "detail": f"'{model}' is on the fixed list" if model else "applies to all study models"},
-    ]
-
-
-def _context(f: dict, sources_dir: Path) -> str:
-    ctx = quote_context(f.get("quote", ""), f.get("source_id"), sources_dir, width=300)
-    return " ".join(ctx) if ctx else ""
 
 
 def recommend_fact(f: dict, degree: str, sources_dir: Path) -> tuple[str, str]:

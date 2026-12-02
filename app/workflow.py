@@ -91,33 +91,33 @@ def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url:
     return rec
 
 
-# ---------- overview diagram (Stefan, 2026-12-02) ----------
-# Per step: (kind, label, agent key or None). kind: agent = model call, code = coded check
-# or script, human = Stefan decides, tool = outside data source.
+# ---------- pipeline diagram (2026-12-02: the pipeline decides, the user handles exceptions) --
+# Per step: (kind, label, agent key or None). kind: agent = model call, code = coded check,
+# rule or logged decision, human = the user (only exceptions and publishing), tool = outside data.
 PIPELINE_NODES = {
-    "define":   [("human", "Stefan picks a page\nor adds a new one", None)],
+    "define":   [("human", "The user picks a page\nor adds a new one", None)],
     "research": [("code", "Snapshot iu.de pages\n(robots.txt, allowed domains)", None),
                  ("code", "Source tiers + hashes", None)],
     "facts":    [("agent", "Extractor agent\nproposes facts + quotes", "extractor"),
                  ("code", "Fact gates: quote on page,\nscope, numbers, tiers", None),
-                 ("agent", "Conflict explainer", "conflict_explainer"),
-                 ("human", "Stefan reviews high-risk facts,\nconflicts, same-meaning groups", None)],
+                 ("code", "Decide: accept / trim / reject / gap\n(logged with reason)", None),
+                 ("human", "Exception to the user:\ntop-fact gap, unresolved conflict", None)],
     "seo":      [("code", "Keyword ideas from sources", None),
-                 ("tool", "Search volume tool\n(not connected yet)", None),
-                 ("human", "Stefan approves keywords", None)],
+                 ("tool", "Search volume tool", None),
+                 ("code", "Pick keywords\n(logged with reason)", None)],
     "write":    [("agent", "Writer agent\npage from facts only", "writer"),
                  ("code", "Text checks: Du, 1 CTA,\nno pressure, readability, SEO", None),
                  ("agent", "Judge agent\nevery claim vs facts", "judge"),
                  ("agent", "Reviser agent\nfixes what failed", "reviser"),
-                 ("human", "Stefan approves the page", None)],
+                 ("code", "Release at score 80+\n(logged; 3 failed rounds = exception)", None),
+                 ("human", "The user publishes", None)],
     "variants": [("agent", "Writer: variant per entry point", "writer"),
-                 ("code", "Same checks + judge", None),
-                 ("human", "Stefan approves variants", None)],
+                 ("code", "Same checks + judge,\nrelease (logged)", None)],
     "interact": [("code", "Intent rules (?intent=)", None),
                  ("agent", "Intent classifier (optional)", "intent")],
     "tracking": [("code", "Own tracker +\nsimulated visitors", None),
-                 ("code", "A/B result + learnings", None),
-                 ("human", "Stefan approves the winner", None)],
+                 ("code", "Winner by fixed statistical rule\n(logged with evidence)", None),
+                 ("human", "The user publishes the winner", None)],
 }
 _STYLE = {"agent": 'shape=box, style="rounded,filled", fillcolor="#dbe8ff"',
           "code": 'shape=box, style="filled", fillcolor="#eeeeee"',
@@ -131,7 +131,7 @@ def _q(text: str) -> str:
 
 def pipeline_dot(steps: list[dict], models: dict) -> str:
     """Graphviz text of the whole pipeline: steps left to right, agents with their model,
-    coded checks, and every point where Stefan decides. Unbuilt steps are dashed."""
+    coded checks, logged decisions, and where the user is asked. Unbuilt steps are dashed."""
     lines = ["digraph pipeline {", "  rankdir=TB; compound=true; nodesep=0.3; ranksep=0.35;",
              '  node [fontname="Helvetica", fontsize=11]; edge [color="#555555"];']
     last_of_prev, prev_key = None, None
@@ -169,12 +169,42 @@ def pipeline_dot(steps: list[dict], models: dict) -> str:
         lines.append('  write_3 -> write_1 [label="until checks pass", style=dotted, '
                      "constraint=false];")
     if "tracking" in first_of and "write" in first_of:
-        lines.append('  tracking_2 -> write_0 [label="learning loop", style=dotted, '
+        lines.append('  tracking_1 -> write_0 [label="learning loop", style=dotted, '
                      'color="#c92a2a", constraint=false];')
     lines += ["  subgraph cluster_legend {", '    label="legend"; style=solid; color="#cccccc";',
               f"    lg_agent [label=\"Agent [model]\", {_STYLE['agent']}];",
               f"    lg_code [label=\"Code / coded check\", {_STYLE['code']}];",
-              f"    lg_human [label=\"Stefan decides\", {_STYLE['human']}];",
+              f"    lg_human [label=\"The user: exceptions, publish\", {_STYLE['human']}];",
               f"    lg_tool [label=\"Outside data\", {_STYLE['tool']}];",
               "    lg_agent -> lg_code -> lg_human -> lg_tool [style=invis];", "  }", "}"]
     return "\n".join(lines)
+
+
+# ---------- progress strip (approved mockup, 2026-12-02) ----------
+STRIP_CSS = """<style>
+.wb-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.wb-chip{display:block;border:1px solid #555;border-radius:8px;padding:8px 10px;text-decoration:none;
+ color:inherit;font:13px/1.35 system-ui,sans-serif}
+.wb-chip b{font-weight:600}.wb-chip span{display:block;font-size:12px;opacity:.8}
+.wb-done{border-color:#2f9e44}.wb-run{border-color:#1c7ed6}
+.wb-exc{border:2px solid #f59f00}.wb-nb{border-style:dashed;opacity:.65}.wb-todo{border-color:#777}
+</style>"""
+_ICON = {"wb-done": "✓", "wb-exc": "!", "wb-run": "…", "wb-nb": "", "wb-todo": "○"}
+
+
+def progress_strip_html(slug: str, steps: list[dict], status: dict, lines: dict,
+                        exception_steps: set) -> str:
+    """8 clickable chips: state colour + one line. A chip link opens that step."""
+    from html import escape
+    chips = []
+    for s in steps:
+        key = s["key"]
+        cls = ("wb-exc" if key in exception_steps else
+               {"done": "wb-done", "todo": "wb-todo", "failed": "wb-exc",
+                "not_built": "wb-nb"}.get(status.get(key), "wb-todo"))
+        line = lines.get(key) or ("Not built yet" if cls == "wb-nb" else "")
+        chips.append(f"<a href='?page={escape(slug)}&amp;step={key}' class='wb-chip {cls}' "
+                     f"target='_self' title='{escape(s['name'])}: {escape(s.get('hint', ''))}'>"
+                     f"<b>{_ICON[cls]} {s['id']} {escape(s.get('short', s['name']))}</b>"
+                     f"<span>{escape(line)}</span></a>")
+    return STRIP_CSS + "<div class='wb-strip'>" + "".join(chips) + "</div>"

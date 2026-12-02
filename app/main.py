@@ -21,6 +21,7 @@ import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 import yaml  # noqa: E402
 
+from pipeline import decisions as decisionlog  # noqa: E402
 from app import data, facts as factsdb, keywords as kwdb, review, rules as rulesdb, workflow  # noqa: E402
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, check_keywords, load_glossary,  # noqa: E402
@@ -109,11 +110,7 @@ def pages_screen() -> None:
     st.caption("Click a page name to open it. ✅ done · ⬜ to do · ❌ failed · "
                "○ not built yet (lights up with its phase)")
     st.html(pages_table(rows, steps))
-    st.subheader("How the pipeline works")
-    st.caption("Blue = agent (model in brackets) · grey = code and coded checks · "
-               "orange = you decide · dashed = not built yet. Dotted arrows are loops.")
-    st.graphviz_chart(workflow.pipeline_dot(steps, load_yaml("config/models.yaml")["agents"]),
-                      use_container_width=True)
+    st.caption("How the pipeline works, step by step: see **How it works** in the sidebar.")
 
     with st.expander("+ New page"):
         with st.form("new_page"):
@@ -167,14 +164,23 @@ def workspace_screen() -> None:
     prog = progs[slug]
     steps = workflow.load_steps()
     status = workflow.page_progress(prog, steps, SOURCES, FACTS, PAGES)["steps"]
+    log = decisionlog.load_decisions(DECISIONS, slug)
+    open_exc = decisionlog.open_exceptions(log)
+    lines = step_lines(prog, open_exc)
     st.header(f"{prog['name']} ({prog.get('degree', '')})")
+    st.caption(f"{len(open_exc)} exception(s) wait for you" if open_exc
+               else "Nothing waits for you: the pipeline decided everything so far.")
+    st.html(workflow.progress_strip_html(slug, steps, status, lines,
+                                         {e["step"] for e in open_exc}))
+    exception_inbox(prog, open_exc)
 
+    open_step = st.session_state.get("open_step", "facts")
     left, right = st.columns([2, 3], gap="large")
     with left:
         st.subheader("Steps")
         for s in steps:
             with st.expander(f"{ICON[status[s['key']]]} {s['id']}. {s['name']}",
-                             expanded=s["key"] == "research"):
+                             expanded=s["key"] == open_step):
                 step_panel(s, prog)
     with right:
         st.subheader("Page with checks")
@@ -195,119 +201,147 @@ def step_panel(step: dict, prog: dict) -> None:
         if prog.get("hub_url") and st.button("Run research for this page", key="run_research"):
             run_live("fetch", [PY, "-m", "pipeline.run", "fetch", "--programme", prog["slug"]])
     elif key == "facts":
-        fact_review_panel(prog)
+        decision_log_panel(prog)
     elif key == "seo":
         keyword_panel(prog)
 
 
-ACTION_LABEL = {"approve": "✅ Recommend: approve", "reject": "⛔ Recommend: reject",
-                "edit": "✏️ Recommend: edit the value", "choose": "⚖️ Recommend: choose one",
-                "mixed": "🔀 Recommend: per version"}
-FACT_REC = {"approve": "✅ approve", "reject": "⛔ reject", "edit": "✏️ edit"}
+DECISIONS = ROOT / "data" / "decisions"
+EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflict the rules "
+             "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
+             "ready_to_publish": "Ready to publish"}
 
 
-def _decide(fid: str, changes: dict, note: str, who: str = "Stefan") -> bool:
-    """Write one decision; an error is kept for the next run instead of being wiped."""
-    try:
-        factsdb.update_fact(FACTS, SOURCES, fid, changes,
-                            note or f"{changes.get('status', 'edited')} in review queue",
-                            FACT_LOG, who)
-        return True
-    except ValueError as e:
-        st.session_state["fact_error"] = f"{fid}: {e}"
-        return False
+def _facts_doc(slug: str) -> dict:
+    path = FACTS / f"{slug}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def fact_review_panel(prog: dict) -> None:
-    """Step 3: proof for every fact, a coded recommendation, Stefan decides the exceptions."""
-    path = FACTS / f"{prog['slug']}.json"
-    if not path.exists():
-        st.write("No facts yet. Run: `python -m pipeline.run facts --programme "
-                 f"{prog['slug']}`")
+def step_lines(prog: dict, open_exc: list[dict]) -> dict:
+    """One line per step for the progress strip."""
+    slug, out = prog["slug"], {}
+    own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
+    out["define"] = "Page chosen" if prog.get("hub_url") else "New programme"
+    out["research"] = f"{len(own)} pages saved"
+    doc = _facts_doc(slug)
+    if doc:
+        acc = sum(f.get("status") in ("auto_accepted", "approved") for f in doc["facts"])
+        n_exc = sum(e["step"] == "facts" for e in open_exc)
+        out["facts"] = f"{acc} accepted · {len(doc.get('gaps', []))} gaps" + (
+            f" · {n_exc} exception(s)" if n_exc else "")
+    kws = (load_yaml("config/keywords.yaml").get("pages") or {}).get(slug) or []
+    out["seo"] = f"{len(kws)} keywords" if kws else "No keywords yet"
+    out["write"] = "Page built" if (PAGES / slug / "default.html").exists() else "Not built yet"
+    return out
+
+
+def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
+    """Only what the pipeline could not decide, with the evidence and the actions."""
+    if not open_exc:
         return
+    slug = prog["slug"]
+    for e in open_exc:
+        with st.container(border=True):
+            st.markdown(f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}** · "
+                        f"step {escape(e['step'])}")
+            st.write(e["reason"])
+            note = st.text_input("Your reason", key=f"exc_note_{e['id']}",
+                                 placeholder="Why you decide this (logged)")
+            if e.get("exception_kind") == "unresolved_conflict":
+                ids = e["evidence"].get("fact_ids", [])
+                facts = {f["id"]: f for f in _facts_doc(slug).get("facts", [])}
+                for fid in ids:
+                    f = facts.get(fid, {})
+                    c1, c2 = st.columns([3, 1])
+                    c1.caption(f"{f.get('value', fid)} — “{f.get('quote', '')}”")
+                    if c2.button("Keep this one", key=f"keep_{e['id']}_{fid}"):
+                        _user_resolves(slug, e, note or "kept by the user",
+                                       lambda: factsdb.keep_one(FACTS, SOURCES, fid, ids,
+                                                                note or "kept by the user",
+                                                                FACT_LOG, who="user"))
+            elif e.get("exception_kind") == "top_fact_gap":
+                st.caption("Add a page that states this fact and run research and facts again, "
+                           "or accept the gap: the page then says it openly.")
+                if st.button("Accept as gap", key=f"gap_{e['id']}"):
+                    _user_resolves(slug, e, note or "gap accepted by the user")
+            else:
+                if st.button("Resolve", key=f"res_{e['id']}"):
+                    _user_resolves(slug, e, note or "resolved by the user")
+
+
+def _user_resolves(slug: str, exc: dict, reason: str, action=None) -> None:
+    try:
+        if action:
+            action()
+        decisionlog.append_decision(DECISIONS, slug, step=exc["step"], subject=exc["subject"],
+                                    action="resolve", reason=reason, evidence={}, who="user",
+                                    overrules=exc["id"])
+    except ValueError as err:
+        st.session_state["fact_error"] = str(err)
+    st.rerun()
+
+
+def decision_log_panel(prog: dict) -> None:
+    """Step 3: what the pipeline decided about each fact and why; the user can overrule."""
+    slug = prog["slug"]
     if st.session_state.get("fact_error"):
         st.error(st.session_state.pop("fact_error"))
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc = _facts_doc(slug)
+    if not doc:
+        st.write(f"No facts yet. Run: `python -m pipeline.run facts --programme {slug}`")
+        return
+    facts = {f["id"]: f for f in doc["facts"]}
     labels = {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]}
-    degree = prog.get("degree", "")
-    queue = review.review_queue(doc)
-    recs = [(it, review.recommend(it, degree, SOURCES)) for it in queue]
-    facts = doc.get("facts", [])
-    auto = [f for f in facts if f.get("status") == "auto_accepted"]
-    decided = [f for f in facts if f.get("decided_by")]
-    n_open = sum(len(it["facts"]) for it in queue)
-    st.write(f"**{n_open} open** · {len(auto)} auto-accepted · {len(decided)} decided by you · "
-             f"{len(doc.get('rejected', []))} rejected by the gates · "
-             f"gaps: {', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
-    approvable = review.bulk_approvable(recs)
-    if approvable and st.button(f"Apply all 'approve' recommendations ({len(approvable)} facts)",
-                                key="apply_recs", type="primary",
-                                help="Each passed every check and is no conflict. Logged as "
-                                     "your decision, marked 'bulk'. The cards below stay for "
-                                     "the exceptions."):
-        for f in approvable:
-            if not _decide(f["id"], {"status": "approved"},
-                           "bulk: recommendation accepted, all checks passed",
-                           who="Stefan (bulk)"):
-                break
-        st.rerun()
-
-    for it, rec in recs:
-        with st.container(border=True):
-            kind = {"conflict": "Conflict", "same_meaning": "Same meaning?"}.get(it["kind"], "")
-            st.markdown(f"**{escape(labels.get(it['field'], it['field']))}** · "
-                        f"{escape(it.get('model') or 'all study models')}"
-                        + (f" · _{kind}_" if kind else ""))
-            st.markdown(f"**{ACTION_LABEL[rec['action']]}** — {escape(rec['because'])}")
-            st.caption("Why you see this: " + " ".join(it["why"]))
-            group = [f["id"] for f in it["facts"]]
-            for f in it["facts"]:
-                fact_card(f, degree, rec, group if it["kind"] == "conflict" else None)
+    now = decisionlog.latest([d for d in decisionlog.load_decisions(DECISIONS, slug)
+                              if d["step"] == "facts"])
+    acc = sum(f.get("status") in ("auto_accepted", "approved") for f in facts.values())
+    st.write(f"**{acc} accepted** · {sum(f.get('status') == 'rejected' for f in facts.values())} "
+             f"rejected or merged · gaps: "
+             f"{', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
+    rows = []
+    for subj, d in now.items():
+        f = facts.get(subj, {})
+        what = (f"{labels.get(f.get('field'), f.get('field'))} · {f.get('model') or 'all'}"
+                if f else labels.get(subj, subj))
+        rows.append({"fact": what, "decision": d["action"], "value": f.get("value", ""),
+                     "reason": d["reason"], "by": d["who"], "id": subj})
+    pick = st.selectbox("Show", ["all", "accept", "trim", "merge", "reject", "gap", "hold"],
+                        key="dec_filter")
+    shown = [r for r in rows if pick == "all" or r["decision"] == pick]
+    st.dataframe(pd.DataFrame(shown).drop(columns=["id"]) if shown else pd.DataFrame(),
+                 height=320, **WIDE)
+    with st.form("overrule"):
+        st.caption("Overrule a decision (logged with your reason; a re-run keeps it).")
+        options = [r["id"] for r in rows if r["id"] in facts]
+        fid = st.selectbox("Fact", options, format_func=lambda i: next(
+            (f"{r['fact']}: {r['value'][:60]} ({r['decision']})" for r in rows if r["id"] == i), i))
+        new = st.radio("New decision", ["accept", "reject"], horizontal=True)
+        reason = st.text_input("Why?")
+        if st.form_submit_button("Overrule") and fid:
+            try:
+                factsdb.update_fact(FACTS, SOURCES, fid,
+                                    {"status": "approved" if new == "accept" else "rejected"},
+                                    reason, FACT_LOG, who="user")
+                decisionlog.append_decision(
+                    DECISIONS, slug, step="facts", subject=fid, action=new,
+                    reason=reason or "overruled by the user", evidence={}, who="user",
+                    overrules=now[fid]["id"] if fid in now else None)
+                st.rerun()
+            except ValueError as e:
+                st.error(str(e))
     if doc.get("rejected"):
         st.markdown("**Rejected by the gates** (never used on a page)")
         rejected_panel(doc)
 
 
-def fact_card(f: dict, degree: str, rec: dict, conflict_group: list[str] | None) -> None:
-    mine = rec["per_fact"].get(f["id"], "")
-    tag = "← keep this one" if rec.get("pick") == f["id"] else FACT_REC.get(mine, "")
-    st.markdown(f"**{escape(f['value'])}**  ·  {tag}")
-    ctx = review.quote_context(f["quote"], f["source_id"], SOURCES)
-    if ctx:
-        before, q, after = (escape(x) for x in ctx)
-        st.markdown(f"<div style='font-size:13px;opacity:.85'>…{before}"
-                    f"<mark>{q}</mark>{after}…</div>", unsafe_allow_html=True)
-    checks = review.proof(f, SOURCES)
-    st.caption("Proof: " + " · ".join(("✅ " if c["passed"] else "❌ ") + c["check"]
-                                      for c in checks)
-               + "  \n" + escape("; ".join(c["detail"] for c in checks if not c["passed"])
-                                 or checks[0]["detail"]))
-    for w in review.value_warnings(f, degree, " ".join(ctx) if ctx else None):
-        st.warning(escape(w))
-    fid = f["id"]
-    if mine == "edit":
-        new_value = st.text_input("Corrected value", value=f["value"], key=f"val_{fid}")
-    c1, c2, c3 = st.columns([1, 1, 2])
-    note = c3.text_input("Note (optional)", key=f"note_{fid}", label_visibility="collapsed",
-                         placeholder="Note (optional)")
-    if conflict_group:
-        if c1.button("Keep this one", key=f"keep_{fid}"):
-            try:
-                factsdb.keep_one(FACTS, SOURCES, fid, conflict_group,
-                                 note or "kept in review queue", FACT_LOG)
-            except ValueError as e:
-                st.session_state["fact_error"] = f"{fid}: {e}"
-            st.rerun()
-    elif mine == "edit":
-        if c1.button("Save value", key=f"save_{fid}"):
-            _decide(fid, {"value": new_value, "status": "approved"}, note or "value corrected")
-            st.rerun()
-    elif c1.button("Approve", key=f"ok_{fid}"):
-        _decide(fid, {"status": "approved"}, note)
-        st.rerun()
-    if c2.button("Reject", key=f"no_{fid}"):
-        _decide(fid, {"status": "rejected"}, note)
-        st.rerun()
+def how_it_works_screen() -> None:
+    st.header("How it works")
+    st.caption("Blue = agent (model in brackets) · grey = code, checks and logged decisions · "
+               "orange = the user (exceptions and publishing only) · dashed = not built yet. "
+               "Dotted arrows are loops.")
+    st.graphviz_chart(workflow.pipeline_dot(workflow.load_steps(),
+                                            load_yaml("config/models.yaml")["agents"]),
+                      use_container_width=True)
 
 
 def rejected_panel(doc: dict) -> None:
@@ -324,7 +358,7 @@ KW_RUNS = ROOT / "data" / "keywords"
 
 
 def keyword_panel(prog: dict) -> None:
-    """Step 4: continuous keyword research. Suggestions from public sources; Stefan approves."""
+    """Step 4: continuous keyword research from public sources."""
     slug = prog["slug"]
     kws = (load_yaml("config/keywords.yaml").get("pages") or {}).get(slug) or []
     st.write("**Keyword brief:** " + (", ".join(kws) if kws else "empty"))
@@ -407,8 +441,8 @@ CHECKS = [
 
 def rules_screen() -> None:
     st.header("Rules & knowledge")
-    st.caption("Every change needs a reason and is logged (who, what, when, why). "
-               "Word-list changes take an example sentence that becomes a test.")
+    st.caption("Click Edit on any document to change it in place. Every save is logged "
+               "(who, when, what changed).")
     tabs = st.tabs(["Checks", "Style guide", "Glossary", "Word lists", "Keywords",
                     "Page blueprint", "SEO rules", "Design system", "Facts DB", "Patterns",
                     "Change log"])
@@ -444,68 +478,82 @@ def rules_screen() -> None:
             st.info("No changes yet.")
 
 
-def text_editor(key: str, markdown: bool = False) -> None:
+def text_editor(key: str, markdown: bool = False, view=None) -> None:
+    """The document as it is, with an Edit button that turns this same block into the
+    editor (Save / Cancel). Edits are plain text, so comments and extra fields survive."""
     path = ROOT / rulesdb.EDITABLE[key]
     current = path.read_text(encoding="utf-8")
-    if markdown:
-        with st.expander("Preview", expanded=True):
+    flag = f"editing_{key}"
+    if not st.session_state.get(flag):
+        top = st.columns([8, 1])
+        top[0].caption(rulesdb.EDITABLE[key])
+        if top[1].button("Edit", key=f"edit_{key}"):
+            st.session_state[flag] = True
+            st.rerun()
+        if view:
+            view(current)
+        elif markdown:
             st.markdown(current)
-    with st.form(f"edit_{key}"):
-        new = st.text_area(rulesdb.EDITABLE[key], current, height=350)
-        reason = st.text_input("Why this change?")
-        if st.form_submit_button("Save"):
-            try:
-                rulesdb.save_rule_file(ROOT, key, new, reason, RULE_LOG)
-                st.success("Saved and logged.")
-            except ValueError as e:
-                st.error(str(e))
+        else:
+            st.code(current, language="yaml")
+        return
+    new = st.text_area(rulesdb.EDITABLE[key], current, height=560, key=f"ta_{key}")
+    c1, c2, _ = st.columns([1, 1, 6])
+    if c1.button("Save", key=f"save_{key}", type="primary"):
+        try:
+            rulesdb.save_rule_file(ROOT, key, new, "", RULE_LOG)
+            st.session_state[flag] = False
+            st.rerun()
+        except ValueError as e:
+            if "nothing changed" in str(e):
+                st.session_state[flag] = False
+                st.rerun()
+            st.error(str(e))
+    if c2.button("Cancel", key=f"cancel_{key}"):
+        st.session_state[flag] = False
+        st.rerun()
+
+
+def _glossary_view(text: str) -> None:
+    g = yaml.safe_load(text) or {}
+    st.write("**Preferred terms**: the words we use. **Forbidden terms** fail a page.")
+    pref = [{k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+             for k, v in e.items()} for e in g.get("preferred") or [] if isinstance(e, dict)]
+    forb = [{k: (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+             for k, v in e.items()} for e in g.get("forbidden") or [] if isinstance(e, dict)]
+    st.dataframe(pd.DataFrame(pref), **WIDE)
+    st.dataframe(pd.DataFrame(forb), **WIDE)
 
 
 def glossary_editor() -> None:
-    g = load_glossary()
-    st.write("**Forbidden terms** fail a page. **Preferred terms** are the words we use.")
-    with st.form("glossary"):
-        forb = st.data_editor(pd.DataFrame(g["forbidden"] or [], columns=["term", "use_instead"]),
-                              num_rows="dynamic", width="stretch", key="forb")
-        pref = st.data_editor(pd.DataFrame(g["preferred"] or [], columns=["term", "explanation"]),
-                              num_rows="dynamic", width="stretch", key="pref")
-        reason = st.text_input("Why this change?")
-        if st.form_submit_button("Save glossary"):
-            def clean(df):
-                return [{k: v for k, v in r.items() if v}
-                        for r in df.fillna("").to_dict("records") if r.get("term")]
-            text = ("# Glossary (edited in the workbench).\n"
-                    + yaml.safe_dump({"preferred": clean(pref), "forbidden": clean(forb)},
-                                     allow_unicode=True, sort_keys=False))
-            try:
-                rulesdb.save_rule_file(ROOT, "glossary", text, reason, RULE_LOG)
-                st.success("Saved and logged.")
-            except ValueError as e:
-                st.error(str(e))
+    text_editor("glossary", view=_glossary_view)
 
 
 def word_lists_editor() -> None:
-    rules = load_rules()
-    name = st.selectbox("List", rulesdb.WORD_LISTS)
-    st.write(", ".join(f"`{w}`" for w in rules.get(name) or []))
-    with st.form("wordlist"):
-        c1, c2 = st.columns(2)
-        action = c1.radio("Change", ["add", "remove"], horizontal=True)
-        word = c2.text_input("Phrase")
-        example = st.text_input("Example sentence from a real page",
-                                help="Checked against the new rule now, then kept as a test.")
-        expect = st.radio("On that sentence the check should…", rulesdb.EXAMPLE_EXPECT,
-                          horizontal=True)
-        reason = st.text_input("Why this change?")
-        if st.form_submit_button("Save"):
-            try:
-                rulesdb.update_word_list(ROOT, RULE_LOG, EXAMPLES, name, action, word,
-                                         example, expect, reason)
-                st.success("Saved and logged; the example is now a test.")
-            except ValueError as e:
-                st.error(str(e))
-    with st.expander("Thresholds, abbreviations and raw file"):
-        text_editor("text_rules")
+    def view(text: str) -> None:
+        rules = yaml.safe_load(text) or {}
+        for name in rulesdb.WORD_LISTS:
+            st.write(f"**{name}**: " + (", ".join(f"`{w}`" for w in rules.get(name) or [])
+                                       or "empty"))
+        st.caption("Thresholds, abbreviations and the rest of the file show in the editor.")
+    text_editor("text_rules", view=view)
+    with st.expander("Add or remove one phrase with a test sentence"):
+        with st.form("wordlist"):
+            name = st.selectbox("List", rulesdb.WORD_LISTS)
+            c1, c2 = st.columns(2)
+            action = c1.radio("Change", ["add", "remove"], horizontal=True)
+            word = c2.text_input("Phrase")
+            example = st.text_input("Example sentence from a real page",
+                                    help="Checked against the new rule now, then kept as a test.")
+            expect = st.radio("On that sentence the check should…", rulesdb.EXAMPLE_EXPECT,
+                              horizontal=True)
+            if st.form_submit_button("Save"):
+                try:
+                    rulesdb.update_word_list(ROOT, RULE_LOG, EXAMPLES, name, action, word,
+                                             example, expect, "")
+                    st.success("Saved and logged; the example is now a test.")
+                except ValueError as e:
+                    st.error(str(e))
 
 
 def facts_editor() -> None:
@@ -582,12 +630,16 @@ def system_screen() -> None:
 
 
 SCREENS = {"Pages": pages_screen, "Page workspace": workspace_screen,
-           "Rules & knowledge": rules_screen, "System": system_screen}
+           "How it works": how_it_works_screen, "Rules & knowledge": rules_screen,
+           "System": system_screen}
 
 if "page" in st.query_params:          # a page link was clicked
     st.session_state["page"] = st.query_params["page"]
     st.session_state["screen"] = "Page workspace"
     del st.query_params["page"]
+if "step" in st.query_params:          # a progress-strip chip was clicked
+    st.session_state["open_step"] = st.query_params["step"]
+    del st.query_params["step"]
 if "goto" in st.session_state:
     st.session_state["screen"] = st.session_state.pop("goto")
 st.sidebar.title("IU Workbench")

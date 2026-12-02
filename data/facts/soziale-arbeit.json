@@ -4,18 +4,14 @@
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd",
       "field": "nc",
-      "value": "ohne NC",
-      "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+      "value": "Gute Neuigkeiten: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+      "quote": "Gute Neuigkeiten: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_1e44d2",
@@ -27,117 +23,91 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_9a9874",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0",
       "field": "admission_ohne_abitur",
-      "value": "Möglich: staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+      "value": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung",
       "quote": "Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_d27f51",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c",
       "field": "duration",
-      "value": "36, 48 oder 72 Monate",
+      "value": "36, 48 oder 72 Monate, je nach Zeitmodell",
       "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duration_Duales-Studium_a9d953",
       "field": "duration",
       "value": "in der Regel 7 Semester",
-      "quote": "dauert in der Regel 7 Semester. Falls Du mehr Zeit und Semester für Dein Studium benötigst, ist auch das absolut kein Problem.",
+      "quote": "dauert in der Regel 7 Semester.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_study_start_Fernstudium_c2eb07",
-      "field": "study_start",
-      "value": "Jederzeit starten, ab heute oder zum Wunschtermin",
-      "quote": "Jederzeit starten:",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit",
-      "model": "Fernstudium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1",
       "field": "degree",
-      "value": "Bachelor of Arts (B.A.)",
-      "quote": "Soziale Arbeit (B.A.)",
+      "value": "Bachelor of Arts (B.A.) Soziale Arbeit",
+      "quote": "die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81",
       "field": "study_models",
-      "value": "Fernstudium und Duales Studium",
+      "value": "Deinen Soziale Arbeit Bachelor kannst Du in verschiedenen Studienformen studieren.",
       "quote": "Deinen Soziale Arbeit Bachelor kannst Du in verschiedenen Studienformen studieren.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_specialisations_all_6874c8",
+      "field": "specialisations",
+      "value": "Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität",
+      "quote": "Sozialmanagement , Digital Skills , Leitungsfunktionen in sozialen Einrichtungen , Sozialwirtschaft und Sozialökonomie oder Soziale Ungleichheit und Diversität",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
       "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_state_recognition_all_afa079",
       "field": "state_recognition",
-      "value": "Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in nach erfolgreichem Anerkennungspraktikum",
-      "quote": "Zeitgleich mit Deinem akademischen Abschluss erhältst Du den Titel “",
+      "value": "solltest Du das Anerkennungspraktikum erfolgreich absolviert haben.",
+      "quote": "solltest Du das Anerkennungspraktikum erfolgreich absolviert haben.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d",
@@ -149,24 +119,31 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_degree_all_368b8e",
-      "field": "degree",
-      "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
-      "quote": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": null,
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_study_start_Fernstudium_c2eb07",
+      "field": "study_start",
+      "value": "Jederzeit starten, ab heute oder zum Wunschtermin",
+      "quote": "Ab heute oder zum Wunschtermin.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "rejected"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_practice_Duales-Studium_bd6fa6",
+      "field": "practice",
+      "value": "Praktische Erfahrung im Unternehmen",
+      "quote": "Sammle praktische Erfahrung im Unternehmen.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
@@ -178,26 +155,7 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
-      "field": "duration",
-      "value": "7 Semester",
-      "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": "Duales myStudium",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
@@ -209,10 +167,19 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+      "field": "duration",
+      "value": "7 Semester",
+      "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": "Duales myStudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
@@ -224,10 +191,19 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_degree_all_368b8e",
+      "field": "degree",
+      "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+      "quote": "Abschluss : B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5",
@@ -239,22 +215,18 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_27100b",
-      "field": "study_models",
-      "value": "Duales Studium und Duales myStudium",
-      "quote": "Im Dualen Studium oder im Dualen myStudium",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09",
+      "field": "practice",
+      "value": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+      "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": null,
-      "risk": "low",
+      "model": "Duales Studium",
+      "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -267,110 +239,91 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_f3391e",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_269736",
       "field": "accreditation",
-      "value": "Systemakkreditiert; Studiengang als duales Präsenzstudium (Duales Studium) bzw. duales Fernstudium (Duales myStudium) akkreditiert",
-      "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium.",
+      "value": "Duales Studium: duales Präsenzstudium akkreditiert; Duales myStudium: duales Fernstudium",
+      "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_cfb152",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+      "field": "study_models",
+      "value": "Duales Studium, Duales myStudium",
+      "quote": "Im Dualen Studium oder im Dualen myStudium",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254",
       "field": "price",
-      "value": "0€ (Praxispartner übernimmt die Studiengebühren)",
+      "value": "0€, Praxispartner übernimmt Studiengebühren",
       "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
       "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_1695c4",
-      "field": "funding",
-      "value": "Praxispartner übernimmt die Studiengebühren",
-      "quote": "denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182",
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_a33ff4",
+      "field": "learning_method",
+      "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus",
+      "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
       "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_ef8c31",
-      "field": "career_fields",
-      "value": "Kindheitspädagogik, Handlungsfeld Schule, Soziale Arbeit mit Erwachsenen",
-      "quote": "Im Bereich der Kindheitspädagogik",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-myStudium_c9eedb",
+      "field": "learning_method",
+      "value": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+      "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": null,
+      "model": "Duales myStudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_7af582",
-      "field": "career_fields",
-      "value": "Handlungsfeld Schule (u. a. Schulsozialarbeit, Schulbegleitung, Ganztagsbildung)",
-      "quote": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_c23af0",
-      "field": "career_fields",
-      "value": "Soziale Arbeit mit Erwachsenen",
-      "quote": "Im Bereich der Sozialen Arbeit mit Erwachsenen",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_degree_all_a0fe0d",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_degree_all_abcebe",
       "field": "degree",
-      "value": "B.A. (Bachelor of Arts), Soziale Arbeit",
+      "value": "B.A., 180 ECTS-Punkte",
       "quote": "B.A., 180 ECTS-Punkte",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
@@ -382,85 +335,7 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
-      "field": "duration",
-      "value": "36 Monate (Vollzeit)",
-      "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": "Fernstudium Vollzeit",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
-      "field": "duration",
-      "value": "48 Monate (Teilzeit I)",
-      "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": "Fernstudium Teilzeit I",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
-      "field": "duration",
-      "value": "72 Monate (Teilzeit II)",
-      "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": "Fernstudium Teilzeit II",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de",
-      "field": "trial_month",
-      "value": "1 Monat kostenlos testen",
-      "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": "Fernstudium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_a028ab",
-      "field": "study_start",
-      "value": "Ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
-      "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": "Fernstudium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd",
@@ -472,42 +347,7 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_5d0b10",
-      "field": "admission_abitur",
-      "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife berechtigt zum direkten Einstieg",
-      "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_5a32b6",
-      "field": "admission_ohne_abitur",
-      "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
-      "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_state_recognition_all_3a5db4",
@@ -519,52 +359,162 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_accreditation_all_4e6a5c",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_accreditation_all_21830e",
       "field": "accreditation",
-      "value": "Akkreditiert, AR-Siegel, ZFU: 169216",
+      "value": "AR-Siegel, ZFU: 169216",
       "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_all_7c5818",
-      "field": "study_models",
-      "value": "Vollzeit, Teilzeit I, Teilzeit II (Fernstudium)",
-      "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_b44e5b",
+      "field": "admission_abitur",
+      "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife",
+      "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "model": null,
-      "risk": "low",
+      "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
+      "status": "rejected"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_d9612a",
+      "field": "price",
+      "value": "351 € mtl.",
+      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_f7e9fd",
-      "field": "career_fields",
-      "value": "Kinder- und Jugendhilfe, Gemeinwesenarbeit, Erwachsene in besonderen Lebenslagen, Beratung, Bildungsarbeit, Integration",
-      "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_af7f8f",
+      "field": "price",
+      "value": "308 € mtl.",
+      "quote": "Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9b545e",
+      "field": "price",
+      "value": "235 € mtl.",
+      "quote": "Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3",
+      "field": "duration",
+      "value": "36 Monate",
+      "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65",
+      "field": "duration",
+      "value": "48 Monate",
+      "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797",
+      "field": "duration",
+      "value": "72 Monate",
+      "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de",
+      "field": "trial_month",
+      "value": "1 Monat kostenlos testen",
+      "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_6aa82a",
+      "field": "study_start",
+      "value": "Ab heute mit Comfort Start oder zum Wunschtermin",
+      "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "rejected"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_60b32b",
+      "field": "semester_abroad",
+      "value": "Optional möglich",
+      "quote": "Optional, ganz wie es in Dein Leben passt.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131",
+      "field": "practice",
+      "value": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+      "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_specialisations_all_21af74",
+      "field": "specialisations",
+      "value": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+      "quote": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -577,108 +527,90 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_funding_Fernstudium_341410",
-      "field": "funding",
-      "value": "Finanzierungs-Check zu BAföG, Studienkredit und mehr",
-      "quote": "BAföG, Studienkredit und mehr",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_354931",
+      "field": "career_fields",
+      "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen",
+      "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_contents_all_e002ce",
+      "field": "contents",
+      "value": "Sozialpädagogik, Beratung, Recht, Methoden Sozialer Arbeit, Fallarbeit",
+      "quote": "Sozialpädagogik, Beratung, Recht, gesellschaftlichen Rahmenbedingungen, Methoden Sozialer Arbeit und professioneller Fallarbeit",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e",
+      "field": "learning_method",
+      "value": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea",
+      "quote": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea",
       "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
-      "field": "admission_abitur",
-      "value": "Allgemeine Hochschulreife oder Fachhochschulreife: direkte Zulassung",
-      "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
-      "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
-      "risk": "high",
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_d5d00f",
+      "field": "study_models",
+      "value": "Vollzeit, Teilzeit I, Teilzeit II",
+      "quote": "Im Fernstudium kannst Du über Deine Studiendauer selbst entscheiden",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_all_90b629",
-      "field": "admission_ohne_abitur",
-      "value": "Möglich z. B. mit mindestens zweijähriger Berufsausbildung und mindestens drei Jahren Berufserfahrung, Meisterbrief oder Abschluss als staatlich geprüfte:r Techniker:in/Betriebswirt:in",
-      "quote": "abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
-      "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
       "field": "nc",
-      "value": "ohne NC",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "source_id": "src_iu-de_duales-studium_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_funding_all_1695c4",
+      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_all_4c5bb5",
+      "field": "admission_abitur",
+      "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source_id": "src_iu-de_duales-studium_faq",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_faq_funding_all_9ccf48",
       "field": "funding",
-      "value": "Praxispartner übernimmt die Studiengebühren",
+      "value": "Praxispartner übernimmt Studiengebühren",
       "quote": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.",
       "source_id": "src_iu-de_duales-studium_faq",
       "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_duales-studium_faq_study_start_Virtuelles-Duales-Studium_152d84",
-      "field": "study_start",
-      "value": "Oktober 2027",
-      "quote": "Das Virtuelle Duale Studium startet im Oktober 2027.",
-      "source_id": "src_iu-de_duales-studium_faq",
-      "model": "Virtuelles Duales Studium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_7b48d3",
-      "field": "exam_format",
-      "value": "Online-Prüfungen rund um die Uhr oder vor Ort am IU Campus bzw. in einem externen Prüfungszentrum",
-      "quote": "kannst Du Deine Prüfungen entweder flexibel rund um die Uhr online absolvieren oder vor Ort an einem IU Campus oder in einem externen Prüfungszentrum ablegen.",
-      "source_id": "src_iu-de_duales-studium_faq",
-      "model": "Duales myStudium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -691,11 +623,31 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_faq_study_start_Virtuelles-Duales-Studium_152d84",
+      "field": "study_start",
+      "value": "Oktober 2027",
+      "quote": "Das Virtuelle Duale Studium startet im Oktober 2027.",
+      "source_id": "src_iu-de_duales-studium_faq",
+      "model": "Virtuelles Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_a2dc24",
+      "field": "exam_format",
+      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+      "quote": "kannst Du Deine Prüfungen entweder",
+      "source_id": "src_iu-de_duales-studium_faq",
+      "model": "Duales myStudium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
@@ -707,26 +659,31 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_duales-studium_studienmodell_study_start_Virtuelles-Duales-Studium_81ba27",
-      "field": "study_start",
-      "value": "Oktober 2027 (für ausgewählte Studiengänge)",
-      "quote": "Start: Oktober 2027",
-      "source_id": "src_iu-de_duales-studium_studienmodell",
-      "model": "Virtuelles Duales Studium",
+      "id": "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_795543",
+      "field": "funding",
+      "value": "Praxispartner übernimmt die Studiengebühren komplett",
+      "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+      "source_id": "src_iu-de_duales-studium_finanzierung",
+      "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_studienmodell_funding_all_905c33",
+      "field": "funding",
+      "value": "Studiengebühren übernimmt der Praxispartner",
+      "quote": "denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+      "source_id": "src_iu-de_duales-studium_studienmodell",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_duales-studium_studienmodell_exam_format_all_63a993",
@@ -738,401 +695,259 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_e9c1b4",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_c593fb",
       "field": "admission_abitur",
-      "value": "Zulassung mit allgemeiner Hochschulreife (Abitur) oder fachgebundener Hochschulreife direkt zum dualen Bachelorstudium; zusätzlich IU Bewerbungsgespräch",
+      "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source_id": "src_iu-de_duales-studium_zulassung",
       "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_a29888",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_28ba3c",
       "field": "admission_ohne_abitur",
-      "value": "Abgeschlossene mind. zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung im erlernten Beruf, fachlich passend; zunächst Probestudium",
+      "value": "mindestens drei Jahre Berufserfahrung** im erlernten Beruf",
       "quote": "mindestens drei Jahre Berufserfahrung** im erlernten Beruf",
       "source_id": "src_iu-de_duales-studium_zulassung",
       "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_1dde30",
-      "field": "admission_ohne_abitur",
-      "value": "Auch mit Meister:innenprüfung möglich",
-      "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
-      "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": "Duales Studium",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_01e65d",
-      "field": "admission_ohne_abitur",
-      "value": "Auch mit Fortbildung als staatlich geprüfte:r Techniker:in oder Betriebswirt:in möglich",
-      "quote": "kannst Du an der IU starten.",
-      "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": "Duales Studium",
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
+      "id": "f_src_iu-de_duales-studium_zulassung_nc_all_e5d080",
       "field": "nc",
-      "value": "kein Numerus Clausus",
-      "quote": "Bei uns gibt es keinen Numerus Clausus",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+      "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
       "source_id": "src_iu-de_duales-studium_zulassung",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_66d137",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_eaa9e3",
       "field": "admission_abitur",
-      "value": "Mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung im Bachelorstudium",
+      "value": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "quote": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5417c0",
       "field": "admission_ohne_abitur",
-      "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung (Vollzeit)",
+      "value": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_ed475a",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_52c2a2",
       "field": "trial_month",
-      "value": "Einen Monat kostenlos testen; Gebühren fallen nur bei Entscheidung für das Studium an",
-      "quote": "Du hast die Möglichkeit, unser Angebot als Gasthörer:in einen Monat lang kostenlos zu testen*, ohne Dich vorher um Deine Unterlagen zu kümmern.",
+      "value": "Einen Monat kostenlos testen; Gebühren nur bei Entscheidung für IU",
+      "quote": "*Gebühren für Deinen Probemonat fallen nur dann an, wenn Du Dich für uns entscheidest.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
       "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_d7351f",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02",
       "field": "study_start",
-      "value": "Comfort Start: sofort oder zum Wunschtermin als Gasthörer:in; Classic Start: frühestens in 10 Tagen",
+      "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
       "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
       "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_f2223d",
-      "field": "admission_ohne_abitur",
-      "value": "Master: abgeschlossenes grundständiges Studium (z. B. Bachelor oder Diplom) erforderlich",
-      "quote": "Um Deinen Master bei uns zu starten, brauchst Du ein abgeschlossenes, grundständiges Studium – zum Beispiel einen Bachelor- oder Diplomabschluss.",
-      "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_1c8dd7",
       "field": "admission_ohne_abitur",
-      "value": "Mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung (Vollzeit); alternativ Meisterbrief oder Aufstiegsfortbildung",
+      "value": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "source_id": "src_iu-de_fernstudium_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_4f11dc",
-      "field": "study_start",
-      "value": "Jederzeit, keine festen Einschreibetermine; Comfort Start oder Classic Start",
-      "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
-      "source_id": "src_iu-de_fernstudium_faq",
-      "model": "Fernstudium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_fernstudium_faq_state_recognition_all_6bd4bc",
-      "field": "state_recognition",
-      "value": "Alle Studienprogramme staatlich anerkannt und akkreditiert",
-      "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
-      "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_fernstudium_faq_admission_abitur_all_10c3b6",
+      "id": "f_src_iu-de_fernstudium_faq_admission_abitur_all_96d79e",
       "field": "admission_abitur",
-      "value": "(Fach-)Abitur als Hochschulzugangsberechtigung",
+      "value": "z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde",
       "quote": "z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde",
       "source_id": "src_iu-de_fernstudium_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_cb0b0c",
-      "field": "trial_month",
-      "value": "Einen Monat kostenloser Probemonat; kostenloser Rücktritt innerhalb dieser Zeit möglich",
-      "quote": "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang in vollem Umfang aus – in dieser Zeit kannst Du kostenlos davon zurücktreten.",
-      "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
-      "model": "Fernstudium",
+      "id": "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4",
+      "field": "study_start",
+      "value": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
+      "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
+      "source_id": "src_iu-de_fernstudium_faq",
+      "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_faq_exam_format_all_f06d41",
+      "field": "exam_format",
+      "value": "Online-Klausuren oder Präsenzklausuren an Prüfungszentren",
+      "quote": "Du kannst alle Deine Prüfungen zu 100% online bei uns ablegen",
+      "source_id": "src_iu-de_fernstudium_faq",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_faq_state_recognition_all_3eeed5",
+      "field": "state_recognition",
+      "value": "Alle Studienprogramme staatlich anerkannt",
+      "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+      "source_id": "src_iu-de_fernstudium_faq",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_87efe9",
       "field": "study_start",
-      "value": "Starten, wann Du willst; Comfort Start oder Classic Start",
-      "quote": "Du kannst Dich zwischen den zwei Startoptionen Comfort Start und Classic Start entscheiden.",
+      "value": "Du kannst Dich zwischen den zwei Startoptionen",
+      "quote": "Du kannst Dich zwischen den zwei Startoptionen",
       "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
       "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_559fb2",
-      "field": "exam_format",
-      "value": "Klausuren 24/7 online oder klassisch vor Ort an einem Prüfungszentrum (über 45 Prüfungszentren)",
-      "quote": "Deshalb kannst Du im IU Fernstudium frei entscheiden, ob Du Deine Klausuren 24/7 online oder lieber klassisch vor Ort an einem unserer über 45 Prüfungszentren ablegst.",
-      "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_finanzielles_kosten_trial_month_all_63b0af",
+      "id": "f_src_iu-de_finanzielles_kosten_trial_month_Fernstudium_17921b",
       "field": "trial_month",
-      "value": "1 Monat kostenlos (ausgenommen Duales Studium)",
+      "value": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
       "quote": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
       "source_id": "src_iu-de_finanzielles_kosten",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_finanzielles_kosten_funding_Duales-Studium_d5cabc",
+      "id": "f_src_iu-de_finanzielles_kosten_funding_Duales-Studium_f95ea7",
       "field": "funding",
-      "value": "Finanzierung durch den Praxispartner",
-      "quote": "Ab 0€ - Finanzierung durch Deinen Praxispartner",
+      "value": "Finanzierung durch Praxispartner",
+      "quote": "Erfahre mehr zur Studienfinanzierung durch den Praxispartner",
       "source_id": "src_iu-de_finanzielles_kosten",
       "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_finanzielles_kosten_funding_all_ea6f5e",
+      "id": "f_src_iu-de_finanzielles_kosten_funding_all_f20448",
       "field": "funding",
-      "value": "Arbeitgeber unterstützen z. B. durch Kostenübernahme oder Freistellung",
-      "quote": "viele unterstützen IU-Studierende finanziell, z. B. durch Kostenübernahme oder Freistellung.",
+      "value": "Stipendien, BAföG, Studienkredite, Arbeitgeberfinanzierung",
+      "quote": "Ob Stipendium, BAföG, Studienkredit oder Unterstützung durch Deinen Arbeitgeber – es gibt viele Wege, Dein Studium zu finanzieren.",
       "source_id": "src_iu-de_finanzielles_kosten",
       "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "audit"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843",
       "field": "admission_abitur",
       "value": "Abitur oder Fachabitur als klassische Zugangsberechtigung",
-      "quote": "Neben der „klassischen“ Zugangsberechtigung zu einem Hochschulstudium in Form eines Abiturs oder Fachabiturs",
+      "quote": "Neben der „klassischen“ Zugangsberechtigung zu einem Hochschulstudium in Form eines Abiturs oder Fachabiturs haben auch viele Interessent*innen ohne Abitur",
       "source_id": "src_iu-de_hochschule_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e80967",
+      "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_9b4380",
       "field": "admission_ohne_abitur",
-      "value": "Zugang ohne Abitur aufgrund beruflicher Qualifikation im Bachelorprogramm möglich",
+      "value": "Möglich aufgrund beruflicher Qualifikation im Bachelorprogramm",
       "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen",
       "source_id": "src_iu-de_hochschule_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
-      "id": "f_src_iu-de_hochschule_faq_state_recognition_all_721d55",
+      "id": "f_src_iu-de_hochschule_faq_funding_Duales-Studium_c1a45a",
+      "field": "funding",
+      "value": "Praxispartner übernimmt in der Regel die Studiengebühren",
+      "quote": "Lediglich im dualen Studienmodell der IU werden diese Gebühren in der Regel vom Praxisunternehmen übernommen",
+      "source_id": "src_iu-de_hochschule_faq",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_hochschule_faq_state_recognition_all_63552c",
       "field": "state_recognition",
-      "value": "Staatlich anerkannt und akkreditiert",
+      "value": "Staatlich anerkannte Bachelor- oder Masterabschlüsse",
       "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
       "source_id": "src_iu-de_hochschule_faq",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_faq_funding_Duales-Studium_1695c4",
-      "field": "funding",
-      "value": "Praxispartner übernimmt die Studiengebühren",
-      "quote": "Für dein duales Studium an der IU übernimmt Dein Praxispartner Deine Studiengebühren.",
-      "source_id": "src_iu-de_hochschule_faq",
-      "model": "Duales Studium",
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_state_recognition_all_d8c6f6",
-      "field": "state_recognition",
-      "value": "Staatlich anerkannte Hochschule; Abschlüsse gleichwertig zu staatlichen Hochschulen",
-      "quote": "Die IU Internationale Hochschule ist eine private, staatlich anerkannte Hochschule . Das bedeutet, dass unsere Abschlüsse gleichwertig zu staatlichen Hochschulen und Universitäten sind.",
-      "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_state_recognition_all_3a5db4",
       "field": "state_recognition",
-      "value": "Staatlich anerkannt",
-      "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt",
+      "value": "staatlich anerkannt",
+      "quote": "Die IU Internationale Hochschule ist eine private, staatlich anerkannte Hochschule",
       "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Fernstudium_676557",
@@ -1144,10 +959,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Duales-Studium_5658cf",
@@ -1159,10 +971,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Virtuelles-Duales-Studium_571370",
@@ -1174,141 +983,67 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_exam_format_all_440557",
+      "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_exam_format_all_1776e6",
       "field": "exam_format",
-      "value": "100% online, flexibel; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
+      "value": "100% online, alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
       "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
       "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung",
       "model": null,
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_4fc3fd",
       "field": "nc",
-      "value": "ohne NC",
+      "value": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
       "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
       "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_admission_abitur_all_49373d",
-      "field": "admission_abitur",
-      "value": "Mit Abitur kann man an der IU jederzeit loslegen",
-      "quote": "Abiturient:in kannst Du an der IU jederzeit loslegen",
-      "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_admission_ohne_abitur_all_1d9e02",
-      "field": "admission_ohne_abitur",
-      "value": "Studium ohne Abitur mit beruflicher Qualifikation und den richtigen Voraussetzungen möglich",
-      "quote": "Dank Deiner beruflichen Qualifikation kannst Du mit den richtigen Voraussetzungen sogar ohne Abitur durchstarten",
-      "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_exam_format_all_d5d9d3",
-      "field": "exam_format",
-      "value": "Klausuren 24/7 online oder vor Ort",
-      "quote": "Deine Klausuren schreibst Du erst dann, wenn Du Dich bereit fühlst - 24/7 online oder vor Ort.",
-      "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
-    },
-    {
-      "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_funding_all_609329",
-      "field": "funding",
-      "value": "First Gen-Förderung von 3.000 Euro, angerechnet auf die monatliche Studiengebühr",
-      "quote": "unterstützen wir Dich mit einer Förderung von 3.000 Euro, die auf Deine monatliche Studiengebühr angerechnet wird.",
-      "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [],
-      "status": "auto_accepted"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_45a23e",
       "field": "admission_ohne_abitur",
-      "value": "Aufstiegsfortbildung (mindestens DQR 6) gilt als Hochschulzugangsberechtigung",
-      "quote": "Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast, wie z. B. Betriebswirt:in, Techniker:in, staatlich anerkannte:r Erzieher:in oder Fachwirt:in, kannst Du ebenfalls ohne Abitur studieren.",
+      "value": "Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast, wie z. B. Betriebswirt:in,",
+      "quote": "Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast, wie z. B. Betriebswirt:in,",
       "source_id": "src_iu-de_zulassung_studieren-ohne-abitur",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
-    },
-    {
-      "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_489812",
-      "field": "admission_ohne_abitur",
-      "value": "Meistertitel (Handwerksmeister) ersetzt die Hochschulreife",
-      "quote": "Wenn Du Deine Prüfung zum Handwerksmeister mit Erfolg abgeschlossen hast, ersetzt das eine klassische Hochschulreife.",
-      "source_id": "src_iu-de_zulassung_studieren-ohne-abitur",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
       "field": "admission_ohne_abitur",
-      "value": "Begabtenprüfung: mind. 25 Jahre, abgeschlossene Berufsausbildung, mind. fünf Jahre Berufspraxis",
+      "value": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
       "quote": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
       "source_id": "src_iu-de_zulassung_studieren-ohne-abitur",
       "model": null,
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "auto_accepted"
+    },
+    {
+      "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_d5caea",
+      "field": "admission_ohne_abitur",
+      "value": "Meistertitel ersetzt Hochschulreife",
+      "quote": "Wenn Du Deine Prüfung zum Handwerksmeister mit Erfolg abgeschlossen hast, ersetzt das eine klassische Hochschulreife.",
+      "source_id": "src_iu-de_zulassung_studieren-ohne-abitur",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted"
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f",
@@ -1320,11 +1055,7 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_state_recognition_all_df6655",
@@ -1336,23 +1067,18 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning",
-        "high_risk"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     },
     {
-      "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_funding_Duales-Studium_45c311",
+      "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_funding_Duales-Studium_0f0475",
       "field": "funding",
-      "value": "Studiengebühren werden im Dualen Studium vom Praxispartner übernommen",
+      "value": "Studiengebühren werden vom Praxispartner übernommen",
       "quote": "Studiengebühren: werden vom Praxispartner übernommen",
       "source_id": "src_iu-de_zulassung_studieren-ohne-abitur",
       "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -1365,10 +1091,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
-      "review_reasons": [
-        "same_meaning"
-      ],
-      "status": "needs_review"
+      "status": "rejected"
     }
   ],
   "conflicts": [],
@@ -1379,14 +1102,15 @@
       "values": [
         "kein nc",
         "kein numerus clausus",
-        "ohne nc"
+        "ohne nc",
+        "ohne nc (keinen numerus clausus)"
       ],
       "fact_ids": [
         "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd",
         "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
         "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
-        "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
+        "f_src_iu-de_duales-studium_zulassung_nc_all_e5d080",
         "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_4fc3fd",
         "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
       ]
@@ -1395,24 +1119,22 @@
       "field": "admission_abitur",
       "model": "Duales Studium",
       "values": [
-        "(fach-)abitur als hochschulzugangsberechtigung",
+        "(fach-)abitur, aufstiegsfortbildung, ausbildungsurkunde, bachelor- oder diplomurkunde als hochschulzugangsberechtigung",
         "abitur oder fachabitur",
         "abitur oder fachabitur als klassische zugangsberechtigung",
-        "allgemeine hochschulreife oder fachhochschulreife: direkte zulassung",
-        "allgemeine/fachgebundene hochschulreife oder fachhochschulreife berechtigt zum direkten einstieg",
-        "mit abitur kann man an der iu jederzeit loslegen",
-        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung im bachelorstudium",
-        "zulassung mit allgemeiner hochschulreife (abitur) oder fachgebundener hochschulreife direkt zum dualen bachelorstudium; zusätzlich iu bewerbungsgespräch"
+        "allgemeine oder fachgebundene hochschulreife (abitur) berechtigt zur direkten zulassung zum dualen bachelorstudium",
+        "allgemeine/fachgebundene hochschulreife oder fachhochschulreife",
+        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung einstieg in den bachelor",
+        "zulassung direkt mit abitur oder fachabitur"
       ],
       "fact_ids": [
-        "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_e9c1b4",
+        "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_c593fb",
         "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_1e44d2",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_5d0b10",
-        "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_66d137",
-        "f_src_iu-de_fernstudium_faq_admission_abitur_all_10c3b6",
-        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843",
-        "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_admission_abitur_all_49373d"
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_b44e5b",
+        "f_src_iu-de_duales-studium_faq_admission_abitur_all_4c5bb5",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_eaa9e3",
+        "f_src_iu-de_fernstudium_faq_admission_abitur_all_96d79e",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
       ]
     },
     {
@@ -1428,77 +1150,28 @@
       ]
     },
     {
-      "field": "study_start",
-      "model": "Duales Studium",
-      "values": [
-        "2x im jahr: 1. april, 1. oktober",
-        "jedes semester: 1. april und 1. oktober"
-      ],
-      "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5",
-        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Duales-Studium_5658cf"
-      ]
-    },
-    {
-      "field": "study_start",
-      "model": "Fernstudium",
-      "values": [
-        "ab heute mit comfort start oder jederzeit zum wunschtermin",
-        "comfort start: sofort oder zum wunschtermin als gasthörer:in; classic start: frühestens in 10 tagen",
-        "jederzeit möglich nach erstmaligen studienstart",
-        "jederzeit starten, ab heute oder zum wunschtermin",
-        "jederzeit, keine festen einschreibetermine; comfort start oder classic start",
-        "online, jederzeit starten",
-        "starten, wann du willst; comfort start oder classic start"
-      ],
-      "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_study_start_Fernstudium_c2eb07",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_a028ab",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_d7351f",
-        "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_4f11dc",
-        "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_87efe9",
-        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Fernstudium_676557",
-        "f_src_iu-de_zulassung_studieren-ohne-abitur_study_start_Fernstudium_ab4dcb"
-      ]
-    },
-    {
-      "field": "study_start",
-      "model": "Virtuelles Duales Studium",
-      "values": [
-        "ab 1. oktober 2027 (für ausgewählte studiengänge)",
-        "oktober 2027",
-        "oktober 2027 (für ausgewählte studiengänge)"
-      ],
-      "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_study_start_Virtuelles-Duales-Studium_152d84",
-        "f_src_iu-de_duales-studium_studienmodell_study_start_Virtuelles-Duales-Studium_81ba27",
-        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Virtuelles-Duales-Studium_571370"
-      ]
-    },
-    {
       "field": "degree",
       "model": null,
       "values": [
-        "b.a. (bachelor of arts), soziale arbeit",
+        "b.a. (staatlich anerkannte:r sozialarbeiter:in bzw. sozialpädagog:in)",
         "b.a.; staatlich anerkannte:r sozialarbeiter:in bzw. sozialpädagoge:in",
-        "bachelor of arts (b.a.)"
+        "bachelor of arts (b.a.) soziale arbeit"
       ],
       "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_degree_all_368b8e",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_degree_all_a0fe0d"
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_degree_all_abcebe"
       ]
     },
     {
       "field": "state_recognition",
       "model": null,
       "values": [
-        "alle studienprogramme staatlich anerkannt und akkreditiert",
+        "alle studienprogramme staatlich anerkannt",
         "iu ist staatlich anerkannt",
         "staatlich anerkannt",
-        "staatlich anerkannt und akkreditiert",
         "staatlich anerkannte abschlüsse",
-        "staatlich anerkannte hochschule; abschlüsse gleichwertig zu staatlichen hochschulen",
+        "staatlich anerkannte bachelor- oder masterabschlüsse",
         "staatlich anerkannte:r sozialarbeiter:in bzw. sozialpädagog:in nach erfolgreichem anerkennungspraktikum"
       ],
       "fact_ids": [
@@ -1506,39 +1179,98 @@
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_state_recognition_all_aa82d4",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_state_recognition_all_3a5db4",
         "f_src_iu-de_duales-studium_faq_state_recognition_all_aa82d4",
-        "f_src_iu-de_fernstudium_faq_state_recognition_all_6bd4bc",
-        "f_src_iu-de_hochschule_faq_state_recognition_all_721d55",
-        "f_src_iu-de_hochschule_qualitaet_akkreditierung_state_recognition_all_d8c6f6",
+        "f_src_iu-de_fernstudium_faq_state_recognition_all_3eeed5",
+        "f_src_iu-de_hochschule_faq_state_recognition_all_63552c",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_state_recognition_all_3a5db4",
         "f_src_iu-de_zulassung_studieren-ohne-abitur_state_recognition_all_df6655"
+      ]
+    },
+    {
+      "field": "study_start",
+      "model": "Duales Studium",
+      "values": [
+        "2x im jahr: 1. april, 1. oktober",
+        "jederzeit, keine festen einschreibetermine (comfort start oder classic start)",
+        "jedes semester: 1. april und 1. oktober"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5",
+        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Duales-Studium_5658cf",
+        "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4"
+      ]
+    },
+    {
+      "field": "study_start",
+      "model": "Fernstudium",
+      "values": [
+        "ab heute mit comfort start oder zum wunschtermin",
+        "comfort start: sofort/zum wunschtermin als gasthörer:in; classic start: frühestens in 10 tagen",
+        "jederzeit möglich nach erstmaligen studienstart",
+        "jederzeit starten, ab heute oder zum wunschtermin",
+        "jederzeit, keine festen einschreibetermine (comfort start oder classic start)",
+        "online, jederzeit starten",
+        "starten, wann du willst; comfort start oder classic start"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_study_start_Fernstudium_c2eb07",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_6aa82a",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_87efe9",
+        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Fernstudium_676557",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_study_start_Fernstudium_ab4dcb",
+        "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4"
+      ]
+    },
+    {
+      "field": "study_start",
+      "model": "Virtuelles Duales Studium",
+      "values": [
+        "ab 1. oktober 2027 (für ausgewählte studiengänge)",
+        "jederzeit, keine festen einschreibetermine (comfort start oder classic start)",
+        "oktober 2027"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_study_start_Virtuelles-Duales-Studium_152d84",
+        "f_src_iu-de_hochschule_qualitaet_akkreditierung_study_start_Virtuelles-Duales-Studium_571370",
+        "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4"
+      ]
+    },
+    {
+      "field": "practice",
+      "model": "Duales Studium",
+      "values": [
+        "20 h/woche beim praxispartner",
+        "praktische erfahrung im unternehmen"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_practice_Duales-Studium_bd6fa6",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09"
       ]
     },
     {
       "field": "accreditation",
       "model": null,
       "values": [
-        "akkreditiert, ar-siegel, zfu: 169216",
-        "systemakkreditiert; studiengang als duales präsenzstudium (duales studium) bzw. duales fernstudium (duales mystudium) akkreditiert"
+        "ar-siegel, zfu: 169216",
+        "duales studium: duales präsenzstudium akkreditiert; duales mystudium: duales fernstudium"
       ],
       "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_f3391e",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_accreditation_all_4e6a5c"
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_269736",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_accreditation_all_21830e"
       ]
     },
     {
       "field": "trial_month",
       "model": "Fernstudium",
       "values": [
-        "1 monat kostenlos (ausgenommen duales studium)",
         "1 monat kostenlos testen",
-        "einen monat kostenlos testen; gebühren fallen nur bei entscheidung für das studium an",
-        "einen monat kostenloser probemonat; kostenloser rücktritt innerhalb dieser zeit möglich"
+        "1 monat kostenlos testen (ausgenommen duales studium)",
+        "einen monat kostenlos testen; gebühren nur bei entscheidung für iu"
       ],
       "fact_ids": [
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_ed475a",
-        "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_cb0b0c",
-        "f_src_iu-de_finanzielles_kosten_trial_month_all_63b0af"
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_52c2a2",
+        "f_src_iu-de_finanzielles_kosten_trial_month_Fernstudium_17921b"
       ]
     }
   ],
@@ -1548,49 +1280,43 @@
       "label": "Weiterführender Abschluss",
       "question": "career",
       "reason": "not found in sources"
+    },
+    {
+      "field": "modules_per_semester",
+      "label": "Module je Semester",
+      "question": "content",
+      "reason": "not found in sources"
     }
   ],
   "rejected": [
     {
       "raw": {
-        "field": "price",
-        "value": "351 €/Monat (Vollzeit, 36 Monate)",
-        "quote": "Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
-        "model": "Fernstudium Vollzeit",
+        "field": "admission_ohne_abitur",
+        "value": "Meisterbrief, Aufstiegsfortbildung oder 2-jährige Berufsausbildung plus mind. 3 Jahre Berufserfahrung",
+        "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+        "model": null,
         "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
       },
       "problems": [
-        "number(s) in value not in quote: 36"
+        "number(s) in value not in quote: 2"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Möglich mit Berufsausbildung + 3 Jahre Berufserfahrung, Meisterbrief oder Techniker/Betriebswirt",
+        "quote": "abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
+        "model": null,
+        "source_id": "src_iu-de_duales-studium_faq"
+      },
+      "problems": [
+        "number(s) in value not in quote: 3"
       ]
     },
     {
       "raw": {
         "field": "price",
-        "value": "308 €/Monat (Teilzeit I, 48 Monate)",
-        "quote": "Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
-        "model": "Fernstudium Teilzeit I",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
-      },
-      "problems": [
-        "number(s) in value not in quote: 48"
-      ]
-    },
-    {
-      "raw": {
-        "field": "price",
-        "value": "235 €/Monat (Teilzeit II, 72 Monate)",
-        "quote": "Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
-        "model": "Fernstudium Teilzeit II",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
-      },
-      "problems": [
-        "number(s) in value not in quote: 72"
-      ]
-    },
-    {
-      "raw": {
-        "field": "price",
-        "value": "0 € (Praxispartner übernimmt die Studiengebühren)",
+        "value": "0 € (Praxispartner übernimmt Studiengebühren)",
         "quote": "An der IU zahlst Du 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
         "model": null,
         "source_id": "src_iu-de_duales-studium_faq"
@@ -1601,63 +1327,15 @@
     },
     {
       "raw": {
-        "field": "price",
-        "value": "komplett kostenfrei",
-        "quote": "Das Virtuelle Duale Studium ist für Dich komplett kostenfrei, da Dein Praxispartner die Kosten für Deine Studiengebühren übernimmt.",
-        "model": "Virtuelles Duales Studium",
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "scope: 'price' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "price",
-        "value": "0 €",
-        "quote": "An der IU zahlst Du 0€ für ein duales Studium, da Dein Praxispartner Deine Studiengebühren übernimmt – auch am virtuellen Campus.",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "scope: 'price' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
         "field": "duration",
         "value": "7 Semester (3,5 Jahre); Architektur 8 Semester",
-        "quote": "Je nach Studiengang dauert das Bachelorstudium an der IU in der Regel 7 Semester (3,5 Jahre).*",
+        "quote": "Je nach Studiengang dauert das Bachelorstudium an der IU in der Regel",
         "model": null,
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "number(s) in value not in quote: 8",
+        "number(s) in value not in quote: 3,5, 7, 8",
         "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "FIBAA systemakkreditiert; Studiengänge einzeln akkreditiert",
-        "quote": "Die IU ist staatlich anerkannt und von der FIBAA systemakkreditiert.",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "degree",
-        "value": "Bachelor of Arts (B.A.), Bachelor of Science (B.Sc.) oder Bachelor of Engineering (B.Eng.)",
-        "quote": "Je nach Studiengang schließt Du Dein Studium mit einem akkreditierten Bachelor of Arts (B.A.), Bachelor of Science (B.Sc.) oder Bachelor of Engineering (B.Eng.) ab.",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
@@ -1674,14 +1352,26 @@
     },
     {
       "raw": {
-        "field": "next_degree",
-        "value": "Masterabschluss an der IU möglich",
-        "quote": "Ja, die IU bietet Dir eine Reihe von Möglichkeiten, einen Masterabschluss anzuschließen:",
+        "field": "degree",
+        "value": "Bachelor of Arts, Bachelor of Science oder Bachelor of Engineering",
+        "quote": "Je nach Studiengang schließt Du Dein Studium mit einem akkreditierten",
         "model": null,
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "scope: 'next_degree' is a programme fact; IU-wide pages may not back it"
+        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "FIBAA systemakkreditiert; Studiengänge einzeln akkreditiert",
+        "quote": "Die IU ist staatlich anerkannt und von der FIBAA systemakkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_duales-studium_faq"
+      },
+      "problems": [
+        "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
@@ -1698,146 +1388,51 @@
     },
     {
       "raw": {
-        "field": "funding",
-        "value": "Praxispartner übernimmt Studiengebühren komplett (Privates Studium für 0€)",
-        "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+        "field": "practice",
+        "value": "20 Stunden pro Woche beim Praxispartner",
+        "quote": "Deine Praxis läuft in allen Modellen gleich: Du arbeitest",
+        "model": null,
+        "source_id": "src_iu-de_duales-studium_faq"
+      },
+      "problems": [
+        "number(s) in value not in quote: 20",
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "modules_per_semester",
+        "value": "30 ECTS pro Semester, ca. 6 Prüfungsleistungen",
+        "quote": "werden pro Semester 30 ECTS-Punkte erwartet – das entspricht in der Regel 6 Prüfungsleistungen.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_faq"
+      },
+      "problems": [
+        "scope: 'modules_per_semester' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Theorie selbstständig, optionale Live-Begleitveranstaltungen",
+        "quote": "Du erarbeitest Dir die Theorie selbstständig. Optionale Live-Begleitveranstaltungen vertiefen Dein Wissen.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_faq"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "0€ (Praxispartner zahlt Studiengebühren)",
+        "quote": "Privates Studium für 0€ Dein Praxispartner zahlt Deine Studiengebühren.",
         "model": "Duales Studium",
         "source_id": "src_iu-de_duales-studium_finanzierung"
       },
       "problems": [
-        "number(s) in value not in quote: 0"
-      ]
-    },
-    {
-      "raw": {
-        "field": "funding",
-        "value": "Studiengebühren übernimmt der Praxispartner (0€ für Studierende)",
-        "quote": "denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "number(s) in value not in quote: 0"
-      ]
-    },
-    {
-      "raw": {
-        "field": "degree",
-        "value": "Bachelor of Arts",
-        "quote": "Bachelor of Arts",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "degree",
-        "value": "Bachelor of Science",
-        "quote": "Bachelor of Science",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "degree",
-        "value": "Bachelor of Engineering",
-        "quote": "Bachelor of Engineering",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "180 ECTS",
-        "quote": "ECTS-Punkte 180 180 210",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "180 ECTS",
-        "quote": "ECTS-Punkte 180 180 210",
-        "model": "Virtuelles Duales Studium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "210 ECTS",
-        "quote": "ECTS-Punkte 180 180 210",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester",
-        "quote": "Studiendauer 7 Semester* 7 Semester 7 Semester",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester",
-        "quote": "Studiendauer 7 Semester* 7 Semester 7 Semester",
-        "model": "Virtuelles Duales Studium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester",
-        "quote": "Studiendauer 7 Semester* 7 Semester 7 Semester",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "Duales Präsenzstudium (Duales Studium); Duales Fernstudium (Virtuelles Duales Studium und Duales myStudium)",
-        "quote": "Studiengänge im Studienmodell akkreditiert als Duales Präsenzstudium Duales Fernstudium Duales Fernstudium",
-        "model": null,
-        "source_id": "src_iu-de_duales-studium_studienmodell"
-      },
-      "problems": [
-        "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
+        "scope: 'price' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
@@ -1850,6 +1445,157 @@
       },
       "problems": [
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "0 € Studiengebühren (übernimmt Praxispartner)",
+        "quote": "Du studierst für 0€ – denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+        "model": null,
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'price' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "210 ECTS",
+        "quote": "ECTS-Punkte",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "quote too short (min 2 words, 8 characters): 'ECTS-Punkte'",
+        "number(s) in value not in quote: 210",
+        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester",
+        "quote": "7 Semester*",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester",
+        "quote": "Studiendauer",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "quote too short (min 2 words, 8 characters): 'Studiendauer'",
+        "number(s) in value not in quote: 7",
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester",
+        "quote": "Studiendauer",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "quote too short (min 2 words, 8 characters): 'Studiendauer'",
+        "number(s) in value not in quote: 7",
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 h/Woche beim Praxispartner-Unternehmen; geteilte Woche 2 Tage Theorie, 3 Tage Praxis",
+        "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen*",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "number(s) in value not in quote: 2, 3",
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 h/Woche beim Praxispartner-Unternehmen",
+        "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 h/Woche beim Praxispartner-Unternehmen",
+        "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "degree",
+        "value": "Bachelor of Arts, Bachelor of Science, Bachelor of Engineering",
+        "quote": "Bachelor of Engineering",
+        "model": null,
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Lehrveranstaltungen am Campus, feste Termine",
+        "quote": "Lehrveranstaltungen am Campus, feste Termine",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Lehrveranstaltungen live virtuell, feste Termine",
+        "quote": "Lehrveranstaltungen live virtuell, feste Termine",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Selbstständige Aneignung der Theorie mit Lern-KI und optionalen Online-Live-Formaten",
+        "quote": "Selbstständige Aneignung der Theorie mit Lern-KI und optionalen Online-Live-Formaten zur Wissensvertiefung",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_duales-studium_studienmodell"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
@@ -1880,7 +1626,7 @@
       "raw": {
         "field": "duration",
         "value": "48 oder 72 Monate (Bachelor, verlängerte Studienzeiten)",
-        "quote": "Wenn Du zu Beginn schon weißt, dass Du mehr Zeit brauchst, hast Du im Vorfeld die Möglichkeit, zwischen den verlängerten Studienzeiten von 48 oder 72 Monaten zu wählen.",
+        "quote": "hast Du im Vorfeld die Möglichkeit, zwischen den verlängerten Studienzeiten von 48 oder 72 Monaten zu wählen.",
         "model": null,
         "source_id": "src_iu-de_fernstudium_faq"
       },
@@ -1890,8 +1636,21 @@
     },
     {
       "raw": {
+        "field": "duration",
+        "value": "24 Monate (Master Regelstudienzeit); Teilzeit 36 bzw. 48 Monate",
+        "quote": "Auch hier bieten wir Teilzeitvarianten an, die 36 bzw. 48 Monate laufen.",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_faq"
+      },
+      "problems": [
+        "number(s) in value not in quote: 24",
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
         "field": "accreditation",
-        "value": "Akkreditiert",
+        "value": "Alle Studienprogramme akkreditiert",
         "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
         "model": null,
         "source_id": "src_iu-de_fernstudium_faq"
@@ -1902,22 +1661,10 @@
     },
     {
       "raw": {
-        "field": "exam_format",
-        "value": "Online-Klausuren oder Präsenzklausuren an über 45 Prüfungszentren",
-        "quote": "Du kannst alle Deine Prüfungen zu 100% online bei uns ablegen – genau dann, wenn Du Dich optimal vorbereitet fühlst.",
-        "model": null,
-        "source_id": "src_iu-de_fernstudium_faq"
-      },
-      "problems": [
-        "number(s) in value not in quote: 45"
-      ]
-    },
-    {
-      "raw": {
         "field": "study_models",
-        "value": "Drei Zeitmodelle: Vollzeit, Teilzeit I, Teilzeit II",
+        "value": "Vollzeit, Teilzeit I, Teilzeit II",
         "quote": "Daher kannst Du zwischen drei Zeitmodellen wechseln und Dir Deine Lerninhalte so individuell einteilen.",
-        "model": "Fernstudium",
+        "model": null,
         "source_id": "src_iu-de_fernstudium_faq"
       },
       "problems": [
@@ -1926,8 +1673,92 @@
     },
     {
       "raw": {
+        "field": "learning_method",
+        "value": "Online-Lernplattform myCampus mit Skripten, Lernvideos und optionalen virtuellen Live-Formaten",
+        "quote": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_faq"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "60 ECTS-Punkte pro Studienjahr",
+        "quote": "Für ein Studienjahr erhältst Du 60 ECTS-Punkte.",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_faq"
+      },
+      "problems": [
+        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "Pflichtpraktikum bei einigen Studiengängen, z.B. Bachelor Psychologie",
+        "quote": "mit Ausnahme des Pflichtpraktikums bei einigen Studiengängen wie z.B. dem Bachelor in Psychologie",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_faq"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "next_degree",
+        "value": "Nach dem Bachelor kann ein Masterprogramm folgen",
+        "quote": "Als Folgestudium kannst Du ein Masterprogramm beginnen.",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_faq"
+      },
+      "problems": [
+        "scope: 'next_degree' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "trial_month",
+        "value": "1 Monat kostenloser Probemonat, Rücktritt kostenlos möglich",
+        "quote": "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_fernstudium_finanzielles_probemonat"
+      },
+      "problems": [
+        "number(s) in value not in quote: 1"
+      ]
+    },
+    {
+      "raw": {
+        "field": "exam_format",
+        "value": "Online-Klausuren (24/7) oder Präsenzklausuren vor Ort in Prüfungszentren",
+        "quote": "kannst Du im IU Fernstudium frei entscheiden, ob Du Deine Klausuren",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen"
+      },
+      "problems": [
+        "number(s) in value not in quote: 24, 7"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Online-Campus myCampus mit digitalen Skripten, Lernvideos, Live Sessions, KI-Assistent Syntea",
+        "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
         "field": "price",
-        "value": "399 €/mtl. (Gesamtkosten: 15.063 €) – Bachelor",
+        "value": "399 €/mtl. (Gesamtkosten: 15.063 €) Bachelor",
         "quote": "Vollzeit: 399 €/mtl. (Gesamtkosten: 15.063 €)",
         "model": "Fernstudium Vollzeit",
         "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
@@ -1939,7 +1770,7 @@
     {
       "raw": {
         "field": "price",
-        "value": "344 €/mtl. (Gesamtkosten: 17.211 €) – Bachelor",
+        "value": "344 €/mtl. (Gesamtkosten: 17.211 €) Bachelor",
         "quote": "Teilzeit I: 344 €/mtl. (Gesamtkosten: 17.211 €)",
         "model": "Fernstudium Teilzeit I",
         "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
@@ -1951,7 +1782,7 @@
     {
       "raw": {
         "field": "price",
-        "value": "259 €/mtl. (Gesamtkosten: 19.347 €) – Bachelor",
+        "value": "259 €/mtl. (Gesamtkosten: 19.347 €) Bachelor",
         "quote": "Teilzeit II: 259 €/mtl. (Gesamtkosten: 19.347 €)",
         "model": "Fernstudium Teilzeit II",
         "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
@@ -2001,7 +1832,7 @@
         "field": "trial_month",
         "value": "1 Monat kostenlos testen",
         "quote": "Du kannst Dein Fernstudium einen Monat lang unverbindlich ausprobieren",
-        "model": null,
+        "model": "Fernstudium",
         "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
       },
       "problems": [
@@ -2022,9 +1853,33 @@
     },
     {
       "raw": {
+        "field": "learning_method",
+        "value": "Online-Tutorien, Online-Campus & Lern-App, interaktive Lehrveranstaltungen via Videochat",
+        "quote": "Nutzung Online-Campus & Lern-App",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "exam_format",
+        "value": "Online-Klausuren",
+        "quote": "Online-Klausuren",
+        "model": null,
+        "source_id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
+      },
+      "problems": [
+        "quote too short (min 2 words, 8 characters): 'Online-Klausuren'"
+      ]
+    },
+    {
+      "raw": {
         "field": "price",
         "value": "Ab 259€/Monat (je nach Zeitmodell und Programm)",
-        "quote": "Ab 259€/Monat (je nach Zeitmodell und Programm)",
+        "quote": "Ab 259€/Monat",
         "model": "Fernstudium",
         "source_id": "src_iu-de_finanzielles_kosten"
       },
@@ -2035,20 +1890,21 @@
     {
       "raw": {
         "field": "price",
-        "value": "Ab 0€ (Finanzierung durch Praxispartner)",
-        "quote": "Ab 0€ - Finanzierung durch Deinen Praxispartner",
+        "value": "Ab 0€ - Finanzierung durch Praxispartner",
+        "quote": "Ab 0€",
         "model": "Duales Studium",
         "source_id": "src_iu-de_finanzielles_kosten"
       },
       "problems": [
+        "quote too short (min 2 words, 8 characters): 'Ab 0€'",
         "scope: 'price' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
       "raw": {
         "field": "study_models",
-        "value": "Fernstudium, Duales Studium",
-        "quote": "Je nachdem, ob Du Dich für ein Fernstudium oder Duales Studium entscheidest",
+        "value": "Fernstudium und Duales Studium",
+        "quote": "Je nachdem, ob Du Dich für ein Fernstudium oder Duales Studium entscheidest – die Kosten unterscheiden sich je nach Modell.",
         "model": null,
         "source_id": "src_iu-de_finanzielles_kosten"
       },
@@ -2083,19 +1939,7 @@
     {
       "raw": {
         "field": "duration",
-        "value": "42 Monate (Bachelor)",
-        "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_hochschule_faq"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "48 Monate (Teilzeit 1)",
+        "value": "48 Monate (Bachelor)",
         "quote": "die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen",
         "model": "Fernstudium Teilzeit I",
         "source_id": "src_iu-de_hochschule_faq"
@@ -2107,7 +1951,7 @@
     {
       "raw": {
         "field": "duration",
-        "value": "72 Monate (Teilzeit 2)",
+        "value": "72 Monate (Bachelor)",
         "quote": "die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen",
         "model": "Fernstudium Teilzeit II",
         "source_id": "src_iu-de_hochschule_faq"
@@ -2118,33 +1962,33 @@
     },
     {
       "raw": {
-        "field": "degree",
-        "value": "Bachelor- oder Masterabschluss",
-        "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
-        "model": null,
+        "field": "duration",
+        "value": "42 Monate (Bachelor)",
+        "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+        "model": "Duales Studium",
         "source_id": "src_iu-de_hochschule_faq"
       },
       "problems": [
-        "scope: 'degree' is a programme fact; IU-wide pages may not back it"
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
       "raw": {
-        "field": "next_degree",
-        "value": "Master im IU Fernstudium",
-        "quote": "Ja, die IU bietet Dir die Möglichkeit, einen Masterabschluss im",
+        "field": "accreditation",
+        "value": "Akkreditiert; 2021 für 5 Jahre reakkreditiert",
+        "quote": "Ja. Die IU wurde 2021 für einen Zeitraum von 5 Jahren reakkreditiert.",
         "model": null,
         "source_id": "src_iu-de_hochschule_faq"
       },
       "problems": [
-        "scope: 'next_degree' is a programme fact; IU-wide pages may not back it"
+        "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
       "raw": {
         "field": "study_models",
-        "value": "Fernstudium und duales Studium; Vollzeit und Teilzeit",
-        "quote": "Unsere Studiengänge können sowohl als Vollzeit- als auch als Teilzeitprogramm studiert werden.",
+        "value": "Fernstudium und duales Studium",
+        "quote": "Im Fernstudium kannst Du unabhängig von Ort und Zeit zu 100% online und ohne jegliche Präsenzpflicht studieren.",
         "model": null,
         "source_id": "src_iu-de_hochschule_faq"
       },
@@ -2154,98 +1998,26 @@
     },
     {
       "raw": {
-        "field": "accreditation",
-        "value": "Systemakkreditiert für 8 Jahre; Studiengänge tragen das Siegel des Akkreditierungsrates",
-        "quote": "Die IU ist für die Höchstdauer von 8 Jahren systemakkreditiert.",
-        "model": null,
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+        "field": "ects",
+        "value": "30 ECTS pro Semester im Vollzeitstudium",
+        "quote": "Bei einem Vollzeitstudium belegst Du dabei pro Semester Module im Umfang von 30 ECTS Punkten",
+        "model": "Fernstudium Vollzeit",
+        "source_id": "src_iu-de_hochschule_faq"
       },
       "problems": [
-        "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
+        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
       "raw": {
         "field": "accreditation",
-        "value": "Alle Studiengänge bis zum Studienstart akkreditiert (Siegel des Akkreditierungsrates)",
+        "value": "Programmakkreditierung durch den Akkreditierungsrat; Studiengänge bis zum Studienstart akkreditiert",
         "quote": "Alle von der IU angebotenen Studiengänge werden bis zum jeweiligen Studienstart akkreditiert und tragen das Siegel des deutschen Akkreditierungsrates.",
         "model": null,
         "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
       },
       "problems": [
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester (Vollzeit); Architektur 8 Semester",
-        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester (Vollzeit)",
-        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
-        "model": "Virtuelles Duales Studium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "duration",
-        "value": "7 Semester (Vollzeit)",
-        "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "180 ECTS (Architektur 180 ECTS)",
-        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "180 ECTS-Punkte",
-        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
-        "model": "Virtuelles Duales Studium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "ects",
-        "value": "210 ECTS-Punkte",
-        "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
-      },
-      "problems": [
-        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
       ]
     },
     {
@@ -2262,9 +2034,105 @@
     },
     {
       "raw": {
+        "field": "duration",
+        "value": "7 Semester Vollzeit (180 ECTS-Punkte), Architektur 8 Semester",
+        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "180 ECTS",
+        "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "210 ECTS",
+        "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'ects' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester Vollzeit",
+        "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'duration' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "nicht integriert",
+        "quote": "nicht integriert",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 Stunden pro Woche Praxiserfahrung beim Praxispartner",
+        "quote": "20 Stunden pro Woche Praxiserfahrung beim Praxispartner-Unternehmen",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Online-Lernen über myCampus mit KI-Lernassistent Syntea, optionale Live-Sessions",
+        "quote": "Selbstständige Aneignung der Theorie über Lernplattform myCampus mit innovativen Lernmaterialien",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Studium ohne Abitur möglich mit beruflicher Qualifikation",
+        "quote": "Dank Deiner beruflicher Qualifikation kannst Du mit den richtigen Voraussetzungen sogar ohne Abitur durchstarten",
+        "model": null,
+        "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren"
+      },
+      "problems": [
+        "quote not found word for word in the cited source"
+      ]
+    },
+    {
+      "raw": {
         "field": "study_models",
-        "value": "Fernstudium und duales Studium",
-        "quote": "erreichen kannst Du sie mit Fernstudium oder dualem Studium!",
+        "value": "Fernstudium und Duales Studium",
+        "quote": "erreichen kannst Du sie mit Fernstudium oder dualem Studium",
         "model": null,
         "source_id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren"
       },
@@ -2275,7 +2143,7 @@
     {
       "raw": {
         "field": "admission_ohne_abitur",
-        "value": "Abgeschlossene mind. 2-jährige Berufsausbildung und mindestens 3 Jahre Berufserfahrung (Vollzeit)",
+        "value": "Abgeschlossene mindestens 2-jährige Berufsausbildung plus mindestens 3 Jahre Berufserfahrung (Vollzeit)",
         "quote": "Wenn Du eine mindestens zweijährige Berufsausbildung und anschließend mindestens drei Jahre Berufserfahrung (in Vollzeit) nachweisen kannst, bist Du auf dem besten Weg zu Deinem Wunschstudium!",
         "model": null,
         "source_id": "src_iu-de_zulassung_studieren-ohne-abitur"
@@ -2299,13 +2167,37 @@
     {
       "raw": {
         "field": "study_models",
-        "value": "Fernstudium und Duales Studium",
+        "value": "Fernstudium, Präsenz oder dual",
         "quote": "Egal ob Fern-, Präsenz- oder dual: Du studierst, wie es zu Deinem Leben passt",
         "model": null,
         "source_id": "src_iu-de_zulassung_studieren-ohne-abitur"
       },
       "problems": [
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "Arbeiten in einem der 15.000+ Partnerunternehmen, Theorie und Praxis im Wechsel",
+        "quote": "Praxisnah: Arbeiten in einem unserer 15.000+ Partnerunternehmen",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_zulassung_studieren-ohne-abitur"
+      },
+      "problems": [
+        "scope: 'practice' is a programme fact; IU-wide pages may not back it"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Online, Lerntempo selbst wählen, Lernplattform myCampus, KI-Lernassistent",
+        "quote": "Digitale Tools: Lernplattform myCampus, KI-Lernassistent",
+        "model": "Fernstudium",
+        "source_id": "src_iu-de_zulassung_studieren-ohne-abitur"
+      },
+      "problems": [
+        "scope: 'learning_method' is a programme fact; IU-wide pages may not back it"
       ]
     }
   ],

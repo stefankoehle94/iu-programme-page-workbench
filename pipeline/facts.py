@@ -5,9 +5,9 @@ whether a fact may exist. A field without a valid fact becomes a gap, never a gu
 
 Authority rule (Stefan, 2026-12-02): IU's own pages prove only IU's own offer. Claims about
 the outside world need an independent official source listed for that field in
-config/sources.yaml. Marketing phrases are not facts. The pipeline decides on its own and
-writes every decision with its reason to the decision log (log_decisions); only conflicts
-it cannot settle and gaps in high-risk fields reach the user as exceptions.
+config/sources.yaml. Marketing phrases are not facts. A promo price is never the price. A
+study model a fact names needs its own evidence. pipeline.fact_decide then decides every fact
+with a logged reason; only unresolved conflicts and top-fact gaps reach the user.
 """
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ import yaml
 
 from urllib.parse import urlsplit
 
-from pipeline.decisions import append_decision, latest, load_decisions, open_exceptions
 from pipeline.fetch import tier_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +27,7 @@ FIELDS_PATH = ROOT / "config" / "fact_fields.yaml"
 SOURCE_ID = re.compile(r"^src_[a-z0-9_-]+$")
 FAQ_MARKER = "=== FAQ"
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
-HUMAN_STATUSES = {"approved", "rejected"}
+HUMAN_STATUSES = {"approved"}   # only a person approves; "rejected" is also set by the pipeline (2026-12-02)
 
 
 def load_fields(path: Path | None = None) -> list[dict]:
@@ -44,8 +43,8 @@ QUOTE_MIN_WORDS = _RULES["quote_min_words"]
 QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
 BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])        # IU rules: programme or IU-wide pages
 OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared
+YES_NO_FIELDS = set(_RULES.get("yes_no_fields", []))   # "ohne NC" vs "NC" contradicts
 IU_TIER, INDEPENDENT_TIER = 1, 2
-RANK = {"independent": 3, "programme": 2, "iu": 1}      # conflict winner: highest rank
 
 
 def _phrase_pattern(phrases: list[str]) -> re.Pattern | None:
@@ -201,25 +200,33 @@ def struck_amounts(source_id: str, sources_dir: Path) -> set[str]:
 
 
 def _promo(value: str, quote: str, source_id: str, sources_dir: Path):
-    """(problems, note) for a price whose quote holds more than one euro amount."""
+    """(problems, note, regular_value) for a price whose quote holds several euro amounts.
+    The struck amount is the regular price. A value that lists the promo next to the regular
+    price is cut down to the regular price (regular_value); a promo alone is rejected."""
     in_quote, in_value = _euros(quote), _euros(value)
-    if len(in_quote) < 2 or in_quote <= in_value:
-        return [], None
+    if len(in_quote) < 2:
+        return [], None, None
     regular = struck_amounts(source_id, sources_dir) & in_quote
     promo = in_quote - regular
     if not regular:
+        if in_quote <= in_value:
+            return [], None, None            # all amounts kept as shown, none marked promo
         return [f"price: the value drops a price from the quote ({', '.join(sorted(in_quote - in_value))} €); "
-                "the page does not show which is the regular price and which a promo"], None
+                "the page does not show which is the regular price and which a promo"], None, None
+    note = (f"Promo on the page: {', '.join(sorted(promo))} € instead of the regular "
+            f"{', '.join(sorted(regular))} €; not used because a promo needs its own end date "
+            "and conditions.")
     used_promo = in_value & promo
-    if used_promo:
+    if used_promo and not in_value & regular:
         return [f"price: {', '.join(sorted(used_promo))} € is a promo price; the regular price "
-                f"is {', '.join(sorted(regular))} € (struck through on the page)"], None
+                f"is {', '.join(sorted(regular))} € (struck through on the page)"], None, None
     if not in_value & regular:
         return [f"price: the value keeps neither the regular price "
-                f"({', '.join(sorted(regular))} €) nor a promo"], None
-    return [], (f"Promo on the page: {', '.join(sorted(promo))} € instead of the regular "
-                f"{', '.join(sorted(regular))} €; not used because a promo needs its own "
-                "end date and conditions.")
+                f"({', '.join(sorted(regular))} €) nor a promo"], None, None
+    if used_promo:                           # both listed: keep the regular one only
+        cut = EURO.sub(lambda m: "" if _numbers(m.group(1)) & used_promo else m.group(0), value)
+        return [], note, _norm(cut)
+    return [], note, None
 
 
 def price_problems(field: dict, value: str, quote: str, source_id: str,
@@ -227,7 +234,8 @@ def price_problems(field: dict, value: str, quote: str, source_id: str,
     """Only for price: never publish a promo price as the price (regular = struck through)."""
     if (field or {}).get("key") != "price":
         return []
-    return _promo(value, quote, source_id, sources_dir)[0]
+    problems, _note, regular_value = _promo(value, quote, source_id, sources_dir)
+    return problems
 
 
 def _model_pattern() -> re.Pattern:
@@ -338,9 +346,12 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             "url": meta.get("url"), "fetched_at": meta.get("fetched_at"),
             "hash": meta.get("hash")}
     if field["key"] == "price":
-        note = _promo(value, quote, sid, sources_dir)[1]
+        _p, note, regular_value = _promo(value, quote, sid, sources_dir)
         if note:
             fact["note"] = note
+        if regular_value:                    # promo cut out: value = regular price only
+            fact.update(value=regular_value, value_as_proposed=value,
+                        id=_fact_id(sid, field["key"], model, regular_value))
     return fact, []
 
 
@@ -368,19 +379,33 @@ def _groups(facts: list[dict]) -> dict[tuple, list[dict]]:
     return groups
 
 
+MONTHS = ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september",
+          "oktober", "november", "dezember")
+_NEG = re.compile(r"\b(kein\w*|nicht|ohne|verzicht\w*|entf[äa]llt)\b", re.I)
+
+
+def _markers(value: str, field: str = "") -> frozenset:
+    """What can contradict: numbers, month names, and for yes/no fields the polarity."""
+    low = (value or "").lower()
+    months = {m for m in MONTHS if re.search(rf"\b{m}\b", low)}
+    pol = set()
+    if field in YES_NO_FIELDS:
+        pol = {"pol:neg" if _NEG.search(low) else "pol:pos"}
+    return frozenset(_numbers(value) | months | pol)
+
+
 def detect_conflicts(facts: list[dict]) -> list[dict]:
-    """Same field and model, different NUMBERS (e.g. 36 vs 48 Monate). Wording alone is
-    not a conflict: that is a variant (see find_variants)."""
+    """Same field and model, values that contradict: different numbers (36 vs 48 Monate),
+    different months (Oktober vs April) or yes vs no (mit NC vs ohne NC). Extra detail is no
+    contradiction ("Oktober 2027" vs "1. Oktober 2027"); wording alone is a variant."""
     out = []
     for (field, model), group in _groups(facts).items():
-        with_numbers = [f for f in group if _numbers(f["value"])]
-        sets = [frozenset(_numbers(f["value"])) for f in with_numbers]
-        # a contradiction = two values where neither one's numbers contain the other's
-        # ("Oktober 2027" vs "1. Oktober 2027" adds detail; "36" vs "48 Monate" contradicts)
+        sets = [_markers(f["value"], field) for f in group]
+        # contradiction = two values where neither one's markers contain the other's
         if any(not (x <= y or y <= x) for i, x in enumerate(sets) for y in sets[i + 1:]):
             out.append({"field": field, "model": model,
-                        "values": sorted({_norm(f["value"]) for f in with_numbers}),
-                        "fact_ids": [f["id"] for f in with_numbers]})
+                        "values": sorted({_norm(f["value"]) for f in group}),
+                        "fact_ids": [f["id"] for f in group]})
     return out
 
 
@@ -397,35 +422,6 @@ def find_variants(facts: list[dict]) -> list[dict]:
                         "fact_ids": [f["id"] for f in group]})
     return out
 
-
-
-def _contradict(a: frozenset, b: frozenset) -> bool:
-    """Two number sets contradict when neither contains the other ("Oktober 2027" vs
-    "1. Oktober 2027" adds detail; "36" vs "48 Monate" contradicts)."""
-    return not (a <= b or b <= a)
-
-
-def resolve_by_rank(facts: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Conflicts are settled by rank: independent > programme page > IU-wide page.
-    When the top-ranked facts of a group agree, lower-ranked facts that contradict them are
-    overruled. Returns (kept facts, overruled entries for doc["rejected"])."""
-    overruled: dict[str, dict] = {}
-    for c in detect_conflicts(facts):
-        group = [f for f in facts if f["id"] in set(c["fact_ids"]) and f["id"] not in overruled]
-        top = max(RANK.get(f.get("page_kind"), 0) for f in group)
-        winners = [f for f in group if RANK.get(f.get("page_kind"), 0) == top]
-        nums = [frozenset(_numbers(f["value"])) for f in winners]
-        if any(_contradict(x, y) for i, x in enumerate(nums) for y in nums[i + 1:]):
-            continue                               # same rank, different numbers: unresolved
-        for f in group:
-            if f in winners:
-                continue
-            if any(_contradict(frozenset(_numbers(f["value"])), n) for n in nums):
-                w = winners[0]
-                overruled[f["id"]] = {"raw": f, "problems": [
-                    f"overruled: {f.get('page_kind')} page says {f['value']!r}, the "
-                    f"higher-ranked {w.get('page_kind')} page says {w['value']!r}"]}
-    return [f for f in facts if f["id"] not in overruled], list(overruled.values())
 
 
 def review_reasons(fact: dict, conflict_ids: set, variant_ids: set | None = None,
@@ -468,9 +464,9 @@ def gaps(programme_facts: list[dict], fields: list[dict],
             for f in fields if f["key"] not in present]
 
 
-def _settle(facts: list[dict]) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
-    """Rank conflicts, then mark what is left. Returns facts, overruled, conflicts, variants."""
-    facts, overruled = resolve_by_rank(facts)
+def _settle(facts: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Mark conflicts and variants (first pass; pipeline.fact_decide.auto_decide then settles
+    conflicts by rank and logs every decision). Returns facts, conflicts, variants."""
     conflicts = detect_conflicts(facts)
     conflict_ids = {i for c in conflicts for i in c["fact_ids"]}
     variants = find_variants(facts)
@@ -478,7 +474,7 @@ def _settle(facts: list[dict]) -> tuple[list[dict], list[dict], list[dict], list
         if not (f.get("decided_by") or f.get("status") in HUMAN_STATUSES):
             f["review_reasons"] = review_reasons(f, conflict_ids)
             f["status"] = decide_status(f, conflict_ids)
-    return facts, overruled, conflicts, variants
+    return facts, conflicts, variants
 
 
 def build_fact_file(programme: str, raws: list[dict], fields: list[dict], sources_dir: Path,
@@ -494,8 +490,7 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
         else:
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
-    facts, overruled, conflicts, variants = _settle(facts)
-    rejected += overruled
+    facts, conflicts, variants = _settle(facts)
     return {"programme": programme, "facts": facts, "conflicts": conflicts,
             "variants": variants, "gaps": gaps(facts, fields, rejected), "rejected": rejected}
 
@@ -571,80 +566,15 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
         ids.add(f["id"])
     live = [f for f in facts if f.get("status") != "rejected"]
     dead = [f for f in facts if f.get("status") == "rejected"]
-    live, overruled, conflicts, variants = _settle(live)
-    rejected += overruled
+    live, conflicts, variants = _settle(live)
     out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
            "rejected": rejected}
     out["gaps"] = gaps(live, fields, rejected)
     return out
 
 
-# ---------- decision log (docs/decision_log.md) ----------
-
 KIND_TEXT = {"programme": "the programme's own IU page", "iu": "an IU-wide page",
              "independent": "an independent official source"}
-
-
-def _accept_reason(f: dict) -> str:
-    where = KIND_TEXT.get(f.get("page_kind"), "its source")
-    who = ("IU is the authority for its own offer" if f.get("authority") != "external"
-           else "the source is independent and listed for this field")
-    return f"Quote found word for word on {where}; {who}; no contradicting source."
-
-
-def log_decisions(doc: dict, decisions_dir: Path, slug: str, fields: list[dict]) -> list[dict]:
-    """Write one decision per fact, rejected proposal and gap, plus the exceptions
-    (unresolved conflicts, gaps in high-risk fields). Writes nothing that is already the
-    current decision, so a rerun with the same result adds no lines."""
-    existing = load_decisions(decisions_dir, slug)
-    current = latest(existing)
-    open_exc = {(d["subject"], d.get("exception_kind")) for d in open_exceptions(existing)}
-    by_key = {f["key"]: f for f in fields}
-    written = []
-
-    def write(subject, action, reason, evidence, kind=None):
-        if kind:
-            if (subject, kind) in open_exc:
-                return
-            open_exc.add((subject, kind))
-        else:
-            prev = current.get(subject)
-            if prev and prev["action"] == action and prev["reason"] == reason:
-                return
-        rec = append_decision(decisions_dir, slug, step="facts", subject=subject,
-                              action=action, reason=reason, evidence=evidence,
-                              who="pipeline", exception_kind=kind)
-        current[subject] = rec if not kind else current.get(subject)
-        written.append(rec)
-
-    for f in doc.get("facts", []):
-        if f.get("status") != "auto_accepted":
-            continue
-        write(f["id"], "accept", _accept_reason(f),
-              {k: f.get(k) for k in ("field", "model", "value", "quote", "url", "source_id",
-                                     "tier", "authority", "page_kind", "fetched_at", "hash")})
-    for r in doc.get("rejected", []):
-        raw = r.get("raw") or {}
-        problems = r.get("problems") or ["failed the checks"]
-        write(raw.get("id") or raw_id(raw), "reject", "Rejected: " + "; ".join(problems) + ".",
-              {"problems": problems,
-               **{k: raw.get(k) for k in ("field", "model", "value", "quote", "source_id")}})
-    for c in doc.get("conflicts", []):
-        write(f"conflict:{c['field']}:{c['model']}", "exception",
-              f"Sources contradict each other for '{c['field']}' and none outranks the other: "
-              + " vs. ".join(c["values"]) + ". The field stays off the page until the user decides.",
-              {"values": c["values"], "fact_ids": c["fact_ids"]}, kind="unresolved_conflict")
-    for g in doc.get("gaps", []):
-        field = by_key.get(g["field"], {})
-        write(g["field"], "gap", f"No usable fact: {g['reason']}. The field stays off the page.",
-              {"authority": g.get("authority"), "question": g.get("question"),
-               "risk": field.get("risk")})
-        if field.get("risk") == "high":
-            write(g["field"], "exception",
-                  f"High-risk field '{g['field']}' has no usable fact ({g['reason']}).",
-                  {"authority": g.get("authority"), "rule": "risk: high in config/fact_fields.yaml"},
-                  kind="top_fact_gap")
-    return written
 
 
 def render_report(doc: dict) -> str:

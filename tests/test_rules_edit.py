@@ -35,7 +35,7 @@ def test_save_ok_writes_and_logs(env):
     assert "Neue Zeile" in (root / "docs/style_guide.md").read_text(encoding="utf-8")
     line = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
     assert {"at", "who", "key", "path", "reason", "diff"} <= set(line)
-    assert line["who"] == "Stefan" and line["key"] == "style_guide"
+    assert line["who"] == "user" and line["key"] == "style_guide"
     assert "+Neue Zeile" in line["diff"] and isinstance(rec, dict)
 
 
@@ -60,10 +60,13 @@ def test_plant_unknown_key(env):
     _rejects(env, "../../etc/passwd", "x")
 
 
-@pytest.mark.parametrize("reason", ["", "   "])
-def test_plant_blank_reason(env, reason):
-    """PLANT: empty or blank reason."""
-    _rejects(env, "style_guide", "changed\n", reason)
+@pytest.mark.parametrize("reason", ["", "   ", None])
+def test_blank_reason_allowed_and_still_logged(env, reason):
+    """Stefan 2026-12-02: no "why this change?" field. Who and the diff are still logged."""
+    root, log = env
+    save_rule_file(root, "style_guide", "changed\n", reason, log)
+    line = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+    assert line["who"] == "user" and "+changed" in line["diff"] and line["reason"] == ""
 
 
 def test_plant_invalid_yaml(env):
@@ -98,7 +101,7 @@ def test_add_example_creates_file(tmp_path):
     p = tmp_path / "ex.yaml"
     rec = add_rule_example(p, "du", "Wir beraten Sie gern.", "fail", "mid-sentence Sie")
     data = yaml.safe_load(p.read_text(encoding="utf-8"))
-    assert len(data) == 1 and data[0]["check"] == "du" and data[0]["who"] == "Stefan"
+    assert len(data) == 1 and data[0]["check"] == "du" and data[0]["who"] == "user"
     assert {"check", "text", "expect", "reason", "who", "at"} <= set(rec)
 
 
@@ -113,10 +116,9 @@ def test_add_example_appends(tmp_path):
     ("sie", "t", "fail", "r"),     # PLANT: unknown check
     ("du", "t", "maybe", "r"),     # PLANT: unknown expect
     ("du", "  ", "fail", "r"),     # PLANT: empty text
-    ("du", "t", "fail", ""),       # PLANT: empty reason
 ])
 def test_plant_bad_example(tmp_path, args):
-    """PLANT: bad check, bad expect, empty text, empty reason."""
+    """PLANT: bad check, bad expect, empty text."""
     p = tmp_path / "ex.yaml"
     with pytest.raises(ValueError):
         add_rule_example(p, *args)
@@ -184,3 +186,21 @@ def test_plant_text_rules_list_not_strings(env):
     d = yaml.safe_load((root / "config/text_rules.yaml").read_text(encoding="utf-8"))
     d["pressure_phrases"] = [{"a": 1}]
     _rejects(env, "text_rules", yaml.safe_dump(d, allow_unicode=True))
+
+
+
+def test_example_without_reason_is_fine(tmp_path):
+    rec = add_rule_example(tmp_path / "ex.yaml", "du", "Du kannst starten.", "pass", "")
+    assert rec["reason"] == ""
+
+
+def test_glossary_text_edit_keeps_sources_and_notes(env):
+    """PLANT (earlier bug): saving the glossary must not drop source, note, status, comments."""
+    root, log = env
+    real = (Path(__file__).parent.parent / "docs" / "glossary.yaml").read_text(encoding="utf-8")
+    (root / "docs" / "glossary.yaml").write_text(real, encoding="utf-8")
+    edited = real.replace("status:", "status:", 1) + "\n# one more comment\n"
+    save_rule_file(root, "glossary", edited, "", log)
+    saved = (root / "docs" / "glossary.yaml").read_text(encoding="utf-8")
+    for token in ("source", "status", "#"):
+        assert saved.count(token) >= real.count(token)

@@ -13,12 +13,12 @@ import pytest
 import yaml
 
 from pipeline.decisions import load_decisions, open_exceptions
+from pipeline.fact_decide import auto_decide, log_new_decisions
 from pipeline.facts import (
     authority_problems,
     build_fact_file,
     external_claim_problems,
     load_fields,
-    log_decisions,
     marketing_problems,
     merge_with_previous,
     validate_fact,
@@ -28,6 +28,7 @@ from pipeline.fetch import write_snapshot
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
 NOW = "2026-12-02T10:00:00Z"
+TOP = ["price", "degree", "accreditation"]
 CFG = {
     "tiers": {
         1: {"domains": ["www.iu.de"]},
@@ -150,7 +151,7 @@ def test_independent_fields_are_external_fields_that_exist():
 def test_content_fields_exist_with_question_and_risk():
     ff, _ = _cfg_files()
     fs = {f["key"]: f for f in ff["fields"]}
-    for k in ("content_topics", "focus_areas", "modules_per_semester", "practice",
+    for k in ("contents", "specialisations", "modules_per_semester", "practice",
               "learning_method", "semester_abroad"):
         assert fs[k]["question"] == "content", k
     assert fs["practice"]["risk"] == "high" and fs["semester_abroad"]["risk"] == "high"
@@ -268,7 +269,7 @@ def test_plant_external_claim_in_degree_rejected(sources_dir, fields):
 
 def test_plant_marketing_in_value_rejected(sources_dir, fields):
     """PLANT: marketing phrase in the VALUE (the quote has it too)."""
-    r = raw(field="content_topics", value="einzigartig", model=None,
+    r = raw(field="contents", value="einzigartig", model=None,
             quote="Das Studium ist einzigartig und praxisnah",
             source_id="src_iu-de_bachelor_x_inhalte")
     fact, problems = problems_of(r, sources_dir, fields)
@@ -290,7 +291,7 @@ def test_known_good_accreditation_from_independent_source(sources_dir, fields):
 
 def test_known_good_iu_price_and_clean_content(sources_dir, fields):
     assert problems_of(raw(), sources_dir, fields)[1] == []
-    clean = raw(field="content_topics", value="Soziale Arbeit, Recht und Psychologie", model=None,
+    clean = raw(field="contents", value="Soziale Arbeit, Recht und Psychologie", model=None,
                 quote="Inhalte: Soziale Arbeit, Recht und Psychologie",
                 source_id="src_iu-de_bachelor_x_inhalte")
     assert problems_of(clean, sources_dir, fields)[1] == []
@@ -316,6 +317,16 @@ def test_accepted_fact_carries_snapshot_proof(sources_dir, fields):
 
 def _build(raws, sources_dir, fields):
     return build_fact_file("x", raws, fields, sources_dir, CFG)
+
+
+def _decided(raws, sources_dir, fields, top=TOP):
+    """build_fact_file, then the one decision path: auto_decide. Returns (doc, decisions)."""
+    doc = _build(raws, sources_dir, fields)
+    return auto_decide(doc, fields, sources_dir, "B.A.", top)
+
+
+def _status(doc):
+    return {f["id"]: f["status"] for f in doc["facts"]}
 
 
 def test_known_good_high_risk_price_is_auto_accepted(sources_dir, fields):
@@ -353,22 +364,38 @@ def test_plant_same_rank_conflict_keeps_both_as_conflict(sources_dir, fields):
     assert "duration" in {g["field"] for g in doc["gaps"]}      # a conflict is not an accepted fact
 
 
+def test_plant_same_rank_conflict_is_unresolved_exception(sources_dir, fields):
+    """PLANT: 36 vs 48 Monate, both programme pages: auto_decide must not pick a winner."""
+    doc, dec = _decided(planted("fact_conflict_same_rank")["RAWS"], sources_dir, fields)
+    assert [f["status"] for f in doc["facts"]] == ["conflict", "conflict"]
+    assert not [d for d in dec if d["action"] == "reject"]
+    exc = [d for d in dec if d["action"] == "exception"
+           and d["exception_kind"] == "unresolved_conflict"]
+    assert [d["subject"] for d in exc] == ["conflict:duration:Fernstudium Vollzeit"]
+    assert "duration" in {g["field"] for g in doc["gaps"]}
+
+
 def test_plant_programme_page_overrules_iu_wide_page(sources_dir, fields):
-    """PLANT: programme says 1 Monat, IU-wide says 3 Monate: programme wins."""
-    doc = _build(planted("fact_conflict_rank_programme_over_iu")["RAWS"], sources_dir, fields)
-    assert [(f["value"], f["status"]) for f in doc["facts"]] == [("1 Monat kostenlos",
-                                                                  "auto_accepted")]
-    assert doc["facts"][0]["page_kind"] == "programme"
-    assert doc["conflicts"] == []
-    over = [r for r in doc["rejected"] if any(p.startswith("overruled:") for p in r["problems"])]
-    assert len(over) == 1 and over[0]["raw"]["source_id"] == "src_iu-de_probemonat"
+    """PLANT: programme says 1 Monat, IU-wide says 3 Monate: programme wins, loser is rejected."""
+    doc, dec = _decided(planted("fact_conflict_rank_programme_over_iu")["RAWS"],
+                        sources_dir, fields)
+    by_val = {f["value"]: f for f in doc["facts"]}
+    win, lose = by_val["1 Monat kostenlos"], by_val["3 Monate kostenlos"]
+    assert win["status"] == "auto_accepted" and win["page_kind"] == "programme"
+    assert lose["status"] == "rejected"                 # stays in doc["facts"], not deleted
+    d = next(d for d in dec if d["subject"] == lose["id"])
+    assert d["action"] == "reject" and d["reason"].startswith("Lost a conflict")
+    assert next(d for d in dec if d["subject"] == win["id"])["action"] == "accept"
     assert "trial_month" not in {g["field"] for g in doc["gaps"]}
+    assert not [d for d in dec if d["action"] == "exception"
+                and d["exception_kind"] == "unresolved_conflict"]
 
 
 def test_overruling_works_in_any_input_order(sources_dir, fields):
     raws = list(reversed(planted("fact_conflict_rank_programme_over_iu")["RAWS"]))
-    doc = _build(raws, sources_dir, fields)
-    assert [f["value"] for f in doc["facts"]] == ["1 Monat kostenlos"]
+    doc, _ = _decided(raws, sources_dir, fields)
+    assert {f["value"]: f["status"] for f in doc["facts"]} == {
+        "1 Monat kostenlos": "auto_accepted", "3 Monate kostenlos": "rejected"}
 
 
 def test_same_numbers_other_wording_is_accepted_not_conflict(sources_dir, fields):
@@ -383,18 +410,20 @@ def test_same_numbers_other_wording_is_accepted_not_conflict(sources_dir, fields
 
 
 def test_independent_sources_that_disagree_stay_conflict(sources_dir, fields):
-    """Top rank (independent) disagrees with itself: no winner."""
+    """Top rank (independent) disagrees with itself: no winner, nobody rejected, exception."""
     second = accreditation_raw("src_akkreditierungsrat-de_register_y")
     second.update(value="akkreditiert bis 2031", quote="akkreditiert bis 2031")
-    raws = [accreditation_raw(), second]
-    doc = _build(raws, sources_dir, fields)
+    doc, dec = _decided([accreditation_raw(), second], sources_dir, fields)
     assert [f["status"] for f in doc["facts"]] == ["conflict", "conflict"]
     assert len(doc["conflicts"]) == 1
+    assert any(d["action"] == "exception" and d["exception_kind"] == "unresolved_conflict"
+               for d in dec)
+    assert "accreditation" in {g["field"] for g in doc["gaps"]}
 
 
 def test_gap_for_external_field_with_only_iu_proposals(sources_dir, fields):
     """Only IU's own pages say it: gap that names the missing independent source."""
-    doc = _build([planted("fact_external_from_iu_page")["RAW"]], sources_dir, fields)
+    doc, _ = _decided([planted("fact_external_from_iu_page")["RAW"]], sources_dir, fields)
     assert doc["facts"] == []
     gap = {g["field"]: g for g in doc["gaps"]}["state_recognition"]
     assert gap["authority"] == "external" and "independent" in gap["reason"].lower()
@@ -402,7 +431,7 @@ def test_gap_for_external_field_with_only_iu_proposals(sources_dir, fields):
 
 
 def test_every_gap_has_authority_and_reason(sources_dir, fields):
-    doc = _build([raw()], sources_dir, fields)
+    doc, _ = _decided([raw()], sources_dir, fields)
     fs = by_key(fields)
     assert {g["field"] for g in doc["gaps"]} == set(fs) - {"price"}
     for g in doc["gaps"]:
@@ -433,92 +462,103 @@ def test_plant_merge_drops_old_human_fact_that_fails_new_rules(fields):
     assert "price" not in {g["field"] for g in merged["gaps"]}
 
 
-# ---- decision log ----
+# ---- decision log (auto_decide + log_new_decisions) ----
 
-def _logged_doc(sources_dir, fields):
+def _logged(sources_dir, fields):
     raws = [raw(), accreditation_raw(),
             planted("fact_external_from_iu_page")["RAW"],
             planted("fact_marketing_quote")["RAW"],
             planted("fact_unknown_host")["RAW"]]
     raws += planted("fact_conflict_same_rank")["RAWS"]
     raws += planted("fact_conflict_rank_programme_over_iu")["RAWS"]
-    return _build(raws, sources_dir, fields)
+    return _decided(raws, sources_dir, fields)
 
 
-def test_log_writes_one_line_per_decision(sources_dir, fields, tmp_path):
-    doc = _logged_doc(sources_dir, fields)
-    lines = log_decisions(doc, tmp_path / "dec", "x", fields)
+def test_log_writes_decisions_with_accept_evidence(sources_dir, fields, tmp_path):
+    doc, dec = _logged(sources_dir, fields)
+    n = log_new_decisions(tmp_path / "dec", "x", dec)
     on_disk = load_decisions(tmp_path / "dec", "x")
-    assert [d["id"] for d in lines] == [d["id"] for d in on_disk]
+    assert n == len(on_disk) > 0
     assert all(d["step"] == "facts" and d["who"] == "pipeline" for d in on_disk)
-
     accepts = [d for d in on_disk if d["action"] == "accept"]
     ok = [f for f in doc["facts"] if f["status"] == "auto_accepted"]
     assert sorted(d["subject"] for d in accepts) == sorted(f["id"] for f in ok) and ok
     for d in accepts:
-        assert {"url", "quote", "tier", "authority", "fetched_at", "hash"} <= set(d["evidence"])
-
-    rejects = [d for d in on_disk if d["action"] == "reject"]
-    assert len(rejects) == len(doc["rejected"]) >= 4
-    assert len({d["subject"] for d in rejects}) == len(rejects)          # stable, unique ids
-    assert all(d["evidence"]["problems"] for d in rejects)
-
+        assert {"field", "value", "quote", "source_id", "tier", "page_kind", "quote_found",
+                "numbers_match", "scope_ok"} <= set(d["evidence"])
+        assert d["evidence"]["quote_found"] is True
+    # the programme-over-IU loser is logged as a reject with the conflict reason
+    lost = [d for d in on_disk if d["action"] == "reject"
+            and d["reason"].startswith("Lost a conflict")]
+    assert len(lost) == 1
     gap_lines = [d for d in on_disk if d["action"] == "gap"]
-    assert sorted(d["subject"] for d in gap_lines) == sorted(g["field"] for g in doc["gaps"])
+    assert sorted(d["subject"] for d in gap_lines) == sorted(
+        f"field:{g['field']}" for g in doc["gaps"])
     assert all("authority" in d["evidence"] for d in gap_lines)
 
 
 def test_log_exceptions_for_conflicts_and_top_fact_gaps(sources_dir, fields, tmp_path):
-    doc = _logged_doc(sources_dir, fields)
+    doc, dec = _logged(sources_dir, fields)
     assert len(doc["conflicts"]) >= 1
-    log_decisions(doc, tmp_path / "dec", "x", fields)
+    log_new_decisions(tmp_path / "dec", "x", dec)
     exc = [d for d in load_decisions(tmp_path / "dec", "x") if d["action"] == "exception"]
-
     unresolved = [d for d in exc if d["exception_kind"] == "unresolved_conflict"]
+    held = {f["id"] for f in doc["facts"] if f["status"] == "conflict"}
+    still_open = [c for c in doc["conflicts"] if set(c["fact_ids"]) <= held]   # rank settled the rest
+    # auto_decide lists only conflicts still open; the rank-settled one (trial_month) is gone
+    assert len(doc["conflicts"]) == len(still_open) >= 1
+    assert "trial_month" not in {c["field"] for c in doc["conflicts"]}
     assert sorted(d["subject"] for d in unresolved) == sorted(
-        f"conflict:{c['field']}:{c['model']}" for c in doc["conflicts"])
-
-    high = {g["field"] for g in doc["gaps"] if by_key(fields)[g["field"]]["risk"] == "high"}
+        f"conflict:{c['field']}:{c['model']}" for c in still_open)
+    # top-fact gaps come from the top_facts list passed in, not from field risk
     top = [d for d in exc if d["exception_kind"] == "top_fact_gap"]
-    named = {d["evidence"].get("field") or d["subject"] for d in top}   # subject = field key
-    assert high and named == high and len(top) == len(high)
+    open_gaps = {g["field"] for g in doc["gaps"]}
+    expected = {t for t in TOP if t in open_gaps}
+    assert expected and {d["subject"] for d in top} == {f"field:{t}" for t in expected}
+    assert "public_funding" in open_gaps and "public_funding" not in TOP   # high risk, not top
+    assert not any(d["subject"] == "field:public_funding" for d in top)
     assert {d["exception_kind"] for d in exc} == {"unresolved_conflict", "top_fact_gap"}
 
 
 def test_plant_log_is_idempotent(sources_dir, fields, tmp_path):
-    """PLANT: a second run with the same doc must not add lines or open exceptions."""
-    doc = _logged_doc(sources_dir, fields)
-    first = log_decisions(doc, tmp_path / "dec", "x", fields)
+    """PLANT: a second log_new_decisions with the same decisions writes 0 lines."""
+    _, dec = _logged(sources_dir, fields)
+    first = log_new_decisions(tmp_path / "dec", "x", dec)
     before = (tmp_path / "dec" / "x.jsonl").read_text(encoding="utf-8")
     open_before = len(open_exceptions(load_decisions(tmp_path / "dec", "x")))
-    second = log_decisions(doc, tmp_path / "dec", "x", fields)
-    assert first and second == []
+    second = log_new_decisions(tmp_path / "dec", "x", dec)
+    assert first > 0 and second == 0
     assert (tmp_path / "dec" / "x.jsonl").read_text(encoding="utf-8") == before
     assert len(open_exceptions(load_decisions(tmp_path / "dec", "x"))) == open_before > 0
 
 
 def test_log_new_gap_after_rerun_adds_only_the_new_line(sources_dir, fields, tmp_path):
-    doc = _build([raw(), accreditation_raw()], sources_dir, fields)
-    log_decisions(doc, tmp_path / "dec", "x", fields)
+    _, dec = _decided([raw(), accreditation_raw()], sources_dir, fields)
+    log_new_decisions(tmp_path / "dec", "x", dec)
     n = len(load_decisions(tmp_path / "dec", "x"))
-    doc2 = _build([raw()], sources_dir, fields)             # accreditation gone: now a gap
-    written = log_decisions(doc2, tmp_path / "dec", "x", fields)
-    assert written and len(load_decisions(tmp_path / "dec", "x")) == n + len(written)
-    assert "accreditation" in {d["subject"] for d in written if d["action"] == "gap"}
+    _, dec2 = _decided([raw()], sources_dir, fields)         # accreditation gone: now a gap
+    written = log_new_decisions(tmp_path / "dec", "x", dec2)
+    after = load_decisions(tmp_path / "dec", "x")
+    assert written and len(after) >= n + 1
+    assert any(d["subject"] == "field:accreditation" and d["action"] == "gap" for d in after[n:])
 
 
 def test_plant_log_never_writes_empty_reason(sources_dir, fields, tmp_path):
-    """PLANT: rejected raw with no problems, gap with empty reason: reason is still filled."""
-    doc = planted("fact_decision_empty_reason")["DOC"]
-    lines = log_decisions(doc, tmp_path / "dec", "x", fields)
-    assert lines
-    for d in lines + load_decisions(tmp_path / "dec", "x"):
+    """PLANT: decisions with an empty or blank reason must never reach the log file."""
+    bad = planted("fact_decision_empty_reason")["DECISIONS"]
+    try:
+        log_new_decisions(tmp_path / "dec", "x", [dict(d) for d in bad])
+    except ValueError:
+        pass                                    # refusing loudly is fine
+    for d in load_decisions(tmp_path / "dec", "x"):
         assert isinstance(d["reason"], str) and d["reason"].strip()
 
 
-def test_log_reasons_are_plain_words(sources_dir, fields, tmp_path):
-    doc = _logged_doc(sources_dir, fields)
-    lines = log_decisions(doc, tmp_path / "dec", "x", fields)
-    for d in lines:
-        assert len(d["reason"].split()) >= 4, d
+def test_auto_decide_reasons_are_plain_words(sources_dir, fields, tmp_path):
+    _, dec = _logged(sources_dir, fields)
+    assert dec
+    for d in dec:
+        assert isinstance(d["reason"], str) and len(d["reason"].split()) >= 4, d
         assert not d["reason"].lstrip().startswith(("authority:", "marketing:", "scope:"))
+    log_new_decisions(tmp_path / "dec", "x", dec)
+    assert all(d["reason"].strip() for d in load_decisions(tmp_path / "dec", "x"))

@@ -1,0 +1,140 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A. (Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in)",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "AR-Siegel, ZFU: 169216",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder 2-jährige Berufsausbildung plus mind. 3 Jahre Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "351 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "308 € mtl.",
+    "quote": "Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "235 € mtl.",
+    "quote": "Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Ab heute mit Comfort Start oder zum Wunschtermin",
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "semester_abroad",
+    "value": "Optional möglich",
+    "quote": "Optional, ganz wie es in Dein Leben passt.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Praktikum parallel zum Studium; 100 Tage für staatliche Anerkennung",
+    "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+    "quote": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Prüfungen oder am Prüfungszentrum",
+    "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen",
+    "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Sozialpädagogik, Beratung, Recht, Methoden Sozialer Arbeit, Fallarbeit",
+    "quote": "Sozialpädagogik, Beratung, Recht, gesellschaftlichen Rahmenbedingungen, Methoden Sozialer Arbeit und professioneller Fallarbeit",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Online-Campus, digitale Lernmaterialien, Lern-KI Syntea",
+    "quote": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Im Fernstudium kannst Du über Deine Studiendauer selbst entscheiden",
+    "model": "Fernstudium"
+  }
+]

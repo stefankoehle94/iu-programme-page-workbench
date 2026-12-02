@@ -1,0 +1,20 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Studium ohne Abitur möglich mit beruflicher Qualifikation",
+    "quote": "Dank Deiner beruflicher Qualifikation kannst Du mit den richtigen Voraussetzungen sogar ohne Abitur durchstarten",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "erreichen kannst Du sie mit Fernstudium oder dualem Studium",
+    "model": null
+  }
+]

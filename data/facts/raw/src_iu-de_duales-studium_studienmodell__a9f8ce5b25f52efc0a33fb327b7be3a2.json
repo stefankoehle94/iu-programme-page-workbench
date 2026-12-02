@@ -1,0 +1,92 @@
+[
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+    "quote": "Duales Studium Virtuelles Duales Studium Duales myStudium",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "0 € Studiengebühren (übernimmt Praxispartner)",
+    "quote": "Du studierst für 0€ – denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Studiengebühren übernimmt der Praxispartner",
+    "quote": "denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "ECTS-Punkte",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "7 Semester*",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Studiendauer",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Studiendauer",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen; geteilte Woche 2 Tage Theorie, 3 Tage Praxis",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen*",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Arts, Bachelor of Science, Bachelor of Engineering",
+    "quote": "Bachelor of Engineering",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen am Campus, feste Termine",
+    "quote": "Lehrveranstaltungen am Campus, feste Termine",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen live virtuell, feste Termine",
+    "quote": "Lehrveranstaltungen live virtuell, feste Termine",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbstständige Aneignung der Theorie mit Lern-KI und optionalen Online-Live-Formaten",
+    "quote": "Selbstständige Aneignung der Theorie mit Lern-KI und optionalen Online-Live-Formaten zur Wissensvertiefung",
+    "model": "Duales myStudium"
+  }
+]

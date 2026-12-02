@@ -129,4 +129,4 @@ def test_update_marks_fact_as_human_decided(env):
     """A workbench edit sets decided_by, so a rerun of `facts` keeps it."""
     facts, src, log = env
     update_fact(facts, src, "f1", {"status": "approved"}, "checked", log)
-    assert stored(facts)["decided_by"] == "Stefan"
+    assert stored(facts)["decided_by"] == "user"

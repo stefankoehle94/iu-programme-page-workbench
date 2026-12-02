@@ -177,7 +177,7 @@ def test_add_decision_writes_line_and_returns_it(tmp_path):
     for key in ("at", "reviewer", "target_type", "target_id", "decision",
                 "classification", "comment"):
         assert key in rec
-    assert rec["reviewer"] == "Stefan"
+    assert rec["reviewer"] == "user"
     assert rec["at"].endswith("Z") or "+00:00" in rec["at"]
 
 

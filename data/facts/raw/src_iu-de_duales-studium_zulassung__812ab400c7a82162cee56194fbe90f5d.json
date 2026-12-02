@@ -1,0 +1,20 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine oder fachgebundene Hochschulreife (Abitur) berechtigt zur direkten Zulassung zum dualen Bachelorstudium",
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Abgeschlossene mind. zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung im erlernten Beruf; auch Meister:innenbrief oder Fortbildung zur/zum staatlich geprüften Techniker:in/Betriebswirt:in",
+    "quote": "mindestens drei Jahre Berufserfahrung** im erlernten Beruf",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC (keinen Numerus Clausus)",
+    "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+    "model": null
+  }
+]

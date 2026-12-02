@@ -68,3 +68,13 @@ def test_exception_kinds_and_steps_are_fixed():
 
 def test_missing_log_is_empty(tmp_path):
     assert load_decisions(tmp_path, "nothing") == []
+
+
+def test_resolve_lines_do_not_count_as_the_subjects_decision(tmp_path):
+    a = append_decision(tmp_path, "x", step="facts", subject="field:degree", action="gap",
+                        reason="no fact", evidence={})
+    e = append_decision(tmp_path, "x", step="facts", subject="field:degree", action="exception",
+                        exception_kind="top_fact_gap", reason="missing", evidence={})
+    append_decision(tmp_path, "x", step="facts", subject="field:degree", action="resolve",
+                    reason="done", evidence={}, overrules=e["id"])
+    assert latest(load_decisions(tmp_path, "x"))["field:degree"]["id"] == a["id"]

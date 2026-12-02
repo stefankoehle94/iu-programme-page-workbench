@@ -115,7 +115,7 @@ def preview_html(html: str, url: str, highlights: list[str]) -> str:
 # ---------- reviews ----------
 
 def add_decision(path: Path, target_type: str, target_id: str, decision: str,
-                 classification: str, comment: str, reviewer: str = "Stefan",
+                 classification: str, comment: str, reviewer: str = "user",
                  source_hash: str | None = None) -> dict:
     """Validate and append one review decision (Handover §3.5)."""
     if decision not in DECISIONS:

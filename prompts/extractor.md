@@ -11,5 +11,6 @@ Rules:
 6. Ignore menus, footers, cookie text, promotions with deadlines, and links to other programmes.
 7. Marketing is not a fact. Never use slogans or praise ("100% flexibel", "die beste Wahl", "ideal für Dich") as a value, and never pick a quote that contains them. If only a marketing sentence says it, leave the fact out.
 8. Report what the page says, even when the page is the university's own page talking about the outside world (recognition, accreditation, careers, BAföG). Do not judge whether the page is allowed to prove it; a later check decides that.
+9. Prices: quote one passage that holds the study model's name, the amounts and the unit together, for example "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.". If the page shows two amounts for the same model, put both in the value in page order ("351 € 399 € mtl."); a later check reads which one is the regular price.
 
 Return your answer only in the given answer format (field, value, quote, model).

@@ -14,6 +14,11 @@
 rules:
   quote_min_words: 2        # shorter quotes ("359 €") match almost anywhere
   quote_min_chars: 8
+  # Conflict between equally reliable sources: this page kind wins first (2026-12-02).
+  # independent = independent official source (only ever backs external fields).
+  conflict_page_order: [independent, programme, iu, external]
+  # Yes/no fields: here 'ohne/kein' vs a plain value is a contradiction (2026-12-02).
+  yes_no_fields: [nc, trial_month, semester_abroad, state_recognition]
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
   both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
@@ -22,7 +27,7 @@ rules:
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
   option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
-                       content_topics, focus_areas, modules_per_semester, learning_method]
+                       contents, specialisations, modules_per_semester, learning_method]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
   # of these phrases is rejected; the extractor must find a plain quote or leave it out.
   # Case-insensitive, whole words. "100 %" also matches "100%".
@@ -34,13 +39,10 @@ rules:
   # of these makes an external claim under an internal label, so it is rejected.
   external_claim_words: ["BAföG", "Studienkredit", "Bildungskredit", "Gehalt", "Einstiegsgehalt",
                          "Verdienst", "verdienen", "Einkommen", "staatlich anerkannt",
-                         "staatlich anerkannte", "staatlich anerkannter", "akkreditiert",
+                         "staatlich anerkannte", "staatlich anerkannter", "staatliche Anerkennung",
+                         "staatlichen Anerkennung", "akkreditiert",
                          "Akkreditierung", "gleichwertig", "Arbeitsmarkt", "Jobchancen",
                          "Berufsaussichten", "Fachkräftemangel"]
-# Conflicts (Stefan, 2026-12-02): when facts of the same field and model contradict, the
-# higher-ranked page wins; equal rank and still different = gap + unresolved_conflict.
-# Rank: independent official source > the programme's own page > IU-wide page.
-# Gaps in risk: high fields are top_fact_gap exceptions for the user.
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 study_models:
@@ -48,9 +50,10 @@ study_models:
   Fernstudium Vollzeit:      [Vollzeit, Fernstudium Vollzeit]
   Fernstudium Teilzeit I:    [Teilzeit I, Teilzeit 1, Fernstudium Teilzeit I, Fernstudium Teilzeit 1]
   Fernstudium Teilzeit II:   [Teilzeit II, Teilzeit 2, Fernstudium Teilzeit II, Fernstudium Teilzeit 2]
-  Duales Studium:            [Duales Studium, Dual]
-  Duales myStudium:          [Duales myStudium]
-  Virtuelles Duales Studium: [Virtuelles Duales Studium]
+  # German inflection ("im Dualen Studium") counts as naming the model (2026-12-02)
+  Duales Studium:            [Duales Studium, Dualen Studium, Dual]
+  Duales myStudium:          [Duales myStudium, Dualen myStudium]
+  Virtuelles Duales Studium: [Virtuelles Duales Studium, Virtuellen Dualen Studium]
 fields:
   # 1 Can I get in?
   - {key: admission_abitur,      question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
@@ -74,8 +77,8 @@ fields:
   - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder"}
   - {key: next_degree,           question: career,      authority: external, risk: low,  scope: programme, label: "Weiterführender Abschluss"}
   # What will I learn? (Stefan, 2026-12-02)
-  - {key: content_topics,        question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte"}
-  - {key: focus_areas,           question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte"}
+  - {key: contents,              question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte"}
+  - {key: specialisations,       question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte"}
   - {key: modules_per_semester,  question: content,     authority: iu,       risk: low,  scope: model,     label: "Module je Semester"}
   - {key: practice,              question: content,     authority: iu,       risk: high, scope: model,     label: "Praxis / Praktikum"}
   - {key: learning_method,       question: content,     authority: iu,       risk: low,  scope: model,     label: "Lernmethode"}

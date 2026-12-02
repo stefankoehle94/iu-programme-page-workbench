@@ -168,3 +168,43 @@ def test_pages_table_header_shows_label_and_hover():
     html = pages_table([], steps)
     for s in steps:
         assert s["short"] in html and s["hint"][:20] in html
+
+
+# ---- progress strip (approved mockup 2026-12-02) ----
+
+def _strip(status, lines, exceptions=()):
+    from app.workflow import load_steps, progress_strip_html
+    return progress_strip_html("soziale-arbeit", load_steps(), status, lines, set(exceptions))
+
+
+def test_strip_has_8_clickable_chips():
+    from app.workflow import load_steps
+    steps = load_steps()
+    html = _strip({s["key"]: "done" for s in steps}, {})
+    for s in steps:
+        assert f"?page=soziale-arbeit&amp;step={s['key']}" in html or \
+               f"?page=soziale-arbeit&step={s['key']}" in html
+        assert s["short"] in html
+
+
+def test_strip_marks_exception_step_amber():
+    from app.workflow import load_steps
+    steps = load_steps()
+    html = _strip({s["key"]: "done" for s in steps}, {}, exceptions={"facts"})
+    chip = html.split("step=facts")[1].split("</a>")[0]
+    assert "wb-exc" in chip
+
+
+def test_strip_shows_one_line_per_step_and_dashed_unbuilt():
+    from app.workflow import load_steps
+    steps = load_steps()
+    status = {s["key"]: ("not_built" if s["key"] == "tracking" else "done") for s in steps}
+    html = _strip(status, {"facts": "57 accepted · 2 gaps"})
+    assert "57 accepted · 2 gaps" in html
+    assert "wb-nb" in html.split("step=tracking")[1].split("</a>")[0]
+
+
+def test_strip_escapes_text():
+    from app.workflow import load_steps
+    html = _strip({s["key"]: "done" for s in load_steps()}, {"facts": "<script>x</script>"})
+    assert "<script>x" not in html

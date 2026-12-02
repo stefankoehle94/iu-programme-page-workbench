@@ -66,9 +66,8 @@ def cmd_facts(args) -> int:
     import json
 
     from pipeline.extract import Extractor
-    from pipeline.decisions import DECISIONS_DIR
-    from pipeline.facts import (build_fact_file, load_fields, log_decisions,
-                                merge_with_previous, render_report, visible_text)
+    from pipeline.facts import (build_fact_file, load_fields, merge_with_previous,
+                                render_report, visible_text)
     from pipeline.llm import ClaudeUnavailable, claude_code_runner
 
     slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
@@ -105,14 +104,21 @@ def cmd_facts(args) -> int:
     out = ROOT / "data" / "facts" / f"{args.programme}.json"
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"))
+    # the pipeline decides every fact itself and logs why (docs/decision_log.md)
+    from pipeline.decisions import DECISIONS_DIR
+    from pipeline.fact_decide import auto_decide, log_new_decisions
+    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == args.programme)
+    doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
+                                 _load("settings.yaml").get("top_facts") or [])
+    logged = log_new_decisions(DECISIONS_DIR, args.programme, decisions)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     out.with_suffix(".report.md").write_text(render_report(doc), encoding="utf-8")
-    written = log_decisions(doc, DECISIONS_DIR, args.programme, fields)
-    print(f"decision log: {len(written)} new lines in {DECISIONS_DIR / args.programme}.jsonl")
     status = {}
     for f in doc["facts"]:
         status[f["status"]] = status.get(f["status"], 0) + 1
+    print(f"decisions logged: {logged} · open exceptions: "
+          f"{sum(1 for d in decisions if d['action'] == 'exception')}")
     print(f"facts: {len(doc['facts'])} {status} · rejected: {len(doc['rejected'])} · "
           f"conflicts: {len(doc['conflicts'])} · gaps: {[g['field'] for g in doc['gaps']]}")
     return 1 if failed else 0

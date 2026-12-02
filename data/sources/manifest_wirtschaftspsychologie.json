@@ -1,0 +1,19 @@
+{
+  "run_at": "2026-12-02T00:52:36Z",
+  "programmes": {
+    "wirtschaftspsychologie": {
+      "hub": "src_iu-de_bachelor_wirtschaftspsychologie",
+      "models": {
+        "duales-studium": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+        "fernstudium": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium"
+      },
+      "dropped_links": {
+        "hub_itself": 1,
+        "not_child_of_hub": 362,
+        "other_host": 15
+      }
+    }
+  },
+  "iu_wide": [],
+  "failures": []
+}

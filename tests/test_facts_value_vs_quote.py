@@ -225,3 +225,35 @@ def test_known_good_study_models_value_matches_quote(sources_dir, fields):
          "source_id": sid("modelle"), "model": None}
     fact, problems = validate_fact(r, fields, sources_dir, CFG, programme="x")
     assert problems == [] and fact
+
+
+# ---- found on the real re-run (2026-12-02) ----
+
+def test_value_with_promo_and_regular_keeps_only_regular(sources_dir, fields):
+    """The extractor lists both amounts as shown; the struck one is the regular price, so the
+    value becomes the regular price only and the promo is a note (never on the page)."""
+    fact, problems = validate_fact(price_raw("351 € 399 € mtl."), fields, sources_dir, CFG, "x")
+    assert problems == []
+    assert "399" in fact["value"] and "351" not in fact["value"]
+    assert "351" in fact["note"] and fact["value_as_proposed"] == "351 € 399 € mtl."
+
+
+def test_plant_promo_kept_next_to_unknown_regular_still_rejected(sources_dir, fields):
+    """PLANT: a value with the promo AND an amount that is not the struck price -> rejected."""
+    fact, problems = validate_fact(price_raw("351 € 2.444 € mtl.", quote=QUOTE + " Bis 05.01.2027 "
+                                             "mit Code SOZIAL26PLUS bewerben und 2.444€ Rabatt"),
+                                   fields, sources_dir, CFG, "x")
+    assert fact is None and any(p.startswith("price:") for p in problems)
+
+
+def test_inflected_model_name_counts_as_evidence():
+    """"im Dualen Studium oder im Dualen myStudium" names both dual models."""
+    q = "Im Dualen Studium oder im Dualen myStudium"
+    assert model_claim_problems("Duales Studium, Duales myStudium", None, q, None) == []
+
+
+def test_plant_state_recognition_inside_practice_is_external_claim(fields):
+    """PLANT: 'für die staatliche Anerkennung' is an outside-world claim in an IU field."""
+    from pipeline.facts import external_claim_problems
+    practice = next(f for f in fields if f["key"] == "practice")
+    assert external_claim_problems(practice, "Praktikum von 100 Tagen für die staatliche Anerkennung")

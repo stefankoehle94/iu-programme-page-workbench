@@ -29,9 +29,12 @@ def test_agents_show_their_model():
         assert MODELS[agent] in d
 
 
-def test_human_gates_are_marked():
+def test_user_only_at_exceptions_and_publish():
+    """2026-12-02: the pipeline decides; the user is asked only for exceptions and publishing."""
     d = dot()
-    assert d.count("Stefan") >= 4          # facts review, keywords, page approval, A/B winner
+    assert "Stefan" not in d
+    assert "exception" in d.lower() and "publish" in d.lower()
+    assert d.count("logged") >= 3           # facts, keywords, release, winner are logged decisions
 
 
 def test_unbuilt_steps_are_dashed_and_built_are_not():
