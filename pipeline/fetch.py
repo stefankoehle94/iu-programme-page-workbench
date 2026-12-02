@@ -265,12 +265,17 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
 
         def robots_txt(host: str) -> str | None:
             if host not in robots:
-                try:
-                    r = get(host + "/robots.txt")
+                robots[host] = None          # fail closed unless an answer comes
+                for attempt in range(retries + 1):   # network errors are retried too
+                    try:
+                        r = get(host + "/robots.txt")
+                    except httpx.HTTPError:
+                        if attempt < retries:
+                            time.sleep(backoff_seconds * 2 ** attempt)
+                        continue
                     robots[host] = r.text if r.status_code == 200 else (
                         "" if r.status_code == 404 else None)
-                except httpx.HTTPError:
-                    robots[host] = None
+                    break
             return robots[host]
 
         def refused(url: str, tier) -> str | None:
