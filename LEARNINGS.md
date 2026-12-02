@@ -59,6 +59,8 @@
 - The first real `create --all` found three things the fake-runner proof could not: a price gate too strict for a sentence with no amount, an H1 template that can't hold an abbreviated keyword ("bwl studieren"), and price facts rejected for 2 of 5 programmes. Run the real pipeline once early, on all programmes.
 - A source that can disappear (a brief someone deletes or breaks) must take its snapshot with it; otherwise facts a person already approved live on, backed by a file nobody stands behind any more.
 - A field list that is "the same for every programme" hid a Bachelor assumption (Abitur) that stopped every Master page; say per field which degrees it applies to, in config, with a safe fallback for unknown degrees.
+- A "missing" fact can be a page the crawl never reached: BWL and Wirtschaftspsychologie prices sat one layer deeper. Before calling a fact missing, check which page layers were fetched.
+- A new source kind must not reuse the key other readers rely on (`programme`): SEA baselines would have fed refresh and keywords. Give it its own key (`baseline_for`).
 
 ## Change for the real run
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.
