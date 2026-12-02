@@ -1,9 +1,11 @@
 {
   "programme": "psychologie",
   "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
   "images": [
     {
       "slot": "hero",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Psychologie_psci4t.webp",
       "source_id": "src_iu-de_bachelor_psychologie",
       "section_id": null,
@@ -18,6 +20,7 @@
     },
     {
       "slot": "content",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-2_udqnyh.jpg",
       "source_id": "src_iu-de_bachelor_psychologie",
       "section_id": "v-3",
@@ -32,6 +35,7 @@
     },
     {
       "slot": "career",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-3_zb3wvg.jpg",
       "source_id": "src_iu-de_bachelor_psychologie",
       "section_id": "v-3",
@@ -45,7 +49,7 @@
       "fetched_at": "2026-12-02T11:09:00Z"
     }
   ],
-  "rules_version": "sha256:892d356fc9071e7f",
+  "rules_version": "sha256:831beb8fabef498d",
   "snapshots": {
     "src_iu-de_bachelor_psychologie": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
     "src_iu-de_bachelor_psychologie_fernstudium": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4"

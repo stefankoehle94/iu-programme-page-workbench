@@ -69,6 +69,12 @@ def programme_names(root: Path = ROOT) -> dict[str, str]:
     return {p["slug"]: p["name"] for p in _programmes(root)}
 
 
+def load_brief(programme: str, root: Path = ROOT) -> dict | None:
+    """Programme brief for a programme without an IU page (data/briefs/<slug>.yaml)."""
+    path = root / "data" / "briefs" / f"{programme}.yaml"
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else None
+
+
 def programme_level(programme: str, root: Path = ROOT) -> str | None:
     """Degree level = first path segment of the hub URL (e.g. "bachelor")."""
     for p in _programmes(root):
@@ -224,51 +230,183 @@ def _slot_of(c: dict, rules: dict) -> str | None:
     return None
 
 
-def select(programme: str, root: Path = ROOT, rules: dict | None = None,
-           facts: list[dict] | None = None, name: str | None = None,
-           level: str | None = None) -> tuple[dict, dict]:
-    """Pure and deterministic: snapshots + rules + facts → (manifest without download fields, log)."""
-    rules = rules or load_rules(root)
-    facts = load_facts(programme, root) if facts is None else facts
-    name = name or programme_names(root).get(programme, programme)
-    level = level or programme_level(programme, root)
-    statuses = allowed_statuses(root)
+def _profession_problem(alt: str, facts: list[dict], rules: dict, statuses: set[str]) -> tuple[str, str] | None:
+    reasons = {r["rule"]: r["reason"] for r in rules["exclude"]}
+    for p in rules.get("licensed_professions") or []:
+        if re.search(p["alt_regex"], alt) and not _granted(p, facts, rules, statuses):
+            return "implies_licensed_profession", (f"{reasons['implies_licensed_profession']}: "
+                                                   f"{p['title']}, no usable fact grants it")
+    m = reuse.CLAIM_WORDS.search(alt)
+    if m:
+        return "claim_in_alt", f"{reasons['claim_in_alt']} ({m.group(0)!r})"
+    return None
+
+
+def _assign(kept: list[dict], rules: dict, any_hero: bool = False) -> dict[str, dict]:
+    """Slots in rules order: by slot hint (rank order), then spare pictures fill the gaps.
+    any_hero: without a hero-position picture the best-ranked picture becomes the hero."""
+    chosen: dict[str, dict] = {}
+    for slot in rules["slots"]:
+        for k in kept:
+            if k["slot_hint"] == slot and slot not in chosen and k not in chosen.values():
+                chosen[slot] = k
+                break
+    if any_hero and "hero" not in chosen and kept:
+        chosen["hero"] = kept[0]
+    for slot in rules.get("spare_fills") or []:
+        if slot in chosen:
+            continue
+        for k in kept:
+            if k not in chosen.values() and k["position"] != "hero":
+                chosen[slot] = k
+                break
+    return chosen
+
+
+def _entry(k: dict, slot: str, rules: dict, origin: str) -> dict:
+    e = {"slot": slot, "origin": origin, "source_url": k["source_url"], "source_id": k["source_id"],
+         "section_id": k["section_id"], "alt": k["alt"], "alt_source": "iu", "ai_generated": k["ai"],
+         "ai_basis": "IU's alt text says 'AI-generated'" if k["ai"] else "IU gives no AI label",
+         "rights": rules["site_assets"]["rights"]}
+    if k.get("pool_reason"):
+        e["pool_reason"] = k["pool_reason"]
+    return e
+
+
+def _finish(programme: str, mode: str, chosen: dict, log: list, rules: dict, origin: str,
+            note: str | None = None) -> tuple[dict, dict]:
+    for entry in log:
+        hit = [s for s, k in chosen.items() if k["image_id"] == entry["image_id"]]
+        entry["slot"] = hit[0] if hit else None
+    images = [_entry(chosen[s], s, rules, origin) for s in rules["slots"] if s in chosen]
+    manifest = {"programme": programme, "generated_by": GENERATED_BY, "mode": mode, "images": images}
+    out_log = {"programme": programme, "mode": mode, "candidates": log,
+               "empty_slots": [s for s in rules["slots"] if s not in chosen]}
+    if note:
+        out_log["note"] = note
+    return manifest, out_log
+
+
+def _none(programme: str, rules: dict, note: str, log: list | None = None) -> tuple[dict, dict]:
+    return ({"programme": programme, "generated_by": GENERATED_BY, "mode": "none", "images": []},
+            {"programme": programme, "mode": "none", "note": note, "candidates": log or [],
+             "empty_slots": list(rules["slots"])})
+
+
+def _judge(c: dict, rules: dict, name: str, menu: set[str], facts: list[dict],
+           statuses: set[str], level: str | None) -> tuple[dict, tuple[str, str] | None]:
+    why = _exclusion(c, rules, name, menu, facts, statuses, level)
+    entry = {k: c[k] for k in ("image_id", "source_url", "source_id", "section_id", "heading", "iu_alt")}
+    return entry, why
+
+
+def _select_snapshots(programme, root, rules, facts, name, level, statuses):
     cands, menu = candidates(programme, root)
     log, kept = [], []
     for c in cands:
-        why = _exclusion(c, rules, name, menu, facts, statuses, level)
-        entry = {k: c[k] for k in ("image_id", "source_url", "source_id", "section_id", "heading", "iu_alt")}
+        entry, why = _judge(c, rules, name, menu, facts, statuses, level)
         if why:
             log.append({**entry, "kept": False, "rule": why[0], "reason": why[1]})
             continue
         alt, ai = clean_alt(c["iu_alt"], rules)
         kept.append({**c, "alt": alt, "ai": ai, "slot_hint": _slot_of(c, rules)})
         log.append({**entry, "kept": True, "rule": None, "reason": None, "slot_hint": kept[-1]["slot_hint"]})
-    chosen: dict[str, dict] = {}
-    for slot in rules["slots"]:                                  # by mapping, in rank order
-        for k in kept:
-            if k["slot_hint"] == slot and slot not in chosen and k not in chosen.values():
-                chosen[slot] = k
-                break
-    for slot in rules.get("spare_fills") or []:                  # gaps: next spare picture
-        if slot in chosen:
+    return _finish(programme, "snapshots", _assign(kept, rules), log, rules, "snapshot")
+
+
+def _select_pool(programme, root, rules, facts, statuses, images_cfg):
+    topics = [t for t in images_cfg.get("topics") or [] if str(t).strip()]
+    if not topics:
+        return _none(programme, rules, "pool needs images.topics in the brief; none given → no pictures")
+    pool_rules = (rules.get("pool") or {})
+    min_hits = pool_rules.get("min_topic_hits", 1)
+    log, kept = [], []
+    for order, (slug, other) in enumerate(programme_names(root).items()):
+        if slug == programme or not snapshots(slug, root):
             continue
-        for k in kept:
-            if k not in chosen.values() and k["slot_hint"] != "hero" and k["position"] != "hero":
-                chosen[slot] = k
-                break
-    for entry in log:
-        hit = [s for s, k in chosen.items() if k["image_id"] == entry["image_id"]]
-        entry["slot"] = hit[0] if hit else None
-    images = [{"slot": s, "source_url": k["source_url"], "source_id": k["source_id"],
-               "section_id": k["section_id"], "alt": k["alt"], "alt_source": "iu",
-               "ai_generated": k["ai"],
-               "ai_basis": "IU's alt text says 'AI-generated'" if k["ai"] else "IU gives no AI label",
-               "rights": rules["site_assets"]["rights"]}
-              for s in rules["slots"] for k in [chosen.get(s)] if k]
-    manifest = {"programme": programme, "generated_by": GENERATED_BY, "images": images}
-    return manifest, {"programme": programme, "candidates": log,
-                      "empty_slots": [s for s in rules["slots"] if s not in chosen]}
+        cands, menu = candidates(slug, root)
+        for c in cands:
+            entry, why = _judge(c, rules, other, menu, facts, statuses, programme_level(slug, root))
+            alt, ai = clean_alt(c["iu_alt"], rules)
+            if not why:
+                for r in pool_rules.get("exclude") or []:
+                    if re.search(r["alt_regex"], alt):
+                        why = (r["rule"], r["reason"])
+                        break
+            hits = [t for t in topics if re.search(re.escape(t), f"{alt} {c['heading']}", re.I)]
+            if not why and len(hits) < min_hits:
+                why = ("pool_no_topic_match", f"none of the topics {topics} in alt or section heading")
+            entry["source_programme"] = slug
+            if why:
+                log.append({**entry, "kept": False, "rule": why[0], "reason": why[1]})
+                continue
+            reason = f"pool: topics {hits} matched in alt/heading; from programme {slug} ({c['source_id']})"
+            kept.append({**c, "alt": alt, "ai": ai, "slot_hint": _slot_of(c, rules), "hits": len(hits),
+                         "order": order, "pool_reason": reason})
+            log.append({**entry, "kept": True, "rule": None, "reason": reason, "slot_hint": kept[-1]["slot_hint"]})
+    kept.sort(key=lambda k: (-k["hits"], k["order"], k["rank"]))
+    return _finish(programme, "pool", _assign(kept, rules, any_hero=True), log, rules, "pool")
+
+
+def _select_upload(programme, root, rules, facts, statuses, images_cfg):
+    folder = root / "data" / "briefs" / programme
+    log, chosen = [], {}
+    for f in images_cfg.get("files") or []:
+        file, alt = (f.get("file") or "").strip(), (f.get("alt") or "").strip()
+        entry = {"image_id": file or "?", "file": file, "source": f.get("source"), "alt": alt}
+        why = None
+        if f.get("slot") not in rules["slots"]:
+            why = ("unknown_slot", f"slot {f.get('slot')!r} is not one of {rules['slots']}")
+        elif not file or Path(file).name != file or not (folder / file).is_file():
+            why = ("upload_file_missing", f"data/briefs/{programme}/{file} not found")
+        elif not (f.get("source") or "").strip():
+            why = ("upload_no_source", "an uploaded picture needs its source (who made it, when)")
+        elif not alt:
+            why = ("no_alt_text", "the brief gives no alt text; we write none by hand")
+        else:
+            why = _profession_problem(alt, facts, rules, statuses)
+        if why or f["slot"] in chosen:
+            log.append({**entry, "kept": False, "rule": why[0] if why else "slot_taken",
+                        "reason": why[1] if why else f"slot {f['slot']} already has a picture"})
+            continue
+        chosen[f["slot"]] = {"slot": f["slot"], "origin": "upload", "upload_file": file,
+                             "source": f["source"].strip(), "alt": alt, "alt_source": "brief",
+                             "ai_generated": bool(f.get("ai_generated")),
+                             "ai_basis": "stated in the brief" if f.get("ai_generated") else "the brief states no AI",
+                             "rights": (f.get("rights") or "").strip()}
+        log.append({**entry, "kept": True, "rule": None, "reason": None, "slot": f["slot"]})
+    images = [chosen[s] for s in rules["slots"] if s in chosen]
+    return ({"programme": programme, "generated_by": GENERATED_BY, "mode": "upload", "images": images},
+            {"programme": programme, "mode": "upload", "candidates": log,
+             "empty_slots": [s for s in rules["slots"] if s not in chosen]})
+
+
+def select(programme: str, root: Path = ROOT, rules: dict | None = None,
+           facts: list[dict] | None = None, name: str | None = None,
+           level: str | None = None) -> tuple[dict, dict]:
+    """Pure and deterministic: snapshots (or the brief) + rules + facts → (manifest without
+    download fields, log). A programme with its own IU page always uses its snapshots."""
+    rules = rules or load_rules(root)
+    facts = load_facts(programme, root) if facts is None else facts
+    name = name or programme_names(root).get(programme, programme)
+    statuses = allowed_statuses(root)
+    if snapshots(programme, root):
+        level = level or programme_level(programme, root)
+        return _select_snapshots(programme, root, rules, facts, name, level, statuses)
+    brief = load_brief(programme, root)
+    if brief is None:
+        return _none(programme, rules, "no brief and no IU page → no pictures")
+    images_cfg = brief.get("images") or {}
+    mode = images_cfg.get("mode") or "none"
+    if mode not in rules.get("brief_modes", []):
+        return _none(programme, rules, f"unknown images.mode {mode!r} in the brief → used none")
+    if mode == "generate":
+        return _none(programme, rules, "images.mode generate is not built yet → fell back to none")
+    if mode == "none":
+        return _none(programme, rules, "the brief chose images.mode none")
+    if mode == "upload":
+        return _select_upload(programme, root, rules, facts, statuses, images_cfg)
+    return _select_pool(programme, root, rules, facts, statuses, images_cfg)
 
 
 # ---------- downloads + files ----------
@@ -277,7 +415,17 @@ def _ext(url: str) -> str:
     return ".jpg" if "f_jpg" in url else (Path(urlsplit(url).path).suffix or ".bin")
 
 
-def _download(entries: list[dict], folder: Path, rules: dict) -> list[str]:
+def _copy_uploads(entries: list[dict], programme: str, root: Path, folder: Path) -> list[str]:
+    folder.mkdir(parents=True, exist_ok=True)
+    for e in entries:
+        data = (root / "data" / "briefs" / programme / e["upload_file"]).read_bytes()
+        e["file"] = "upload-" + reuse.sha256(data)[:12] + Path(e["upload_file"]).suffix.lower()
+        (folder / e["file"]).write_bytes(data)
+        e["sha256"] = reuse.sha256(data)
+    return []
+
+
+def _download(entries: list[dict], folder: Path, rules: dict, keep_extra: set | None = None) -> list[str]:
     """Fill file, sha256, fetched_at for each entry. Cache: downloads.json in the folder
     (source_url → file, sha256, fetched_at); a file is fetched only when missing."""
     import httpx
@@ -320,7 +468,8 @@ def _download(entries: list[dict], folder: Path, rules: dict) -> list[str]:
             time.sleep(1)                                        # polite
     cache_path.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=2) + "\n",
                           encoding="utf-8")
-    keep = {"manifest.json", "selection_log.json", "downloads.json"} | {e.get("file") for e in entries}
+    keep = {"manifest.json", "selection_log.json", "downloads.json"} | {e.get("file") for e in entries} \
+        | (keep_extra or set())
     for f in folder.iterdir():                                   # our own folder: drop unused files
         if f.is_file() and f.name not in keep:
             f.unlink()
@@ -362,7 +511,9 @@ def run(programmes: list[str], root: Path = ROOT) -> dict:
     for slug in programmes:
         manifest, log = select(slug, root, rules)
         folder = root / reuse.IMAGES / slug
-        problems = _download(manifest["images"], folder, rules)
+        problems = _copy_uploads([e for e in manifest["images"] if e.get("origin") == "upload"], slug, root, folder)
+        problems += _download([e for e in manifest["images"] if e.get("origin") != "upload"], folder, rules,
+                              keep_extra={e.get("file") for e in manifest["images"]})
         manifest["rules_version"] = rules_version(root)
         manifest["snapshots"] = {s["id"]: s.get("hash") for s in snapshots(slug, root)}
         _write_json(folder / "manifest.json", manifest)

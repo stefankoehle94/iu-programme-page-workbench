@@ -108,6 +108,11 @@ h1 .hl { background: var(--accent); padding: 0 0.75rem; -webkit-box-decoration-b
 .frame img { inset: 0.4rem 0.4rem 0 0.4rem; width: calc(100% - 0.8rem); height: calc(100% - 0.4rem);
              object-fit: cover; object-position: top right; }
 .frame { --frame: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1088 624' preserveAspectRatio='none'><path fill='white' d='M1046.8 10.706l35.54 602.865.31 5.294H37.822l-.279-4.704L5.02 65.724c-.356-6.008 4.164-11.239 10.206-11.667l77.658-5.498c3.686-.261 7.244 1.353 9.488 4.275l14.034 18.281L1041.46 6.013l5.05-.355.29 5.049z'/></svg>"); }
+/* hero without a photo: same frame, accent-light fill, large line icon (decorative) */
+.frame.no-photo .fill { position: absolute; inset: 0.4rem 0.4rem 0 0.4rem; display: grid; place-items: center;
+  background: var(--accent-light); color: var(--text);
+  -webkit-mask: var(--frame) center / 100% 100% no-repeat; mask: var(--frame) center / 100% 100% no-repeat; }
+.frame.no-photo svg { width: 28%; height: auto; }
 .ai-label { position: absolute; right: 0.75rem; bottom: 0.5rem; z-index: 1; color: #fff;
             font-weight: 700; font-size: 0.875rem; padding: 0 0.375rem; border-radius: var(--radius-xs);
             background: rgba(0, 0, 0, 0.6); }

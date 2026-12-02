@@ -1,9 +1,11 @@
 {
   "programme": "gesundheitsmanagement",
   "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
   "images": [
     {
       "slot": "hero",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2602-Web-Medium-Hero-Bachelor-Gesundheitsmanagement_hkrxj2.webp",
       "source_id": "src_iu-de_bachelor_gesundheitsmanagement",
       "section_id": null,
@@ -18,6 +20,7 @@
     },
     {
       "slot": "content",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Gesundheitsmanagement/2010-gesundheitsmanagement-karriere-3_mael7o.jpg",
       "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
       "section_id": "v-11",
@@ -32,6 +35,7 @@
     },
     {
       "slot": "time_model",
+      "origin": "snapshot",
       "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Gesundheitsmanagement/2010-gesundheitsmanagement-karriere-1_a0x0bm.jpg",
       "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
       "section_id": "v-12",
@@ -45,7 +49,7 @@
       "fetched_at": "2026-12-02T11:09:07Z"
     }
   ],
-  "rules_version": "sha256:892d356fc9071e7f",
+  "rules_version": "sha256:831beb8fabef498d",
   "snapshots": {
     "src_iu-de_bachelor_gesundheitsmanagement": "sha256:212f08d420ee991f226d1c3f1ceaa08d781e68049c8730248d1a220670ba81c3",
     "src_iu-de_bachelor_gesundheitsmanagement_duales-studium": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",

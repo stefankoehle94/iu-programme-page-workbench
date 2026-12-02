@@ -77,16 +77,20 @@ def _in_snapshot(url: str, refs: set[str]) -> bool:
     return url in refs or (p.netloc == "www.iu.de" and p.path in refs)   # iu.de uses /iu-logo.svg
 
 
+UPLOAD_REQUIRED = ("slot", "file", "source", "sha256", "alt", "rights")
+
+
 def entry_problems(e: dict, refs: set[str], folder: Path, known: set[str]) -> list[str]:
     name = e.get("file") or e.get("slot") or "?"
+    upload = e.get("origin") == "upload"
     problems = [f"{name}: missing {key}" + (" (alt text)" if key == "alt" else "")
-                for key in REQUIRED if not e.get(key)]
+                for key in (UPLOAD_REQUIRED if upload else REQUIRED) if not e.get(key)]
     if e.get("slot") and e["slot"] not in known:
         problems.append(f"{name}: unknown slot {e['slot']!r}")
     url = e.get("source_url") or ""
-    if urlsplit(url).netloc not in ALLOWED_HOSTS:
+    if not upload and urlsplit(url).netloc not in ALLOWED_HOSTS:
         problems.append(f"{name}: host {urlsplit(url).netloc!r} not allowed")
-    if not _in_snapshot(url, refs):
+    if not upload and not _in_snapshot(url, refs):
         problems.append(f"{name}: source_url not found in snapshot {e.get('source_id')}")
     file = e.get("file") or ""
     if file and Path(file).name != file:
@@ -195,6 +199,9 @@ def page_design_problems(html: str) -> list[str]:
     banner = soup.find(attrs={"data-case-banner": True})
     if logos and (banner is None or "Fallstudie" not in banner.get_text()):
         problems.append("IU logo shown without the case-study banner")
+    hero = soup.find("section", attrs={"data-section": "hero"})
+    if hero is not None and hero.find("img") is None and hero.select_one(".frame.no-photo") is None:
+        problems.append("hero has neither a photo nor the no-photo frame (looks unfinished)")
     primary = soup.find_all(attrs={"data-cta": "primary"})
     target = primary[0].get("href") if len(primary) == 1 else None
     for header in soup.find_all("header"):

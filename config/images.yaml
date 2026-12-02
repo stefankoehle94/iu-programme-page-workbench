@@ -104,3 +104,18 @@ site_assets:
     - {weight: 700, source_url: "https://www.iu.de/build/assets/sourcesanspro-bold-webfont-D7-0d-05.woff2",
        found_in: "https://www.iu.de/build/assets/app-Ytm5Iq1Y.css @font-face", rights: "SIL Open Font License 1.1"}
   rights: "reuse allowed by Stefan 2026-12-02 (IU's own image)"
+
+# New programmes without an IU page (Stefan 2026-12-02): the programme brief
+# data/briefs/<slug>.yaml chooses images.mode. Programmes WITH an IU page always use their own snapshots.
+#   upload   : the brief's own files (images.files: slot, file, source, alt, rights), same checks
+#   pool     : rule-based match from other programmes' snapshots by images.topics
+#   generate : not built yet → falls back to none (logged)
+#   none     : no photos; the template shows IU's design without them (cyan frame, icon)
+brief_modes: [upload, pool, generate, none]
+pool:
+  # A pooled picture must not suggest this programme's specifics.
+  exclude:
+    - rule: pool_study_model_or_place
+      alt_regex: '(?i)(fernstud|dual|mystudium|campus|präsenz|standort|studienort|hörsaal|online)'
+      reason: "the picture implies a study model or a place that this programme may not have"
+  min_topic_hits: 1          # a pooled picture needs at least this many topic words (alt, heading, source programme)

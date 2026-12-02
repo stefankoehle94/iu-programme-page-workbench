@@ -52,7 +52,9 @@
 {# The one primary CTA sits in the hero, above the fold (Stefan via Control, 2026-12-02). #}
 <a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>
 </div>
-{% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}{% endif %}
+{% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
+{% else %}{# No photo (brief images.mode none, or none passed the rules): IU's frame in cyan with an icon. #}
+<div class="frame no-photo" aria-hidden="true"><div class="fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{{ icons["cap"] | safe }}</svg></div></div>{% endif %}
 {% else %}
 <div{% if pic %} class="with-picture"{% endif %}>
 <div>
