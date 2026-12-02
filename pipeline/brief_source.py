@@ -84,6 +84,10 @@ def snapshot_brief(slug: str, briefs_dir: Path = BRIEFS_DIR, sources_dir: Path |
     base = Path(sources_dir or ROOT / "data" / "sources")
     old = base / f"src_brief-{slug}"
     brief = _load(slug, briefs_dir)
+    if isinstance(brief, dict) and not brief.get("fields"):
+        # only `instructions:` / `pages:` (an improve wish for an iu.de programme): it gives
+        # no fact, so it is no brief source at all, not a refused one (Control, 2026-12-02)
+        brief = None
     problems = [] if brief is None else [brief] if isinstance(brief, str) else \
         brief_problems(slug, brief, roles)
     if brief is None or problems:
