@@ -1,6 +1,6 @@
 # Fact report: betriebswirtschaftslehre
 
-148 accepted facts · 3 gaps · 0 unresolved conflicts · 143 rejected proposals
+692 accepted facts · 3 gaps · 0 unresolved conflicts · 157 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -46,6 +46,1094 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **career_fields**: Betriebswirte und -wirtinnen unterstützen ökonomische Entscheidungsprozesse in verschiedenen Funktionsbereichen wie Organisation, Rechnungswesen, Controlling, Personalwesen, Einkauf, Logistik oder Marketing und Vertrieb.  
   „Betriebswirte und -wirtinnen unterstützen ökonomische Entscheidungsprozesse in verschiedenen Funktionsbereichen wie Organisation, Rechnungswesen, Controlling, Personalwesen, Einkauf, Logistik oder Marketing und Vertrieb.“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **career_roles**: Accountant bzw. Buchhalter:in  
+  „Als Accountant dokumentierst Du alle Finanzdaten und Vermögenswerte, berätst die Geschäftsleitung und erstellst Gewinn- und Verlustrechnungen und Bilanzen. Im Gegensatz zur Tätigkeit in der Steuerberatung darf ein Accountant bzw. Buchhalter:in keine Jahresabschlüsse erstellen, sondern diese nur vorbereiten. Ansonsten bist Du für den reibungslosen Ablauf des Zahlungsverkehrs im Unternehmen zuständig, Du schreibst beispielsweise Rechnungen und prüfst Zahlungseingänge.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Businesscontroller:in  
+  „Der härtere Wettbewerb zwischen Unternehmen verschärft den Kostendruck – es ist daher umso wichtiger zu erkennen, wo Geld verdient oder verbrannt wird. Als Businesscontroller:in versuchst Du herauszufinden, wie man die Performance des Unternehmens st eigern kann. Daher gehören zu Deinen Aufgaben die Auswertung von Daten, der Plan-Ist-Vergleich und die Herstellung von Budgets und Forecasts, also dem "Blick in die Zukunft". Dabei arbeitest Du eng mit anderen Abteilungen und dem Management zusammen und gibst Ratschläge, wie die Unternehmensziele erreicht werden können. Entdecke weitere Karriereaussichten im Studiengang BWL - Accounting & Controlling“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: E-Commerce Manager:in  
+  „Als E-Commerce Manager:in bist Du für den Online-Auftritt Deines Unternehmens zuständig. Dein Aufgabenbereich kann dabei sehr vielfältig sein und von der Sortimentsauswahl bis zum Management von Retouren reichen. Um den Erfolg des Webshops zu sichern, optimierst Du Preise, überwachst Verkaufsprozesse und entwickelst Marketingmaßnahmen. Hierfür arbeitest Du eng mit anderen Fachabteilungen zusammen, beispielsweise aus den Bereichen Vertrieb und Marketing. Entdecke weitere Karriereaussichten im Studiengang BWL - Handelsmanagement“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Accountant bzw. Buchhalter:in  
+  „Als Accountant dokumentierst Du alle Finanzdaten und Vermögenswerte, berätst die Geschäftsleitung und erstellst Gewinn- und Verlustrechnungen und Bilanzen. Im Gegensatz zur Tätigkeit in der Steuerberatung darf ein Accountant bzw. Buchhalter:in keine Jahresabschlüsse erstellen, sondern diese nur vorbereiten. Ansonsten bist Du für den reibungslosen Ablauf des Zahlungsverkehrs im Unternehmen zuständig, Du schreibst beispielsweise Rechnungen und prüfst Zahlungseingänge.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Businesscontroller:in  
+  „Der härtere Wettbewerb zwischen Unternehmen verschärft den Kostendruck – es ist daher umso wichtiger zu erkennen, wo Geld verdient oder verbrannt wird. Als Businesscontroller:in versuchst Du herauszufinden, wie man die Performance des Unternehmens st eigern kann. Daher gehören zu Deinen Aufgaben die Auswertung von Daten, der Plan-Ist-Vergleich und die Herstellung von Budgets und Forecasts, also dem "Blick in die Zukunft". Dabei arbeitest Du eng mit anderen Abteilungen und dem Management zusammen und gibst Ratschläge, wie die Unternehmensziele erreicht werden können. Entdecke weitere Karriereaussichten im Studiengang BWL - Accounting & Controlling“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: E-Commerce Manager:in  
+  „Als E-Commerce Manager:in bist Du für den Online-Auftritt Deines Unternehmens zuständig. Dein Aufgabenbereich kann dabei sehr vielfältig sein und von der Sortimentsauswahl bis zum Management von Retouren reichen. Um den Erfolg des Webshops zu sichern, optimierst Du Preise, überwachst Verkaufsprozesse und entwickelst Marketingmaßnahmen. Hierfür arbeitest Du eng mit anderen Fachabteilungen zusammen, beispielsweise aus den Bereichen Vertrieb und Marketing. Entdecke weitere Karriereaussichten im Studiengang BWL - Handelsmanagement“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Assistenz der Geschäftsleitung  
+  „Als Assistenz der Geschäftsleitung begleitest Du aktiv zentrale Entwicklungsprozesse im Unternehmen. Du unterstützt die Geschäftsführung bei strategischen Fragen und kümmerst Dich um die Vor- und Nachbereitung von Meetings und Tagungen. Zudem bist Du verantwortlich für die Erstellung von Analysen und Entscheidungsvorlagen. Die Umsetzung, das Controlling und die Analyse von Projekten liegen ebenfalls in Deinem Aufgabengebiet. Zudem organisierst Du Termine und Reisen, klärst Personalfragen und entlastest Deine:n Vorgesetzte:n im Daily Business.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Unternehmensgründer:in  
+  „Als Unternehmensgründer:in hast Du es Dir zur Aufgabe gemacht, Deine Geschäftsidee in die Realität umzusetzen und ein neues Unternehmen zu gründen. Du trägst die Verantwortung für alle Prozesse und Entscheidungen – und hältst von Anfang an alle Fäden in der Hand. Dazu gehört auch die Herausforderung, die Finanzierung für die Gründung zu sichern und das Unternehmen in all seinen Funktionen zu leiten.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Projektmitarbeiter:in  
+  „Als Projektmitarbeiter:in bist Du verantwortlich für die Kostenüberwachung, Termineinhaltung und Sachzielerreichung im Rahmen Deines Projekts. Du trägst die fachliche Verantwortung für das Projektteam und steuerst die Projektaktivitäten. Dazu gehört die Vorbereitung und Durchführung von Projektbesprechungen und die Erstellung und Aktualisierung des Projektplans. Die Einhaltung von Richtlinien, Verfahrens- und Arbeitsanweisungen ist für Dich selbstverständlich.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Customer Experience Manager:in  
+  „Welche Stationen hat unser Kundenlebenszyklus ? Wie gestalte ich ihn möglichst angenehm? Als Customer Experience Manager:in beantwortest Du diese zentralen Fragen. Dafür erhebst Du eigenständig Daten und analysierst auf ihrer Grundlage die Customer Journey, das Potenzial eines Bereichs oder den Bedarf bei der Zielgruppe. Außerdem entwickelst Du Maßnahmen, mit denen Du die Qualität sichern kannst.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **career_roles**: (Senior) Consultant im Bereich Service Management & Customer Experience  
+  „Mit was kann ich meine Kund:innen an welcher Stelle ansprechen? Als Consultant bestimmst Du den sogenannten Reifegrad der Kundschaft und leitest daraus Handlungsempfehlungen für die Geschäftsführung ab. Gemeinsam mit ihr stellst Du Customer Experience Strategien auf oder versuchst, die aktuelle Customer Journey zu verbessern. Auch im Change Management ist Deine Expertise gefragt.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **career_roles**: Customer Journey Manager:in  
+  „Vom ersten Aufmerksamwerden bis hin zum Kauf: Du siehst Dir genau an, welche Berührungspunkte ein:e Kund:in mit Deinem Unternehmen hat . Um diese Reise so angenehm wie möglich zu gestalten, arbeitest Du mit allen Abteilungen von Marketing über Sales bis hin zum Kundenservice zusammen. Dabei stützt Du Dich auch auf Deine Erkenntnisse aus Customer Journey, Potenzial- oder Bedarfsanalysen.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **career_roles**: Digital Transformation Manager:in  
+  „Du bist für nichts weniger verantwortlich als für die Zukunft. Die neuesten Digitalisierungstrends hast Du immer im Blick – und kannst diese gezielt für Deine Organisation einsetzen. Und zwar funktionsübergreifend mit kollaborativen Tools. Du konzipierst Digitalisierungsmodelle mit strategischem Weitblick, erstellst Potenzialanalysen für einzelne Geschäftsprozesse und Funktionen in Unternehmen. Häufig bist Du auch fürs Change Management zuständig und leitest entsprechende Transformationsprozesse in die Wege.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **career_roles**: Digital Project Lead  
+  „Auf Dich wartet eine leitende Funktion für übergeordnete Digitalisierungsprojekte mit entsprechenden Projektteams. Dazu brauchst Du viel Führungserfahrung im Projektkontext und gleichzeitig viel kollaboratives Know-how. Du konzipierst abteilungsübergreifende Digitalisierungsprojekte und bringst sie mit hoher Effizienz zum Laufen. Deine fachliche und disziplinarische Verantwortung für das Projektteam enthält auch das Coaching und Weiterentwicklung der Mitarbeiter:innen durch „Training on the Job“.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **career_roles**: Digital Consultant  
+  „Du bist gut darin, Dein Wissen zu vermitteln? Dann ist die Arbeit als Digital Consultant das Richtige für Dich! Dabei berätst und betreust Du Unternehmen in strategischen und operativen Digitalisierungsthemen. Mit Deinem Fachwissen, zum Beispiel in Finance, Controlling oder HR-Themen, sorgst Du für effektives Projektmanagement. Du schöpfst die Digitalisierungspotentiale von Geschäftsprozessen aus und führst Unternehmen so zum Erfolg.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen im Management  
+  „Grundlagen im Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 1: Wirtschaft  
+  „Praxisreflexion 1: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Managment und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Managment und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Agiles Projektmanagement  
+  „Praxisprojekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftsmathematik  
+  „Wirtschaftsmathematik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 2: Wirtschaft  
+  „Praxisreflexion 2: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Steuerlehre  
+  „Steuerlehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Corporate Social Responsibility  
+  „Praxisprojekt: Corporate Social Responsibility 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanung und - kontrolle  
+  „Unternehmensplanung und - kontrolle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 3: Wirtschaft  
+  „Praxisreflexion 3: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Unternehmensführung  
+  „Personal und Unternehmensführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Digitale Business-Modelle  
+  „Praxisprojekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 4: Wirtschaft  
+  „Praxisreflexion 4: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Betriebswirtschaftslehre  
+  „Seminar: Aktuelle Themen der Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Wirtschaftspolitik  
+  „Praxisprojekt: Wirtschaftspolitik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich A  
+  „Wahlpflichtbereich A 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 5: Wirtschaft  
+  „Praxisreflexion 5: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich B  
+  „Wahlpflichtbereich B 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Megatrends im Unternehmenskontext  
+  „Praxisprojekt: Megatrends im Unternehmenskontext 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 20“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 6: Wirtschaft  
+  „Praxisreflexion 6: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Unternehmensgründung  
+  „Praxisprojekt: Unternehmensgründung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 7: Wirtschaft  
+  „Praxisreflexion 7: Wirtschaft 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Generative KI im Unternehmenskontext  
+  „Praxisprojekt: Generative KI im Unternehmenskontext 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 1  
+  „Praxisprojekt 1 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftsmathematik  
+  „Wirtschaftsmathematik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Steuerlehre  
+  „Steuerlehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 2  
+  „Praxisprojekt 2 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Corporate Social Responsibility  
+  „Projekt: Corporate Social Responsibility 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspolitik  
+  „Projekt: Wirtschaftspolitik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 3  
+  „Praxisprojekt 3 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen im Management  
+  „Grundlagen im Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 4  
+  „Praxisprojekt 4 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Unternehmensgründung  
+  „Projekt: Unternehmensgründung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanung und -kontrolle  
+  „Unternehmensplanung und -kontrolle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Betriebswirtschaftslehre  
+  „Seminar: Aktuelle Themen der Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 5  
+  „Praxisprojekt 5 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Megatrends im Unternehmenskontext  
+  „Projekt: Megatrends im Unternehmenskontext 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Personal- und Unternehmensführung  
+  „Personal- und Unternehmensführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Vertiefungsmodul  
+  „Vertiefungsmodul 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 6  
+  „Praxisprojekt 6 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Vertiefungsmodul  
+  „Vertiefungsmodul 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul Fernstudium  
+  „Wahlpflichtmodul Fernstudium 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftsmathematik  
+  „Wirtschaftsmathematik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Buchhaltung und Bilanzierung in Österreich*  
+  „Buchhaltung und Bilanzierung in Österreich* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Steuerlehre  
+  „Steuerlehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmenssteuern und -abgaben in Österreich*  
+  „Unternehmenssteuern und -abgaben in Österreich* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Corporate Social Responsibility  
+  „Projekt: Corporate Social Responsibility 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das österreichische Privatrecht*  
+  „Einführung in das österreichische Privatrecht* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen im Management  
+  „Grundlagen im Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspolitik  
+  „Projekt: Wirtschaftspolitik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanung und -kontrolle  
+  „Unternehmensplanung und -kontrolle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Betriebswirtschaftslehre  
+  „Seminar: Aktuelle Themen der Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Unternehmensführung  
+  „Personal und Unternehmensführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Unternehmensgründung  
+  „Projekt: Unternehmensgründung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Megatrends im Unternehmenskontext  
+  „Projekt: Megatrends im Unternehmenskontext 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling  
+  „Controlling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Finance und Controlling  
+  „Digital Finance und Controlling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Aktuelle Themen im Sozialmanagement  
+  „Aktuelle Themen im Sozialmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Soziale Arbeit  
+  „Einführung in die Soziale Arbeit 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Transport, Umschlag und Lagerung  
+  „Transport, Umschlag und Lagerung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Supply Chain Management  
+  „Supply Chain Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen Handelsmanagement  
+  „Grundlagen Handelsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Internationale Marktforschung  
+  „Internationale Marktforschung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelles Management  
+  „Interkulturelles Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Pflegemanagement  
+  „Einführung in das Pflegemanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Gesundheitsökonomie  
+  „Einführung in die Gesundheitsökonomie 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeits- und Qualitätsmanagement  
+  „Nachhaltigkeits- und Qualitätsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltige Technologien  
+  „Nachhaltige Technologien 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Future Commerce  
+  „Digital Future Commerce 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital HR  
+  „Digital HR 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projektmanagement  
+  „Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Programmmanagement und Projektcontrolling  
+  „Programmmanagement und Projektcontrolling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesprächsführung und Verhandlungstechniken  
+  „Gesprächsführung und Verhandlungstechniken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Organisationsentwicklung  
+  „Projekt: Organisationsentwicklung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Abgabenordnung und Erbschaftssteuer  
+  „Abgabenordnung und Erbschaftssteuer 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Körperschaft -und Gewerbesteuer  
+  „Körperschaft -und Gewerbesteuer 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Onlinemarketing  
+  „Onlinemarketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Social-Media-Marketing  
+  „Social-Media-Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Future Industry  
+  „Digital Future Industry 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Produktentwicklung 4.0  
+  „Produktentwicklung 4.0 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Banken und Versicherungen  
+  „Banken und Versicherungen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Banken und Versicherungen  
+  „Projekt: Banken und Versicherungen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der IT- und ERP-Systeme  
+  „Grundlagen der IT- und ERP-Systeme 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Data Analytics und Big Data  
+  „Data Analytics und Big Data 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Business Intelligence  
+  „Business Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Artificial Intelligence  
+  „Artificial Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Artificial Intelligence  
+  „Projekt: Artificial Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Financial Services Management I  
+  „Financial Services Management I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einkauf, Beschaffung und Distribution  
+  „Einkauf, Beschaffung und Distribution 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Finance  
+  „Corporate Finance 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interkulturelle Herausforderungen im International Business  
+  „Projekt: Interkulturelle Herausforderungen im International Business 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Governance, Compliance und Risikomanagement  
+  „Governance, Compliance und Risikomanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Unternehmensbewertung  
+  „Projekt: Unternehmensbewertung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpsychologie  
+  „Sozialpsychologie 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Green und Social Logistics  
+  „Green und Social Logistics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen des Logistikmanagements  
+  „Seminar: Aktuelle Themen des Logistikmanagements 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: E-Commerce I  
+  „E-Commerce I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Supply Chain Management  
+  „Supply Chain Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Globale Unternehmen und Globalisierung  
+  „Globale Unternehmen und Globalisierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Personalmanagement  
+  „Internationales Personalmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitätsmanagement in der Pflege  
+  „Qualitätsmanagement in der Pflege 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeit aus Konsumentenperspektive  
+  „Nachhaltigkeit aus Konsumentenperspektive 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Innovation im Digital Environment  
+  „Innovation im Digital Environment 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Marketing Analytics  
+  „Projekt: Marketing Analytics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Neue Formen der Zusammenarbeit  
+  „Projekt: Neue Formen der Zusammenarbeit 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Projektsimulation  
+  „Projekt: Projektsimulation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftspsychologie  
+  „Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership I  
+  „Advanced Leadership I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Einkommensteuer  
+  „Projekt: Einkommensteuer 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Verkehrssteuern  
+  „Seminar: Verkehrssteuern 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: New Work  
+  „Projekt: New Work 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital and Mobile Campaigns  
+  „Digital and Mobile Campaigns 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fertigungsverfahren Industrie 4.0  
+  „Fertigungsverfahren Industrie 4.0 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digitalisierung in der Produktion  
+  „Digitalisierung in der Produktion 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Finance  
+  „Corporate Finance 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Finanzmanagement  
+  „Finanzmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen des Datenschutzes und der IT-Sicherheit für nicht-technische Studiengänge  
+  „Grundlagen des Datenschutzes und der IT-Sicherheit für nicht-technische Studiengänge 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Data Analysis  
+  „Advanced Data Analysis 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Business Intelligence  
+  „Projekt: Business Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in Data Science  
+  „Einführung in Data Science 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Programmierung mit Python  
+  „Einführung in die Programmierung mit Python 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Objektorientierte und funktionale Programmierung mit Python  
+  „Projekt: Objektorientierte und funktionale Programmierung mit Python 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einkauf, Beschaffung und Distribution  
+  „Einkauf, Beschaffung und Distribution 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting I  
+  „Business Consulting I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting II  
+  „Business Consulting II 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projektmanagement  
+  „Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Generative KI im Unternehmenskontext  
+  „Projekt: Generative KI im Unternehmenskontext 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Internationales Management  
+  „Projekt: Internationales Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: International Accounting  
+  „International Accounting 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konzernrechnungswesen  
+  „Konzernrechnungswesen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialmanagement  
+  „Sozialmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialwirtschaft und Sozialökonomie  
+  „Sozialwirtschaft und Sozialökonomie 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Logistics Operations Management  
+  „Logistics Operations Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Entwurf und Planung logistischer Systeme  
+  „Entwurf und Planung logistischer Systeme 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Relationship Management  
+  „Customer Relationship Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Internationale Handelsstrategien  
+  „Internationale Handelsstrategien 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Vertragsmanagement  
+  „Internationales Vertragsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Pflegecontrolling  
+  „Pflegecontrolling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Handlungsansätze im Pflegemarkt  
+  „Handlungsansätze im Pflegemarkt 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar Nachhaltiges Management  
+  „Seminar Nachhaltiges Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Circular Economy  
+  „Circular Economy 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Webshop und Plattformen  
+  „Webshop und Plattformen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Finance und Controlling  
+  „Digital Finance und Controlling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Design Thinking  
+  „Projekt: Design Thinking 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialaspekte des Projektmanagements  
+  „Spezialaspekte des Projektmanagements 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agile Transformation in Organisationen  
+  „Projekt: Agile Transformation in Organisationen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanspiel  
+  „Unternehmensplanspiel 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Steuerrecht  
+  „Internationales Steuerrecht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalcontrolling und Payroll  
+  „Personalcontrolling und Payroll 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Cross Media Marketing  
+  „Projekt: Cross Media Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der industriellen Softwaretechnik  
+  „Grundlagen der industriellen Softwaretechnik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Industriebetriebslehre  
+  „Seminar: Aktuelle Themen der Industriebetriebslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Nachhaltiges Management  
+  „Seminar: Nachhaltiges Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeit und Innovation im Finanzwesen  
+  „Nachhaltigkeit und Innovation im Finanzwesen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebssysteme, Rechnernetze und verteilte Systeme  
+  „Betriebssysteme, Rechnernetze und verteilte Systeme 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitätssicherung im Softwareprozess  
+  „Qualitätssicherung im Softwareprozess 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Programmierung mit Python  
+  „Einführung in die Programmierung mit Python 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Data Analysis  
+  „Advanced Data Analysis 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Cloud Computing  
+  „Cloud Computing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI-Exzellenz mit kreativen Prompt-Techniken  
+  „Projekt: KI-Exzellenz mit kreativen Prompt-Techniken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Italienisch  
+  „Fremdsprache Italienisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Französisch  
+  „Fremdsprache Französisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Spanisch  
+  „Fremdsprache Spanisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Salesforce Fundamentals  
+  „Project: Salesforce Fundamentals 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: CRM with Salesforce Service Cloud  
+  „Project: CRM with Salesforce Service Cloud 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandter Vertrieb I  
+  „Angewandter Vertrieb I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandter Vertrieb II  
+  „Angewandter Vertrieb II 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung I  
+  „Personalwesen Spezialisierung I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung II  
+  „Personalwesen Spezialisierung II 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Karriereplan  
+  „Persönlicher Karriereplan 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Elevator Pitch  
+  „Persönlicher Elevator Pitch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Dynamics 365 Business Central - Financial Company Setup  
+  „Project: Dynamics 365 Business Central - Financial Company Setup 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Dynamics 365 Business Central - Business Processes with Focus on Sales and Distribution  
+  „Project: Dynamics 365 Business Central - Business Processes with Focus on Sales and Distribution 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: SAP S/4HANA - Financial Company Setup incl. Human Capital Management  
+  „Project: SAP S/4HANA - Financial Company Setup incl. Human Capital Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: SAP S/4HANA - Business Processes  
+  „Project: SAP S/4HANA - Business Processes 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Financial Services Management I  
+  „Financial Services Management I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einkauf, Beschaffung und Distribution  
+  „Einkauf, Beschaffung und Distribution 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Finance  
+  „Corporate Finance 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projektmanagement  
+  „Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Lebenslanges und digitales Lernen: Kompetenzen und Praktiken  
+  „Lebenslanges und digitales Lernen: Kompetenzen und Praktiken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Green Branding & Marketing: Strategien, Herausforderungen und Praktiken  
+  „Green Branding & Marketing: Strategien, Herausforderungen und Praktiken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Biodiversität: Herausforderungen, Handlungsfelder und Lösungsansätze  
+  „Biodiversität: Herausforderungen, Handlungsfelder und Lösungsansätze 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Klimawandel: Herausforderungen, Handlungsfelder und Lösungsansätze  
+  „Klimawandel: Herausforderungen, Handlungsfelder und Lösungsansätze 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Self-Leadership: Kompetenzen und Praktiken  
+  „Self-Leadership: Kompetenzen und Praktiken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Büromanagement: Einführung  
+  „Büromanagement: Einführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Büromanagement: Vertiefung  
+  „Büromanagement: Vertiefung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Process Innovation with Copilot  
+  „Project: Process Innovation with Copilot 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I  
+  „Studium Generale I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale II  
+  „Studium Generale II 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Sustainable Finance  
+  „Projekt: Sustainable Finance 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Praktikum: Wirtschaft & Management  
+  „Praktikum: Wirtschaft & Management 30“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interaktion und Kommunikation in Organisationen  
+  „Interaktion und Kommunikation in Organisationen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personal Skills  
+  „Personal Skills 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Public Speaking  
+  „Projekt: Public Speaking 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Mediation  
+  „Konfliktmanagement und Mediation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Dienstleistungsmanagement  
+  „Dienstleistungsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Buchhaltung und Bilanzierung in Österreich*  
+  „Buchhaltung und Bilanzierung in Österreich* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Storytelling  
+  „Storytelling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Marketing Analytics  
+  „Projekt: Marketing Analytics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitative Forschungsmethoden  
+  „Qualitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeit aus Konsumentenperspektive  
+  „Nachhaltigkeit aus Konsumentenperspektive 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltigkeit aus Konsumentenperspektive  
+  „Projekt: Nachhaltigkeit aus Konsumentenperspektive 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das österreichische Privatrecht*  
+  „Einführung in das österreichische Privatrecht* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Relationship Management  
+  „Customer Relationship Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer-Centered Data  
+  „Customer-Centered Data 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Customer Journey  
+  „Projekt: Customer Journey 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Unternehmensführung  
+  „Personal und Unternehmensführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Centric Transformation  
+  „Customer Centric Transformation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Customer Centric Organisation  
+  „Seminar: Customer Centric Organisation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanspiel  
+  „Unternehmensplanspiel 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Communication und PR  
+  „Corporate Communication und PR 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Experience und Design  
+  „Customer Experience und Design 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Management  
+  „Digital Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Influencer Marketing und Social Selling  
+  „Influencer Marketing und Social Selling 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Internationale Medienwirtschaft  
+  „Internationale Medienwirtschaft 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Marketing und Branding  
+  „Internationales Marketing und Branding 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Mediendistribution  
+  „Mediendistribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienprozesse  
+  „Medienprozesse 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienrecht und Datenschutz für nicht-technische Studiengänge  
+  „Medienrecht und Datenschutz für nicht-technische Studiengänge 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienwirkung und Kommunikation  
+  „Medienwirkung und Kommunikation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienmarketing  
+  „Medienmarketing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Online Sales Management und Distribution  
+  „Online Sales Management und Distribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Online- und Social-Media-Marketing  
+  „Online- und Social-Media-Marketing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Operational Research and Applications  
+  „Operational Research and Applications 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Social Media Kampagnen und Commerce  
+  „Social Media Kampagnen und Commerce 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Big Data und Web-Analytics  
+  „Big Data und Web-Analytics 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Experience Insights  
+  „Customer Experience Insights 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Data Analyst  
+  „Data Analyst 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Business und Psychologie  
+  „Digital Business und Psychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Marktforschungsmethoden  
+  „Digitale Marktforschungsmethoden 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Produktentwicklung  
+  „Digitale Produktentwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Market Research and Media  
+  „Market Research and Media 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Markt- und Werbepsychologie  
+  „Markt- und Werbepsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Media-UX  
+  „Media-UX 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Research Foundations  
+  „Research Foundations 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: UX-Anwendungen  
+  „UX-Anwendungen 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: User Research und UX-Prototyping  
+  „User Research und UX-Prototyping 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Big Data und Web-Analytics  
+  „Big Data und Web-Analytics 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting  
+  „Business Consulting 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Business-Controlling  
+  „Business-Controlling 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Communication und PR  
+  „Corporate Communication und PR 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Experience Insights  
+  „Customer Experience Insights 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Experience und Design  
+  „Customer Experience und Design 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Data Analyst  
+  „Data Analyst 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Business und Psychologie  
+  „Digital Business und Psychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Management  
+  „Digital Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Produktentwicklung  
+  „Digitale Produktentwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Marktforschungsmethoden  
+  „Digitale Marktforschungsmethoden 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Eventmanagement  
+  „Eventmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Französisch  
+  „Fremdsprache Französisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Italienisch  
+  „Fremdsprache Italienisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Spanisch  
+  „Fremdsprache Spanisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Influencer Marketing und Social Selling  
+  „Influencer Marketing und Social Selling 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: International Management and Digitalization  
+  „International Management and Digitalization 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Internationale Medienwirtschaft  
+  „Internationale Medienwirtschaft 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Marketing und Branding  
+  „Internationales Marketing und Branding 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Karriere-Entwicklung  
+  „Karriere-Entwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Coaching  
+  „Konfliktmanagement und Coaching 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership und Design Thinking  
+  „Leadership und Design Thinking 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Market Research and Media  
+  „Market Research and Media 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Markt- und Werbepsychologie  
+  „Markt- und Werbepsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Mastering Prompts  
+  „Mastering Prompts 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Media-UX  
+  „Media-UX 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Mediendistribution  
+  „Mediendistribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienmarketing  
+  „Medienmarketing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienprozesse  
+  „Medienprozesse 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienwirkung und Kommunikation  
+  „Medienwirkung und Kommunikation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Medienrecht und Datenschutz für nicht-technische Studiengänge  
+  „Medienrecht und Datenschutz für nicht-technische Studiengänge 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Management von Innovationen  
+  „Methoden und Management von Innovationen 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Microsoft ERP- Dynamics 365 Business Central - Functional Consultant  
+  „Microsoft ERP- Dynamics 365 Business Central - Functional Consultant 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: New Work und Digital HR  
+  „New Work und Digital HR 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Online Sales Management und Distribution  
+  „Online Sales Management und Distribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Operational Research and Applications  
+  „Operational Research and Applications 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Salesforce Platform Management  
+  „Project: Salesforce Platform Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Research Foundations  
+  „Research Foundations 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Salesforce Platform Development  
+  „Salesforce Platform Development 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Service Operations Management  
+  „Service Operations Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Smart Services  
+  „Angewandte Smart Services 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: SAP - SAP S/4HANA Business Process Integration - Application Associate  
+  „SAP - SAP S/4HANA Business Process Integration - Application Associate 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Social Media Kampagnen und Commerce  
+  „Social Media Kampagnen und Commerce 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I und II  
+  „Studium Generale I und II 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Supply Chain Management  
+  „Supply Chain Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Tourismusmanagement  
+  „Tourismusmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: UX-Anwendungen  
+  „UX-Anwendungen 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmerisches Hotelmanagement  
+  „Unternehmerisches Hotelmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: User Research und UX-Prototyping  
+  „User Research und UX-Prototyping 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Verhandlungs- und Konfliktmanagement  
+  „Verhandlungs- und Konfliktmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership I  
+  „Advanced Leadership I 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Buchhaltung und Bilanzierung in Österreich*  
+  „Buchhaltung und Bilanzierung in Österreich* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das österreichische Privatrecht*  
+  „Einführung in das österreichische Privatrecht* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Customer Relationship Management  
+  „Customer Relationship Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Internationales Brand Management  
+  „Internationales Brand Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Marketing Analytics  
+  „Projekt: Marketing Analytics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Unternehmensführung  
+  „Personal und Unternehmensführung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Verhalten in Organisationen  
+  „Verhalten in Organisationen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Organisationsentwicklung  
+  „Projekt: Organisationsentwicklung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanung und -kontrolle  
+  „Unternehmensplanung und -kontrolle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftspolitik  
+  „Wirtschaftspolitik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership II  
+  „Advanced Leadership II 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Corporate Social Responsibility  
+  „Projekt: Corporate Social Responsibility 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeits- und Qualitätsmanagement  
+  „Nachhaltigkeits- und Qualitätsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Gesprächsführung und Verhandlungstechniken  
+  „Gesprächsführung und Verhandlungstechniken 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Betriebswirtschaftslehre  
+  „Seminar: Aktuelle Themen der Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanspiel  
+  „Unternehmensplanspiel 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Agile Management and Global Sourcing  
+  „Agile Management and Global Sourcing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business Intelligence  
+  „Business Intelligence 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business-Controlling  
+  „Business-Controlling 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Entrepreneurship and Innovation  
+  „Digital Entrepreneurship and Innovation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Geschäftsmodelle  
+  „Digitale Geschäftsmodelle 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Fundraising und Nonprofit Management  
+  „Fundraising und Nonprofit Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Globale Organisationsentwicklung und Change Management  
+  „Globale Organisationsentwicklung und Change Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: International Management  
+  „International Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Intrapreneurship  
+  „Intrapreneurship 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung  
+  „Personalwesen Spezialisierung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitswelt 4.0  
+  „Arbeitswelt 4.0 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting  
+  „Business Consulting 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Coaching  
+  „Konfliktmanagement und Coaching 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Organisationspsychologie  
+  „Organisationspsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Digital Skills  
+  „Personal und Digital Skills 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personal- und Betriebspsychologie  
+  „Personal- und Betriebspsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Positives Kommunikationsmanagement  
+  „Positives Kommunikationsmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Accounting and Financing  
+  „Accounting and Financing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Agile Management and Global Sourcing  
+  „Agile Management and Global Sourcing 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitswelt 4.0  
+  „Arbeitswelt 4.0 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting  
+  „Business Consulting 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business Intelligence  
+  „Business Intelligence 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Business-Controlling  
+  „Business-Controlling 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Entrepreneurship and Innovation  
+  „Digital Entrepreneurship and Innovation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Geschäftsmodelle  
+  „Digitale Geschäftsmodelle 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Transformation  
+  „Digitale Transformation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Französisch  
+  „Fremdsprache Französisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Italienisch  
+  „Fremdsprache Italienisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Spanisch  
+  „Fremdsprache Spanisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Fundraising und Nonprofit Management  
+  „Fundraising und Nonprofit Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Globale Organisationsentwicklung und Change Management  
+  „Globale Organisationsentwicklung und Change Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: International Management  
+  „International Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Karriere-Entwicklung  
+  „Karriere-Entwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Coaching  
+  „Konfliktmanagement und Coaching 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Mastering Prompts  
+  „Mastering Prompts 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Management von Innovationen  
+  „Methoden und Management von Innovationen 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Organisationspsychologie  
+  „Organisationspsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Digital Skills  
+  „Personal und Digital Skills 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personal- und Betriebspsychologie  
+  „Personal- und Betriebspsychologie 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung  
+  „Personalwesen Spezialisierung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Positives Kommunikationsmanagement  
+  „Positives Kommunikationsmanagement 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Salesforce Platform Development  
+  „Project: Salesforce Platform Development 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Salesforce Platform Management  
+  „Salesforce Platform Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale  
+  „Studium Generale 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Supply Chain Management  
+  „Supply Chain Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensfinanzierung  
+  „Unternehmensfinanzierung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftsprüfung und Steuern  
+  „Wirtschaftsprüfung und Steuern 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Business-Modelle  
+  „Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Skills  
+  „Digital Skills 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Wirtschaftsinformatik  
+  „Einführung in die Wirtschaftsinformatik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Agiles Projektmanagement  
+  „Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Recht  
+  „Recht 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das österreichische Privatrecht*  
+  „Einführung in das österreichische Privatrecht* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Statistical Computing  
+  „Statistical Computing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Onlinemarketing  
+  „Onlinemarketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Cross Media Marketing  
+  „Projekt: Cross Media Marketing 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftsmathematik  
+  „Wirtschaftsmathematik 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Einkauf, Beschaffung und Distribution  
+  „Einkauf, Beschaffung und Distribution 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Verhalten in Organisationen  
+  „Verhalten in Organisationen 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digital HR  
+  „Digital HR 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: New Work  
+  „Projekt: New Work 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Buchhaltung und Bilanzierung in Österreich*  
+  „Buchhaltung und Bilanzierung in Österreich* 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Finance und Controlling  
+  „Digital Finance und Controlling 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Business Intelligence  
+  „Business Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Business Intelligence  
+  „Projekt: Business Intelligence 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Nachhaltigkeits- und Qualitätsmanagement  
+  „Nachhaltigkeits- und Qualitätsmanagement 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Digitalisierung  
+  „Seminar: Aktuelle Themen der Digitalisierung 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensplanspiel  
+  „Unternehmensplanspiel 5“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Produktentwicklung  
+  „Digitale Produktentwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Transformation  
+  „Digitale Transformation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Entrepreneurial Management  
+  „Entrepreneurial Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Growth Hacking Trends  
+  „Growth Hacking Trends 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Intrapreneurship  
+  „Intrapreneurship 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Lean Product Management  
+  „Lean Product Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Online Sales Management und Distribution  
+  „Online Sales Management und Distribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Smart Services  
+  „Angewandte Smart Services 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Augmented, Mixed und Virtual Reality  
+  „Augmented, Mixed und Virtual Reality 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Cloud Computing und Programming  
+  „Cloud Computing und Programming 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Data Science und Artificial Intelligence  
+  „Data Science und Artificial Intelligence 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Data Science und Deep Learning  
+  „Data Science und Deep Learning 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Innovative Technologien und Nachhaltigkeit  
+  „Innovative Technologien und Nachhaltigkeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Robotics und Automatisierung  
+  „Robotics und Automatisierung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: User Testing und Prototyping  
+  „User Testing und Prototyping 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership  
+  „Advanced Leadership 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Smart Services  
+  „Angewandte Smart Services 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Augmented, Mixed und Virtual Reality  
+  „Augmented, Mixed und Virtual Reality 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: AWS Cloud Specialization  
+  „AWS Cloud Specialization 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting  
+  „Business Consulting 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Cloud Computing und Programming  
+  „Cloud Computing und Programming 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Data Science und Artificial Intelligence  
+  „Data Science und Artificial Intelligence 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Data Science und Deep Learning  
+  „Data Science und Deep Learning 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Produktentwicklung  
+  „Digitale Produktentwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Transformation  
+  „Digitale Transformation 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: E-Commerce  
+  „E-Commerce 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Entrepreneurial Management  
+  „Entrepreneurial Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Französisch  
+  „Fremdsprache Französisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Italienisch  
+  „Fremdsprache Italienisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Spanisch  
+  „Fremdsprache Spanisch 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Growth Hacking Trends  
+  „Growth Hacking Trends 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Innovationen im Supply Chain Management  
+  „Innovationen im Supply Chain Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Innovative Technologien und Nachhaltigkeit  
+  „Innovative Technologien und Nachhaltigkeit 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Intrapreneurship  
+  „Intrapreneurship 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Karriere-Entwicklung  
+  „Karriere-Entwicklung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Coaching  
+  „Konfliktmanagement und Coaching 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Lean Product Management  
+  „Lean Product Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing Campaigns  
+  „Marketing Campaigns 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Mastering Prompts  
+  „Mastering Prompts 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Microsoft ERP- Dynamics 365 Business Central - Functional Consultant  
+  „Microsoft ERP- Dynamics 365 Business Central - Functional Consultant 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Online Sales Management und Distribution  
+  „Online Sales Management und Distribution 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Robotics und Automatisierung  
+  „Robotics und Automatisierung 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Salesforce Platform Development  
+  „Project: Salesforce Platform Development 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Salesforce Platform Management  
+  „Salesforce Platform Management 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: SAP - SAP S/4HANA Business Process Integration - Application Associate  
+  „SAP - SAP S/4HANA Business Process Integration - Application Associate 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Smart Services  
+  „Smart Services 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale  
+  „Studium Generale 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
+- **contents**: User Testing und Prototyping  
+  „User Testing und Prototyping 10“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/, 2026-12-02, the programme's own IU page
 - **contents**: Betriebswirtschaftliche Grundlagen, Marktforschung, (Online-)Marketing, internationales Handelsrecht, Optimierung von Wertschöpfungsketten  
   „betriebswirtschaftlichen Grundlagen, Marktforschung, und (Online-)Marketing“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/handelsmanagement/, 2026-12-02, the programme's own IU page
 - **contents**: BWL/VWL, Logistikmanagement, internationale Logistik und Supply Chain Management, Operations-Research und IT-Anwendungen in der Logistik, Nachhaltigkeit  
@@ -316,6 +1404,31 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales myStudium): no accepted fact for this study model
 
+## Page sections read by rule (course plan, career roles)
+
+- not_run: inhalte → contents on duales-studium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on duales-studium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- not_run: inhalte → contents on duales-studium/accounting-controlling: 0 of 0 kept — several course plans on this page (e.g. one per ECTS option); not read, because a module would not say which plan it belongs to
+- unread: karriere → career_roles on duales-studium/accounting-controlling: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on duales-studium/dms: 35 of 35 kept
+- ok: karriere → career_roles on duales-studium/dms: 3 of 3 kept
+- ok: inhalte → contents on duales-studium/ds: 32 of 35 kept
+- ok: karriere → career_roles on duales-studium/ds: 3 of 3 kept
+- not_run: inhalte → contents on duales-studium/handelsmanagement: 0 of 0 kept — several course plans on this page (e.g. one per ECTS option); not read, because a module would not say which plan it belongs to
+- unread: karriere → career_roles on duales-studium/handelsmanagement: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- not_run: inhalte → contents on duales-studium/logistikmanagement: 0 of 0 kept — several course plans on this page (e.g. one per ECTS option); not read, because a module would not say which plan it belongs to
+- unread: karriere → career_roles on duales-studium/logistikmanagement: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- not_run: inhalte → contents on fernstudium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on fernstudium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on fernstudium/180-ects-de: 187 of 195 kept
+- ok: karriere → career_roles on fernstudium/180-ects-de: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/betriebswirtschaftslehre-und-customer-experience-management: 111 of 111 kept
+- ok: karriere → career_roles on fernstudium/betriebswirtschaftslehre-und-customer-experience-management: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/betriebswirtschaftslehre-und-fuhrung: 81 of 81 kept
+- missing: karriere → career_roles on fernstudium/betriebswirtschaftslehre-und-fuhrung: 0 of 3 kept — marketing: the quote contains the marketing phrase 'optimal'; marketing: the quote contains the marketing phrase 'beste'; marketing: the quote contains the marketing phrase 'besten'
+- ok: inhalte → contents on fernstudium/digitale-betriebswirtschaftslehre: 83 of 83 kept
+- ok: karriere → career_roles on fernstudium/digitale-betriebswirtschaftslehre: 3 of 3 kept
+
 ## Open exceptions (wait for the user)
 
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
@@ -348,6 +1461,20 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected proposals (failed the gates)
 
+- contents: 'Vertiefungsmodul' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Vertiefungsmodul' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Wahlpflichtmodul Fernstudium' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Internationale Marktforschung' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Digital HR' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Green und Social Logistics' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Internationales Personalmanagement' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Projekt: Marketing Analytics' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Internationale Handelsstrategien' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Konzernrechnungswesen' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- contents: 'Customer Relationship Management' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — duplicate of an accepted fact
+- career_roles: 'Teamleiter:in IT & Technik' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-fuhrung) — marketing: the quote contains the marketing phrase 'optimal'
+- career_roles: 'Teamleiter:in Marketing & Sales' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-fuhrung) — marketing: the quote contains the marketing phrase 'beste'
+- career_roles: 'Business Partner:in HR' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-fuhrung) — marketing: the quote contains the marketing phrase 'besten'
 - duration: '36, 48 oder 72 Monate' (src_iu-de_bachelor_betriebswirtschaftslehre) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - duration: 'in der Regel 7 Semester' (src_iu-de_bachelor_betriebswirtschaftslehre) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - study_models: 'Fernstudium und Duales Studium' (src_iu-de_bachelor_betriebswirtschaftslehre) — claim: the fact names the study model 'Duales Studium', but the quote does not; claim: the fact names the study model 'Fernstudium', but the quote does not

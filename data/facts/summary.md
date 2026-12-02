@@ -9,7 +9,7 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 | admission_first_degree | iu | n/a | n/a | n/a | n/a | n/a |
 | admission_legal_basis | external | 2 | 2 | 2 | 2 | 2 |
 | nc | iu | 2 | 8 | 6 | 2 | 3 |
-| price | iu | 3 | 25 | 13 | 3 | 6 |
+| price | iu | 3 | 24 | 13 | 3 | 6 |
 | trial_month | iu | 1 | 8 | 4 | 1 | 2 |
 | funding | iu | 4 | 2 | 7 | 4 | 2 |
 | public_funding | external | 1 | 1 | 1 | 1 | 1 |
@@ -20,9 +20,10 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 | accreditation | external | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t |
 | degree | iu | 1 | 7 | 12 | 4 | 5 |
 | ects | iu | 4 | 2 | 12 | 2 | 2 |
-| career_fields | external | 2 | 2 | 1 | 2 | 4 |
+| career_fields | external | 2 | 3 | 1 | 2 | 4 |
 | next_degree | external | 7 | 15 | 11 | 5 | 6 |
-| contents | iu | 1 | 2 | 2 | 1 | 2 |
+| career_roles | iu | 9 | 24 | 15 | 12 | 9 |
+| contents | iu | 204 | 594 | 531 | 256 | 227 |
 | specialisations | iu | 4 | 5 | 6 | 5 | 4 |
 | modules_per_semester | iu | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua |
 | practice | iu | 1 | 5 | 5 | 2 | 1 |
@@ -34,8 +35,8 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 
 | programme | accepted | gaps | per-model gaps | open exceptions |
 |---|---|---|---|---|
-| soziale-arbeit | 65 | 3 | 8 | 1 |
-| psychologie | 144 | 3 | 5 | 1 |
-| betriebswirtschaftslehre | 148 | 3 | 4 | 1 |
-| gesundheitsmanagement | 66 | 3 | 7 | 1 |
-| wirtschaftspsychologie | 71 | 3 | 10 | 1 |
+| soziale-arbeit | 277 | 3 | 8 | 1 |
+| psychologie | 760 | 3 | 5 | 1 |
+| betriebswirtschaftslehre | 692 | 3 | 4 | 1 |
+| gesundheitsmanagement | 333 | 3 | 7 | 1 |
+| wirtschaftspsychologie | 305 | 3 | 10 | 1 |

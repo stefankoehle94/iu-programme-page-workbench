@@ -116,7 +116,7 @@ die Umsetzung der Konzepte begleiten und koordinieren
 Einsatzmöglichkeiten anzeigen
 Einsatzmöglichkeiten im Tätigkeitsfeld Betriebsorganisation, -planung
 In diesem Tätigkeitsfeld gibt es derzeit keine Typischen oder Weiteren Einsatzmöglichkeiten
-Datenstand: 01.12.2026 / 01.12.2026 | Version: 1.271.261126-0820-4f546ae
+Datenstand: 02.12.2026 / 01.12.2026 | Version: 1.271.261126-0820-4f546ae
 Menü
 Überblick
 Überblick öffnen

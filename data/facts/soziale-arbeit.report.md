@@ -1,6 +1,6 @@
 # Fact report: soziale-arbeit
 
-65 accepted facts · 3 gaps · 0 unresolved conflicts · 121 rejected proposals
+277 accepted facts · 3 gaps · 0 unresolved conflicts · 123 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -30,10 +30,434 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
-- **career_fields**: Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.  
+- **career_fields**: Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe  
   „Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.  
+- **career_fields**: Pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen  
   „An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **career_roles**: Im Bereich der Kindheitspädagogik  
+  „Die Aufgaben im Bereich der Kindheitspädagogik sind sehr vielfältig und abwechslungsreich. Du koordinierst, förderst und unterstützt Kinder überall dort, wo diese in Einrichtungen tagsüber betreut werden. Die traditionellen Einsatzorte sind ähnlich wie die von Erzieher:innen, also beispielsweise Kinderkrippen, (Integrations-) Kindertagesstätten, heilpädagogische Einrichtungen, Horte und Ganztagsschulen sowie Familienzentren.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Im Bereich Handlungsfeld Schule  
+  „Im Handlungsfeld Schule steht die individuelle, soziale und schulische Entwicklung von Kindern oder Jugendlichen im Mittelpunkt. Im schulischen Umfeld trägst Du dazu bei, Bildungsbenachteiligungen abzubauen und Bildungschancen zu eröffnen. Dies tust Du, indem Du zum Beispiel Kinder und Jugendliche begleitest und förderst, Erziehungsberechtigte berätst sowie Lehrkräfte zu sozialpädagogischen Fragen begleitest. Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Im Bereich der Sozialen Arbeit mit Erwachsenen  
+  „Mit einer Spezialisierung auf Soziale Dienste für Erwachsene steht Dir ein sehr breites Aufgabenfeld offen. Beispielsweise unterstützt Du im sozialpsychiatrischen Dienst Menschen mit Suchterkrankungen oder psychischen Erkrankungen und deren Angehörige. Doch auch in der Behinderten- und Senior:innenarbeit hast Du zahlreiche Einsatzmöglichkeiten, etwa in Heimen, betreuten Wohnformen, Werkstätten, ambulanten Diensten oder in der Eingliederungshilfe .“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Im Bereich der Kindheitspädagogik  
+  „Die Aufgaben im Bereich der Kindheitspädagogik sind sehr vielfältig und abwechslungsreich. Du koordinierst, förderst und unterstützt Kinder überall dort, wo diese in Einrichtungen tagsüber betreut werden. Die traditionellen Einsatzorte sind ähnlich wie die von Erzieher:innen, also beispielsweise Kinderkrippen, (Integrations-) Kindertagesstätten, heilpädagogische Einrichtungen, Horte und Ganztagsschulen sowie Familienzentren.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Im Bereich Handlungsfeld Schule  
+  „Im Handlungsfeld Schule steht die individuelle, soziale und schulische Entwicklung von Kindern oder Jugendlichen im Mittelpunkt. Im schulischen Umfeld trägst Du dazu bei, Bildungsbenachteiligungen abzubauen und Bildungschancen zu eröffnen. Dies tust Du, indem Du zum Beispiel Kinder und Jugendliche begleitest und förderst, Erziehungsberechtigte berätst sowie Lehrkräfte zu sozialpädagogischen Fragen begleitest. Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Im Bereich der Sozialen Arbeit mit Erwachsenen  
+  „Mit einer Spezialisierung auf Soziale Dienste für Erwachsene steht Dir ein sehr breites Aufgabenfeld offen. Beispielsweise unterstützt Du im sozialpsychiatrischen Dienst Menschen mit Suchterkrankungen oder psychischen Erkrankungen und deren Angehörige. Doch auch in der Behinderten- und Senior:innenarbeit hast Du zahlreiche Einsatzmöglichkeiten, etwa in Heimen, betreuten Wohnformen, Werkstätten, ambulanten Diensten oder in der Eingliederungshilfe .“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Sozialpädagog:in in der Kinder- und Jugendhilfe  
+  „Wende Deine im Studium erlernten Kompetenzen an, um Kinder und Jugendliche in ihrer Entwicklung zu unterstützen und Benachteiligungen abzubauen. In der Kindertagesbetreuung, Jugendarbeit oder Jugendsozialarbeit sowie bei Erziehungshilfen von freien oder öffentlichen Trägern (z. B. Jugendamt) kannst Du aktiv für den Kinderschutz eintreten und positive Lebensbedingungen für Familien schaffen.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **career_roles**: Sozialarbeiter:in in der Gemeinwesenarbeit  
+  „Gestalte aktiv das soziale Miteinander in Stadtteilen und Gemeinden. Gemeinsam mit den Bewohner:innen veränderst Du gesellschaftliche Strukturen und wirkst politisch, um die Lebens- und Wohnbedingungen in Brennpunkten zu verbessern. Durch Projekte mit Erwachsenen, Kindern oder Senior:innen stärkst Du soziale und demokratische Werte und förderst ein harmonisches Miteinander in der Gemeinschaft.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **career_roles**: Sozialarbeiter:in für Erwachsene in besonderen Lebenslagen  
+  „Unterstütze Erwachsene in besonderen Lebenslagen wie Wohnungsnot, Erwerbslosigkeit, Armut oder Überschuldung. Auch im Justizvollzug kannst Du aktiv werden. Dein sozialpolitisches und sozialrechtliches Wissen ermöglicht es Dir, Klient:innen zu vertreten und auf Missstände aufmerksam zu machen. Gemeinsam mit Betroffenen und Leistungsträgern agierst Du, um positive gesellschaftliche Veränderungen voranzutreiben.“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Soziale Arbeit  
+  „Einführung in die Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales  
+  „Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 1: Soziale Arbeit  
+  „Praxisreflexion 1: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogik: historische, konzeptionelle und begriffliche Grundlagen  
+  „Pädagogik: historische, konzeptionelle und begriffliche Grundlagen 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie  
+  „Psychologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Beratung und Gesprächsführung in sozialen und pädagogischen Handlungsfeldern  
+  „Praxisprojekt: Beratung und Gesprächsführung in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Berufsfeldentwicklung  
+  „Berufsfeldentwicklung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Theorien und Konzepte in der Sozialen Arbeit  
+  „Theorien und Konzepte in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 2: Soziale Arbeit  
+  „Praxisreflexion 2: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit I  
+  „Methoden und Instrumente der Sozialen Arbeit I 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Soziologie  
+  „Soziologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung  
+  „Praxisprojekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische Beziehungen und Professionalität  
+  „Pädagogische Beziehungen und Professionalität 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 3: Soziale Arbeit  
+  „Praxisreflexion 3: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Soziale Ungleichheit und Diversität  
+  „Soziale Ungleichheit und Diversität 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Beziehungsgestaltung in sozialen und pädagogischen Handlungsfeldern  
+  „Praxisprojekt: Beziehungsgestaltung in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitative Forschungsmethoden  
+  „Qualitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklung und Sozialisation  
+  „Entwicklung und Sozialisation 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 4: Soziale Arbeit  
+  „Praxisreflexion 4: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit II  
+  „Methoden und Instrumente der Sozialen Arbeit II 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialgeschichte, Philosophie, Ethik  
+  „Sozialgeschichte, Philosophie, Ethik 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern  
+  „Praxisprojekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Kinderschutz bei Kindesmisshandlung und -vernachlässigung  
+  „Kinderschutz bei Kindesmisshandlung und -vernachlässigung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Perspektiven auf die (Trans-)Migrationsgesellschaft  
+  „Perspektiven auf die (Trans-)Migrationsgesellschaft 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 5: Soziale Arbeit  
+  „Praxisreflexion 5: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialwirtschaft und Sozialökonomie  
+  „Sozialwirtschaft und Sozialökonomie 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Spezielle Rechtsbezüge der Sozialen Arbeit  
+  „Spezielle Rechtsbezüge der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Digitale Tools und KI für pädagogische und soziale Berufe  
+  „Praxisprojekt: Digitale Tools und KI für pädagogische und soziale Berufe 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich A  
+  „Wahlpflichtbereich A 10“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 6: Soziale Arbeit  
+  „Praxisreflexion 6: Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Digitalisierung in der Sozialen Arbeit  
+  „Seminar: Digitalisierung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Quantitative Forschungsmethoden  
+  „Quantitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Wissenschaft und Forschung in der Sozialen Arbeit  
+  „Praxisprojekt: Wissenschaft und Forschung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich B  
+  „Wahlpflichtbereich B 10“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 10“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogik: historische, konzeptionelle und begriffliche Grundlagen  
+  „Pädagogik: historische, konzeptionelle und begriffliche Grundlagen 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales  
+  „Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie  
+  „Psychologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Soziale Arbeit  
+  „Einführung in die Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion I  
+  „Praxisreflexion I 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Berufsfeldentwicklung  
+  „Berufsfeldentwicklung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Theorien und Konzepte in der Sozialen Arbeit  
+  „Theorien und Konzepte in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit I  
+  „Methoden und Instrumente der Sozialen Arbeit I 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Beratung & Gesprächsführung in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Beratung & Gesprächsführung in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion II  
+  „Praxisreflexion II 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Soziologie  
+  „Soziologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialgeschichte, Philosophie, Ethik  
+  „Sozialgeschichte, Philosophie, Ethik 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklung und Sozialisation  
+  „Entwicklung und Sozialisation 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion III  
+  „Praxisreflexion III 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit II  
+  „Methoden und Instrumente der Sozialen Arbeit II 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitative Forschungsmethoden  
+  „Qualitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung  
+  „Projekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Soziale Ungleichheit und Diversität  
+  „Soziale Ungleichheit und Diversität 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion IV  
+  „Praxisreflexion IV 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Management sozialer Organisationen  
+  „Projekt: Management sozialer Organisationen 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Spezielle Rechtsbezüge der Sozialen Arbeit  
+  „Spezielle Rechtsbezüge der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Perspektiven auf die (Trans-)Migrationsgesellschaft  
+  „Perspektiven auf die (Trans-)Migrationsgesellschaft 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt V  
+  „Praxisprojekt V 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich  
+  „Wahlpflichtbereich 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Kinderschutz bei Kindesmisshandlung und -vernachlässigung  
+  „Kinderschutz bei Kindesmisshandlung und -vernachlässigung 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Quantitative Forschungsmethoden  
+  „Quantitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt VI  
+  „Praxisprojekt VI 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Digitalisierung in der Sozialen Arbeit  
+  „Seminar: Digitalisierung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsorientierte Soziale Arbeit  
+  „Gesundheitsorientierte Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul Fernstudium  
+  „Wahlpflichtmodul Fernstudium 5“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Soziale Arbeit  
+  „Einführung in die Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales  
+  „Einführung in das wissenschaftliche Arbeiten für Pädagogik und Soziales 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Berufsfeldentwicklung  
+  „Berufsfeldentwicklung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogik: historische, konzeptionelle und begriffliche Grundlagen  
+  „Pädagogik: historische, konzeptionelle und begriffliche Grundlagen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Beratung und Gesprächsführung in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Beratung und Gesprächsführung in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Theorien und Konzepte in der Sozialen Arbeit  
+  „Theorien und Konzepte in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie  
+  „Psychologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit I  
+  „Methoden und Instrumente der Sozialen Arbeit I 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Soziologie  
+  „Soziologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung  
+  „Projekt: Selbstreflexion, Persönlichkeitsentwicklung und Professionalisierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialgeschichte, Philosophie, Ethik  
+  „Sozialgeschichte, Philosophie, Ethik 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Methoden und Instrumente der Sozialen Arbeit II  
+  „Methoden und Instrumente der Sozialen Arbeit II 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklung und Sozialisation  
+  „Entwicklung und Sozialisation 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Soziale Ungleichheit und Diversität  
+  „Soziale Ungleichheit und Diversität 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Perspektiven auf die (Trans-)Migrationsgesellschaft  
+  „Perspektiven auf die (Trans-)Migrationsgesellschaft 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitative Forschungsmethoden  
+  „Qualitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Kinderschutz bei Kindesmisshandlung und -vernachlässigung  
+  „Kinderschutz bei Kindesmisshandlung und -vernachlässigung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Spezielle Rechtsbezüge der Sozialen Arbeit  
+  „Spezielle Rechtsbezüge der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Quantitative Forschungsmethoden  
+  „Quantitative Forschungsmethoden 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsorientierte Soziale Arbeit  
+  „Gesundheitsorientierte Soziale Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Management sozialer Organisationen  
+  „Projekt: Management sozialer Organisationen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Supervision, Intervision, Coaching  
+  „Supervision, Intervision, Coaching 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Methoden der Einzel- und Gruppenberatung  
+  „Seminar: Methoden der Einzel- und Gruppenberatung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Pädagogik der Kindheit  
+  „Einführung in die Pädagogik der Kindheit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Erziehungs- und Bildungspartnerschaft  
+  „Projekt: Erziehungs- und Bildungspartnerschaft 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Kinder- und Jugendhilfe  
+  „Einführung in die Kinder- und Jugendhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die „Hilfen zur Erziehung“ (SGB VIII)  
+  „Einführung in die „Hilfen zur Erziehung“ (SGB VIII) 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Methodisches Handeln im Kinderschutz  
+  „Seminar: Methodisches Handeln im Kinderschutz 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Traumapädagogik  
+  „Grundlagen der Traumapädagogik 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Schulsozialarbeit und offener Ganztag  
+  „Schulsozialarbeit und offener Ganztag 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kooperation von Jugendhilfe und Schule  
+  „Seminar: Kooperation von Jugendhilfe und Schule 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung: Sexualität in der sozialen Arbeit  
+  „Einführung: Sexualität in der sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Sexuelle Bildung  
+  „Seminar: Sexuelle Bildung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialmanagement  
+  „Sozialmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Aktuelle Themen im Sozialmanagement  
+  „Aktuelle Themen im Sozialmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpsychiatrischer Dienst und Suchthilfe  
+  „Sozialpsychiatrischer Dienst und Suchthilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Soziale Dienste für Erwachsene in besonderen Lebenslagen  
+  „Soziale Dienste für Erwachsene in besonderen Lebenslagen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Skills  
+  „Digital Skills 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gesellschaft und Digitale Medien  
+  „Seminar: Gesellschaft und Digitale Medien 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Fachkonzept Sozialraumorientierung  
+  „Einführung in das Fachkonzept Sozialraumorientierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Handlungskontexte der Sozialraumorientierung  
+  „Handlungskontexte der Sozialraumorientierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesprächsführung und Beratung in der Sozialen Arbeit - Rollenspiel  
+  „Gesprächsführung und Beratung in der Sozialen Arbeit - Rollenspiel 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Frühkindliche Entwicklung  
+  „Frühkindliche Entwicklung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Frühkindliche Bildung  
+  „Frühkindliche Bildung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Handlungsfelder der Kinder- und Jugendhilfe  
+  „Seminar: Handlungsfelder der Kinder- und Jugendhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Konzepte und Methoden in den „Hilfen zur Erziehung“  
+  „Seminar: Konzepte und Methoden in den „Hilfen zur Erziehung“ 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Familienbildung  
+  „Seminar: Familienbildung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Traumapädagogik in Handlungsfeldern der Sozialen Arbeit  
+  „Seminar: Traumapädagogik in Handlungsfeldern der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Kultur- und Medienarbeit im schulischen Kontext  
+  „Kultur- und Medienarbeit im schulischen Kontext 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Zielgruppenspezifische Kultur- und Medienarbeit  
+  „Seminar: Zielgruppenspezifische Kultur- und Medienarbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Themenfeld „Sexualisierte Gewalt“  
+  „Einführung in das Themenfeld „Sexualisierte Gewalt“ 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Prävention und Intervention bei sexualisierter Gewalt  
+  „Projekt: Prävention und Intervention bei sexualisierter Gewalt 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesellschaftlicher Wandel und soziale Innovation  
+  „Gesellschaftlicher Wandel und soziale Innovation 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitätsmanagement in sozialen und pädagogischen Handlungsfeldern  
+  „Qualitätsmanagement in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Beratungs- und Handlungskonzepte im Krankenhaus  
+  „Beratungs- und Handlungskonzepte im Krankenhaus 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Soziale Dienste im Kontext von Alten- und Behindertenhilfe  
+  „Soziale Dienste im Kontext von Alten- und Behindertenhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Tools und KI für pädagogische und soziale Berufe  
+  „Projekt: Digitale Tools und KI für pädagogische und soziale Berufe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in Konzepte und Verfahrensweisen der Gruppenarbeit  
+  „Einführung in Konzepte und Verfahrensweisen der Gruppenarbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Methoden der Einzel- und Gruppenberatung  
+  „Seminar: Methoden der Einzel- und Gruppenberatung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Tiergestützte Intervention  
+  „Tiergestützte Intervention 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Kinder- und Jugendhilfe  
+  „Einführung in die Kinder- und Jugendhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die „Hilfen zur Erziehung“ (SGB VIII)  
+  „Einführung in die „Hilfen zur Erziehung“ (SGB VIII) 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Methodisches Handeln im Kinderschutz  
+  „Seminar: Methodisches Handeln im Kinderschutz 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Leitungsfunktionen in sozialen Einrichtungen  
+  „Leitungsfunktionen in sozialen Einrichtungen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische Beziehungen und Professionalität  
+  „Pädagogische Beziehungen und Professionalität 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialmanagement  
+  „Sozialmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wissenschaft und Forschung in der Sozialen Arbeit  
+  „Projekt: Wissenschaft und Forschung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Beziehungsgestaltung in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Beziehungsgestaltung in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Inklusion  
+  „Inklusion 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Personal und Unternehmensführung  
+  „Personal und Unternehmensführung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projektmanagement  
+  „Projektmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Digitalisierung in der Sozialen Arbeit  
+  „Seminar: Digitalisierung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Mediation  
+  „Konfliktmanagement und Mediation 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern  
+  „Projekt: Methodenkompetenzen in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wissenschaft und Forschung in der Sozialen Arbeit  
+  „Projekt: Wissenschaft und Forschung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Beziehungsgestaltung und Beratung in der Heilpädagogik  
+  „Projekt: Beziehungsgestaltung und Beratung in der Heilpädagogik 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Tools und KI für pädagogische und soziale Berufe  
+  „Projekt: Digitale Tools und KI für pädagogische und soziale Berufe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische Beziehungen und Professionalität  
+  „Pädagogische Beziehungen und Professionalität 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sinnesbehinderungen, Sprachbehinderung und Lernbehinderung  
+  „Sinnesbehinderungen, Sprachbehinderung und Lernbehinderung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Beziehungsarbeit in der Rehabilitation  
+  „Seminar: Beziehungsarbeit in der Rehabilitation 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitätsmanagement in sozialen und pädagogischen Handlungsfeldern  
+  „Qualitätsmanagement in sozialen und pädagogischen Handlungsfeldern 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialmanagement  
+  „Sozialmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Traumapädagogik  
+  „Grundlagen der Traumapädagogik 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Kinder- und Jugendhilfe  
+  „Einführung in die Kinder- und Jugendhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die „Hilfen zur Erziehung“ (SGB VIII)  
+  „Einführung in die „Hilfen zur Erziehung“ (SGB VIII) 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Fachkonzept Sozialraumorientierung  
+  „Einführung in das Fachkonzept Sozialraumorientierung 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in Konzepte und Verfahrensweisen der Gruppenarbeit  
+  „Einführung in Konzepte und Verfahrensweisen der Gruppenarbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Handlungsfelder der Kinder- und Jugendhilfe  
+  „Seminar: Handlungsfelder der Kinder- und Jugendhilfe 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Konzepte und Methoden in den „Hilfen zur Erziehung“  
+  „Seminar: Konzepte und Methoden in den „Hilfen zur Erziehung“ 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Leitungsfunktionen in sozialen Einrichtungen  
+  „Leitungsfunktionen in sozialen Einrichtungen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Social-Media-Marketing  
+  „Social-Media-Marketing 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Heilpädagogische Interventionen für Kinder und Jugendliche  
+  „Seminar: Heilpädagogische Interventionen für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Außerschulische Kinder- und Jugendarbeit  
+  „Außerschulische Kinder- und Jugendarbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Gerontologie  
+  „Einführung in die Gerontologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Soziale Arbeit und Gerontologie  
+  „Seminar: Soziale Arbeit und Gerontologie 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht I: Begründung des Arbeitsverhältnisses  
+  „Arbeitsrecht I: Begründung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht II: Leistungsstörungen und Beendigung des Arbeitsverhältnisses  
+  „Arbeitsrecht II: Leistungsstörungen und Beendigung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Konzepte zur erfolgreichen Inklusion von Senior:innen  
+  „Konzepte zur erfolgreichen Inklusion von Senior:innen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Konzepte zur erfolgreichen Inklusion von Senior:innen  
+  „Seminar: Konzepte zur erfolgreichen Inklusion von Senior:innen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Artificial Intelligence  
+  „Artificial Intelligence 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI-Exzellenz mit kreativen Prompt-Techniken  
+  „Projekt: KI-Exzellenz mit kreativen Prompt-Techniken 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Karriereplan  
+  „Persönlicher Karriereplan 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Elevator Pitch  
+  „Persönlicher Elevator Pitch 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gebärdensprache  
+  „Gebärdensprache 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Italienisch  
+  „Fremdsprache Italienisch 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Französisch  
+  „Fremdsprache Französisch 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Spanisch  
+  „Fremdsprache Spanisch 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I  
+  „Studium Generale I 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale II  
+  „Studium Generale II 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Digitalisierung in der Sozialen Arbeit  
+  „Seminar: Digitalisierung in der Sozialen Arbeit 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Anerkennungspraktikum: Soziale Arbeit BASA-03  
+  „Anerkennungspraktikum: Soziale Arbeit BASA-03 20“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Mediation  
+  „Konfliktmanagement und Mediation 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Organisationsinternes Kommunikationsmanagement  
+  „Projekt: Organisationsinternes Kommunikationsmanagement 5“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
 - **contents**: Sozialpädagogik, Sozialrecht, Sozialwirtschaft; Psychologie, Ethik und Recht  
   „Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
@@ -154,6 +578,17 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales myStudium): no accepted fact for this study model
 
+## Page sections read by rule (course plan, career roles)
+
+- not_run: inhalte → contents on duales-studium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on duales-studium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on duales-studium/dms: 38 of 38 kept
+- ok: karriere → career_roles on duales-studium/dms: 3 of 3 kept
+- ok: inhalte → contents on duales-studium/ds: 33 of 35 kept
+- ok: karriere → career_roles on duales-studium/ds: 3 of 3 kept
+- ok: inhalte → contents on fernstudium: 132 of 132 kept
+- ok: karriere → career_roles on fernstudium: 3 of 3 kept
+
 ## Open exceptions (wait for the user)
 
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
@@ -187,6 +622,8 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected proposals (failed the gates)
 
+- contents: 'Wahlpflichtbereich' (src_iu-de_bachelor_soziale-arbeit_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Wahlpflichtmodul Fernstudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium_ds) — duplicate of an accepted fact
 - duration: '36, 48 oder 72 Monate' (src_iu-de_bachelor_soziale-arbeit) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - duration: 'in der Regel 7 Semester' (src_iu-de_bachelor_soziale-arbeit) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - specialisations: 'Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität' (src_iu-de_bachelor_soziale-arbeit) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in

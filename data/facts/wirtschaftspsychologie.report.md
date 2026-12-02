@@ -1,6 +1,6 @@
 # Fact report: wirtschaftspsychologie
 
-71 accepted facts · 3 gaps · 0 unresolved conflicts · 120 rejected proposals
+305 accepted facts · 3 gaps · 0 unresolved conflicts · 120 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -38,12 +38,480 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **career_fields**: Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.  
   „Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.  
+- **career_fields**: Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor  
   „Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: In der Erwachsenenbildung und der Sozialberatung erklären sie psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.  
+- **career_fields**: In der Erwachsenenbildung und der Sozialberatung erklären sie psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an  
   „In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an  
   „In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **career_roles**: Personal- & Organisationsentwickler:in  
+  „Unternehmen, die sich derzeit in umfangreichen Veränderungsprozessen befinden, sind stark auf Fachleute für Personal- und Organisationsentwicklung angewiesen. Diese Experten bereiten die Belegschaft auf neue Verantwortungsbereiche vor, oft durch Kurse und Workshops. Umstrukturierungen sind jedoch manchmal mit Konflikten verbunden und hier agieren die Personalentwickler als Vermittler. Sie bieten Beratung für Mitarbeiter:innen an oder führen individuelle Coachings durch.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Change Management Consultant  
+  „Firmen sehen sich ständig raschen Wandlungen gegenüber. Um nachhaltigen Erfolg zu gewährleisten, müssen alle Beteiligten in diesen Prozess einbezogen werden. Als Change Management Consultant unterstützt Du die Geschäftsleitung sowie die Mitarbeiter:innen bei jeglichen unternehmerischen Umstrukturierungen, veranschaulichst, wie diese Veränderungen realisiert werden können und trägst zur Entwicklung neuer Kooperationsformen bei.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Recruiting Manager:in  
+  „Als Recruiting Manager:in bist Du ständig auf der Suche nach neuen Talenten für Dein Unternehmen. Dieser Beruf hat sich in letzter Zeit stark gewandelt, denn im Gegensatz zu früher, wo man eher darauf gewartet hat, dass sich Bewerber:innen selbst auf eine freie Stelle melden, wird heute zunehmend die Initiative ergriffen und potenzielle Kandidat:innen direkt angesprochen, etwa über soziale Medien und Online-Stellenmärkte.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Personalberater:in  
+  „Als Personalberater:in unterstützt Du Unternehmen bei der Suche und Auswahl neuer Mitarbeitender. Du führst Bewerbungsgespräche, koordinierst Recruiting-Prozesse und analysierst mithilfe eignungsdiagnostischer Verfahren die Passung von Kandidat:innen und Unternehmen.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Junior Consultant Organisationsentwicklung  
+  „Als Junior Consultant Organisationsentwicklung unterstützt Du Unternehmen dabei, Arbeitsprozesse, Zusammenarbeit und Mitarbeiterzufriedenheit zu verbessern. Dafür analysierst Du Strukturen, begleitest Veränderungsprozesse und entwickelst Maßnahmen zur Förderung moderner Arbeitswelten.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: People & Culture Manager:in  
+  „Als People & Culture Manager:in unterstützt Du Unternehmen dabei, eine positive Arbeitskultur zu fördern und Mitarbeitende gezielt weiterzuentwickeln. Du begleitest Personalentwicklungsmaßnahmen, analysierst Mitarbeiterbedürfnisse und unterstützt Veränderungsprozesse im Unternehmen.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Personalberater: in  
+  „Als Personalberater:in rekrutierst Du Bewerber:innen und führst Bewerbungsgespräche und Einstellungstests durch. Auch das Verfassen von Personalgutachten liegt in Deiner Verantwortung.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **career_roles**: Unternehmensberater:in  
+  „Mit Deinem wirtschaftspsychologischen Know-how bist Du in der Lage, Arbeitsabläufe im Unternehmen zu optimieren. Das schaffst Du z. B. durch Mitarbeitermotivationstrainings, Arbeitsplatzgestaltung oder die Evaluation der Mitarbeiterzufriedenheit.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **career_roles**: Coach/Mediator*in  
+  „Auf Basis des erlangten Studienwissens bist Du in der Lage, Menschen und Organisationen bei der persönlichen Entwicklung, Konfliktlösung und Optimierung von Zusammenarbeit zu unterstützen. Dabei weißt Du, wie Du psychologische Erkenntnisse mit praktischen Methoden verbindest, um nachhaltige Lösungen und positive Veränderungen im beruflichen Kontext zu fördern.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle Psychologie  
+  „Interkulturelle Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpsychologie  
+  „Sozialpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 1: Sozialwissenschaften  
+  „Praxisreflexion 1: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie  
+  „Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie und KI im Zusammenspiel  
+  „Praxisprojekt: Psychologie und KI im Zusammenspiel 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 2: Sozialwissenschaften  
+  „Praxisreflexion 2: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Forschungsmethodik und Datenanalyse  
+  „Forschungsmethodik und Datenanalyse 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftspsychologie  
+  „Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Wirtschaftspsychologie in der Praxis  
+  „Praxisprojekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Mediation  
+  „Konfliktmanagement und Mediation 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 3: Sozialwissenschaften  
+  „Praxisreflexion 3: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Praktische Anwendung qualitativer Erhebungsmethoden  
+  „Praxisprojekt: Praktische Anwendung qualitativer Erhebungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen  
+  „Personalwesen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 4: Sozialwissenschaften  
+  „Praxisreflexion 4: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlichkeitspsychologie & Differentielle Psychologie  
+  „Persönlichkeitspsychologie & Differentielle Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Erhebung und Analyse quantitativer Daten in der Praxis  
+  „Praxisprojekt: Erhebung und Analyse quantitativer Daten in der Praxis 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich A  
+  „Wahlpflichtbereich A 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich B  
+  „Wahlpflichtbereich B 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 5: Sozialwissenschaften  
+  „Praxisreflexion 5: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: KI im Personalmanagement  
+  „Praxisprojekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 6: Sozialwissenschaften  
+  „Praxisreflexion 6: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht I: Begründung des Arbeitsverhältnisses  
+  „Arbeitsrecht I: Begründung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologische Diagnostik  
+  „Psychologische Diagnostik 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Nachhaltiges Personalmanagement  
+  „Praxisprojekt: Nachhaltiges Personalmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 7: Sozialwissenschaften  
+  „Praxisreflexion 7: Sozialwissenschaften 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Agiles Projektmanagement  
+  „Praxisprojekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Personalauswahl und berufliche Eignungsdiagnostik  
+  „Personalauswahl und berufliche Eignungsdiagnostik 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Organisationsentwicklung  
+  „Organisationsentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 2“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der Überzeugung  
+  „Psychologie der Überzeugung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Konsumentenpsychologie  
+  „Digitale Konsumentenpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Supervision, Intervision, Coaching  
+  „Supervision, Intervision, Coaching 2“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Diversity Management  
+  „Diversity Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensgründung und Innovationsmanagement  
+  „Unternehmensgründung und Innovationsmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensführung  
+  „Unternehmensführung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelles Management  
+  „Interkulturelles Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Digital HR  
+  „Digital HR 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Personalauswahl  
+  „Projekt: Personalauswahl 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Globale Unternehmen und Globalisierung  
+  „Globale Unternehmen und Globalisierung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agile Transformation in Organisationen  
+  „Projekt: Agile Transformation in Organisationen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Karriereplan  
+  „Persönlicher Karriereplan 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Elevator Pitch  
+  „Persönlicher Elevator Pitch 2“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Social-Media-Marketing  
+  „Social-Media-Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltigkeit aus Konsumentenperspektive  
+  „Projekt: Nachhaltigkeit aus Konsumentenperspektive 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 2“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Systemische Personalentwicklung  
+  „Seminar: Systemische Personalentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensgründung und Innovationsmanagement  
+  „Unternehmensgründung und Innovationsmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensführung  
+  „Unternehmensführung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelles Management  
+  „Interkulturelles Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I  
+  „Studium Generale I 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale II  
+  „Studium Generale II 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie  
+  „Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpsychologie  
+  „Sozialpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Psychologie und KI im Zusammenspiel  
+  „Projekt: Psychologie und KI im Zusammenspiel 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wirtschaftspsychologie  
+  „Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Forschungsmethodik und Datenanalyse  
+  „Forschungsmethodik und Datenanalyse 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle Psychologie  
+  „Interkulturelle Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Praktische Anwendung qualitativer Erhebungsmethoden  
+  „Projekt: Praktische Anwendung qualitativer Erhebungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlichkeitspsychologie & Differentielle Psychologie  
+  „Persönlichkeitspsychologie & Differentielle Psychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologische Diagnostik  
+  „Psychologische Diagnostik 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konfliktmanagement und Mediation  
+  „Konfliktmanagement und Mediation 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Erhebung und Analyse quantitativer Daten in der Praxis  
+  „Projekt: Erhebung und Analyse quantitativer Daten in der Praxis 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht I: Begründung des Arbeitsverhältnisses  
+  „Arbeitsrecht I: Begründung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen  
+  „Personalwesen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltiges Personalmanagement  
+  „Projekt: Nachhaltiges Personalmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalauswahl und berufliche Eignungsdiagnostik  
+  „Personalauswahl und berufliche Eignungsdiagnostik 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Organisationsentwicklung  
+  „Organisationsentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der Überzeugung  
+  „Psychologie der Überzeugung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Konsumentenpsychologie  
+  „Digitale Konsumentenpsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Supervision, Intervision, Coaching  
+  „Supervision, Intervision, Coaching 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Diversity Management  
+  „Diversity Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensgründung und Innovationsmanagement  
+  „Unternehmensgründung und Innovationsmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensführung  
+  „Unternehmensführung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelles Management  
+  „Interkulturelles Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Marktforschungsmethoden  
+  „Digitale Marktforschungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Marktforschungsmethoden  
+  „Projekt: Digitale Marktforschungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Organisationsentwicklung  
+  „Projekt: Organisationsentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Kommunikation zur praktischen Problemlösung  
+  „Projekt: Kommunikation zur praktischen Problemlösung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital HR  
+  „Digital HR 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Personalauswahl  
+  „Projekt: Personalauswahl 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Globale Unternehmen und Globalisierung  
+  „Globale Unternehmen und Globalisierung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agile Transformation in Organisationen  
+  „Projekt: Agile Transformation in Organisationen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Karriereplan  
+  „Persönlicher Karriereplan 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Persönlicher Elevator Pitch  
+  „Persönlicher Elevator Pitch 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Social-Media-Marketing  
+  „Social-Media-Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltigkeit aus Konsumentenperspektive  
+  „Projekt: Nachhaltigkeit aus Konsumentenperspektive 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Systemische Personalentwicklung  
+  „Seminar: Systemische Personalentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensgründung und Innovationsmanagement  
+  „Unternehmensgründung und Innovationsmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensführung  
+  „Unternehmensführung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Business-Modelle  
+  „Projekt: Digitale Business-Modelle 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelles Management  
+  „Interkulturelles Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Marktforschungsmethoden  
+  „Digitale Marktforschungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Marktforschungsmethoden  
+  „Projekt: Digitale Marktforschungsmethoden 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Organisationsentwicklung  
+  „Projekt: Organisationsentwicklung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Kommunikation zur praktischen Problemlösung  
+  „Projekt: Kommunikation zur praktischen Problemlösung 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I  
+  „Studium Generale I 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale II  
+  „Studium Generale II 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Praktikum: Psychologische Anwendungsbereiche  
+  „Praktikum: Psychologische Anwendungsbereiche 30“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interaktion und Kommunikation in Organisationen  
+  „Interaktion und Kommunikation in Organisationen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personal Skills  
+  „Personal Skills 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Public Speaking  
+  „Projekt: Public Speaking 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Psychology  
+  „Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Introduction to Academic Work for Business and Social Science  
+  „Introduction to Academic Work for Business and Social Science 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Social Psychology  
+  „Social Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Business 101  
+  „Business 101 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Psychology and AI in Interaction  
+  „Project: Psychology and AI in Interaction 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective C  
+  „Elective C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Business Psychology  
+  „Business Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Research Methodology and Data Analysis  
+  „Research Methodology and Data Analysis 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Statistics  
+  „Statistics 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Intercultural Psychology  
+  „Intercultural Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Industrial and Organizational Psychology in Practice  
+  „Project: Industrial and Organizational Psychology in Practice 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective C  
+  „Elective C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Introduction to Industrial and Organizational Psychology  
+  „Introduction to Industrial and Organizational Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Consumer Behavior  
+  „Consumer Behavior 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: General Psychology: Perception, Memory, Language and Cognition  
+  „General Psychology: Perception, Memory, Language and Cognition 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Practical Application of Qualitative Survey Methods  
+  „Project: Practical Application of Qualitative Survey Methods 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective C  
+  „Elective C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Personality and Differential Psychology  
+  „Personality and Differential Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Introduction to Psychological Assessment  
+  „Introduction to Psychological Assessment 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Conflict Management and Mediation  
+  „Conflict Management and Mediation 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Current Topics in Industrial and Organizational Psychology  
+  „Seminar: Current Topics in Industrial and Organizational Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Collection and Analysis of Quantitative Data in Practice  
+  „Project: Collection and Analysis of Quantitative Data in Practice 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective C  
+  „Elective C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective A  
+  „Elective A 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective B  
+  „Elective B 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: AI in HR  
+  „Project: AI in HR 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Elective C  
+  „Elective C 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Electives C  
+  „Electives C 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: International Labor Law  
+  „International Labor Law 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: International HR Management  
+  „International HR Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Agile Project Management  
+  „Project: Agile Project Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelor Thesis  
+  „Bachelor Thesis 10“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Personnel Psychology  
+  „Personnel Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Personnel Selection and Assessment  
+  „Personnel Selection and Assessment 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Change Management  
+  „Change Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Organizational Development  
+  „Organizational Development 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Leadership 4.0  
+  „Leadership 4.0 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: International Management  
+  „International Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Psychology of Persuasion  
+  „Psychology of Persuasion 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Consumer Psychology  
+  „Digital Consumer Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Entrepreneurship and Innovation  
+  „Entrepreneurship and Innovation 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Principles of Management  
+  „Principles of Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Digital Business Models  
+  „Project: Digital Business Models 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing I  
+  „Marketing I 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing II  
+  „Marketing II 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Advertising Psychology  
+  „Advertising Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Methods in Market Research  
+  „Digital Methods in Market Research 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Organizational Development  
+  „Project: Organizational Development 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale I  
+  „Studium Generale I 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Studium Generale II  
+  „Studium Generale II 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Digital HR  
+  „Digital HR 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Personnel Selection and Assessment  
+  „Project: Personnel Selection and Assessment 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Global Corporations and Globalization  
+  „Global Corporations and Globalization 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Agile Transformation in Organizations  
+  „Project: Agile Transformation in Organizations 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Personal Career Plan  
+  „Personal Career Plan 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Personal Elevator Pitch  
+  „Personal Elevator Pitch 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Social Media Marketing  
+  „Social Media Marketing 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Digital Methods in Market Research  
+  „Project: Digital Methods in Market Research 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Entrepreneurship and Innovation  
+  „Entrepreneurship and Innovation 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Principles of Management  
+  „Principles of Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Digital Business Models  
+  „Project: Digital Business Models 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing I  
+  „Marketing I 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing II  
+  „Marketing II 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Advertising Psychology  
+  „Advertising Psychology 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Methods in Market Research  
+  „Digital Methods in Market Research 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Organizational Development  
+  „Project: Organizational Development 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Internship: Psychological Application Areas  
+  „Internship: Psychological Application Areas 30“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Interaction and Communication in Organizations  
+  „Interaction and Communication in Organizations 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Intercultural and Ethical Decision-Making  
+  „Intercultural and Ethical Decision-Making 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Intercultural Management  
+  „Intercultural Management 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Collaborative Work  
+  „Collaborative Work 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Project: Communication for Practical Problem Solving  
+  „Project: Communication for Practical Problem Solving 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **contents**: Corporate Communication  
+  „Corporate Communication 5“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **contents**: Psychologische Konzepte in der unternehmerischen Praxis mit Managementfähigkeiten  
   „Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-02, the programme's own IU page
 - **contents**: Psychologie und Wirtschaft, Personalwesen, psychologische Diagnostik, Konfliktmanagement, KI und Psychologie, quantitative Daten  
@@ -167,6 +635,19 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **practice** (Duales myStudium): no accepted fact for this study model
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales myStudium): no accepted fact for this study model
+
+## Page sections read by rule (course plan, career roles)
+
+- not_run: inhalte → contents on duales-studium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on duales-studium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on duales-studium/dms: 69 of 69 kept
+- ok: karriere → career_roles on duales-studium/dms: 3 of 3 kept
+- not_run: inhalte → contents on fernstudium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on fernstudium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on fernstudium/180-ects-de: 82 of 82 kept
+- ok: karriere → career_roles on fernstudium/180-ects-de: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/180-ects-en: 74 of 74 kept
+- ok: karriere → career_roles on fernstudium/180-ects-en: 3 of 3 kept
 
 ## Open exceptions (wait for the user)
 

@@ -1,6 +1,6 @@
 # Fact report: gesundheitsmanagement
 
-66 accepted facts · 3 gaps · 0 unresolved conflicts · 132 rejected proposals
+333 accepted facts · 3 gaps · 0 unresolved conflicts · 143 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -40,6 +40,540 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.  
   „Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **career_roles**: Qualitätsbeauftragte:r in Krankenhäusern und Heimen  
+  „Als Qualitätsbeauftragte:r sorgst Du in sozialen Einrichtungen dafür, dass gesetzlich vorgeschriebene Qualitätsstandards eingehalten werden. Du achtest darauf, dass alle Nachweis- und Dokumentationspflichten erfüllt werden und die fachgerechte Versorgung der Bewohner:innen oder Patient:innen sichergestellt ist. Dabei behältst Du in Zusammenarbeit mit dem Controlling auch die wirtschaftliche Situation der Einrichtung im Blick.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Referent:in bei Verbänden, Behörden oder Versicherungen  
+  „Als Referent:in für Gesundheitsmanagement bist Du vor allem für das betriebliche Gesundheitsmanagement verantwortlich. Du hilfst Unternehmen dabei, präventive Maßnahmen umzusetzen, aber auch erkrankte Mitarbeiter:innen wieder einzugliedern. Du beurteilst die Gefährdung, entwickelst Präventionskonzepte, gibst Workshops, organisierst Entspannungs- oder Sportkurse und hältst interne Vorträge. Du berätst die Geschäftsführung und arbeitest mit HR zusammen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Leitungsaufgaben im Fitness- und Kurssektor  
+  „Mit Deinem Fachwissen sind auch Leitungsaufgaben in einem Fitnesscenter, einer Kur- oder Gesundheitseinrichtung oder einem Wellnesshotel denkbar. Dabei hast Du verstärkt administrative Aufgaben, außerdem bist Du für die Organisation von Vermarktungskampagnen und für die Führung von Mitarbeiter:innen verantwortlich. Du behältst die neuesten Entwicklungen im Gesundheitswesen im Blick, optimierst Abläufe und erarbeitest neue Konzepte zur Gesundheitsförderung.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **career_roles**: Qualitätsbeauftragte:r in Krankenhäusern und Heimen  
+  „Als Qualitätsbeauftragte:r sorgst Du in sozialen Einrichtungen dafür, dass gesetzlich vorgeschriebene Qualitätsstandards eingehalten werden. Du achtest darauf, dass alle Nachweis- und Dokumentationspflichten erfüllt werden und die fachgerechte Versorgung der Bewohner:innen oder Patient:innen sichergestellt ist. Dabei behältst Du in Zusammenarbeit mit dem Controlling auch die wirtschaftliche Situation der Einrichtung im Blick.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Referent:in bei Verbänden, Behörden oder Versicherungen  
+  „Als Referent:in für Gesundheitsmanagement bist Du vor allem für das betriebliche Gesundheitsmanagement verantwortlich. Du hilfst Unternehmen dabei, präventive Maßnahmen umzusetzen, aber auch erkrankte Mitarbeiter:innen wieder einzugliedern. Du beurteilst die Gefährdung, entwickelst Präventionskonzepte, gibst Workshops, organisierst Entspannungs- oder Sportkurse und hältst interne Vorträge. Du berätst die Geschäftsführung und arbeitest mit HR zusammen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Leitungsaufgaben im Fitness- und Kurssektor  
+  „Mit Deinem Fachwissen sind auch Leitungsaufgaben in einem Fitnesscenter, einer Kur- oder Gesundheitseinrichtung oder einem Wellnesshotel denkbar. Dabei hast Du verstärkt administrative Aufgaben, außerdem bist Du für die Organisation von Vermarktungskampagnen und für die Führung von Mitarbeiter:innen verantwortlich. Du behältst die neuesten Entwicklungen im Gesundheitswesen im Blick, optimierst Abläufe und erarbeitest neue Konzepte zur Gesundheitsförderung.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **career_roles**: Referent:in der Geschäftsführung (Krankenhaus)  
+  „Du arbeitest der Geschäftsführung und den zentralen Diensten im Krankenhaus zu: Du erhebst und analysierst Kennzahlen, leitest daraus Handlungsempfehlungen ab und begleitest deren Umsetzung. Wo nötig, steuerst Du nach – etwa beim Entlassmanagement.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **career_roles**: Referent:in bei Ärzte- und Pflegekammern, Sozial- und Gesundheitsämtern/-ministerien  
+  „Du arbeitest in Gesundheitsämtern, Ministerien oder Kammern daran, die Gesundheitsversorgung vor Ort zu verbessern: Du erhebst und analysierst Gesundheitsdaten, bereitest Entscheidungsgrundlagen auf, organisierst Fachforen und Gremiensitzungen und vernetzt Akteur:innen im Gesundheitswesen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **career_roles**: Projektmanager:in Gesundheitswesen (Digitalisierung/Regulatorik)  
+  „Du übersetzt neue gesetzliche Vorgaben in konkrete Projekte: Du analysierst, was sich ändert, leitest Maßnahmen ab, planst Zeitpläne und Zuständigkeiten und begleitest die Umsetzung. Mit Kennzahlen und Datenauswertungen erkennst Du, wo nachgesteuert werden muss, etwa bei Digitalisierungsvorgaben oder der Krankenhausreform.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **career_roles**: Mitarbeitende:r in zentralen Diensten im Krankenhaus  
+  „Du bist das strategische Mastermind im Gesundheitswesen und trägst Verantwortung dafür, dass Krankenhäuser nicht nur heilen, sondern auch gesund bleiben – wirtschaftlich gesund. Als Mitarbeitende:r für zentrale Dienste im Krankenhaus sammelst Du wertvolle Kennzahlen, entwickelst daraus Handlungsempfehlungen und steuerst maßgeblich den Kurs im Krankenhausmanagement. Setze Deinen Anspruch auf Exzellenz in die Praxis um und gestalte Hochleistungsmedizin mit einem starken Team im Rücken.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **career_roles**: Referent:in bei Ärzte- und Pflegekammern oder Sozial- und Gesundheitsämtern/-ministerien  
+  „Die Gesundheitsbranche befindet sich stets im Wandel – als Referent:in bist Du der Dreh- und Angelpunkt für frische Ideen und die Umsetzung neuester Gesetzesänderungen. Deine Expertise im Projektmanagement und Datenhandling wird zum Nährboden für eine bessere Gesundheitspolitik. Im Dialog mit Profis aus dem Gesundheitswesen bringst Du innovative Konzepte auf den Weg und stellst sicher, dass die Weichen für eine zukunftsfeste Versorgung richtig gestellt sind.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **career_roles**: Angestellte:r in der ambulanten und stationären Pflege  
+  „In der ambulanten und stationären Pflege legst Du den Grundstein für qualitativ hochwertige Betreuung und sorgst für eine Umgebung, in der sich sowohl Klient:innen als auch Mitarbeitende wohlfühlen. Mit gesetzlicher Expertise und organisatorischem Geschick kümmerst Du Dich um reibungslose Abläufe und trägst rechtliche Verantwortung. Bereite Dich darauf vor, die Zukunft des Pflegesektors aktiv mitzugestalten.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Gesundheitsmanagement  
+  „Einführung in das Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 1: Gesundheit  
+  „Praxisreflexion 1: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Agiles Projektmanagement  
+  „Praxisprojekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 2: Gesundheit  
+  „Praxisreflexion 2: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner: innen 1  
+  „Medizin für Nichtmediziner: innen 1 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege  
+  „Praxisprojekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling im Gesundheitswesen  
+  „Controlling im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme  
+  „Abrechnungssysteme 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 3: Gesundheit  
+  „Praxisreflexion 3: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten - und Leistungsrechnung  
+  „Kosten - und Leistungsrechnung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Qualitätsmanagement im Gesundheitswesen  
+  „Praxisprojekt: Qualitätsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gesundheitsmarkt im Wandel  
+  „Seminar: Gesundheitsmarkt im Wandel 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmanagement im Gesundheitswesen  
+  „Personalmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 4: Gesundheit  
+  „Praxisreflexion 4: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Medizin – Fachrichtungen  
+  „Einführung in die Medizin – Fachrichtungen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Recht im Gesundheitswesen  
+  „Recht im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Betriebliches Gesundheitsmanagement  
+  „Praxisprojekt: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich A  
+  „Wahlpflichtbereich A 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 5: Gesundheit  
+  „Praxisreflexion 5: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich B  
+  „Wahlpflichtbereich B 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Projekt: E-Health  
+  „Praxisprojekt: Projekt: E-Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 20“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 6: Gesundheit  
+  „Praxisreflexion 6: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Dienstleistungsmanagement im Gesundheitswesen  
+  „Praxisprojekt: Dienstleistungsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtbereich C  
+  „Wahlpflichtbereich C 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisreflexion 7: Gesundheit  
+  „Praxisreflexion 7: Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Digitale Gesundheitskommunikation  
+  „Praxisprojekt: Digitale Gesundheitskommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Gesundheitsmanagement  
+  „Einführung in das Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 1  
+  „Praxisprojekt 1 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Gesundheitsmanagement  
+  „Einführung in das Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 1 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 1 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:Innen I  
+  „Medizin für Nichtmediziner:Innen I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege  
+  „Projekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 2  
+  „Praxisprojekt 2 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:Innen I  
+  „Medizin für Nichtmediziner:Innen I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Qualitätsmanagement im Gesundheitswesen  
+  „Projekt: Qualitätsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 1 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 1 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen II  
+  „Medizin für Nichtmediziner:innen II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Betriebliches Gesundheitsmanagement  
+  „Projekt: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 3  
+  „Praxisprojekt 3 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen II  
+  „Medizin für Nichtmediziner:innen II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 2 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 2 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 2 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 2 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt E-Health  
+  „Projekt E-Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme  
+  „Abrechnungssysteme 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Recht im Gesundheitswesen  
+  „Recht im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 5  
+  „Praxisprojekt 5 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 3 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 3 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme  
+  „Abrechnungssysteme 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 3 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 3 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling im Gesundheitswesen  
+  „Controlling im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Dienstleistungsmanagement im Gesundheitswesen  
+  „Projekt: Dienstleistungsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsmarkt im Wandel  
+  „Gesundheitsmarkt im Wandel 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 5  
+  „Praxisprojekt 5 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Recht im Gesundheitswesen  
+  „Recht im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling im Gesundheitswesen  
+  „Controlling im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Betriebliches Gesundheitsmanagement  
+  „Projekt: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gesundheitsmarkt im Wandel  
+  „Seminar: Gesundheitsmarkt im Wandel 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 4 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 4 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmanagement im Gesundheitswesen  
+  „Personalmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Qualitätsmanagement im Gesundheitswesen  
+  „Projekt: Qualitätsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Vertiefungsmodul  
+  „Vertiefungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt 6  
+  „Praxisprojekt 6 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmanagement im Gesundheitswesen  
+  „Personalmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 4 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 4 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialisierungsmodul  
+  „Spezialisierungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 5 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 5 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Vertiefungsmodul  
+  „Vertiefungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul Fernstudium  
+  „Wahlpflichtmodul Fernstudium 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul Fernstudium  
+  „Wahlpflichtmodul Fernstudium 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialisierungsmodul  
+  „Spezialisierungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Gesundheitsmanagement  
+  „Einführung in das Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation  
+  „Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 1 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 1 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen I  
+  „Medizin für Nichtmediziner:innen I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Qualitätsmanagement im Gesundheitswesen  
+  „Projekt: Qualitätsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 1 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 1 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen II  
+  „Medizin für Nichtmediziner:innen II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 2 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 2 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 2 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 2 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 3 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 3 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme  
+  „Abrechnungssysteme 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 3 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 3 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Recht im Gesundheitswesen  
+  „Recht im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling im Gesundheitswesen  
+  „Controlling im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Betriebliches Gesundheitsmanagement  
+  „Projekt: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gesundheitsmarkt im Wandel  
+  „Seminar: Gesundheitsmarkt im Wandel 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 4 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 4 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmanagement im Gesundheitswesen  
+  „Personalmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisintegration 4 für Wirtschaft, Management und Kommunikation  
+  „Praxisintegration 4 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialisierungsmodul  
+  „Spezialisierungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Begleitetes Praxisprojekt 5 für Wirtschaft, Management und Kommunikation  
+  „Begleitetes Praxisprojekt 5 für Wirtschaft, Management und Kommunikation 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialisierungsmodul  
+  „Spezialisierungsmodul 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul Fernstudium  
+  „Wahlpflichtmodul Fernstudium 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Gesundheitsmanagement  
+  „Einführung in das Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebswirtschaftslehre  
+  „Betriebswirtschaftslehre 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen I  
+  „Medizin für Nichtmediziner:innen I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Agiles Projektmanagement  
+  „Projekt: Agiles Projektmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Rahmenbedingungen des Gesundheitsmarktes  
+  „Rahmenbedingungen des Gesundheitsmarktes 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Buchführung und Bilanzierung  
+  „Buchführung und Bilanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Medizin für Nichtmediziner:innen II  
+  „Medizin für Nichtmediziner:innen II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik  
+  „Statistik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege  
+  „Projekt: Nachhaltigkeit im Gesundheitswesen und in der Pflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Managerial Economics  
+  „Managerial Economics 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Kosten- und Leistungsrechnung  
+  „Kosten- und Leistungsrechnung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmanagement im Gesundheitswesen  
+  „Personalmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Marketing  
+  „Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Betriebliches Gesundheitsmanagement  
+  „Projekt: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gesundheitsmarkt im Wandel  
+  „Seminar: Gesundheitsmarkt im Wandel 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Controlling im Gesundheitswesen  
+  „Controlling im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme im Gesundheitswesen  
+  „Abrechnungssysteme im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Recht im Gesundheitswesen  
+  „Recht im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: E-Health  
+  „Projekt: E-Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Qualitätsmanagement im Gesundheitswesen  
+  „Projekt: Qualitätsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Dienstleistungsmanagement im Gesundheitswesen  
+  „Projekt: Dienstleistungsmanagement im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul D  
+  „Wahlpflichtmodul D 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Krankenkassenmanagement  
+  „Einführung in das Krankenkassenmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspolitik  
+  „Gesundheitspolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Krankenhausmanagement  
+  „Einführung in das Krankenhausmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Krankenhaussettings – Rahmenbedingungen und Handlungsstrategien  
+  „Krankenhaussettings – Rahmenbedingungen und Handlungsstrategien 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Pflegemanagement  
+  „Einführung in das Pflegemanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Handlungsansätze im Pflegemarkt  
+  „Handlungsansätze im Pflegemarkt 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Praxismanagement  
+  „Einführung in das Praxismanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Spezifika des Praxismanagements  
+  „Spezifika des Praxismanagements 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsökonomie I (Zielgruppenarbeit)  
+  „Gesundheitsökonomie I (Zielgruppenarbeit) 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsökonomie II (Zweiter Gesundheitsmarkt)  
+  „Gesundheitsökonomie II (Zweiter Gesundheitsmarkt) 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Technik im Gesundheitswesen  
+  „Technik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Health  
+  „Digital Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Anatomie und Physiologie  
+  „Anatomie und Physiologie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Versorgungsforschung  
+  „Versorgungsforschung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Versorgungsmanagement  
+  „Versorgungsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspolitik  
+  „Gesundheitspolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Pflegecontrolling  
+  „Pflegecontrolling 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Qualitätsmanagement in der Pflege  
+  „Qualitätsmanagement in der Pflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Preispolitik im Gesundheitswesen  
+  „Preispolitik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Budgetverhandlungen im Gesundheitswesen  
+  „Budgetverhandlungen im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in Datenschutz und IT-Sicherheit  
+  „Einführung in Datenschutz und IT-Sicherheit 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Anatomie und Physiologie  
+  „Anatomie und Physiologie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Pflegemanagement  
+  „Einführung in das Pflegemanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Preispolitik im Gesundheitswesen  
+  „Preispolitik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Budgetverhandlungen im Gesundheitswesen  
+  „Budgetverhandlungen im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Abrechnungssysteme der Kranken-, Alten-, Heilerziehungspflege  
+  „Abrechnungssysteme der Kranken-, Alten-, Heilerziehungspflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Finanzierungssysteme Kranken-, Alten-, Heilerziehungspflege  
+  „Finanzierungssysteme Kranken-, Alten-, Heilerziehungspflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Investition und Finanzierung  
+  „Investition und Finanzierung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Technik im Gesundheitswesen  
+  „Technik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Versorgungsforschung  
+  „Versorgungsforschung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: HTA und Pharmakoökonomie  
+  „HTA und Pharmakoökonomie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Medien und Technologien in Therapie und Pflege  
+  „Digitale Medien und Technologien in Therapie und Pflege 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebliches Gesundheitsmanagement  
+  „Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Betriebliches Gesundheitsmanagement  
+  „Seminar: Betriebliches Gesundheitsmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Global Digital Health  
+  „Projekt: Global Digital Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Internationale Gesundheitssysteme  
+  „Internationale Gesundheitssysteme 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Global Health  
+  „Global Health 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheit, Stress und Schlaf  
+  „Gesundheit, Stress und Schlaf 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialpolitik  
+  „Sozialpolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspolitik  
+  „Gesundheitspolitik 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitstourismus I  
+  „Gesundheitstourismus I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitstourismus II  
+  „Gesundheitstourismus II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fitnessmanagement  
+  „Fitnessmanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership I  
+  „Advanced Leadership I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Advanced Leadership II  
+  „Advanced Leadership II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensführung  
+  „Unternehmensführung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Unternehmensrecht  
+  „Unternehmensrecht 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting I  
+  „Business Consulting I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Business Consulting II  
+  „Business Consulting II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: International Management  
+  „International Management 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Spezialaspekte des Projektmanagements  
+  „Spezialaspekte des Projektmanagements 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Business-Controlling I  
+  „Business-Controlling I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Business-Controlling II  
+  „Business-Controlling II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung I  
+  „Personalwesen Spezialisierung I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Personalwesen Spezialisierung II  
+  „Personalwesen Spezialisierung II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht I: Begründung des Arbeitsverhältnisses  
+  „Arbeitsrecht I: Begründung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Arbeitsrecht II: Leistungsstörungen und Beendigung des Arbeitsverhältnisses  
+  „Arbeitsrecht II: Leistungsstörungen und Beendigung des Arbeitsverhältnisses 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Onlinemarketing  
+  „Onlinemarketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Social-Media-Marketing  
+  „Social-Media-Marketing 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: E-Commerce I  
+  „E-Commerce I 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: E-Commerce II  
+  „E-Commerce II 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Artificial Intelligence  
+  „Artificial Intelligence 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI-Exzellenz mit kreativen Prompt-Techniken  
+  „Projekt: KI-Exzellenz mit kreativen Prompt-Techniken 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Fremdsprache Englisch  
+  „Fremdsprache Englisch 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Anatomie und Physiologie  
+  „Anatomie und Physiologie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das Pflegemanagement  
+  „Einführung in das Pflegemanagement 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Sozialrecht  
+  „Sozialrecht 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Lebenslanges und digitales Lernen: Kompetenzen und Praktiken  
+  „Lebenslanges und digitales Lernen: Kompetenzen und Praktiken 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Project: AWS - Cloud Essentials  
+  „Project: AWS - Cloud Essentials 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Biodiversität: Herausforderungen, Handlungsfelder und Lösungsansätze  
+  „Biodiversität: Herausforderungen, Handlungsfelder und Lösungsansätze 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Klimawandel: Herausforderungen, Handlungsfelder und Lösungsansätze  
+  „Klimawandel: Herausforderungen, Handlungsfelder und Lösungsansätze 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Self-Leadership: Kompetenzen und Praktiken  
+  „Self-Leadership: Kompetenzen und Praktiken 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Büromanagement: Einführung  
+  „Büromanagement: Einführung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Büromanagement: Vertiefung  
+  „Büromanagement: Vertiefung 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Praktikum: Gesundheits- und Pflegemanagement  
+  „Praktikum: Gesundheits- und Pflegemanagement 30“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Kollaboratives Arbeiten  
+  „Kollaboratives Arbeiten 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Gesundheitsökonomie  
+  „Einführung in die Gesundheitsökonomie 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Interprofessionelle und kultursensible Zusammenarbeit im Gesundheitswesen  
+  „Interprofessionelle und kultursensible Zusammenarbeit im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheit und Prävention  
+  „Gesundheit und Prävention 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen der Digitalisierung im Gesundheitswesen  
+  „Seminar: Aktuelle Themen der Digitalisierung im Gesundheitswesen 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **contents**: Public Health Intervention  
+  „Public Health Intervention 5“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **contents**: Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen  
   „Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: B.A.  
@@ -155,6 +689,19 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Virtuelles Duales Studium): no accepted fact for this study model
 
+## Page sections read by rule (course plan, career roles)
+
+- not_run: inhalte → contents on duales-studium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on duales-studium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on duales-studium/dms: 35 of 35 kept
+- ok: karriere → career_roles on duales-studium/dms: 3 of 3 kept
+- ok: inhalte → contents on duales-studium/ds: 64 of 69 kept
+- ok: karriere → career_roles on duales-studium/ds: 3 of 3 kept
+- ok: inhalte → contents on duales-studium/virtuell: 32 of 34 kept
+- ok: karriere → career_roles on duales-studium/virtuell: 3 of 3 kept
+- ok: inhalte → contents on fernstudium: 124 of 128 kept
+- ok: karriere → career_roles on fernstudium: 3 of 3 kept
+
 ## Open exceptions (wait for the user)
 
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
@@ -186,6 +733,17 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected proposals (failed the gates)
 
+- contents: 'Vertiefungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Spezialisierungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Vertiefungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Wahlpflichtmodul Fernstudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Spezialisierungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — duplicate of an accepted fact
+- contents: 'Spezialisierungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — duplicate of an accepted fact
+- contents: 'Spezialisierungsmodul' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — duplicate of an accepted fact
+- contents: 'Versorgungsmanagement' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — duplicate of an accepted fact
+- contents: 'Versorgungsforschung' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — duplicate of an accepted fact
+- contents: 'Versorgungsmanagement' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — duplicate of an accepted fact
+- contents: 'Project: AWS - Cloud Essentials' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — duplicate of an accepted fact
 - duration: 'in der Regel 7 Semester' (src_iu-de_bachelor_gesundheitsmanagement) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - degree: 'Bachelor of Arts (B.A.)' (src_iu-de_bachelor_gesundheitsmanagement) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - career_fields: 'Verwaltung, Personalwesen oder Ausbildungssektor' (src_iu-de_bachelor_gesundheitsmanagement) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source

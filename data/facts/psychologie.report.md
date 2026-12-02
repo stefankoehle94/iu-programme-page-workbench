@@ -1,6 +1,6 @@
 # Fact report: psychologie
 
-144 accepted facts · 3 gaps · 0 unresolved conflicts · 130 rejected proposals
+760 accepted facts · 3 gaps · 0 unresolved conflicts · 132 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -40,8 +40,1242 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **career_fields**: In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.  
   „In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **career_fields**: Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.  
+  „Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.  
   „Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **career_roles**: Junior Organisationsberater:in  
+  „Du unterstützt Unternehmen bei Veränderungs- und Organisationsprojekten, analysierst Abläufe, bereitest Workshops vor und nutzt psychologisches Wissen, um Zusammenarbeit und Kommunikation zu verbessern.“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Psychosoziale:r Berater:in  
+  „Du unterstützt Menschen in sozialen Einrichtungen bei persönlichen und sozialen Belastungen. Du führst Beratungsgespräche, erkennst Unterstützungsbedarfe und vermittelst passende Hilfsangebote.“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Personalentwickler:in  
+  „Du unterstützt die Entwicklung von Mitarbeitenden, analysierst Lernbedarfe und wirkst an Trainings, Workshops und digitalen Lernangeboten mit. Psychologisches Wissen hilft Dir, Potenziale gezielt zu fördern.“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **career_roles**: Psychologische Fachkraft in der stationären Jugendhilfe  
+  „Du begleitest Kinder und Jugendliche im Alltag, unterstützt Förder- und Hilfepläne und arbeitest eng mit pädagogischen Teams, Eltern, Schulen und Jugendämtern zusammen. Dabei bringst Du psychologisches Basiswissen in die Fallarbeit ein.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Berater:in für Kinder, Jugendliche und Familien  
+  „Du berätst Kinder, Jugendliche und Familien bei schulischen, familiären und sozialen Belastungen. Du unterstützt Präventionsangebote, dokumentierst Gespräche und vermittelst bei Bedarf an Fachstellen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Psychologische Assistenz in Reha- und Beratungszentren  
+  „Du unterstützt Psycholog:innen und Therapeut:innen bei Anamnese, Testdurchführung und Dokumentation. Unter Anleitung wertest Du Ergebnisse vor und begleitest Patient:innen organisatorisch.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Projektmitarbeiter:in Kriminalprävention  
+  „Als Projektmitarbeiter:in Kriminalprävention unterstützt Du Kommunen, Behörden oder Träger bei Präventionsprojekten. Du wertest Risiko- und Verhaltensdaten aus und bereitest Schulungen sowie Maßnahmen zur Aufklärung vor.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Projektmitarbeiter:in Straffälligenhilfe  
+  „In der Straffälligenhilfe unterstützt Du Projekte zur Rückfallprävention, dokumentierst Gruppenangebote und bereitest Auswertungen vor. Dabei arbeitest Du mit Sozialarbeit, Bildungsträgern und Justiz unter fachlicher Anleitung zusammen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Mitarbeiter:in Verkehrssicherheitsprogramme  
+  „Als Mitarbeiter:in in Verkehrssicherheitsprogrammen unterstützt Du Projekte zur Prävention. Du analysierst Unfall- und Verhaltensdaten, bereitest Materialien vor und wirkst an Schulungen für unterschiedliche Zielgruppen mit.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Recruiting Specialist mit Schwerpunkt Eignungsdiagnostik  
+  „Du unterstützt strukturierte Auswahlprozesse, führst Interviews und wertest eignungsdiagnostische Verfahren aus. Dabei verbindest Du psychologisches Wissen mit Recruiting, Talentmanagement und KI-gestützten HR-Tools.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **career_roles**: HR Data Analyst:in mit Schwerpunkt People Analytics & KI  
+  „Du analysierst HR-Daten, erstellst Reports und leitest Handlungsempfehlungen für Recruiting und Personalentwicklung ab. KI-Tools nutzt Du, um Muster zu erkennen und Entscheidungen datenbasiert vorzubereiten.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **career_roles**: Talent Acquisition Specialist  
+  „Du steuerst Recruiting-Prozesse von der Kandidatensuche bis zum Interview. Mit Active Sourcing, Personalmarketing und datenbasierten Auswahlmethoden gewinnst Du passende Talente für Unternehmen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **career_roles**: Junior Organisationsentwickler:in Positive Psychologie  
+  „Du unterstützt HR- und Führungsteams bei Kultur-, Change- und Teamentwicklungsprojekten. Mit Befragungen, Workshops und positiven Interventionen förderst Du Engagement, Zusammenarbeit und Wohlbefinden.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Coach:in für Gesundheitsförderung und Wohlbefinden  
+  „Du entwickelst Workshops und Coachingformate zur Stressprävention, Resilienz und gesunden Routinen. Mit Methoden der positiven Psychologie stärkst Du Wohlbefinden und Selbstwirksamkeit in Teams oder bei Einzelpersonen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Mitarbeiter:in Prävention und Gesundheitsförderung in Kliniken  
+  „Du unterstützt Kliniken oder Reha-Einrichtungen bei präventiven Gruppenangeboten, Patientenedukation und Evaluation. Mit positiven psychologischen Methoden förderst Du Ressourcen und Gesundheitskompetenz.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Präventions- und Gesundheitscoach im Sport  
+  „Du unterstützt Sportler:innen und Vereine bei Stressmanagement, Schlafhygiene und mentaler Gesundheitsförderung. In Workshops und Beratung stärkst Du gesunde Routinen, ohne Therapie oder Ernährungsmedizin zu ersetzen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **career_roles**: Berater:in Berufliche Rehabilitation und Teilhabe  
+  „Du begleitest Menschen mit psychischen Erkrankungen bei beruflicher Orientierung, Reha-Anträgen und Wiedereinstieg. Dabei koordinierst Du Leistungsträger, Arbeitgeber und psychosoziale Angebote.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **career_roles**: Psychologisch-technische Assistenz in Reha-Kliniken  
+  „Du unterstützt Psycholog:innen bei Testdurchführung, Dokumentation und Auswertungsvorbereitung. Unter fachlicher Anleitung hilfst Du bei Reha-Programmen und der Betreuung von Patient:innen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **career_roles**: Berater:in berufliche Rehabilitation und Teilhabe  
+  „Du unterstützt Menschen mit psychischen Beeinträchtigungen bei der beruflichen Wiedereingliederung. Dabei koordinierst Du Maßnahmen, begleitest Bewerbungsprozesse und arbeitest eng mit Reha-Trägern und Einrichtungen zusammen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Clinical Trial Assistant / Studienassistenz  
+  „Du unterstützt klinische und psychologische Studien organisatorisch und methodisch. Dazu gehören Teilnehmendenkoordination, Datenerhebung, Dokumentation und die Vorbereitung von Auswertungen im Forschungsteam.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Psychologische Assistenz in Diagnostik und Betreuung  
+  „Du unterstützt psychologische Fachkräfte in Kliniken oder Reha-Einrichtungen bei Testdurchführungen, Dokumentation und Patient:innenbetreuung. Diagnostische und therapeutische Entscheidungen bleiben beim approbierten Fachpersonal.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Junior Consultant Organisationsentwicklung  
+  „Du unterstützt Change- und Organisationsentwicklungsprojekte, bereitest Befragungen und Workshops vor und analysierst Ergebnisse. So hilfst Du Teams, Zusammenarbeit, Kommunikation und Prozesse gezielt zu verbessern.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Marktforscher:in  
+  „Du planst Befragungen, analysierst Markt- und Konsumentendaten und bereitest Ergebnisse verständlich auf. Damit lieferst Du Unternehmen belastbare Entscheidungsgrundlagen für Produkte, Marken und Kampagnen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **career_roles**: Consumer Insights Analyst:in  
+  „Du analysierst Kaufverhalten, Zielgruppen und Kundendaten und leitest daraus konkrete Empfehlungen ab. Deine Insights unterstützen Marketing, Produktentwicklung und Kampagnenplanung in datengetriebenen Unternehmen.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul A  
+  „Wahlpflichtmodul A 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul B  
+  „Wahlpflichtmodul B 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die Psychologie  
+  „Einführung in die Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit  
+  „Einführung in das wissenschaftliche Arbeiten für Psychologie und Gesundheit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit  
+  „Allgemeine Psychologie: Lernen, Emotion, Motivation und Aufmerksamkeit 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden  
+  „Differentielle und Persönlichkeitspsychologie mit Versuchspersonenstunden 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Arbeits- und Organisationspsychologie  
+  „Grundlagen der Arbeits- und Organisationspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernen von Erwachsenen  
+  „Lernen von Erwachsenen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die empirisch-wissenschaftliche Psychologie  
+  „Einführung in die empirisch-wissenschaftliche Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die sozialwissenschaftliche Statistik  
+  „Einführung in die sozialwissenschaftliche Statistik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen  
+  „Allgemeine Psychologie: Wahrnehmung, Gedächtnis, Sprache, Denken und Problemlösen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie der sozialen Interaktion  
+  „Psychologie der sozialen Interaktion 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in die psychologische Diagnostik  
+  „Einführung in die psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Neurobiologische Grundlagen der Psychologie  
+  „Biologische Psychologie: Neurobiologische Grundlagen der Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Entwicklungspsychologie  
+  „Entwicklungspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen psychologischer Konzepte  
+  „Grundlagen psychologischer Konzepte 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Statistik: Hypothesentestung  
+  „Statistik: Hypothesentestung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie: Störungslehre  
+  „Klinische Psychologie: Störungslehre 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie  
+  „Grundlagen der Anwendungsfelder ABO- und Pädagogische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte psychologische Diagnostik  
+  „Angewandte psychologische Diagnostik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Biologische Psychologie: Biopsychologische Informationsverarbeitung  
+  „Biologische Psychologie: Biopsychologische Informationsverarbeitung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Datenanalyse  
+  „Angewandte Datenanalyse 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Grundlagen von Beratung  
+  „Grundlagen von Beratung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Rollenspiel Beratungspraxis  
+  „Rollenspiel Beratungspraxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Empirische Sozialforschung  
+  „Empirische Sozialforschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Interkulturelle und ethische Handlungskompetenzen  
+  „Interkulturelle und ethische Handlungskompetenzen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar mit Präsenzphase: Experimentelle Forschung  
+  „Seminar mit Präsenzphase: Experimentelle Forschung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der klinischen Psychologie  
+  „Projekt: Interventionen der klinischen Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Praxisprojekt: Psychologie  
+  „Praxisprojekt: Psychologie 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Marktpsychologie  
+  „Marktpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Konsumentenverhalten  
+  „Konsumentenverhalten 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Wirtschaftspsychologie in der Praxis  
+  „Projekt: Wirtschaftspsychologie in der Praxis 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Aktuelle Themen in der Wirtschaftspsychologie  
+  „Seminar: Aktuelle Themen in der Wirtschaftspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Wahlpflichtmodul C  
+  „Wahlpflichtmodul C 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Bachelorarbeit  
+  „Bachelorarbeit 10“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie  
+  „Gesundheitspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitspsychologie: Stress und Coping  
+  „Gesundheitspsychologie: Stress und Coping 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalpsychologie  
+  „Personalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Personalmarketing und -entwicklung  
+  „Personalmarketing und -entwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Psychologie  
+  „Positive Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Leadership  
+  „Positive Leadership 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Forensische Psychologie  
+  „Forensische Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Kriminalpsychologie  
+  „Kriminalpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Einführung in das lebenslange Lernen  
+  „Einführung in das lebenslange Lernen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung  
+  „Pädagogische und psychologische Lerntheorien unter Berücksichtigung der Digitalisierung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation  
+  „Störungsspezifische, neuropsychologische Erkrankungen und ihre Rehabilitation 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Klinische Psychologie für psychosomatische, chronische Erkrankungen  
+  „Klinische Psychologie für psychosomatische, chronische Erkrankungen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Störungen und Interventionen im Kindes- und Jugendalter  
+  „Störungen und Interventionen im Kindes- und Jugendalter 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gesundheitsförderung und Prävention in der Kindheitspädagogik  
+  „Gesundheitsförderung und Prävention in der Kindheitspädagogik 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Lernumwelten für Kinder und Jugendliche  
+  „Lernumwelten für Kinder und Jugendliche 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Digital Mental Health  
+  „Digital Mental Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: E-Health  
+  „E-Health 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Sportpsychologie  
+  „Sportpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Stressmanagement und Entspannung  
+  „Projekt: Stressmanagement und Entspannung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Angewandte Personalentwicklung  
+  „Angewandte Personalentwicklung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: KI im Personalmanagement  
+  „Projekt: KI im Personalmanagement 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Positive Bildung  
+  „Positive Bildung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Interventionen der Positiven Psychologie  
+  „Projekt: Interventionen der Positiven Psychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Verkehrspsychologie  
+  „Verkehrspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Gutachtenerstellung  
+  „Projekt: Gutachtenerstellung 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Didaktik und Methodik von E-Learning und digitalen Medien  
+  „Didaktik und Methodik von E-Learning und digitalen Medien 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: E-Learning  
+  „Seminar: E-Learning 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Gerontopsychiatrie  
+  „Gerontopsychiatrie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Gerontopsychologie  
+  „Seminar: Gerontopsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Seminar: Kinderschutz  
+  „Seminar: Kinderschutz 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: mHealth: Monitoring und Interventionen  
+  „mHealth: Monitoring und Interventionen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Projekt: Digitale Transformation und Ethik im Gesundheitswesen  
+  „Projekt: Digitale Transformation und Ethik im Gesundheitswesen 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Werbepsychologie  
+  „Werbepsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Betriebspsychologie  
+  „Betriebspsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Medienpsychologie  
+  „Medienpsychologie 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **contents**: Systemische Beratung und Coaching  
+  „Systemische Beratung und Coaching 5“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
 - **contents**: Psychologie-Grundlagen mit Personalentwicklung und KI  
   „Der Studiengang Psychologie - Personalentwicklung und KI kombiniert fundierte psychologische Kenntnisse mit den neuesten Entwicklungen in der künstlichen Intelligenz.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/, 2026-12-02, the programme's own IU page
 - **contents**: Zu den zentralen Kursen zählen „Entwicklungspsychologie”, „Einführung in die Psychologie”, „Lernen von Erwachsenen”, „Grundlagen von Beratung”, „Sportpsychologie” und „Gesundheitspsychologie: Stress und Coping”.  
@@ -192,8 +1426,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/, 2026-12-02, the programme's own IU page
 - **practice** (Fernstudium): musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren.  
   „musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren.“ — https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
-- **price** (Fernstudium): Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell  
-  „Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit I): 344 € mtl.  
   „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ — https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit I): 344 € mtl.  
@@ -309,6 +1541,27 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **practice** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 
+## Page sections read by rule (course plan, career roles)
+
+- not_run: inhalte → contents on fernstudium: 0 of 0 kept — several course plans on this page; read from each variant's own page
+- unread: karriere → career_roles on fernstudium: 0 of 0 kept — the section is on the page, but its markup is not a known item list (accordion items); nothing was read
+- ok: inhalte → contents on fernstudium/180-ects-de: 109 of 110 kept
+- ok: karriere → career_roles on fernstudium/180-ects-de: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-kinder-und-jugendpsychologie: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-kinder-und-jugendpsychologie: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-personalentwicklung-und-ki: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-personalentwicklung-und-ki: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-positive-psychologie: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-positive-psychologie: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-stoerungslehre-und-psychopathologie: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-stoerungslehre-und-psychopathologie: 3 of 3 kept
+- ok: inhalte → contents on fernstudium/psychologie-wirtschaftspsychologie: 69 of 69 kept
+- ok: karriere → career_roles on fernstudium/psychologie-wirtschaftspsychologie: 3 of 3 kept
+
 ## Open exceptions (wait for the user)
 
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
@@ -359,11 +1612,13 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected proposals (failed the gates)
 
+- contents: 'Störungen und Interventionen im Kindes- und Jugendalter' (src_iu-de_bachelor_psychologie_fernstudium_180-ects-de) — duplicate of an accepted fact
 - duration: '36, 48 oder 72 Monate, je nach Zeitmodell' (src_iu-de_bachelor_psychologie) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - degree: 'Bachelor of Science (B.Sc.)' (src_iu-de_bachelor_psychologie) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - specialisations: 'Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie' (src_iu-de_bachelor_psychologie) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - practice: 'berufsbezogenes Praktikum zum Ende des Studiums' (src_iu-de_bachelor_psychologie) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Marktforschung, Personalwesen, Unternehmensberatung' (src_iu-de_bachelor_psychologie) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- price: 'Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell' (src_iu-de_bachelor_psychologie_fernstudium) — price: promo amount elsewhere: https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/ shows 249 € as the current price next to 259 € struck through (regular); this value is not the regular price
 - study_models: 'Vollzeit oder Berufsbegleitend' (src_iu-de_bachelor_psychologie_fernstudium) — marketing: the quote contains the marketing phrase '100%'
 - career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung; Personalentwicklung, Organisationsberatung, Beratung in sozialen Einrichtungen' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_psychologie_fernstudium) — marketing: the quote contains the marketing phrase 'exzellenten'; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
