@@ -85,22 +85,29 @@ def test_overview_lists_the_new_programmes_page(root):
 
 
 
-def test_page_detail_shows_its_checks_failed_first(root):
+def test_page_detail_groups_checks_and_explains_each_failure(root):
+    """Reset checklist 15: six groups in a fixed order, a failed group opens, each failed check
+    has its three lines and one action."""
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    titles = [e.proto.label for e in at.expander if e.proto.label[:1] in "✕○!✓"]
-    assert titles and titles[0].startswith("✕ Keyword minimum")     # only failures open
+    groups = [e for e in at.expander if e.proto.label[:1] in "✕○!✓"]
+    seo = next(e for e in groups if "SEO & keywords" in e.proto.label)
+    assert seo.proto.label.startswith("✕") and seo.proto.expanded
+    assert all(not e.proto.expanded for e in groups if not e.proto.label.startswith("✕"))
     t = _text(at)
     assert "✕ 1 failed" in t and "○ " in t                          # compact summary line
     assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
+    assert "What the agents tried" in t and "What you can do" in t
 
 
 
 
-def test_overview_has_waits_first_and_pages_grouped(root):
+def test_overview_has_waits_first_and_one_row_per_programme(root):
     at = _run(screen="pages")
     subs = [h.proto.body for h in at.subheader]
     assert subs[0].startswith("Waits for you")
-    assert any(e.proto.label.startswith(f"**{NAME}**") for e in at.expander)
+    t = _text(at)
+    assert "<th>Overview page</th>" in t and NAME in t         # one row per programme
+    assert "Type" not in [s.proto.label for s in at.selectbox]  # the grouped table's filter is gone
 
 
 @pytest.mark.parametrize("screen", ["how", "rules", "system"])

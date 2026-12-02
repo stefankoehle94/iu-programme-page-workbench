@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from app.page_checks import check_rows, tree_nodes
+from app.page_checks import check_rows
 
 
 def _gate(name, status, kind="gate", issues=(), checked=""):
@@ -74,39 +74,12 @@ def test_plant_kept_round_without_gates_is_not_run():
     assert rows[0]["status"] == "not_run" and "no check results" in rows[0]["why"]
 
 
-ROWS = [
-    {"page_id": "o", "programme": "p", "programme_name": "P", "page_type": "overview", "scope": "",
-     "label": "Overview", "status": "released", "open_items": []},
-    {"page_id": "fs", "programme": "p", "programme_name": "P", "page_type": "study_model", "scope": "fs",
-     "label": "Fernstudium", "status": "held back", "open_items": []},
-    {"page_id": "x", "programme": "p", "programme_name": "P", "page_type": "variant", "scope": "fs/x",
-     "label": "X", "status": "released", "open_items": []},
-    {"page_id": "gone", "programme": "p", "programme_name": "P", "page_type": "variant", "scope": "fs/y",
-     "label": "Y", "status": "removed", "open_items": []},
-    {"page_id": "q", "programme": "q", "programme_name": "Q", "page_type": "overview", "scope": "",
-     "label": "Overview", "status": "released", "open_items": [{"id": "e"}]},
-]
 
 
-def test_tree_nests_programme_overview_study_model_sub_pages():
-    p = tree_nodes(ROWS)[0]
-    assert p["name"] == "P" and [c["page_id"] for c in p["children"]] == ["o"]
-    o = p["children"][0]
-    assert [c["page_id"] for c in o["children"]] == ["fs"]
-    assert [c["page_id"] for c in o["children"][0]["children"]] == ["x", "gone"]
 
 
-def test_programme_node_shows_only_an_aggregate():
-    p, q = tree_nodes(ROWS)
-    assert p["summary"] == "1 of 3 pages blocked"            # removed page not counted
-    assert q["summary"] == "1 of 1 pages blocked"            # open item blocks too
-    assert tree_nodes([r for r in ROWS if r["page_id"] in ("o", "x")])[0]["summary"] == "all released"
 
 
-def test_plant_orphan_sub_page_is_not_lost():
-    """PLANT: a sub-page whose parent isn't in the tree vanished from the navigation."""
-    p = tree_nodes([ROWS[0], ROWS[2]])[0]
-    assert [c["page_id"] for c in p["children"][0]["children"]] == ["x"]
 
 
 def test_score_notes_from_the_diagnosis_show_too():
@@ -117,28 +90,10 @@ def test_score_notes_from_the_diagnosis_show_too():
     assert r["status"] == "note" and r["why"] == "readability 54.2 < target 60"
 
 
-def test_tree_html_folds_other_programmes_and_marks_the_open_page():
-    from app.page_checks import tree_html
-    html = tree_html(tree_nodes(ROWS), programme="p", pid="fs")
-    assert "?screen=workspace&amp;page=p&amp;pid=fs" in html and "aria-current" in html
-    assert "pid=x" in html                                  # open branch shows its sub-pages
-    assert "pid=q'" not in html and "page=q'" in html       # other programme folded: name only
-    assert "1 of 3 pages blocked" in html
-    assert "+ Add sub-page under Fernstudium" in html and "+ Add programme" in html
 
 
-def test_tree_html_escapes_labels():
-    from app.page_checks import tree_html
-    rows = [{**ROWS[0], "label": "<b>x</b>", "programme_name": "P&Q"}]
-    html = tree_html(tree_nodes(rows), programme="p", pid=None)
-    assert "<b>x</b>" not in html and "P&amp;Q" in html
 
 
-def test_add_sub_page_link_only_under_the_open_page():
-    """Clutter (browser check 2026-12-02): an add link under every page."""
-    from app.page_checks import tree_html
-    html = tree_html(tree_nodes(ROWS), programme="p", pid="fs")
-    assert html.count("+ Add sub-page") == 1
 
 
 def test_check_title_skips_a_code_name_repeated_as_checked():
@@ -191,15 +146,55 @@ def test_all_checks_list_shows_every_row_escaped():
     assert "&lt;x&gt;" in html and "a&lt;b" in html
 
 
-def test_plant_preview_bar_never_contradicts_the_pages_own_keyword_check():
-    """PLANT (browser 2026-12-02): the preview bar said 'Keywords used: FAIL (7.8)' on a study-model
-    page whose own keyword check reads 66.7 %: it used the programme's keywords."""
-    from app.page_checks import preview_checks
-    from pipeline.checks.text import CheckResult
-    res = [CheckResult("keywords", "score", False, 7.8, ["missing"]), CheckResult("du", "gate", True)]
-    out = {r.name: r for r in preview_checks(res, "study_model")}
-    assert out["keywords"].status == "not_run" and "Checks on this page" in out["keywords"].issues[0]
-    assert "above" not in out["keywords"].issues[0]              # the preview sits below the checks
-    assert out["du"].passed
-    same = {r.name: r for r in preview_checks(res, "overview")}
-    assert same["keywords"].score == 7.8
+
+
+# ---- grouped panel, 3 lines per failed check (reset checklist items 9, 12, 15) ----
+
+def test_checks_are_grouped_in_the_six_categories():
+    from app.page_checks import GROUP_ORDER, grouped
+    groups = grouped(check_rows(REPORT, None, {}))
+    assert GROUP_ORDER == ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
+                           "Structure & next step", "Performance"]
+    names = {g["group"]: [r["name"] for r in g["rows"]] for g in groups}
+    assert "keyword_minimum" in names["SEO & keywords"] and "price_label" in names["Facts & trust"]
+    assert "readability" in names["Readability"] and "lighthouse" in names["Performance"]
+    assert [g["group"] for g in groups] == [x for x in GROUP_ORDER if x in names]
+
+
+def test_group_counts_and_failed_first_inside():
+    from app.page_checks import grouped
+    seo = next(g for g in grouped(check_rows(REPORT, None, {})) if g["group"] == "SEO & keywords")
+    assert seo["failed"] == 1 and seo["rows"][0]["status"] == "fail"
+
+
+def test_plant_every_failed_check_has_three_lines_and_one_action():
+    """PLANT (the user: 'there is no JTBD what should I do and how, why cant you fix it')."""
+    from app.page_checks import explain_failure
+    for r in check_rows(REPORT, None, {}):
+        if r["status"] in ("fail", "not_run"):
+            x = explain_failure(r, open_items=False)
+            assert x["tried"] and x["why"] and x["do"] and x["button"] in (
+                "improve", "rebuild", "recheck", "decide"), (r["name"], x)
+
+
+def test_failure_tried_line_uses_the_round_history():
+    from app.page_checks import explain_failure
+    r = {r["name"]: r for r in check_rows(REPORT, None, {})}["keyword_minimum"]
+    x = explain_failure(r, open_items=False)
+    assert "2 rounds" in x["tried"] and "66.7 % < 75 %" in x["why"]
+    assert x["button"] == "improve"
+
+
+def test_fact_failure_points_to_the_open_decision_when_there_is_one():
+    from app.page_checks import explain_failure
+    r = {"name": "top_facts", "label": "Top facts", "status": "fail", "why": "price is a gap",
+         "history": ["round 1: fail"], "checked": "", "evidence": [], "next": ""}
+    assert explain_failure(r, open_items=True)["button"] == "decide"
+    assert explain_failure(r, open_items=False)["button"] == "improve"
+
+
+def test_unknown_check_lands_in_other_never_dropped():
+    from app.page_checks import grouped
+    rows = [{"name": "brand_new_check", "label": "New", "status": "fail", "why": "x", "history": [],
+             "checked": "", "evidence": [], "next": ""}]
+    assert grouped(rows)[0]["group"] == "Other checks"

@@ -252,23 +252,6 @@ def kpis_html(t: dict, b: dict) -> str:
         f"<div class='wb-kpi'><b>{_e(str(v))}</b>{_e(k)}</div>" for v, k in tiles) + "</div>"
 
 
-def programmes_html(summaries: list[dict]) -> str:
-    rows = []
-    for s in summaries:
-        link = f"?screen=workspace&amp;page={_e(s['slug'])}"
-        state = s["state"]
-        waits = str(s["waits"]) if s["waits"] else "—"
-        note = "" if s["tree_run"] or not s["built"] else " <span class='wb-checked'>(overview only)</span>"
-        rows.append(
-            f"<tr><td><a href='{link}' target='_self'>{_e(s['name'])}</a> "
-            f"<span class='wb-checked'>{_e(s.get('degree') or '')}</span>{note}</td>"
-            f"<td>{s['pages']}</td><td>{s['released']}</td><td>{s['held']}</td>"
-            f"<td class='{'wb-st-waits' if s['waits'] else ''}'>{waits}</td>"
-            f"<td>{_e(state)}</td><td>{_e(_when(s['last_run']))}</td></tr>")
-    return ("<table class='wb-pages'><tr><th>Programme</th><th>Pages</th><th>Released</th>"
-            "<th>Held back</th><th>Waits for you</th><th>State</th><th>Last agent run</th></tr>"
-            + "".join(rows) + "</table>")
-
 
 def patterns_html(pats: list[dict]) -> str:
     if not pats:
@@ -292,23 +275,26 @@ def activity_html(items: list[dict]) -> str:
         f"{_e(i['text'])}{'</b>' if i['who'] == 'user' else ''}</li>" for i in items) + "</ul>"
 
 
-def pages_html(rows: list[dict], show_programme: bool = True) -> str:
-    """The Overview pages table: one link per page (opens its workspace), open items per page."""
+
+def programme_table_html(rows: list[dict]) -> str:
+    """One row per programme (reset 2026-12-02): its overview page, or 'No page yet · Create
+    page' as the normal start. Each name opens the programme's page view."""
     from urllib.parse import quote
     if not rows:
-        return "<p class='wb-notrun'>No page matches these filters.</p>"
+        return "<p class='wb-notrun'>No programme yet. Add a programme in the chat above.</p>"
     out = []
     for r in rows:
-        link = (f"?screen=workspace&amp;page={_e(quote(r['programme'], safe=''))}"
-                f"&amp;pid={_e(quote(r['page_id'], safe=''))}")
+        link = f"?screen=workspace&amp;page={_e(quote(r['programme'], safe=''))}"
+        if r["status"] == "no page yet":
+            page = f"<span class='wb-notrun'>No page yet · </span><a href='{link}' target='_self'>Create page</a>"
+        else:
+            score = f" · {r['score']:.1f}" if isinstance(r.get("score"), (int, float)) else ""
+            page = _e(r["status"] + score)
         n = len(r["open_items"])
         items = ("<span class='wb-st-waits'>log can't be read</span>" if r["log_broken"]
                  else f"<span class='wb-st-waits'>{n}</span>" if n else "—")
-        score = f"{r['score']:.1f}" if isinstance(r.get("score"), (int, float)) else ""
-        out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['label'])}</a></td>"
-                   + (f"<td>{_e(r['programme_name'])}</td>" if show_programme else "")
-                   + f"<td>{_e(r['page_type'].replace('_', ' '))}</td>"
-                   f"<td>{_e(r['status'])}{' · ' + score if score else ''}</td><td>{items}</td></tr>")
-    return ("<table class='wb-pages'><tr><th>Page</th>"
-            + ("<th>Programme</th>" if show_programme else "") + "<th>Type</th>"
-            "<th>Status</th><th>Open items</th></tr>" + "".join(out) + "</table>")
+        out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "
+                   f"<span class='wb-checked'>{_e(r.get('degree') or '')}</span></td>"
+                   f"<td>{page}</td><td>{items}</td><td>{_e(_when(r.get('built_at')) if r.get('built_at') else '—')}</td></tr>")
+    return ("<table class='wb-pages'><tr><th>Programme</th><th>Overview page</th>"
+            "<th>Open items</th><th>Last built</th></tr>" + "".join(out) + "</table>")

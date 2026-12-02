@@ -157,19 +157,9 @@ def test_plant_score_notes_on_every_page_are_not_patterns(root):
 
 # ---- HTML parts of the overview screen ----
 
-from app.overview import activity_html, kpis_html, patterns_html, programmes_html  # noqa: E402
+from app.overview import activity_html, kpis_html, patterns_html  # noqa: E402
 
 
-def test_programmes_table_links_each_programme_and_escapes(root):
-    s = programme_summary({"slug": "a", "name": "A <b>", "degree": "B.A."}, root)
-    html = programmes_html([s])
-    assert "?screen=workspace&amp;page=a" in html and "A &lt;b&gt;" in html
-    assert "<script" not in html
-
-
-def test_plant_programme_without_a_run_says_not_built(root):
-    s = programme_summary({"slug": "zz", "name": "Z"}, root)
-    assert "not built yet" in programmes_html([s])
 
 
 def test_kpis_show_unknown_budget_as_unknown(root):
@@ -301,31 +291,43 @@ def test_pattern_carries_its_proof(root):
     assert "3 or more pages" in km["why"]
 
 
-def test_pages_html_links_each_page_and_escapes():
-    from app.overview import pages_html
-    html = pages_html([{"page_id": "p<1>", "programme": "a", "programme_name": "A&B", "label": "L",
-                        "page_type": "study_model", "status": "held back", "score": 70.0,
-                        "open_items": [{"reason": "x"}], "log_broken": False}])
-    assert "?screen=workspace&amp;page=a&amp;pid=p%3C1%3E" in html and "A&amp;B" in html
-    assert "study model" in html and "held back" in html and ">1<" in html
 
 
-def test_plant_pages_html_broken_log_never_shows_zero_items():
-    from app.overview import pages_html
-    html = pages_html([{"page_id": "x", "programme": "a", "programme_name": "A", "label": "L",
-                        "page_type": "overview", "status": "released", "score": 80.0,
-                        "open_items": [], "log_broken": True}])
-    assert "log can't be read" in html and ">—<" not in html
 
 
-def test_pages_html_empty_says_so():
-    from app.overview import pages_html
-    assert "No page matches" in pages_html([])
+# ---- reset 2026-12-02: one row per programme ----
+
+def _prow(**kw):
+    return {"programme": "p", "name": "Prog", "degree": "B.A.", "status": "held back", "score": 72.0,
+            "open_items": [{"reason": "x"}], "log_broken": False, "built_at": None, **kw}
 
 
-def test_pages_html_inside_a_programme_group_drops_the_programme_column():
-    from app.overview import pages_html
-    row = {"page_id": "x", "programme": "a", "programme_name": "Prog A", "label": "L",
-           "page_type": "overview", "status": "released", "score": 80.0, "open_items": [],
-           "log_broken": False}
-    assert "Prog A" in pages_html([row]) and "Prog A" not in pages_html([row], show_programme=False)
+def test_programme_table_links_each_programme_and_shows_its_page():
+    from app.overview import programme_table_html
+    html = programme_table_html([_prow()])
+    assert "?screen=workspace&amp;page=p" in html and "Prog" in html and "B.A." in html
+    assert "held back · 72.0" in html and ">1<" in html
+
+
+def test_plant_empty_programme_says_no_page_yet_with_create_link():
+    """PLANT: an empty programme must read 'No page yet · Create page', never a blank or 'fine'."""
+    from app.overview import programme_table_html
+    html = programme_table_html([_prow(status="no page yet", score=None, open_items=[])])
+    assert "No page yet" in html and "Create page" in html
+
+
+def test_programme_table_escapes():
+    from app.overview import programme_table_html
+    assert "&lt;b&gt;" in programme_table_html([_prow(name="<b>")])
+
+
+def test_no_programme_at_all_says_how_to_start():
+    from app.overview import programme_table_html
+    assert "Add a programme in the chat" in programme_table_html([])
+
+
+def test_plant_programme_table_broken_log_never_shows_zero_items():
+    """PLANT: an unreadable decision log must never read as 'nothing open'."""
+    from app.overview import programme_table_html
+    html = programme_table_html([_prow(open_items=[], log_broken=True)])
+    assert "log can't be read" in html and ">—<" not in html.split("<td>")[3]
