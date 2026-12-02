@@ -1,19 +1,19 @@
 {
   "programme": "betriebswirtschaftslehre",
-  "decided_at": "2026-12-02T12:14:33Z",
+  "decided_at": "2026-12-02T12:18:47Z",
   "keywords": [
     {
-      "keyword": "betriebswirtschaftslehre studieren",
+      "keyword": "bwl studieren",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": 170,
+      "volume": 9900,
       "volume_source": "dataforseo",
       "target": "title",
       "section": "head",
       "priority": "primary",
-      "source": "template:{name} studieren",
+      "source": "template:{name} studieren (search name BWL)",
       "must_appear": true,
-      "decision_id": "d_42735cf07017",
+      "decision_id": "d_8347b222aa4c",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
@@ -21,17 +21,17 @@
       ]
     },
     {
-      "keyword": "betriebswirtschaftslehre studium",
+      "keyword": "bwl studium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": 170,
+      "volume": 9900,
       "volume_source": "dataforseo",
       "target": "h1",
       "section": "head",
       "priority": "primary_variant",
-      "source": "template:{name} studium",
+      "source": "template:{name} studium (search name BWL)",
       "must_appear": true,
-      "decision_id": "d_2eea586d0729",
+      "decision_id": "d_6baeae89adba",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
@@ -39,17 +39,17 @@
       ]
     },
     {
-      "keyword": "betriebswirtschaftslehre studieren ohne abitur",
+      "keyword": "bwl studieren ohne abitur",
       "topic": "admission",
       "search_intent": "transactional",
-      "volume": null,
+      "volume": 260,
       "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "secondary",
-      "source": "template:{name} studieren ohne abitur",
+      "source": "template:{name} studieren ohne abitur (search name BWL)",
       "must_appear": true,
-      "decision_id": "d_e31d84095c5c",
+      "decision_id": "d_82bbe06a21c3",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_admission_ohne_abitur_all_5bc42e",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -78,17 +78,17 @@
       ]
     },
     {
-      "keyword": "betriebswirtschaftslehre duales studium",
+      "keyword": "bwl duales studium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": 70,
+      "volume": 4400,
       "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "secondary",
-      "source": "template:{name} duales studium",
+      "source": "template:{name} duales studium (search name BWL)",
       "must_appear": true,
-      "decision_id": "d_1397223e25b0",
+      "decision_id": "d_6fcde0099bc1",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19"
@@ -151,17 +151,17 @@
       ]
     },
     {
-      "keyword": "bwl studieren ohne abitur",
+      "keyword": "betriebswirtschaftslehre studieren ohne abitur",
       "topic": "admission",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "long_tail",
-      "source": "template:{name} studieren ohne abitur (search name BWL)",
+      "source": "template:{name} studieren ohne abitur",
       "must_appear": false,
-      "decision_id": "d_287ac138ec40",
+      "decision_id": "d_3811b194f72a",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_admission_ohne_abitur_all_5bc42e",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -173,17 +173,33 @@
       ]
     },
     {
+      "keyword": "bwl studium ohne nc",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": 50,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium ohne nc (search name BWL)",
+      "must_appear": false,
+      "decision_id": "d_8531c99ffd95",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
+      ]
+    },
+    {
       "keyword": "bwl studium start",
       "topic": "time_model",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "time_model",
       "priority": "long_tail",
       "source": "template:{name} studium start (search name BWL)",
       "must_appear": false,
-      "decision_id": "d_c1454b24c582",
+      "decision_id": "d_e9e86e4553cb",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_28fbd5",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
@@ -226,31 +242,15 @@
       "topic": "cost",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "cta",
       "section": "next_step",
       "priority": "long_tail",
       "source": "template:{name} fernstudium kostenlos testen (search name BWL)",
       "must_appear": false,
-      "decision_id": "d_a6795eddef03",
+      "decision_id": "d_dc2a5d1f477e",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_trial_month_Fernstudium_1fa9de"
-      ]
-    },
-    {
-      "keyword": "bwl studium ohne nc",
-      "topic": "admission",
-      "search_intent": "transactional",
-      "volume": null,
-      "volume_source": "none",
-      "target": "section",
-      "section": "admission",
-      "priority": "long_tail",
-      "source": "template:{name} studium ohne nc (search name BWL)",
-      "must_appear": false,
-      "decision_id": "d_35a7a1288160",
-      "fact_ids": [
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
       ]
     },
     {
@@ -275,14 +275,14 @@
       "keyword": "bwl bachelor",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 720,
+      "volume_source": "dataforseo",
       "target": "meta",
       "section": "head",
       "priority": "long_tail",
       "source": "template:{name} bachelor (search name BWL)",
       "must_appear": false,
-      "decision_id": "d_f9458f715e2d",
+      "decision_id": "d_dbd3875d6e2e",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_degree_all_f4282f",
