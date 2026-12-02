@@ -3,30 +3,35 @@
     "layer": "programme",
     "scope": "",
     "url": "https://www.iu.de/bachelor/soziale-arbeit/",
-    "model": null
+    "model": null,
+    "label": "Bachelor Soziale Arbeit"
   },
   {
     "layer": "study_model",
     "scope": "duales-studium",
     "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
-    "model": "Duales Studium"
+    "model": "Duales Studium",
+    "label": "Duales Studium Bachelor Soziale Arbeit"
   },
   {
     "layer": "variant",
     "scope": "duales-studium/dms",
     "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
-    "model": "Duales Studium"
+    "model": "Duales Studium",
+    "label": "Duales myStudium Bachelor Soziale Arbeit"
   },
   {
     "layer": "variant",
     "scope": "duales-studium/ds",
     "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/",
-    "model": "Duales Studium"
+    "model": "Duales Studium",
+    "label": "Duales Studium Bachelor Soziale Arbeit"
   },
   {
     "layer": "study_model",
     "scope": "fernstudium",
     "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
-    "model": "Fernstudium"
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Soziale Arbeit"
   }
 ]

@@ -340,9 +340,44 @@ def test_layers_list_per_programme(tmp_path):
     crawl(tmp_path, GOOD_PAGES)
     got = layers_for("x", tmp_path)
     assert got == [
-        {"layer": "programme", "scope": "", "url": HUB, "model": None},
-        {"layer": "study_model", "scope": "fernstudium", "url": MODEL, "model": "Fernstudium"},
+        {"layer": "programme", "scope": "", "url": HUB, "model": None, "label": "x"},
+        {"layer": "study_model", "scope": "fernstudium", "url": MODEL, "model": "Fernstudium",
+         "label": "fernstudium"},
         {"layer": "variant", "scope": "fernstudium/180-ects-de", "url": V180,
-         "model": "Fernstudium"},
+         "model": "Fernstudium", "label": "180-ects-de"},
         {"layer": "variant", "scope": "fernstudium/240-ects-de", "url": V240,
-         "model": "Fernstudium"}]
+         "model": "Fernstudium", "label": "240-ects-de"}]
+
+
+# ---------------- readable labels (the user, 2026-12-02) ----------------
+
+def _labels(tmp_path, pages):
+    from pipeline.facts import layers_for
+    crawl(tmp_path, pages, sources=cfg(baseline=False))
+    return {x["scope"]: x["label"] for x in layers_for("x", tmp_path)}
+
+
+def test_label_comes_from_the_pages_h1_without_degree(tmp_path):
+    pages = {**GOOD_PAGES,
+             V180: "<html><head><title>T</title></head><body>"
+                   "<h1>Duales myStudium Bachelor Testlehre (B.A.)</h1></body></html>"}
+    assert _labels(tmp_path, pages)["fernstudium/180-ects-de"] == \
+        "Duales myStudium Bachelor Testlehre"
+
+
+def test_plant_no_h1_falls_back_to_title_then_code(tmp_path):
+    """PLANT: a page without H1 (title only) and one without both never get an empty label."""
+    pages = {**GOOD_PAGES,
+             V180: "<html><head><title>IU Fernstudium | Bachelor Testlehre</title></head>"
+                   "<body><p>x</p></body></html>",
+             V240: "<html><body><p>x</p></body></html>"}
+    got = _labels(tmp_path, pages)
+    assert got["fernstudium/180-ects-de"] == "IU Fernstudium | Bachelor Testlehre"
+    assert got["fernstudium/240-ects-de"] == "240-ects-de"
+
+
+def test_plant_label_is_never_hand_written_per_programme():
+    """PLANT: no programme-specific label text in code or config."""
+    text = (Path(__file__).resolve().parent.parent / "pipeline" / "facts.py").read_text(
+        encoding="utf-8")
+    assert "Duales myStudium Bachelor" not in text and "label_map" not in text
