@@ -42,11 +42,6 @@ def test_ready_status_label_says_local():
     assert "local" in STATUS["published"]
 
 
-def test_the_learning_loop_is_not_claimed_as_built():
-    """Variants, personalisation and tracking (incl. A/B promotion) were removed 2026-12-02."""
-    lane = how_it_works_html({}).split("wb-loop")[1]
-    assert "8 Track (not built yet)" in lane
-    assert "promote" not in lane or "not built yet" in lane.split("promote", 1)[1][:80]
 
 
 def test_write_step_hint_mentions_local_publish():

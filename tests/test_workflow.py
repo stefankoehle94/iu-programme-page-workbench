@@ -7,7 +7,7 @@ import yaml
 from app.workflow import add_programme, load_steps, page_progress
 from pipeline.fetch import write_snapshot
 
-KEYS = ["define", "research", "facts", "seo", "write", "variants", "interact", "tracking"]
+KEYS = ["define", "research", "facts", "seo", "write"]
 SOURCES_CFG = {"tiers": {"1": {"domains": ["www.ok.test"]}}, "blocked": {"domains": []}}
 PROG = {"slug": "x", "name": "X-Kurs"}
 HTML = "<html><body><p>Hallo</p></body></html>"
@@ -31,7 +31,7 @@ def progress(tmp_path, built=("define", "research", "facts", "write")):
 
 def test_load_steps_real_file():
     s = load_steps()
-    assert [x["id"] for x in s] == list(range(1, 9))
+    assert [x["id"] for x in s] == list(range(1, 6))
     assert [x["key"] for x in s] == KEYS
     assert all(x["name"] and x["phase"] and isinstance(x["built"], bool) for x in s)
 
@@ -86,7 +86,7 @@ def test_progress_facts_and_write(tmp_path):
 def test_progress_not_built(tmp_path):
     s = progress(tmp_path, built=("define", "research"))["steps"]
     assert s["facts"] == "not_built" and s["write"] == "not_built"
-    assert s["seo"] == s["tracking"] == "not_built"
+    assert s["seo"] == "not_built"
 
 
 def test_progress_other_steps_todo_when_built(tmp_path):
@@ -189,10 +189,10 @@ def test_strip_marks_exception_step_amber():
 def test_strip_shows_one_line_per_step_and_dashed_unbuilt():
     from app.workflow import load_steps
     steps = load_steps()
-    status = {s["key"]: ("not_built" if s["key"] == "tracking" else "done") for s in steps}
+    status = {s["key"]: ("not_built" if s["key"] == "seo" else "done") for s in steps}
     html = _strip(status, {"facts": "57 accepted · 2 gaps"})
     assert "57 accepted · 2 gaps" in html
-    assert "wb-nb" in html.split("step=tracking")[1].split("</a>")[0]
+    assert "wb-nb" in html.split("step=seo")[1].split("</a>")[0]
 
 
 def test_strip_escapes_text():
@@ -269,3 +269,12 @@ def test_research_line_counts_shared_sources():
                {"programme": None, "role": "independent", "for_programme": "other"},
                {"programme": "other", "role": "hub"}]
     assert research_line("x", sources) == "2 own pages + 2 shared"
+
+
+def test_reset_workflow_has_steps_1_to_5_only():
+    """Reset 2026-12-02 (approved deletion list): Variants, Personalise and Track are gone."""
+    from app.workflow import how_it_works_html
+    assert [s["key"] for s in load_steps()] == ["define", "research", "facts", "seo", "write"]
+    html = how_it_works_html({}, {"target_score": 80, "max_rounds": 3}, {})
+    for word in ("Variants", "Personalise", "Track", "Learning loop"):
+        assert word not in html
