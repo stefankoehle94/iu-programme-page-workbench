@@ -80,7 +80,9 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
     keyword_map = json.loads(kw_path.read_text(encoding="utf-8")) if kw_path.exists() else None
     if not isinstance(keyword_map, dict):        # other files in data/keywords are lists
         keyword_map = None
+    decisions = load_decisions(root / "data" / "decisions", slug)
     result = build_page(programmes[slug], fact_doc, runner, settings=settings,
+                        decisions=decisions,
                         build_cfg=load_build_config(root / "config/build.yaml"), models=models,
                         source_urls=source_urls(root / "data" / "sources"),
                         source_info=source_info(root / "data" / "sources"),

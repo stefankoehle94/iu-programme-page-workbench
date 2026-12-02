@@ -17,4 +17,5 @@ corrected, open issues, time spent.
 | 2026-12-02 | 2b | [2026-12-02_phase2b_factcheck.md](2026-12-02_phase2b_factcheck.md) | authority rule: IU proves only its own offer; 57 → 38 facts, outside-world claims are gaps |
 | 2026-12-02 | 8 | [2026-12-02_phase8.md](2026-12-02_phase8.md) | A/B test 1 on simulated visitors (hold), auto report, flow proposal blocked by stale default page |
 | 2026-12-02 | 2c | [2026-12-02_phase2c_sources.md](2026-12-02_phase2c_sources.md) | browser + hand-saved independent sources; 37 → 45 facts; accreditation waits for a hand-saved page |
+| 2026-12-02 | refresh | [2026-12-02_refresh_loop.md](2026-12-02_refresh_loop.md) | freshness loop: off by default, rebuild only what changed, released page kept |
 | 2026-12-02 | 2d | [2026-12-02_phase2d_discovery.md](2026-12-02_phase2d_discovery.md) | rule-based source discovery for any programme; clean-state proof for all 5; price evidence + study models by rule |

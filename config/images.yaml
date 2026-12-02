@@ -1,0 +1,121 @@
+# Image selection rules (Handover §7; Stefan 2026-12-02: "write a system that's reproducible").
+# Code: pipeline/images/select.py. Output (generated, never hand-edited):
+#   data/images/<programme>/manifest.json   chosen pictures, one per slot
+#   data/images/<programme>/selection_log.json  every candidate: kept or excluded, rule, reason
+# Run: python -m pipeline.images.select --all
+# Owner: IU · Design system. Every rule has a reason; change a rule here, never the output.
+
+version: 1
+
+# Only pictures from these hosts are candidates (IU's own image service and site).
+allowed_hosts: [res.cloudinary.com, www.iu.de]
+
+# Model fallback for pictures without a usable IU alt text. Off: the default run is fully
+# deterministic and needs no API (Stefan via Control, 2026-12-02). Without it such pictures drop out.
+alt_model: false
+
+# Slots on our page, in fill order. hero comes only from the hub page's hero area.
+slots: [hero, content, time_model, career]
+
+# Which IU section feeds which slot: section id first, then heading keywords. Unmatched → spare.
+slot_from_section:
+  career:
+    ids: [karriere]
+    heading_words: [Zukunft, Karriere, beruflich]
+  content:
+    ids: [intro, details, usps, inhalte, studienmodell, studienmodelle, studienprogramme]
+    heading_words: [studieren, Inhalte, Studium, Studienmodell]
+# A slot still empty after mapping is filled with the next spare picture, in rank order.
+spare_fills: [content, time_model, career]
+
+# IU files pictures in folders per degree level ("…/Bachelor/…", "…/MBA/…"). A picture from another
+# level's folder belongs to another programme. The programme's own level = first path segment of
+# its hub_url in config/programmes.yaml.
+level_folders:
+  bachelor: [Bachelor]
+  master: [Master, MBA]
+
+# Exclusions. Each: what it matches, and why.
+exclude:
+  - rule: vector_graphic
+    url_regex: '(f_svg|\.svg)(\b|$)'
+    reason: "SVGs on IU pages are seals, logos and icons, not photos"
+  - rule: seal_or_award
+    url_regex: '(?i)(siegel|sticker|award|top_|akkredit|zfu|fibaa|aacsb|tuev|staatlich)'
+    alt_regex: '(?i)(siegel|award|auszeichnung|zertifi|logo|staatlich anerkannt)'
+    reason: "a seal, award or logo is a claim, not a picture of studying"
+  - rule: portrait
+    url_regex: 'ar_1:1'
+    reason: "square crops on IU pages are portraits of real lecturers"
+  - rule: ai_label_overlay
+    url_regex: 'upload/ai-label$'
+    reason: "IU's AI badge overlay, not a picture"
+  - rule: not_this_section
+    heading_regex: '(?i)(könnten dich auch interessieren|praxispartner|auszeichnungen|machen karriere bei|studiengangsleitung|stimmen zu)'
+    reason: "cross-selling other programmes, partner/employer logos, awards, lecturers or testimonials"
+  - rule: other_programme
+    reason: "the IU alt text names another programme; the picture belongs to that programme's page"
+  - rule: other_degree_level
+    reason: "IU filed the picture under another degree level (e.g. MBA on a Bachelor page)"
+  - rule: no_alt_text
+    reason: "IU gives no usable alt text (decorative for IU); we write no alt texts by hand"
+  - rule: implies_licensed_profession
+    reason: "the picture shows a licensed profession; kept only if a usable fact of this programme grants that title"
+  - rule: claim_in_alt
+    reason: "the alt text would make a claim (seal, rank, guarantee)"
+
+# Alt texts that name another programme: "Bachelor X:", "Titelbild für … “Bachelor X”", "myStudium X".
+programme_mention_regex: '(?:Bachelor|Master|myStudium|Studium)\s+([A-ZÄÖÜ][\wäöüß\- ]+?)(?=["“”:,]|$)'
+
+# Alt clean-up, applied in order. IU prefixes describe IU's page, not the picture.
+alt_cleanup:
+  ai_suffix_regex: '(?i),?\s*AI-generated\s*$'          # → ai_generated: true
+  drop_prefix_regex:
+    - '^Bachelor [^:]+:\s*'
+    - '^Karrieremöglichkeit\s*[“"„][^”"“]*[”"“]\s*:\s*'
+    - '^(Titelbild|Karrierebild|Logo)\b[^:]*:\s*'
+  meta_only_regex: '^(Titelbild|Karrierebild|Logo)\b[^:]*$'   # nothing about the picture → empty
+
+# Professions a picture may imply, and the words in a usable fact that would grant them.
+# Fact fields searched: state_recognition, degree, career_fields, professional_title.
+licensed_professions:
+  - title: "Psychotherapeut:in"
+    alt_regex: '(?i)therap'
+    granted_by: ['(?i)psychotherapeut', '(?i)approbation']
+  - title: "Psycholog:in"
+    alt_regex: '(?i)psycholog(in|e)\b'
+    granted_by: ['(?i)\bpsychologie\b']
+  - title: "Ärztin/Arzt"
+    alt_regex: '(?i)\b(arzt|ärztin|ärzte)\b'
+    granted_by: ['(?i)approbation als (arzt|ärztin)', '(?i)\bmedizin(studium)?\b']
+  - title: "Pflegefachkraft"
+    alt_regex: '(?i)(pflegefachkraft|krankenpfleg)'
+    granted_by: ['(?i)pflegefach(frau|mann|kraft)', '(?i)berufszulassung']
+grant_fact_fields: [state_recognition, degree, career_fields, professional_title]
+
+# Shared by all pages: IU logo (from the hub header) and the web font files IU serves.
+site_assets:
+  logo:
+    source_url: https://www.iu.de/iu-logo.svg
+    alt_from_snapshot: true            # IU's own alt on that <img>
+  fonts:
+    - {weight: 400, source_url: "https://www.iu.de/build/assets/sourcesanspro-regular-webfont-DJzoQIb1.woff2",
+       found_in: "https://www.iu.de/build/assets/app-Ytm5Iq1Y.css @font-face", rights: "SIL Open Font License 1.1"}
+    - {weight: 700, source_url: "https://www.iu.de/build/assets/sourcesanspro-bold-webfont-D7-0d-05.woff2",
+       found_in: "https://www.iu.de/build/assets/app-Ytm5Iq1Y.css @font-face", rights: "SIL Open Font License 1.1"}
+  rights: "reuse allowed by Stefan 2026-12-02 (IU's own image)"
+
+# New programmes without an IU page (Stefan 2026-12-02): the programme brief
+# data/briefs/<slug>.yaml chooses images.mode. Programmes WITH an IU page always use their own snapshots.
+#   upload   : the brief's own files (images.files: slot, file, source, alt, rights), same checks
+#   pool     : rule-based match from other programmes' snapshots by images.topics
+#   generate : not built yet → falls back to none (logged)
+#   none     : no photos; the template shows IU's design without them (cyan frame, icon)
+brief_modes: [upload, pool, generate, none]
+pool:
+  # A pooled picture must not suggest this programme's specifics.
+  exclude:
+    - rule: pool_study_model_or_place
+      alt_regex: '(?i)(fernstud|dual|mystudium|campus|präsenz|standort|studienort|hörsaal|online)'
+      reason: "the picture implies a study model or a place that this programme may not have"
+  min_topic_hits: 1          # a pooled picture needs at least this many topic words (alt, heading, source programme)

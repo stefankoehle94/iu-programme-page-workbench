@@ -17,6 +17,11 @@ def _meets(need: dict, fact: dict) -> bool:
         return False
     want = need.get("value_contains")
     said = f"{fact.get('value', '')} {fact.get('model') or ''}".lower()   # value or its study model
+    any_of = need.get("value_contains_any")      # the fact must state the promise in one of these
+    if isinstance(any_of, str):                  # a plain string would match letter by letter
+        any_of = [any_of]
+    if any_of and not any(w.lower() in said for w in any_of):
+        return False
     return not want or want.lower() in said
 
 

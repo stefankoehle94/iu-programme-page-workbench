@@ -1,11 +1,12 @@
 """One "Create page" run (Stefan, 2026-12-02): the whole defined process for one page.
 
-research -> facts -> keywords -> write + checks + revise -> release decision.
+research -> facts -> images -> keywords -> write + checks + revise -> release decision.
 Each step is the owner's own command, called unchanged. The run stops only for exceptions;
 every outcome is written to the decision log (data/decisions/<slug>.jsonl), where the
 Workbench exception inbox shows it.
 
 CLI: python -m pipeline.run create --programme <slug>
+     python -m pipeline.run create --all        (Phase 10: every programme, one command)
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import json
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.decisions import (DECISIONS_DIR, append_decision, load_decisions,
@@ -20,17 +22,31 @@ from pipeline.decisions import (DECISIONS_DIR, append_decision, load_decisions,
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_DIR = ROOT / "data" / "pages"
-STEP_ORDER = ("research", "facts", "seo", "write")
-STEP_LABEL = {"research": "Research", "facts": "Facts", "seo": "Keywords", "write": "Write"}
+RUNS_DIR = ROOT / "data" / "runs"
+STEP_ORDER = ("research", "facts", "images", "seo", "write")
+STEP_LABEL = {"research": "Research", "facts": "Facts", "images": "Images", "seo": "Keywords",
+              "write": "Write"}
 # exit codes a step may return and still let the run go on
-OK_CODES = {"research": {0}, "facts": {0, 1}, "seo": {0}, "write": {0, 1}}
+OK_CODES = {"research": {0}, "facts": {0, 1}, "images": {0}, "seo": {0}, "write": {0, 1}}
+# Rule-based image selection, owned by Design system (on main since 6073bec):
+# python -m pipeline.images.select <slug>; exit 1 = image problems (listed in its output).
 RUN_KINDS = ("step_failed", "not_built", "release_blocked", "hard_fail_3x", "ready_to_publish")
 
 
-def step_args(step: str, slug: str) -> list[str]:
-    return {"research": ["-m", "pipeline.run", "fetch", "--programme", slug],
+def step_args(step: str, slug: str, volume: str | None = None,
+              approve_usd: float | None = None, refresh: bool = False) -> list[str]:
+    """The owner's own command per step. Keyword volume: cached/none by default; a paid
+    call only with volume='live' and the user's approve_usd cap."""
+    seo = ["-m", "pipeline.keywords", slug]
+    if volume:
+        seo += ["--volume", volume]
+    if approve_usd is not None:
+        seo += ["--approve-usd", str(approve_usd)]
+    fetch = ["-m", "pipeline.run", "fetch", "--programme", slug] + ([] if refresh else ["--reuse"])
+    return {"research": fetch,
             "facts": ["-m", "pipeline.run", "facts", "--programme", slug],
-            "seo": ["-m", "pipeline.keywords", slug],
+            "images": ["-m", "pipeline.images.select", slug],       # per programme
+            "seo": seo,
             "write": ["-m", "pipeline.run", "build", "--programme", slug]}[step]
 
 
@@ -48,7 +64,9 @@ def _max_rounds() -> int:
 def built_steps() -> dict:
     import yaml
     steps = yaml.safe_load((ROOT / "config" / "workflow.yaml").read_text(encoding="utf-8"))
-    keys = {"research": "research", "facts": "facts", "seo": "seo", "write": "write"}
+    # images is part of step 5 (write) in the Workbench's 8 steps
+    keys = {"research": "research", "facts": "facts", "images": "write", "seo": "seo",
+            "write": "write"}
     built = {s["key"]: s.get("built", False) for s in steps["steps"]}
     return {step: built.get(key, False) for step, key in keys.items()}
 
@@ -65,7 +83,8 @@ def _close_run_exceptions(decisions_dir: Path, slug: str, keep: tuple = ()) -> N
 
 def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
     """Log this run's outcome. Older run outcomes are closed; the same one already open is kept
-    (re-runs don't duplicate)."""
+    (re-runs don't duplicate). Images is part of Workbench step 'write'."""
+    step = {"images": "write"}.get(step, step)
     key = (f"run:{step}", kind, reason)
     _close_run_exceptions(decisions_dir, slug, keep=(key,))
     for e in open_exceptions(load_decisions(decisions_dir, slug)):
@@ -78,10 +97,13 @@ def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
 
 def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
                 decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
-                log=lambda line: None) -> dict:
+                log=lambda line: None,
+                volume: str | None = None, approve_usd: float | None = None,
+                refresh: bool = False) -> dict:
     """Run the whole process for one page. Returns {status, stopped_at, outputs}.
     status: 'ready_to_publish' (released, waits for the user to publish) or 'exception'."""
     built = built if built is not None else built_steps()
+    built = {"images": built.get("write", False), **built}
     outputs = {}
     write_started = None
     for step in STEP_ORDER:
@@ -93,7 +115,7 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
         log(f"▶ {STEP_LABEL[step]}")
         if step == "write":
             write_started = time.time()
-        code, out = runner(step, step_args(step, slug))
+        code, out = runner(step, step_args(step, slug, volume, approve_usd, refresh))
         outputs[step] = {"code": code, "output": out[-4000:]}
         for line in out.splitlines()[-15:]:
             log(f"   {line}")
@@ -128,6 +150,50 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
                {"report_status": status, "not_run": decision.get("not_run", []),
                 "top_fact_gaps": decision.get("top_fact_gaps", [])})
     return {"status": "exception", "stopped_at": "write", "outputs": outputs}
+
+
+def programme_slugs() -> list[str]:
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    return [p["slug"] for p in cfg.get("programmes") or []]
+
+
+def create_all(slugs: list[str], *, create=create_page, runs_dir: Path = RUNS_DIR,
+               decisions_dir: Path = DECISIONS_DIR, log=lambda line: None, **kw) -> dict:
+    """Phase 10: Create page for every programme, one after the other. An exception or a crash
+    in one programme is recorded and the next one still runs. Writes one summary file."""
+    now = datetime.now(timezone.utc)
+    started = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = []
+    for slug in slugs:
+        log(f"=== {slug} ===")
+        try:
+            out = create(slug, decisions_dir=decisions_dir, log=log, **kw)
+            row = {"slug": slug, "status": out["status"], "stopped_at": out["stopped_at"]}
+        except Exception as e:          # noqa: BLE001 - one programme must not stop the others
+            row = {"slug": slug, "status": "crashed", "stopped_at": None,
+                   "error": f"{type(e).__name__}: {e}"[:300]}
+            _exception(decisions_dir, slug, "write", "step_failed",
+                       f"The Create-page run crashed: {row['error']}", {"error": row["error"]})
+        row["open_exceptions"] = [e.get("exception_kind") for e in
+                                  open_exceptions(load_decisions(decisions_dir, slug))]
+        rows.append(row)
+        log(f"=== {slug}: {row['status']}")
+    summary = {"started": started, "programmes": rows}
+    Path(runs_dir).mkdir(parents=True, exist_ok=True)
+    (Path(runs_dir) / f"create-all_{now.strftime('%Y-%m-%dT%H-%M-%S-%fZ')}.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+def main_all(volume: str | None = None, approve_usd: float | None = None,
+             refresh: bool = False) -> int:
+    s = create_all(programme_slugs(), log=print, volume=volume, approve_usd=approve_usd,
+                   refresh=refresh)
+    for p in s["programmes"]:
+        print(f"{p['slug']}: {p['status']}" + (f" (stopped at {p['stopped_at']})"
+                                               if p["stopped_at"] else ""))
+    return 1 if any(p["status"] == "crashed" for p in s["programmes"]) else 0
 
 
 def main(slug: str) -> int:

@@ -4,19 +4,24 @@ A small local tool that creates, reviews and fixes programme pages for IU from p
 iu.de sources, without inventing facts. Built for the IU interview case
 (`IU-Programme-Page-Challenge.pdf`); the build brief is `HANDOVER_ClaudeCode.md`.
 
-**Status:** Phase 0 (setup) ready for review. Nothing is fetched or generated yet.
+**Status:** see `transcripts/README.md` for the phase log.
 
 ## Setup
 
-Needs Python 3.11 or newer.
+Needs Python 3.11 or newer and [Claude Code](https://claude.com/claude-code) logged in: model
+calls use that login, no API key.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env        # then put your Anthropic API key in .env
-pytest                      # should report all tests passed
+make setup          # venv, packages, the browser for script-built official pages
+make test           # all tests, incl. the planted errors
+make create-all     # Create page for every programme in config/programmes.yaml
+make reproduce      # run it twice in a temporary copy: only run times may differ
+make workbench      # the local Workbench (localhost only)
 ```
+
+Every model answer is cached in `data/cache/llm/` (in git), so a fresh clone rebuilds the pages
+without new model calls. What still needs a person, and why the runs are reproducible:
+`docs/reproducibility.md`.
 
 ## Where things are
 

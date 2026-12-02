@@ -171,3 +171,78 @@ Shape (extra keys allowed; the Workbench shows nested values as text):
   - Known limit of the number guard: a number passes when it occurs anywhere in the inputs. So a wrong count that equals some other input number is not caught by the guard. The exact counts are pinned by unit tests instead. Reason: per-row source tracing would double the module for an explanation file.
   - A failing `rationale` check flags the explanation (in `report.json` → `rationale_check` and in the Workbench checks). It does not block the page or change the exit code. Reason: the rationale explains the page, it is not part of the page.
   - A keyword without `decision_id` gets "not run: the keyword has no decision_id", never another decision's reason.
+
+## Keyword variants + keyword minimum (Control brief 2026-12-02; Stefan: "when the keyword score is low improve the content based on the guidlines")
+Rule: `docs/seo_rules.md` row "Primary keyword in `<title>`. The H1 holds the primary or … its first close variant … never both".
+
+- **keyword_fit checks each target exactly** (page builder's decision: today "title", "h1" and "meta" all count as one "head" text, so a title keyword found only in the meta passes):
+  - `title` → `<title>`; `h1` → the H1; `meta` → meta description; `head` (old maps) → title + H1 + meta.
+  - `heading` → the section's own headings (h2, h3) of `section`; `section` → the whole section text; `faq` → the FAQ questions; `cta` → the primary CTA label and the next_step section.
+  - Present = every word of the keyword at that target, any order, case-insensitive (unchanged).
+  - **H1 slot:** variant 1 = the first `primary_variant` with target `h1`. It counts as found when the H1 holds the variant OR the primary. Reason: the H1 is built by code from config (`h1` template) and holds the primary today; the rule allows either.
+  - Score = found / non-skipped must_appear keywords (unchanged).
+- **New gate `keyword_placement`** (required):
+  - fails when the primary is not in `<title>`;
+  - fails when the H1 holds neither the primary nor variant 1;
+  - fails when the H1 holds both (both word sets complete);
+  - not_run without a keyword map or without a `primary` entry.
+- **New gate `keyword_minimum`** (required): fails when keyword_fit < `keywords.min_fit` (config/build.yaml, 75, DRAFT). not_run when keyword_fit is not_run.
+  - A failing round goes back to the reviser like any failed gate.
+  - After max_rounds the exception reason starts with "keywords below minimum (<fit> % < 75 %)" when keyword_minimum is among the kept round's failed gates.
+  - Between 75 % and 100 %: unchanged (another round, then the best round may release).
+- **Reviser input** `failures.keywords`: `{fit, min_fit, missing: [{keyword, target, section}], rules: [...]}`.
+  - `rules` are the guideline rows quoted word for word from `docs/seo_rules.md`, picked by `pipeline/build/guidelines.py` from a mapping in config/build.yaml (`guidelines: {check: [{doc, contains}]}`).
+  - A mapped row that can't be found → the instruction says "not run: rule '<contains>' not found in <doc>", never an empty or invented rule.
+  - prompts/reviser.md v5: work each missing keyword into its target; title keywords go into `title`; never add a claim for a keyword.
+- Hero variant 2 (topic basics, no heading): the writer places it in the hero text (target `section`/`heading` hero both read the hero text, since the hero has no h2).
+
+## Outside-world facts in the text (Control 2026-12-02, after the fact-checking rework 3f8ea65)
+Rule: a fact with `authority: external` from an independent source (e.g. BERUFENET career fields) is a fact about the outside world. The page says it as such ("Typische Arbeitsfelder von Sozialarbeiter*innen sind …"), never as a claim about IU graduates or IU outcomes.
+- The writer input (`_brief`) carries `authority` per fact. writer.md v5 and judge.md v5 state the rule. The judge marks an outcome framing `partly`, with the reason "outside-world fact stated as an IU outcome".
+- **New gate `external_framing`** (config/build.yaml `external_framing: {fields, require_any, forbid}`):
+  - Looks at every fact sentence, FAQ answers included, that cites a fact with `authority: external` whose field is in `fields` (career_fields, public_funding: BERUFENET and bafög.de facts are general statements about the job and about BAföG, never a promise to IU students; IU · 2 via Control 2026-12-02).
+  - Fails when such a sentence contains none of `require_any` (today: "typisch"), or contains a `forbid` phrase (IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach). Case-insensitive; a phrase matches from a word start and may run on ("Absolvent" hits "Absolventen"; "IU" doesn't hit "Studium"). `require_any` may be a list or a per-field map (career_fields: typisch; public_funding: typisch or BAföG).
+  - not_run when no sentence cites such a fact. It is not in required_checks, so a page without career sentences is not blocked. A failing gate blocks the release like every failed gate.
+
+## Study models for the template (Design system via Control, 2026-12-02)
+`page.json` gets two fields, built by code from the fact box after unsupported values are dropped. So every value in them was already judged `supported`; no extra judge items, and the fact box contract (order, entries) is unchanged.
+- `study_models`: `[{model, family, duration, price, ects, fact_ids}]`.
+  - One entry per study model in the fact box (the entries with a model), sorted by model name.
+  - `duration`, `price`, `ects` are the fact-box value strings, or null.
+  - `fact_ids` maps each field to its fact id, e.g. `{"price": "f_…"}`.
+  - `family` = the longest other model in the list whose name plus a space starts this one ("Fernstudium Vollzeit" → "Fernstudium"), else the model itself.
+  - `price` is the regular price, because the fact value is the regular price. A fact's `note` (promo) is never copied.
+- Model gaps (IU · 2 via Control 2026-12-02): the fact doc's `model_gaps` lists per study model the fields with no fact (price, practice, semester_abroad). Each `study_models` entry gets `gaps: [fields]` from it (empty when the doc has no `model_gaps`), and that field stays null. A value is never borrowed from another model, not even from the model's family. Planted error: a tile showing another model's value fails (test on study_models()).
+- `eyebrow` (Design system, Control 2026-12-02; replaces the earlier `hero_eyebrow`): `{text, fact_ids}`. The text is the values of the fact-box entries with field `study_models`, joined with " / " in fact-box order. The key is absent when there is no such entry.
+
+## Keyword skipped when its backing fact is a gap (Control 2026-12-02, bug)
+Bug: "soziale arbeit staatlich anerkannt" (must_appear, heading of recognition) was not skipped although state_recognition is a gap. Cause: keyword_plan skipped a keyword only when its whole section had no usable fact; recognition still has degree and ects. The map entry has `fact_ids: null`; the backing fact id is only in the pick decision's evidence. The map is also older than the fact rework (3f8ea65).
+- `keyword_plan(keyword_map, usable, sections, all_facts=None, decisions=None)`:
+  - The backing fact ids of an entry come from its `fact_ids`. When those are empty, they come from the evidence `fact_ids` of the decision named by `decision_id`, or else of the latest seo pick decision for that keyword.
+  - A must_appear keyword with backing ids is skipped when none of those ids is usable AND no usable fact has a field of a backing fact (fields looked up in `all_facts`, any status). Reason: "no fact: its backing fact(s) <fields> have no usable fact".
+  - Without backing ids, the old section rule applies (unchanged).
+- command.build() passes the fact doc's facts and the decision log. Skipped keywords don't count in keyword_fit (unchanged). The rationale shows them as "skipped: …".
+
+## Section headings with the programme name (Stefan: "Yes, option A", via Control 2026-12-02)
+Headings may carry the programme keyword through config templates, filled by code like the H1. The question stays the same; nothing is invented. FAQ questions are not affected.
+- config/build.yaml per question section: `heading` (the deciding question, unchanged) plus optional `heading_template` with `{programme}`. Examples:
+  - "Kann ich {programme} studieren?"
+  - "Welche Kosten hat das Studium {programme}?"
+  - "Ist der Abschluss in {programme} anerkannt?"
+- `heading_words` (config): the small words a template may add (welche, hat, in, …). `question_words` (config): the words a deciding question may start with (was, wie, welche, kann, ist, …).
+- The code uses a template for a page only when its words fit, otherwise the plain `heading`. The choice is logged in report.json `headings`.
+  - The words of the template, minus `{programme}`, must be in: the base heading ∪ `heading_words` ∪ the words of this page's map keywords that target this section (heading or section).
+  - So "Kosten" in the cost template is only used when the page's map has a cost keyword with that word.
+- **New gate `headings`** (required) on the rendered page. For each question section:
+  - the heading ends with "?" and starts with a `question_words` word;
+  - its words ⊆ base heading ∪ `heading_words` ∪ programme name words ∪ this section's map keyword words.
+  - Planted errors: a template that drops the question (no "?" or no question word); a heading carrying a keyword word that isn't from the map.
+  - not_run when the page has no question section.
+- The judge's `question_sections` uses the page heading. no_keyword_stuffing already counts section text including its headings; a test pins that.
+
+### Decisions after code review (page builder, 2026-12-02)
+- Skip: backing ids unknown to the fact doc (a stale map) don't skip; the section rule decides. The field match ignores the study model on purpose: the skip only decides whether the writer is asked for the keyword; every sentence is still judged against its own quote.
+- Heading templates ignore keywords that were skipped for having no fact.
+- `headings`: not_run without a programme name; a question section without an h2 is an issue.
+- `page_design`: not_run when the page has no header, CTA or image to check.
+- `study_models.fields` lives in config/build.yaml; a model that only has gaps still gets a tile (all values null, its gaps listed).

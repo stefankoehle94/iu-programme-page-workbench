@@ -365,3 +365,77 @@ def test_finished_unreaped_child_does_not_hold_the_lock(tmp_path):
     data.hold_lock(tmp_path, "create-x", child.pid)
     time.sleep(0.5)                                   # exited, not reaped (no wait())
     assert data.acquire_lock(tmp_path, "create-x") is True
+
+
+# ---- background runs (bug 2026-12-02: a live Create page run froze the app) ----
+
+def _wait(tmp_path, kind, seconds=20):
+    import time
+    end = time.time() + seconds
+    while time.time() < end:
+        s = data.run_status(tmp_path, kind)
+        if not s["running"]:
+            return s
+        time.sleep(0.1)
+    raise AssertionError("run did not finish")
+
+
+def test_background_run_returns_at_once_and_reports_when_done(tmp_path):
+    import sys
+    import time
+    t0 = time.time()
+    pid = data.start_run(tmp_path, "create-x",
+                         [sys.executable, "-c", "import time; print('hello'); time.sleep(1)"])
+    assert pid and time.time() - t0 < 1.0                     # the app does not wait
+    assert data.run_status(tmp_path, "create-x")["running"] is True
+    s = _wait(tmp_path, "create-x")
+    assert s["exit_code"] == 0 and "hello" in s["log"]
+    assert data.last_run(tmp_path, "create-x")["exit_code"] == 0
+    assert data.acquire_lock(tmp_path, "create-x") is True     # lock freed after the run
+
+
+def test_second_start_while_running_is_refused(tmp_path):
+    import sys
+    data.start_run(tmp_path, "create-x", [sys.executable, "-c", "import time; time.sleep(1)"])
+    assert data.start_run(tmp_path, "create-x", [sys.executable, "-c", "pass"]) is None
+    _wait(tmp_path, "create-x")
+
+
+def test_failed_run_keeps_its_exit_code(tmp_path):
+    import sys
+    data.start_run(tmp_path, "create-x", [sys.executable, "-c", "import sys; sys.exit(3)"])
+    assert _wait(tmp_path, "create-x")["exit_code"] == 3
+
+
+def test_plant_killed_run_is_reported_failed_not_polled_forever(tmp_path):
+    """Runner killed (sleep, reboot): no exit file. Dead pid -> failed, lock freed."""
+    import subprocess, sys
+    child = subprocess.Popen([sys.executable, "-c", "pass"]); child.wait()
+    (tmp_path / "create-x.log").write_text("half a log\n")
+    data.hold_lock(tmp_path, "create-x", child.pid)
+    s = data.run_status(tmp_path, "create-x")
+    assert s["running"] is False and s["exit_code"] == -1
+    assert data.last_run(tmp_path, "create-x")["exit_code"] == -1
+    assert data.acquire_lock(tmp_path, "create-x") is True
+
+
+def test_unread_result_is_saved_before_a_new_run_starts(tmp_path):
+    """Nobody looked at run 1's result: starting run 2 must save it first, not lose it."""
+    import sys
+    data.start_run(tmp_path, "create-x", [sys.executable, "-c", "import sys; sys.exit(4)"])
+    import time
+    for _ in range(100):
+        if (tmp_path / "create-x.exit").exists():
+            break
+        time.sleep(0.1)
+    time.sleep(0.2)
+    data.start_run(tmp_path, "create-x", [sys.executable, "-c", "pass"])
+    runs = data.last_run(tmp_path, "create-x")
+    assert runs["exit_code"] in (4, 0)            # run 1 saved (4) before run 2 may replace it
+    assert (tmp_path / "create-x_history.jsonl").read_text().count('"exit_code": 4') == 1
+    _wait(tmp_path, "create-x")
+
+
+def test_plant_popen_failure_frees_the_lock(tmp_path):
+    assert data.start_run(tmp_path, "create-x", ["true"], cwd=tmp_path / "missing") is None
+    assert data.acquire_lock(tmp_path, "create-x") is True

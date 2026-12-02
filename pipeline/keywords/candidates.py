@@ -20,6 +20,19 @@ def build_sections(path: Path = ROOT / "config" / "build.yaml") -> dict[str, lis
     return {s["key"]: list(s.get("fields") or []) for s in data["sections"]}
 
 
+def section_headings(path: Path = ROOT / "config" / "build.yaml") -> dict[str, bool]:
+    """Page section key -> True if the section has a heading (heading or heading_template)."""
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return {s["key"]: bool(s.get("heading") or s.get("heading_template")) for s in data["sections"]}
+
+
+def placeable_target(target: str, section: str, headings: dict[str, bool]) -> str:
+    """A heading keyword in a section without a heading goes into that section's text."""
+    if target == "heading" and section in headings and not headings[section]:
+        return "section"
+    return target
+
+
 def _section(topic_cfg: dict, target: str) -> str:
     if target in HEAD_TARGETS:
         return "head"
@@ -63,6 +76,7 @@ def _match_topic(question: str, topics: dict, sections: dict):
 def build_candidates(programme: dict, templates: dict, sources_dir: Path,
                      sections: dict[str, list[str]] | None = None) -> list[dict]:
     sections = build_sections() if sections is None else sections
+    headings = section_headings()
     topics = templates["topics"]
     name = programme["name"]
     out, seen = [], set()
@@ -76,9 +90,11 @@ def build_candidates(programme: dict, templates: dict, sources_dir: Path,
     for t in templates["templates"]:
         if t["topic"] not in topics:
             raise ValueError(f"template {t['pattern']!r}: topic {t['topic']!r} is not in topics")
+        section = _section(topics[t["topic"]], t["target"])
         add({"keyword": t["pattern"].replace("{name}", name.lower()).replace("{Name}", name),
-             "topic": t["topic"], "search_intent": t["search_intent"], "target": t["target"],
-             "section": _section(topics[t["topic"]], t["target"]),
+             "topic": t["topic"], "search_intent": t["search_intent"],
+             "target": placeable_target(t["target"], section, headings),
+             "section": section,
              "needs": [dict(n) for n in t["needs"]], "needs_mode": t.get("needs_mode", "all"),
              "primary_candidate": bool(t.get("primary_candidate", False)),
              "source": f"template:{t['pattern']}"})

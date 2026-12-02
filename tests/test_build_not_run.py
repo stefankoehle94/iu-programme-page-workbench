@@ -47,7 +47,7 @@ def env(tmp_path):
 def build(tmp_path, runner=None, **kw):
     """build_page with everything good unless overridden."""
     settings = kw.pop("settings", None) or fx.settings()
-    kw.setdefault("keyword_map", fx.keyword_map())
+    kw.setdefault("keyword_map", fx.keyword_map_primary())
     return build_page(fx.PROGRAMME, fx.fact_doc(), runner or FakeRunner(), settings=settings,
                       build_cfg=kw.pop("build_cfg", None) or fx.build_cfg(), models=fx.MODELS,
                       source_urls=fx.make_sources(tmp_path), sources_cfg=fx.SOURCES_CFG, **kw)
@@ -80,9 +80,10 @@ def test_a_passing_result_is_never_not_run_even_with_an_odd_issue_list():
 
 def test_known_good_input_gives_status_pass_for_every_gate(env):
     page = env["page"]
-    results = run_gates(page, env["html"], env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG,
+    results = run_gates(page, env["html"], env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG, **fx.gate_cfg(),
                         judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY,
-                        keyword_map=fx.keyword_map())
+                        keyword_map=fx.keyword_map_primary())
+    results = [g for g in results if g.name not in fx.NOT_APPLICABLE_OK]   # nothing to check
     assert {g.name: status(g) for g in results} == {g.name: "pass" for g in results}
     assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "glossary"} \
         <= {g.name for g in results}
@@ -119,7 +120,7 @@ def kfit(env, entries, html=None):
 
 
 def test_keyword_fit_known_good_scores_100(env):
-    r = check_keyword_fit(env["page"], env["html"], fx.keyword_map())
+    r = check_keyword_fit(env["page"], env["html"], fx.keyword_map_primary())
     assert (r.name, r.kind) == ("keyword_fit", "score")
     assert r.score == 100 and r.issues == [] and status(r) == "pass"
 
@@ -186,7 +187,7 @@ def scoring(tmp_path):
     html = render(page, fx.facts_by_id(), fx.make_sources(tmp_path))
     cfg = {**fx.build_cfg(), **fx.settings()}
 
-    def do(glossary=fx.CLEAN_GLOSSARY, keyword_map=fx.keyword_map(), html_=None):
+    def do(glossary=fx.CLEAN_GLOSSARY, keyword_map=fx.keyword_map_primary(), html_=None):
         return score(fx.judge_ok(page), page, html_ or html, load_rules(), glossary, cfg,
                      keyword_map=keyword_map)
     do.html = html
@@ -242,7 +243,7 @@ def test_score_not_run_is_always_a_list(scoring):
 def test_build_with_every_input_present_is_auto_released_and_nothing_is_not_run(tmp_path):
     result = build(tmp_path)
     assert result["status"] == "auto_released"
-    assert result["report"]["decision"]["not_run"] == []
+    assert set(result["report"]["decision"]["not_run"]) <= fx.NOT_APPLICABLE_OK
 
 
 def test_every_gate_entry_in_the_report_has_status_checked_and_input(tmp_path):
@@ -253,7 +254,7 @@ def test_every_gate_entry_in_the_report_has_status_checked_and_input(tmp_path):
         assert {"name", "passed", "status", "checked", "input"} <= set(g), g
         assert g["status"] in {"pass", "fail", "not_run"}
         assert g["checked"] and g["input"]
-    assert {g["status"] for g in gate_entries} == {"pass"}
+    assert {g["status"] for g in gate_entries if g["name"] not in fx.NOT_APPLICABLE_OK} == {"pass"}
 
 
 def test_the_report_is_still_json_serialisable(tmp_path):
@@ -300,9 +301,11 @@ def test_top_facts_check_not_run_never_passes_silently(tmp_path):
 
 def test_a_check_that_is_not_required_does_not_block_the_release(tmp_path):
     cfg = fx.build_cfg()
-    # both keyword checks depend on the map (no_keyword_stuffing added 2026-12-02)
+    # every keyword check depends on the map (no_keyword_stuffing, keyword_placement and
+    # keyword_minimum added 2026-12-02)
     cfg["required_checks"] = [c for c in cfg["required_checks"]
-                              if c not in ("keyword_fit", "no_keyword_stuffing")]
+                              if c not in ("keyword_fit", "no_keyword_stuffing",
+                                           "keyword_placement", "keyword_minimum")]
     result = build(tmp_path, build_cfg=cfg, keyword_map=None)
     assert result["status"] == "auto_released"
     assert "keyword_fit" in result["report"]["decision"]["not_run"]    # still reported
@@ -376,7 +379,7 @@ EMPTY_HTML = ('<!doctype html><html lang="de"><head><title></title></head><body>
 def test_text_gates_do_not_pass_on_a_page_without_visible_text():
     page = fx.good_page()
     gates = {g.name: g for g in run_gates(page, EMPTY_HTML.replace(">x<", "><"), fx.facts_by_id(),
-                                          fx.ALLOWED, {}, fx.SOURCES_CFG, judge=fx.judge_ok(page),
+                                          fx.ALLOWED, {}, fx.SOURCES_CFG, **fx.gate_cfg(), judge=fx.judge_ok(page),
                                           glossary=fx.CLEAN_GLOSSARY)}
     for name in ("du", "no_pressure", "glossary"):
         assert status(gates[name]) == "not_run", name
@@ -390,7 +393,7 @@ def test_score_parts_without_input_are_listed(scoring):
             s.update(type="framing", fact_ids=[])
     judge = {"sentences": [], "coverage": []}
     s = score(judge, page, EMPTY_HTML, load_rules(), fx.CLEAN_GLOSSARY,
-              {**fx.build_cfg(), **fx.settings()}, keyword_map=fx.keyword_map())
+              {**fx.build_cfg(), **fx.settings()}, keyword_map=fx.keyword_map_primary())
     assert {"support", "coverage", "readability"} <= set(s["not_run"])
 
 

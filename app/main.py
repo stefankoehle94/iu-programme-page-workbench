@@ -6,10 +6,8 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 from __future__ import annotations
 
 import json
-import os
-import subprocess
+from datetime import date
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +21,8 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (data, facts as factsdb, keywords as kwdb, rationale, review,  # noqa: E402
+from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+                 refresh_view, review,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -57,34 +56,34 @@ def programmes() -> list[dict]:
     return load_yaml("config/programmes.yaml").get("programmes", [])
 
 
-def run_live(kind: str, args: list[str]) -> int | None:
-    """Run a pipeline command with a live log. One run per kind at a time."""
-    if not data.acquire_lock(RUNS, kind):
-        st.warning(f"A {kind} run is already going. Wait for it to finish.")
-        return None
-    box, proc = st.empty(), None
-    log_path = Path(RUNS) / f"{kind}.log"
-    try:
-        # output goes to a file, not a pipe: if this page reloads mid-run, the child keeps
-        # writing (no broken pipe) and keeps the lock until it ends
-        with log_path.open("w", encoding="utf-8") as out:
-            proc = subprocess.Popen(args, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
-                                    text=True, env={**os.environ, "PYTHONUNBUFFERED": "1"})
-        data.hold_lock(RUNS, kind, proc.pid)     # the lock follows the run, not this page
-        while proc.poll() is None:
-            box.code(log_path.read_text(encoding="utf-8", errors="replace")[-8000:])
-            time.sleep(0.5)
-        code = proc.returncode
-    finally:
-        if proc is None or proc.poll() is not None:
-            data.release_lock(RUNS, kind)
-    lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
-    box.code("\n".join(lines[-200:]))
-    data.save_run(RUNS, kind, code, "\n".join(lines))
-    tail = next((ln for ln in reversed(lines) if ln.strip()), "")
-    (st.success if code == 0 else st.error)(
-        f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
-    return code
+def start_run(kind: str, args: list[str]) -> None:
+    """Start a pipeline command in the background (bug fix 2026-12-02: the app never waits on
+    a run). One run per kind at a time; run_panel shows its live log."""
+    if data.start_run(RUNS, kind, args) is None:
+        st.warning(f"A {kind} run is already going. Its log is below.")
+    st.session_state[f"_watch_{kind}"] = True
+
+
+@st.fragment(run_every=2)
+def run_panel(kind: str) -> None:
+    """Live log of a background run, refreshed every 2 s without blocking the app. When the
+    run ends, the whole screen reloads once so strip and inbox show the outcome."""
+    s = data.run_status(RUNS, kind)
+    watching = st.session_state.get(f"_watch_{kind}")
+    if s["running"]:
+        st.info(f"{kind} is running. You can switch screens; it keeps going.")
+        st.code(s["log"][-8000:] or "starting…")
+        st.session_state[f"_watch_{kind}"] = True
+    elif watching and s["exit_code"] is not None:
+        st.session_state[f"_watch_{kind}"] = False
+        tail = next((ln for ln in reversed(s["log"].splitlines()) if ln.strip()), "")
+        st.session_state[f"_done_{kind}"] = (s["exit_code"], tail)
+        st.rerun(scope="app")
+    done = st.session_state.get(f"_done_{kind}")
+    if done and not s["running"]:
+        code, tail = done
+        (st.success if code == 0 else st.error)(
+            f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
 
 
 def all_checks(html: str, slug: str) -> list:
@@ -113,38 +112,203 @@ def review_form(target_type: str, target_id: str, key: str, source_hash: str | N
 def pages_screen() -> None:
     st.header("Pages")
     steps = workflow.load_steps()
+    progs = programmes()
+    last_checked = refresh_view.refresh_api()[0]
     rows = []
-    for p in programmes():
+    for p in progs:
         prog = workflow.page_progress(p, steps, SOURCES, FACTS, PAGES)
         done = sum(v == "done" for v in prog["steps"].values())
+        log, broken = decisionlog.load_decisions_safe(DECISIONS, p["slug"])
+        if broken:                         # one broken log never takes the screen down
+            st.warning(f"{p['name']}: {broken}. Shown as 'waits for you'.")
+            status = "waits"
+        else:
+            status = workflow.page_status(decisionlog.open_exceptions(log),
+                                          (PAGES / p["slug"] / "default.html").exists())
         rows.append({"page": p["name"], "slug": p["slug"], "degree": p.get("degree", ""),
-                     "progress": f"{done}/{len(steps)}",
+                     "progress": f"{done}/{len(steps)}", "status": status,
+                     "checked": refresh_view.last_checked_short(p["slug"], ROOT, last_checked),
                      **{f"{s['id']} {s['key']}": ICON[prog["steps"][s["key"]]] for s in steps}})
-    st.caption("Click a page name to open it. ✅ done · ⬜ to do · ❌ failed · "
-               "○ not built yet (lights up with its phase)")
-    st.html(pages_table(rows, steps))
+    c1, c2 = st.columns([3, 2])
+    query = c1.text_input("Search pages", placeholder="Name or short name", key="pages_q")
+    status = c2.selectbox("Show", list(workflow.PAGE_STATUSES),
+                          format_func=lambda k: workflow.PAGE_STATUSES[k], key="pages_status")
+    shown = workflow.filter_pages(rows, query, status)
+    st.caption(f"{len(shown)} of {len(rows)} pages · waits for you first · click a page name to "
+               "open it. ✅ done · ⬜ to do · ❌ failed · ○ not built yet")
+    st.html(pages_table(shown, steps) if shown else
+            "<p class='wb-notrun'>No page matches. Clear the search or the filter.</p>")
     st.caption("How the pipeline works, step by step: see **How it works** in the sidebar.")
-    pick = st.selectbox("Create a page end to end", [p["slug"] for p in programmes()],
-                        format_func=lambda s: next(p["name"] for p in programmes()
-                                                   if p["slug"] == s), key="create_pick")
+    names = {p["slug"]: p["name"] for p in progs}
+    pick = st.selectbox("Create a page end to end (type to search)", list(names),
+                        format_func=lambda s: names[s], key="create_pick")
     create_page_button(pick, key="create_pages")
 
     with st.expander("+ New page"):
-        with st.form("new_page"):
-            c1, c2 = st.columns(2)
-            new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
-            name = c2.text_input("Name", placeholder="e.g. Informatik")
-            degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
-            hub = c2.text_input("Existing iu.de page (optional)",
-                                help="Leave empty for a new programme without a public page "
-                                     "(then a programme brief is needed, Handover §3.6).")
-            if st.form_submit_button("Add page"):
+        new_page_form()
+
+
+def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
+    """The programme-brief inputs (inside a form), prefilled from an existing brief."""
+    pre = prefill or {}
+    label_of = {f["key"]: f["label"] for f in fields}
+    roles = [""] + briefs.load_roles()
+    b1, b2 = st.columns(2)
+    provided_by = b1.selectbox("Provided by (role)", roles,
+                               index=roles.index(pre["provided_by"])
+                               if pre.get("provided_by") in roles else 0, key=f"{key}_by",
+                               help="A role or team at IU, never a person's name. "
+                                    "Roles: config/briefs.yaml")
+    try:
+        at = date.fromisoformat(str(pre.get("provided_at"))) if pre.get("provided_at") else None
+    except ValueError:
+        at = None
+    provided_at = b2.date_input("Provided on", value=at, format="YYYY-MM-DD", key=f"{key}_at")
+    pre_rows = [{"field": label_of.get(k, k), "study model": r.get("model") or "",
+                 "statement": r.get("text", "")}
+                for k, rows in (pre.get("fields") or {}).items() for r in rows
+                if k in label_of]
+    models = sorted({r["study model"] for r in pre_rows if r["study model"]})
+    model_text = st.text_input("Study models (comma separated)", value=", ".join(models),
+                               placeholder="e.g. fernstudium, duales-studium", key=f"{key}_models")
+    st.caption("One row per statement, written as IU states it (the pipeline quotes it word "
+               "for word). Leave the study model empty when it holds for all. Fields: "
+               + " · ".join(f["label"] + (f" ({f['hint']})" if f["hint"] else "") for f in fields))
+    cols = ["field", "study model", "statement"]
+    rows = st.data_editor(
+        pd.DataFrame(pre_rows, columns=cols) if pre_rows
+        else pd.DataFrame({c: pd.Series(dtype="str") for c in cols}),
+        num_rows="dynamic", key=f"{key}_rows", **WIDE,
+        column_config={"field": st.column_config.SelectboxColumn(
+            "field", options=list(label_of.values()), required=True)})
+    img = pre.get("images") or {}
+    mode = st.selectbox("Pictures", briefs.IMAGE_MODES,
+                        index=briefs.IMAGE_MODES.index(img.get("mode", "none"))
+                        if img.get("mode") in briefs.IMAGE_MODES else 0, key=f"{key}_mode",
+                        format_func=lambda m: {
+                            "none": "none: IU design without photos (cyan hero, icons)",
+                            "upload": "upload: IU's own photos attached to this brief",
+                            "pool": "pool: photos from other IU pages, picked by rule",
+                            "generate": "generate: AI pictures (not available yet)"}[m])
+    topics = st.text_input("Picture topics (only for pool, comma separated)",
+                           value=", ".join(img.get("topics") or []), key=f"{key}_topics",
+                           placeholder="e.g. campus, studierende, beratung")
+    photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
+                              accept_multiple_files=True, key=f"{key}_photos")
+    st.caption("One row per photo: its file name, the place on the page, who took it and when, "
+               "a German alt text that only describes the picture, and the rights.")
+    pcols = ["file name", "slot", "source", "alt", "rights"]
+    pre_photos = [{"file name": f.get("file", "").rsplit("/", 1)[-1], "slot": f.get("slot", ""),
+                   "source": f.get("source", ""), "alt": f.get("alt", ""),
+                   "rights": f.get("rights", "")} for f in img.get("files") or []]
+    photo_rows = st.data_editor(
+        pd.DataFrame(pre_photos, columns=pcols) if pre_photos
+        else pd.DataFrame({c: pd.Series(dtype="str") for c in pcols}),
+        num_rows="dynamic", key=f"{key}_photo_rows", **WIDE,
+        column_config={"slot": st.column_config.SelectboxColumn(
+            "slot", options=list(briefs.SLOTS), required=True)})
+    return {"provided_by": provided_by, "provided_at": provided_at, "models": model_text,
+            "rows": rows, "mode": mode, "topics": topics,
+            "photos": {briefs.safe_name(p.name): p.getvalue() for p in photos or []},
+            "photo_rows": photo_rows, "label_to_key": {v: k for k, v in label_of.items()}}
+
+
+def new_page_form() -> None:
+    """Step 1 'Define a new page' (2026-12-02): an existing iu.de page and/or a programme brief
+    (data/briefs/<slug>.yaml) that the pipeline quotes like a page."""
+    fact_fields = load_yaml("config/fact_fields.yaml")
+    fields = briefs.brief_fields(fact_fields)
+    with st.form("new_page"):
+        c1, c2 = st.columns(2)
+        new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
+        name = c2.text_input("Name", placeholder="e.g. Informatik")
+        degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
+        hub = c2.text_input("Existing iu.de page (optional)",
+                            help="Leave empty for a new programme without a public page; "
+                                 "then fill in the programme brief below.")
+        st.html("<p class='wb-eyebrow'>Programme brief (needed without an iu.de page)</p>")
+        raw = _brief_inputs("new", None, fields)
+        if st.form_submit_button("Add page"):
+            brief, photos, err = briefs.collect_brief(new_slug, name, degree, raw)
+            if err:
+                st.error(err)
+                return
+            try:
+                briefs.add_programme_with_brief(
+                    ROOT, slug=new_slug, name=name, degree=degree, hub=hub, brief=brief,
+                    photos=photos, fact_fields=fact_fields,
+                    sources_cfg=load_yaml("config/sources.yaml"))
+            except ValueError as e:
+                st.error(str(e))
+                return
+            st.success(f"Added {name}" + (" with its brief" if brief else "")
+                       + ". Open it and click Create page.")
+
+
+REFRESH_CFG = ROOT / "config" / "refresh.yaml"
+
+
+def _log_switch(slug: str, subject: str, mode: str) -> None:
+    decisionlog.append_decision(
+        DECISIONS, slug, step="research", subject=subject, action=f"auto_refresh_{mode}",
+        who="user", evidence={"file": "config/refresh.yaml", "mode": mode},
+        reason=f"The user set the daily source check to '{mode}'.")
+
+
+def _apply_switch(slug: str | None, widget_key: str, to_mode) -> None:
+    """on_change: runs only on a real click, so a hand edit of the file is never overwritten."""
+    mode = to_mode(st.session_state[widget_key])
+    try:
+        refresh_view.set_auto_refresh(REFRESH_CFG, slug, mode)
+        _log_switch(slug or "all-programmes", f"auto_refresh:{slug}" if slug else "auto_refresh",
+                    mode)
+    except ValueError as e:
+        st.session_state["_switch_error"] = str(e)
+
+
+def refresh_switch(slug: str) -> None:
+    """Per page: check its sources daily? use the global setting / on / off (default: global,
+    which is off). A refresh that changes the page makes a new version that waits for publish."""
+    state = refresh_view.auto_refresh_state(REFRESH_CFG, slug)
+    labels = {"global": f"Use the setting for all pages (now {'on' if state['global'] else 'off'})",
+              "on": "On: check this page's sources every day",
+              "off": "Off: never check automatically"}
+    key = f"refresh_{slug}_{state['mode']}_{state['global']}"     # follows the file
+    st.selectbox("Check sources daily", list(labels), format_func=labels.get,
+                 index=list(labels).index(state["mode"]), key=key,
+                 on_change=_apply_switch, args=(slug, key, lambda m: m),
+                 help="A change found by the daily check becomes a new version that waits "
+                      "for you to publish; the live page never changes by itself.")
+    if err := st.session_state.pop("_switch_error", None):
+        st.error(err)
+
+
+def edit_brief_form(prog: dict) -> None:
+    """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
+    IU page. Logged who=user; Create page uses it on the next run."""
+    slug = prog["slug"]
+    fact_fields = load_yaml("config/fact_fields.yaml")
+    fields = briefs.brief_fields(fact_fields)
+    current = briefs.load_brief(ROOT, slug)
+    folder = ROOT / "data" / "briefs" / slug
+    stored = {p.name for p in folder.glob("*") if p.is_file()} if folder.is_dir() else set()
+    with st.expander("Edit programme brief" if current else "Add a programme brief"):
+        st.caption("IU-internal facts the IU page lacks, and the picture choice. Only fields IU "
+                   "itself can prove; outside-world claims need an official source.")
+        with st.form(f"brief_{slug}"):
+            raw = _brief_inputs(f"edit_{slug}", current, fields)
+            if st.form_submit_button("Save brief"):
+                brief, photos, err = briefs.collect_brief(slug, prog["name"],
+                                                          prog.get("degree", ""), raw, stored)
+                if err or not brief:
+                    st.error(err or "Fill in at least one statement.")
+                    return
                 try:
-                    workflow.add_programme(PROGRAMMES, new_slug, name, degree, hub,
-                                           load_yaml("config/sources.yaml"))
-                    st.success(f"Added {name}. Open it and run step 2 (research).")
+                    briefs.edit_brief(ROOT, brief, photos=photos, fact_fields=fact_fields)
                 except ValueError as e:
                     st.error(str(e))
+                    return
+                st.success("Brief saved and logged. Click Create page to use it.")
 
 
 def pages_table(rows: list[dict], steps: list[dict]) -> str:
@@ -156,10 +320,13 @@ def pages_table(rows: list[dict], steps: list[dict]) -> str:
     for r in rows:
         link = f"?page={escape(r['slug'])}"
         cells = "".join("<td>" + r[f"{s['id']} {s['key']}"] + "</td>" for s in steps)
+        status = workflow.PAGE_STATUSES.get(r.get("status"), "")
         body += (f"<tr><td><a href='{link}' target='_self'>{escape(r['page'])}</a></td>"
-                 f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>{cells}</tr>")
+                 f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>"
+                 f"<td class='wb-st-{escape(r.get('status', ''))}'>{escape(status)}</td>{cells}"
+                 f"<td class='wb-checked'>{escape(r.get('checked', ''))}</td></tr>")
     return ("<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
-            f"{head}</tr></thead><tbody>{body}</tbody></table>")
+            f"<th>Status</th>{head}<th>Sources</th></tr></thead><tbody>{body}</tbody></table>")
 
 
 # ---------- screen 2: page workspace ----------
@@ -182,6 +349,7 @@ def workspace_screen() -> None:
     log = decisionlog.load_decisions(DECISIONS, slug)
     open_exc = decisionlog.open_exceptions(log)
     lines = step_lines(prog, open_exc)
+    st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
     st.caption(f"{len(open_exc)} exception(s) wait for you" if open_exc
                else "Nothing waits for you: the pipeline decided everything so far.")
     open_step = st.session_state.get("open_step")
@@ -233,6 +401,8 @@ def step_panel(step: dict, prog: dict) -> None:
         st.caption(f"Comes in phase {step['phase']}.")
     if key == "define":
         st.write(f"Hub page: {prog.get('hub_url') or '— (new programme, needs a brief)'}")
+        refresh_switch(prog["slug"])
+        edit_brief_form(prog)
     elif key == "research":
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == prog["slug"]]
         st.write(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
@@ -255,9 +425,8 @@ def create_page_button(slug: str, key: str = "create") -> None:
     if c1.button("Create page", width="content", key=f"{key}_{slug}", type="primary",
                  help="Research → facts → keywords → write + checks → release decision. "
                       "Stops only for exceptions."):
-        # no rerun: the live log and result line stay; strip and inbox render after
-        # this button, so they already show the new outcome
-        run_live(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+        start_run(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    run_panel(kind)
     last = data.last_run(RUNS, kind)
     if last:
         tail = (last.get("output_tail") or "").strip().splitlines()
@@ -266,7 +435,8 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
              "ready_to_publish": "Ready to publish",
              "release_blocked": "Page not released", "step_failed": "A step failed",
-             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget"}
+             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
+             "stale_data": "Data out of date"}
 
 
 def _facts_doc(slug: str) -> dict:
@@ -288,6 +458,8 @@ def step_lines(prog: dict, open_exc: list[dict]) -> dict:
             f" · {n_exc} exception(s)" if n_exc else "")
     kws = kwdb.page_keywords(slug)          # keyword research's picks minus user drops
     out["seo"] = f"{len(kws)} keywords" if kws else "No keyword research yet"
+    out["tracking"] = workflow.track_line(slug, load_yaml("config/experiments.yaml"),
+                                          ROOT / "data" / "experiments")
     out["write"] = "Page built" if (PAGES / slug / "default.html").exists() else "Not built yet"
     return out
 
@@ -300,7 +472,9 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
     for e in open_exc:
         with st.container(key=f"wb-exc-{e['id']}"):
             st.html(f"<p class='wb-eyebrow'>Exception · {escape(e['step'])}</p>")
-            st.markdown(f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
+            is_version = bool(refresh_view.refreshed_versions([e]))
+            st.markdown("**New version ready**" if is_version else
+                        f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
             st.write(e["reason"])
             note = st.text_input("Your reason", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
@@ -321,6 +495,23 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                            "or accept the gap: the page then says it openly.")
                 if st.button("Accept as gap", key=f"gap_{e['id']}"):
                     _user_resolves(slug, e, note or "gap accepted by the user")
+            elif is_version:
+                version = (e.get("evidence") or {}).get("version", "")
+                st.caption(f"The daily source check found changes and built a new version "
+                           f"(data/pages/{slug}/versions/{version}/). The live page stays as it "
+                           "is until you publish.")
+                busy = st.session_state.get(f"_publishing_{e['id']}", False)
+                if st.button("Publish this version", key=f"pub_{e['id']}", type="primary",
+                             disabled=busy):
+                    st.session_state[f"_publishing_{e['id']}"] = True   # no double publish
+                    try:
+                        refresh_view.publish_version(slug, version, ROOT,
+                                                     refresh_view.refresh_api()[1])
+                    except RuntimeError as err:
+                        st.session_state[f"_publishing_{e['id']}"] = False
+                        st.error(str(err))
+                    else:
+                        st.rerun()
             else:
                 if st.button("Resolve", key=f"res_{e['id']}"):
                     _user_resolves(slug, e, note or "resolved by the user")
@@ -393,7 +584,8 @@ def decision_log_panel(prog: dict) -> None:
 
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
-    st.title("One click makes a page. The user only answers exceptions and publishes.")
+    st.title("The user defines the page and publishes it. Agents do the rest, log why, "
+             "and stop only for exceptions.")
     st.html(workflow.how_it_works_html(load_yaml("config/models.yaml")["agents"]))
 
 
@@ -673,6 +865,14 @@ def patterns() -> None:
 
 def system_screen() -> None:
     st.header("System")
+    glob = refresh_view.auto_refresh_state(REFRESH_CFG, "")["global"]
+    key = f"refresh_global_{glob}"                               # follows the file
+    st.toggle("Check sources daily (all pages)", value=glob, key=key,
+              on_change=_apply_switch, args=(None, key, lambda on: "on" if on else "off"),
+              help="Off by default. Each page can override this in its step 1. A change found "
+                   "by the check becomes a new version that waits for you to publish.")
+    if err := st.session_state.pop("_switch_error", None):
+        st.error(err)
     st.caption("Developer things: tests and a full data refresh.")
     for kind, label, args in (("pytest", "Run tests", [PY, "-m", "pytest", "-q", "--color=no"]),
                               ("fetch", "Re-fetch all pages", [PY, "-m", "pipeline.run", "fetch"])):
@@ -680,7 +880,8 @@ def system_screen() -> None:
         st.write(f"**{label}:** " + (f"{'ok' if run['ok'] else 'failed'} · {run['at']}"
                                      if run else "never run here"))
         if st.button(label, key=f"btn_{kind}"):
-            run_live(kind, args)
+            start_run(kind, args)
+        run_panel(kind)
     st.subheader("Review decisions")
     rows = data.load_decisions(REVIEWS)
     if rows:
@@ -705,10 +906,17 @@ if not st.session_state.get("_nav_from_url"):
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
-SCREENS[screen][1]()
-# after the screen, so a page picked in the selectbox this run is already in the links + URL
-page, step = st.session_state.get("page"), st.session_state.get("open_step")
-st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
-                           **({"step": step} if step and screen == "workspace" else {})})
-st.sidebar.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
-                               page, step))
+nav_slot = st.sidebar.empty()
+
+
+def draw_nav() -> None:
+    """Sidebar links + URL from the current state. Drawn before the screen (so a running or
+    crashing screen never hides them) and again after it (a page just picked)."""
+    page, step = st.session_state.get("page"), st.session_state.get("open_step")
+    st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
+                               **({"step": step} if step and screen == "workspace" else {})})
+    nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
+                                 page, step))
+
+
+theme.render_with_nav(draw_nav, SCREENS[screen][1])

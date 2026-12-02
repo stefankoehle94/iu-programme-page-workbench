@@ -1,0 +1,8 @@
+# Programme brief (format agreed 2026-12-02, data/briefs/<slug>.yaml).
+# provided_by is picked from this list: a role or team, never a person's name (principle 5).
+# Add a role here if a brief comes from somewhere else.
+provided_by_roles:
+  - IU Produktmanagement
+  - IU Studiengangsleitung
+  - IU Marketing
+  - IU Studienberatung

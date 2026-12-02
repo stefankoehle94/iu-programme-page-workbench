@@ -62,3 +62,45 @@ def claude_code_runner(*, system: str, user: str, schema: dict, model: str,
             raise ClaudeRetryable(f"Claude Code: {reason}")
         raise RuntimeError(f"Claude Code error: {reason}")
     return out.get("structured_output")
+
+
+# ---------- Phase 10: one cache for every model call (approved 2026-12-02) ----------
+# Same request (model, system, user, schema) -> the stored answer, no model call. That makes a
+# second run reproduce the first, and a fresh clone rebuild the pages without a login. The
+# cache is committed to git (Stefan's choice). Errors and format-less answers are never stored.
+
+from pathlib import Path  # noqa: E402
+import hashlib  # noqa: E402
+import time  # noqa: E402
+
+LLM_CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache" / "llm"
+
+
+def request_key(*, system: str, user: str, schema: dict, model: str) -> str:
+    blob = json.dumps([model, system, user, schema], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def cached_runner(runner, cache_dir: Path = LLM_CACHE_DIR):
+    """Wrap a runner (same call signature as claude_code_runner) with the answer cache."""
+    cache_dir = Path(cache_dir)
+
+    def run(*, system: str, user: str, schema: dict, model: str, **kw):
+        key = request_key(system=system, user=user, schema=schema, model=model)
+        path = cache_dir / key[:2] / f"{key}.json"
+        try:
+            hit = json.loads(path.read_text(encoding="utf-8"))["answer"]
+            if isinstance(hit, dict):
+                return hit
+        except (OSError, ValueError, KeyError, TypeError):
+            pass                                    # missing or broken: ask the model
+        answer = runner(system=system, user=user, schema=schema, model=model, **kw)
+        if isinstance(answer, dict):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f".{key}.{os.getpid()}.{time.monotonic_ns()}.tmp")
+            tmp.write_text(json.dumps({"model": model, "answer": answer}, ensure_ascii=False,
+                                      sort_keys=True, indent=1) + "\n", encoding="utf-8")
+            tmp.replace(path)
+        return answer
+
+    return run

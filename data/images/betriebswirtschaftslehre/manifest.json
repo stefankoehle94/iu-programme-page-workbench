@@ -1,0 +1,73 @@
+{
+  "programme": "betriebswirtschaftslehre",
+  "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
+  "images": [
+    {
+      "slot": "hero",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-BWL_yp5tnu.webp",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre",
+      "section_id": null,
+      "alt": "Studentin mit Tablet im Campus",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "db5071d63cd1.jpg",
+      "sha256": "ae0399205a8ba399c348d2968c62139d3f06c52b1f6a06ff06e7e3f5be356ce9",
+      "fetched_at": "2026-12-02T11:09:01Z"
+    },
+    {
+      "slot": "content",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2301_MS_Betriebswirtschaftslehre_kkrprd.jpg",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
+      "section_id": "studienmodelle",
+      "alt": "Frau in Büro mit Tablet in der Hand",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "ac35ab81b633.jpg",
+      "sha256": "6b4536887ff4a073b2efd6116a007358b3108d57573021b421fe03bfbfd72f8d",
+      "fetched_at": "2026-12-02T11:09:02Z"
+    },
+    {
+      "slot": "time_model",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2010-bwl-karriere-1_k8gqg3_nznvti.jpg",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre",
+      "section_id": "v-3",
+      "alt": "Frau bei der Projektplanung im Büro",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "5e2ebfdb328a.jpg",
+      "sha256": "929bdee8c3a82ae184b588e9336c2a3680a9c117add7791c3e325487ef8fcd63",
+      "fetched_at": "2026-12-02T11:09:03Z"
+    },
+    {
+      "slot": "career",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/2010-bwl-karriere-3_ktelip_roiq61.jpg",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre",
+      "section_id": "v-3",
+      "alt": "Team arbeitet an einem Projektplan",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "03dd2a0131ce.jpg",
+      "sha256": "5d0be04afdd13209b63dc82c9211a0aa8de88f776a719a954ef9852c477003d8",
+      "fetched_at": "2026-12-02T11:09:04Z"
+    }
+  ],
+  "rules_version": "sha256:831beb8fabef498d",
+  "snapshots": {
+    "src_iu-de_bachelor_betriebswirtschaftslehre": "sha256:0d0a1b7bb460cc03c4c3aacb9edf1f53cd32a2dae6f6bdf2aeb48cc6b0665d2c",
+    "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium": "sha256:925d6ab720ad447177ee211416fbd0b494687a07d3488ab2a949ceb2bdf6313d",
+    "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium": "sha256:01f18afc422aec4a1498e266d9eef230ee38e7b39ee0ce6a54fd70cf3a143748"
+  }
+}

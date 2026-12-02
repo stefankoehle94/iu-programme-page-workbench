@@ -1,0 +1,25 @@
+# Phase 10 reproducibility check (approved 2026-12-02): run Create page for every programme
+# twice; the second run may change nothing except the fields listed here.
+# Edit with care: every key you add here is a change the check can no longer see.
+
+# Files the check compares (glob patterns, relative to the repository root)
+watch:
+  - data/sources/*/meta.json          # fetched_at here: a re-download shows up
+  - data/sources/manifest*.json
+  - data/cache/llm/*/*.json           # the stored model answers the runs rest on
+  - data/facts/*.json
+  - data/facts/*.report.md
+  - data/keywords/*.json
+  - data/images/*/manifest.json
+  - data/pages/*/*.html
+  - data/pages/*/*.json
+  - data/decisions/*.jsonl
+
+# JSON keys ignored at any depth: run times only.
+# fetched_at is NOT ignored: with reused snapshots it must stay the same.
+ignore_keys: [at, built_at, page_built_at, decided_at, run_at, started]
+
+# Extra keys ignored only in matching files: ids derived from a decision's time.
+ignore_keys_in:
+  data/decisions/*.jsonl: [id, overrules]
+  data/keywords/*.json: [decision_id]

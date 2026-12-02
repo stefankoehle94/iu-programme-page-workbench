@@ -98,41 +98,83 @@ def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url:
 # ---------- How it works (Workbench v3, approved 2026-12-02): the automated flow ----------
 # Four big boxes: the user starts, agents decide and log, the user publishes. Exceptions and
 # the learning loop as lanes below. Styles live in app/theme.py (IU tokens).
+# Every sentence must be true of the code (Control check 2026-12-02); numbers come from
+# config/settings.yaml, step names from config/workflow.yaml.
 FLOW = [
-    ("user", "1 · Create page", "Picks a programme and clicks <b>Create page</b>. "
-     "Nothing else is needed to start.", ()),
-    ("agents", "2 · Research &amp; facts", "Save IU's pages. Extract facts with quotes; coded "
-     "gates accept, trim or reject each one. Pick keywords with search volume.", ("extractor",)),
-    ("agents", "3 · Write &amp; check", "The writer builds the page from accepted facts only. "
-     "Checks and the judge score it; the reviser fixes it. Up to 3 rounds.",
-     ("writer", "judge", "reviser")),
-    ("user", "4 · Publish", "Released at score 80+ with every hard check passing. "
-     "The user decides when it goes live.", ()),
+    {"who": "user", "steps": ("define",), "title": "Find or define a page",
+     "text": "Pick an existing programme page, or add a new one (name, degree, IU page). "
+             "{hand_saved}Then click <b>Create page</b>.",
+     "agents": ()},
+    {"who": "agents", "steps": ("research", "facts", "seo"), "title": "Research, facts, keywords",
+     "text": "Save IU's pages and independent official sources (e.g. BERUFENET, KMK). IU pages "
+             "prove only IU's own offer; an outside claim without an official source is a gap. "
+             "Keywords by search intent and volume, incl. variants and long-tail.",
+     "agents": ("extractor",)},
+    {"who": "agents", "steps": ("write",), "title": "Write and check",
+     "text": "The writer builds the page in IU's design from accepted facts and the keyword "
+             "map, incl. FAQ. Coded checks and the judge test it; the reviser fixes what failed, "
+             "with the SEO rules for keywords. Up to {max_rounds} rounds.",
+     "agents": ("writer", "judge", "reviser")},
+    {"who": "user", "steps": (), "title": "Publish",
+     "text": "All hard checks pass and the score is {target_score}+: the page is <b>ready to "
+             "publish</b> and waits for the user's OK. <b>Why this page</b> explains the result.",
+     "agents": ()},
 ]
+LOOP_STEPS = ("variants", "interact", "tracking")
 EXCEPTION_LANE = ("<b>Exceptions go to the user</b> · any step can stop here: a top fact is "
-                  "missing · a conflict the rules can't settle · a check still fails after 3 "
-                  "rounds · a step failed or isn't built. Everything else is decided by the "
-                  "pipeline and <b>logged with its reason</b>; the user can overrule any decision.")
-LOOP_LANE = ("<b>↻ Learning loop (after publish)</b> · track visitors → A/B test variants → a "
-             "fixed statistical rule picks the winner → winners update the writing rules → the "
-             "next <b>Create page</b> uses them.")
+                  "missing · a conflict the rules can't settle · a check still fails after "
+                  "{max_rounds} rounds · a step failed or isn't built. Everything else is decided "
+                  "by the pipeline and <b>logged with its reason</b>; the user can overrule any "
+                  "decision.")
+# What each loop step does once built (true of the code on main, 2026-12-02)
+LOOP_TEXT = {"variants": "variants per entry point",
+             "interact": "personalisation for what the visitor tells us",
+             "tracking": "tracking and A/B tests on simulated visitors; a fixed statistical rule "
+                         "picks the winner (or keeps the current page) and proposes the next "
+                         "page flow, re-checked by the gates"}
+HAND_SAVED = "Some official pages must be saved by hand first. "
 
 
-def how_it_works_html(models: dict) -> str:
-    """The 'How it works' diagram as plain HTML boxes, readable without zooming.
-    Agent boxes name their models from config/models.yaml."""
+def _loop_lane(steps: dict) -> str:
+    """Built loop steps say what they do; unbuilt ones are named 'not built yet'."""
     from html import escape
+    name = lambda k: f"{steps[k]['id']} {steps[k]['short']}"
+    built = [k for k in LOOP_STEPS if steps[k].get("built")]
+    todo = [k for k in LOOP_STEPS if not steps[k].get("built")]
+    parts = [f"<b>{escape(name(k))}</b>: {LOOP_TEXT[k]}" for k in built]
+    if todo:
+        parts.append(f"<b>{escape(' · '.join(name(k) for k in todo))} (not built yet)</b>: "
+                     + " and ".join(LOOP_TEXT[k] for k in todo))
+    return "<b>↻ Learning loop (after publish)</b> · " + " · ".join(parts) + "."
+
+
+def how_it_works_html(models: dict, settings: dict | None = None,
+                      sources: dict | None = None) -> str:
+    """The 'How it works' diagram as plain HTML boxes, readable without zooming. Box titles
+    carry the strip's step names; agent boxes name their models from config/models.yaml."""
+    from html import escape
+    if settings is None:
+        settings = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    if sources is None:
+        sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    nums = {"target_score": settings.get("target_score", 80),
+            "max_rounds": settings.get("max_rounds", 3),
+            "hand_saved": HAND_SAVED if (sources or {}).get("hand_saved_pages") else ""}
+    steps = {s["key"]: s for s in load_steps()}
     boxes = []
-    for who, title, text, agents in FLOW:
-        used = [f"{a} {escape(str(models[a]))}" for a in agents if models.get(a)]
+    for i, box in enumerate(FLOW, 1):
+        names = " · ".join(f"{steps[k]['id']} {steps[k]['short']}" for k in box["steps"])
+        used = [f"{a} {escape(str(models[a]))}" for a in box["agents"] if models.get(a)]
+        user = box["who"] == "user"
         boxes.append(
-            f"<div class='wb-box{' wb-user' if who == 'user' else ''}'>"
-            f"<span class='wb-who'>{'The user' if who == 'user' else 'Agents'}</span>"
-            f"<h3>{title}</h3><p>{text}</p>"
+            f"<div class='wb-box{' wb-user' if user else ''}'>"
+            f"<span class='wb-who'>{'The user' if user else 'Agents'}</span>"
+            + (f"<div class='wb-steps'>{escape(names)}</div>" if names else "")
+            + f"<h3>{i} · {escape(box['title'])}</h3><p>{box['text'].format(**nums)}</p>"
             + (f"<div class='wb-models'>{' · '.join(used)}</div>" if used else "") + "</div>")
     return ("<div class='wb-flow'>" + "".join(boxes) + "</div>"
-            f"<div class='wb-lane wb-exc-lane'>{EXCEPTION_LANE}</div>"
-            f"<div class='wb-lane wb-loop'>{LOOP_LANE}</div>"
+            f"<div class='wb-lane wb-exc-lane'>{EXCEPTION_LANE.format(**nums)}</div>"
+            f"<div class='wb-lane wb-loop'>{_loop_lane(steps)}</div>"
             "<div class='wb-legend'><span><span class='wb-dot wb-dot-user'>"
             "</span>the user</span><span><span class='wb-dot wb-dot-agent'>"
             "</span>agents: decide and log</span><span><span class='wb-dot wb-dot-exc'></span>exception</span></div>")
@@ -168,3 +210,52 @@ def progress_strip_html(slug: str, steps: list[dict], status: dict, lines: dict,
                      f"<b>{icon} {s['id']} {escape(s.get('short', s['name']))}</b>"
                      f"<span>{escape(line)}</span></a>")
     return "<div class='wb-strip'>" + "".join(chips) + "</div>"   # styles: app/theme.py
+
+
+def track_line(slug: str, experiments_cfg: dict, experiments_dir: Path) -> str:
+    """Step 8 chip line: A/B tests planned for this page in config/experiments.yaml and how many
+    have a result (data/experiments/<id>/result.json). Today all runs use simulated visitors."""
+    import json
+    mine = [e["id"] for e in (experiments_cfg or {}).get("experiments") or []
+            if e.get("slug") == slug and e.get("id")]
+    if not mine:
+        return "No A/B test planned"
+    ran, simulated = 0, True
+    for exp_id in mine:
+        p = Path(experiments_dir) / exp_id / "result.json"
+        try:
+            res = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        ran += 1
+        simulated = simulated and res.get("simulated") is True
+    if not ran:
+        return "No A/B test run yet"
+    return f"{ran} of {len(mine)} A/B tests run" + (" (simulated)" if simulated else "")
+
+
+# ---------- Pages screen at scale (approved 2026-12-02) ----------
+PAGE_STATUSES = {"all": "All pages", "waits": "Waits for you", "ready": "Ready to publish",
+                 "ok": "Nothing to do", "not_built": "Page not built yet"}
+_ORDER = ["waits", "ready", "ok", "not_built"]
+
+
+def page_status(open_exc: list[dict], page_built: bool) -> str:
+    """waits = an exception other than 'ready to publish' is open; ready = only publishing
+    waits; not_built = no page yet and nothing open; ok = nothing to do."""
+    kinds = {e.get("exception_kind") for e in open_exc}
+    if kinds - {"ready_to_publish"}:
+        return "waits"
+    if kinds:
+        return "ready"
+    return "ok" if page_built else "not_built"
+
+
+def filter_pages(rows: list[dict], query: str, status: str) -> list[dict]:
+    """Search by name or slug (case-insensitive), filter by status ('all' or unknown = all),
+    'waits for you' first, then ready, ok, not built; by name inside a group."""
+    q = (query or "").strip().lower()
+    out = [r for r in rows if (not q or q in r["page"].lower() or q in r["slug"].lower())
+           and (status not in _ORDER or r["status"] == status)]
+    return sorted(out, key=lambda r: (_ORDER.index(r["status"]) if r["status"] in _ORDER
+                                      else len(_ORDER), r["page"].lower()))

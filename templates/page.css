@@ -15,6 +15,12 @@
   --accent-light: #d2fafb;    /* accent light: hover, theme scheme-light */
   --accent-dark: #02e7ed;     /* accent dark: card border (unit-compare-card) */
   --black: #000000;           /* hero eyebrow, footer */
+  /* status colours for the Workbench (IU · 1–3 via app/theme.py). IU's own success #1c9b1a
+     (3.7:1) and error #ff4757 (3.3:1) are too light for text on white, so: */
+  --success: #066a06;         /* IU green-success-dark, 6.8:1 on white */
+  --success-light: #edf8ed;   /* IU green-success-lighter */
+  --error: #c42b38;           /* derived: IU red-error-dark #e63d4b darkened to 5.6:1 on white */
+  --error-light: #fff0f2;     /* IU red-error-lighter */
   /* type (Source Sans Pro 400/700, fallbacks as on IU pages) */
   --font: "Source Sans Pro", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
           "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -36,7 +42,16 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--text); outline
 
 /* ---------- header (logo only: the page has one next step, at the end) ---------- */
 .site-header { background: var(--bg); border-bottom: 1px solid var(--gray-200); }
-.site-header .bar { display: flex; align-items: center; height: 3.625rem; }
+.site-header .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                    gap: 0.5rem 1rem; min-height: 3.625rem; padding-block: 0.5rem; }
+/* IU mobile: the header button gets its own row under the logo */
+@media (max-width: 39.99rem) { .site-header .cta-small { flex: 1 1 100%; } }
+.site-header .cta { margin-top: 0; }
+/* header button: IU h-10 px-3 text-xs */
+.cta-small { min-height: 2.5rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; white-space: nowrap; }
+/* case-study banner, same look as the local server's (pipeline/serve/pages.py BANNER_STYLE) */
+.case-banner { background: #fff3c4; color: var(--text); text-align: center; font-weight: 700;
+               padding: 0.375rem 1rem; border-bottom: 2px solid var(--text); }
 .site-header img { height: 2.25rem; width: auto; }
 
 /* ---------- sticky sub-navigation (IU: Studienmodell · FAQ · Kontakt · Details) ---------- */
@@ -68,6 +83,7 @@ h1, h2, h3 { font-weight: 700; margin: 0; text-wrap: balance; }
 h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: 1.5rem; max-width: var(--measure); }
 h3 { font-size: 1.125rem; line-height: 1.25; }
 p { margin: 0 0 1rem; }
+.measure p { font-size: 1.125rem; line-height: 1.6; }   /* reading text a step up from IU's 16px */
 
 /* ---------- hero: gray band, highlighted uppercase H1, framed picture ---------- */
 .hero { padding: 0 0 2rem; }
@@ -92,6 +108,11 @@ h1 .hl { background: var(--accent); padding: 0 0.75rem; -webkit-box-decoration-b
 .frame img { inset: 0.4rem 0.4rem 0 0.4rem; width: calc(100% - 0.8rem); height: calc(100% - 0.4rem);
              object-fit: cover; object-position: top right; }
 .frame { --frame: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1088 624' preserveAspectRatio='none'><path fill='white' d='M1046.8 10.706l35.54 602.865.31 5.294H37.822l-.279-4.704L5.02 65.724c-.356-6.008 4.164-11.239 10.206-11.667l77.658-5.498c3.686-.261 7.244 1.353 9.488 4.275l14.034 18.281L1041.46 6.013l5.05-.355.29 5.049z'/></svg>"); }
+/* hero without a photo: same frame, accent-light fill, large line icon (decorative) */
+.frame.no-photo .fill { position: absolute; inset: 0.4rem 0.4rem 0 0.4rem; display: grid; place-items: center;
+  background: var(--accent-light); color: var(--text);
+  -webkit-mask: var(--frame) center / 100% 100% no-repeat; mask: var(--frame) center / 100% 100% no-repeat; }
+.frame.no-photo svg { width: 28%; height: auto; }
 .ai-label { position: absolute; right: 0.75rem; bottom: 0.5rem; z-index: 1; color: #fff;
             font-weight: 700; font-size: 0.875rem; padding: 0 0.375rem; border-radius: var(--radius-xs);
             background: rgba(0, 0, 0, 0.6); }
@@ -100,15 +121,14 @@ h1 .hl { background: var(--accent); padding: 0 0.75rem; -webkit-box-decoration-b
 .picture { position: relative; }
 .picture img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-lg); }
 
-/* ---------- fact box "Kurz und knapp" (IU #zusammenfassung) ---------- */
-.factbox dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-              gap: 1rem; margin: 0; }
-.factbox .tile { background: var(--bg); border: 2px solid var(--accent-dark);
-                 border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; }
-.factbox dt { font-size: 0.875rem; font-weight: 700; text-transform: uppercase;
-              margin-bottom: 0.5rem; }
-.factbox dd { margin: 0 0 0.25rem; font-size: 1.125rem; }
-.factbox dd .model { color: var(--muted); }
+/* ---------- fact box "Kurz und knapp" (IU #zusammenfassung: icon + 24px bold title + text) ---------- */
+.factbox dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+              gap: 2rem 1.5rem; margin: 0; }
+.factbox .tile { display: grid; grid-template-columns: 2rem 1fr; column-gap: 1rem; align-content: start; }
+.factbox .icon { grid-row: span 20; color: var(--text); }
+.factbox dt { font-size: 1.5rem; line-height: 1.25; font-weight: 700; margin-bottom: 0.5rem; }
+.factbox dd { margin: 0 0 0.25rem; font-size: 1rem; }
+.factbox dd .model { font-weight: 700; }
 
 /* ---------- tables (per study model) ---------- */
 .table-scroll { overflow-x: auto; max-width: 100%; margin: 1rem 0; }
@@ -134,6 +154,10 @@ tbody th { font-weight: 700; }
        background: var(--accent); color: var(--text); font-weight: 700; font-size: 0.875rem;
        text-transform: uppercase; text-decoration: none; margin-top: 0.5rem; }
 .cta:hover { background: var(--accent-light); }
+.hero-text .cta { margin-top: 1.5rem; }
+/* secondary: white fill, dark border + inset accent ring (IU bg-button-secondary-default inset-ring-2) */
+.cta-secondary { background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.cta-secondary:hover { background: var(--gray-50); }
 .cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* ---------- footer: black band, white logo ---------- */
@@ -160,6 +184,14 @@ tbody th { font-weight: 700; }
   .with-picture { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
   .with-picture .picture { margin-top: 3.75rem; }
 }
-@media (min-width: 64rem) { .container { padding: 0 2rem; } }
+@media (min-width: 64rem) {
+  .container { padding: 0 2rem; }
+  /* Decision (IU · Design system, 2026-12-02): picture starts at 36 % like IU (~34 %). The cyan
+     H1 boxes may overlap its edge (opaque, as on IU); body text and the button stop at 34 %, so
+     no reading text ever sits on the photo. Below 64rem the picture stays at 44 %. */
+  .hero-text { width: 40%; }
+  .hero-text p { max-width: min(25rem, 85%); }
+  .frame { left: 36%; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (forced-colors: active) { h1 .hl, .label { forced-color-adjust: none; } }

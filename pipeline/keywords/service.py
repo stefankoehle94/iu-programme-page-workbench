@@ -11,7 +11,7 @@ from pathlib import Path
 
 from pipeline.decisions import (EXCEPTION_KINDS, append_decision, latest, load_decisions,
                                 open_exceptions)
-from pipeline.keywords.candidates import build_candidates
+from pipeline.keywords.candidates import build_candidates, placeable_target, section_headings
 from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, missing_fields,
                                     pick_keywords, pick_score)
 from pipeline.keywords.volume import _valid_volume, apply_volumes
@@ -23,7 +23,7 @@ TARGETS = {"title", "h1", "meta", "heading", "section", "faq", "cta"}
 PRIORITIES = ["primary", "primary_variant", "secondary", "long_tail"]
 MAX_VARIANTS = 2
 FIELDS = ["keyword", "topic", "search_intent", "volume", "volume_source", "target", "section",
-          "priority", "source", "must_appear", "decision_id"]
+          "priority", "source", "must_appear", "decision_id", "fact_ids"]
 EXTRA_SECTIONS = {"head", "faq"}
 
 
@@ -59,6 +59,17 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
                 problems.append(f"{name!r}: volume {k['volume']!r} is not a whole number >= 0")
             elif k["volume"] is not None and k.get("volume_source") in ("none", None, ""):
                 problems.append(f"{name!r}: volume {k['volume']} without a data source (invented)")
+        if "fact_ids" in k:
+            fids = k["fact_ids"] if isinstance(k["fact_ids"], list) else []
+            if not fids:
+                problems.append(f"{name!r}: fact_ids empty: no fact behind this keyword")
+            for i in fids:
+                if i not in usable:
+                    problems.append(f"{name!r}: fact_ids cites {i}, unknown or not usable")
+            dec = by_id.get(k.get("decision_id"))
+            if dec is not None and sorted(fids) != sorted((dec.get("evidence") or {})
+                                                          .get("fact_ids") or []):
+                problems.append(f"{name!r}: fact_ids differ from its decision's fact_ids")
         if "source" in k and not str(k["source"] or "").strip():
             problems.append(f"{name!r}: source is empty")
         if "decision_id" in k:
@@ -143,6 +154,20 @@ def _volume_decisions(provider, picked: list[dict], cands: list[dict]) -> list[d
 USER_ACTIONS = ("drop", "keep_as_primary", "keep_as_secondary")
 
 
+def _need_text(c: dict) -> str:
+    """Which facts are missing, incl. what they would have to say ("study_models stating
+    'Fernstudium'")."""
+    parts = []
+    for n in c["needs"]:
+        if n["field"] not in c["missing_fields"]:
+            continue
+        words = ([n["value_contains"]] if n.get("value_contains") else []) + \
+            list(n.get("value_contains_any") or [])
+        parts.append(n["field"] + (f" stating {' / '.join(repr(w) for w in words)}"
+                                   if words else ""))
+    return ", ".join(dict.fromkeys(parts)) or ", ".join(c["missing_fields"])
+
+
 def _missing_fields(kw, cands, facts, allowed_statuses):
     c = next(c for c in cands if c["keyword"] == kw)
     return missing_fields(c, facts, allowed_statuses)
@@ -214,8 +239,9 @@ def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules):
     names = {c["keyword"] for c, _, _ in chosen}
     picked = [p for p in picked if p["keyword"] not in names]
     for i, (c, ids, why) in enumerate(chosen):
+        sec = templates["topics"][c["topic"]]["section"]
         place = ({"target": "h1", "section": "head"} if i == 0 else
-                 {"target": "heading", "section": templates["topics"][c["topic"]]["section"]})
+                 {"target": placeable_target("heading", sec, section_headings()), "section": sec})
         fields = list(dict.fromkeys(field_of[x] for x in ids))
         picked.append({**c, **place, "fact_ids": ids, "priority": "primary_variant",
                        "must_appear": True, "variant_of": primary["keyword"],
@@ -282,7 +308,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
                                                                         allowed_statuses)}})
     for g in gaps:
         plan.append({"subject": g["keyword"], "action": "gap",
-                     "reason": (f"Not used: no usable fact for {', '.join(g['missing_fields'])}. "
+                     "reason": (f"Not used: no usable fact for {_need_text(g)}. "
                                 "A keyword never adds a fact."),
                      "evidence": {"missing_fields": g["missing_fields"], "topic": g["topic"],
                                   "search_intent": g["search_intent"], "source": g["source"],
@@ -307,7 +333,8 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
         return {"keyword": p["keyword"], "topic": p["topic"], "search_intent": p["search_intent"],
                 "volume": p["volume"], "volume_source": p["volume_source"], "target": p["target"],
                 "section": p["section"], "priority": p["priority"], "source": p["source"],
-                "must_appear": p["must_appear"], "decision_id": decision_id}
+                "must_appear": p["must_appear"], "decision_id": decision_id,
+                "fact_ids": list(p["fact_ids"])}
 
     # 1. Check with planned decisions before anything is written.
     planned = [{"id": f"planned:{d['subject']}", "step": "seo", **d} for d in plan]

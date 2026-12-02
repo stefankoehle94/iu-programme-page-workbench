@@ -44,7 +44,7 @@ def test_missing_top_facts_key_is_an_exception_because_the_check_did_not_run(tmp
     result = build_page(fx.PROGRAMME, fx.fact_doc(), FakeRunner(), settings=settings,
                         build_cfg=fx.build_cfg(), models=fx.MODELS,
                         source_urls=fx.make_sources(tmp_path), sources_cfg=fx.SOURCES_CFG,
-                        keyword_map=fx.keyword_map())
+                        keyword_map=fx.keyword_map_primary())
     assert result["status"] == "exception"
     decision = result["report"]["decision"]
     assert decision["reason"].startswith("not run:") and "top_facts" in decision["reason"]

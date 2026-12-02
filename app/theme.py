@@ -88,6 +88,8 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   min-height:180px;font:16px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-box h3{margin:0 0 8px;font:700 20px/1.25 var(--wb-font)}
 .wb-box p{margin:0}
+.wb-box .wb-steps{font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--wb-muted);margin:4px 0 8px}
 .wb-flow .wb-box:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:45%;
   font-size:22px;color:var(--wb-muted)}
 .wb-box .wb-models{margin-top:10px;font-size:13px;color:var(--wb-muted)}
@@ -107,6 +109,8 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-pages a{font-weight:700;color:var(--wb-text)}
 .wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}
 .wb-notrun{color:var(--wb-muted)}
+.wb-pages td[class^=wb-st-]{white-space:nowrap}.wb-st-waits{color:var(--wb-error);font-weight:700}.wb-st-ready{font-weight:700}
+.wb-checked{color:var(--wb-muted);font-size:13px}
 .wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
 .wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
 """
@@ -138,3 +142,13 @@ def nav_html(screens: dict[str, str], current: str, slug: str | None,
         f"{' class=' + chr(39) + 'wb-nav-on' + chr(39) if key == current else ''}>"
         f"{escape(label)}</a>" for key, label in screens.items())
     return f"<div class='wb-brand'><span>IU</span>Workbench</div><nav class='wb-nav'>{links}</nav>"
+
+
+def render_with_nav(draw_nav, screen) -> None:
+    """Sidebar links first, so a screen that blocks, stops or crashes never hides them (bug
+    2026-12-02); drawn again after the screen with its final state (e.g. a page just picked)."""
+    draw_nav()
+    try:
+        screen()
+    finally:
+        draw_nav()

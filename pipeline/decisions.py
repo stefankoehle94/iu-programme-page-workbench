@@ -19,7 +19,10 @@ EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready
                    # or the build could not release the page (e.g. a required check not run)
                    "step_failed", "not_built", "release_blocked",
                    # keyword research: a paid volume call would exceed the budget cap
-                   "budget_cap")
+                   "budget_cap",
+                   # refresh loop (IU · 7): volumes older than 30 days without approval,
+                   # or a fetch that keeps failing
+                   "stale_data")
 DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 
@@ -32,6 +35,23 @@ def load_decisions(base_dir: Path, slug: str) -> list[dict]:
     if not p.exists():
         return []
     return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
+
+
+def load_decisions_safe(base_dir: Path, slug: str) -> tuple[list[dict] | None, str]:
+    """(decisions, "") or (None, what is broken). For screens that read many logs at once:
+    a broken line is reported, never silently skipped."""
+    p = _path(base_dir, slug)
+    if not p.exists():
+        return [], ""
+    rows = []
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            return None, f"data/decisions/{slug}.jsonl line {n} can't be read"
+    return rows, ""
 
 
 def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, action: str,

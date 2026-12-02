@@ -1,0 +1,388 @@
+{
+  "programme": "psychologie",
+  "title": "Psychologie studieren | IU",
+  "meta_description": "Alle Infos zum Psychologie Studium: Zulassung, Kosten und Start. Lies nach, was Du wissen musst.",
+  "h1": "Psychologie (B.Sc.) studieren",
+  "h1_fact_ids": [
+    "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "Psychologie (B.Sc.)",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": null,
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium",
+      "value": "36, 48, 72 Monate je nach Zeitmodell",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d"
+    },
+    {
+      "field": "price",
+      "label": "Preis je Studien- und Zeitmodell",
+      "model": "Fernstudium",
+      "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Fernstudium",
+      "value": "180 ECTS-Punkte",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Du kannst Psychologie im Fernstudium studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "Der Abschluss ist Psychologie (B.Sc.).",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "content",
+      "heading": "Was lernst Du?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Du kannst Dich für Spezialisierungen entscheiden.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_1c33a2"
+          ]
+        },
+        {
+          "id": "s4",
+          "text": "Dazu zählen Personalentwicklung und KI, Kriminalpsychologie sowie Kinder- und Jugendpsychologie.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_1c33a2"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "Den Unterrichtsstoff bekommst Du über die Online-Lernplattform myCampus.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Sie steht überall und jederzeit für Dich bereit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "admission",
+      "heading": "Kann ich das studieren?",
+      "sentences": [
+        {
+          "id": "s7",
+          "text": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "Dein Psychologie Studium ist damit ohne NC möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Ohne Abitur geht das mit mindestens zwei Jahren Berufsausbildung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Danach brauchst Du mindestens drei Jahre Berufserfahrung in Vollzeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af"
+          ]
+        },
+        {
+          "id": "s11",
+          "text": "Auch mit einem Meisterbrief oder einer Aufstiegsfortbildung kannst Du starten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "cost",
+      "heading": "Was kostet das Studium?",
+      "sentences": [
+        {
+          "id": "s12",
+          "text": "Die Kosten für das Psychologie Studium liegen im Fernstudium ab 249 Euro im Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        },
+        {
+          "id": "s13",
+          "text": "Um Dein Psychologie Studium zu finanzieren, zählt das Zeitmodell, denn der Preis hängt davon ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "price",
+          "label": "Preis je Studien- und Zeitmodell",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "trial_month",
+          "label": "Probemonat",
+          "value": "1 Monat kostenlos testen",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_trial_month_Fernstudium_1fa9de"
+        }
+      ]
+    },
+    {
+      "key": "time_model",
+      "heading": "Passt das Studium in mein Leben?",
+      "sentences": [
+        {
+          "id": "s14",
+          "text": "Im Fernstudium dauert das Studium je nach Zeitmodell 36, 48 oder 72 Monate.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d"
+          ]
+        },
+        {
+          "id": "s15",
+          "text": "Wenn Du später loslegen willst, wähle den Classic Start.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900"
+          ]
+        },
+        {
+          "id": "s16",
+          "text": "Dein Psychologie Studium Start ist so frühestens in 10 Tagen möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900"
+          ]
+        },
+        {
+          "id": "s17",
+          "text": "Du kannst Deine Klausuren einmal pro Monat samstags vor Ort ablegen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "36, 48, 72 Monate je nach Zeitmodell",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d"
+        }
+      ]
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist der Abschluss anerkannt?",
+      "sentences": [
+        {
+          "id": "s18",
+          "text": "Du schließt mit Psychologie (B.Sc.) ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4"
+          ]
+        },
+        {
+          "id": "s19",
+          "text": "Im Fernstudium sammelst Du dafür 180 ECTS-Punkte.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "180 ECTS-Punkte",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+        }
+      ]
+    },
+    {
+      "key": "career",
+      "heading": "Was kann ich danach machen?",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "faq",
+      "heading": "Häufige Fragen",
+      "sentences": [
+        {
+          "id": "s20",
+          "text": "Ja, ein Studium an der IU ist ohne Abitur möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af"
+          ]
+        },
+        {
+          "id": "s21",
+          "text": "Du brauchst eine mindestens zweijährige Berufsausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af"
+          ]
+        },
+        {
+          "id": "s22",
+          "text": "Das Studium kostet ab 249 Euro im Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        },
+        {
+          "id": "s23",
+          "text": "Der Preis hängt vom gewählten Zeitmodell ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        },
+        {
+          "id": "s24",
+          "text": "Ja, mit Meisterbrief oder Aufstiegsfortbildung kannst Du starten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+          ]
+        },
+        {
+          "id": "s25",
+          "text": "Auch eine mindestens zweijährige Berufsausbildung mit mindestens drei Jahren Berufserfahrung reicht.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+          ]
+        },
+        {
+          "id": "s26",
+          "text": "Du kannst Deine Klausuren einmal pro Monat samstags vor Ort ablegen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kann ich Psychologie ohne Abitur studieren?",
+          "sentence_ids": [
+            "s20",
+            "s21"
+          ]
+        },
+        {
+          "question": "Was kostet das Studium Psychologie?",
+          "sentence_ids": [
+            "s22",
+            "s23"
+          ]
+        },
+        {
+          "question": "Kann ich ohne Abitur Psychologie studieren?",
+          "sentence_ids": [
+            "s24",
+            "s25"
+          ]
+        },
+        {
+          "question": "Wie laufen die Prüfungen im Studium Psychologie ab?",
+          "sentence_ids": [
+            "s26"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "next_step",
+      "heading": "Dein nächster Schritt",
+      "sentences": [
+        {
+          "id": "s27",
+          "text": "Wenn Du mehr wissen willst, hol Dir die Broschüre.",
+          "type": "framing",
+          "fact_ids": []
+        }
+      ],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienbroschüre anfordern",
+    "href": "#"
+  }
+}

@@ -37,7 +37,8 @@ def cmd_fetch(args) -> int:
                          retries=settings.get("retries", 2),
                          backoff_seconds=settings.get("backoff_seconds", 2.0),
                          user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
-                         pause_seconds=settings.get("pause_seconds", 1.0))
+                         pause_seconds=settings.get("pause_seconds", 1.0),
+                         reuse=args.reuse)
     for slug, entry in manifest["programmes"].items():
         print(f"{slug}: hub={'ok' if entry['hub'] else 'FAILED'} "
               f"models={sorted(entry['models']) or 'none found'}")
@@ -45,6 +46,10 @@ def cmd_fetch(args) -> int:
           f"/{len(manifest['iu_wide'])}")
     print(f"Independent pages: {sum(1 for p in manifest['independent'] if p['id'])}"
           f"/{len(manifest['independent'])}")
+    if manifest["reused"]:
+        print(f"Reused saved snapshots: {len(manifest['reused'])}")
+    for sid in manifest["changed"]:
+        print(f"CHANGED {sid}: the page differs from the saved snapshot (needs update)")
     for f in manifest["failures"]:
         print(f"FAILED {f['url']}: {f['reason']}")
     bad = {d.name: verify_snapshot(d) for d in SOURCES_DIR.iterdir() if d.is_dir()}
@@ -137,7 +142,7 @@ def _facts_one(slug: str, args) -> int:
     from pipeline.extract import Extractor
     from pipeline.facts import (build_fact_file, fields_for_source, load_fields,
                                 merge_with_previous, render_report, visible_text)
-    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+    from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     discovery, selected = ([], None) if args.dry_run else _discover_sources(slug)
     hand = import_hand_saved(_load("sources.yaml").get("hand_saved_pages") or [],
@@ -151,8 +156,8 @@ def _facts_one(slug: str, args) -> int:
         return 0
     fields = load_fields()
     model = _load("models.yaml")["agents"]["extractor"]
-    extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw")
-    ind_extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw",
+    extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw")
+    ind_extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw",
                               prompt_path=ROOT / "prompts" / "extractor_independent.md")
     sources_cfg = _load("sources.yaml")
     raws, failed = [], []
@@ -238,10 +243,10 @@ def cmd_import_source(args) -> int:
 
 def cmd_build(args) -> int:
     from pipeline.build.command import build
-    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+    from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     try:
-        code, summary = build(args.programme, claude_code_runner)
+        code, summary = build(args.programme, cached_runner(claude_code_runner))
     except ClaudeUnavailable as e:
         print(f"STOPPED: {e}")
         return 3
@@ -252,11 +257,52 @@ def cmd_build(args) -> int:
     return code
 
 
+def cmd_add(a) -> int:
+    """Add a programme: an existing iu.de page and/or a programme brief (yaml file)."""
+    from app.briefs import add_programme_with_brief
+    brief, photos = None, {}
+    try:
+        if a.brief:
+            path = Path(a.brief)
+            brief = yaml.safe_load(path.read_text(encoding="utf-8"))
+            if not isinstance(brief, dict):
+                raise ValueError(f"{path} is not a brief (expected a yaml mapping)")
+            files = (brief.get("images") or {}).get("files") or []
+            if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
+                raise ValueError("images.files must be a list of entries")
+            for f in files:
+                name = Path(str(f.get("file", ""))).name
+                if name and (path.parent / name).is_file():
+                    photos[name] = (path.parent / name).read_bytes()
+        add_programme_with_brief(ROOT, slug=a.slug, name=a.name, degree=a.degree,
+                                 hub=a.hub_url or "", brief=brief, photos=photos,
+                                 fact_fields=_load("fact_fields.yaml"),
+                                 sources_cfg=_load("sources.yaml"))
+    except (ValueError, OSError, yaml.YAMLError, AttributeError, TypeError, KeyError) as e:
+        print(f"Not added: {e}")
+        return 2
+    print(f"Added {a.slug}. Next: python -m pipeline.run create --programme {a.slug}")
+    return 0
+
+
+def cmd_create(a) -> int:
+    from pipeline import create
+    if a.all:
+        return create.main_all(volume=a.volume, approve_usd=a.approve_usd, refresh=a.refresh)
+    out = create.create_page(a.programme, log=print, volume=a.volume, approve_usd=a.approve_usd,
+                             refresh=a.refresh)
+    print(f"Create page {a.programme}: {out['status']}"
+          + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
     f = sub.add_parser("fetch", help="snapshot hub, model and IU-wide pages")
     f.add_argument("--programme", help="only this programme slug")
+    f.add_argument("--reuse", action="store_true",
+                   help="keep intact saved snapshots; only fetch missing or broken ones")
     f.add_argument("--independent-only", action="store_true",
                    help="only the independent official pages in config/sources.yaml")
     f.set_defaults(func=cmd_fetch)
@@ -271,10 +317,26 @@ def main(argv=None) -> int:
     i.add_argument("--file", required=True, help="the saved .html file")
     i.add_argument("--programme", help="programme slug, or leave out for all programmes")
     i.set_defaults(func=cmd_import_source)
+    ad = sub.add_parser("add", help="add a programme: an iu.de page and/or a programme brief")
+    ad.add_argument("--slug", required=True)
+    ad.add_argument("--name", required=True)
+    ad.add_argument("--degree", required=True)
+    ad.add_argument("--hub-url", help="the programme's existing iu.de page")
+    ad.add_argument("--brief", help="a brief yaml (format: app/briefs.py); photos next to it")
+    ad.set_defaults(func=cmd_add)
     c = sub.add_parser("create", help="the whole process for one page: research, facts, "
                        "keywords, write + checks, release decision (stops only for exceptions)")
-    c.add_argument("--programme", required=True)
-    c.set_defaults(func=lambda a: __import__("pipeline.create", fromlist=["main"]).main(a.programme))
+    target = c.add_mutually_exclusive_group(required=True)
+    target.add_argument("--programme", help="one programme slug")
+    target.add_argument("--all", action="store_true",
+                        help="every programme in config/programmes.yaml (Phase 10)")
+    c.add_argument("--volume", choices=("none", "dry-run", "live"), default=None,
+                   help="keyword search volume; default: cached volumes only, no paid call")
+    c.add_argument("--approve-usd", type=float, default=None,
+                   help="the user's spend cap for --volume live")
+    c.add_argument("--refresh", action="store_true",
+                   help="fetch every page again (default: reuse intact saved snapshots)")
+    c.set_defaults(func=cmd_create)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)

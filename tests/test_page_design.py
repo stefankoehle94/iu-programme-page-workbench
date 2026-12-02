@@ -161,3 +161,37 @@ def test_generated_assets_are_in_sync():
     """templates/assets.j2 and templates/fonts.css are generated from data/images/."""
     assert reuse.assets_template(REPO) == (REPO / "templates" / "assets.j2").read_text(encoding="utf-8")
     assert reuse.fonts_css(REPO) == (REPO / "templates" / "fonts.css").read_text(encoding="utf-8")
+
+
+# ---------- logo only with the case-study banner; header button = same next step (Stefan 2026-12-02) ----------
+
+@pytest.mark.parametrize("name, expect", [
+    ("logo_without_banner.html", "banner"),
+    ("header_button_other_target.html", "same target"),
+    ("header_button_primary_style.html", "outline"),
+    ("header_button_marked_primary.html", "header"),
+])
+def test_planted_brand_and_header_errors(name, expect):
+    problems = reuse.page_design_problems((PLANTED / name).read_text(encoding="utf-8"))
+    assert any(expect in p for p in problems), problems
+
+
+@pytest.mark.skipif(not REAL_PAGE.exists(), reason="no built page")
+def test_real_page_logo_has_banner_and_header_button_follows_the_rules():
+    html = real_html()
+    assert reuse.page_design_problems(html) == []
+    soup = BeautifulSoup(html, "html.parser")
+    banner = soup.find(attrs={"data-case-banner": True})
+    assert banner is not None and "Fallstudie" in banner.get_text()
+    header_ctas = soup.find("header").find_all(attrs={"data-cta": True})
+    assert len(header_ctas) == 1 and header_ctas[0]["data-cta"] == "secondary"
+
+
+def test_served_page_has_exactly_one_banner():
+    from pipeline.serve.pages import inject
+    from pipeline.tracking.events import load_tracking_config
+    if not REAL_PAGE.exists():
+        pytest.skip("no built page")
+    served = BeautifulSoup(inject(real_html(), cfg=load_tracking_config(), slug="soziale-arbeit",
+                                  variant="default"), "html.parser")
+    assert len(served.find_all(attrs={"data-case-banner": True})) == 1

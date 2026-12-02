@@ -13,8 +13,10 @@ import re
 from dataclasses import asdict
 
 from pipeline.build import agents
-from pipeline.build.gates import check_keyword_fit, not_run, run_gates, status, visible_text
-from pipeline.build.inputs import (field_labels, keyword_plan, model_fields, page_gaps, usable_facts,
+from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, run_gates, status,
+                                  visible_text)
+from pipeline.build.guidelines import rules_for
+from pipeline.build.inputs import (field_labels, heading_for, keyword_plan, model_fields, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
@@ -41,7 +43,10 @@ def score(judge: dict, page: dict, html: str, rules: dict, glossary: dict, cfg: 
     for sec in page["sections"]:     # an empty section answers nothing, whatever the judge says
         if not sec["sentences"] and not sec.get("table"):
             answers[sec["key"]] = "no"
-    coverage = sum(COVERAGE.get(answers.get(q, "no"), 0.0) for q in questions) / len(questions)
+    coverage = (sum(COVERAGE.get(answers.get(q, "no"), 0.0) for q in questions) / len(questions)
+                if questions else 0.0)
+    if not questions and "coverage" not in not_run_parts:
+        not_run_parts.append("coverage")
     read = check_readability(html, rules)
     readability = (read.score or 0.0) / 100
     if status(read) == "not_run" or not visible_text(html):   # a CTA label alone is no text
@@ -91,6 +96,49 @@ def fact_box(usable: list[dict], build_cfg: dict, labels: dict) -> list[dict]:
                         "model": f.get("model"), "value": f["value"], "fact_id": f["id"]})
     return sorted(out, key=lambda e: (fields.index(e["field"]), e["model"] is not None,
                                       e["model"] or ""))
+
+
+MODEL_FIELDS = ("duration", "price", "ects")   # default; config/build.yaml study_models.fields
+
+
+def study_models(fact_box: list[dict], model_gaps: list[dict] | None = None,
+                 fields=MODEL_FIELDS) -> list[dict]:
+    """Per study model, for IU's model tiles (Design system, 2026-12-02): built only from the
+    fact box after unsupported values are dropped, so every value was judged. A field without
+    this model's own entry stays null and is listed in gaps when the fact doc says so; a value
+    is never borrowed from another model or the model's family."""
+    out: dict[str, dict] = {}
+
+    def entry_for(m):
+        return out.setdefault(m, {"model": m, "family": m, **{f: None for f in fields},
+                                  "fact_ids": {}, "gaps": []})
+    for e in fact_box or []:
+        m = e.get("model")
+        if not m or e.get("field") not in fields:
+            continue
+        entry = entry_for(m)
+        if entry[e["field"]] is None:
+            entry[e["field"]] = e["value"]
+            entry["fact_ids"][e["field"]] = e["fact_id"]
+    for g in model_gaps or []:            # a model with only gaps still gets its tile
+        if g.get("model") and g.get("field") in fields:
+            entry_for(g["model"])
+    names = sorted(out)
+    for m in names:
+        parents = [p for p in names if p != m and m.startswith(p + " ")]
+        out[m]["family"] = max(parents, key=len) if parents else m
+        out[m]["gaps"] = sorted({g["field"] for g in model_gaps or []
+                                 if g.get("model") == m and g.get("field")})
+    return [out[m] for m in names]
+
+
+def eyebrow(fact_box: list[dict]) -> dict | None:
+    """Hero eyebrow: the judged study_models values in fact-box order; None when none is left."""
+    entries = [e for e in fact_box or [] if e.get("field") == "study_models"]
+    if not entries:
+        return None
+    return {"text": " / ".join(e["value"] for e in entries),
+            "fact_ids": [e["fact_id"] for e in entries]}
 
 
 def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[dict]]:
@@ -189,7 +237,8 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                    question_sections: list[dict] | None = None) -> dict:
     def cited(ids):
         return [{"id": i, "field": facts_by_id[i]["field"], "model": facts_by_id[i].get("model"),
-                 "quote": facts_by_id[i]["quote"], "source_url": source_urls.get(facts_by_id[i].get("source_id"))}
+                 "quote": facts_by_id[i]["quote"], "authority": facts_by_id[i].get("authority"),
+                 "source_url": source_urls.get(facts_by_id[i].get("source_id"))}
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
@@ -319,7 +368,8 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
 def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
                models: dict, source_urls: dict, sources_cfg: dict,
                source_info: dict | None = None, keyword_map: dict | None = None,
-               rules: dict | None = None, glossary: dict | None = None) -> dict:
+               rules: dict | None = None, glossary: dict | None = None,
+               decisions: list[dict] | None = None) -> dict:
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
     allowed = set(build_cfg["allowed_statuses"])
@@ -350,8 +400,23 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         return {"status": "exception", "page": None, "html": None, "report": report}
 
     facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
-    plan = (keyword_plan(keyword_map, usable, build_cfg["sections"])
+    plan = (keyword_plan(keyword_map, usable, build_cfg["sections"],
+                         all_facts=fact_doc.get("facts") or [], decisions=decisions)
             if keyword_map is not None else None)
+    # Headings shown on this page (config template with the programme name, or the plain
+    # deciding question). The base question stays in heading_base for the headings gate.
+    plan_skipped = [k["keyword"] for k in (plan or {}).get("skipped", [])]
+    shown, report["headings"] = [], []
+    for sec in build_cfg["sections"]:
+        if not sec.get("question"):
+            shown.append(sec)
+            continue
+        heading, used, why = heading_for(sec, programme["name"], keyword_map, build_cfg,
+                                         plan_skipped)
+        shown.append({**sec, "heading": heading, "heading_base": sec.get("heading")})
+        report["headings"].append({"section": sec["key"], "heading": heading,
+                                   "template_used": used, "why": why})
+    build_cfg = {**build_cfg, "sections": shown}
     skipped = {k["keyword"] for k in (plan or {}).get("skipped", [])}
     report["keywords_skipped"] = list((plan or {}).get("skipped", []))
     report["faq_dropped"] = []
@@ -362,6 +427,7 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                          for s in build_cfg["sections"] if s.get("question")]
     read_target = (rules.get("readability") or {}).get("target_min")
     best, candidate, prev_page, prev_failures = None, None, None, None
+    kw_cfg = build_cfg.get("keywords") or {}
 
     def finish(r: dict) -> dict:
         """Release decision for a round that passed every gate and the score."""
@@ -406,13 +472,21 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                                _judge_payload(page, facts_by_id, source_urls,
                                                               question_sections)), page)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
+        page["study_models"] = study_models(
+            page.get("fact_box"), fact_doc.get("model_gaps"),
+            tuple((build_cfg.get("study_models") or {}).get("fields") or MODEL_FIELDS))
+        brow = eyebrow(page.get("fact_box"))
+        if brow:
+            page["eyebrow"] = brow
         html = render(page, facts_by_id, source_urls, source_info, build_cfg)
+        kw = check_keyword_fit(page, html, keyword_map, skipped)
         gates = run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
                           judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
-                          stuffing_max=(build_cfg.get("keywords") or {}).get("stuffing_max"))
+                          stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
+                          min_fit=kw_cfg.get("min_fit"), fit=kw, build_cfg=build_cfg,
+                          programme_name=programme["name"])
         sc = score(verdict, page, html, rules, glossary, cfg, keyword_map=keyword_map,
                    skipped=skipped)
-        kw = check_keyword_fit(page, html, keyword_map, skipped)
         failed = [g.name for g in gates if status(g) == "fail"]
         checks = gates + [top_check, kw]
         round_not_run = sorted({g.name for g in checks if status(g) == "not_run"}
@@ -441,6 +515,16 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                 candidate = ((kw_missing, -sc["total"]), this)
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["faq_dropped"] = faq_dropped
+        kw_failed = [g.name for g in gates + [kw] if status(g) == "fail"
+                     and g.name in ("keyword_fit", "keyword_placement", "keyword_minimum")]
+        if kw_failed:
+            prev_failures["keywords"] = {
+                "fit": kw.score, "min_fit": kw_cfg.get("min_fit"),
+                "missing": missing_keywords(html, keyword_map, skipped),
+                "failed": kw_failed,
+                "placement": next((g.issues for g in gates if g.name == "keyword_placement"
+                                   and status(g) == "fail"), []),
+                "rules": rules_for(["keywords", *kw_failed], build_cfg)}
         read_score = round(100 * sc["parts"]["readability"], 1)
         if read_target is not None:
             hard = sorted((p for p in paragraph_readability(html, rules) if p["score"] is not None),
@@ -454,10 +538,13 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         return finish(candidate[1])
     kept = report["rounds"][best[3] - 1]
     decision_not_run[:] = kept["not_run"]
-    decide("exception", f"no pass after {settings['max_rounds']} rounds; kept round {best[3]} "
-                        f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
-                        f"{', '.join(kept['not_run']) or 'none'}; score "
-                        f"{kept['score']['total']}, target {settings['target_score']})")
+    below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
+                  and g["status"] == "fail" and g.get("issues")), None)
+    reason = (f"no pass after {settings['max_rounds']} rounds; kept round {best[3]} "
+              f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
+              f"{', '.join(kept['not_run']) or 'none'}; score "
+              f"{kept['score']['total']}, target {settings['target_score']})")
+    decide("exception", f"{below}; {reason}" if below else reason)
     report["kept_round"] = best[3]
     report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
     return {"status": "exception", "page": best[1], "html": best[2], "report": report}

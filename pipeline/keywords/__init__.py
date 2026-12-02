@@ -39,6 +39,9 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     build, templates = cfg("config/build.yaml"), cfg("config/keyword_templates.yaml")
     sections = build_sections(root / "config" / "build.yaml")
     facts_path = root / "data" / "facts" / f"{slug}.json"
+    if not facts_path.exists():
+        raise ValueError(f"no facts for {slug!r} yet ({facts_path.relative_to(root)} missing): "
+                         "run the facts step first. Keywords need facts to back them.")
     vcfg = cfg("config/keyword_volume.yaml")
     max_kw = vcfg["max_keywords_per_run"]
 

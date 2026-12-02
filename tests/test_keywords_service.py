@@ -102,7 +102,7 @@ def kw(keyword="x-kurs studieren", priority="primary", **over):
     base = {"keyword": keyword, "topic": "basics", "search_intent": "commercial",
             "volume": None, "volume_source": "none", "target": "title", "section": "head",
             "priority": priority, "source": "template:{name} studieren", "must_appear": True,
-            "decision_id": "d_" + keyword}
+            "decision_id": "d_" + keyword, "fact_ids": ["f_models"]}
     base.update(over)
     return base
 
@@ -615,3 +615,95 @@ def test_stale_gap_of_removed_candidate_is_dropped(tmp_path, sources, facts_path
     t["templates"] = [x for x in t["templates"] if x["pattern"] != "{name} kosten"]
     run(tmp_path, sources, facts_path, templates=t)
     assert latest(load_decisions(tmp_path / "dec", "x"))["x-kurs kosten"]["action"] == "drop"
+
+
+# ---------- backing must state the promise (state recognition) ----------
+
+def test_planted_institution_fact_does_not_back_degree_promise():
+    # PLANTED: "IU ist staatlich anerkannt" is about the university, not the degree.
+    c = cand("x-kurs staatlich anerkannt",
+             [{"field": "state_recognition",
+               "value_contains_any": ["Abschluss", "Abschlüsse", "Bachelor", "Studiengang"]}])
+    assert backing(c, [fact("f_iu", "state_recognition", "IU ist staatlich anerkannt")], ALLOWED) == []
+    ok = fact("f_deg", "state_recognition", "Staatlich anerkannter Bachelor-Abschluss")
+    assert backing(c, [ok], ALLOWED) == ["f_deg"]
+
+
+def test_real_templates_state_recognition_needs_degree_wording():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    for tpl in t["templates"]:
+        for n in tpl["needs"]:
+            if n["field"] == "state_recognition":
+                assert n.get("value_contains_any") or n.get("value_contains"), tpl["pattern"]
+
+
+def test_value_contains_and_any_must_both_hold():
+    c = cand("k", [{"field": "state_recognition", "value_contains": "staatlich",
+                    "value_contains_any": ["Bachelor"]}])
+    assert backing(c, [fact("a", "state_recognition", "Bachelor akkreditiert")], ALLOWED) == []
+    assert backing(c, [fact("b", "state_recognition", "staatlich anerkannter Bachelor")], ALLOWED) == ["b"]
+
+
+def test_planted_value_contains_any_as_plain_string_is_not_letterwise():
+    # PLANTED: "Abschluss" written as a string must not match any value containing an "a".
+    c = cand("k", [{"field": "state_recognition", "value_contains_any": "Abschluss"}])
+    assert backing(c, [fact("a", "state_recognition", "IU ist staatlich anerkannt")], ALLOWED) == []
+
+
+def test_gap_reason_names_missing_wording(tmp_path, sources, facts_path):
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"][5]["needs"] = [{"field": "study_models", "value_contains": "Dual"}]
+    run(tmp_path, sources, facts_path, templates=t)
+    gap = next(x for x in load_decisions(tmp_path / "dec", "x") if x["subject"] == "x-kurs dual")
+    assert "study_models stating 'Dual'" in gap["reason"]
+
+
+# ---------- fact_ids in the file (page builder reads them) ----------
+
+def test_planted_must_appear_without_fact_ids_flagged():
+    # PLANTED: a must_appear keyword in the file with no backing fact ids.
+    assert has(check(doc(kw(fact_ids=[]))), "fact_ids")
+    k = kw()
+    del k["fact_ids"]
+    assert has(check(doc(k)), "fact_ids")
+
+
+def test_planted_file_fact_ids_differ_from_decision_flagged():
+    # PLANTED: file says f_abi, the decision says f_models.
+    assert has(check(doc(kw(fact_ids=["f_abi"]))), "fact_ids")
+
+
+def test_planted_file_fact_id_not_usable_flagged():
+    # PLANTED: file cites a needs_review fact.
+    d = doc(kw(fact_ids=["f_price"]))
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_price",))]), "f_price")
+
+
+def test_run_writes_fact_ids_for_every_keyword(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    usable = {f["id"] for f in FACTS if f["status"] in ALLOWED}
+    assert d["keywords"] and all(k["fact_ids"] and set(k["fact_ids"]) <= usable for k in d["keywords"])
+
+
+def test_keyword_config_names_no_programme():
+    # Guard: keyword templates and volume config must stay generic (no programme names).
+    from pipeline.keywords.candidates import ROOT
+    from tests.test_programme_agnostic import find_programme_mentions, programme_terms
+    files = [ROOT / "config" / "keyword_templates.yaml", ROOT / "config" / "keyword_volume.yaml"]
+    assert find_programme_mentions(files, programme_terms()) == []
+
+
+def test_planted_heading_target_in_section_without_heading_becomes_section(tmp_path):
+    # PLANTED: hero has no heading in config/build.yaml; a "heading" keyword there can't be placed.
+    cands = build_candidates(PROG, TEMPLATES, tmp_path / "none")
+    fern = next(c for c in cands if c["keyword"] == "x-kurs fernstudium")
+    assert fern["section"] == "hero" and fern["target"] == "section"
+
+
+def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sources, facts_path):
+    from pipeline.keywords.candidates import section_headings
+    heads = section_headings()
+    d = run(tmp_path, sources, facts_path)
+    assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")

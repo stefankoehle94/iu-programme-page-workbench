@@ -1,0 +1,28 @@
+{
+  "run_at": "2026-12-02T02:21:05Z",
+  "programmes": {
+    "psychologie": {
+      "hub": "src_iu-de_bachelor_psychologie",
+      "models": {
+        "fernstudium": "src_iu-de_bachelor_psychologie_fernstudium"
+      },
+      "dropped_links": {
+        "hub_itself": 1,
+        "not_child_of_hub": 363,
+        "other_host": 15
+      }
+    }
+  },
+  "iu_wide": [],
+  "independent": [
+    {
+      "url": "https://www.wissenschaftsrat.de/SharedDocs/Pressemitteilungen/DE/PM_2021/PM_0421.html",
+      "id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
+    },
+    {
+      "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
+      "id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html"
+    }
+  ],
+  "failures": []
+}

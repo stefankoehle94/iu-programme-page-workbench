@@ -222,7 +222,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
               out_dir: Path, only: str | None = None, *, user_agent: str = DEFAULT_USER_AGENT,
               pause_seconds: float = 1.0, transport=None,
               independent: list[dict] | None = None, renderer=None, retries: int = 2,
-              backoff_seconds: float = 2.0, manifest_name: str | None = None) -> dict:
+              backoff_seconds: float = 2.0, manifest_name: str | None = None,
+              reuse: bool = False) -> dict:
     """Fetch hubs, discovered model pages, IU-wide pages and independent official pages;
     write snapshots + manifest.
 
@@ -233,6 +234,11 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     retried `retries` times with backoff. Hosts in sources.yaml hand_saved_only_hosts are
     never requested: only a person saves those pages (import_source).
 
+    reuse=True (Phase 10, reproducible runs): a page whose saved snapshot is intact
+    (verify_snapshot) is not requested again; only missing or broken ones are fetched.
+    Without reuse every page is requested; a page whose hash differs from its saved snapshot
+    is listed in manifest["changed"] (the hook for "needs update").
+
     Safety rules: blocked/unknown hosts are never requested; a page is skipped when
     robots.txt cannot be read (except 404 = no rules) or disallows it; a redirect to a
     blocked host is not saved; two URLs with the same source id are not both saved.
@@ -242,7 +248,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     out_dir = Path(out_dir)
     hand_only = {h.lower() for h in sources_cfg.get("hand_saved_only_hosts") or []}
     manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "independent": [],
-                "failures": []}
+                "failures": [], "reused": [], "changed": []}
     robots: dict[str, str | None] = {}
     done: dict[str, str | None] = {}
     ids: dict[str, str] = {}
@@ -317,6 +323,32 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                 return done[url]
             tier = tier_for(url, sources_cfg)
             sid = source_id(url)
+            saved = out_dir / sid
+
+            def reusable() -> bool:
+                """Intact, saved for this very URL, and the host is still allowed to be
+                fetched by the pipeline (no network needed for this check)."""
+                if tier == "blocked" or urlsplit(url).netloc.lower() in hand_only:
+                    return False
+                if not saved.is_dir() or verify_snapshot(saved):
+                    return False
+                try:
+                    meta = json.loads((saved / "meta.json").read_text(encoding="utf-8"))
+                except ValueError:
+                    return False
+                return _clean(meta.get("url", "")) == _clean(url)
+
+            if reuse and reusable():
+                ids[sid] = url
+                done[url] = sid
+                manifest["reused"].append(sid)
+                return sid
+            old_hash = None
+            if (saved / "meta.json").exists():
+                try:
+                    old_hash = json.loads((saved / "meta.json").read_text(encoding="utf-8")).get("hash")
+                except ValueError:
+                    old_hash = None
             if tier != "blocked" and sid in ids and ids[sid] != url:
                 return fail(url, f"source id {sid} already used by {ids[sid]}")
             why = refused(url, None)
@@ -360,6 +392,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             if _clean(final) != _clean(url):
                 info["redirected_to"] = final
             d = write_snapshot(out_dir, url, html, _now(), tier, info)
+            if old_hash and old_hash != _hash(html):
+                manifest["changed"].append(d.name)
             ids[sid] = url
             done[url] = d.name
             return d.name
