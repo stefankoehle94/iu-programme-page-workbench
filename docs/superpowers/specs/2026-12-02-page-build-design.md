@@ -329,3 +329,24 @@ A top-fact gap that the user accepted in the Workbench ("Accept as gap") no long
 - A diagnose decision identical to the last one logged for that round isn't logged again (no log growth on rebuilds).
 - Accepted gaps: the decision's slug must equal the programme (no slug doesn't count).
 - The refinement page score is null when no section is scored.
+
+## Phase 5 comparison: old iu.de page vs new page (Handover §2; Stefan approved steps 1–4, 2026-12-02)
+`pipeline/compare.py`, command `python -m pipeline.run compare` → `docs/phase5_comparison.md` and `data/compare/summary.json`. Template text only, no model, no fetch.
+- Old page = the saved hub snapshot `data/sources/src_iu-de_bachelor_<slug>/snapshot.html` (located through its meta.json `url` = the programme's `hub_url`). New page = `data/pages/<slug>/default.html` + its report.json.
+- **Same code for both pages** (§2: "scored the same way"). `score_page(html, rules, cfg, report=None) -> {proxy: {value, detail} | {value: None, not_measurable: why}}`:
+  - `decision_coverage`: per deciding question (config `compare.questions`: key → terms), answered = a term appears in the visible text. `value` = answered count / 5. `detail` = the position of the first hit per question, as % of the visible text (how early).
+  - `traceability`: % of claim spans (`[data-sentence-id]` with `data-fact-ids`) and the count of unsupported claims (from report.json). A page without claim markup (the old page) → not measurable ("no claim markup: claims can't be traced").
+  - `one_next_step`: the number of distinct primary next steps: `[data-cta="primary"]` elements, else (a page without that marker) distinct link/button labels matching `compare.cta_terms`. Target 1.
+  - `plain_german`: readability (check_readability on the visible text, so both pages are scored the same way, copied wording included), Du (check_du pass/fail), glossary (check_glossary pass/fail).
+  - `consistency`: new page = open fact conflicts in data/facts/<slug>.json + fields shown with more than one value for the same study model. Old page → not measurable ("one page; fact checking across pages is a pipeline step").
+  - `seo_health`: check_seo score, plus the H1 count, title, meta and noindex.
+- **Status per programme**: the new report's status. An exception that is only a top-fact gap shows as "exception: <gap>" (Stefan: "Yes, mark as exception"). A missing new page shows "not built", never a score.
+- Planted errors: a page with 2 primary CTAs scores worse on one_next_step; a page with an unsupported claim (report) scores worse on traceability; a page missing a deciding-question term scores lower coverage; an old page never gets a traceability number.
+- **Builder calls after the first real run (2026-12-02, executor, logged reasons):**
+  - Coverage and readability read the page without site chrome (`nav`, `header`, `footer`, `[role=navigation]`), on both pages. Reason: the old iu.de mega-menu is one 385-word line without a full stop, so readability scored 0, and menu words ("Karriere", "Fernstudium") counted as answers. Next steps, Du, glossary and SEO still read the whole page (what a visitor sees).
+  - `consistency` ignores `option_list_fields` from config/fact_fields.yaml (several valid options side by side, e.g. specialisations). Reason: they are not contradictions by Stefan's own rule.
+  - `cta_terms` has no bare "Beratung": iu.de menus link topics like "Angewandte Psychologie und Beratung". "Studienberatung", "Beratungstermin", "Beratung vereinbaren" stay.
+  - Next steps (after code review): ONE rule for both pages = distinct link/button labels in the content (chrome removed) matching `cta_terms`. `data-cta="primary"` is only a detail (`marked_primary`). Reason: counting marked primaries on the new page but every matching link on the old page compared two different things.
+  - Unknown is never 0: no report → `unsupported` None; empty `compare.questions` or `cta_terms` → not measurable; a built page without claim markup → not measurable with "build bug".
+  - Accepted limit: terms match as substrings ("Euro" also in "Europa"). Same rule for both pages, so fair, but a coarse proxy.
+  - Status "exception: <gap>" only when the failed gates are exactly `top_facts` and nothing was not_run; otherwise "exception: <reason>".

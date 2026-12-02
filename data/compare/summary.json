@@ -1,0 +1,387 @@
+{
+  "programmes": [
+    {
+      "slug": "soziale-arbeit",
+      "name": "Soziale Arbeit",
+      "old_source": "data/sources/src_iu-de_bachelor_soziale-arbeit/snapshot.html",
+      "old": {
+        "decision_coverage": {
+          "value": 1.0,
+          "detail": {
+            "admission": 10.8,
+            "cost": 9.7,
+            "time_model": 1.3,
+            "recognition": 90.3,
+            "career": 44.9
+          }
+        },
+        "traceability": {
+          "value": null,
+          "not_measurable": "no claim markup: claims can't be traced to a fact or source on this page"
+        },
+        "one_next_step": {
+          "value": 2,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern",
+              "studienplatz sichern"
+            ],
+            "marked_primary": null
+          }
+        },
+        "plain_german": {
+          "value": 37.2,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": null,
+          "not_measurable": "one page alone; fact checking across pages and sources is a pipeline step"
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Studium Soziale Arbeit | Dein Bachelor an der IU",
+            "meta_description": "Dein Bachelorstudium Soziale Arbeit: Kleine Gruppen, persönliche Betreuung, moderner Campus & virtuelle Lehre ► Erfahre mehr!",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      },
+      "status": "exception: no pass after 3 rounds; kept round 3 (failed gates: claims_cited; not run: none; score 87.2, target 80)",
+      "new": {
+        "decision_coverage": {
+          "value": 1.0,
+          "detail": {
+            "admission": 33.8,
+            "cost": 43.4,
+            "time_model": 4.2,
+            "recognition": 70.3,
+            "career": 77.6
+          }
+        },
+        "traceability": {
+          "value": 97.5,
+          "detail": {
+            "claims": 40,
+            "with_facts": 39,
+            "unsupported": 0
+          }
+        },
+        "one_next_step": {
+          "value": 1,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern"
+            ],
+            "marked_primary": 1
+          }
+        },
+        "plain_german": {
+          "value": 49.8,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": 0,
+          "detail": {
+            "open_conflicts": 0,
+            "shown_with_two_values": []
+          }
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Soziale Arbeit studieren: Bachelor an der IU",
+            "meta_description": "Soziale Arbeit studieren an der IU: Infos zu Inhalten, Zulassung, Kosten und Studienmodellen im Bachelor.",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      }
+    },
+    {
+      "slug": "psychologie",
+      "name": "Psychologie",
+      "old_source": "data/sources/src_iu-de_bachelor_psychologie/snapshot.html",
+      "old": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 16.8,
+            "cost": 15.6,
+            "time_model": 1.3,
+            "recognition": null,
+            "career": 10.2
+          }
+        },
+        "traceability": {
+          "value": null,
+          "not_measurable": "no claim markup: claims can't be traced to a fact or source on this page"
+        },
+        "one_next_step": {
+          "value": 2,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern",
+              "studienplatz sichern"
+            ],
+            "marked_primary": null
+          }
+        },
+        "plain_german": {
+          "value": 38.1,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": null,
+          "not_measurable": "one page alone; fact checking across pages and sources is a pipeline step"
+        },
+        "seo_health": {
+          "value": 80.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Bachelor Psychologie | Dein IU Studium",
+            "meta_description": "Psychological Expert for Organisational Consulting",
+            "noindex": false,
+            "issues": [
+              "meta description does not look German: 'Psychological Expert for Organisational Consulting'"
+            ]
+          }
+        }
+      },
+      "status": "exception: no pass after 3 rounds; kept round 3 (failed gates: none; not run: none; score 79.6, target 80)",
+      "new": {
+        "decision_coverage": {
+          "value": 0.6,
+          "detail": {
+            "admission": 27.6,
+            "cost": 14.5,
+            "time_model": 3.4,
+            "recognition": null,
+            "career": null
+          }
+        },
+        "traceability": {
+          "value": 96.3,
+          "detail": {
+            "claims": 27,
+            "with_facts": 26,
+            "unsupported": 0
+          }
+        },
+        "one_next_step": {
+          "value": 1,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern"
+            ],
+            "marked_primary": 1
+          }
+        },
+        "plain_german": {
+          "value": 54.9,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": 0,
+          "detail": {
+            "open_conflicts": 0,
+            "shown_with_two_values": []
+          }
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Psychologie studieren | IU",
+            "meta_description": "Alle Infos zum Psychologie Studium: Zulassung, Kosten und Start. Lies nach, was Du wissen musst.",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      }
+    },
+    {
+      "slug": "betriebswirtschaftslehre",
+      "name": "Betriebswirtschaftslehre",
+      "old_source": "data/sources/src_iu-de_bachelor_betriebswirtschaftslehre/snapshot.html",
+      "old": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 11.1,
+            "cost": 9.9,
+            "time_model": 1.3,
+            "recognition": null,
+            "career": 4.9
+          }
+        },
+        "traceability": {
+          "value": null,
+          "not_measurable": "no claim markup: claims can't be traced to a fact or source on this page"
+        },
+        "one_next_step": {
+          "value": 2,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern",
+              "studienplatz sichern"
+            ],
+            "marked_primary": null
+          }
+        },
+        "plain_german": {
+          "value": 41.8,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": null,
+          "not_measurable": "one page alone; fact checking across pages and sources is a pipeline step"
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Betriebswirtschaftslehre Studium | Dein Bachelor an der IU",
+            "meta_description": "Dein zukunftsreiches BWL-Studium mit maximalem Praxisbezug ✅  Stärkt Deine Management-Skills ✅  Als Fernstudium oder Kombistudium",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      },
+      "status": "not built",
+      "new": null
+    },
+    {
+      "slug": "gesundheitsmanagement",
+      "name": "Gesundheitsmanagement",
+      "old_source": "data/sources/src_iu-de_bachelor_gesundheitsmanagement/snapshot.html",
+      "old": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 13.0,
+            "cost": 11.9,
+            "time_model": 1.3,
+            "recognition": null,
+            "career": 13.9
+          }
+        },
+        "traceability": {
+          "value": null,
+          "not_measurable": "no claim markup: claims can't be traced to a fact or source on this page"
+        },
+        "one_next_step": {
+          "value": 2,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern",
+              "studienplatz sichern"
+            ],
+            "marked_primary": null
+          }
+        },
+        "plain_german": {
+          "value": 38.2,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": null,
+          "not_measurable": "one page alone; fact checking across pages and sources is a pipeline step"
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Gesundheitsmanagement Studium | Dein Bachelor an der IU",
+            "meta_description": "Dein Studium zum Gesundheitsmanager macht Dich fit für den wachsenden Gesundheitsmarkt ✅ Studiere 100 % flexibel ➤ Mehr Infos",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      },
+      "status": "not built",
+      "new": null
+    },
+    {
+      "slug": "wirtschaftspsychologie",
+      "name": "Wirtschaftspsychologie",
+      "old_source": "data/sources/src_iu-de_bachelor_wirtschaftspsychologie/snapshot.html",
+      "old": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 11.8,
+            "cost": 10.6,
+            "time_model": 1.3,
+            "recognition": null,
+            "career": 12.6
+          }
+        },
+        "traceability": {
+          "value": null,
+          "not_measurable": "no claim markup: claims can't be traced to a fact or source on this page"
+        },
+        "one_next_step": {
+          "value": 2,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern",
+              "studienplatz sichern"
+            ],
+            "marked_primary": null
+          }
+        },
+        "plain_german": {
+          "value": 38.9,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": null,
+          "not_measurable": "one page alone; fact checking across pages and sources is a pipeline step"
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Bachelor Wirtschaftspsychologie| Dein IU Studium",
+            "meta_description": "Mit Deinem Wirtschaftspsychologie Studium bist Du fit für die Zukunft ✅ Studiere 100% flexibel und selbstbestimmt ➤ Mehr Infos gibt’s hier",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      },
+      "status": "not built",
+      "new": null
+    }
+  ]
+}

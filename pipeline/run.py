@@ -298,6 +298,16 @@ def cmd_create(a) -> int:
     return 0
 
 
+def cmd_compare(args) -> int:
+    """Phase 5: old iu.de page vs new page, offline (no fetch, no model)."""
+    from pipeline import compare
+    results = compare.write_comparison(ROOT)
+    for r in results or []:
+        print(f"{r['slug']}: {r['status']}")
+    print("wrote docs/phase5_comparison.md and data/compare/summary.json")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -342,6 +352,9 @@ def main(argv=None) -> int:
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)
+    cp = sub.add_parser("compare", help="Phase 5: score the old iu.de pages and the new pages "
+                        "the same way (offline)")
+    cp.set_defaults(func=cmd_compare)
     args = parser.parse_args(argv)
     if args.command == "facts" and not (args.all or args.programme):
         parser.error("facts needs --programme <slug> or --all")

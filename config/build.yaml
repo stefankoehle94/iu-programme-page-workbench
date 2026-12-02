@@ -131,3 +131,17 @@ quality_weights:
   coverage: 0.3
   readability: 0.2
   glossary: 0.1
+
+# Phase 5 comparison (pipeline/compare.py): the same terms score the old iu.de page and the new
+# page. A deciding question counts as answered when one of its terms is in the visible text.
+# cta_terms find next-step links on a page without data-cta markup (the old page).
+compare:
+  questions:
+    admission: [Zulassung, Zugangsvoraussetzung, Voraussetzung, Abitur, Fachhochschulreife]
+    cost: ["€", Euro, Kosten, Studiengebühr]
+    time_model: [Monate, Semester, Vollzeit, Teilzeit, Fernstudium, Duales Studium]
+    recognition: [staatlich anerkannt, akkreditiert]
+    career: [Berufsfeld, Berufsfelder, Karriere, Einsatzgebiet, arbeiten als, Jobs]
+  # Not bare "Beratung": iu.de menus have topic links like "Angewandte Psychologie und Beratung".
+  cta_terms: [bewerben, anmelden, einschreiben, Studienberatung, Beratungstermin,
+              Beratung vereinbaren, Infomaterial, Studienplatz sichern, anfordern, buchen]
