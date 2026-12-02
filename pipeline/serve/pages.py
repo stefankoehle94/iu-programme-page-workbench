@@ -95,6 +95,14 @@ def _label(tag) -> str:
 def control_page(snapshot_html: str, url: str, cfg: dict, slug: str) -> str:
     """Today's page as the control: no scripts or forms, nothing loaded from other hosts,
     CTAs from cfg["control_cta_labels"] lead to the thank-you page."""
+    soup = _soup(clean_snapshot(snapshot_html, url, cfg))
+    _inject_soup(soup, cfg=cfg, slug=slug, variant="control")
+    return str(soup)
+
+
+def clean_snapshot(snapshot_html: str, url: str, cfg: dict) -> str:
+    """The saved page cleaned (no scripts, forms or other-host loads), with no banner,
+    tracker or noindex: used by control_page and by the Lighthouse "Before" audit."""
     soup = BeautifulSoup(preview_html(snapshot_html, url, []), "html.parser")
     for base in soup.find_all("base"):
         base.decompose()
@@ -147,9 +155,7 @@ def control_page(snapshot_html: str, url: str, cfg: dict, slug: str) -> str:
             a["data-cta"] = "control"
             a["data-cta-label"] = text
 
-    soup = _soup(str(soup))
-    _inject_soup(soup, cfg=cfg, slug=slug, variant="control")
-    return str(soup)
+    return str(_soup(str(soup)))
 
 
 CSS_URL = re.compile(r"""url\(\s*['"]?([^'")\s]+)|@import\s+['"]([^'"]+)""", re.IGNORECASE)

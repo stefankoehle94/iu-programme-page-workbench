@@ -1,0 +1,221 @@
+{
+ "audited_at": "2026-12-02T18:46:36Z",
+ "label": "snapshot, scripts removed",
+ "measurement": {
+  "fair": "SEO, accessibility, best practices, page weight (KB) and number of requests depend only on the page itself; they compare fairly.",
+  "kind": "lab estimate, local",
+  "real": "In a real setup the page is hosted and these become actual readings: Lighthouse on the live URL plus field data from real visitors (Core Web Vitals, e.g. Chrome UX Report or own real-user monitoring).",
+  "skewed": "Performance score, LCP and TBT are lab estimates on this computer: our page is served locally with everything in one file, and the iu.de copy has its scripts (tracking, chat, consent) removed. Both look faster than they would live."
+ },
+ "results": {
+  "desktop": {
+   "failing": [
+    {
+     "fixable": false,
+     "id": "errors-in-console",
+     "plain": "The browser logged errors (e.g. a missing file) (page template).",
+     "score": 0,
+     "title": "Browser errors were logged to the console"
+    },
+    {
+     "fixable": false,
+     "id": "inspector-issues",
+     "plain": "Issues were logged in the `Issues` panel in Chrome Devtools",
+     "score": 0,
+     "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+    },
+    {
+     "fixable": false,
+     "id": "is-crawlable",
+     "plain": "The page blocks search engines (noindex) (page template).",
+     "score": 0,
+     "title": "Page is blocked from indexing"
+    },
+    {
+     "fixable": false,
+     "id": "label-content-name-mismatch",
+     "plain": "Elements with visible text labels do not have matching accessible names.",
+     "score": 0,
+     "title": "Elements with visible text labels do not have matching accessible names."
+    },
+    {
+     "fixable": false,
+     "id": "list",
+     "plain": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+     "score": 0,
+     "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`)."
+    },
+    {
+     "fixable": false,
+     "id": "render-blocking-insight",
+     "plain": "Render-blocking requests",
+     "score": 0,
+     "title": "Render-blocking requests"
+    },
+    {
+     "fixable": false,
+     "id": "cache-insight",
+     "plain": "Use efficient cache lifetimes",
+     "score": 0.5,
+     "title": "Use efficient cache lifetimes"
+    },
+    {
+     "fixable": false,
+     "id": "document-latency-insight",
+     "plain": "Document request latency",
+     "score": 0.5,
+     "title": "Document request latency"
+    },
+    {
+     "fixable": false,
+     "id": "image-delivery-insight",
+     "plain": "Improve image delivery",
+     "score": 0.5,
+     "title": "Improve image delivery"
+    },
+    {
+     "fixable": false,
+     "id": "largest-contentful-paint",
+     "plain": "Largest Contentful Paint",
+     "score": 0.84,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "fixable": false,
+     "id": "first-contentful-paint",
+     "plain": "First Contentful Paint",
+     "score": 0.88,
+     "title": "First Contentful Paint"
+    }
+   ],
+   "form_factor": "desktop",
+   "lighthouse_version": "13.6.0",
+   "metrics": {
+    "cls": 0,
+    "lcp_ms": 1373.94517,
+    "tbt_ms": 0
+   },
+   "requests": 39,
+   "runtime_error": null,
+   "scores": {
+    "accessibility": 0.96,
+    "best-practices": 0.92,
+    "performance": 0.95,
+    "seo": 0.63
+   },
+   "weight_kb": 1265.5
+  },
+  "mobile": {
+   "failing": [
+    {
+     "fixable": false,
+     "id": "errors-in-console",
+     "plain": "The browser logged errors (e.g. a missing file) (page template).",
+     "score": 0,
+     "title": "Browser errors were logged to the console"
+    },
+    {
+     "fixable": false,
+     "id": "image-delivery-insight",
+     "plain": "Improve image delivery",
+     "score": 0,
+     "title": "Improve image delivery"
+    },
+    {
+     "fixable": false,
+     "id": "inspector-issues",
+     "plain": "Issues were logged in the `Issues` panel in Chrome Devtools",
+     "score": 0,
+     "title": "Issues were logged in the `Issues` panel in Chrome Devtools"
+    },
+    {
+     "fixable": false,
+     "id": "is-crawlable",
+     "plain": "The page blocks search engines (noindex) (page template).",
+     "score": 0,
+     "title": "Page is blocked from indexing"
+    },
+    {
+     "fixable": false,
+     "id": "label-content-name-mismatch",
+     "plain": "Elements with visible text labels do not have matching accessible names.",
+     "score": 0,
+     "title": "Elements with visible text labels do not have matching accessible names."
+    },
+    {
+     "fixable": false,
+     "id": "render-blocking-insight",
+     "plain": "Render-blocking requests",
+     "score": 0,
+     "title": "Render-blocking requests"
+    },
+    {
+     "fixable": false,
+     "id": "first-contentful-paint",
+     "plain": "First Contentful Paint",
+     "score": 0.25,
+     "title": "First Contentful Paint"
+    },
+    {
+     "fixable": false,
+     "id": "largest-contentful-paint",
+     "plain": "Largest Contentful Paint",
+     "score": 0.25,
+     "title": "Largest Contentful Paint"
+    },
+    {
+     "fixable": false,
+     "id": "cache-insight",
+     "plain": "Use efficient cache lifetimes",
+     "score": 0.5,
+     "title": "Use efficient cache lifetimes"
+    },
+    {
+     "fixable": false,
+     "id": "document-latency-insight",
+     "plain": "Document request latency",
+     "score": 0.5,
+     "title": "Document request latency"
+    },
+    {
+     "fixable": false,
+     "id": "interactive",
+     "plain": "Time to Interactive",
+     "score": 0.75,
+     "title": "Time to Interactive"
+    },
+    {
+     "fixable": false,
+     "id": "max-potential-fid",
+     "plain": "Max Potential First Input Delay",
+     "score": 0.8,
+     "title": "Max Potential First Input Delay"
+    },
+    {
+     "fixable": false,
+     "id": "speed-index",
+     "plain": "Speed Index",
+     "score": 0.83,
+     "title": "Speed Index"
+    }
+   ],
+   "form_factor": "mobile",
+   "lighthouse_version": "13.6.0",
+   "metrics": {
+    "cls": 0,
+    "lcp_ms": 5084.9916,
+    "tbt_ms": 37
+   },
+   "requests": 39,
+   "runtime_error": null,
+   "scores": {
+    "accessibility": 1,
+    "best-practices": 0.92,
+    "performance": 0.72,
+    "seo": 0.63
+   },
+   "weight_kb": 1102.6
+  }
+ },
+ "source_id": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium"
+}

@@ -1,0 +1,88 @@
+{
+  "lighthouseVersion": "13.0.1",
+  "configSettings": {
+    "formFactor": "mobile"
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "performance",
+      "score": 1.0
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "accessibility",
+      "score": 1.0
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "best-practices",
+      "score": 1.0
+    },
+    "seo": {
+      "id": "seo",
+      "title": "seo",
+      "score": 0.6
+    }
+  },
+  "audits": {
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 1200
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0.01
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 50
+    },
+    "meta-description": {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "crawlable-anchors": {
+      "id": "crawlable-anchors",
+      "title": "Links are not crawlable",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "image-alt": {
+      "id": "image-alt",
+      "title": "Image elements do not have alt attributes",
+      "score": 0,
+      "scoreDisplayMode": "binary"
+    },
+    "uses-http2": {
+      "id": "uses-http2",
+      "title": "Uses HTTP/2",
+      "score": 0.5,
+      "scoreDisplayMode": "informative"
+    },
+    "robots-txt": {
+      "id": "robots-txt",
+      "title": "robots.txt is valid",
+      "score": null,
+      "scoreDisplayMode": "notApplicable"
+    },
+    "document-title": {
+      "id": "document-title",
+      "title": "Has a title",
+      "score": 1,
+      "scoreDisplayMode": "binary"
+    }
+  },
+  "_planted": "Plants: seo 0.6 under the 0.95 threshold, with failing audits."
+}

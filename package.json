@@ -1,0 +1,8 @@
+{
+  "name": "iu-page-workbench-tools",
+  "private": true,
+  "description": "Node tools for the local checks (Lighthouse). Python is the main project.",
+  "devDependencies": {
+    "lighthouse": "13.6.0"
+  }
+}
