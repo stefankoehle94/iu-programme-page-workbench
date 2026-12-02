@@ -1,0 +1,1074 @@
+{
+  "slug": "psychologie",
+  "tldr": [
+    "Main keyword \"psychologie studieren\" (no volume data): Picked as primary.",
+    "First deciding question: \"Was lernst Du?\".",
+    "Facts: 13 used, 25 usable, 8 gaps.",
+    "Score 79.6 (quality 70.9, SEO 100, target 80): exception.",
+    "Open exception: no pass after 3 rounds; kept round 3 (failed gates: none; not run: none; score 79.6, target 80)"
+  ],
+  "keywords": [
+    {
+      "keyword": "psychologie studieren",
+      "where": "head (title, H1, meta)",
+      "volume": "no volume data",
+      "reason": "Picked as primary: backed by usable fact(s) for study_models; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "primary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studium",
+      "where": "head (title, H1, meta)",
+      "volume": "no volume data",
+      "reason": "Close variant of the primary 'psychologie studieren': same topic (basics), same search intent (commercial), same word stems (psychologi, stud). Backed by usable fact(s) for study_models.",
+      "intent": "commercial",
+      "priority": "primary_variant",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studieren ohne abitur",
+      "where": "section admission",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for admission_ohne_abitur; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studium start",
+      "where": "section time_model",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for study_start; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie fernstudium",
+      "where": "section hero",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for study_models; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studium finanzieren",
+      "where": "section cost",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for funding; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Kann ich Psychologie ohne Abitur studieren?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for admission_ohne_abitur; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie fernstudium kostenlos testen",
+      "where": "section next_step",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for trial_month; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studium ohne nc",
+      "where": "section admission",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for nc; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Was kostet das Studium Psychologie?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for price; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie bachelor",
+      "where": "head (title, H1, meta)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for degree; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie online studieren",
+      "where": "section hero",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for study_models; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "psychologie studium kosten",
+      "where": "section cost",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for price; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Kann ich ohne Abitur Psychologie studieren?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for admission_abitur, admission_ohne_abitur; search intent informational; no search volume data.",
+      "intent": "informational",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Wie laufen die Prüfungen im Studium Psychologie ab?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for exam_format; search intent informational; no search volume data.",
+      "intent": "informational",
+      "priority": "long_tail",
+      "on_page": "found"
+    }
+  ],
+  "sections": [
+    {
+      "section": "hero",
+      "heading": null,
+      "why": "opens the page: what you study, the degree and the study models",
+      "question": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+        "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4"
+      ]
+    },
+    {
+      "section": "fact_box",
+      "heading": "Kurz und knapp",
+      "why": "built by code from verified facts, no model",
+      "question": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4",
+        "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+      ]
+    },
+    {
+      "section": "content",
+      "heading": "Was lernst Du?",
+      "why": "answers deciding question #1 in config order",
+      "question": "Was lernst Du?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_1c33a2",
+        "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8"
+      ]
+    },
+    {
+      "section": "admission",
+      "heading": "Kann ich das studieren?",
+      "why": "answers deciding question #2 in config order",
+      "question": "Kann ich das studieren?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+        "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+      ]
+    },
+    {
+      "section": "cost",
+      "heading": "Was kostet das Studium?",
+      "why": "answers deciding question #3 in config order",
+      "question": "Was kostet das Studium?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_trial_month_Fernstudium_1fa9de"
+      ]
+    },
+    {
+      "section": "time_model",
+      "heading": "Passt das Studium in mein Leben?",
+      "why": "answers deciding question #4 in config order",
+      "question": "Passt das Studium in mein Leben?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
+        "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f"
+      ]
+    },
+    {
+      "section": "recognition",
+      "heading": "Ist der Abschluss anerkannt?",
+      "why": "answers deciding question #5 in config order",
+      "question": "Ist der Abschluss anerkannt?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+      ]
+    },
+    {
+      "section": "career",
+      "heading": "Was kann ich danach machen?",
+      "why": "answers deciding question #6 in config order",
+      "question": "Was kann ich danach machen?",
+      "fact_ids": []
+    },
+    {
+      "section": "faq",
+      "heading": "Häufige Fragen",
+      "why": "questions come from the keyword map (target faq), answered from facts",
+      "question": null,
+      "fact_ids": [
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+        "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd",
+        "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f"
+      ]
+    },
+    {
+      "section": "next_step",
+      "heading": "Dein nächster Schritt",
+      "why": "holds the one primary CTA: Studienbroschüre anfordern",
+      "question": null,
+      "fact_ids": []
+    }
+  ],
+  "facts": [
+    {
+      "field": "nc",
+      "value": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "degree",
+      "value": "Psychologie (B.Sc.)",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "specialisations",
+      "value": "Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "study_models",
+      "value": "Fernstudium",
+      "source": "src_iu-de_bachelor_psychologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "degree",
+      "value": "B.Sc.",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Psychologie (B.Sc.)'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "ects",
+      "value": "180 ECTS-Punkte",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "duration",
+      "value": "36, 48, 72 Monate je nach Zeitmodell",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "trial_month",
+      "value": "1 Monat kostenlos testen",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "specialisations",
+      "value": "Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "price",
+      "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "exam_format",
+      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Kein Numerus Clausus",
+      "source": "src_iu-de_duales-studium_finanzierung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "exam_format",
+      "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+      "source": "src_iu-de_duales-studium_studienmodell",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "abgeschlossene mindestens zweijährige Berufsausbildung*",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_abitur",
+      "value": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
+      "source": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+      "source": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "trial_month",
+      "value": "Einen Monat kostenlos testen",
+      "source": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "study_start",
+      "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+      "source": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
+      "source": "src_iu-de_fernstudium_faq",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "trial_month",
+      "value": "Vier Wochen kostenlos und unverbindlich testen",
+      "source": "src_iu-de_fernstudium_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "study_start",
+      "value": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
+      "source": "src_iu-de_fernstudium_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "learning_method",
+      "value": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
+      "source": "src_iu-de_fernstudium_faq",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "trial_month",
+      "value": "Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten",
+      "source": "src_iu-de_fernstudium_finanzielles_probemonat",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "exam_format",
+      "value": "Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz",
+      "source": "src_iu-de_fernstudium_lerntools-und-pruefungen",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen",
+      "source": "src_iu-de_hochschule_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur als klassische Zugangsberechtigung",
+      "source": "src_iu-de_hochschule_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "nc",
+      "value": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
+      "source": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
+      "source": "src_iu-de_zulassung_studieren-ohne-abitur",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Kein NC",
+      "source": "src_iu-de_zulassung_studieren-ohne-abitur",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_legal_basis",
+      "value": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "source": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_legal_basis",
+      "value": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "source": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "modules_per_semester",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "practice",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "semester_abroad",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "state_recognition",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    },
+    {
+      "field": "accreditation",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    },
+    {
+      "field": "career_fields",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section career)"
+    },
+    {
+      "field": "next_degree",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section career)"
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd",
+      "action": "trim",
+      "reason": "The value says more than the quote: ohne. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4",
+      "action": "trim",
+      "reason": "The value says more than the quote: Bachelor, Science. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+      "action": "trim",
+      "reason": "The value says more than the quote: drei, Jahre, erlernten, fachlich, passend, zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+      "action": "trim",
+      "reason": "The value says more than the quote: Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
+      "action": "trim",
+      "reason": "The value says more than the quote: Comfort, sofort, Wunschtermin. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8",
+      "action": "trim",
+      "reason": "The value says more than the quote: optionalen, Formaten. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
+      "action": "trim",
+      "reason": "The value says more than the quote: Begabtenprüfung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_ebf6de",
+      "action": "trim",
+      "reason": "The value says more than the quote: Inhaber, eines, landesrechtlich, geregelten, Abschlusses, Fachschule, Techniker, Absolventen, einer, Fortbildungsprüfung, Berufsbildungsgesetz, Handwerksordnung, Meister, Fachwirte. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_40aa32",
+      "action": "trim",
+      "reason": "The value says more than the quote: Personen, dualem, Berufsabschluss, BBiG, Landesrecht, geregelten, Ausbildung, mindestens, zwei, Jahren. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:public_funding",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Förderung (no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Anerkennung (independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:career_fields",
+      "action": "gap",
+      "reason": "No accepted fact for Berufsfelder (only IU's own pages say this; it needs an independent official source, and none was found); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:next_degree",
+      "action": "gap",
+      "reason": "No accepted fact for Weiterführender Abschluss (independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:contents",
+      "action": "gap",
+      "reason": "No accepted fact for Inhalte (not found in sources); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:modules_per_semester",
+      "action": "gap",
+      "reason": "No accepted fact for Module je Semester (proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:practice",
+      "action": "gap",
+      "reason": "No accepted fact for Praxis / Praktikum (proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:semester_abroad",
+      "action": "gap",
+      "reason": "No accepted fact for Auslandssemester (not found in sources); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "psychologie duales studium",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie studium bafög",
+      "action": "gap",
+      "reason": "Not used: no usable fact for bafoeg_eligible. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie teilzeit studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie studium neben dem beruf",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie staatlich anerkannt",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Psychologie staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie studium akkreditiert",
+      "action": "gap",
+      "reason": "Not used: no usable fact for accreditation. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie berufsfelder",
+      "action": "gap",
+      "reason": "Not used: no usable fact for career_fields. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kann ich nach dem Studium Psychologie beruflich machen?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for career_fields. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "iu psychologie",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie studium voraussetzungen",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie studium dauer",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Studium Psychologie?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "psychologie prüfungen online",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Psychologie studieren zu können?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Psychologie Studium?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 15 of 15 picked keywords (source: dataforseo). Ranked by search intent and fact backing only. No paid call in this mode; 20 keyword(s) have no saved volume.",
+      "step": "seo"
+    },
+    {
+      "subject": "routine pick decisions",
+      "action": "pick",
+      "reason": "15 routine pick decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "routine accept decisions",
+      "action": "accept",
+      "reason": "12 routine accept decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "routine merge decisions",
+      "action": "merge",
+      "reason": "14 routine merge decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "page psychologie",
+      "action": "exception",
+      "reason": "no pass after 3 rounds; kept round 3 (failed gates: none; not run: none; score 79.6, target 80)",
+      "step": "build"
+    }
+  ],
+  "checks": [
+    {
+      "name": "claims_cited",
+      "status": "pass",
+      "why": "27 sentences, 26 fact sentences"
+    },
+    {
+      "name": "facts_allowed",
+      "status": "pass",
+      "why": "13 cited fact ids"
+    },
+    {
+      "name": "numbers_in_facts",
+      "status": "pass",
+      "why": "27 sentences + title/meta + 5 fact-box values"
+    },
+    {
+      "name": "no_unsupported",
+      "status": "pass",
+      "why": "35 judge verdicts on facts"
+    },
+    {
+      "name": "no_proof_on_page",
+      "status": "pass",
+      "why": "rendered HTML"
+    },
+    {
+      "name": "du",
+      "status": "pass",
+      "why": "visible text, title, meta"
+    },
+    {
+      "name": "one_primary_cta",
+      "status": "pass",
+      "why": "primary CTAs in the HTML"
+    },
+    {
+      "name": "no_pressure",
+      "status": "pass",
+      "why": "visible text, title, meta"
+    },
+    {
+      "name": "glossary",
+      "status": "pass",
+      "why": "2 forbidden terms"
+    },
+    {
+      "name": "no_keyword_stuffing",
+      "status": "pass",
+      "why": "no_keyword_stuffing"
+    },
+    {
+      "name": "keyword_placement",
+      "status": "pass",
+      "why": "keyword_placement"
+    },
+    {
+      "name": "keyword_minimum",
+      "status": "pass",
+      "why": "keyword_minimum"
+    },
+    {
+      "name": "top_facts",
+      "status": "fail",
+      "why": "top fact is a gap: state_recognition"
+    },
+    {
+      "name": "keyword_fit",
+      "status": "pass",
+      "why": "10 must_appear keywords"
+    },
+    {
+      "name": "score:support",
+      "status": "scored",
+      "why": "0.942 × 0.4 = 37.7 points, lost 2.3"
+    },
+    {
+      "name": "score:coverage",
+      "status": "scored",
+      "why": "0.417 × 0.3 = 12.5 points, lost 17.5"
+    },
+    {
+      "name": "score:readability",
+      "status": "scored",
+      "why": "0.535 × 0.2 = 10.7 points, lost 9.3"
+    },
+    {
+      "name": "score:glossary",
+      "status": "scored",
+      "why": "1.0 × 0.1 = 10 points, lost 0"
+    },
+    {
+      "name": "score:total",
+      "status": "scored",
+      "why": "0.7 × quality 70.9 + 0.3 × SEO 100 = 79.6 (target 80)"
+    },
+    {
+      "name": "rationale",
+      "status": "pass",
+      "why": "74 numbers, 5 TL;DR lines"
+    }
+  ],
+  "derived": [
+    {
+      "value": 13,
+      "what": "facts used = distinct fact ids in report trace"
+    },
+    {
+      "value": 8,
+      "what": "gaps = entries in report gaps"
+    },
+    {
+      "value": 1,
+      "what": "index of section content in the question sections of config/build.yaml"
+    },
+    {
+      "value": 2,
+      "what": "index of section admission in the question sections of config/build.yaml"
+    },
+    {
+      "value": 3,
+      "what": "index of section cost in the question sections of config/build.yaml"
+    },
+    {
+      "value": 4,
+      "what": "index of section time_model in the question sections of config/build.yaml"
+    },
+    {
+      "value": 5,
+      "what": "index of section recognition in the question sections of config/build.yaml"
+    },
+    {
+      "value": 6,
+      "what": "index of section career in the question sections of config/build.yaml"
+    },
+    {
+      "value": 15,
+      "what": "count of routine 'pick' decisions in the decision log"
+    },
+    {
+      "value": 12,
+      "what": "count of routine 'accept' decisions in the decision log"
+    },
+    {
+      "value": 14,
+      "what": "count of routine 'merge' decisions in the decision log"
+    },
+    {
+      "value": 37.7,
+      "what": "support points = 100 × 0.942 × 0.4"
+    },
+    {
+      "value": 2.3,
+      "what": "support points lost = 100 × 0.4 − 37.7"
+    },
+    {
+      "value": 12.5,
+      "what": "coverage points = 100 × 0.417 × 0.3"
+    },
+    {
+      "value": 17.5,
+      "what": "coverage points lost = 100 × 0.3 − 12.5"
+    },
+    {
+      "value": 10.7,
+      "what": "readability points = 100 × 0.535 × 0.2"
+    },
+    {
+      "value": 9.3,
+      "what": "readability points lost = 100 × 0.2 − 10.7"
+    },
+    {
+      "value": 10.0,
+      "what": "glossary points = 100 × 1.0 × 0.1"
+    },
+    {
+      "value": 0.0,
+      "what": "glossary points lost = 100 × 0.1 − 10.0"
+    }
+  ]
+}

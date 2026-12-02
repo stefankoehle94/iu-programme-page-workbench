@@ -1,0 +1,56 @@
+[
+  {
+    "field": "degree",
+    "value": "B.Sc.",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS-Punkte",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48, 72 Monate je nach Zeitmodell",
+    "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit oder Berufsbegleitend",
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+    "quote": "Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt",
+    "quote": "Profitiere von einem akkreditierten Abschluss mit exzellenten Karriereperspektiven.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung",
+    "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "model": null
+  }
+]
