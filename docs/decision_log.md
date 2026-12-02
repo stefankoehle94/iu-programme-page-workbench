@@ -14,7 +14,7 @@ The pipeline decides by itself and writes down why. The user only gets exception
 | `slug` | yes | programme, e.g. `soziale-arbeit` |
 | `step` | yes | one of `define research facts seo write variants interact tracking` (the 8 Workbench steps) |
 | `subject` | yes | what was decided: fact id, keyword, page or variant id, experiment id |
-| `action` | yes | the verb, e.g. `accept`, `reject`, `gap`, `trim`, `pick`, `release`, `hold`, `winner`, `exception`, `resolve` |
+| `action` | yes | the verb, e.g. `accept`, `reject`, `gap`, `trim`, `pick`, `release`, `hold`, `winner`, `exception`, `resolve`; A/B (2026-12-02): `keep`, `would_promote`, `promote`, `restore` (who = user, overrules a `promote`) |
 | `reason` | yes | one or two plain sentences that a non-engineer understands. Never empty. |
 | `evidence` | yes | a dict of the data behind the decision (quote found, tier, scores, sample sizes, p-value…) |
 | `who` | yes | `pipeline` (agent or coded rule) or `user` (overrule or exception answer). No personal names. |

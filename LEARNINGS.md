@@ -23,6 +23,7 @@
 - Phase 2c: the real run caught two traps no plan listed: an official page about three universities, and a "für fünf Jahre" accreditation from 2021. Run real sources before trusting a new source type.
 - Refresh loop: tests written before any code failed for the right reason; the product change (off by default) came in before coding and cost only a test update.
 - Source discovery by rule (search / topic / disabled) gave comparable results for all 5 programmes from a clean state in one command; a gap now names the rule that could not find a source.
+- Auto-promote: code review found that a missing `simulated` flag counted as real visitors. A guard that lets something go live must accept only an explicit "yes, real", never a missing value.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
