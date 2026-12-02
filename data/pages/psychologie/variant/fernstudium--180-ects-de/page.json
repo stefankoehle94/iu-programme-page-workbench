@@ -1,0 +1,277 @@
+{
+  "programme": "psychologie",
+  "title": "Psychologie studieren: Kosten, Dauer und Start",
+  "meta_description": "Psychologie studieren: Hier findest Du Infos zu Kosten, Zeitmodellen, Prüfungen und Start.",
+  "h1": "Psychologie (B.Sc.) studieren – Fernstudium",
+  "h1_fact_ids": [
+    "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "B.Sc.",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": null,
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Fernstudium",
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium",
+      "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+    },
+    {
+      "field": "price",
+      "label": "Regulärer Preis pro Monat",
+      "model": "Fernstudium",
+      "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Fernstudium",
+      "value": "180 ECTS",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "Der Abschluss ist ein B.Sc. mit 180 ECTS-Punkten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "cost",
+      "heading": "Welche Kosten hat das Studium Psychologie?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Das Studium Psychologie kostet im Fernstudium regulär ab 249 Euro im Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        },
+        {
+          "id": "s4",
+          "text": "Der reguläre Preis hängt vom gewählten Zeitmodell ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "Im Fernstudium kannst Du 1 Monat kostenlos testen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_1fa9de"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_1fa9de"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "trial_month",
+          "label": "Probemonat",
+          "value": "1 Monat kostenlos testen",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_1fa9de"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+        }
+      ]
+    },
+    {
+      "key": "time_model",
+      "heading": "Passt das Studium Psychologie in mein Leben?",
+      "sentences": [
+        {
+          "id": "s7",
+          "text": "Im Fernstudium dauert das Studium je nach Zeitmodell 36, 48, 72 Monate.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "Prüfungen legst Du online oder am nächsten Prüfungszentrum ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_exam_format_all_317f25"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Der Start ins Studium Psychologie geht im Fernstudium ab heute mit dem Comfort Start.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_study_start_Fernstudium_7f3aa5"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Mit dem Classic Start legst Du im Fernstudium frühestens in 10 Tagen los.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "study_start",
+          "label": "Studienstart",
+          "value": "ab heute (Comfort Start) oder Wunschtermin",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_study_start_Fernstudium_7f3aa5"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+        }
+      ]
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist der Abschluss in Psychologie anerkannt?",
+      "sentences": [
+        {
+          "id": "s11",
+          "text": "Der Abschluss ist ein B.Sc. mit 180 ECTS-Punkten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db",
+            "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+          ]
+        },
+        {
+          "id": "s12",
+          "text": "Das Fernstudium umfasst 6 Semester und 180 ECTS.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "180 ECTS",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+        }
+      ]
+    },
+    {
+      "key": "next_step",
+      "heading": "Dein nächster Schritt",
+      "sentences": [
+        {
+          "id": "s13",
+          "text": "Hol Dir jetzt die Broschüre und lies alles in Ruhe nach.",
+          "type": "framing",
+          "fact_ids": []
+        }
+      ],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienbroschüre anfordern",
+    "href": "#"
+  },
+  "meta": {
+    "page_type": "variant",
+    "shape": "layered",
+    "scope": "fernstudium/180-ects-de",
+    "model": "Fernstudium",
+    "request_id": "psychologie__variant__fernstudium--180-ects-de",
+    "next_step": "brochure"
+  },
+  "links": [
+    {
+      "target": "psychologie__study_model__fernstudium",
+      "label": "Fernstudium",
+      "href": "../../study_model/fernstudium/default.html"
+    },
+    {
+      "target": "psychologie__overview",
+      "label": "Psychologie",
+      "href": "../../default.html"
+    }
+  ],
+  "study_models": [
+    {
+      "model": "Fernstudium",
+      "family": "Fernstudium",
+      "duration": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "price": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "ects": "180 ECTS",
+      "fact_ids": {
+        "duration": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+        "price": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+        "ects": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+      },
+      "gaps": [],
+      "price_label": "Regulärer Preis pro Monat"
+    }
+  ],
+  "eyebrow": {
+    "text": "Fernstudium",
+    "fact_ids": [
+      "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    ]
+  }
+}

@@ -216,4 +216,43 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
     if layers is None:
         out.append({"request_id": None, "page_type": None, "scope": None, "code": None,
                     "summary": NO_TREE})
+    write_tree_index(slug, root=root)
     return out
+
+
+def write_tree_index(slug: str, *, root: Path = ROOT) -> dict:
+    """data/pages/<slug>/tree.json: every page of the programme's tree in order, for the
+    Workbench (request_id, page_type, scope, model, label, path, status, score, built).
+    Read from the reports on disk; a page without a report is "not built", never a score."""
+    from pipeline.build.request import load_layers, output_dir, request_id, requests_for
+    programmes = _yaml(root / "config/programmes.yaml")["programmes"]
+    name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
+    layers = load_layers(slug, root)
+    labels = {"/".join(x for x in str(e.get("scope") or "").split("/") if x): e.get("label")
+              for e in layers or []}
+    pages = []
+    for req in requests_for(slug, layers, _page_types(root)):
+        overview = req["page_type"] == "overview" and req.get("shape", "layered") == "layered"
+        folder = root / "data" / "pages" / slug if overview else output_dir(req, root)
+        rep_path, html = folder / "report.json", folder / "default.html"
+        rep = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.is_file() else None
+        built = rep is not None and html.is_file()
+        score = None
+        if built and rep.get("rounds"):
+            n = rep.get("passed_round") or rep.get("kept_round") or len(rep["rounds"])
+            score = rep["rounds"][n - 1]["score"]["total"]
+        scope = req["scope"]
+        label = labels.get(scope) or (name if overview else (req.get("model") or scope))
+        pages.append({"request_id": request_id(req), "page_type": req["page_type"],
+                      "scope": scope, "model": req.get("model"), "label": label,
+                      "path": str(html.relative_to(root)), "built": built,
+                      "status": rep.get("status") if built else "not built", "score": score})
+    index = {"programme": slug, "pages": pages,
+             "layer_pages": NO_TREE.replace("layer pages not run", "not run") if layers is None
+             else "built from " + ("the layers file" if (root / f"data/sources/layers_{slug}.json")
+                                   .is_file() else "the brief's pages")}
+    out = root / "data" / "pages" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "tree.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n",
+                                   encoding="utf-8")
+    return index

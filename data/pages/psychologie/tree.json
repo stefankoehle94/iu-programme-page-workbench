@@ -1,0 +1,116 @@
+{
+  "programme": "psychologie",
+  "pages": [
+    {
+      "request_id": "psychologie__overview",
+      "page_type": "overview",
+      "scope": "",
+      "model": null,
+      "label": "Bachelor Psychologie",
+      "path": "data/pages/psychologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 83.1
+    },
+    {
+      "request_id": "psychologie__study_model__fernstudium",
+      "page_type": "study_model",
+      "scope": "fernstudium",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie",
+      "path": "data/pages/psychologie/study_model/fernstudium/default.html",
+      "built": true,
+      "status": "exception",
+      "score": 84.9
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--180-ects-de",
+      "page_type": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie",
+      "path": "data/pages/psychologie/variant/fernstudium--180-ects-de/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 82.0
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-kinder-und-jugendpsychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-kinder-und-jugendpsychologie",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Kinder- und Jugendlichenpsychologie",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-kinder-und-jugendpsychologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 88.1
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Kriminal-, Forensische und Verkehrspsychologie",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 86.6
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-personalentwicklung-und-ki",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-personalentwicklung-und-ki",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Personalentwicklung und KI",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-personalentwicklung-und-ki/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 82.9
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-positive-psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-positive-psychologie",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Positive Psychologie",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-positive-psychologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 81.3
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Sportpsychologie und Psychische Gesundheit",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 84.4
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-stoerungslehre-und-psychopathologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-stoerungslehre-und-psychopathologie",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Störungslehre und Psychopathologie",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-stoerungslehre-und-psychopathologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 81.0
+    },
+    {
+      "request_id": "psychologie__variant__fernstudium--psychologie-wirtschaftspsychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-wirtschaftspsychologie",
+      "model": "Fernstudium",
+      "label": "Fernstudium Bachelor Psychologie - Wirtschaftspsychologie",
+      "path": "data/pages/psychologie/variant/fernstudium--psychologie-wirtschaftspsychologie/default.html",
+      "built": true,
+      "status": "auto_released",
+      "score": 84.6
+    }
+  ],
+  "layer_pages": "built from the layers file"
+}

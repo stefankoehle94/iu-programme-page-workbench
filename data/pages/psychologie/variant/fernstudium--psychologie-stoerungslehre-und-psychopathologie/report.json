@@ -1,0 +1,2148 @@
+{
+  "programme": "psychologie",
+  "models": {
+    "writer": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5",
+    "reviser": "claude-sonnet-5-5"
+  },
+  "gaps": [
+    {
+      "field": "funding",
+      "section": "cost",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "state_recognition",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "accreditation",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    }
+  ],
+  "usable_facts": 45,
+  "rounds": [
+    {
+      "round": 1,
+      "agent": "writer",
+      "readability": {
+        "prose_score": 68.7,
+        "page_score": 52.2,
+        "prose_words": 115,
+        "copied_words": 60
+      },
+      "dropped_values": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+          "where": "cost",
+          "value": "1 Monat kostenlos testen",
+          "verdict": "partly",
+          "reason": "Drops the condition in 'dann' and the point that fees are due only if you continue. Add the condition or the full quote."
+        }
+      ],
+      "faq_dropped": [],
+      "warnings": [],
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "page sentences + judge verdicts",
+          "checked": "13 sentences, 12 fact sentences"
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "data/facts/<slug>.json + config/sources.yaml",
+          "checked": "10 cited fact ids"
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "fact quotes",
+          "checked": "13 sentences + title/meta + 6 fact-box values"
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "judge answer",
+          "checked": "22 judge verdicts on facts"
+        },
+        {
+          "name": "no_proof_on_page",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "rendered HTML",
+          "checked": "rendered HTML"
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml formal_address",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml cta",
+          "checked": "primary CTAs in the HTML"
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml phrase lists",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "docs/glossary.yaml",
+          "checked": "2 forbidden terms"
+        },
+        {
+          "name": "no_keyword_stuffing",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_keyword_stuffing"
+        },
+        {
+          "name": "keyword_placement",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_placement"
+        },
+        {
+          "name": "page_design",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "page_design"
+        },
+        {
+          "name": "headings",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "headings"
+        },
+        {
+          "name": "external_framing",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no sentence cites an outside-world fact of a listed field"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "external_framing"
+        },
+        {
+          "name": "price_label",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "price_label"
+        },
+        {
+          "name": "keyword_minimum",
+          "kind": "gate",
+          "passed": true,
+          "score": 83.3,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_minimum"
+        },
+        {
+          "name": "links",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "links"
+        },
+        {
+          "name": "top_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/settings.yaml top_facts",
+          "checked": "5 top facts against 58 facts"
+        },
+        {
+          "name": "keyword_fit",
+          "kind": "score",
+          "passed": false,
+          "score": 83.3,
+          "issues": [
+            "keyword 'Was kostet das Studium Psychologie?' missing at faq questions"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "fail",
+          "input": "data/keywords/<slug>.json",
+          "checked": "10 must_appear keywords"
+        }
+      ],
+      "failed": [],
+      "not_run": [
+        "external_framing"
+      ],
+      "score": {
+        "quality": 65.4,
+        "seo": 97.2,
+        "not_run": [],
+        "keyword_fit": 83.3,
+        "total": 74.9,
+        "parts": {
+          "support": 0.792,
+          "coverage": 0.333,
+          "readability": 0.687,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "Title only lists topics and makes no checkable claim."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "Lists the page's topics; 'einfach erklärt' describes the page, not the programme."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "Quote 'B.Sc., 180 ECTS-Punkte' covers both the degree and the ECTS."
+          },
+          {
+            "id": "s3",
+            "verdict": "partly",
+            "reason": "Amount and scope match the quote, but this sentence carries no price_kind: 'regular' evidence for 'Regulär'. Attach the price-gate evidence to this sentence."
+          },
+          {
+            "id": "s4",
+            "verdict": "partly",
+            "reason": "The quote backs the link between price and time model, but 'Regulär' here is a label with no evidence on this sentence and reads oddly. Drop 'Regulär' or attach the price-gate evidence."
+          },
+          {
+            "id": "s5",
+            "verdict": "partly",
+            "reason": "The quote says 'Du kannst uns dann … testen'. That 'dann' points to a condition the sentence leaves out, and the quote comes from a specialisation page. State the condition, e.g. after enrolment."
+          },
+          {
+            "id": "s6",
+            "verdict": "partly",
+            "reason": "The quote says 'Gebühren dafür', meaning fees for the trial month only. Without 'dafür' the sentence sounds like a general no-fees promise. Add 'für den Probemonat'."
+          },
+          {
+            "id": "s7",
+            "verdict": "supported",
+            "reason": "Matches the quote: 36, 48 or 72 months depending on the time model, in the Fernstudium."
+          },
+          {
+            "id": "s8",
+            "verdict": "supported",
+            "reason": "Matches the quote: exams online or at the nearest exam centre."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "The quote says to choose Classic Start if you want to start later."
+          },
+          {
+            "id": "s10",
+            "verdict": "partly",
+            "reason": "The quote is a general Fernstudium enrolment rule and doesn't name Psychologie, and the 10 days apply to Classic Start only. Say 'Beim Classic Start im Fernstudium …' instead of tying it to Psychologie."
+          },
+          {
+            "id": "s11",
+            "verdict": "supported",
+            "reason": "The quote names B.Sc."
+          },
+          {
+            "id": "s12",
+            "verdict": "supported",
+            "reason": "The quote names 180 ECTS-Punkte for the Fernstudium."
+          },
+          {
+            "id": "s13",
+            "verdict": "framing_ok",
+            "reason": "An invitation with no checkable claim."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_degree_all_7cc5db",
+            "verdict": "supported",
+            "reason": "The quote names B.Sc., and the fact applies to all study models."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+            "verdict": "supported",
+            "reason": "The quote says the programme is offered as a Fernstudium."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+            "verdict": "supported",
+            "reason": "The page title 'IU Fernstudium | Bachelor Psychologie' shows the Fernstudium is offered."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Repeats the quote word for word."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Labelled 'Regulärer Preis', with evidence price_kind: 'regular', and the amount matches the quote."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "The quote names 180 ECTS-Punkte."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Regular label plus evidence price_kind: 'regular', and the amount matches the quote."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Repeats the quote word for word."
+          },
+          {
+            "id": "table:f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+            "verdict": "supported",
+            "reason": "Repeats the quote word for word, scoped to the Fernstudium."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "The quote names 180 ECTS-Punkte."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "Gives the regular starting price (ab 249 €/month, depends on the time model) and the trial month. Missing: the price for each time model and the total cost."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "Gives durations (36/48/72 months), online exams and the start option. Missing: names for the time models (full-time/part-time) and the weekly workload."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "Only restates B.Sc. and 180 ECTS. Nothing on state recognition, accreditation, or what the degree qualifies for (e.g. a Master's or psychotherapy)."
+          }
+        ]
+      },
+      "refinement": {
+        "score": 100.0,
+        "sections": {
+          "cost": {
+            "score": 100,
+            "failed": []
+          },
+          "time_model": {
+            "score": 100,
+            "failed": []
+          },
+          "recognition": {
+            "score": 100,
+            "failed": []
+          },
+          "next_step": {
+            "score": 100,
+            "failed": []
+          }
+        }
+      },
+      "diagnosis": [
+        {
+          "kind": "score",
+          "name": "support",
+          "cause": "s3: partly (Amount and scope match the quote, but this sentence carries no price_kind: 'regular' evidence for 'Regulär'. Attach the price-gate evidence to this sentence.); s4: partly (The quote backs the link between price and time model, but 'Regulär' here is a label with no evidence on this sentence and reads oddly. Drop 'Regulär' or attach the price-gate evidence.); s5: partly (The quote says 'Du kannst uns dann … testen'. That 'dann' points to a condition the sentence leaves out, and the quote comes from a specialisation page. State the condition, e.g. after enrolment.); s6: partly (The quote says 'Gebühren dafür', meaning fees for the trial month only. Without 'dafür' the sentence sounds like a general no-fees promise. Add 'für den Probemonat'.); s10: partly (The quote is a general Fernstudium enrolment rule and doesn't name Psychologie, and the 10 days apply to Classic Start only. Say 'Beim Classic Start im Fernstudium …' instead of tying it to Psychologie.)",
+          "where": [
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s10"
+          ],
+          "instruction": "Cut each named sentence down to what its cited quote says, or delete it. Never add a fact, a condition or a hedge.",
+          "rules": []
+        },
+        {
+          "kind": "score",
+          "name": "coverage",
+          "cause": "cost: partly (Gives the regular starting price (ab 249 €/month, depends on the time model) and the trial month. Missing: the price for each time model and the total cost.); time_model: partly (Gives durations (36/48/72 months), online exams and the start option. Missing: names for the time models (full-time/part-time) and the weekly workload.); recognition: no (Only restates B.Sc. and 180 ECTS. Nothing on state recognition, accreditation, or what the degree qualifies for (e.g. a Master's or psychotherapy).)",
+          "where": [
+            "cost",
+            "time_model",
+            "recognition"
+          ],
+          "instruction": "Make the first sentence of each named section answer its heading's question directly, with a cited fact. Never add a fact.",
+          "rules": [
+            "Direct answer first: the first sentence under a question heading answers it with a fact"
+          ]
+        },
+        {
+          "kind": "score",
+          "name": "keyword_fit",
+          "cause": "keyword 'Was kostet das Studium Psychologie?' missing at faq questions",
+          "where": [],
+          "instruction": "Work each missing keyword into its target in natural German, only in a sentence a cited quote backs. Never add a claim for a keyword.",
+          "rules": [
+            "Primary keyword in `<title>`. The H1 holds the primary or, if there is one, its first close variant (`priority: primary_variant`, target h1), never both. A second variant goes into one heading. Each `must_appear` keyword appears in its target (title, h1, meta, heading, section, faq, cta)",
+            "Long-tail keywords only where they help a visitor decide (cost, without Abitur, part-time, recognition, start) and a fact answers them. Google says there is no need to chase long-tail variants for AI; we use them for conversion, inside existing sections and the FAQ"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "agent": "reviser",
+      "readability": {
+        "prose_score": 71.0,
+        "page_score": 52.2,
+        "prose_words": 108,
+        "copied_words": 64
+      },
+      "dropped_values": [],
+      "faq_dropped": [],
+      "warnings": [],
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "page sentences + judge verdicts",
+          "checked": "12 sentences, 11 fact sentences"
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "data/facts/<slug>.json + config/sources.yaml",
+          "checked": "10 cited fact ids"
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "fact quotes",
+          "checked": "12 sentences + title/meta + 6 fact-box values"
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "judge answer",
+          "checked": "22 judge verdicts on facts"
+        },
+        {
+          "name": "no_proof_on_page",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "rendered HTML",
+          "checked": "rendered HTML"
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml formal_address",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml cta",
+          "checked": "primary CTAs in the HTML"
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml phrase lists",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "docs/glossary.yaml",
+          "checked": "2 forbidden terms"
+        },
+        {
+          "name": "no_keyword_stuffing",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_keyword_stuffing"
+        },
+        {
+          "name": "keyword_placement",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_placement"
+        },
+        {
+          "name": "page_design",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "page_design"
+        },
+        {
+          "name": "headings",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "headings"
+        },
+        {
+          "name": "external_framing",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no sentence cites an outside-world fact of a listed field"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "external_framing"
+        },
+        {
+          "name": "price_label",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "s3: price sentence without 'regulär': 'Das Psychologie Studium im Fernstudium kostet ab 249 Euro im Monat.'"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "fail",
+          "input": "-",
+          "checked": "price_label"
+        },
+        {
+          "name": "keyword_minimum",
+          "kind": "gate",
+          "passed": true,
+          "score": 83.3,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_minimum"
+        },
+        {
+          "name": "links",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "links"
+        },
+        {
+          "name": "top_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/settings.yaml top_facts",
+          "checked": "5 top facts against 58 facts"
+        },
+        {
+          "name": "keyword_fit",
+          "kind": "score",
+          "passed": false,
+          "score": 83.3,
+          "issues": [
+            "keyword 'Was kostet das Studium Psychologie?' missing at faq questions"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "fail",
+          "input": "data/keywords/<slug>.json",
+          "checked": "10 must_appear keywords"
+        }
+      ],
+      "failed": [
+        "price_label"
+      ],
+      "not_run": [
+        "external_framing"
+      ],
+      "score": {
+        "quality": 72.4,
+        "seo": 97.2,
+        "not_run": [],
+        "keyword_fit": 83.3,
+        "total": 79.8,
+        "parts": {
+          "support": 0.955,
+          "coverage": 0.333,
+          "readability": 0.71,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "Title only names topics; it makes no claim anyone could check."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "Lists the page's topics; 'einfach erklärt' describes the page, not the programme."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "B.Sc. and 180 ECTS are both in the quote."
+          },
+          {
+            "id": "s3",
+            "verdict": "partly",
+            "reason": "The amount matches the regular-price evidence, but the sentence doesn't say it is the regular price. Add 'regulär' (e.g. 'kostet regulär ab 249 Euro im Monat')."
+          },
+          {
+            "id": "s4",
+            "verdict": "supported",
+            "reason": "The quote says 'abhängig vom gewählten Zeitmodell'."
+          },
+          {
+            "id": "s5",
+            "verdict": "supported",
+            "reason": "The quote says 'Gebühren dafür zahlst Du nur, wenn Du weitermachst', where 'dafür' means the trial month."
+          },
+          {
+            "id": "s6",
+            "verdict": "supported",
+            "reason": "Matches the duration quote for Fernstudium."
+          },
+          {
+            "id": "s7",
+            "verdict": "supported",
+            "reason": "Matches the exam-format quote."
+          },
+          {
+            "id": "s8",
+            "verdict": "supported",
+            "reason": "A shortened version of the quote that adds nothing; the Fernstudium scope fits because Fernstudium is the only study model."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "Both 'frühestens in 10 Tagen' and 'Classic Start' are in the quote, which is scoped to Fernstudium."
+          },
+          {
+            "id": "s10",
+            "verdict": "supported",
+            "reason": "B.Sc. is in the quote."
+          },
+          {
+            "id": "s11",
+            "verdict": "supported",
+            "reason": "180 ECTS is in the quote, which is scoped to Fernstudium."
+          },
+          {
+            "id": "s12",
+            "verdict": "framing_ok",
+            "reason": "An invitation to get the brochure; it makes no checkable claim about the programme."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_degree_all_7cc5db",
+            "verdict": "supported",
+            "reason": "B.Sc. is in the quote, and the fact applies to all study models."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+            "verdict": "supported",
+            "reason": "The quote names Fernstudium as the study model."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+            "verdict": "supported",
+            "reason": "The page title 'IU Fernstudium | Bachelor Psychologie' confirms Fernstudium. This row repeats the previous one, so consider dropping it."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Shows the quote word for word, scoped to Fernstudium."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Labelled 'Regulärer Preis', and the evidence has price_kind 'regular'."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "180 ECTS is in the quote."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Labelled 'Regulärer Preis', and the evidence has price_kind 'regular'."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+            "verdict": "supported",
+            "reason": "'1 Monat kostenlos testen' is in the quote."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Shows the quote word for word."
+          },
+          {
+            "id": "table:f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+            "verdict": "supported",
+            "reason": "Shows the quote word for word, scoped to Fernstudium."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "180 ECTS is in the quote."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "Gives the starting price ('ab 249 €/Monat') and the free trial month, but no price per time model and no total cost. The body sentence also doesn't say the price is the regular one."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "Gives the durations (36/48/72 months), the exam format and the Classic Start, but doesn't explain what the time models mean in practice (full-time or part-time, weekly workload)."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "Only repeats B.Sc. and 180 ECTS. It says nothing about state recognition, accreditation or what the degree qualifies you for, so it doesn't answer whether the degree is recognised."
+          }
+        ]
+      },
+      "refinement": {
+        "score": 100.0,
+        "sections": {
+          "cost": {
+            "score": 100,
+            "failed": []
+          },
+          "time_model": {
+            "score": 100,
+            "failed": []
+          },
+          "recognition": {
+            "score": 100,
+            "failed": []
+          },
+          "next_step": {
+            "score": 100,
+            "failed": []
+          }
+        }
+      },
+      "diagnosis": [
+        {
+          "kind": "gate",
+          "name": "price_label",
+          "cause": "s3: price sentence without 'regulär': 'Das Psychologie Studium im Fernstudium kostet ab 249 Euro im Monat.'",
+          "where": [
+            "s3"
+          ],
+          "instruction": "Fix what the check names, in the named sentences or sections. Never add a fact, a number or a claim to pass it.",
+          "rules": []
+        },
+        {
+          "kind": "score",
+          "name": "support",
+          "cause": "s3: partly (The amount matches the regular-price evidence, but the sentence doesn't say it is the regular price. Add 'regulär' (e.g. 'kostet regulär ab 249 Euro im Monat').)",
+          "where": [
+            "s3"
+          ],
+          "instruction": "Cut each named sentence down to what its cited quote says, or delete it. Never add a fact, a condition or a hedge.",
+          "rules": []
+        },
+        {
+          "kind": "score",
+          "name": "coverage",
+          "cause": "cost: partly (Gives the starting price ('ab 249 €/Monat') and the free trial month, but no price per time model and no total cost. The body sentence also doesn't say the price is the regular one.); time_model: partly (Gives the durations (36/48/72 months), the exam format and the Classic Start, but doesn't explain what the time models mean in practice (full-time or part-time, weekly workload).); recognition: no (Only repeats B.Sc. and 180 ECTS. It says nothing about state recognition, accreditation or what the degree qualifies you for, so it doesn't answer whether the degree is recognised.)",
+          "where": [
+            "cost",
+            "time_model",
+            "recognition"
+          ],
+          "instruction": "Make the first sentence of each named section answer its heading's question directly, with a cited fact. Never add a fact.",
+          "rules": [
+            "Direct answer first: the first sentence under a question heading answers it with a fact"
+          ]
+        },
+        {
+          "kind": "score",
+          "name": "keyword_fit",
+          "cause": "keyword 'Was kostet das Studium Psychologie?' missing at faq questions",
+          "where": [],
+          "instruction": "Work each missing keyword into its target in natural German, only in a sentence a cited quote backs. Never add a claim for a keyword.",
+          "rules": [
+            "Primary keyword in `<title>`. The H1 holds the primary or, if there is one, its first close variant (`priority: primary_variant`, target h1), never both. A second variant goes into one heading. Each `must_appear` keyword appears in its target (title, h1, meta, heading, section, faq, cta)",
+            "Long-tail keywords only where they help a visitor decide (cost, without Abitur, part-time, recognition, start) and a fact answers them. Google says there is no need to chase long-tail variants for AI; we use them for conversion, inside existing sections and the FAQ"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "agent": "reviser",
+      "readability": {
+        "prose_score": 70.3,
+        "page_score": 52.0,
+        "prose_words": 109,
+        "copied_words": 64
+      },
+      "dropped_values": [],
+      "faq_dropped": [],
+      "warnings": [],
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "page sentences + judge verdicts",
+          "checked": "12 sentences, 11 fact sentences"
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "data/facts/<slug>.json + config/sources.yaml",
+          "checked": "10 cited fact ids"
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "fact quotes",
+          "checked": "12 sentences + title/meta + 6 fact-box values"
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "judge answer",
+          "checked": "22 judge verdicts on facts"
+        },
+        {
+          "name": "no_proof_on_page",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "rendered HTML",
+          "checked": "rendered HTML"
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml formal_address",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml cta",
+          "checked": "primary CTAs in the HTML"
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml phrase lists",
+          "checked": "visible text, title, meta"
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "docs/glossary.yaml",
+          "checked": "2 forbidden terms"
+        },
+        {
+          "name": "no_keyword_stuffing",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_keyword_stuffing"
+        },
+        {
+          "name": "keyword_placement",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_placement"
+        },
+        {
+          "name": "page_design",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "page_design"
+        },
+        {
+          "name": "headings",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "headings"
+        },
+        {
+          "name": "external_framing",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no sentence cites an outside-world fact of a listed field"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "external_framing"
+        },
+        {
+          "name": "price_label",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "price_label"
+        },
+        {
+          "name": "keyword_minimum",
+          "kind": "gate",
+          "passed": true,
+          "score": 83.3,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_minimum"
+        },
+        {
+          "name": "links",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "links"
+        },
+        {
+          "name": "top_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/settings.yaml top_facts",
+          "checked": "5 top facts against 58 facts"
+        },
+        {
+          "name": "keyword_fit",
+          "kind": "score",
+          "passed": false,
+          "score": 83.3,
+          "issues": [
+            "keyword 'Was kostet das Studium Psychologie?' missing at faq questions"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "fail",
+          "input": "data/keywords/<slug>.json",
+          "checked": "10 must_appear keywords"
+        }
+      ],
+      "failed": [],
+      "not_run": [
+        "external_framing"
+      ],
+      "score": {
+        "quality": 74.1,
+        "seo": 97.2,
+        "not_run": [],
+        "keyword_fit": 83.3,
+        "total": 81.0,
+        "parts": {
+          "support": 1.0,
+          "coverage": 0.333,
+          "readability": 0.703,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "Topic title only; no checkable claim."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "Lists the page's topics; 'einfach erklärt' describes the page, not the programme."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "Verbatim from the quote."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "Quote gives 'B.Sc., 180 ECTS-Punkte'."
+          },
+          {
+            "id": "s3",
+            "verdict": "supported",
+            "reason": "Quote gives 'Ab 249 Euro im Monat'; the same fact's price-gate evidence says price_kind regular, so 'regulär' holds. Better to attach that evidence to this sentence."
+          },
+          {
+            "id": "s4",
+            "verdict": "supported",
+            "reason": "Quote: 'abhängig vom gewählten Zeitmodell'."
+          },
+          {
+            "id": "s5",
+            "verdict": "supported",
+            "reason": "Quote: 'Gebühren dafür zahlst Du nur, wenn Du weitermachst' about the 1-month trial."
+          },
+          {
+            "id": "s6",
+            "verdict": "supported",
+            "reason": "Verbatim durations for Fernstudium."
+          },
+          {
+            "id": "s7",
+            "verdict": "supported",
+            "reason": "Quote: 'Prüfungen online oder am nächsten Prüfungszentrum'."
+          },
+          {
+            "id": "s8",
+            "verdict": "supported",
+            "reason": "Paraphrase of the quote's Classic Start advice; adds nothing."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "Quote: 'frühestens in 10 Tagen' for the Classic Start, Fernstudium."
+          },
+          {
+            "id": "s10",
+            "verdict": "supported",
+            "reason": "Quote names B.Sc."
+          },
+          {
+            "id": "s11",
+            "verdict": "supported",
+            "reason": "Quote gives 180 ECTS for Fernstudium."
+          },
+          {
+            "id": "s12",
+            "verdict": "framing_ok",
+            "reason": "Invitation to get the brochure; no programme claim."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_degree_all_7cc5db",
+            "verdict": "supported",
+            "reason": "Quote gives B.Sc.; fact is unscoped (model null)."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+            "verdict": "supported",
+            "reason": "Quote says the programme is offered as Fernstudium."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+            "verdict": "supported",
+            "reason": "Quote 'IU Fernstudium | Bachelor Psychologie' names the Fernstudium model."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Verbatim quote."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Labelled 'Regulärer Preis' and evidence says price_kind regular; amount matches the quote."
+          },
+          {
+            "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "Quote gives 180 ECTS."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+            "verdict": "supported",
+            "reason": "Regular label plus price_kind regular evidence; amount verbatim."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+            "verdict": "supported",
+            "reason": "Quote: '1 Monat kostenlos testen'."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+            "verdict": "supported",
+            "reason": "Verbatim quote."
+          },
+          {
+            "id": "table:f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+            "verdict": "supported",
+            "reason": "Verbatim quote."
+          },
+          {
+            "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+            "verdict": "supported",
+            "reason": "Quote gives 180 ECTS."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "Gives the starting price and the free trial month, but not the price for each time model or a total cost."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "Gives durations, exam format and start option, but doesn't name the time models (full-time/part-time) or weekly workload."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "Only repeats B.Sc. and 180 ECTS; says nothing about state recognition or accreditation. Add a cited IU fact on recognition."
+          }
+        ]
+      },
+      "refinement": {
+        "score": 100.0,
+        "sections": {
+          "cost": {
+            "score": 100,
+            "failed": []
+          },
+          "time_model": {
+            "score": 100,
+            "failed": []
+          },
+          "recognition": {
+            "score": 100,
+            "failed": []
+          },
+          "next_step": {
+            "score": 100,
+            "failed": []
+          }
+        }
+      },
+      "diagnosis": [
+        {
+          "kind": "score",
+          "name": "coverage",
+          "cause": "cost: partly (Gives the starting price and the free trial month, but not the price for each time model or a total cost.); time_model: partly (Gives durations, exam format and start option, but doesn't name the time models (full-time/part-time) or weekly workload.); recognition: no (Only repeats B.Sc. and 180 ECTS; says nothing about state recognition or accreditation. Add a cited IU fact on recognition.)",
+          "where": [
+            "cost",
+            "time_model",
+            "recognition"
+          ],
+          "instruction": "Make the first sentence of each named section answer its heading's question directly, with a cited fact. Never add a fact.",
+          "rules": [
+            "Direct answer first: the first sentence under a question heading answers it with a fact"
+          ]
+        },
+        {
+          "kind": "score",
+          "name": "keyword_fit",
+          "cause": "keyword 'Was kostet das Studium Psychologie?' missing at faq questions",
+          "where": [],
+          "instruction": "Work each missing keyword into its target in natural German, only in a sentence a cited quote backs. Never add a claim for a keyword.",
+          "rules": [
+            "Primary keyword in `<title>`. The H1 holds the primary or, if there is one, its first close variant (`priority: primary_variant`, target h1), never both. A second variant goes into one heading. Each `must_appear` keyword appears in its target (title, h1, meta, heading, section, faq, cta)",
+            "Long-tail keywords only where they help a visitor decide (cost, without Abitur, part-time, recognition, start) and a fact answers them. Google says there is no need to chase long-tail variants for AI; we use them for conversion, inside existing sections and the FAQ"
+          ]
+        }
+      ]
+    }
+  ],
+  "price_unlabelled": [],
+  "accepted_gaps": [
+    {
+      "field": "state_recognition",
+      "who": "user",
+      "when": "2026-12-02T16:11:58Z",
+      "reason": "gap accepted by the user",
+      "decision_id": "d_a61858fd82b6"
+    }
+  ],
+  "headings": [
+    {
+      "section": "cost",
+      "heading": "Welche Kosten hat das Studium Psychologie?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "time_model",
+      "heading": "Passt das Studium Psychologie in mein Leben?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "recognition",
+      "heading": "Ist der Abschluss in Psychologie anerkannt?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    }
+  ],
+  "keywords_skipped": [
+    {
+      "keyword": "psychologie studieren ohne abitur",
+      "target": "section",
+      "section": "admission",
+      "reason": "no fact: section 'admission' has no usable fact"
+    },
+    {
+      "keyword": "psychologie berufsfelder",
+      "target": "section",
+      "section": "career",
+      "reason": "no fact: section 'career' has no usable fact"
+    },
+    {
+      "keyword": "Kann ich Psychologie ohne Abitur studieren?",
+      "target": "faq",
+      "section": "admission",
+      "reason": "no fact: section 'admission' has no usable fact"
+    },
+    {
+      "keyword": "Kann ich ohne Abitur Psychologie studieren?",
+      "target": "faq",
+      "section": "admission",
+      "reason": "no fact: section 'admission' has no usable fact"
+    }
+  ],
+  "faq_dropped": [],
+  "passed_round": 3,
+  "trace": [
+    {
+      "id": "title",
+      "where": "head",
+      "type": "framing",
+      "text": "Psychologie studieren: Kosten, Dauer und Start",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "Topic title only; no checkable claim."
+      }
+    },
+    {
+      "id": "meta_description",
+      "where": "head",
+      "type": "framing",
+      "text": "Psychologie studieren im Überblick: Kosten, Zeitmodelle, Prüfungen und Abschluss. Das Psychologie Studium einfach erklärt.",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "Lists the page's topics; 'einfach erklärt' describes the page, not the programme."
+      }
+    },
+    {
+      "id": "h1",
+      "where": "h1",
+      "type": "fact",
+      "text": "Psychologie (B.Sc.) studieren – Fernstudium",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db",
+          "field": "degree",
+          "model": null,
+          "value": "B.Sc.",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": null
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_degree_all_7cc5db",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "B.Sc.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_degree_all_7cc5db",
+          "field": "degree",
+          "model": null,
+          "value": "B.Sc.",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/",
+          "fetched_at": "2026-12-02T14:22:15Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives B.Sc.; fact is unscoped (model null)."
+      }
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Fernstudium",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+          "field": "study_models",
+          "model": null,
+          "value": "Fernstudium",
+          "quote": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie",
+          "source_url": "https://www.iu.de/bachelor/psychologie/",
+          "fetched_at": "2026-12-02T14:22:04Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote says the programme is offered as Fernstudium."
+      }
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Fernstudium",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+          "field": "study_models",
+          "model": "Fernstudium",
+          "value": "Fernstudium",
+          "quote": "IU Fernstudium | Bachelor Psychologie",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote 'IU Fernstudium | Bachelor Psychologie' names the Fernstudium model."
+      }
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+          "field": "duration",
+          "model": "Fernstudium",
+          "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Verbatim quote."
+      }
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+          "field": "price",
+          "model": "Fernstudium",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Labelled 'Regulärer Preis' and evidence says price_kind regular; amount matches the quote."
+      }
+    },
+    {
+      "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "180 ECTS-Punkte",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+          "field": "ects",
+          "model": "Fernstudium",
+          "value": "180 ECTS-Punkte",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives 180 ECTS."
+      }
+    },
+    {
+      "id": "s1",
+      "where": "hero",
+      "type": "fact",
+      "text": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a",
+          "field": "study_models",
+          "model": null,
+          "value": "Fernstudium",
+          "quote": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie",
+          "source_url": "https://www.iu.de/bachelor/psychologie/",
+          "fetched_at": "2026-12-02T14:22:04Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Verbatim from the quote."
+      }
+    },
+    {
+      "id": "s2",
+      "where": "hero",
+      "type": "fact",
+      "text": "Der Abschluss ist B.Sc. mit 180 ECTS-Punkten.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db",
+          "field": "degree",
+          "model": null,
+          "value": "B.Sc.",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives 'B.Sc., 180 ECTS-Punkte'."
+      }
+    },
+    {
+      "id": "s3",
+      "where": "cost",
+      "type": "fact",
+      "text": "Das Psychologie Studium im Fernstudium kostet regulär ab 249 Euro im Monat.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+          "field": "price",
+          "model": "Fernstudium",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives 'Ab 249 Euro im Monat'; the same fact's price-gate evidence says price_kind regular, so 'regulär' holds. Better to attach that evidence to this sentence."
+      }
+    },
+    {
+      "id": "s4",
+      "where": "cost",
+      "type": "fact",
+      "text": "Der Preis hängt vom gewählten Zeitmodell ab.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+          "field": "price",
+          "model": "Fernstudium",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote: 'abhängig vom gewählten Zeitmodell'."
+      }
+    },
+    {
+      "id": "s5",
+      "where": "cost",
+      "type": "fact",
+      "text": "Gebühren für den Probemonat zahlst Du nur, wenn Du weitermachst.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+          "field": "trial_month",
+          "model": "Fernstudium",
+          "value": "1 Monat kostenlos testen",
+          "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/",
+          "fetched_at": "2026-12-02T14:22:15Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote: 'Gebühren dafür zahlst Du nur, wenn Du weitermachst' about the 1-month trial."
+      }
+    },
+    {
+      "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+      "where": "cost",
+      "type": "fact",
+      "text": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+          "field": "price",
+          "model": "Fernstudium",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Regular label plus price_kind regular evidence; amount verbatim."
+      }
+    },
+    {
+      "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+      "where": "cost",
+      "type": "fact",
+      "text": "1 Monat kostenlos testen",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie_trial_month_Fernstudium_1fa9de",
+          "field": "trial_month",
+          "model": "Fernstudium",
+          "value": "1 Monat kostenlos testen",
+          "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/",
+          "fetched_at": "2026-12-02T14:22:15Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote: '1 Monat kostenlos testen'."
+      }
+    },
+    {
+      "id": "s6",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Im Fernstudium dauert das Studium je nach Zeitmodell 36, 48, 72 Monate.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+          "field": "duration",
+          "model": "Fernstudium",
+          "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Verbatim durations for Fernstudium."
+      }
+    },
+    {
+      "id": "s7",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Prüfungen legst Du online oder am nächsten Prüfungszentrum ab.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_exam_format_all_317f25",
+          "field": "exam_format",
+          "model": null,
+          "value": "Prüfungen online oder am nächsten Prüfungszentrum",
+          "quote": "Prüfungen online oder am nächsten Prüfungszentrum",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote: 'Prüfungen online oder am nächsten Prüfungszentrum'."
+      }
+    },
+    {
+      "id": "s8",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Willst Du später loslegen, wähle den Classic Start.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+          "field": "study_start",
+          "model": "Fernstudium",
+          "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+          "source_url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+          "fetched_at": "2026-12-02T14:23:08Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Paraphrase of the quote's Classic Start advice; adds nothing."
+      }
+    },
+    {
+      "id": "s9",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Beim Classic Start im Fernstudium geht es frühestens in 10 Tagen los.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+          "field": "study_start",
+          "model": "Fernstudium",
+          "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+          "source_url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+          "fetched_at": "2026-12-02T14:23:08Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote: 'frühestens in 10 Tagen' for the Classic Start, Fernstudium."
+      }
+    },
+    {
+      "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+          "field": "duration",
+          "model": "Fernstudium",
+          "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Verbatim quote."
+      }
+    },
+    {
+      "id": "table:f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+      "where": "time_model",
+      "type": "fact",
+      "text": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+          "field": "study_start",
+          "model": "Fernstudium",
+          "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+          "source_url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+          "fetched_at": "2026-12-02T14:23:08Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Verbatim quote."
+      }
+    },
+    {
+      "id": "s10",
+      "where": "recognition",
+      "type": "fact",
+      "text": "Der Abschluss ist ein B.Sc.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db",
+          "field": "degree",
+          "model": null,
+          "value": "B.Sc.",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote names B.Sc."
+      }
+    },
+    {
+      "id": "s11",
+      "where": "recognition",
+      "type": "fact",
+      "text": "Dafür sammelst Du im Fernstudium 180 ECTS-Punkte.",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+          "field": "ects",
+          "model": "Fernstudium",
+          "value": "180 ECTS-Punkte",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives 180 ECTS for Fernstudium."
+      }
+    },
+    {
+      "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+      "where": "recognition",
+      "type": "fact",
+      "text": "180 ECTS-Punkte",
+      "facts": [
+        {
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
+          "field": "ects",
+          "model": "Fernstudium",
+          "value": "180 ECTS-Punkte",
+          "quote": "B.Sc., 180 ECTS-Punkte",
+          "status": "auto_accepted",
+          "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+          "source_url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+          "fetched_at": "2026-12-02T14:22:05Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "Quote gives 180 ECTS."
+      }
+    },
+    {
+      "id": "s12",
+      "where": "next_step",
+      "type": "framing",
+      "text": "Hol Dir jetzt die Broschüre und lies alle Details in Ruhe nach.",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "Invitation to get the brochure; no programme claim."
+      }
+    },
+    {
+      "id": "cta",
+      "where": "next_step",
+      "type": "framing",
+      "text": "Studienbroschüre anfordern → #",
+      "facts": [],
+      "judge": null
+    }
+  ],
+  "decision": {
+    "status": "auto_released",
+    "reason": "all gates passed in round 3, no unsupported claim, score 81.0 ≥ 80, no top-fact gap; keywords still missing (1), see keyword_fit; top-fact gap accepted by the user: state_recognition",
+    "top_fact_gaps": [],
+    "not_run": [
+      "external_framing"
+    ],
+    "note": ""
+  },
+  "status": "auto_released",
+  "built_at": "2026-12-02T17:15:19+00:00",
+  "inputs": {
+    "facts": {
+      "path": "data/facts/psychologie.json",
+      "sha256": "3720349ec4e6928c"
+    },
+    "config/build.yaml": "808a8c2590b82a84",
+    "config/settings.yaml": "5aef15b4e5be8e1d",
+    "config/models.yaml": "bbb9edd73851b4f3",
+    "config/text_rules.yaml": "81883d629b4bd897",
+    "config/sources.yaml": "567b01647f84cd7e",
+    "config/fact_fields.yaml": "a0af288afd3b9d57",
+    "docs/glossary.yaml": "0a6ab887dd4f6965",
+    "prompts/writer.md": "3bff74207edfa2c3",
+    "prompts/judge.md": "609d440b1f1f39da",
+    "prompts/reviser.md": "9062c85a26d9960a",
+    "templates/programme.html.j2": "70e234b41b5ddbf4",
+    "templates/page.css": "848e18de2925bb99"
+  },
+  "request": {
+    "shape": "layered",
+    "study_models": "auto",
+    "market": "DE",
+    "language": "de",
+    "audience_intent": "default",
+    "journey_stage": "exploring",
+    "entry_channel": "seo",
+    "deciding_questions": [
+      "admission",
+      "cost",
+      "time_model",
+      "recognition",
+      "career"
+    ],
+    "sections": {
+      "include": [],
+      "exclude": []
+    },
+    "length": "standard",
+    "personalisation": "off",
+    "images": "reuse",
+    "seo_target_queries": "auto",
+    "programme": "psychologie",
+    "page_type": "variant",
+    "scope": "fernstudium/psychologie-stoerungslehre-und-psychopathologie",
+    "goal": "start_application",
+    "model": "Fernstudium"
+  },
+  "meta": {
+    "page_type": "variant",
+    "shape": "layered",
+    "scope": "fernstudium/psychologie-stoerungslehre-und-psychopathologie",
+    "model": "Fernstudium",
+    "request_id": "psychologie__variant__fernstudium--psychologie-stoerungslehre-und-psychopathologie",
+    "next_step": "brochure"
+  },
+  "rationale_check": {
+    "name": "rationale",
+    "status": "pass",
+    "checked": "288 numbers, 5 TL;DR lines",
+    "input": "rationale + its input files",
+    "issues": []
+  }
+}

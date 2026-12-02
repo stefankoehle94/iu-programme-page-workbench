@@ -1,0 +1,390 @@
+{
+  "programme": "psychologie",
+  "title": "Psychologie studieren: Kosten, Zulassung und Inhalte",
+  "meta_description": "Psychologie studium im Überblick: Das erwartet Dich bei Kosten, Zulassung, Prüfungen und Inhalten. Lies, ob das Studium zu Dir passt.",
+  "h1": "Psychologie (B.Sc.) studieren – Fernstudium",
+  "h1_fact_ids": [
+    "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "B.Sc.",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": null,
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Fernstudium",
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium",
+      "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+    },
+    {
+      "field": "price",
+      "label": "Regulärer Preis pro Monat",
+      "model": "Fernstudium",
+      "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Fernstudium",
+      "value": "180 ECTS-Punkte",
+      "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_study_models_all_36ea6a"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "Der Abschluss ist ein B.Sc. mit 180 ECTS-Punkten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "cost",
+      "heading": "Welche Kosten hat das Studium Psychologie?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Psychologie im Fernstudium kostet regulär ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0"
+        }
+      ]
+    },
+    {
+      "key": "time_model",
+      "heading": "Passt das Studium Psychologie in mein Leben?",
+      "sentences": [
+        {
+          "id": "s4",
+          "text": "Je nach Zeitmodell dauert das Fernstudium 36, 48, 72 Monate.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "Prüfungen legst Du online oder am nächsten Prüfungszentrum ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_exam_format_all_317f25"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Im Fernstudium kannst Du Klausuren einmal pro Monat samstags vor Ort ablegen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f"
+          ]
+        },
+        {
+          "id": "s7",
+          "text": "Im Fernstudium startest Du mit dem Classic Start frühestens in 10 Tagen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "Je nach Zeitmodell 36, 48, 72 Monate",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "study_start",
+          "label": "Studienstart",
+          "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
+        }
+      ]
+    },
+    {
+      "key": "admission",
+      "heading": "Kann ich Psychologie studieren?",
+      "sentences": [
+        {
+          "id": "s8",
+          "text": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Du kannst Psychologie also ohne NC studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Mit Abitur oder Fachabitur hast Du die Zugangsberechtigung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_abitur_all_1e44d2"
+          ]
+        },
+        {
+          "id": "s11",
+          "text": "Psychologie studieren ohne Abitur geht zum Beispiel mit einem Meisterbrief.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+          ]
+        },
+        {
+          "id": "s12",
+          "text": "Zwei Jahre Berufsausbildung und danach drei Jahre Berufserfahrung zählen auch, jeweils mindestens.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist der Abschluss in Psychologie anerkannt?",
+      "sentences": [
+        {
+          "id": "s13",
+          "text": "Der Abschluss in Psychologie ist ein B.Sc.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
+          ]
+        },
+        {
+          "id": "s14",
+          "text": "Im Fernstudium sammelst Du dafür 180 ECTS-Punkte.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "180 ECTS-Punkte",
+          "fact_id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "heading": "Was lernst Du in Psychologie?",
+      "sentences": [
+        {
+          "id": "s15",
+          "text": "Du kannst Dich für Spezialisierungen entscheiden.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_e6a3b5"
+          ]
+        },
+        {
+          "id": "s16",
+          "text": "Zum Beispiel stehen Personalentwicklung und KI zur Wahl.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_e6a3b5"
+          ]
+        },
+        {
+          "id": "s17",
+          "text": "Auch Kriminalpsychologie oder Kinder- und Jugendpsychologie sind Beispiele.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_e6a3b5"
+          ]
+        },
+        {
+          "id": "s18",
+          "text": "Im Fernstudium lernst Du über die Online-Lernplattform myCampus.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8"
+          ]
+        },
+        {
+          "id": "s19",
+          "text": "Sie steht überall und jederzeit für Dich bereit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8"
+          ]
+        },
+        {
+          "id": "s20",
+          "text": "Du lernst mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_lerntools-und-pruefungen_learning_method_Fernstudium_253f4e"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium",
+          "field": "learning_method",
+          "label": "Lernmethode",
+          "value": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
+          "fact_id": "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8"
+        }
+      ]
+    },
+    {
+      "key": "next_step",
+      "heading": "Dein nächster Schritt",
+      "sentences": [
+        {
+          "id": "s21",
+          "text": "Lies in der Broschüre mehr über Dein Studium der Psychologie.",
+          "type": "framing",
+          "fact_ids": []
+        }
+      ],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienbroschüre anfordern",
+    "href": "#"
+  },
+  "meta": {
+    "page_type": "study_model",
+    "shape": "layered",
+    "scope": "fernstudium",
+    "model": "Fernstudium",
+    "request_id": "psychologie__study_model__fernstudium",
+    "next_step": "brochure"
+  },
+  "links": [
+    {
+      "target": "psychologie__overview",
+      "label": "Psychologie",
+      "href": "../../default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--180-ects-de",
+      "label": "Fernstudium: 180 ects de",
+      "href": "../../variant/fernstudium--180-ects-de/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-kinder-und-jugendpsychologie",
+      "label": "Fernstudium: psychologie kinder und jugendpsychologie",
+      "href": "../../variant/fernstudium--psychologie-kinder-und-jugendpsychologie/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie",
+      "label": "Fernstudium: psychologie kriminal forensische und verkehrspsychologie",
+      "href": "../../variant/fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-personalentwicklung-und-ki",
+      "label": "Fernstudium: psychologie personalentwicklung und ki",
+      "href": "../../variant/fernstudium--psychologie-personalentwicklung-und-ki/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-positive-psychologie",
+      "label": "Fernstudium: psychologie positive psychologie",
+      "href": "../../variant/fernstudium--psychologie-positive-psychologie/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit",
+      "label": "Fernstudium: psychologie sportpsychologie und psychische gesundheit",
+      "href": "../../variant/fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-stoerungslehre-und-psychopathologie",
+      "label": "Fernstudium: psychologie stoerungslehre und psychopathologie",
+      "href": "../../variant/fernstudium--psychologie-stoerungslehre-und-psychopathologie/default.html"
+    },
+    {
+      "target": "psychologie__variant__fernstudium--psychologie-wirtschaftspsychologie",
+      "label": "Fernstudium: psychologie wirtschaftspsychologie",
+      "href": "../../variant/fernstudium--psychologie-wirtschaftspsychologie/default.html"
+    }
+  ],
+  "study_models": [
+    {
+      "model": "Fernstudium",
+      "family": "Fernstudium",
+      "duration": "Je nach Zeitmodell 36, 48, 72 Monate",
+      "price": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+      "ects": "180 ECTS-Punkte",
+      "fact_ids": {
+        "duration": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
+        "price": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
+        "ects": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b"
+      },
+      "gaps": [],
+      "price_label": "Regulärer Preis pro Monat"
+    }
+  ],
+  "eyebrow": {
+    "text": "Fernstudium",
+    "fact_ids": [
+      "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    ]
+  }
+}

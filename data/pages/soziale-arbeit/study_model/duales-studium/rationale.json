@@ -1,0 +1,2401 @@
+{
+  "slug": "soziale-arbeit",
+  "tldr": [
+    "Main keyword \"soziale arbeit studieren\" (18100 searches per month): Picked as primary.",
+    "First deciding question: \"Was kostet das Studium?\".",
+    "Facts: 14 used, 33 usable, 8 gaps.",
+    "Score 79.6 (quality 73, SEO 95.2, target 80): exception.",
+    "Open exception: keywords below minimum (71.4 % < 75 %); no pass after 3 rounds; kept round 2 (failed gates: keyword_minimum; not run: external_framing, price_label; score 79.6, target 80)"
+  ],
+  "keywords": [
+    {
+      "keyword": "soziale arbeit studieren",
+      "where": "head (title, H1, meta)",
+      "volume": 18100,
+      "reason": "Picked as primary: backed by usable fact(s) for study_models; search intent commercial; search volume 18100 (dataforseo).",
+      "intent": "commercial",
+      "priority": "primary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit studium",
+      "where": "head (title, H1, meta)",
+      "volume": 18100,
+      "reason": "Close variant of the primary 'soziale arbeit studieren': same topic (basics), same search intent (commercial), same word stems (sozial, arbeit, stud). Backed by usable fact(s) for study_models.",
+      "intent": "commercial",
+      "priority": "primary_variant",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit studieren ohne abitur",
+      "where": "section admission",
+      "volume": 390,
+      "reason": "Picked as secondary: backed by usable fact(s) for admission_ohne_abitur; search intent transactional; search volume 390 (dataforseo).",
+      "intent": "transactional",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit studium start",
+      "where": "section time_model",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for study_start; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit duales studium",
+      "where": "section hero",
+      "volume": 8100,
+      "reason": "Picked as secondary: backed by usable fact(s) for study_models; search intent commercial; search volume 8100 (dataforseo).",
+      "intent": "commercial",
+      "priority": "secondary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit studium kosten",
+      "where": "section cost",
+      "volume": 90,
+      "reason": "Picked as secondary: backed by usable fact(s) for price; search intent commercial; search volume 90 (dataforseo).",
+      "intent": "commercial",
+      "priority": "secondary",
+      "on_page": "skipped: no fact: its backing fact(s) price have no usable fact; field read from the fact id: the keyword map is older than the facts"
+    },
+    {
+      "keyword": "soziale arbeit berufsfelder",
+      "where": "section career",
+      "volume": "no volume data",
+      "reason": "Picked as secondary: backed by usable fact(s) for career_fields; search intent informational; no search volume data.",
+      "intent": "informational",
+      "priority": "secondary",
+      "on_page": "skipped: no fact: section 'career' has no usable fact"
+    },
+    {
+      "keyword": "Kann ich Soziale Arbeit ohne Abitur studieren?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for admission_ohne_abitur; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "missing"
+    },
+    {
+      "keyword": "soziale arbeit studium ohne nc",
+      "where": "section admission",
+      "volume": 70,
+      "reason": "Picked as long_tail: backed by usable fact(s) for nc; search intent transactional; search volume 70 (dataforseo).",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit fernstudium kostenlos testen",
+      "where": "section next_step",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for trial_month; search intent transactional; no search volume data.",
+      "intent": "transactional",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit fernstudium",
+      "where": "section hero",
+      "volume": 4400,
+      "reason": "Picked as long_tail: backed by usable fact(s) for study_models; search intent commercial; search volume 4400 (dataforseo).",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit online studieren",
+      "where": "section hero",
+      "volume": 390,
+      "reason": "Picked as long_tail: backed by usable fact(s) for study_models; search intent commercial; search volume 390 (dataforseo).",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "soziale arbeit bachelor",
+      "where": "head (title, H1, meta)",
+      "volume": 260,
+      "reason": "Picked as long_tail: backed by usable fact(s) for degree; search intent commercial; search volume 260 (dataforseo).",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Was kostet das Studium Soziale Arbeit?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for price; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "skipped: no fact: its backing fact(s) price have no usable fact; field read from the fact id: the keyword map is older than the facts"
+    },
+    {
+      "keyword": "soziale arbeit studium finanzieren",
+      "where": "section cost",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for funding; search intent commercial; no search volume data.",
+      "intent": "commercial",
+      "priority": "long_tail",
+      "on_page": "found"
+    },
+    {
+      "keyword": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "where": "faq (question heading)",
+      "volume": "no volume data",
+      "reason": "Picked as long_tail: backed by usable fact(s) for admission_abitur, admission_ohne_abitur; search intent informational; no search volume data.",
+      "intent": "informational",
+      "priority": "long_tail",
+      "on_page": "missing"
+    },
+    {
+      "keyword": "Was kann ich mit Soziale Arbeit beruflich machen?",
+      "where": "dropped",
+      "volume": "—",
+      "reason": "No longer picked: it is not a candidate any more.",
+      "intent": "—",
+      "priority": "—",
+      "on_page": "not planned"
+    },
+    {
+      "keyword": "Wie laufen die Prüfungen im Soziale Arbeit Studium ab?",
+      "where": "dropped",
+      "volume": "—",
+      "reason": "No longer picked: it is not a candidate any more.",
+      "intent": "—",
+      "priority": "—",
+      "on_page": "not planned"
+    },
+    {
+      "keyword": "Was kostet das Soziale Arbeit Studium?",
+      "where": "dropped",
+      "volume": "—",
+      "reason": "Not a candidate any more (template or source changed).",
+      "intent": "—",
+      "priority": "—",
+      "on_page": "not planned"
+    },
+    {
+      "keyword": "Ist der Soziale Arbeit Abschluss staatlich anerkannt?",
+      "where": "dropped",
+      "volume": "—",
+      "reason": "Not a candidate any more (template or source changed).",
+      "intent": "—",
+      "priority": "—",
+      "on_page": "not planned"
+    }
+  ],
+  "sections": [
+    {
+      "section": "hero",
+      "heading": null,
+      "why": "opens the page: what you study, the degree and the study models",
+      "question": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050"
+      ]
+    },
+    {
+      "section": "fact_box",
+      "heading": "Kurz und knapp",
+      "why": "built by code from verified facts, no model",
+      "question": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"
+      ]
+    },
+    {
+      "section": "cost",
+      "heading": "Was kostet das Studium?",
+      "why": "answers deciding question #3 in config order",
+      "question": "Was kostet das Studium?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_252d5e",
+        "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_9ccf48",
+        "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb"
+      ]
+    },
+    {
+      "section": "time_model",
+      "heading": "Passt das Studium Soziale Arbeit in mein Leben?",
+      "why": "answers deciding question #4 in config order",
+      "question": "Passt das Studium Soziale Arbeit in mein Leben?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5"
+      ]
+    },
+    {
+      "section": "admission",
+      "heading": "Kann ich Soziale Arbeit studieren?",
+      "why": "answers deciding question #2 in config order",
+      "question": "Kann ich Soziale Arbeit studieren?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_62ec67"
+      ]
+    },
+    {
+      "section": "recognition",
+      "heading": "Ist der Abschluss in Soziale Arbeit anerkannt?",
+      "why": "answers deciding question #5 in config order",
+      "question": "Ist der Abschluss in Soziale Arbeit anerkannt?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"
+      ]
+    },
+    {
+      "section": "content",
+      "heading": "Was lernst Du in Soziale Arbeit?",
+      "why": "answers deciding question #1 in config order",
+      "question": "Was lernst Du in Soziale Arbeit?",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_contents_all_0a41c3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_81d33c"
+      ]
+    },
+    {
+      "section": "next_step",
+      "heading": "Dein nächster Schritt",
+      "why": "holds the one primary CTA: Studienbroschüre anfordern",
+      "question": null,
+      "fact_ids": []
+    }
+  ],
+  "facts": [
+    {
+      "field": "nc",
+      "value": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+      "source": "src_iu-de_bachelor_soziale-arbeit",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+      "source": "src_iu-de_bachelor_soziale-arbeit",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Zugangsberechtigung in Form eines Abiturs oder Fachabiturs",
+      "source": "src_iu-de_bachelor_soziale-arbeit",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "degree",
+      "value": "Bachelor of Arts (B.A.)",
+      "source": "src_iu-de_bachelor_soziale-arbeit",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "duration",
+      "value": "7 Semester",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "ects",
+      "value": "180 ECTS",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "study_start",
+      "value": "2x im Jahr: 1. April, 1. Oktober",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "practice",
+      "value": "20 h/Woche bei Praxispartner",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "study_models",
+      "value": "Duales Studium, Duales myStudium",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren (0€)",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "learning_method",
+      "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; Psychologie, Ethik und Recht",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "nc",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "learning_method",
+      "value": "Lehrveranstaltungen am Campus mit festem Wochenplan",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "exam_format",
+      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+      "source": "src_iu-de_duales-studium_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Kein Numerus Clausus",
+      "source": "src_iu-de_duales-studium_finanzierung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren komplett",
+      "source": "src_iu-de_duales-studium_finanzierung",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "exam_format",
+      "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+      "source": "src_iu-de_duales-studium_studienmodell",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "abgeschlossene mindestens zweijährige Berufsausbildung*",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+      "source": "src_iu-de_duales-studium_zulassung",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen",
+      "source": "src_iu-de_hochschule_faq",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur als klassische Zugangsberechtigung",
+      "source": "src_iu-de_hochschule_faq",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "nc",
+      "value": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
+      "source": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
+      "source": "src_iu-de_zulassung_studieren-ohne-abitur",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "nc",
+      "value": "Kein NC",
+      "source": "src_iu-de_zulassung_studieren-ohne-abitur",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "field": "admission_legal_basis",
+      "value": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "source": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "admission_legal_basis",
+      "value": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "source": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "career_fields",
+      "value": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "career_fields",
+      "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "public_funding",
+      "value": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+      "source": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "study_models",
+      "value": "Duales Studium",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "next_degree",
+      "value": "Coaching, Beratung, Supervision",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Psychosoziale Beratung und Therapie",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Religionspädagogik, Gemeindearbeit - Evangelische Gemeinden",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Religionspädagogik, Gemeindearbeit - Freikirchliche Gemeinden",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Soziale Arbeit",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Sozialmanagement",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "next_degree",
+      "value": "Tanz- und Bewegungstherapie",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "price",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost)"
+    },
+    {
+      "field": "trial_month",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost)"
+    },
+    {
+      "field": "nc",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section admission)"
+    },
+    {
+      "field": "state_recognition",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition); gap accepted by the user"
+    },
+    {
+      "field": "accreditation",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    },
+    {
+      "field": "modules_per_semester",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "practice",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "semester_abroad",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81",
+      "action": "trim",
+      "reason": "The value says more than the quote: Fernstudium, Duales. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09",
+      "action": "trim",
+      "reason": "The value says more than the quote: beim. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182",
+      "action": "trim",
+      "reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-myStudium_c9eedb",
+      "action": "trim",
+      "reason": "The value says more than the quote: Lernen. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131",
+      "action": "trim",
+      "reason": "The value says more than the quote: parallel, Studium. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e",
+      "action": "trim",
+      "reason": "The value says more than the quote: digitale, Lernmaterialien. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_faq_admission_abitur_all_4c5bb5",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung, Fachabitur. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_28ba3c",
+      "action": "trim",
+      "reason": "The value says more than the quote: Abgeschlossene, zweijährige, Meister, innenbrief, Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5417c0",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02",
+      "action": "trim",
+      "reason": "The value says more than the quote: Comfort, sofort, Wunschtermin. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_1c8dd7",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_45a23e",
+      "action": "trim",
+      "reason": "The value says more than the quote: gilt, Hochschulzugangsberechtigung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
+      "action": "trim",
+      "reason": "The value says more than the quote: Begabtenprüfung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:next_degree",
+      "action": "gap",
+      "reason": "No accepted fact for Weiterführender Abschluss (not found in sources); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:modules_per_semester",
+      "action": "gap",
+      "reason": "No accepted fact for Module je Semester (not found in sources); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "soziale arbeit bachelor",
+      "action": "gap",
+      "reason": "Not used: no usable fact for degree. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "iu soziale arbeit",
+      "action": "gap",
+      "reason": "Not used: no usable fact for degree. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studieren ohne abitur",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_ohne_abitur. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich Soziale Arbeit ohne Abitur studieren?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_ohne_abitur. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium ohne nc",
+      "action": "gap",
+      "reason": "Not used: no usable fact for nc. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium voraussetzungen",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_abitur. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium kosten",
+      "action": "gap",
+      "reason": "Not used: no usable fact for price. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kostet das Soziale Arbeit Studium?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for price. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit fernstudium kostenlos testen",
+      "action": "gap",
+      "reason": "Not used: no usable fact for trial_month. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium dauer",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Soziale Arbeit Studium?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit teilzeit studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium start",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_start. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit staatlich anerkannt",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Soziale Arbeit Abschluss staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium akkreditiert",
+      "action": "gap",
+      "reason": "Not used: no usable fact for accreditation. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_abitur, admission_ohne_abitur, nc. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_abitur, admission_ohne_abitur, nc. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No keyword data source is connected, so there are no search volumes. Keywords are ranked by search intent and fact backing only.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for nc. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for admission_abitur, admission_ohne_abitur. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange studiert man Soziale Arbeit?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kostet das Studium Soziale Arbeit?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for price. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium bafög",
+      "action": "gap",
+      "reason": "Not used: no usable fact for bafoeg_eligible. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Studium Soziale Arbeit?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium neben dem beruf",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Soziale Arbeit Studium?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for duration. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kann ich mit Soziale Arbeit beruflich machen?",
+      "action": "drop",
+      "reason": "No longer picked: it is not a candidate any more.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie laufen die Prüfungen im Soziale Arbeit Studium ab?",
+      "action": "drop",
+      "reason": "No longer picked: it is not a candidate any more.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 12 of 12 picked keywords (source: none). Ranked by search intent and fact backing only. No keyword data source is connected.",
+      "step": "seo"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_edd047",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_faq_admission_abitur_all_ab426f",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung, Fachabitur. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_d7351f",
+      "action": "reject",
+      "reason": "Lost a conflict: '2x im Jahr: 1. April, 1. Oktober' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_b8717b",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_165ba7",
+      "action": "trim",
+      "reason": "The value says more than the quote: Präsenzklausuren. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_45a23e",
+      "action": "trim",
+      "reason": "The value says more than the quote: gilt, Hochschulzugangsberechtigung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_aa38bf",
+      "action": "trim",
+      "reason": "The value says more than the quote: Begabtenprüfung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:public_funding",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Förderung (BAföG, Studienkredit) (only IU's own pages say this; it needs an independent official source, and none was found); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Anerkennung (only IU's own pages say this; it needs an independent official source, and none was found); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (only IU's own pages say this; it needs an independent official source, and none was found); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:career_fields",
+      "action": "gap",
+      "reason": "No accepted fact for Berufsfelder (only IU's own pages say this; it needs an independent official source, and none was found); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:contents",
+      "action": "gap",
+      "reason": "No accepted fact for Inhalte (proposed, but every proposal failed the checks: quote not found word for word in the cited source); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_1d9c68",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+      "action": "trim",
+      "reason": "The value says more than the quote: drei, Jahre, erlernten, fachlich, passend, zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+      "action": "trim",
+      "reason": "The value says more than the quote: Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
+      "action": "reject",
+      "reason": "Lost a conflict: '2x im Jahr: 1. April, 1. Oktober' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4",
+      "action": "reject",
+      "reason": "Lost a conflict: '2x im Jahr: 1. April, 1. Oktober' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8",
+      "action": "trim",
+      "reason": "The value says more than the quote: optionalen, Formaten. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+      "action": "trim",
+      "reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html_accreditation_all_52a66c",
+      "action": "trim",
+      "reason": "The value says more than the quote: durch. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "filled",
+      "reason": "Akkreditierung has an accepted fact now.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:contents",
+      "action": "filled",
+      "reason": "Inhalte has an accepted fact now.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_40aa32",
+      "action": "trim",
+      "reason": "The value says more than the quote: BBiG, Jahren. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:career_fields",
+      "action": "filled",
+      "reason": "Berufsfelder has an accepted fact now.",
+      "step": "facts"
+    },
+    {
+      "subject": "soziale arbeit fernstudium",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "iu soziale arbeit",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium voraussetzungen",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium dauer",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Studium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit prüfungen online",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie laufen die Prüfungen im Studium Soziale Arbeit ab?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit berufsfelder",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Soziale Arbeit Studium?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange studiert man Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 16 of 16 picked keywords (source: none). Ranked by search intent and fact backing only. No keyword data source is connected.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium akkreditiert",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kostet das Soziale Arbeit Studium?",
+      "action": "drop",
+      "reason": "Not a candidate any more (template or source changed).",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Soziale Arbeit Abschluss staatlich anerkannt?",
+      "action": "drop",
+      "reason": "Not a candidate any more (template or source changed).",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit fernstudium",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "iu soziale arbeit",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium voraussetzungen",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium dauer",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Studium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit prüfungen online",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie laufen die Prüfungen im Studium Soziale Arbeit ab?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit berufsfelder",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Soziale Arbeit Studium?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange studiert man Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 16 of 16 picked keywords (source: none). Ranked by search intent and fact backing only. No keyword data source is connected.",
+      "step": "seo"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "Not released: no pass after 3 rounds; kept round 3 (failed gates: none; not run: none; score 77.9, target 80)",
+      "step": "write"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 6 of 16 picked keywords (source: dataforseo). Ranked by search intent and fact backing only.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 16 of 16 picked keywords (source: none). Ranked by search intent and fact backing only. No keyword data source is connected.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 6 of 16 picked keywords (source: dataforseo). Ranked by search intent and fact backing only.",
+      "step": "seo"
+    },
+    {
+      "subject": "flow-proposal:t1-soziale-arbeit-default-vs-control",
+      "action": "hold",
+      "reason": "Blocked: the default page itself fails gates facts_allowed, numbers_in_facts (rebuild it from the current facts). No flow is proposed until then; afterwards run `python -m pipeline.experiments propose t1-soziale-arbeit-default-vs-control`.",
+      "step": "tracking"
+    },
+    {
+      "subject": "t1-soziale-arbeit-default-vs-control",
+      "action": "hold",
+      "reason": "SIMULATED visitors. Hold: control stays. Difference not clear enough: cta_rate 4.4% (control) vs 2.6% (default), p = 0.0504, not below alpha 0.05.",
+      "step": "tracking"
+    },
+    {
+      "subject": "flow-proposal:t1-soziale-arbeit-default-vs-control",
+      "action": "hold",
+      "reason": "Blocked: the page has open exceptions: release_blocked (run:write) (the user resolves them first). No flow is proposed until then; afterwards run `python -m pipeline.experiments propose t1-soziale-arbeit-default-vs-control`.",
+      "step": "tracking"
+    },
+    {
+      "subject": "iu soziale arbeit",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium voraussetzungen",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium dauer",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Studium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit prüfungen online",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie laufen die Prüfungen im Studium Soziale Arbeit ab?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium akkreditiert",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit berufsfelder",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange dauert das Soziale Arbeit Studium?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Wie lange studiert man Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a later build (2026-12-02T01:49:21+00:00): auto_released, score 81.8. That build ran outside Create page, so it closes this run exception here.",
+      "step": "write"
+    },
+    {
+      "subject": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_ebf6de",
+      "action": "trim",
+      "reason": "The value says more than the quote: Inhaber, eines, landesrechtlich, geregelten, Abschlusses, Fachschule, Techniker, Absolventen, einer, Fortbildungsprüfung, Berufsbildungsgesetz, Handwerksordnung, Meister, Fachwirte. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "flow-ohne-abitur",
+      "action": "propose",
+      "reason": "SIMULATED visitors. Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own question is answered in section 'admission', which is not near the top, so the proposal moves it directly under the hero. All gates passed.",
+      "step": "tracking"
+    },
+    {
+      "subject": "flow-ohne-abitur",
+      "action": "exception",
+      "reason": "Flow proposal 'flow-ohne-abitur' passed all gates and is ready. It only reorders verified sections. Publish it to test it within 'ohne-abitur' traffic (Test 2), or reject it.",
+      "step": "tracking"
+    },
+    {
+      "subject": "flow-ohne-abitur",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "tracking"
+    },
+    {
+      "subject": "run:research",
+      "action": "exception",
+      "reason": "Research failed (exit 1): FAILED https://web.arbeitsagentur.de/berufenet/beruf/58775: needs a browser renderer (pip install playwright)",
+      "step": "research"
+    },
+    {
+      "subject": "field:public_funding",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Förderung (no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Anerkennung (independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:next_degree",
+      "action": "gap",
+      "reason": "No accepted fact for Weiterführender Abschluss (independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:modules_per_semester",
+      "action": "gap",
+      "reason": "No accepted fact for Module je Semester (proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_5dbf61",
+      "action": "trim",
+      "reason": "The value says more than the quote: dies, gilt, Besuch, Berufsschule. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:public_funding",
+      "action": "filled",
+      "reason": "Staatliche Förderung has an accepted fact now.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:price:Duales Studium",
+      "action": "gap",
+      "reason": "No accepted fact for Preis je Studien- und Zeitmodell in the study model Duales Studium; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:price:Duales myStudium",
+      "action": "gap",
+      "reason": "No accepted fact for Preis je Studien- und Zeitmodell in the study model Duales myStudium; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:practice:Fernstudium Vollzeit",
+      "action": "gap",
+      "reason": "No accepted fact for Praxis / Praktikum in the study model Fernstudium Vollzeit; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:practice:Fernstudium Teilzeit I",
+      "action": "gap",
+      "reason": "No accepted fact for Praxis / Praktikum in the study model Fernstudium Teilzeit I; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:practice:Fernstudium Teilzeit II",
+      "action": "gap",
+      "reason": "No accepted fact for Praxis / Praktikum in the study model Fernstudium Teilzeit II; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:practice:Duales myStudium",
+      "action": "gap",
+      "reason": "No accepted fact for Praxis / Praktikum in the study model Duales myStudium; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:semester_abroad:Duales Studium",
+      "action": "gap",
+      "reason": "No accepted fact for Auslandssemester in the study model Duales Studium; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:semester_abroad:Duales myStudium",
+      "action": "gap",
+      "reason": "No accepted fact for Auslandssemester in the study model Duales myStudium; the page shows it as a gap for that model, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_00690f",
+      "action": "trim",
+      "reason": "The value says more than the quote: Personen, Berufsabschluss, dualen, Berufsausbildung, Landesrecht, geregelten, Ausbildung, mindestens, zweijähriger, Dauer. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "soziale arbeit fernstudium",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit teilzeit studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit staatlich anerkannt",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium akkreditiert",
+      "action": "gap",
+      "reason": "Not used: no usable fact for accreditation. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 9 of 16 picked keywords (source: dataforseo). Ranked by search intent and fact backing only. No paid call in this mode; 6 keyword(s) have no saved volume.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit fernstudium",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models stating 'Fernstudium'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit online studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models stating 'Fernstudium'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit teilzeit studieren",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models stating 'Teilzeit'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit studium neben dem beruf",
+      "action": "gap",
+      "reason": "Not used: no usable fact for study_models stating 'berufsbegleitend'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit staatlich anerkannt",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition stating 'Abschluss' / 'Abschlüsse' / 'Bachelor' / 'Studiengang'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition stating 'Abschluss' / 'Abschlüsse' / 'Bachelor' / 'Studiengang'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "soziale arbeit staatlich anerkannt",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition stating 'Abschluss' / 'Abschlüsse' / 'Bachelor' / 'Studiengang' / 'Studiengänge' / 'Studienprogramm'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "action": "gap",
+      "reason": "Not used: no usable fact for state_recognition stating 'Abschluss' / 'Abschlüsse' / 'Bachelor' / 'Studiengang' / 'Studiengänge' / 'Studienprogramm'. A keyword never adds a fact.",
+      "step": "seo"
+    },
+    {
+      "subject": "source:berufenet_study_subject:career_fields",
+      "action": "source",
+      "reason": "the one result whose title is the name: 'Soziale Arbeit (grundständig)'.",
+      "step": "research"
+    },
+    {
+      "subject": "source:kmk_hochschulzugang:admission_legal_basis",
+      "action": "source",
+      "reason": "topic page for every programme.",
+      "step": "research"
+    },
+    {
+      "subject": "source:bafoeg_was_wird_gefoerdert:public_funding",
+      "action": "source",
+      "reason": "topic page for every programme.",
+      "step": "research"
+    },
+    {
+      "subject": "source:hochschulkompass_institution:state_recognition",
+      "action": "none",
+      "reason": "www.hochschulkompass.de answers 503 to robots; no verifiable search address.",
+      "step": "research"
+    },
+    {
+      "subject": "source:akkreditierungsrat_programme:accreditation",
+      "action": "none",
+      "reason": "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it.",
+      "step": "research"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
+      "action": "trim",
+      "reason": "The value says more than the quote: drei, Jahre, erlernten, fachlich, passend, zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_de4f11",
+      "action": "trim",
+      "reason": "The value says more than the quote: Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_5a32b6",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_10a169",
+      "action": "reject",
+      "reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_5c08af",
+      "action": "trim",
+      "reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_trial_month_Fernstudium_5d3a15",
+      "action": "reject",
+      "reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8",
+      "action": "trim",
+      "reason": "The value says more than the quote: optionalen, Formaten. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_7fd55b",
+      "action": "reject",
+      "reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_learning_method_Fernstudium_253f4e",
+      "action": "trim",
+      "reason": "The value says more than the quote: Digitale, Intensive, Sessions, Learning, Sprints, Übungsklausuren. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "gap",
+      "reason": "No accepted fact for Staatliche Anerkennung (independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:accreditation",
+      "action": "gap",
+      "reason": "No accepted fact for Akkreditierung (no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it); the page shows it as a gap, never a guess.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "action": "skip",
+      "reason": "Backed by facts but ranked below the limits for this page.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 7 of 16 picked keywords (source: dataforseo). Ranked by search intent and fact backing only. No paid call in this mode; 4 keyword(s) have no saved volume.",
+      "step": "seo"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_9a1eb4",
+      "action": "trim",
+      "reason": "The value says more than the quote: teils. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "run:research",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "research"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "Not released: all checks passed in round 3 (score 84.8), but top facts are gaps: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "refresh:soziale-arbeit",
+      "action": "rebuild",
+      "reason": "Rebuilt because 3 source(s) changed.",
+      "step": "research"
+    },
+    {
+      "subject": "refresh:soziale-arbeit",
+      "action": "exception",
+      "reason": "The refresh built a different page. The current page stays live until the user publishes the new version.",
+      "step": "research"
+    },
+    {
+      "subject": "search_volume",
+      "action": "hold",
+      "reason": "DataForSEO answered OK but with no items; nothing cached. Keywords ranked without volume.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume",
+      "action": "gap",
+      "reason": "No search volume for 7 of 16 picked keywords (source: dataforseo). Ranked by search intent and fact backing only. No paid call in this mode; 4 keyword(s) have no saved volume.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "hold",
+      "reason": "Search volumes for 4 keyword(s) would cost about $0.0125 (spent $0.0906 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "source:berufenet_study_subject:next_degree",
+      "action": "source",
+      "reason": "the one result whose title is the name: 'Soziale Arbeit (grundständig)'.",
+      "step": "research"
+    },
+    {
+      "subject": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_3ce116",
+      "action": "trim",
+      "reason": "The value says more than the quote: Coaching, Beratung, Supervision, Psychosoziale, Therapie, Religionspädagogik, Gemeindearbeit, Evangelische, Gemeinden, Freikirchliche, Soziale, Arbeit, Sozialmanagement, Tanz, Bewegungstherapie. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:next_degree",
+      "action": "filled",
+      "reason": "Weiterführender Abschluss has an accepted fact now.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "exception",
+      "reason": "Search volumes for 4 keyword(s) would cost about $0.0125 (spent $0.0906 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "exception",
+      "reason": "Search volumes for 4 keyword(s) would cost about $0.0125 (spent $0.0906 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_unsupported: s13: judge says unsupported: Wrong price. 351 € is the current, discounted price. The price evidence for this fact marks 399 € as the regular price (it is struck through in the markup). Either say 'regulär 399 €' or don't call 351 € regular.; s14: judge says unsupported: Wrong price. 308 € is the discounted price; the evidence marks 344 € as the regular one (struck through). Fix the amount or the label.; s15: judge says unsupported: Wrong price. 235 € is the discounted price; the evidence marks 259 € as the regular one (struck through). Fix the amount or the label.; s30: judge says unsupported: Wrong price. 351 € is the discounted price; the regular price is 399 € (struck through in the evidence). Fix the amount or the label.; s31: judge says unsupported: Wrong price. 235 € is the discounted price; the regular price is 259 € (struck through in the evidence). Fix the amount or the label. | support: s9: partly (The quote names this as one route to study without Abitur. 'brauchst' makes it the only requirement, but the programme quote in s11 also allows a Meisterbrief or Techniker/Betriebswirt. Say 'zum Beispiel mit …' or list all the routes.); s13: unsupported (Wrong price. 351 € is the current, discounted price. The price evidence for this fact marks 399 € as the regular price (it is struck through in the markup). Either say 'regulär 399 €' or don't call 351 € regular.); s14: unsupported (Wrong price. 308 € is the discounted price; the evidence marks 344 € as the regular one (struck through). Fix the amount or the label.); s15: unsupported (Wrong price. 235 € is the discounted price; the evidence marks 259 € as the regular one (struck through). Fix the amount or the label.); s29: partly (The quote names this as one route. 'Dafür brauchst Du' makes it the only one, which conflicts with s33 (Meisterbrief) and with the programme quote (Techniker/Betriebswirt). Present it as one of several routes.); s30: unsupported (Wrong price. 351 € is the discounted price; the regular price is 399 € (struck through in the evidence). Fix the amount or the label.); s31: unsupported (Wrong price. 235 € is the discounted price; the regular price is 259 € (struck through in the evidence). Fix the amount or the label.) | coverage: admission: partly (Covers Abitur, entry without Abitur and no NC. But s9 presents vocational training plus work experience as the only route, which conflicts with the Meisterbrief route, the Techniker/Betriebswirt route is missing, and there's nothing on what the dual model requires (e.g. a Praxispartner).); cost: partly (The prose calls the discounted prices (351/308/235 €) regular, which contradicts the table and box (399/344/259 €). A reader can't tell what they will actually pay. The dual 0 € and the trial month are correct.); recognition: partly (States only the degree and the ECTS credits. It never says whether the degree is staatlich anerkannt, although the s12 quote says so, and it doesn't cover the professional state recognition for Sozialarbeiter*innen.) | readability: readability of our sentences 47.6 < target 60 | keyword_fit: keyword 'soziale arbeit duales studium' missing at hero",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "claims_cited: s33: framing text carries a claim (judge): 'Hol Dir gern die Broschüre mit allen Infos zum Studium.' | external_framing: s28: outside-world fact not said as one (needs one of typisch): 'Sozialarbeiter und Sozialarbeiterinnen arbeiten zum Beispiel in der Rehabilitation.'; s29: outside-world fact not said as one (needs one of typisch): 'Weitere Felder sind der Strafvollzug und die Jugend- und Familienhilfe.'; s30: outside-world fact not said as one (needs one of typisch): 'Sie übernehmen pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen.' | keyword_minimum: keywords below minimum (60 % < 75 %) | support: s10: partly (On its own, this sentence suggests the vocational training alone is enough. The quote requires training plus 3 years of full-time work experience. Put both conditions in one sentence.); s15: partly (The quote shows '351 € 399 €' and doesn't say which price is regular. This sentence's cited fact has no price_kind evidence. Attach the price-gate evidence (399 € struck through = regular).); s16: partly (The quote shows '308 € 344 €' and doesn't say which price is regular. There is no price_kind evidence on this sentence. Attach the regular-price evidence.); s17: partly (The quote shows '235 € 259 €' and doesn't say which price is regular. There is no price_kind evidence on this sentence. Attach the regular-price evidence.); s31: partly ('passt' adds a recommendation the quote doesn't make. The quote only lists Sozialmanagement as further study ('weiterführend'). Say it is a further-study option.); s33: framing_has_claim (Claims that a brochure exists 'mit allen Infos', which a reader could check. Drop 'mit allen Infos' or make it a neutral invitation.) | coverage: recognition: partly (Only says the IU is 'staatlich anerkannt' in general, plus degree and ECTS. It doesn't say whether graduates get the professional staatliche Anerkennung als Sozialarbeiter:in, which is what a reader of a Soziale Arbeit page needs to know.) | readability: readability of our sentences 53.2 < target 60 | keyword_fit: keyword 'soziale arbeit berufsfelder' missing at career; keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Was kostet das Studium Soziale Arbeit?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions | refinement: section admission scores 50 < 75: short_sentences, scannable",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "support: s10: partly (The sentence drops the order the quote requires: the 3 years of work experience must come AFTER the training ('anschließend'). Add it back.); s14: partly (The quote shows '351 € 399 €' but doesn't say which is the regular price, and this item carries no price_kind evidence. Cite the price fact with its regular-price evidence.); s15: partly (The quote shows '308 € 344 €' without saying which is regular, and there's no price_kind evidence on this item. Attach the regular-price evidence.); s16: partly (The quote shows '235 € 259 €' without saying which is regular, and there's no price_kind evidence on this item. Attach the regular-price evidence.); s34: partly (The quote doesn't say 399 € is the regular price, and there's no price_kind evidence. The answer also covers only Fernstudium Vollzeit; add the regular-price evidence.) | coverage: recognition: partly (Covers 'staatlich anerkannt', the B.A. and the ECTS. It doesn't address the professional 'staatliche Anerkennung' as Sozialarbeiter:in, which is the key recognition question for this degree.) | readability: readability of our sentences 55.0 < target 60",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "write"
+    },
+    {
+      "subject": "refresh:soziale-arbeit",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "research"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "Not released: all checks passed in round 3 (score 89.9), but top facts are gaps: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "gap accepted by the user",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "gap accepted by the user",
+      "step": "facts"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "approve_spend",
+      "reason": "The user approved up to $0.0125 for 4 keyword volume(s).",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "decline_spend",
+      "reason": "The user skipped the paid volume check; these keywords stay without volume for now.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "exception",
+      "reason": "Search volumes for 4 keyword(s) would cost about $0.0125 (spent $0.0906 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "resolve",
+      "reason": "Replaced by a newer spend request (d_e49d1abb3947).",
+      "step": "seo"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "decline_spend",
+      "reason": "The user skipped the paid volume check; these keywords stay without volume for now.",
+      "step": "seo"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ds_admission_ohne_abitur_all_1ed5dd",
+      "action": "trim",
+      "reason": "The value says more than the quote: zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ds_practice_Duales-Studium_2d5ebd",
+      "action": "trim",
+      "reason": "The value says more than the quote: Stunden, beim. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "Replaced by a newer copy of the same exception (changed evidence).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "resolve",
+      "reason": "gap accepted by the user",
+      "step": "facts"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "support: s9: partly (Leaves out 'darauf aufbauend': the quote says the work experience must come after the training. Add that condition.); s14: partly (Quote says 'Gebühren dafür' (fees for the trial month). Without 'dafür' the sentence reads as a general rule. Say 'für den Probemonat'.); s27: partly (Leaves out 'darauf aufbauend' (the experience must come after the training). Add that condition.); s28: partly (Answers the cost question only for the Duales Studium. Add the regular monthly Fernstudium prices.) | coverage: admission: partly (Covers the routes without Abitur and the lack of an NC, but never states the standard entry (Abitur/Fachabitur) or what the Duales Studium needs (a Praxispartner).); recognition: no (Only the degree name and ECTS. Nothing on state recognition, accreditation or staatliche Anerkennung as Sozialarbeiter*in.) | readability: readability of our sentences 47.4 < target 60 | keyword_fit: keyword 'soziale arbeit duales studium' missing at hero",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "keyword_placement: primary keyword 'soziale arbeit studieren' is not in the <title> | external_framing: s26: outside-world fact not said as one (needs one of typisch): 'Sozialarbeiter*innen leisten Erziehungs- und Beratungsarbeit.'; s27: outside-world fact not said as one (needs one of typisch): 'Das geht zum Beispiel in der Jugend- und Familienhilfe.'; s28: outside-world fact not said as one (needs one of typisch): 'An Kindertagesstätten, Horten und Schulen übernehmen sie pädagogische Aufgaben.' | keyword_minimum: keywords below minimum (50 % < 75 %) | support: s10: partly (Read on its own, this suggests a two-year apprenticeship is enough. The quote requires it plus at least three years of work experience. Merge s10 and s11 into one sentence.); s22: partly (In the quote, 'staatlich anerkannt' sits in a list describing your 'Wunschstudium', not the Hochschule itself, and the fact is filed under the 'nc' field. Cite a source that says the IU is state-recognised, or reword to match the quote.) | coverage: recognition: partly (Gives the degree and ECTS. The state-recognition claim rests on an ambiguous quote, and nothing says whether graduates get the professional state recognition as Sozialarbeiter*in, which is the key recognition question for this field.) | readability: readability of our sentences 49.1 < target 60 | keyword_fit: keyword 'soziale arbeit studieren' missing at title; keyword 'soziale arbeit berufsfelder' missing at career; keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Was kostet das Studium Soziale Arbeit?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "claims_cited: title: framing text carries a claim (judge): 'Soziale Arbeit studieren: Duales Studium & Fernstudium' | support: s9: partly (The quote allows study without Abitur only under named conditions (Techniker:in/Betriebswirt:in, Meisterbrief, or training plus work experience). Add 'wenn …' or the conditions to this sentence.); s29: partly (Answers the question, but leaves out the conditions the quote attaches. Add 'wenn Du … mitbringst' with the conditions.); s31: partly (The quote says applicants without Abitur 'haben die Chance', not that they 'können'. Keep the hedge. This FAQ also repeats the s29 question.); s33: partly (The quote limits this to the Duales Studium, but in this FAQ the sentence reads as true for the whole programme. Add 'Im Dualen Studium'.) | coverage: cost: partly (The prose covers only Dual (0 €) and the Fernstudium trial month. The Fernstudium monthly fees appear only in the table, and nothing covers what the Duales myStudium costs.); recognition: partly (Gives only the degree name and ECTS. Nothing says whether the degree is state-recognised or accredited, or about the professional staatliche Anerkennung for Sozialarbeiter:innen.) | readability: readability of our sentences 50.6 < target 60",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "support: s14: partly (The quote says 'Gebühren dafür', meaning fees for the trial month. Without 'dafür' the sentence reads as a general statement about fees. Write 'Für den Probemonat zahlst Du nur, wenn Du weitermachst.'); s31: partly ('brauchst' makes the Meisterbrief sound required, but the quote lists it as one of three routes. Write 'Das geht zum Beispiel mit einem Meisterbrief.') | coverage: admission: partly (Covers the routes without Abitur and that there is no NC. It never says that Abitur or Fachabitur is the regular entry requirement, although the s30 source gives it.); recognition: partly (Only gives the degree name and ECTS. Nothing says whether the degree is accredited or state-recognised, or covers the staatliche Anerkennung, which matters for this field. Add a sourced recognition fact.) | readability: readability of our sentences 47.4 < target 60 | keyword_fit: keyword 'soziale arbeit duales studium' missing at hero",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "claims_cited: title: framing text carries a claim (judge): 'Soziale Arbeit studieren: Duales Studium & Fernstudium' | external_framing: s26: outside-world fact not said as one (needs one of typisch): 'Sozialarbeiter*innen leisten Erziehungs- und Beratungsarbeit.'; s27: outside-world fact not said as one (needs one of typisch): 'Das gibt es zum Beispiel in der Jugend- und Familienhilfe.'; s28: outside-world fact not said as one (needs one of typisch): 'An Kindertagesstätten, Horten und Schulen übernehmen sie pädagogische Aufgaben.' | keyword_minimum: keywords below minimum (60 % < 75 %) | support: s9: partly (The quote only says people without Abitur 'haben die Chance', and only under conditions. The sentence makes it unconditional. Add the conditions or keep the hedge.); s11: partly (On its own the sentence suggests two years of training is enough. The quote requires it together with three years of work experience afterwards. Merge this with s12.) | readability: readability of our sentences 52.8 < target 60 | keyword_fit: keyword 'soziale arbeit berufsfelder' missing at career; keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Was kostet das Studium Soziale Arbeit?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "support: s34: partly (Doesn't answer the question: the trial month is not the Fernstudium cost. Add the regular monthly prices, labelled 'regulär'.) | coverage: recognition: partly (Says the university is staatlich anerkannt and gives the degree and ECTS. It says nothing about the professional state recognition as Sozialarbeiter:in, which applicants will look for.) | readability: readability of our sentences 53.3 < target 60 | keyword_fit: keyword 'soziale arbeit duales studium' missing at hero | refinement: section content scores 50 < 75: short_sentences, scannable",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "keyword_minimum: keywords below minimum (57.1 % < 75 %) | support: s4: partly (Both quotes limit this to the Duales Studium, but the sentence has no scope and reads as true for Duales myStudium too. Add 'Im Dualen Studium'.); s7: partly (The dates are correct, but the quote limits them to the Duales Studium and the sentence has no scope. Add 'im Dualen Studium'.); s8: partly (The quote comes from the general Duales-Studium model page, not the Soziale Arbeit page, so it doesn't confirm these exam formats for this programme. Cite a source for this programme or say the formats are typical of the Duales Studium in general.); s9: partly (The quote allows study without Abitur only under specific conditions, but the sentence states it without any. Add 'unter bestimmten Voraussetzungen' or name the conditions here.) | coverage: cost: partly (Gives the cost only for the Duales Studium (0€, fees paid by the practice partner). Nothing on the cost or funding of the Duales myStudium.); time_model: partly (Gives duration, start dates and exams only for the Duales Studium. Nothing on the Duales myStudium or on how study and work at the practice partner fit together.); recognition: partly (Names the degree and the ECTS, but doesn't say whether the degree is state-recognised or accredited, which is the question in the heading.); content: partly (Names three subject areas and says a specialisation can be chosen, but the specialisations aren't named and modules are barely described.) | readability: readability of our sentences 52.3 < target 60 | keyword_fit: keyword 'soziale arbeit duales studium' missing at hero; keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "keyword_minimum: keywords below minimum (71.4 % < 75 %) | support: s10: partly (On its own, this makes the training sound like enough. The quote requires the training plus at least 3 years of work experience after it. Merge s10 and s11 into one sentence.); s11: partly (Leaves out 'darauf aufbauend': the work experience must come after the training. Merge with s10 and keep that condition.) | coverage: cost: partly (Only covers the Duales Studium (0€ because the partner pays). It says nothing about costs for Duales myStudium, or what applies without a practice partner.); time_model: partly (Gives duration and start dates for the Duales Studium only. Duales myStudium is missing, and the weekly rhythm (2 campus days) sits in the content section instead of here.); admission: partly (The routes with and without Abitur are clear. For a dual programme it doesn't say whether you need a practice partner or how you find one.); recognition: partly (Gives the degree name and ECTS, but doesn't answer whether the degree is accredited or state-recognised.); content: partly (Names three topic areas and says you can choose a specialisation, but doesn't name the specialisations or give any module detail.) | readability: readability of our sentences 50.9 < target 60 | keyword_fit: keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "keyword_minimum: keywords below minimum (71.4 % < 75 %) | support: s4: partly (The quotes limit this to the Duales Studium, but the sentence doesn't name the model. Add 'Im Dualen Studium'.) | coverage: cost: partly (Only says the Duales Studium costs 0€ via the Praxispartner. Nothing on Duales myStudium costs, or on what happens without a Praxispartner.); time_model: partly (Covers the Duales Studium well (duration, start dates, two campus days per week). Nothing on Duales myStudium, the second model the page offers.); admission: partly (The Abitur and no-Abitur routes are clear. It doesn't say whether a Praxispartner or contract is needed to start a dual programme.); recognition: no (Gives only the degree name and ECTS. Nothing on accreditation or state recognition, which is what the heading asks.); content: partly (Names three topic areas and the option to specialise, but no modules or specialisation names.) | readability: readability of our sentences 51.7 < target 60 | keyword_fit: keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions",
+      "step": "write"
+    },
+    {
+      "subject": "routine pick decisions",
+      "action": "pick",
+      "reason": "138 routine pick decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "routine accept decisions",
+      "action": "accept",
+      "reason": "106 routine accept decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "routine merge decisions",
+      "action": "merge",
+      "reason": "65 routine merge decisions, not listed one by one",
+      "step": "summary"
+    },
+    {
+      "subject": "state_recognition",
+      "action": "gap accepted",
+      "reason": "gap accepted by the user",
+      "step": "facts"
+    },
+    {
+      "subject": "page soziale-arbeit",
+      "action": "exception",
+      "reason": "keywords below minimum (71.4 % < 75 %); no pass after 3 rounds; kept round 2 (failed gates: keyword_minimum; not run: external_framing, price_label; score 79.6, target 80)",
+      "step": "build"
+    }
+  ],
+  "checks": [
+    {
+      "name": "claims_cited",
+      "status": "pass",
+      "why": "19 sentences, 18 fact sentences"
+    },
+    {
+      "name": "facts_allowed",
+      "status": "pass",
+      "why": "14 cited fact ids"
+    },
+    {
+      "name": "numbers_in_facts",
+      "status": "pass",
+      "why": "19 sentences + title/meta + 5 fact-box values"
+    },
+    {
+      "name": "no_unsupported",
+      "status": "pass",
+      "why": "28 judge verdicts on facts"
+    },
+    {
+      "name": "no_proof_on_page",
+      "status": "pass",
+      "why": "rendered HTML"
+    },
+    {
+      "name": "du",
+      "status": "pass",
+      "why": "visible text, title, meta"
+    },
+    {
+      "name": "one_primary_cta",
+      "status": "pass",
+      "why": "primary CTAs in the HTML"
+    },
+    {
+      "name": "no_pressure",
+      "status": "pass",
+      "why": "visible text, title, meta"
+    },
+    {
+      "name": "glossary",
+      "status": "pass",
+      "why": "2 forbidden terms"
+    },
+    {
+      "name": "no_keyword_stuffing",
+      "status": "pass",
+      "why": "no_keyword_stuffing"
+    },
+    {
+      "name": "keyword_placement",
+      "status": "pass",
+      "why": "keyword_placement"
+    },
+    {
+      "name": "page_design",
+      "status": "pass",
+      "why": "page_design"
+    },
+    {
+      "name": "headings",
+      "status": "pass",
+      "why": "headings"
+    },
+    {
+      "name": "external_framing",
+      "status": "not_run",
+      "why": "not run: no sentence cites an outside-world fact of a listed field"
+    },
+    {
+      "name": "price_label",
+      "status": "not_run",
+      "why": "not run: the page shows and cites no price"
+    },
+    {
+      "name": "keyword_minimum",
+      "status": "fail",
+      "why": "keywords below minimum (71.4 % < 75 %)"
+    },
+    {
+      "name": "links",
+      "status": "pass",
+      "why": "links"
+    },
+    {
+      "name": "top_facts",
+      "status": "fail",
+      "why": "top fact is a gap: price"
+    },
+    {
+      "name": "keyword_fit",
+      "status": "fail",
+      "why": "keyword 'Kann ich Soziale Arbeit ohne Abitur studieren?' missing at faq questions; keyword 'Kann ich ohne Abitur Soziale Arbeit studieren?' missing at faq questions"
+    },
+    {
+      "name": "score:support",
+      "status": "scored",
+      "why": "0.944 × 0.4 = 37.8 points, lost 2.2"
+    },
+    {
+      "name": "score:coverage",
+      "status": "scored",
+      "why": "0.5 × 0.3 = 15 points, lost 15"
+    },
+    {
+      "name": "score:readability",
+      "status": "scored",
+      "why": "0.509 × 0.2 = 10.2 points, lost 9.8"
+    },
+    {
+      "name": "score:glossary",
+      "status": "scored",
+      "why": "1.0 × 0.1 = 10 points, lost 0"
+    },
+    {
+      "name": "score:total",
+      "status": "scored",
+      "why": "0.7 × quality 73 + 0.3 × SEO 95.2 = 79.6 (target 80)"
+    },
+    {
+      "name": "rationale",
+      "status": "pass",
+      "why": "269 numbers, 5 TL;DR lines"
+    }
+  ],
+  "derived": [
+    {
+      "value": 14,
+      "what": "facts used = distinct fact ids in report trace"
+    },
+    {
+      "value": 8,
+      "what": "gaps = entries in report gaps"
+    },
+    {
+      "value": 3,
+      "what": "index of section cost in the question sections of config/build.yaml"
+    },
+    {
+      "value": 4,
+      "what": "index of section time_model in the question sections of config/build.yaml"
+    },
+    {
+      "value": 2,
+      "what": "index of section admission in the question sections of config/build.yaml"
+    },
+    {
+      "value": 5,
+      "what": "index of section recognition in the question sections of config/build.yaml"
+    },
+    {
+      "value": 1,
+      "what": "index of section content in the question sections of config/build.yaml"
+    },
+    {
+      "value": 138,
+      "what": "count of routine 'pick' decisions in the decision log"
+    },
+    {
+      "value": 106,
+      "what": "count of routine 'accept' decisions in the decision log"
+    },
+    {
+      "value": 65,
+      "what": "count of routine 'merge' decisions in the decision log"
+    },
+    {
+      "value": 37.8,
+      "what": "support points = 100 × 0.944 × 0.4"
+    },
+    {
+      "value": 2.2,
+      "what": "support points lost = 100 × 0.4 − 37.8"
+    },
+    {
+      "value": 15.0,
+      "what": "coverage points = 100 × 0.5 × 0.3"
+    },
+    {
+      "value": 15.0,
+      "what": "coverage points lost = 100 × 0.3 − 15.0"
+    },
+    {
+      "value": 10.2,
+      "what": "readability points = 100 × 0.509 × 0.2"
+    },
+    {
+      "value": 9.8,
+      "what": "readability points lost = 100 × 0.2 − 10.2"
+    },
+    {
+      "value": 10.0,
+      "what": "glossary points = 100 × 1.0 × 0.1"
+    },
+    {
+      "value": 0.0,
+      "what": "glossary points lost = 100 × 0.1 − 10.0"
+    }
+  ]
+}
