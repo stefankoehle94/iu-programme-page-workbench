@@ -353,6 +353,9 @@ def check_external_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> C
                        checked=f"{hits} sentences citing outside-world facts")
 
 
+PRICE_AMOUNT = re.compile(r"\d|€|\bEuro\b", re.I)
+
+
 def check_price_label(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckResult:
     """Stefan: "Regular price, labelled". Every code-built price (fact box, tables,
     study_models) comes from a fact IU · 2 marked as the regular price and carries the regular
@@ -391,7 +394,10 @@ def check_price_label(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckR
                  if (facts_by_id.get(i) or {}).get("field") in fields]
         if snt.get("type") == "fact" and cites:
             n += 1
-            if not _phrase_at_word_start("regulär", snt.get("text") or ""):
+            # only a sentence that states an amount shows a price (real run 2026-12-02: "Der
+            # Preis hängt vom gewählten Zeitmodell ab." cites the price fact but labels nothing)
+            states_amount = bool(PRICE_AMOUNT.search(snt.get("text") or ""))
+            if states_amount and not _phrase_at_word_start("regulär", snt.get("text") or ""):
                 issues.append(f"{snt['id']}: price sentence without 'regulär': "
                               f"'{snt.get('text')}'")
             for fid in cites:

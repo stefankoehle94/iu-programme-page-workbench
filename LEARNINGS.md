@@ -25,6 +25,7 @@
 - Source discovery by rule (search / topic / disabled) gave comparable results for all 5 programmes from a clean state in one command; a gap now names the rule that could not find a source.
 - Exception cards: one card per cause (fold "not released" into the gap that causes it) and plain-words context (what was checked, what happens if nobody acts) turned a log line into a decision the user can make.
 - Auto-promote: code review found that a missing `simulated` flag counted as real visitors. A guard that lets something go live must accept only an explicit "yes, real", never a missing value.
+- Phase 5: one comparison module scores the old iu.de snapshot and the new page with the same code; a measure the old page can't support shows "not measurable", never 0.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
@@ -54,6 +55,8 @@
 - Logging an exception again with new evidence left the old copy open (6 open copies of one exception); a newer copy must close the older one.
 - Official pages list things as lines, not sentences (BERUFENET "<Name> (weiterführend)"); an LLM told to quote whole sentences then picks a generic sentence. Read such lists by a rule in config, one fact per line.
 - A request saved as "hold" before its exception kind existed never showed as a card, and "$0.01" hid a $0.0125 estimate. Check a new card against the live data, not only against the contract.
+- Phase 5 comparison first counted every menu link on the old page as a next step but only marked CTAs on the new page (old 9 → new 1). The code review caught it; compare old and new with one rule, never "marker if present, else something else".
+- The first real `create --all` found three things the fake-runner proof could not: a price gate too strict for a sentence with no amount, an H1 template that can't hold an abbreviated keyword ("bwl studieren"), and price facts rejected for 2 of 5 programmes. Run the real pipeline once early, on all programmes.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).

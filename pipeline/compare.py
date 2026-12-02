@@ -200,7 +200,8 @@ def status_of(report: dict) -> str:
     gaps = dec.get("top_fact_gaps") or []
     m = FAILED_GATES.search(reason)
     failed = {g.strip() for g in m.group(1).split(",")} - {"", "none"} if m else None
-    if gaps and failed == {"top_facts"} and not dec.get("not_run"):
+    # gap-only: a round passed every gate (passed_round), or the only failed gate is top_facts
+    if gaps and not dec.get("not_run") and (report.get("passed_round") or failed == {"top_facts"}):
         return "exception: " + ", ".join(gaps)
     return f"exception: {reason}"
 
@@ -276,8 +277,17 @@ def render_markdown(results: list[dict]) -> str:
             cells.append(f"{show(r['old'][proxy])} → {new}")
         status = r["status"].replace("|", "/")
         lines.append(f"| {r['name']} | {status} | " + " | ".join(cells) + " |")
-    lines += ["", "Old page = the saved hub snapshot named in each row of "
-              "`data/compare/summary.json` (`old_source`).", ""]
+    lines += ["", "Notes:",
+              "- Old page = the saved hub snapshot named in each row of "
+              "`data/compare/summary.json` (`old_source`).",
+              "- Decision questions and readability read the page content without menus, header "
+              "and footer, on both pages. Next steps, Du and SEO read the whole page.",
+              "- Readability is Flesch-Amstad (0–100, higher is easier). It is not the build score "
+              "named in the status column (\"score …, target 80\").",
+              "- Claims traced: share of page sentences with fact ids. The rest are framing "
+              "sentences (e.g. the invitation to the next step), which make no claim.",
+              "- Decision questions count as answered when a term from config/build.yaml "
+              "`compare.questions` appears (a coarse proxy: substring match).", ""]
     return "\n".join(lines)
 
 

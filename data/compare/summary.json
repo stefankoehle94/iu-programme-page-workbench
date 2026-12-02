@@ -52,23 +52,23 @@
           }
         }
       },
-      "status": "exception: no pass after 3 rounds; kept round 3 (failed gates: claims_cited; not run: none; score 87.2, target 80)",
+      "status": "exception: state_recognition",
       "new": {
         "decision_coverage": {
           "value": 1.0,
           "detail": {
-            "admission": 33.8,
-            "cost": 43.4,
-            "time_model": 4.2,
-            "recognition": 70.3,
-            "career": 77.6
+            "admission": 35.0,
+            "cost": 14.1,
+            "time_model": 3.8,
+            "recognition": 73.5,
+            "career": 79.6
           }
         },
         "traceability": {
-          "value": 97.5,
+          "value": 97.2,
           "detail": {
-            "claims": 40,
-            "with_facts": 39,
+            "claims": 36,
+            "with_facts": 35,
             "unsupported": 0
           }
         },
@@ -83,7 +83,7 @@
           }
         },
         "plain_german": {
-          "value": 49.8,
+          "value": 46.9,
           "detail": {
             "du": "pass",
             "glossary": "pass"
@@ -100,8 +100,8 @@
           "value": 100.0,
           "detail": {
             "h1_count": 1,
-            "title": "Soziale Arbeit studieren: Bachelor an der IU",
-            "meta_description": "Soziale Arbeit studieren an der IU: Infos zu Inhalten, Zulassung, Kosten und Studienmodellen im Bachelor.",
+            "title": "Soziale Arbeit studieren: Zugang, Kosten und Berufe",
+            "meta_description": "Soziale Arbeit studieren: Hier erfährst Du, was Du lernst, wer starten kann, was das Studium kostet und welche Berufsfelder es gibt.",
             "noindex": false,
             "issues": []
           }
@@ -162,23 +162,23 @@
           }
         }
       },
-      "status": "exception: no pass after 3 rounds; kept round 3 (failed gates: none; not run: none; score 79.6, target 80)",
+      "status": "exception: no pass after 3 rounds; kept round 1 (failed gates: price_label; not run: none; score 81.1, target 80)",
       "new": {
         "decision_coverage": {
-          "value": 0.6,
+          "value": 0.8,
           "detail": {
-            "admission": 27.6,
-            "cost": 14.5,
+            "admission": 30.8,
+            "cost": 13.2,
             "time_model": 3.4,
             "recognition": null,
-            "career": null
+            "career": 72.3
           }
         },
         "traceability": {
-          "value": 96.3,
+          "value": 96.7,
           "detail": {
-            "claims": 27,
-            "with_facts": 26,
+            "claims": 30,
+            "with_facts": 29,
             "unsupported": 0
           }
         },
@@ -193,7 +193,7 @@
           }
         },
         "plain_german": {
-          "value": 54.9,
+          "value": 50.9,
           "detail": {
             "du": "pass",
             "glossary": "pass"
@@ -210,8 +210,8 @@
           "value": 100.0,
           "detail": {
             "h1_count": 1,
-            "title": "Psychologie studieren | IU",
-            "meta_description": "Alle Infos zum Psychologie Studium: Zulassung, Kosten und Start. Lies nach, was Du wissen musst.",
+            "title": "Psychologie studieren: Zulassung, Kosten, Berufsfelder",
+            "meta_description": "Psychologie studieren und das Studium gut planen: Hier findest Du Infos zu Inhalten, Zulassung, Kosten, Zeitmodell und Berufsfeldern.",
             "noindex": false,
             "issues": []
           }
@@ -270,8 +270,61 @@
           }
         }
       },
-      "status": "not built",
-      "new": null
+      "status": "exception: no pass after 3 rounds; kept round 3 (failed gates: keyword_placement; not run: price_label; score 83.6, target 80)",
+      "new": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 33.7,
+            "cost": 46.0,
+            "time_model": 3.9,
+            "recognition": null,
+            "career": 82.0
+          }
+        },
+        "traceability": {
+          "value": 97.1,
+          "detail": {
+            "claims": 34,
+            "with_facts": 33,
+            "unsupported": 0
+          }
+        },
+        "one_next_step": {
+          "value": 1,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern"
+            ],
+            "marked_primary": 1
+          }
+        },
+        "plain_german": {
+          "value": 41.8,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": 0,
+          "detail": {
+            "open_conflicts": 0,
+            "shown_with_two_values": []
+          }
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "BWL studieren: Betriebswirtschaftslehre im Überblick",
+            "meta_description": "BWL Studium im Überblick: Zulassung, Kosten, Studienstart und Berufsfelder der Betriebswirtschaftslehre. Hier findest Du die wichtigsten Infos.",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      }
     },
     {
       "slug": "gesundheitsmanagement",
@@ -325,8 +378,61 @@
           }
         }
       },
-      "status": "not built",
-      "new": null
+      "status": "exception: state_recognition",
+      "new": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 36.0,
+            "cost": 14.0,
+            "time_model": 3.6,
+            "recognition": null,
+            "career": 79.5
+          }
+        },
+        "traceability": {
+          "value": 97.1,
+          "detail": {
+            "claims": 35,
+            "with_facts": 34,
+            "unsupported": 0
+          }
+        },
+        "one_next_step": {
+          "value": 1,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern"
+            ],
+            "marked_primary": 1
+          }
+        },
+        "plain_german": {
+          "value": 40.6,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": 0,
+          "detail": {
+            "open_conflicts": 0,
+            "shown_with_two_values": []
+          }
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Gesundheitsmanagement studieren: Infos zu Studium und Beruf",
+            "meta_description": "Gesundheitsmanagement studieren: Hier findest Du Infos zu Zulassung, Kosten, Dauer und Berufsfeldern. So findest Du schnell heraus, ob das Studium zu Dir passt.",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      }
     },
     {
       "slug": "wirtschaftspsychologie",
@@ -380,8 +486,61 @@
           }
         }
       },
-      "status": "not built",
-      "new": null
+      "status": "exception: not run: price_label (the page shows and cites no price). A required check had no input, so the page can't be released (score 82.2).",
+      "new": {
+        "decision_coverage": {
+          "value": 0.8,
+          "detail": {
+            "admission": 31.5,
+            "cost": 45.5,
+            "time_model": 7.5,
+            "recognition": null,
+            "career": 75.9
+          }
+        },
+        "traceability": {
+          "value": 93.3,
+          "detail": {
+            "claims": 30,
+            "with_facts": 28,
+            "unsupported": 0
+          }
+        },
+        "one_next_step": {
+          "value": 1,
+          "detail": {
+            "by": "distinct next-step labels in the content (compare.cta_terms)",
+            "labels": [
+              "studienbroschüre anfordern"
+            ],
+            "marked_primary": 1
+          }
+        },
+        "plain_german": {
+          "value": 42.4,
+          "detail": {
+            "du": "pass",
+            "glossary": "pass"
+          }
+        },
+        "consistency": {
+          "value": 0,
+          "detail": {
+            "open_conflicts": 0,
+            "shown_with_two_values": []
+          }
+        },
+        "seo_health": {
+          "value": 100.0,
+          "detail": {
+            "h1_count": 1,
+            "title": "Wirtschaftspsychologie studieren: Voraussetzungen und Berufe",
+            "meta_description": "Wirtschaftspsychologie studieren: Das lernst Du, wer zugelassen wird und welche Berufsfelder es gibt. Hier findest Du den Überblick.",
+            "noindex": false,
+            "issues": []
+          }
+        }
+      }
     }
   ]
 }

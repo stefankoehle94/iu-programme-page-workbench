@@ -417,3 +417,13 @@ def test_no_questions_in_config_is_not_measurable_not_zero():
     c["compare"]["questions"] = {}
     p = score_page(fc.good_html(), fc.rules(), c)["decision_coverage"]
     assert p["value"] is None and "questions" in p["not_measurable"]
+
+
+def test_real_gap_only_reason_after_a_passing_round_shows_the_gap(tmp_path):
+    """Real run 2026-12-02: a page that passed every gate but has a top-fact gap."""
+    reason = ("all checks passed in round 3 (score 89.9), but top facts are gaps: "
+              "state_recognition")
+    rep = fc.exception_report(reason, ["state_recognition"])
+    rep["passed_round"] = 3
+    root = fc.make_root(tmp_path, report=rep)
+    assert compare_programme("testprogramm", root)["status"] == "exception: state_recognition"

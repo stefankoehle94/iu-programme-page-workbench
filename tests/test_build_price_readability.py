@@ -668,3 +668,20 @@ def test_the_writer_never_gets_a_non_regular_price_fact(tmp_path):
     run(runner, doc=fp.doc_with_promo(), tmp_path=tmp_path)
     user = next(c for c in runner.calls if c["role"] == "writer")["user"]
     assert fp.PROMO_ID not in user and "f_price_fern" in user
+
+
+# ===== real run 2026-12-02 (Psychologie): a sentence citing the price fact without an amount =====
+
+def test_a_price_sentence_without_an_amount_needs_no_regulaer():
+    """'Der Preis hängt vom gewählten Zeitmodell ab.' shows no price, so it labels nothing."""
+    page = fx.edit_sentence(fp.labelled_page(), "s4",
+                            text="Der Preis hängt vom gewählten Zeitmodell ab.")
+    assert status(price_gate(page)) == "pass"
+
+
+@pytest.mark.parametrize("text", ["Das Fernstudium kostet 359 € im Monat.",
+                                  "Ab 249 Euro im Monat zahlst Du.",
+                                  "Das Studium kostet ein paar hundert Euro."])
+def test_a_price_sentence_with_an_amount_still_needs_regulaer(text):
+    page = fx.edit_sentence(fp.labelled_page(), "s4", text=text)
+    assert status(price_gate(page)) == "fail"
