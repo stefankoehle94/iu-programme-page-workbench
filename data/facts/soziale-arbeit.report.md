@@ -93,6 +93,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **contents** (iu): proposed, but every proposal failed the checks: quote not found word for word in the cited source
 - **modules_per_semester** (iu): not found in sources
 
+## Open exceptions (wait for the user)
+
+- top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
+
 ## Unresolved conflicts
 
 - none

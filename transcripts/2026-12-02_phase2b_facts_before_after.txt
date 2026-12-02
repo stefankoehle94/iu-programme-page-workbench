@@ -1,0 +1,126 @@
+accepted before: 57  after: 37
+per field before/after:
+  accreditation              1 ->   0
+  admission_abitur           1 ->   1
+  admission_ohne_abitur      8 ->   8
+  career_fields              2 ->   0
+  contents                   1 ->   0
+  degree                     1 ->   1
+  duration                   6 ->   5
+  ects                       3 ->   3
+  exam_format                5 ->   3
+  funding                    7 ->   2
+  learning_method            3 ->   1
+  nc                         1 ->   1
+  practice                   2 ->   1
+  price                      4 ->   3
+  semester_abroad            1 ->   1
+  specialisations            3 ->   3
+  state_recognition          1 ->   0
+  study_models               3 ->   1
+  study_start                3 ->   2
+  trial_month                1 ->   1
+
+LOST (36):
+- accreditation [None] 'Duales Studium: duales Präsenzstudium akkreditiert; Duales myStudium: duales Fernstudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- admission_ohne_abitur [Duales Studium] 'mindestens drei Jahre Berufserfahrung** im erlernten Beruf' (src_iu-de_duales-studium_zulassung)
+    why: not proposed again this run
+- admission_ohne_abitur [None] 'Möglich aufgrund beruflicher Qualifikation im Bachelorprogramm' (src_iu-de_hochschule_faq)
+    why: not proposed again this run
+- admission_ohne_abitur [None] 'Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung' (src_iu-de_bachelor_soziale-arbeit)
+    why: not proposed again this run
+- admission_ohne_abitur [None] 'Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast, wie z. B. Betriebswirt:in,' (src_iu-de_zulassung_studieren-ohne-abitur)
+    why: not proposed again this run
+- career_fields [None] 'Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- career_fields [None] 'Einrichtungen der Sozialen Arbeit, öffentlicher Dienst, ambulanter Kontext, Unternehmen bzw. Träger der Sozialen Arbeit' (src_iu-de_bachelor_soziale-arbeit)
+    why: authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- contents [None] 'Sozialpädagogik, Beratung, Recht, Methoden Sozialer Arbeit, Fallarbeit' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- degree [None] 'Bachelor of Arts (B.A.) Soziale Arbeit' (src_iu-de_bachelor_soziale-arbeit)
+    why: not proposed again this run
+- duration [Fernstudium] '36, 48 oder 72 Monate, je nach Zeitmodell' (src_iu-de_bachelor_soziale-arbeit)
+    why: not proposed again this run
+- exam_format [Duales myStudium] 'Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum' (src_iu-de_duales-studium_faq)
+    why: claim: the fact names the study model 'Duales myStudium', but the quote does not
+- exam_format [None] '100% online, alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten' (src_iu-de_hochschule_qualitaet_akkreditierung)
+    why: not proposed again this run
+- exam_format [None] 'Online-Klausuren oder Präsenzklausuren an Prüfungszentren' (src_iu-de_fernstudium_faq)
+    why: not proposed again this run
+- exam_format [None] 'Online-Prüfungen oder am Prüfungszentrum' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- funding [Duales Studium] 'Finanzierung durch Praxispartner' (src_iu-de_finanzielles_kosten)
+    why: not proposed again this run
+- funding [Duales Studium] 'Praxispartner übernimmt die Studiengebühren komplett' (src_iu-de_duales-studium_finanzierung)
+    why: claim: the fact names the study model 'Duales Studium', but the quote does not
+- funding [Duales Studium] 'Praxispartner übernimmt in der Regel die Studiengebühren' (src_iu-de_hochschule_faq)
+    why: not proposed again this run
+- funding [Duales Studium] 'Studiengebühren werden vom Praxispartner übernommen' (src_iu-de_zulassung_studieren-ohne-abitur)
+    why: claim: the fact names the study model 'Duales Studium', but the quote does not
+- funding [None] 'Praxispartner übernimmt Studiengebühren' (src_iu-de_duales-studium_faq)
+    why: not proposed again this run
+- funding [None] 'Stipendien, BAföG, Studienkredite, Arbeitgeberfinanzierung' (src_iu-de_finanzielles_kosten)
+    why: not proposed again this run
+- funding [None] 'Studiengebühren übernimmt der Praxispartner' (src_iu-de_duales-studium_studienmodell)
+    why: claim: the fact names the study model 'Duales Studium', but the quote does not
+- learning_method [Duales Studium] 'Lehrveranstaltungen an zwei Tagen pro Woche am Campus' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- learning_method [Duales myStudium] 'Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- learning_method [Fernstudium] 'Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- practice [Duales Studium] 'Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- practice [Fernstudium] 'Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- price [Duales Studium] '0€, Praxispartner übernimmt Studiengebühren' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- price [Fernstudium Teilzeit I] '308 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- price [Fernstudium Teilzeit II] '235 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- price [Fernstudium Vollzeit] '351 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: not proposed again this run
+- state_recognition [None] 'IU ist staatlich anerkannt' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- study_models [Fernstudium] 'Vollzeit, Teilzeit I, Teilzeit II' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+    why: claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not; claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not; claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
+- study_models [None] 'Deinen Soziale Arbeit Bachelor kannst Du in verschiedenen Studienformen studieren.' (src_iu-de_bachelor_soziale-arbeit)
+    why: not proposed again this run
+- study_models [None] 'Duales Studium, Duales myStudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+    why: not proposed again this run
+- study_start [Fernstudium] 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.' (src_iu-de_fernstudium_einschreibung-und-zulassung)
+    why: rejected
+- study_start [Virtuelles Duales Studium] 'Oktober 2027' (src_iu-de_duales-studium_faq)
+    why: quote too short (min 2 words, 8 characters): 'Das'; number(s) in value not in quote: 2027; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+
+NEW (16):
+- admission_ohne_abitur [None] 'auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen' (src_iu-de_hochschule_faq)
+- admission_ohne_abitur [None] 'Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- admission_ohne_abitur [None] 'Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung' (src_iu-de_bachelor_soziale-arbeit)
+- admission_ohne_abitur [None] 'Wenn Du eine berufliche Aufstiegsfortbildung (mindestens DQR 6) abgeschlossen hast' (src_iu-de_zulassung_studieren-ohne-abitur)
+- degree [None] 'Bachelor of Arts (B.A.)' (src_iu-de_bachelor_soziale-arbeit)
+- exam_format [None] 'ob Du Deine Klausuren 24/7 online oder lieber klassisch vor Ort an einem unserer über 45 Prüfungszentren ablegst.' (src_iu-de_fernstudium_lerntools-und-pruefungen)
+- exam_format [None] 'Online-Klausur mit Proctor (Videoaufsicht)' (src_iu-de_fernstudium_lerntools-und-pruefungen)
+- funding [Duales Studium] 'Praxispartner übernimmt die Studiengebühren (0€)' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- funding [Duales Studium] 'Praxispartner übernimmt Studiengebühren' (src_iu-de_hochschule_faq)
+- learning_method [Duales Studium] 'Lehrveranstaltungen am Campus an zwei Tagen pro Woche, vereinzelt online' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- practice [Duales Studium] '20 h/Woche bei Praxispartner' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- price [Fernstudium Teilzeit I] '344 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- price [Fernstudium Teilzeit II] '259 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- price [Fernstudium Vollzeit] '399 € mtl.' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+- study_models [None] 'Duales Studium und Duales myStudium' (src_iu-de_bachelor_soziale-arbeit_duales-studium)
+- study_start [Fernstudium] 'Ab heute, oder zum Wunschtermin' (src_iu-de_bachelor_soziale-arbeit_fernstudium)
+
+GAPS before: ['modules_per_semester', 'next_degree']
+GAPS after:
+- public_funding (NEW): only IU's own pages say this; it needs an independent official source, and none was found
+- state_recognition (NEW): only IU's own pages say this; it needs an independent official source, and none was found
+- accreditation (NEW): only IU's own pages say this; it needs an independent official source, and none was found
+- career_fields (NEW): only IU's own pages say this; it needs an independent official source, and none was found
+- next_degree: only IU's own pages say this; it needs an independent official source, and none was found
+- contents (NEW): proposed, but every proposal failed the checks: quote not found word for word in the cited source
+- modules_per_semester: not found in sources
+
+independent sources used: none

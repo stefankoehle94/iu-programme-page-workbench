@@ -608,7 +608,7 @@ KIND_TEXT = {"programme": "the programme's own IU page", "iu": "an IU-wide page"
              "independent": "an independent official source"}
 
 
-def render_report(doc: dict) -> str:
+def render_report(doc: dict, open_exceptions: list[dict] | None = None) -> str:
     """The proof for a programme's facts (no sources list on the page; Stefan 2026-12-02):
     every accepted fact with its quote, page and date, every gap and rejection with its
     reason. Written to data/facts/<slug>.report.md."""
@@ -625,6 +625,9 @@ def render_report(doc: dict) -> str:
                      f"{(f.get('fetched_at') or '')[:10]}, {KIND_TEXT.get(f.get('page_kind'), '?')}")
     lines += ["", "## Gaps (stay off the page)", ""]
     lines += [f"- **{g['field']}** ({g.get('authority')}): {g['reason']}" for g in doc.get("gaps", [])]
+    lines += ["", "## Open exceptions (wait for the user)", ""]
+    lines += [f"- {e.get('exception_kind')}: {e['subject']} — {e['reason']}"
+              for e in open_exceptions or []] or ["- none"]
     lines += ["", "## Unresolved conflicts", ""]
     lines += [f"- **{c['field']}** ({c['model']}): {' vs. '.join(c['values'])}"
               for c in doc.get("conflicts", [])] or ["- none"]

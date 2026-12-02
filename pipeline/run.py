@@ -119,7 +119,10 @@ def cmd_facts(args) -> int:
                                                    reasons[f["id"]]["reason"])
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    out.with_suffix(".report.md").write_text(render_report(doc), encoding="utf-8")
+    from pipeline.decisions import load_decisions, open_exceptions
+    still_open = [e for e in open_exceptions(load_decisions(DECISIONS_DIR, args.programme))
+                  if e["step"] == "facts"]
+    out.with_suffix(".report.md").write_text(render_report(doc, still_open), encoding="utf-8")
     status = {}
     for f in doc["facts"]:
         status[f["status"]] = status.get(f["status"], 0) + 1
