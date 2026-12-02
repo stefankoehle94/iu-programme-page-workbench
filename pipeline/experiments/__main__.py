@@ -68,6 +68,8 @@ def propose(exp_id: str, result: dict | None = None) -> int:
         result = json.loads(path.read_text(encoding="utf-8"))
     slug = plan["spec"]["slug"]
     page = json.loads((ROOT / "data" / "pages" / slug / "page.json").read_text("utf-8"))
+    rep_path = ROOT / "data" / "pages" / slug / "report.json"
+    page_report = json.loads(rep_path.read_text("utf-8")) if rep_path.exists() else None
     fact_doc = json.loads((ROOT / "data" / "facts" / f"{slug}.json").read_text("utf-8"))
     allowed = set(load_build_config()["allowed_statuses"])
     proposal = propose_flow(plan, result["decision"], result["intent_stats"], page,
@@ -77,7 +79,8 @@ def propose(exp_id: str, result: dict | None = None) -> int:
                                 (ROOT / "config" / "sources.yaml").read_text("utf-8")),
                             rules=load_rules(), flow_cfg=cfg.get("flow_proposals") or {},
                             exp_dir=EXP_DIR, decisions_dir=DECISIONS_DIR,
-                            variants_path=ROOT / "variants" / f"{slug}.yaml")
+                            variants_path=ROOT / "variants" / f"{slug}.yaml",
+                            page_report=page_report)
     report = (render_report(plan, result["stats"], result["decision"], result["intent_stats"],
                             proposal["weak_spot"], True) + "\n" + proposal_section(proposal))
     if not check_report(report, True).passed:

@@ -95,104 +95,49 @@ def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url:
     return rec
 
 
-# ---------- pipeline diagram (2026-12-02: the pipeline decides, the user handles exceptions) --
-# Per step: (kind, label, agent key or None). kind: agent = model call, code = coded check,
-# rule or logged decision, human = the user (only exceptions and publishing), tool = outside data.
-PIPELINE_NODES = {
-    "define":   [("human", "The user picks a page\nor adds a new one", None)],
-    "research": [("code", "Snapshot iu.de pages\n(robots.txt, allowed domains)", None),
-                 ("code", "Source tiers + hashes", None)],
-    "facts":    [("agent", "Extractor agent\nproposes facts + quotes", "extractor"),
-                 ("code", "Fact gates: quote on page,\nscope, numbers, tiers", None),
-                 ("code", "Decide: accept / trim / reject / gap\n(logged with reason)", None),
-                 ("human", "Exception to the user:\ntop-fact gap, unresolved conflict", None)],
-    "seo":      [("code", "Keyword ideas from sources", None),
-                 ("tool", "Search volume tool", None),
-                 ("code", "Pick keywords\n(logged with reason)", None)],
-    "write":    [("agent", "Writer agent\npage from facts only", "writer"),
-                 ("code", "Text checks: Du, 1 CTA,\nno pressure, readability, SEO", None),
-                 ("agent", "Judge agent\nevery claim vs facts", "judge"),
-                 ("agent", "Reviser agent\nfixes what failed", "reviser"),
-                 ("code", "Release at score 80+\n(logged; 3 failed rounds = exception)", None),
-                 ("human", "The user publishes", None)],
-    "variants": [("agent", "Writer: variant per entry point", "writer"),
-                 ("code", "Same checks + judge,\nrelease (logged)", None)],
-    "interact": [("code", "Intent rules (?intent=)", None),
-                 ("agent", "Intent classifier (optional)", "intent")],
-    "tracking": [("code", "Own tracker +\nsimulated visitors", None),
-                 ("code", "Winner by fixed statistical rule\n(logged with evidence)", None),
-                 ("human", "The user publishes the winner", None)],
-}
-_STYLE = {"agent": 'shape=box, style="rounded,filled", fillcolor="#dbe8ff"',
-          "code": 'shape=box, style="filled", fillcolor="#eeeeee"',
-          "human": 'shape=box, style="rounded,filled,bold", fillcolor="#ffd8a8"',
-          "tool": 'shape=cylinder, style="filled", fillcolor="#e6f4ea"'}
+# ---------- How it works (Workbench v3, approved 2026-12-02): the automated flow ----------
+# Four big boxes: the user starts, agents decide and log, the user publishes. Exceptions and
+# the learning loop as lanes below. Styles live in app/theme.py (IU tokens).
+FLOW = [
+    ("user", "1 · Create page", "Picks a programme and clicks <b>Create page</b>. "
+     "Nothing else is needed to start.", ()),
+    ("agents", "2 · Research &amp; facts", "Save IU's pages. Extract facts with quotes; coded "
+     "gates accept, trim or reject each one. Pick keywords with search volume.", ("extractor",)),
+    ("agents", "3 · Write &amp; check", "The writer builds the page from accepted facts only. "
+     "Checks and the judge score it; the reviser fixes it. Up to 3 rounds.",
+     ("writer", "judge", "reviser")),
+    ("user", "4 · Publish", "Released at score 80+ with every hard check passing. "
+     "The user decides when it goes live.", ()),
+]
+EXCEPTION_LANE = ("<b>Exceptions go to the user</b> · any step can stop here: a top fact is "
+                  "missing · a conflict the rules can't settle · a check still fails after 3 "
+                  "rounds · a step failed or isn't built. Everything else is decided by the "
+                  "pipeline and <b>logged with its reason</b>; the user can overrule any decision.")
+LOOP_LANE = ("<b>↻ Learning loop (after publish)</b> · track visitors → A/B test variants → a "
+             "fixed statistical rule picks the winner → winners update the writing rules → the "
+             "next <b>Create page</b> uses them.")
 
 
-def _q(text: str) -> str:
-    return '"' + text.replace('"', "'").replace("\n", "\\n") + '"'
+def how_it_works_html(models: dict) -> str:
+    """The 'How it works' diagram as plain HTML boxes, readable without zooming.
+    Agent boxes name their models from config/models.yaml."""
+    from html import escape
+    boxes = []
+    for who, title, text, agents in FLOW:
+        used = [f"{a} {escape(str(models[a]))}" for a in agents if models.get(a)]
+        boxes.append(
+            f"<div class='wb-box{' wb-user' if who == 'user' else ''}'>"
+            f"<span class='wb-who'>{'The user' if who == 'user' else 'Agents'}</span>"
+            f"<h3>{title}</h3><p>{text}</p>"
+            + (f"<div class='wb-models'>{' · '.join(used)}</div>" if used else "") + "</div>")
+    return ("<div class='wb-flow'>" + "".join(boxes) + "</div>"
+            f"<div class='wb-lane wb-exc-lane'>{EXCEPTION_LANE}</div>"
+            f"<div class='wb-lane wb-loop'>{LOOP_LANE}</div>"
+            "<div class='wb-legend'><span><span class='wb-dot wb-dot-user'>"
+            "</span>the user</span><span><span class='wb-dot wb-dot-agent'>"
+            "</span>agents: decide and log</span><span><span class='wb-dot wb-dot-exc'></span>exception</span></div>")
 
 
-def pipeline_dot(steps: list[dict], models: dict) -> str:
-    """Graphviz text of the whole pipeline: steps left to right, agents with their model,
-    coded checks, logged decisions, and where the user is asked. Unbuilt steps are dashed."""
-    lines = ["digraph pipeline {", "  rankdir=TB; compound=true; nodesep=0.3; ranksep=0.35;",
-             '  node [fontname="Helvetica", fontsize=11]; edge [color="#555555"];']
-    last_of_prev, prev_key = None, None
-    first_of = {}
-    for s in steps:
-        nodes = PIPELINE_NODES.get(s["key"], [])
-        if not nodes:
-            continue
-        style = "solid" if s.get("built") else "dashed"
-        status = "" if s.get("built") else " (not built yet)"
-        lines.append(f"  subgraph cluster_{s['key']} {{")
-        lines.append(f"    label={_q(f'{s['id']}. {s['name']}{status}')}; style={style}; "
-                     f'color="#888888"; fontname="Helvetica-Bold";')
-        ids = []
-        for i, (kind, label, agent) in enumerate(nodes):
-            nid = f"{s['key']}_{i}"
-            if agent:
-                label = f"{label}\n[{models.get(agent, '?')}]"
-            node_style = _STYLE[kind]
-            if not s.get("built"):          # keep the fill colour, add the dashed border
-                node_style = node_style.replace('style="', 'style="dashed,', 1)
-            lines.append(f"    {nid} [label={_q(label)}, {node_style}];")
-            ids.append(nid)
-        lines.append(f"    {{rank=same; {'; '.join(ids)};}}")   # one row per step
-        lines.append("  }")
-        for a, b in zip(ids, ids[1:]):
-            lines.append(f"  {a} -> {b};")
-        if last_of_prev:                    # step to step, left-aligned rows
-            lines.append(f"  {last_of_prev} -> {ids[0]} [penwidth=2, "
-                         f"ltail=cluster_{prev_key}, lhead=cluster_{s['key']}];")
-        first_of[s["key"]] = ids[0]
-        last_of_prev, prev_key = ids[0], s["key"]
-    # loops: reviser back to text checks; learnings back to writing
-    if "write" in first_of:
-        lines.append('  write_3 -> write_1 [label="until checks pass", style=dotted, '
-                     "constraint=false];")
-    if "tracking" in first_of and "write" in first_of:
-        lines.append('  tracking_1 -> write_0 [label="learning loop", style=dotted, '
-                     'color="#c92a2a", constraint=false];')
-    lines += ["  subgraph cluster_legend {", '    label="legend"; style=solid; color="#cccccc";',
-              f"    lg_agent [label=\"Agent [model]\", {_STYLE['agent']}];",
-              f"    lg_code [label=\"Code / coded check\", {_STYLE['code']}];",
-              f"    lg_human [label=\"The user: exceptions, publish\", {_STYLE['human']}];",
-              f"    lg_tool [label=\"Outside data\", {_STYLE['tool']}];",
-              "    lg_agent -> lg_code -> lg_human -> lg_tool [style=invis];", "  }", "}"]
-    return "\n".join(lines)
-
-
-# ---------- progress strip (approved mockup, 2026-12-02) ----------
-STRIP_CSS = """<style>
-.wb-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 6px}
-.wb-chip{display:block;border:1px solid #555;border-radius:8px;padding:8px 10px;text-decoration:none;
- color:inherit;font:13px/1.35 system-ui,sans-serif}
-.wb-chip b{font-weight:600}.wb-chip span{display:block;font-size:12px;opacity:.8}
-.wb-done{border-color:#2f9e44}.wb-run{border-color:#1c7ed6}
-.wb-exc{border:2px solid #f59f00}.wb-open{outline:2px solid #fff;outline-offset:1px}.wb-nb{border-style:dashed;opacity:.65}.wb-todo{border-color:#777}
-</style>"""
 _ICON = {"wb-done": "✓", "wb-exc": "!", "wb-run": "…", "wb-nb": "", "wb-todo": "○"}
 
 
@@ -222,4 +167,4 @@ def progress_strip_html(slug: str, steps: list[dict], status: dict, lines: dict,
                      f"target='_self' title='{escape(s['name'])}: {escape(s.get('hint', ''))}'>"
                      f"<b>{icon} {s['id']} {escape(s.get('short', s['name']))}</b>"
                      f"<span>{escape(line)}</span></a>")
-    return STRIP_CSS + "<div class='wb-strip'>" + "".join(chips) + "</div>"
+    return "<div class='wb-strip'>" + "".join(chips) + "</div>"   # styles: app/theme.py

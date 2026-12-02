@@ -15,6 +15,9 @@ import yaml
 
 from pipeline.build.inputs import load_build_config
 from pipeline.build.loop import build_page
+from pipeline.build.rationale import build_rationale, check_rationale, write_rationale
+from pipeline.checks.text import status, to_report
+from pipeline.decisions import load_decisions
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml",
@@ -43,6 +46,22 @@ def source_urls(sources_dir: Path) -> dict:
 
 def _plain(o):
     return asdict(o) if is_dataclass(o) else str(o)
+
+
+def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out) -> None:
+    """'Why this page' (rationale.json + .md), also for an exception. Its guard's result goes
+    into the rationale's checks and into report["rationale_check"]."""
+    decisions = load_decisions(root / "data" / "decisions", slug)
+    build_cfg = load_build_config(root / "config/build.yaml")
+    r = build_rationale(slug, report, page, fact_doc, keyword_map, decisions, build_cfg, settings)
+    inputs_text = "\n".join(json.dumps(x, ensure_ascii=False, sort_keys=True, default=str)
+                            for x in (report, page, fact_doc, keyword_map, decisions,
+                                      build_cfg, settings))
+    check = check_rationale(r, inputs_text)
+    why = check.checked if check.passed else "; ".join(check.issues)
+    r["checks"] = list(r["checks"]) + [{"name": "rationale", "status": status(check), "why": why}]
+    write_rationale(out, r)
+    report["rationale_check"] = to_report(check)
 
 
 def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
@@ -80,6 +99,10 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
         (out / "default.html").write_text(result["html"], encoding="utf-8")
         (out / "page.json").write_text(json.dumps(result["page"], ensure_ascii=False, indent=2),
                                        encoding="utf-8")
+    # Plain data, exactly as written to report.json (nothing reads result["report"] after this).
+    # A failing rationale check flags the explanation, it doesn't block the page (spec).
+    report = json.loads(json.dumps(report, default=_plain))
+    _rationale(slug, report, result["page"], fact_doc, keyword_map, root, settings, out)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2,
                                                 default=_plain), encoding="utf-8")
     rounds = report["rounds"]

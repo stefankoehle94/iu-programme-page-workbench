@@ -280,3 +280,66 @@ Stefan's assumption: *more interactivity (quizzes, configurators, "which study m
 3. Ask IU: results of the Finanzierungs-Check quiz and of AB Tasty/Varify tests (do they show quiz users enrol more?).
 4. Keep IU's visual tokens (cyan accent, Source Sans Pro, uppercase pill buttons) for our pages, or plain HTML? The brief values a plain page.
 5. Who checks the two legal questions (UCPD deadlines on promos, § 25 TDDDG for any stored state)?
+
+> Open question 4 was answered by Stefan on 2026-12-02 ("replicate it, you are also allowed to reuse the pictures"): our pages use IU's look. See Part 4.
+
+---
+
+## Part 4 — Replicating the IU look on our pages (2026-12-02)
+
+Task from Control (Stefan's words: "scrape the page, understand the design language and replicate it, you are also allowed to reuse the pictures"). Files: `templates/page.css`, `templates/programme.html.j2`, generated `templates/assets.j2` + `templates/fonts.css`, `pipeline/images/reuse.py`, `data/images/`.
+
+### 4.1 Extra sources (read 2026-12-02)
+| Key | What |
+|---|---|
+| **LIVE** | Computed styles read in a browser from https://www.iu.de/bachelor/soziale-arbeit/ on 2026-12-02 at 1280 px and 375 px width (cookie banner: essential cookies only) |
+| **CSS-APP** | as Part 1; adds `.frame-mask` (hero picture shape) |
+
+### 4.2 Tokens added to Part 1
+| Token | Value | Source |
+|---|---|---|
+| H1 | Source Sans Pro 700, uppercase, 30 px → 48 px (md), letter-spacing −0.6 px → −1.28 px, line-height 150 %, each line on its own cyan box (`bg-accent px-3 md:px-4 box-decoration-clone`) | LIVE `h1 > div > span.headline-h1` |
+| Hero eyebrow | black box, white 24 px bold uppercase ("Fernstudium / Duales Studium") | LIVE `span.bg-black.text-white` before H1. **Not used:** on our page it would be a fact without a fact id |
+| H2 | 24 px → 36 px, 700, line-height 1.25 | LIVE `h2.headline-h2` (`text-2xl md:text-4xl`) |
+| H3 | 18 px → 24 px, 700, leading-tight | LIVE `h3.headline-h4` (`text-lg md:text-2xl`) |
+| Body | 16 px / 24 px, 400 | LIVE `main section p` |
+| Section label | cyan box, 14 px bold uppercase, height 24 px, padding 4 px, radius 2 px ("FAQ", "Kontakt") | LIVE `#faq span.bg-accent` |
+| Section padding | 48 px → 64 px (`py-12 md:py-16`) | LIVE `main section` (confirms the Part 1 GAP) |
+| Section rhythm | hero gray → white/gray alternating; `#studienmodell` scheme-light | LIVE `section[data-theme]` order |
+| Card | white, 2 px border accent-dark `#02e7ed`, radius 8 px, padding 48/24 px | LIVE `[data-component=unit-compare-card]` |
+| FAQ rows | question 24 px bold, row padding 12 px, 1 px gray-200 divider, "+" on the right | LIVE `#faq button`, screenshot |
+| Hero picture | 1088 × 624 frame, "folder tab" mask path, cyan stroke, starts right of the text column, bleeds off the right edge; mobile: full width above the H1, H1 overlaps its lower edge | CSS-APP `.frame-mask`; LIVE `img.frame-mask` parents |
+| Sub-navigation | below the hero, sticky, gray-50, shadow `0 4px 4px rgba(0,0,0,.25)` | Part 1 §1.7; LIVE screenshot |
+| Footer | black `#000`, white text/logo | LIVE `footer` |
+
+### 4.3 Component map (IU → our template)
+| IU component | Ours | Kept / changed and why |
+|---|---|---|
+| Fixed header with 2 CTAs, mega menu, search, login | `header.site-header`: logo only | **Changed.** Exactly one primary CTA per page (principle 3, gate). Menu/search/login would link to pages we don't have |
+| Hero (eyebrow, H1, pitch, framed picture, seals, "AI" label) | `section.hero`: H1 in cyan line boxes, hero sentences, framed picture, "KI-generiert" label | **No seals** (claims without a fact id). Label in German |
+| Sticky sub-navigation | `nav.subnav` after the hero, one link per section | same pattern; labels are section names, not facts |
+| Section label + H2 | `span.label` + `h2` per section | same |
+| "Kurz und knapp" tiles | `section.factbox` tiles | IU card style (accent-dark border) |
+| Text + picture block | `.with-picture` (text left, 2:1 picture right; stacked on mobile) | same rhythm |
+| Tables | plain rows, bold header with dark rule | IU has no table component on hubs; styled with IU tokens |
+| FAQ accordion | `<details open>` rows with +/− | **Open by default:** the answers are deciding facts (style guide DRAFT D2); visitors can still close them. No JavaScript |
+| Brochure section (`#info-material`) + primary button | `section.next_step` + `a.cta[data-cta=primary]` | the one primary CTA (pill, accent, 2 px border, uppercase, 52 px high) |
+| Floating contact button, chat, WhatsApp | — | not used: would be extra next steps and third-party services |
+| Footer | black band with white logo | no links (no pages behind them) |
+
+### 4.4 Pictures, logo, font — decision log
+- **Local copy, embedded as `data:` URIs** (not hot-linked). Reasons: our local server only allows `'self'` and `data:` (`pipeline/serve/pages.py` CSP); a hot-link would send every visitor's request to res.cloudinary.com (principle 5); one self-contained HTML file is easy to publish later. Cost: the page HTML grows to about 440 KB.
+- **Provenance:** `data/images/<programme>/manifest.json` holds source URL, source snapshot id, fetch time, sha256, alt text, AI label basis and rights note. `pipeline/images/reuse.py` checks it (allowed host, URL present in that programme's snapshot, hash, alt text present and without claim words) — tests in `tests/test_page_design.py` with planted errors.
+- **Choice:** people photos only. No seals, rankings, partner logos or lecturer portraits (they would be claims or real people). AI label shown only where IU's own alt text says "AI-generated".
+- **Alt texts** are German, describe the picture only, and make no claim.
+- **Font:** Source Sans Pro 400/700 (SIL Open Font License), the files IU serves.
+- **Programmes without a manifest** render without pictures (tested).
+
+### 4.5 Differences that remain (desktop 1280 px, mobile 375 px)
+1. No hero eyebrow ("Fernstudium / Duales Studium"): it would need a study-model fact with an id. Could come from the build as a field.
+2. Header has no CTA buttons, menu, search or login (one primary CTA; no pages behind the links).
+3. No trust seals in the hero, no floating contact button.
+4. Hero picture starts at 44 % width (IU about 34 %), so our text never sits on the picture.
+5. FAQ answers are open (IU: closed).
+6. Only 4 pictures (IU hub uses more), and only for Soziale Arbeit so far; the other programmes need a manifest each.
+7. Readability score barely moves (42.2 → 41.8): section labels and "KI-generiert" add a few short words. It was below target (60) before this change.

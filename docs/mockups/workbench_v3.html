@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Mockup only (2026-12-02), for Stefan's OK before building. IU design language from
+     docs/design_system.md: Source Sans Pro, text #1d1d1f, accent #00f9ff, gray-50 #f3f3f5,
+     pill buttons with 2px dark border, 4px spacing unit. Not wired to anything. -->
+<html lang="en"><head><meta charset="utf-8"><title>Workbench v3 mockup</title>
+<style>
+  :root{--ink:#1d1d1f;--accent:#00f9ff;--accent-l:#d2fafb;--g50:#f3f3f5;--g100:#e7e7ea;
+        --g300:#cacacf;--g500:#a5a5ab;--g700:#75757b;--ok:#1c9b1a;--ok-l:#edf8ed;
+        --err:#ff4757;--err-l:#fff0f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff}
+  .label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px}
+  h1{font-size:32px;margin:0}
+  h2{font-size:22px;margin:0 0 12px}
+  .screen{display:flex;min-height:760px;border-bottom:8px solid var(--g100)}
+  .side{width:220px;background:var(--g50);padding:24px 16px}
+  .brand{font-weight:700;font-size:18px;margin-bottom:24px}
+  .brand span{background:var(--accent);padding:0 6px;border-radius:4px}
+  .nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+  .nav a.on{background:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+  .nav a:hover{background:#fff}
+  main{flex:1;padding:32px 40px;max-width:1280px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:2px solid var(--ink);
+       border-radius:999px;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+  .btn.primary{background:var(--accent)}
+  .row{display:flex;gap:16px;align-items:center}
+  .muted{color:var(--g700);font-size:14px}
+  .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:24px 0 16px}
+  .chip{border-radius:12px;padding:10px 12px;background:var(--g50);border:2px solid transparent;font-size:13px}
+  .chip b{display:block;font-size:14px}
+  .chip.done{background:var(--ok-l)} .chip.exc{background:var(--err-l);border-color:var(--err)}
+  .chip.nb{color:var(--g500)} .chip.open{border-color:var(--ink)}
+  .card{border-radius:16px;background:var(--g50);padding:20px 24px;margin:16px 0}
+  .card.exc{background:var(--err-l)} .card.why{background:var(--accent-l)}
+  .card ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
+  .link{font-weight:700;text-decoration:underline;text-transform:uppercase;font-size:13px}
+  .preview{border:2px solid var(--g100);border-radius:16px;height:180px;display:flex;align-items:center;justify-content:center;color:var(--g500)}
+  .note{position:relative;background:#fffe00;font-size:12px;padding:4px 8px;border-radius:4px;display:inline-block;margin-left:8px}
+  /* diagram */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px}
+  .box{border-radius:16px;padding:20px;background:var(--g50);min-height:170px;position:relative}
+  .box h3{margin:0 0 8px;font-size:20px}
+  .box p{margin:0;font-size:15px;line-height:1.45}
+  .box .who{position:absolute;top:-12px;left:16px;background:var(--ink);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+  .box.user{background:var(--accent-l);border:2px solid var(--ink)}
+  .box.user .who{background:var(--accent);color:var(--ink);border:2px solid var(--ink)}
+  .arrow{font-size:28px;text-align:center;color:var(--g700)}
+  .lane{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .exc-lane{border:2px dashed var(--err);border-radius:16px;padding:16px 20px;background:var(--err-l);font-size:15px}
+  .loop{border:2px dashed var(--g500);border-radius:16px;padding:16px 20px;font-size:15px}
+  .legend{display:flex;gap:20px;font-size:13px;margin-top:16px;color:var(--g700)}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body>
+
+<!-- ============ SCREEN 1: Page workspace ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav">
+      <a href="#">Pages</a>
+      <a href="#" class="on">Page workspace</a>
+      <a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a>
+      <a href="#">System</a>
+    </div>
+    <p class="muted" style="margin-top:24px;font-size:12px">Plain links, no "Screen" label, no radio dots. The open screen gets a bold label and an accent bar.</p>
+  </nav>
+  <main>
+    <p class="label">Page · Soziale Arbeit</p>
+    <div class="row" style="justify-content:space-between">
+      <h1>Bachelor Soziale Arbeit (B.A.)</h1>
+      <span class="btn primary">Create page</span>
+    </div>
+    <p class="muted">1 exception waits for you · last run 02:31 · stopped at release (score 77.9 &lt; 80)</p>
+
+    <div class="strip">
+      <div class="chip done"><b>✓ 1 Define</b>Page chosen</div>
+      <div class="chip done"><b>✓ 2 Research</b>17 pages saved</div>
+      <div class="chip done"><b>✓ 3 Facts</b>57 accepted · 2 gaps</div>
+      <div class="chip done open"><b>✓ 4 SEO</b>16 keywords</div>
+      <div class="chip exc"><b>! 5 Write</b>Not released</div>
+      <div class="chip nb"><b>6 Variants</b>Not built yet</div>
+      <div class="chip nb"><b>7 Personalise</b>Not built yet</div>
+      <div class="chip nb"><b>8 Track</b>Not built yet</div>
+    </div>
+
+    <div class="card exc">
+      <p class="label" style="color:var(--err)">Exception · Write</p>
+      <b>Page not released.</b> All checks pass; score 77.9 is below 80 after 3 rounds.
+      <div style="margin-top:12px" class="row"><span class="btn" style="height:40px;font-size:12px;background:#fff">Resolve with a reason</span><span class="link">Open report</span></div>
+    </div>
+
+    <div class="card why">
+      <p class="label">Why this page</p>
+      <ul>
+        <li>Built for people who want to study Soziale Arbeit next to their job.</li>
+        <li>Main keyword "soziale arbeit studieren" goes into title and h1.</li>
+        <li>Price and duration first: the questions people ask first.</li>
+        <li>57 facts from IU's own pages; 2 gaps stay off the page.</li>
+        <li>Not released: score 77.9, needs 80.</li>
+      </ul>
+      <p style="margin:12px 0 0"><span class="link">Full report: keywords, sections, facts, decisions, checks</span></p>
+    </div>
+
+    <h2 style="margin-top:28px">Page with checks</h2>
+    <div class="preview">page preview (unchanged), check bar on top</div>
+  </main>
+</section>
+
+<!-- ============ SCREEN 2: How it works ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav">
+      <a href="#">Pages</a><a href="#">Page workspace</a><a href="#" class="on">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a>
+    </div>
+  </nav>
+  <main>
+    <p class="label">How it works</p>
+    <h1>One click makes a page. The user only answers exceptions and publishes.</h1>
+
+    <div class="flow">
+      <div class="box user"><span class="who">The user</span><h3>1 · Create page</h3>
+        <p>Picks a programme and clicks <b>Create page</b>. Nothing else is needed to start.</p></div>
+      <div class="box"><span class="who">Agents</span><h3>2 · Research &amp; facts</h3>
+        <p>Save IU's pages. Extract facts with quotes; coded gates accept, trim or reject each one. Pick keywords with search volume.</p></div>
+      <div class="box"><span class="who">Agents</span><h3>3 · Write &amp; check</h3>
+        <p>Writer builds the page from accepted facts only. Checks and the judge score it; the reviser fixes it. Up to 3 rounds.</p></div>
+      <div class="box user"><span class="who">The user</span><h3>4 · Publish</h3>
+        <p>Released at score 80+ with every hard check passing. The user decides when it goes live.</p></div>
+    </div>
+    <div class="arrow" style="display:grid;grid-template-columns:repeat(4,1fr)"><span>→</span><span>→</span><span>→</span><span></span></div>
+
+    <div class="lane">
+      <div class="exc-lane"><b>Exceptions go to the user</b> · any step can stop here: a top fact is missing · a conflict the rules can't settle · a check still fails after 3 rounds · a step failed or isn't built. Everything else is decided by the pipeline and <b>logged with its reason</b>; the user can overrule any decision.</div>
+      <div class="loop"><b>↻ Learning loop (after publish)</b> · track visitors → A/B test variants → a fixed statistical rule picks the winner → winners update the writing rules → next <b>Create page</b> uses them.</div>
+    </div>
+    <div class="legend"><span><span class="dot" style="background:var(--accent-l);border:1px solid var(--ink)"></span>the user</span>
+      <span><span class="dot" style="background:var(--g50);border:1px solid var(--g300)"></span>agents, decide and log</span>
+      <span><span class="dot" style="background:var(--err-l);border:1px solid var(--err)"></span>exception</span></div>
+  </main>
+</section>
+</body></html>

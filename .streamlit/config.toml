@@ -7,3 +7,8 @@ address = "localhost"   # only this computer can open the workbench (Run buttons
 
 [client]
 toolbarMode = "minimal"
+
+[theme]
+# Workbench v3 (approved 2026-12-02): light, like our pages. Colours and fonts come from
+# templates/page.css via app/theme.py; this only switches Streamlit's own widgets to light.
+base = "light"
