@@ -67,7 +67,11 @@ def start_run(kind: str, args: list[str]) -> None:
     """Start a pipeline command in the background (bug fix 2026-12-02: the app never waits on
     a run). One run per kind at a time; run_panel shows its live log."""
     if data.start_run(RUNS, kind, args) is None:
-        st.warning(f"A {kind} run is already going. Its log is below.")
+        if data.run_status(RUNS, kind)["running"]:
+            st.warning(f"A {kind} run is already going. Its log is below.")
+        else:
+            st.error(f"Could not start {kind}: the command didn't launch. Nothing was changed.")
+            return
     st.session_state[f"_watch_{kind}"] = True
 
 
@@ -218,10 +222,28 @@ def request_chat_panel(progs: list[dict]) -> None:
                     else:
                         st.success("Saved. The next rebuild of this page uses it.")
                         del st.session_state["chat"]
-            else:
-                st.button("Save this new page", disabled=True, key="ask-save-new",
-                          help="Not available yet: new pages are saved through the page "
-                               "registry the Page builder is adding.")
+            elif isinstance(chat.state.get("parent"), dict):
+                st.caption("A new programme starts with the programme form below; then add "
+                           "its pages here.")
+            elif (prow := next((r for r in rows if r["page_id"] == chat.state.get("parent")), None)) \
+                    and prow.get("registry_broken"):
+                st.error(prow["registry_broken"] + " New pages can't be saved until it is fixed.")
+            elif st.button("Save this new page", type="primary", key="ask-save-new",
+                           help="Adds it to the page tree under the chosen page; the agents "
+                                "build it on the next rebuild. Logged as your decision."):
+                from pipeline import registry
+                try:
+                    if registry.get(chat.state["parent"], root=ROOT) is None:
+                        raise ValueError("the parent page isn't in the page list yet; it appears "
+                                         "after the programme's next sync")
+                    entry = request_agent.save_new(chat.state, pt, registry.add_page, ROOT)
+                except (ValueError, OSError) as err:
+                    st.error(f"Not saved: {err}.")
+                else:
+                    st.success(f"Added “{chat.state['label']}” to the page tree.")
+                    st.html(f"<a href='?screen=workspace&amp;page={escape(quote(entry['programme'], safe=''))}"
+                            f"&amp;pid={escape(quote(entry['id'], safe=''))}' target='_self'>Open the new page</a>")
+                    del st.session_state["chat"]
         if chat.history or chat.state:
             if st.button("Start over", key="ask-reset", help="Clears this conversation; nothing saved is changed."):
                 del st.session_state["chat"]
@@ -245,6 +267,8 @@ def pages_table_panel(progs: list[dict]) -> None:
     show_all = st.toggle("Show all pages", key="ov-f-all",
                          help="Off: only pages that aren't released, have open items, or are out of date "
                          "(known only for pages built with source tracking).")
+    for msg in sorted({r["registry_broken"] for r in rows if r.get("registry_broken")}):
+        st.error(msg)
     shown = pages_index.filter_pages(rows, prog, ptype, status, search, show_all)
     st.caption(f"{len(shown)} of {len(rows)} pages")
     st.html(overview.pages_html(shown))
@@ -452,24 +476,6 @@ def edit_brief_form(prog: dict) -> None:
                 st.success("Brief saved and logged. Click Create page to use it.")
 
 
-def pages_table(rows: list[dict], steps: list[dict]) -> str:
-    """Plain HTML table; the page name is a normal link that opens the workspace."""
-    head = "".join(f"<th class='wb-step' title='{s['id']}. "
-                   f"{escape(s['name'])}: {escape(s.get('hint', ''))}'>"
-                   f"{escape(s.get('short', str(s['id'])))}</th>" for s in steps)
-    body = ""
-    for r in rows:
-        link = f"?page={escape(r['slug'])}"
-        cells = "".join("<td>" + r[f"{s['id']} {s['key']}"] + "</td>" for s in steps)
-        status = workflow.PAGE_STATUSES.get(r.get("status"), "")
-        body += (f"<tr><td><a href='{link}' target='_self'>{escape(r['page'])}</a></td>"
-                 f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>"
-                 f"<td class='wb-st-{escape(r.get('status', ''))}'>{escape(status)}</td>{cells}"
-                 f"<td class='wb-checked'>{escape(r.get('checked', ''))}</td></tr>")
-    return ("<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
-            f"<th>Status</th>{head}<th>Sources</th></tr></thead><tbody>{body}</tbody></table>")
-
-
 # ---------- screen 2: page workspace ----------
 
 def workspace_screen() -> None:
@@ -520,6 +526,9 @@ def programme_detail(prog: dict, rows: list[dict]) -> None:
     """A programme node shows only an aggregate; the checks are on each page."""
     slug = prog["slug"]
     node = page_checks.tree_nodes(rows)[0] if rows else {"summary": "no pages yet"}
+    broken = next((r["registry_broken"] for r in rows if r.get("registry_broken")), None)
+    if broken:
+        st.error(broken)
     st.html(f"<p class='wb-eyebrow'>Programme</p>")
     st.header(f"{prog['name']} ({prog.get('degree', '')})")
     st.caption(f"{node['summary']} · " + monitor.run_line(monitor.agent_rows(slug, ROOT)))
@@ -551,7 +560,6 @@ def programme_detail(prog: dict, rows: list[dict]) -> None:
 
 
 ICON = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
-NOT_YET = "Not available yet: the Page builder is adding this command."
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -559,7 +567,15 @@ def page_detail(prog: dict, row: dict) -> None:
     rep = page_picker._report(row["path"].parent) if row["path"] else None
     from pipeline.checks.lighthouse import load_result
     lh = load_result(row["path"].parent) if row["path"] else None
-    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"))
+    recheck, sha = None, None
+    if row["path"]:
+        import hashlib
+        try:
+            sha = hashlib.sha256(row["path"].read_bytes()).hexdigest()
+            recheck = json.loads((row["path"].parent / "recheck.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            recheck = None
+    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
     n = {k: sum(c["status"] == k for c in checks) for k in ICON}
     st.html(f"<p class='wb-eyebrow'>{escape(prog['name'])} › {escape(row['label'])}</p>")
     st.header(row["label"])
@@ -577,10 +593,24 @@ def page_detail(prog: dict, row: dict) -> None:
     except TypeError:                       # older Streamlit: one per line
         bar = st.container()
     b = [bar] * 4
-    b[0].button("Rebuild this page", disabled=True, key="pd-rebuild",
-                help=f"Writer + reviser run again on this page only. {NOT_YET}")
-    b[1].button("Re-run checks on this page", disabled=True, key="pd-recheck",
-                help=f"Runs every check again, no new text. {NOT_YET}")
+    if isinstance(recheck, dict):
+        st.caption((f"Re-checked {exception_view.when(recheck.get('checked_at'))}: "
+                    f"{len(recheck.get('failed') or [])} failed, {len(recheck.get('not_run') or [])} not run.")
+                   if recheck.get("page_sha256") == sha else
+                   "An older re-check exists, made before this version of the page: not used.")
+    pid = row["page_id"]
+    if row.get("registry_broken"):
+        st.error(row["registry_broken"] + " Rebuild and re-check are off until it is fixed.")
+    off = row["status"] in ("removed", "waits for your decision") or bool(row.get("registry_broken"))
+    if b[0].button("Rebuild this page", key="pd-rebuild", disabled=off,
+                   help="Writer + reviser run again on this page only (model calls on the "
+                        "Claude Code login). Off for a page that isn't in the build."):
+        start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
+    if b[1].button("Re-run checks on this page", key="pd-recheck",
+                   disabled=not row["built"] or bool(row.get("registry_broken")),
+                   help="Runs every check again on the page as it is, Lighthouse included "
+                        "(about 40 s). No new text, no model call."):
+        start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     b[2].link_button("Improve with the agent", f"?screen=pages&ask=improve&pid={quote(row['page_id'], safe='')}",
                      help="Opens the request chat about this page.")
     if row["page_type"] in ("study_model", "variant"):
@@ -600,6 +630,9 @@ def page_detail(prog: dict, row: dict) -> None:
                 for col, (choice, label, tip) in zip(st.columns(len(opts)), opts):
                     if col.button(label, key=f"pd-{choice}-{e['id']}", help=tip):
                         _decide([(slug, e)], choice, reason)
+    for kind in (f"rebuild-{pid}", f"recheck-{pid}"):
+        if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
+            run_panel(kind)
     st.subheader("Checks on this page")
     st.caption(f"{len(checks)} checks · {n['pass']} passed · {n['fail']} failed · "
                f"{n['note']} score notes · {n['not_run']} not run")

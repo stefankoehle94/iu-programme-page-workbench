@@ -110,3 +110,15 @@ def test_plant_unbuilt_page_of_new_programme_reads_not_run(root):
 @pytest.mark.parametrize("screen", ["how", "rules", "system"])
 def test_other_screens_render(root, screen):
     _run(screen=screen)
+
+
+def test_plant_broken_page_list_shows_a_banner_and_turns_rebuild_off(root):
+    """PLANT (review): a damaged registry showed the old pages as if all was well."""
+    (root / "data/registry").mkdir(parents=True, exist_ok=True)
+    (root / f"data/registry/{SLUG}.json").write_text("{broken")
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    assert any("can't be read" in e.proto.body for e in at.error)
+    rebuild = next(b for b in at.button if b.label == "Rebuild this page")
+    assert rebuild.disabled
+    at = _run(screen="pages")
+    assert any("can't be read" in e.proto.body for e in at.error)

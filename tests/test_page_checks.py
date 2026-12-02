@@ -157,3 +157,20 @@ def test_plant_score_check_history_says_note_not_fail():
 def test_plant_evidence_string_is_not_split_into_letters():
     rep = {"kept_round": 1, "rounds": [{"gates": [{**_gate("du", "fail"), "hits": "Sie steht"}]}]}
     assert {r["name"]: r for r in check_rows(rep, None, {})}["du"]["evidence"] == ["Sie steht"]
+
+
+def test_recheck_results_replace_the_build_statuses_history_stays():
+    rc = {"checked_at": "2026-12-02T21:00:00Z", "page_sha256": "abc", "checks": [
+        {"name": "keyword_minimum", "kind": "gate", "status": "pass", "issues": []},
+        {"name": "lighthouse", "kind": "score", "status": "not_run", "issues": ["no Chrome"]}]}
+    rows = {r["name"]: r for r in check_rows(REPORT, None, {}, recheck=rc, page_sha256="abc")}
+    assert rows["keyword_minimum"]["status"] == "pass"
+    assert rows["keyword_minimum"]["history"][-1] == "re-check: pass"
+    assert rows["lighthouse"]["status"] == "not_run" and "no Chrome" in rows["lighthouse"]["why"]
+
+
+def test_plant_recheck_of_an_older_page_version_is_ignored():
+    """PLANT: a re-check made before the page was rebuilt must not overwrite today's results."""
+    rc = {"page_sha256": "old", "checks": [{"name": "keyword_minimum", "kind": "gate", "status": "pass"}]}
+    rows = {r["name"]: r for r in check_rows(REPORT, None, {}, recheck=rc, page_sha256="new")}
+    assert rows["keyword_minimum"]["status"] == "fail"

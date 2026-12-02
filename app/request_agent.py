@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import copy
 
-ASK_NEW = ["page_type", "parent", "goal", "audience_intent", "market"]
+ASK_NEW = ["page_type", "label", "parent", "goal", "audience_intent", "market"]
 ASK_IMPROVE = ["page", "goal"]
 LISTED = ["page_type", "audience_intent", "market", "language", "journey_stage",
           "entry_channel", "length", "personalisation", "images"]   # values from `inputs`
@@ -35,7 +35,8 @@ SCHEMA = {"type": "object", "properties": {
 SYSTEM = (
     "You help the user ask for a new web page or an improvement to an existing one. Read the "
     "user's message and return only request fields in `updates`: mode (new|improve), "
-    "page_query (words or URL of an existing page), page_type, parent (an existing page id), "
+    "page_query (words or URL of an existing page), page_type, label (the new page's name, "
+    "e.g. 'Teilzeit'), parent (an existing page id), "
     "new_programme {name, degree}, goal, audience_intent, market, language, journey_stage, "
     "entry_channel, length, personalisation, images. Use only the allowed values given. "
     "For mode improve, goal is the change the user asks for, in the user's own words (free "
@@ -88,6 +89,12 @@ def apply_updates(state: dict, updates: dict, pt: dict, rows: list[dict]) -> tup
                          f"{', '.join(allowed.get('goal') or [])}.")
         else:
             st["goal"] = str(g)
+    if updates.get("label"):
+        lab = " ".join(str(updates["label"]).split())[:80]
+        if segment(lab):
+            st["label"] = lab
+        else:
+            notes.append("That name has no letters I can use for the page address. Another name?")
     if updates.get("parent"):
         if updates["parent"] in ids:
             st["parent"] = updates["parent"]
@@ -130,7 +137,8 @@ def summary(state: dict, pt: dict, rows: list[dict]) -> str:
         par = state.get("parent")
         where = (f"in a new programme {par['new_programme']['name']} ({par['new_programme']['degree']})"
                  if isinstance(par, dict) else f"under {_page_name(par, rows)}")
-        lines.append(f"New {str(state.get('page_type', 'page')).replace('_', ' ')} {where}")
+        lines.append(f"New {str(state.get('page_type', 'page')).replace('_', ' ')} "
+                     f"“{state.get('label', '—')}” {where}")
         lines.append(f"Goal: {state.get('goal', '—')}")
         for f in ["audience_intent", "market", "language"]:
             if state.get(f):
@@ -148,6 +156,7 @@ def ready_to_save(state: dict, pt: dict, confirmed: bool) -> bool:
 QUESTIONS = {"mode": "Do you want a new page, or to improve an existing one?",
              "page": "Which page? Paste its iu.de address or name it.",
              "page_type": "What kind of page: programme overview, study model, or a sub-page?",
+             "label": "What should the new page be called?",
              "parent": "Under which existing page should it sit, or is it a new programme?",
              "goal": "What should the page achieve, or what should change?",
              "audience_intent": "Who is it mainly for?",
@@ -200,3 +209,35 @@ def preset(ask: str | None, pid: str | None, programme: str | None, parent: str 
     top = next((r["page_id"] for r in rows if r["programme"] == programme
                 and r["page_type"] == "overview"), None)
     return {"mode": "new", **({"parent": top} if top else {})}
+
+
+_UMLAUT = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "ae", "Ö": "oe", "Ü": "ue"})
+
+
+def segment(label: str) -> str:
+    """The page's URL segment from its name: lowercase a-z, 0-9, single hyphens."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(label or "").translate(_UMLAUT))
+    t = t.encode("ascii", "ignore").decode().lower()
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", t)).strip("-")
+
+
+REQUEST_KEYS = ["goal", "market", "language", "audience_intent", "journey_stage",
+                "entry_channel", "length", "personalisation", "images"]
+
+
+def save_new(state: dict, pt: dict, add_page, root) -> dict:
+    """Save a confirmed new page through the Page builder's registry (add_page). A new
+    programme isn't saved here: it starts from the programme form, then the registry syncs."""
+    if missing(state, pt) or state.get("mode") != "new":
+        raise ValueError("the request isn't complete yet")
+    if isinstance(state.get("parent"), dict):
+        raise ValueError("New programme: add it with the programme form first, then add its pages")
+    seg = segment(state["label"])
+    if not seg:
+        raise ValueError("the page name has no usable letters")
+    overrides = {k: state[k] for k in REQUEST_KEYS if state.get(k)}
+    model = state["label"] if state["page_type"] == "study_model" else None
+    return add_page(state["parent"], state["page_type"], seg, model=model, label=state["label"],
+                    reason="added in the request chat", who="user", root=root, **overrides)

@@ -156,3 +156,74 @@ def test_plant_rows_carry_the_before_url_so_a_pasted_address_finds_the_page(root
     from app.request_agent import search_pages
     assert [r["page_id"] for r in search_pages(list(rows.values()), "https://www.iu.de/bachelor/p1/fs")] \
         == ["p1__sm__fs"]
+
+
+# ---- the Page builder's registry (data/registry/<slug>.json) is the page list once synced ----
+
+def _entry(pid, ptype, scope, label, build=None, switch="on", parent=None, url=None):
+    return {"id": pid, "programme": "p1", "page_type": ptype, "scope": scope, "label": label,
+            "parent": parent, "origin": {"kind": "iu.de" if url else "request", "url": url},
+            "switch": {"build": switch, "who": "pipeline", "at": None, "reason": ""},
+            "build": build, "request": {}, "in_discovery": True, "added_by": "discovery"}
+
+
+def _registry(root, pages):
+    (root / "data/registry").mkdir(parents=True, exist_ok=True)
+    (root / "data/registry/p1.json").write_text(json.dumps({"programme": {"slug": "p1"}, "pages": pages}))
+
+
+def test_registry_is_the_page_list_once_synced(root):
+    _registry(root, [
+        _entry("p1__overview", "overview", "", "Bachelor P1", url="https://www.iu.de/bachelor/p1/",
+               build={"status": "auto_released", "score": 85.0, "path": "data/pages/p1/default.html",
+                      "built_at": "2026-12-02T16:59:00+00:00", "rounds": 1, "stale": None}),
+        _entry("p1__sm__fs", "study_model", "fs", "Fernstudium Bachelor P1", parent="p1__overview",
+               build={"status": "exception", "score": 70.0, "path": "data/pages/p1/study_model/fs/default.html",
+                      "built_at": "2026-12-02T16:59:00+00:00", "rounds": 1, "stale": True,
+                      "stale_reason": "source changed"}),
+        _entry("p1__sm__neu", "study_model", "neu", "Neu", parent="p1__overview")])
+    rows = _by_id(root)
+    assert set(k for k in rows if k.startswith("p1")) == {"p1__overview", "p1__sm__fs", "p1__sm__neu"}
+    assert rows["p1__sm__neu"]["status"] == "not built" and rows["p1__sm__neu"]["path"] is None
+    assert rows["p1__sm__fs"]["stale"] is True and rows["p1__sm__fs"]["stale_reason"] == "source changed"
+    assert rows["p1__overview"]["url"] == "https://www.iu.de/bachelor/p1/"
+    assert rows["p1__sm__fs"]["path"].name == "default.html" and rows["p1__sm__fs"]["key"] == "study_model:fs"
+    assert [e["reason"] for e in rows["p1__sm__fs"]["open_items"]] == ["no pass after 3 rounds"]
+
+
+def test_registry_switch_off_reads_removed(root):
+    _registry(root, [_entry("p1__overview", "overview", "", "B"),
+                     _entry("p1__sm__fs", "study_model", "fs", "F", switch="off")])
+    assert _by_id(root)["p1__sm__fs"]["status"] == "removed"
+
+
+def test_plant_broken_registry_never_reads_as_no_pages(root):
+    """PLANT: an unreadable registry must not hide the programme's pages or read as settled."""
+    (root / "data/registry").mkdir(parents=True, exist_ok=True)
+    (root / "data/registry/p1.json").write_text("{broken")
+    rows = [r for r in list_pages(PROGS, root) if r["programme"] == "p1"]
+    assert rows and all(isinstance(r["registry_broken"], str) and "p1.json" in r["registry_broken"]
+                        for r in rows)
+    assert {r["page_id"] for r in filter_pages(rows)} == {r["page_id"] for r in rows}
+
+
+def test_registry_labels_are_shortened_like_the_tree(root):
+    _registry(root, [_entry("p1__overview", "overview", "", "Bachelor Programme One"),
+                     _entry("p1__sm__neu", "study_model", "neu", "Teilzeit Bachelor Programme One",
+                            parent="p1__overview")])
+    (root / "data/pages/p1/tree.json").unlink()
+    assert _by_id(root)["p1__sm__neu"]["label"] == "Teilzeit"
+
+
+
+@pytest.mark.parametrize("bad", [[{"programme": "p1"}], ["just text"], [{"id": "p1__x"}]])
+def test_plant_damaged_registry_entry_never_crashes_the_page_list(root, bad):
+    """PLANT (review): an entry without id/page_type crashed the whole Pages screen."""
+    _registry(root, bad)
+    rows = [r for r in list_pages(PROGS, root) if r["programme"] == "p1"]
+    assert rows and all("damaged" in r["registry_broken"] for r in rows)
+
+
+def test_healthy_registry_is_not_flagged(root):
+    _registry(root, [_entry("p1__overview", "overview", "", "B")])
+    assert _by_id(root)["p1__overview"]["registry_broken"] is False
