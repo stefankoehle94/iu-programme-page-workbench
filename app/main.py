@@ -20,11 +20,11 @@ from html import escape  # noqa: E402
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
-import streamlit.components.v1 as components  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import data, facts as factsdb, keywords as kwdb, rationale, review, rules as rulesdb, workflow  # noqa: E402
+from app import (data, facts as factsdb, keywords as kwdb, rationale, review,  # noqa: E402
+                 rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
                                   load_explanations, load_glossary, load_rules,
@@ -158,11 +158,7 @@ def pages_table(rows: list[dict], steps: list[dict]) -> str:
         cells = "".join("<td>" + r[f"{s['id']} {s['key']}"] + "</td>" for s in steps)
         body += (f"<tr><td><a href='{link}' target='_self'>{escape(r['page'])}</a></td>"
                  f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>{cells}</tr>")
-    return ("<style>.wb-pages{border-collapse:collapse;width:100%;font-size:15px}"
-            ".wb-pages th,.wb-pages td{padding:8px 10px;border-bottom:1px solid #444;"
-            "text-align:left}.wb-pages a{font-weight:600}"
-            ".wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}</style>"
-            "<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
+    return ("<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
             f"{head}</tr></thead><tbody>{body}</tbody></table>")
 
 
@@ -194,8 +190,9 @@ def workspace_screen() -> None:
     exception_inbox(prog, open_exc)
     step = next((x for x in steps if x["key"] == open_step), None)
     if step:                       # the clicked chip's details, directly under the strip
-        with st.container(border=True):
-            st.markdown(f"**{step['id']}. {step['name']}**  ·  click the chip again to close")
+        with st.container(key=f"wb-card-step-{step['key']}"):
+            st.html(f"<p class='wb-eyebrow'>Step {step['id']} · click the chip again to close</p>")
+            st.markdown(f"**{step['name']}**")
             step_panel(step, prog)
     why_this_page(prog["slug"])
     st.subheader("Page with checks")
@@ -210,11 +207,10 @@ def why_this_page(slug: str) -> None:
     """Between the strip and the preview (Stefan, 2026-12-02): 5-line TL;DR always visible,
     the full report one click away. Source: data/pages/<slug>/rationale.json."""
     r = rationale.load_rationale(slug, PAGES)
-    with st.container(border=True):
-        st.markdown("**Why this page**")
+    with st.container(key="wb-why"):
+        st.html("<p class='wb-eyebrow'>Why this page</p>")
         if r["status"] != "ok":
-            st.markdown(f"<span style='color:#888'>⚪ not run: {escape(r['missing'])}</span>",
-                        unsafe_allow_html=True)
+            st.html(f"<span class='wb-notrun'>⚪ not run: {escape(r['missing'])}</span>")
             return
         st.markdown(rationale.tldr_markdown(r["tldr"]))      # escaped: shown as text only
         if r["tldr_more"]:
@@ -255,8 +251,8 @@ def create_page_button(slug: str, key: str = "create") -> None:
     """One action for the whole defined process (Stefan, 2026-12-02). Stops only for
     exceptions, which land in the exception inbox."""
     kind = f"create-{slug}"
-    c1, c2 = st.columns([1, 4])
-    if c1.button("Create page", key=f"{key}_{slug}", type="primary",
+    c1, c2 = st, st                       # button on its own line: never squeezed
+    if c1.button("Create page", width="content", key=f"{key}_{slug}", type="primary",
                  help="Research → facts → keywords → write + checks → release decision. "
                       "Stops only for exceptions."):
         # no rerun: the live log and result line stay; strip and inbox render after
@@ -302,9 +298,9 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
         return
     slug = prog["slug"]
     for e in open_exc:
-        with st.container(border=True):
-            st.markdown(f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}** · "
-                        f"step {escape(e['step'])}")
+        with st.container(key=f"wb-exc-{e['id']}"):
+            st.html(f"<p class='wb-eyebrow'>Exception · {escape(e['step'])}</p>")
+            st.markdown(f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
             st.write(e["reason"])
             note = st.text_input("Your reason", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
@@ -396,13 +392,9 @@ def decision_log_panel(prog: dict) -> None:
 
 
 def how_it_works_screen() -> None:
-    st.header("How it works")
-    st.caption("Blue = agent (model in brackets) · grey = code, checks and logged decisions · "
-               "orange = the user (exceptions and publishing only) · dashed = not built yet. "
-               "Dotted arrows are loops.")
-    st.graphviz_chart(workflow.pipeline_dot(workflow.load_steps(),
-                                            load_yaml("config/models.yaml")["agents"]),
-                      use_container_width=True)
+    st.html("<p class='wb-eyebrow'>How it works</p>")
+    st.title("One click makes a page. The user only answers exceptions and publishes.")
+    st.html(workflow.how_it_works_html(load_yaml("config/models.yaml")["agents"]))
 
 
 def rejected_panel(doc: dict) -> None:
@@ -483,7 +475,8 @@ def show_annotated(html: str, url: str, slug: str, target_id: str, source_hash) 
                "run (input missing). Hover a check in the dark bar for what it checks and "
                "this page's numbers; click it to jump to the first mark.")
     rules = load_rules()
-    components.html(annotate(html, url, results, rules), height=800, scrolling=True)
+    # annotate() strips every page script and on* attribute; only our own wb-script stays
+    st.iframe(annotate(html, url, results, rules), height=800)
     with st.expander("What the checks mean", expanded=False):
         rows = []
         for r in results:
@@ -696,19 +689,26 @@ def system_screen() -> None:
         st.info("None yet.")
 
 
-SCREENS = {"Pages": pages_screen, "Page workspace": workspace_screen,
-           "How it works": how_it_works_screen, "Rules & knowledge": rules_screen,
-           "System": system_screen}
+SCREENS = {"pages": ("Pages", pages_screen), "workspace": ("Page workspace", workspace_screen),
+           "how": ("How it works", how_it_works_screen),
+           "rules": ("Rules & knowledge", rules_screen), "system": ("System", system_screen)}
 
-if "page" in st.query_params:          # a page link or a progress-strip chip was clicked
-    st.session_state["page"] = st.query_params["page"]
-    st.session_state["screen"] = "Page workspace"
-    # the chip link says which step is open; no step = closed (one full page load per click)
-    st.session_state["open_step"] = workflow.open_step_from_param(
-        st.query_params.get("step"), workflow.load_steps())
-    st.query_params.clear()
-if "goto" in st.session_state:
-    st.session_state["screen"] = st.session_state.pop("goto")
-st.sidebar.title("IU Workbench")
-screen = st.sidebar.radio("Screen", list(SCREENS), key="screen")
-SCREENS[screen]()
+st.html(theme.workbench_css(theme.load_tokens()))     # IU tokens from templates/page.css
+
+# Links (sidebar, chips, page links) are full page loads, so each starts a new session: read
+# the URL once per session. Later reruns (widgets) keep their own state.
+if not st.session_state.get("_nav_from_url"):
+    nav = theme.resolve_nav(dict(st.query_params), SCREENS,
+                            {s["key"] for s in workflow.load_steps()})
+    st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
+                            _nav_from_url=True)
+    if nav["page"]:
+        st.session_state["page"] = nav["page"]
+screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
+SCREENS[screen][1]()
+# after the screen, so a page picked in the selectbox this run is already in the links + URL
+page, step = st.session_state.get("page"), st.session_state.get("open_step")
+st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
+                           **({"step": step} if step and screen == "workspace" else {})})
+st.sidebar.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
+                               page, step))

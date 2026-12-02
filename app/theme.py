@@ -1,0 +1,140 @@
+"""Workbench v3 look (approved 2026-12-02): the same visual language as our pages.
+
+Colours and fonts come from ONE place: the :root custom properties in templates/page.css
+(owned by "IU · Design system"). Change a token there and the pages and the Workbench both
+follow. Nothing below the token block hard-codes a colour.
+"""
+from __future__ import annotations
+
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import quote
+
+PAGE_CSS = Path(__file__).resolve().parent.parent / "templates" / "page.css"
+
+# Used only when page.css is missing or lacks a token. success/error are not in page.css yet;
+# values from docs/design_system.md §1.2 (iu.de's --app-color-green-success / red-error).
+FALLBACK = {"text": "#1d1d1f", "muted": "#59595e", "bg": "#ffffff", "gray-50": "#f3f3f5",
+            "gray-200": "#d9d9dd", "accent": "#00f9ff", "accent-light": "#d2fafb",
+            "font": '"Source Sans Pro", ui-sans-serif, system-ui, sans-serif',
+            "success": "#1c9b1a", "success-light": "#edf8ed",
+            "error": "#ff4757", "error-light": "#fff0f2"}
+
+
+def load_tokens(path: Path | None = None) -> dict:
+    """Custom properties from the first :root { … } block of page.css, plus fallbacks for
+    any token it lacks. '_source' says where they came from."""
+    p = Path(path or PAGE_CSS)
+    try:
+        css = p.read_text(encoding="utf-8")
+    except OSError:
+        return {**FALLBACK, "_source": f"fallback (no {p.name})"}
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    m = re.search(r":root\s*\{(.*?)\}", css, flags=re.S)
+    found = dict(re.findall(r"--([\w-]+)\s*:\s*([^;]+);", m.group(1))) if m else {}
+    found = {k: v.strip() for k, v in found.items()}
+    return {**FALLBACK, **found, "_source": str(p.name)}
+
+
+def workbench_css(t: dict) -> str:
+    """One <style> for the whole Workbench: a token block, then rules that only use var()."""
+    names = ("text", "muted", "bg", "gray-50", "gray-200", "accent", "accent-light", "font",
+             "success", "success-light", "error", "error-light")
+    root = ";".join(f"--wb-{n}:{t.get(n, FALLBACK[n])}" for n in names)
+    return f"<style>:root{{{root}}}/*wb-tokens-end*/{RULES}</style>"
+
+
+RULES = """
+html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
+  background:var(--wb-bg);color:var(--wb-text);font-family:var(--wb-font)}
+.stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp li,.stApp label{font-family:var(--wb-font)}
+.stApp h1{font-weight:700}
+[data-testid=stSidebar]{background:var(--wb-gray-50)}
+.wb-brand{font:700 18px/1 var(--wb-font);margin:4px 0 20px}
+.wb-brand span{background:var(--wb-accent);padding:1px 6px;border-radius:4px;margin-right:4px}
+.wb-nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--wb-text);
+  text-decoration:none;font:15px/1.3 var(--wb-font)}
+.wb-nav a:hover{background:var(--wb-bg)}
+.wb-nav a.wb-nav-on{background:var(--wb-bg);font-weight:700;box-shadow:inset 4px 0 0 var(--wb-accent)}
+.wb-eyebrow{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--wb-muted);margin:0 0 8px}
+[data-testid=stBaseButton-primary]{background:var(--wb-accent);color:var(--wb-text);
+  border:2px solid var(--wb-text);border-radius:9999px;min-height:48px;padding:0 24px;
+  white-space:nowrap}
+[data-testid=stBaseButton-primary]:hover{background:var(--wb-accent-light);color:var(--wb-text);
+  border-color:var(--wb-text)}
+[data-testid=stBaseButton-primary] p,[data-testid=stBaseButton-secondary] p,
+[data-testid=stBaseButton-secondaryFormSubmit] p{font-weight:700;text-transform:uppercase;
+  letter-spacing:.02em;font-size:13px}
+[data-testid=stBaseButton-secondary],[data-testid=stBaseButton-secondaryFormSubmit]{
+  background:var(--wb-bg);color:var(--wb-text);border:2px solid var(--wb-text);border-radius:9999px}
+[class*=st-key-wb-card],[class*=st-key-wb-exc],[class*=st-key-wb-why]{border-radius:16px;
+  padding:20px 24px;background:var(--wb-gray-50)}
+[class*=st-key-wb-exc]{background:var(--wb-error-light)}
+[class*=st-key-wb-why]{background:var(--wb-accent-light)}
+.wb-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0 8px}
+.wb-chip{display:block;border:2px solid transparent;border-radius:12px;padding:10px 12px;
+  background:var(--wb-gray-50);color:var(--wb-text);text-decoration:none;font:13px/1.35 var(--wb-font)}
+.wb-chip b{display:block;font-size:14px;font-weight:700}
+.wb-chip span{display:block;color:var(--wb-muted)}
+.wb-chip.wb-done{background:var(--wb-success-light)}
+.wb-chip.wb-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
+.wb-chip.wb-nb{color:var(--wb-muted);border:2px dashed var(--wb-gray-200);background:var(--wb-bg)}
+.wb-chip.wb-open{border-color:var(--wb-text)}
+.wb-chip:hover{border-color:var(--wb-text)}
+.wb-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:28px 0 8px}
+.wb-box{position:relative;border-radius:16px;padding:24px 20px 20px;background:var(--wb-gray-50);
+  min-height:180px;font:16px/1.45 var(--wb-font);color:var(--wb-text)}
+.wb-box h3{margin:0 0 8px;font:700 20px/1.25 var(--wb-font)}
+.wb-box p{margin:0}
+.wb-flow .wb-box:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:45%;
+  font-size:22px;color:var(--wb-muted)}
+.wb-box .wb-models{margin-top:10px;font-size:13px;color:var(--wb-muted)}
+.wb-box .wb-who{position:absolute;top:-12px;left:16px;font-size:12px;padding:3px 10px;
+  border-radius:9999px;background:var(--wb-text);color:var(--wb-bg)}
+.wb-box.wb-user{background:var(--wb-accent-light);border:2px solid var(--wb-text)}
+.wb-box.wb-user .wb-who{background:var(--wb-accent);color:var(--wb-text);border:2px solid var(--wb-text)}
+.wb-lane{border-radius:16px;padding:16px 20px;margin-top:14px;font:16px/1.5 var(--wb-font);color:var(--wb-text)}
+.wb-lane.wb-exc-lane{border:2px dashed var(--wb-error);background:var(--wb-error-light)}
+.wb-lane.wb-loop{border:2px dashed var(--wb-muted)}
+.wb-legend{display:flex;gap:20px;font-size:13px;margin-top:14px;color:var(--wb-muted)}
+.wb-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;
+  border:1px solid var(--wb-muted)}
+.wb-pages{border-collapse:collapse;width:100%;font:15px/1.4 var(--wb-font);color:var(--wb-text)}
+.wb-pages th,.wb-pages td{padding:8px 10px;border-bottom:1px solid var(--wb-gray-200);text-align:left}
+.wb-pages th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--wb-muted)}
+.wb-pages a{font-weight:700;color:var(--wb-text)}
+.wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}
+.wb-notrun{color:var(--wb-muted)}
+.wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
+.wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
+"""
+
+
+def resolve_nav(qp: dict, screens, steps) -> dict:
+    """Where a full page load should land, from the URL alone (links start a new session).
+    ?screen= picks the screen; a bare ?page= (page link, progress chip) means the workspace;
+    ?step= opens that step, no step = closed. Junk falls back to the Pages screen."""
+    screen = qp.get("screen") if qp.get("screen") in screens else (
+        "workspace" if qp.get("page") and "workspace" in screens else "pages")
+    step = qp.get("step") if qp.get("step") in steps else None
+    return {"screen": screen, "page": qp.get("page") or None, "open_step": step}
+
+
+def nav_html(screens: dict[str, str], current: str, slug: str | None,
+             open_step: str | None = None) -> str:
+    """Sidebar: brand plus plain links (Stefan's rule: links, not radios, for navigation).
+    Each link keeps the chosen page (and the workspace link the open step); the open screen
+    is marked once."""
+    page = f"&amp;page={quote(slug, safe='')}" if slug else ""
+
+    def href(key):
+        step = f"&amp;step={quote(open_step, safe='')}" if key == "workspace" and open_step else ""
+        return f"?screen={quote(key)}{page}{step}"
+
+    links = "".join(
+        f"<a href='{href(key)}' target='_self'"
+        f"{' class=' + chr(39) + 'wb-nav-on' + chr(39) if key == current else ''}>"
+        f"{escape(label)}</a>" for key, label in screens.items())
+    return f"<div class='wb-brand'><span>IU</span>Workbench</div><nav class='wb-nav'>{links}</nav>"

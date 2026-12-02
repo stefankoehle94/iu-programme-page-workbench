@@ -1,0 +1,142 @@
+"""Workbench v3 (approved 2026-12-02): IU look from ONE token source, plain-link sidebar,
+the automated 'How it works' diagram."""
+import re
+
+import pytest
+
+from app.theme import load_tokens, nav_html, workbench_css
+from app.workflow import how_it_works_html
+
+CSS = """:root {
+  --text: #111111;   /* gray-1000 */
+  --muted: #222222;
+  --bg: #ffffff;
+  --gray-50: #f0f0f0;
+  --gray-200: #dddddd;
+  --accent: #00ff00;
+  --accent-light: #ccffcc;
+  --font: "Source Sans Pro", sans-serif;
+}
+body { color: var(--text); }"""
+
+
+@pytest.fixture
+def css(tmp_path):
+    p = tmp_path / "page.css"
+    p.write_text(CSS, encoding="utf-8")
+    return p
+
+
+def test_tokens_come_from_the_page_css(css):
+    t = load_tokens(css)
+    assert t["accent"] == "#00ff00" and t["font"].startswith('"Source Sans Pro"')
+    assert "body" not in t                               # only the :root block
+
+
+def test_plant_changed_token_changes_the_workbench(css, tmp_path):
+    """PLANT: Design system swaps the accent -> the Workbench follows, nothing hard-coded."""
+    before = workbench_css(load_tokens(css))
+    css.write_text(CSS.replace("#00ff00", "#ff00ff"), encoding="utf-8")
+    after = workbench_css(load_tokens(css))
+    assert "#00ff00" in before and "#ff00ff" in after and "#00ff00" not in after
+
+
+def test_no_hard_coded_colour_outside_the_token_block(css):
+    out = workbench_css(load_tokens(css))
+    rules = out.split("/*wb-tokens-end*/", 1)[1]
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", rules)
+
+
+def test_missing_token_file_still_renders_and_says_so(tmp_path):
+    t = load_tokens(tmp_path / "nope.css")
+    assert t["_source"].startswith("fallback")
+    assert "--wb-accent" in workbench_css(t)
+
+
+def test_real_page_css_has_the_tokens_we_need():
+    t = load_tokens()
+    for k in ("text", "bg", "accent", "accent-light", "gray-50", "font"):
+        assert t.get(k), k
+
+
+# ---- sidebar: plain links, no "Screen" label, no radios (Stefan's rule) ----
+
+SCREENS = {"pages": "Pages", "workspace": "Page workspace", "how": "How it works"}
+
+
+def test_nav_is_links_not_radios():
+    out = nav_html(SCREENS, "workspace", "soziale-arbeit")
+    assert out.count("<a ") == 3 and "radio" not in out and "<input" not in out
+    assert "Screen" not in out
+
+
+def test_nav_marks_the_open_screen_once():
+    out = nav_html(SCREENS, "how", "x")
+    assert out.count("wb-nav-on") == 1
+    assert "wb-nav-on" in out.split("How it works")[0].rsplit("<a ", 1)[1]
+
+
+def test_nav_links_keep_the_page_and_escape_it():
+    out = nav_html(SCREENS, "pages", "a&b")
+    assert "?screen=workspace&amp;page=a%26b" in out
+
+
+# ---- How it works: automated flow ----
+
+def test_diagram_has_four_boxes_user_at_start_and_publish():
+    out = how_it_works_html({"writer": "sonnet-x", "judge": "opus-y"})
+    titles = re.findall(r"<h3>(.*?)</h3>", out)
+    assert [t.split(" · ")[1] for t in titles] == ["Create page", "Research &amp; facts",
+                                                   "Write &amp; check", "Publish"]
+    boxes = out.split("wb-box")[1:]
+    assert "The user" in boxes[0] and "The user" in boxes[-1]
+    assert "Agents" in boxes[1] and "Agents" in boxes[2]
+
+
+def test_diagram_shows_exceptions_logging_and_the_loop():
+    out = how_it_works_html({})
+    assert "Exceptions go to the user" in out and "logged with its reason" in out
+    assert "overrule" in out and "Learning loop" in out
+    assert "Stefan" not in out
+
+
+def test_diagram_names_the_models_from_config():
+    out = how_it_works_html({"writer": "sonnet-x", "judge": "opus-y", "extractor": "s-z"})
+    assert "sonnet-x" in out and "opus-y" in out and "s-z" in out
+
+
+# ---- navigation from the URL (review 2026-12-02) ----
+
+from app.theme import resolve_nav  # noqa: E402
+
+KEYS = {"pages", "workspace", "how"}
+STEPS = {"facts", "seo"}
+
+
+def test_sidebar_link_keeps_page_and_open_step():
+    n = resolve_nav({"screen": "workspace", "page": "x", "step": "seo"}, KEYS, STEPS)
+    assert n == {"screen": "workspace", "page": "x", "open_step": "seo"}
+
+
+def test_chip_link_without_screen_opens_workspace_and_closing_chip_closes():
+    assert resolve_nav({"page": "x", "step": "facts"}, KEYS, STEPS)["screen"] == "workspace"
+    assert resolve_nav({"page": "x"}, KEYS, STEPS)["open_step"] is None
+
+
+@pytest.mark.parametrize("qp", [{}, {"screen": "<junk>"}, {"step": "nope"}])
+def test_plant_junk_url_falls_back_safely(qp):
+    n = resolve_nav(qp, KEYS, STEPS)
+    assert n["screen"] == "pages" and n["open_step"] is None
+
+
+def test_nav_link_to_workspace_carries_the_open_step():
+    out = nav_html(SCREENS, "workspace", "x", open_step="seo")
+    assert "?screen=workspace&amp;page=x&amp;step=seo'" in out
+    assert "?screen=how&amp;page=x'" in out
+
+
+def test_no_hard_coded_colour_in_app_main():
+    """Every colour comes from the tokens (app/theme.py), never from app/main.py."""
+    from pathlib import Path
+    src = (Path(__file__).parent.parent / "app" / "main.py").read_text(encoding="utf-8")
+    assert not re.findall(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b(?![\w-])", src.replace("# noqa", ""))
