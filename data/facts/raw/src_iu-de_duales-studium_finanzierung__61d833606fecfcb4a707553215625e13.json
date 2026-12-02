@@ -1,0 +1,20 @@
+[
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Kein Numerus Clausus",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt die Studiengebühren komplett",
+    "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG, Kindergeld, Wohngeld, Studienkredite",
+    "quote": "Bekommst Du auch im dualen Studium BAföG?",
+    "model": null
+  }
+]

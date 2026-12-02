@@ -53,13 +53,19 @@ def sources_dir(tmp_path):
     now = "2026-12-01T10:00:00Z"
     write_snapshot(d, "https://www.iu.de/bachelor/x/",
                    page("<p>Der Preis liegt bei monatlich 359 € im Vollzeitmodell.</p>"
-                        "<p>Zulassung mit Abitur ist möglich.</p>"), now, 1,
+                        "<p>Zulassung mit Abitur ist möglich.</p>"
+                        "<p>Das sind 359 € pro Monat.</p>"
+                        "<p>Die Regelstudienzeit beträgt 36 Monate.</p>"), now, 1,
                    # the Vollzeit page itself: model evidence for quotes without the name
                    {"programme": "x", "role": "model", "model": "vollzeit"})
     write_snapshot(d, "https://www.iu.de/bachelor/y/",
                    page("<p>Der Abschluss umfasst 180 ECTS-Punkte.</p>"
                         "<p>Alternativ monatlich 399 €.</p>"), now, 1,
                    {"programme": "x", "role": "model"})
+    # second price page with its own study model (a price needs a model; Y stays model-less)
+    write_snapshot(d, "https://www.iu.de/bachelor/v/",
+                   page("<p>Alternativ monatlich 399 €.</p>"), now, 1,
+                   {"programme": "x", "role": "model", "model": "vollzeit"})
     faq_html = (PLANTED / "faq_jsonld_only.html").read_text(encoding="utf-8")
     write_snapshot(d, "https://www.iu.de/bachelor/faq/", faq_html, now, 1, {"role": "iu_wide"})
     write_snapshot(d, "https://www.iu.de/zulassung/",
@@ -436,10 +442,10 @@ def test_value_without_numbers_needs_no_number_match(sources_dir, fields):
     assert validate_fact(raw, fields, sources_dir, SOURCES_CFG)[1] == []
 
 
-def test_merge_keeps_human_decisions():
+def test_merge_keeps_human_decisions(sources_dir):
     """PLANT: rerun would overwrite approved/rejected -> merge keeps them."""
     plant = planted("fact_rerun_overwrites_decision")
-    merged = merge_with_previous(plant["NEW_DOC"], plant["OLD_DOC"])
+    merged = merge_with_previous(plant["NEW_DOC"], plant["OLD_DOC"], sources_dir=sources_dir)
     by_id = {f["id"]: f for f in merged["facts"]}
     assert by_id["f_a"]["status"] == "approved"
     assert by_id["f_b"]["status"] == "rejected"
@@ -447,12 +453,12 @@ def test_merge_keeps_human_decisions():
     assert "f_d" in by_id                                  # new facts are added
 
 
-def test_merge_keeps_decided_fact_missing_from_rerun():
+def test_merge_keeps_decided_fact_missing_from_rerun(sources_dir):
     """A decided fact the new run did not find again is kept, marked, not dropped."""
     plant = planted("fact_rerun_overwrites_decision")
     new = {**plant["NEW_DOC"], "facts": [f for f in plant["NEW_DOC"]["facts"]
                                          if f["id"] != "f_a"]}
-    by_id = {f["id"]: f for f in merge_with_previous(new, plant["OLD_DOC"])["facts"]}
+    by_id = {f["id"]: f for f in merge_with_previous(new, plant["OLD_DOC"], sources_dir=sources_dir)["facts"]}
     assert by_id["f_a"]["status"] == "approved"
     assert by_id["f_a"].get("not_refound") is True
 
@@ -469,29 +475,31 @@ def _plant_docs():
     return p["NEW_DOC"], p["OLD_DOC"]
 
 
-def test_merge_carries_over_facts_of_failed_sources():
+def test_merge_carries_over_facts_of_failed_sources(sources_dir):
     """PLANT: a source that failed this run must not wipe its old facts."""
     old = {"facts": [{"id": "f_x", "field": "price", "value": "359 €", "status": "auto_accepted",
-                      "source_id": "src_dead", "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
+                      "quote": "monatlich 359 €", "model": "vollzeit",
+                      "source_id": X_ID, "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
     new = {"facts": [], "conflicts": [], "gaps": [], "rejected": []}
-    merged = merge_with_previous(new, old, failed_sources=["src_dead"])
+    merged = merge_with_previous(new, old, failed_sources=[X_ID], sources_dir=sources_dir)
     assert [f["id"] for f in merged["facts"]] == ["f_x"]
 
 
-def test_merge_clears_not_refound_when_found_again():
+def test_merge_clears_not_refound_when_found_again(sources_dir):
     new, old = _plant_docs()
     old = {**old, "facts": [{**old["facts"][0], "not_refound": True}] + old["facts"][1:]}
-    by_id = {f["id"]: f for f in merge_with_previous(new, old)["facts"]}
+    by_id = {f["id"]: f for f in merge_with_previous(new, old, sources_dir=sources_dir)["facts"]}
     assert "not_refound" not in by_id["f_a"]
 
 
-def test_merge_recomputes_gaps_and_conflicts(fields):
+def test_merge_recomputes_gaps_and_conflicts(fields, sources_dir):
     """A field backed only by a kept, approved fact is no gap after the merge."""
     new = {"facts": [], "conflicts": [], "gaps": gaps([], fields), "rejected": []}
     old = {"facts": [{"id": "f_a", "field": "price", "value": "359 €", "model": "vollzeit",
-                      "status": "approved", "decided_by": "Stefan", "source_id": "src_a",
+                      "quote": "monatlich 359 €",
+                      "status": "approved", "decided_by": "Stefan", "source_id": X_ID,
                       "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
-    merged = merge_with_previous(new, old, fields=fields)
+    merged = merge_with_previous(new, old, fields=fields, sources_dir=sources_dir)
     assert "price" not in {g["field"] for g in merged["gaps"]}
 
 
@@ -504,12 +512,14 @@ def test_rejected_facts_do_not_fill_gaps_or_make_conflicts(fields):
     assert merged["conflicts"] == []
 
 
-def test_merge_keeps_edited_value():
+def test_merge_keeps_edited_value(sources_dir):
     """An edited fact keeps its id, so the edit wins over the re-extracted value."""
     new = {"facts": [{"id": "f_a", "field": "price", "value": "359 €", "status": "needs_review"}]}
     old = {"facts": [{"id": "f_a", "field": "price", "value": "359 € pro Monat",
-                      "status": "needs_review", "decided_by": "Stefan", "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
-    assert merge_with_previous(new, old)["facts"][0]["value"] == "359 € pro Monat"
+                      "status": "needs_review", "decided_by": "Stefan", "model": "vollzeit",
+                      "quote": "359 € pro Monat", "source_id": X_ID,
+                      "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
+    assert merge_with_previous(new, old, sources_dir=sources_dir)["facts"][0]["value"] == "359 € pro Monat"
 
 
 @pytest.mark.parametrize("value,quote,ok", [

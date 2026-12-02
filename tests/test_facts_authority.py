@@ -451,15 +451,28 @@ def test_rejected_raws_are_listed_with_problems(sources_dir, fields):
 
 # ---- merge: human decisions do not outlive the new rules ----
 
-def test_plant_merge_drops_old_human_fact_that_fails_new_rules(fields):
+def test_plant_merge_drops_old_human_fact_that_fails_new_rules(fields, sources_dir):
     """PLANT: approved under the old rules, but external-by-IU / marketing now: dropped."""
     p = planted("fact_merge_survivor_fails_authority")
-    merged = merge_with_previous(p["NEW_DOC"], p["OLD_DOC"], fields)
+    merged = merge_with_previous(p["NEW_DOC"], p["OLD_DOC"], fields, sources_dir=sources_dir)
     ids = {f["id"] for f in merged["facts"]}
     assert "f_ext" not in ids and "f_mkt" not in ids
     assert "f_ok" in ids
     assert {"public_funding", "study_models"} <= {g["field"] for g in merged["gaps"]}
     assert "price" not in {g["field"] for g in merged["gaps"]}
+
+
+def test_plant_merge_drops_old_approved_fact_whose_snapshot_is_gone(fields, sources_dir):
+    """PLANT: an approved fact whose source snapshot no longer exists cannot be proven: dropped."""
+    old = {"facts": [{"id": "f_gone", "field": "price", "value": "359 €",
+                      "quote": "monatlich 359 €", "model": "vollzeit", "status": "approved",
+                      "decided_by": "Stefan", "source_id": "src_iu-de_bachelor_deleted",
+                      "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
+    new = {"programme": "x", "facts": [], "conflicts": [], "gaps": [], "rejected": []}
+    merged = merge_with_previous(new, old, fields, sources_dir=sources_dir)
+    assert "f_gone" not in {f["id"] for f in merged["facts"]}
+    assert any("not found" in " ".join(r["problems"]) for r in merged["rejected"])
+    assert "price" in {g["field"] for g in merged["gaps"]}
 
 
 # ---- decision log (auto_decide + log_new_decisions) ----

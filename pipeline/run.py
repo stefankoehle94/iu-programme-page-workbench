@@ -103,7 +103,8 @@ def cmd_facts(args) -> int:
     doc["failed_sources"] = failed
     out = ROOT / "data" / "facts" / f"{args.programme}.json"
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
-    doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"))
+    doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"),
+                              SOURCES_DIR)
     # the pipeline decides every fact itself and logs why (docs/decision_log.md)
     from pipeline.decisions import DECISIONS_DIR
     from pipeline.fact_decide import auto_decide, log_new_decisions
@@ -111,6 +112,11 @@ def cmd_facts(args) -> int:
     doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
                                  _load("settings.yaml").get("top_facts") or [])
     logged = log_new_decisions(DECISIONS_DIR, args.programme, decisions)
+    reasons = {d["subject"]: d for d in decisions}
+    for f in doc["facts"]:                 # the report shows why, next to each fact
+        if f["id"] in reasons:
+            f["decision"], f["decision_reason"] = (reasons[f["id"]]["action"],
+                                                   reasons[f["id"]]["reason"])
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     out.with_suffix(".report.md").write_text(render_report(doc), encoding="utf-8")

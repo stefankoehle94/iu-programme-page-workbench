@@ -1,0 +1,80 @@
+[
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule ist eine private, staatlich anerkannte Hochschule",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Alle Studiengänge werden bis zum Studienstart akkreditiert und tragen das Siegel des Akkreditierungsrates",
+    "quote": "Alle von der IU angebotenen Studiengänge werden bis zum jeweiligen Studienstart akkreditiert und tragen das Siegel des deutschen Akkreditierungsrates.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium, Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+    "quote": "Studienformat Fernstudium Duales Studium Virtuelles Duales Studium Duales myStudium",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit möglich nach erstmaligen Studienstart",
+    "quote": "Jederzeit möglich nach erstmaligen Studienstart",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Jedes Semester: 1. April und 1. Oktober",
+    "quote": "Jedes Semester: 1. April und 1.Oktober",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge)",
+    "quote": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge****)",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "exam_format",
+    "value": "100% online, alternativ vor Ort an IU-Standorten, Prüfungszentren oder Goethe-Instituten (Fernstudium)",
+    "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS-Punkte (7 Semester, Architektur 8 Semester)",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS-Punkte",
+    "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit)",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "Praxis nicht integriert",
+    "quote": "nicht integriert",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche Praxiserfahrung beim Praxispartner",
+    "quote": "20 Stunden pro Woche Praxiserfahrung beim Praxispartner-Unternehmen",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "public_funding",
+    "value": "Erfüllt Voraussetzungen für viele Förderungen, z. B. BAföG, sofern Vorgaben erfüllt",
+    "quote": "erfüllt die Voraussetzungen für viele Förderungen – zum Beispiel das Deutschlandstipendium oder BAföG, sofern die Vorgaben erfüllt sind",
+    "model": null
+  }
+]

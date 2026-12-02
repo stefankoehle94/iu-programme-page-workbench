@@ -14,6 +14,6 @@ OLD_DOC = {"programme": "x", "facts": [
     {"id": "f_ok", "field": "price", "value": "359 €", "quote": "monatlich 359 €",
      "status": "approved", "decided_by": "Stefan",
      "source_id": "src_iu-de_bachelor_x", "url": "https://www.iu.de/bachelor/x/",
-     "tier": 1, "authority": "iu", "page_kind": "programme", "model": "Fernstudium Vollzeit"},
+     "tier": 1, "authority": "iu", "page_kind": "programme", "model": "vollzeit"},
 ]}
 NEW_DOC = {"programme": "x", "facts": [], "conflicts": [], "gaps": [], "rejected": []}

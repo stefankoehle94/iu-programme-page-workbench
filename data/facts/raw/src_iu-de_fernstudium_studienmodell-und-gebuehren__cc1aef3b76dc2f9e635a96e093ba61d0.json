@@ -1,0 +1,56 @@
+[
+  {
+    "field": "price",
+    "value": "399 €/mtl. (Gesamtkosten: 15.063 €)",
+    "quote": "Vollzeit: 399 €/mtl. (Gesamtkosten: 15.063 €)",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "344 €/mtl. (Gesamtkosten: 17.211 €)",
+    "quote": "Teilzeit I: 344 €/mtl. (Gesamtkosten: 17.211 €)",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "259 €/mtl. (Gesamtkosten: 19.347 €)",
+    "quote": "Teilzeit II: 259 €/mtl. (Gesamtkosten: 19.347 €)",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Bachelor, Vollzeit)",
+    "quote": "Vollzeit: 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate (Bachelor, Teilzeit I)",
+    "quote": "Teilzeit I: 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate (Bachelor, Teilzeit II)",
+    "quote": "Teilzeit II: 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst Dein Fernstudium einen Monat lang unverbindlich ausprobieren",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Klausuren",
+    "quote": "Online-Klausuren",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Teilzeitprogramme entwickelt, die flexible und längere Laufzeiten bieten",
+    "model": null
+  }
+]

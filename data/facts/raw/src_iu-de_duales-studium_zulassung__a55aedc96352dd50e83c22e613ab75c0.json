@@ -1,0 +1,20 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine Hochschulreife (Abitur) oder fachgebundene Hochschulreife: direkte Zulassung zum dualen Bachelorstudium",
+    "quote": "allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf; auch Meister:innenprüfung oder Fortbildung zum:zur staatlich geprüften Techniker:in/Betriebswirt:in",
+    "quote": "mindestens drei Jahre Berufserfahrung** im erlernten Beruf",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
+    "model": null
+  }
+]

@@ -12,6 +12,7 @@ with a logged reason; only unresolved conflicts and top-fact gaps reach the user
 from __future__ import annotations
 
 import hashlib
+from functools import lru_cache
 import json
 import re
 from pathlib import Path
@@ -51,7 +52,7 @@ def _phrase_pattern(phrases: list[str]) -> re.Pattern | None:
     """Case-insensitive, whole words; spaces inside a phrase are optional before "%"."""
     parts = []
     for ph in phrases:
-        gap = r"\s*" if "%" in ph else r"\s+"           # "100 %" also matches "100%"
+        gap = r"\s*" if ("%" in ph or "." in ph) else r"\s+"   # "100 %"="100%", "Nr. 1"="Nr.1"
         esc = gap.join(re.escape(w) for w in ph.split())
         parts.append(rf"(?<!\w){esc}(?!\w)")
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
@@ -173,22 +174,28 @@ def _numbers(text: str) -> set[str]:
     return out
 
 
-EURO = re.compile(r"(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(?:€|Euro\b|EUR\b)")
+_AMOUNT = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
+# "351 €", "351,- €", "351,– €", "€ 351", "351 EUR", "351 Euro" (case-insensitive)
+EURO = re.compile(rf"(?:€|\bEUR\b|\bEuro\b)\s*({_AMOUNT})|({_AMOUNT})(?:,[-–])?\s*(?:€|EUR\b|Euro\b)",
+                  re.IGNORECASE)
 
 
 def _euros(text: str) -> set[str]:
     """Euro amounts, normalised like _numbers ("1.299 €" -> "1299")."""
-    return set().union(*[_numbers(m) for m in EURO.findall(text or "")]) if text else set()
+    out: set[str] = set()
+    for m in EURO.finditer(text or ""):
+        out |= _numbers(m.group(1) or m.group(2))
+    return out
 
 
-def struck_amounts(source_id: str, sources_dir: Path) -> set[str]:
+def struck_amounts(source_id: str, sources_dir: Path) -> set[str] | None:
     """Amounts shown struck through on the page (class *line-through*, <s>, <del>,
     <strike>). On iu.de the struck price is the regular price; the other one is a promo.
-    text.txt loses the styling, so this reads snapshot.html."""
+    text.txt loses the styling, so this reads snapshot.html. None = no snapshot.html."""
     d = _source_dir(source_id, sources_dir)
     html_path = d / "snapshot.html" if d else None
     if not html_path or not html_path.exists():
-        return set()
+        return None
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser")
     out: set[str] = set()
@@ -199,34 +206,43 @@ def struck_amounts(source_id: str, sources_dir: Path) -> set[str]:
     return out
 
 
+def _rebuild_price(value: str, regular: set[str]) -> str:
+    """The regular amount as written, plus what follows the last amount ("mtl.")."""
+    matches = list(EURO.finditer(value))
+    keep = next(m for m in matches if _numbers(m.group(1) or m.group(2)) & regular)
+    return _norm(f"{keep.group(0)} {value[matches[-1].end():]}")
+
+
 def _promo(value: str, quote: str, source_id: str, sources_dir: Path):
-    """(problems, note, regular_value) for a price whose quote holds several euro amounts.
-    The struck amount is the regular price. A value that lists the promo next to the regular
-    price is cut down to the regular price (regular_value); a promo alone is rejected."""
+    """(problems, note, regular_value) for a price. The struck amount on the page is the
+    regular price; anything else next to it is a promo. Fails closed: when the page strikes
+    prices but the quote lacks the struck one, or the page cannot be read and the quote holds
+    several amounts, the price is rejected (a gap is better than a promo)."""
     in_quote, in_value = _euros(quote), _euros(value)
-    if len(in_quote) < 2:
+    if not in_value:
         return [], None, None
-    regular = struck_amounts(source_id, sources_dir) & in_quote
-    promo = in_quote - regular
+    page_struck = struck_amounts(source_id, sources_dir)
+    if not page_struck:                      # no strike-through on the page (or no page)
+        if len(in_quote) >= 2 and (page_struck is None or not in_quote <= in_value):
+            return [f"price: the quote holds several amounts ({', '.join(sorted(in_quote))} €) "
+                    "and the page does not show which is the regular price and which a promo"], \
+                None, None
+        return [], None, None
+    regular = page_struck & in_quote
     if not regular:
-        if in_quote <= in_value:
-            return [], None, None            # all amounts kept as shown, none marked promo
-        return [f"price: the value drops a price from the quote ({', '.join(sorted(in_quote - in_value))} €); "
-                "the page does not show which is the regular price and which a promo"], None, None
-    note = (f"Promo on the page: {', '.join(sorted(promo))} € instead of the regular "
-            f"{', '.join(sorted(regular))} €; not used because a promo needs its own end date "
-            "and conditions.")
+        return [f"price: the page shows struck-through prices, but the quote does not include "
+                f"the struck (regular) one; {', '.join(sorted(in_value))} € may be a promo"], \
+            None, None
+    promo = in_quote - regular
     used_promo = in_value & promo
-    if used_promo and not in_value & regular:
-        return [f"price: {', '.join(sorted(used_promo))} € is a promo price; the regular price "
-                f"is {', '.join(sorted(regular))} € (struck through on the page)"], None, None
     if not in_value & regular:
-        return [f"price: the value keeps neither the regular price "
-                f"({', '.join(sorted(regular))} €) nor a promo"], None, None
-    if used_promo:                           # both listed: keep the regular one only
-        cut = EURO.sub(lambda m: "" if _numbers(m.group(1)) & used_promo else m.group(0), value)
-        return [], note, _norm(cut)
-    return [], note, None
+        return [f"price: {', '.join(sorted(used_promo or in_value))} € is not the regular price; "
+                f"the regular price is {', '.join(sorted(regular))} € (struck through on the page)"], \
+            None, None
+    note = (f"The value is the regular price ({', '.join(sorted(regular))} €, struck through on "
+            f"the page). The page also shows a promo price ({', '.join(sorted(promo))} €); the "
+            "promo is left off because it needs its own end date and conditions.") if promo else None
+    return [], note, (_rebuild_price(value, regular) if used_promo else None)
 
 
 def price_problems(field: dict, value: str, quote: str, source_id: str,
@@ -234,10 +250,26 @@ def price_problems(field: dict, value: str, quote: str, source_id: str,
     """Only for price: never publish a promo price as the price (regular = struck through)."""
     if (field or {}).get("key") != "price":
         return []
-    problems, _note, regular_value = _promo(value, quote, source_id, sources_dir)
-    return problems
+    return _promo(value, quote, source_id, sources_dir)[0]
 
 
+def value_problems(field: dict, value: str, quote: str, model, source_id: str,
+                   sources_dir: Path, page_model=None) -> list[str]:
+    """Every gate on what the fact says (one place, used by validate_fact, proof, the merge
+    re-check and after auto_decide trims a value): marketing, outside-world words in an IU
+    field, study model evidence, promo price, price without a model."""
+    out = marketing_problems(value, quote)
+    if field:
+        out += external_claim_problems(field, value)
+    out += model_claim_problems(value, model, quote, page_model)
+    if field and field.get("key") == "price":
+        out += price_problems(field, value, quote, source_id, sources_dir)
+        if not model:
+            out.append("price: a price needs its study model (named in the quote or the page)")
+    return out
+
+
+@lru_cache(maxsize=1)
 def _model_pattern() -> re.Pattern:
     names = sorted({a for a in _ALIASES}, key=len, reverse=True)   # longest first
     return re.compile(r"(?<!\w)(" + "|".join(re.escape(n).replace(r"\ ", r"\s+")
@@ -307,9 +339,6 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     missing = numbers_missing(value, quote)
     if value and quote and missing:
         problems.append(f"number(s) in value not in quote: {', '.join(missing)}")
-    problems += marketing_problems(value, quote)
-    if field:
-        problems += external_claim_problems(field, value)
     model = canonical_model(raw.get("model"))
     if model == "":
         problems.append(f"unknown study model: {raw.get('model')!r} (allowed: {MODEL_NAMES})")
@@ -318,16 +347,17 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     tier, meta = None, {}
     if d is None:
         problems.append(f"source not found: {sid!r}")
+        problems += marketing_problems(value, quote)
     else:
         meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
         url = meta.get("url", "")
         tier = tier_for(url, sources_cfg)       # from the URL + config, never the stored tier
         kind = page_kind(meta)
-        problems += model_claim_problems(value, model, quote, meta.get("model"))
-        if field:
-            problems += price_problems(field, value, quote, sid, sources_dir)
         if model is None and field and field["scope"] == "model" and meta.get("model"):
             model = canonical_model(meta["model"]) or None   # study-model page: its model
+        if model != "":
+            problems += value_problems(field, value, quote, model, sid, sources_dir,
+                                       meta.get("model"))
         if field:
             problems += scope_problems(field, meta, programme)
             problems += authority_problems(field, url, sources_cfg)
@@ -495,27 +525,27 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
             "variants": variants, "gaps": gaps(facts, fields, rejected), "rejected": rejected}
 
 
-def _regate(fact: dict, by_key: dict, sources_cfg: dict) -> list[str]:
-    """Rules that changed since a fact was saved (authority, marketing): an old fact,
-    even one a human decided, must pass them again."""
+def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> list[str]:
+    """Rules that changed since a fact was saved: an old fact, even one a human decided, must
+    pass the authority and value gates again. The source is read from its snapshot now, never
+    from the url stored on the fact."""
     field = by_key.get(fact.get("field"))
     if field is None:
         return [f"unknown field: {fact.get('field')!r}"]
-    out = marketing_problems(fact.get("value", ""), fact.get("quote", ""))
-    out += external_claim_problems(field, fact.get("value", ""))
-    url = fact.get("url")
-    if url:
-        out += authority_problems(field, url, sources_cfg)
-    elif field.get("authority") == "external" and fact.get("tier") != INDEPENDENT_TIER:
-        out.append(f"authority: '{field['key']}' needs an independent official source")
-    elif field.get("authority") != "external" and fact.get("tier") != IU_TIER:
-        out.append(f"authority: '{field['key']}' is about IU's own offer; only IU's own pages")
+    d = _source_dir(fact.get("source_id"), sources_dir)
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8")) if d else {}
+    if not meta.get("url"):
+        return [f"source {fact.get('source_id')!r} not found; the fact cannot be proven now"]
+    out = authority_problems(field, meta["url"], sources_cfg)
+    out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),
+                          fact.get("model"), fact["source_id"], sources_dir, meta.get("model"))
     return out
 
 
 def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] | None = None,
                         failed_sources: list[str] | None = None,
-                        sources_cfg: dict | None = None) -> dict:
+                        sources_cfg: dict | None = None,
+                        sources_dir: Path | None = None) -> dict:
     """A rerun must not erase human decisions (approved / rejected / edited in the workbench).
 
     - Decided facts from the old file win over the same id in the new run.
@@ -532,6 +562,7 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     by_key = {f["key"]: f for f in fields}
     if sources_cfg is None:
         sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    sources_dir = Path(sources_dir or ROOT / "data" / "sources")
     failed = set(failed_sources or [])
     old_facts = old_doc.get("facts", [])
     decided = {f["id"]: f for f in old_facts
@@ -540,7 +571,7 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     facts = []
 
     def keep(f: dict) -> bool:
-        problems = _regate(f, by_key, sources_cfg)
+        problems = _regate(f, by_key, sources_cfg, sources_dir)
         if problems:
             rejected.append({"raw": f, "problems": ["rule changed: " + p for p in problems]})
         return not problems
@@ -597,7 +628,11 @@ def render_report(doc: dict) -> str:
     lines += ["", "## Unresolved conflicts", ""]
     lines += [f"- **{c['field']}** ({c['model']}): {' vs. '.join(c['values'])}"
               for c in doc.get("conflicts", [])] or ["- none"]
-    lines += ["", "## Rejected proposals", ""]
+    decided = [f for f in doc.get("facts", []) if f.get("status") == "rejected"]
+    lines += ["", "## Rejected by the decision step", ""]
+    lines += [f"- {f['field']}: {f['value']!r} ({f['source_id']}) — "
+              f"{f.get('decision_reason') or 'see data/decisions'}" for f in decided] or ["- none"]
+    lines += ["", "## Rejected proposals (failed the gates)", ""]
     for r in doc.get("rejected", []):
         raw = r.get("raw") or {}
         lines.append(f"- {raw.get('field')}: {raw.get('value')!r} ({raw.get('source_id')}) — "

@@ -31,18 +31,25 @@ rules:
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
   # of these phrases is rejected; the extractor must find a plain quote or leave it out.
   # Case-insensitive, whole words. "100 %" also matches "100%".
-  marketing_phrases: ["100 %", "maximal flexibel", "volle Flexibilität", "flexibel wie nie",
-                      "einzigartig", "garantiert", "beste", "bestens", "perfekt", "ideal",
-                      "optimal", "Nr. 1", "Nummer 1", "führend", "führende", "größte",
-                      "beliebteste", "Top-Hochschule", "exzellent"]
+  marketing_phrases: ["100 %", "100 Prozent", "maximal flexibel", "volle Flexibilität",
+                      "flexibel wie nie", "einzigartig", "einzigartige", "einzigartigen",
+                      "einzigartiges", "garantiert", "garantierte", "garantierten", "beste",
+                      "besten", "bester", "bestes", "bestens", "perfekt", "perfekte", "perfekten",
+                      "ideal", "ideale", "idealen", "idealer", "optimal", "optimale", "optimalen",
+                      "Nr. 1", "Nummer 1", "führend", "führende", "führenden", "führender",
+                      "größte", "größten", "beliebteste", "beliebtesten", "Top-Hochschule",
+                      "exzellent", "exzellente", "exzellenten"]
   # Outside-world words: an IU-authority fact (e.g. funding, degree) whose VALUE contains one
   # of these makes an external claim under an internal label, so it is rejected.
-  external_claim_words: ["BAföG", "Studienkredit", "Bildungskredit", "Gehalt", "Einstiegsgehalt",
-                         "Verdienst", "verdienen", "Einkommen", "staatlich anerkannt",
-                         "staatlich anerkannte", "staatlich anerkannter", "staatliche Anerkennung",
-                         "staatlichen Anerkennung", "akkreditiert",
-                         "Akkreditierung", "gleichwertig", "Arbeitsmarkt", "Jobchancen",
-                         "Berufsaussichten", "Fachkräftemangel"]
+  external_claim_words: ["BAföG", "Studienkredit", "Studienkredite", "Studienkrediten",
+                         "Bildungskredit", "Gehalt", "Gehälter", "Einstiegsgehalt",
+                         "Einstiegsgehälter", "Verdienst", "verdienen", "verdienst", "Einkommen",
+                         "staatlich anerkannt", "staatlich anerkannte", "staatlich anerkannten",
+                         "staatlich anerkannter", "staatliche Anerkennung", "staatlichen Anerkennung",
+                         "akkreditiert", "akkreditierte", "akkreditierten", "akkreditierter",
+                         "Akkreditierung", "Akkreditierungen", "gleichwertig", "gleichwertige",
+                         "gleichwertigen", "Arbeitsmarkt", "Jobchancen", "Berufsaussichten",
+                         "Fachkräftemangel"]
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 study_models:

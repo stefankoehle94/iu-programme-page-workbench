@@ -1,0 +1,116 @@
+[
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "6 Semester・180 ECTS",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "351 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "308 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "235 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Staatlich anerkannt, ZFU: 169216",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+    "quote": "wählst Du Deine Schwerpunkte aus vielfältigen Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Praktikum von 100 Tagen für die staatliche Anerkennung",
+    "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen",
+    "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+    "model": null
+  },
+  {
+    "field": "semester_abroad",
+    "value": "Optional möglich",
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Ab heute, oder zum Wunschtermin",
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG, Studienkredit",
+    "quote": "BAföG, Studienkredit und mehr — Du möchtest herausfinden, wie Deine Finanzierungsmöglichkeiten im Fernstudium aussehen?",
+    "model": null
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zulassung mit Abitur oder Fachabitur direkt möglich",
+    "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Ohne Abitur möglich mit Berufsausbildung plus 3 Jahre Berufserfahrung, Meisterbrief oder Techniker/Betriebswirt",
+    "quote": "abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "0€ (Praxispartner übernimmt Studiengebühren)",
+    "quote": "An der IU zahlst Du 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt Studiengebühren",
+    "quote": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG-berechtigt; Probestudium nicht förderfähig",
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (3,5 Jahre); Architektur 8 Semester",
+    "quote": "Je nach Studiengang dauert das Bachelorstudium an der IU in der Regel",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 oder 210 Credit Points",
+    "quote": "Ein duales Bachelor Studium umfasst je nach Studiengang und Studienmodell 180 oder 210 Credit Points.",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "IU ist staatlich anerkannt",
+    "quote": "Die IU ist eine staatlich anerkannte Hochschule in",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Studiengänge akkreditiert; IU von FIBAA systemakkreditiert",
+    "quote": "Die IU ist staatlich anerkannt und von der FIBAA systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "B.A., B.Sc. oder B.Eng.",
+    "quote": "Je nach Studiengang schließt Du Dein Studium mit einem akkreditierten",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche beim Praxispartner",
+    "quote": "Deine Praxis läuft in allen Modellen gleich: Du arbeitest",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium (ab Oktober 2027), Duales myStudium",
+    "quote": "Dafür hast Du",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Oktober 2027",
+    "quote": "Das",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+    "quote": "kannst Du Deine Prüfungen entweder",
+    "model": "Duales myStudium"
+  }
+]

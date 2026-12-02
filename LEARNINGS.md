@@ -15,6 +15,9 @@
 
 - Step 4 keywords: running on the real config and facts right after the tests passed found 3 bugs the fixture tests missed (missing topic, a question backed by the wrong fact, wrong field).
 
+- Phase 2b: switching each gate off and re-running its tests (mutation check) proved every planted error in minutes; do it for every new check.
+- Phase 2b: the real re-run found 3 bugs the plants missed (prices quoted without amounts, "im Dualen Studium" inflection, "staatliche Anerkennung" in a practice fact). Run real data before calling a gate done.
+
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.
@@ -32,6 +35,9 @@
 
 - Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
 - Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
+
+- Phase 2b: two sessions built the same decision step in parallel (fact_decide vs log_decisions) because ownership moved mid-task. Move ownership before work starts, not during.
+- Phase 2b: the first fact rule let IU's own pages prove claims about the outside world; Stefan had to point it out. Ask "who is the authority for this claim?" per field up front.
 
 ## Change for the real run
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.

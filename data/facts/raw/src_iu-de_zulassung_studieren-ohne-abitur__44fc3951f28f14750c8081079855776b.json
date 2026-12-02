@@ -1,0 +1,51 @@
+[
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Abgeschlossene mind. 2-jährige Berufsausbildung und mind. 3 Jahre Berufserfahrung (Vollzeit); alternativ Aufstiegsfortbildung, Begabtenprüfung oder Meistertitel",
+    "quote": "Wenn Du eine mindestens zweijährige Berufsausbildung und anschließend mindestens drei Jahre Berufserfahrung (in Vollzeit) nachweisen kannst, bist Du auf dem besten Weg zu Deinem Wunschstudium!",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Aufstiegsfortbildung (mindestens DQR 6) gilt als Hochschulzugangsberechtigung",
+    "quote": "Der schriftliche Nachweis, dass Du die staatliche Prüfung gemeistert hast, gilt als Hochschulzugangsberechtigung.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meistertitel ersetzt Hochschulreife",
+    "quote": "Wenn Du Deine Prüfung zum Handwerksmeister mit Erfolg abgeschlossen hast, ersetzt das eine klassische Hochschulreife.",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "Kein NC",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "quote_note": "",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannte Abschlüsse",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "akkreditierte Abschlüsse",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Studiengebühren werden vom Praxispartner übernommen",
+    "quote": "Studiengebühren: werden vom Praxispartner übernommen",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "Egal ob Fern-, Präsenz- oder dual: Du studierst, wie es zu Deinem Leben passt",
+    "model": null
+  }
+]

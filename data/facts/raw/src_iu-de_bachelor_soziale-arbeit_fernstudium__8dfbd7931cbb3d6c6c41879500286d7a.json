@@ -1,0 +1,110 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A. (Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in)",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert, AR-Siegel, ZFU: 169216",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "351 € mtl.",
+    "quote": "Höheres Lerntempo – Vollgas",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+    "quote": "Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Praktikum von 100 Tagen für die staatliche Anerkennung",
+    "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+    "model": null
+  },
+  {
+    "field": "semester_abroad",
+    "value": "Optional",
+    "quote": "Optional, ganz wie es in Dein Leben passt.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "career_fields",
+    "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen",
+    "quote": "Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen",
+    "model": null
+  }
+]

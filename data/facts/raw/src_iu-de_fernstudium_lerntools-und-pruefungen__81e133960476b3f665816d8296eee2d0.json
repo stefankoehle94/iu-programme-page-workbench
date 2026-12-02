@@ -1,0 +1,14 @@
+[
+  {
+    "field": "exam_format",
+    "value": "Online-Klausuren (24/7) oder Präsenzklausuren an Prüfungszentren",
+    "quote": "ob Du Deine Klausuren 24/7 online oder lieber klassisch vor Ort an einem unserer über 45 Prüfungszentren ablegst.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Klausur mit Proctor (Videoaufsicht)",
+    "quote": "verbindest Du Dich mit Deiner Prüfungsaufsicht, dem Proctor oder der Proctorin.",
+    "model": null
+  }
+]

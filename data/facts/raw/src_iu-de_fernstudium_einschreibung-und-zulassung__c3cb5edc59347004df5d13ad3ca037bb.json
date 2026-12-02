@@ -1,0 +1,26 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ins Bachelorstudium",
+    "quote": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung (Vollzeit)",
+    "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "Einen Monat kostenlos testen; Gebühren nur bei Entscheidung für IU",
+    "quote": "Gebühren für Deinen Probemonat fallen nur dann an, wenn Du Dich für uns entscheidest.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Comfort Start: sofort oder zum Wunschtermin als Gasthörer:in; Classic Start: frühestens in 10 Tagen",
+    "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+    "model": null
+  }
+]

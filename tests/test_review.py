@@ -247,15 +247,16 @@ def test_page_kind_proof_is_a_real_check(sources_dir):  # noqa: F811
     assert p["right page kind"]["passed"] is False
 
 
-def test_merge_recomputes_reasons_and_status():
+def test_merge_recomputes_reasons_and_status(sources_dir):  # noqa: F811
     """PLANT: a new fact conflicting with a kept decided fact must not stay auto-accepted."""
     from pipeline.facts import merge_with_previous
-    new = {"facts": [{"id": "n", "field": "duration", "model": "M", "value": "48 Monate",
+    new = {"facts": [{"id": "n", "field": "duration", "model": "vollzeit", "value": "48 Monate",
                       "risk": "low", "tier": 1, "status": "auto_accepted", "review_reasons": []}]}
-    old = {"facts": [{"id": "o", "field": "duration", "model": "M", "value": "36 Monate",
+    old = {"facts": [{"id": "o", "field": "duration", "model": "vollzeit", "value": "36 Monate",
+                      "quote": "Regelstudienzeit beträgt 36 Monate", "source_id": X_ID,
                       "risk": "low", "tier": 1, "status": "approved", "decided_by": "Stefan",
                       "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
-    by = {f["id"]: f for f in merge_with_previous(new, old)["facts"]}
+    by = {f["id"]: f for f in merge_with_previous(new, old, sources_dir=sources_dir)["facts"]}
     assert by["n"]["status"] == "conflict" and "conflict" in by["n"]["review_reasons"]
     assert by["o"]["status"] == "approved"
 

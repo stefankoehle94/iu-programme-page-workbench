@@ -7,6 +7,7 @@ from pipeline.decisions import load_decisions, open_exceptions
 from pipeline.facts import load_fields
 from tests.test_facts_gates import IU_ID, SOURCES_CFG, X_ID, Y_ID, sources_dir  # noqa: F401
 
+V_ID = "src_iu-de_bachelor_v"     # second price page, model vollzeit
 FIELDS = load_fields()
 TOP = ["price", "degree"]
 
@@ -73,8 +74,8 @@ def test_conflict_programme_page_beats_iu_page(sources_dir):  # noqa: F811
 def test_unresolved_conflict_is_exception_and_gap(sources_dir):  # noqa: F811
     """PLANT: two programme pages, same tier, different numbers -> no guess."""
     a = fact("x1", status="conflict", review_reasons=["conflict"])
-    b = fact("y1", status="conflict", value="399 €", quote="monatlich 399 €", source_id=Y_ID,
-             model=None, review_reasons=["conflict"])   # Y never names a model: all models
+    b = fact("y1", status="conflict", value="399 €", quote="monatlich 399 €", source_id=V_ID,
+             model="Fernstudium Vollzeit", review_reasons=["conflict"])  # a price needs its model
     doc, dec = run([a, b], sources_dir,
                    conflicts=[{"field": "price", "model": "Fernstudium Vollzeit",
                                "fact_ids": ["x1", "y1"]}])
@@ -208,7 +209,8 @@ def test_master_word_in_extra_words_is_not_a_master_reject(sources_dir):  # noqa
 
 def test_unresolved_top_conflict_gives_one_card_not_two(sources_dir):  # noqa: F811
     a = fact("x1")
-    b = fact("y1", value="399 €", quote="monatlich 399 €", source_id=Y_ID, model=None)
+    b = fact("y1", value="399 €", quote="monatlich 399 €", source_id=V_ID,
+             model="Fernstudium Vollzeit")
     _, dec = run([a, b], sources_dir)
     kinds = [d["exception_kind"] for d in dec if d["action"] == "exception"
              and "price" in d["subject"]]

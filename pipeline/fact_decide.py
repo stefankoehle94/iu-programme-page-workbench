@@ -93,7 +93,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     # authority rule (Stefan, 2026-12-02): IU proves only its own offer
     import yaml
     from pipeline.facts import (ROOT, authority_problems, external_claim_problems,
-                                marketing_problems, model_claim_problems)
+                                marketing_problems, model_claim_problems, price_problems)
     sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     authority_bad = (authority_problems(field, url, sources_cfg) if url != "?" else
                      ["source page not found"]) if field else []
@@ -101,6 +101,10 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     marketing_bad = marketing_problems(fact.get("value", ""), fact.get("quote", ""))
     claim_bad = model_claim_problems(fact.get("value", ""), model, fact.get("quote", ""),
                                      meta.get("model"))
+    promo_bad = price_problems(field, fact.get("value", ""), fact.get("quote", ""),
+                               fact.get("source_id"), sources_dir) if field else []
+    if field and field["key"] == "price" and not model:
+        promo_bad.append("price: a price needs its study model")
     return [
         {"check": "quote on page", "passed": found,
          "detail": f"found word for word on {url}" if found else f"not found on {url} any more"},
@@ -110,6 +114,8 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
          if not authority_bad else authority_bad[0]},
         {"check": "no marketing", "passed": not marketing_bad,
          "detail": "plain wording" if not marketing_bad else marketing_bad[0]},
+        {"check": "no promo price", "passed": not promo_bad,
+         "detail": "regular price (or not a price)" if not promo_bad else promo_bad[0]},
         {"check": "model named in quote", "passed": not claim_bad,
          "detail": "the quote or the page shows the study model" if not claim_bad
          else claim_bad[0]},
@@ -177,6 +183,15 @@ def _dec(subject, action, reason, evidence, kind=None) -> dict:
     return d
 
 
+def _trim_blocked(f: dict, sources_dir: Path) -> list[str]:
+    """What the gates say about the quote used as the value (the 'trim' outcome)."""
+    from pipeline.facts import load_fields, value_problems
+    field = next((x for x in load_fields() if x["key"] == f.get("field")), None)
+    meta = _meta(f.get("source_id"), sources_dir)
+    return value_problems(field, f.get("quote", ""), f.get("quote", ""), f.get("model"),
+                          f.get("source_id"), sources_dir, meta.get("model"))
+
+
 def _user_fact(f: dict) -> bool:
     return bool(f.get("decided_by")) and f.get("status") in ACCEPTED
 
@@ -213,6 +228,12 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
             f["status"] = "rejected"
             decisions[f["id"]] = _dec(f["id"], "reject", "Rejected: " + "; ".join(failed + hard),
                                       ev)
+        elif warns and _trim_blocked(f, sources_dir):
+            # value = quote would put something on the page the gates forbid
+            f["status"] = "rejected"
+            decisions[f["id"]] = _dec(f["id"], "reject", "Rejected: " + warns[0][1] + "; the "
+                                      "quote itself fails a check (" + _trim_blocked(f, sources_dir)[0]
+                                      + "), so the value cannot be trimmed to it.", ev)
         elif warns:
             original = f["value"]
             f["value"], f["status"] = f["quote"], "auto_accepted"

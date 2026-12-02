@@ -1,0 +1,14 @@
+[
+  {
+    "field": "exam_format",
+    "value": "Klausuren online (24/7) oder vor Ort in Prüfungszentren",
+    "quote": "Deshalb kannst Du im IU Fernstudium frei entscheiden, ob Du Deine Klausuren 24/7 online oder lieber klassisch vor Ort an einem unserer über 45 Prüfungszentren ablegst.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Interaktive Skripte, Lernvideos und KI-Assistent Syntea",
+    "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+    "model": "Fernstudium"
+  }
+]
