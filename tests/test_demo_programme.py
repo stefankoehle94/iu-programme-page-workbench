@@ -74,16 +74,6 @@ def test_what_the_brief_does_not_say_is_a_gap_on_the_page(droot):
     assert "Probemonat" not in html                # a gap is hidden, never filled in
 
 
-def test_plant_an_unframed_career_role_blocks_the_page(tmp_path, monkeypatch):
-    """Plant: the brief's career sentence without "laut Studienschwerpunkt": iu_framing fails
-    and the page is not released."""
-    monkeypatch.setitem(demo.SENTENCES, "career_roles",
-                        "Du misst Lärm in Städten und planst ruhigere Orte.")
-    root = demo.build_demo_root(tmp_path / "root")
-    rep = _report(root)
-    assert rep["status"] == "exception" and "iu_framing" in rep["decision"]["reason"]
-
-
 # ---------- the one-page commands work on it ----------
 
 def test_recheck_and_rebuild_work_on_the_demo(droot):

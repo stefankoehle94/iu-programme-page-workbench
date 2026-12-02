@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 from app.refresh_view import LOCAL_PUBLISH
-from app.workflow import PAGE_STATUSES, how_it_works_html
+from app.workflow import how_it_works_html
 
 ROOT = Path(__file__).parent.parent
 
@@ -38,7 +38,8 @@ def test_main_shows_the_local_note_next_to_the_button():
 
 
 def test_ready_status_label_says_local():
-    assert "local" in PAGE_STATUSES["ready"].lower()
+    from app.pages_index import STATUS          # the status words the overview shows now
+    assert "local" in STATUS["published"]
 
 
 def test_the_learning_loop_is_not_claimed_as_built():

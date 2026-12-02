@@ -4,11 +4,14 @@ Control 2026-12-02).
   check_rows(report, lighthouse_result, lighthouse_cfg) -> rows: status, what was checked, why it
       failed, evidence, round history (the auto-fixes), what happens next. Failed first, then
       not run, then score notes, then passed. Lighthouse is a row on every page.
-  tree_nodes(page_rows) -> programmes -> overview -> study models -> sub-pages; a programme node
-      carries only an aggregate ("2 of 4 pages blocked").
+  grouped(rows) -> the six check groups (reset checklist item 9), failed first inside each
+  explain_failure(row, open_items) -> what the agents tried, why it still fails, what the user
+      can do now and the one button that does it (item 12)
 Read only. A check that didn't run reads "not run", never "passed".
 """
 from __future__ import annotations
+
+from html import escape as _e
 
 from app.patterns import LABELS
 
@@ -122,97 +125,6 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
     return sorted(rows, key=lambda r: ORDER.index(r["status"]))
 
 
-BLOCKED = {"held back", "status unknown"}
-
-
-def _parent_scope(scope: str) -> str | None:
-    return scope.rsplit("/", 1)[0] if "/" in scope else None
-
-
-def tree_nodes(page_rows: list[dict]) -> list[dict]:
-    progs: dict[str, dict] = {}
-    for r in page_rows:
-        progs.setdefault(r["programme"], {"programme": r["programme"], "name": r["programme_name"],
-                                          "rows": []})["rows"].append(r)
-    out = []
-    for p in progs.values():
-        rows = p.pop("rows")
-        nodes = {r["page_id"]: {**r, "children": []} for r in rows}
-        by_scope = {(r["scope"]): r["page_id"] for r in rows if r["page_type"] != "overview"}
-        top = next((r["page_id"] for r in rows if r["page_type"] == "overview"), None)
-        roots = []
-        for r in rows:
-            n = nodes[r["page_id"]]
-            if r["page_id"] == top:
-                roots.append(n)
-                continue
-            parent = by_scope.get(_parent_scope(r["scope"])) if _parent_scope(r["scope"]) else top
-            parent = parent if parent in nodes else top
-            (nodes[parent]["children"] if parent else roots).append(n)
-        live = [r for r in rows if r["status"] != "removed"]
-        blocked = [r for r in live if r["status"] in BLOCKED or r["open_items"]]
-        p["summary"] = (f"{len(blocked)} of {len(live)} pages blocked" if blocked
-                        else "all released" if live and all(r["status"] in ("released", "published (local)")
-                                                            for r in live)
-                        else f"{len(live)} pages, none blocked")
-        p["children"] = roots
-        out.append(p)
-    return out
-
-
-# ---------- the tree as left navigation (plain links; only the open programme unfolds) ----------
-
-from html import escape as _e  # noqa: E402
-from urllib.parse import quote as _q  # noqa: E402
-
-STATE_CLASS = {"held back": "bad", "status unknown": "bad", "not built": "nb",
-               "removed": "nb", "waits for your decision": "nb"}
-
-
-def _link(prog: str, pid: str | None = None) -> str:
-    return (f"?screen=workspace&amp;page={_e(_q(prog, safe=''))}"
-            + (f"&amp;pid={_e(_q(pid, safe=''))}" if pid else ""))
-
-
-def _add(text: str, prog: str, parent: str | None, depth: int) -> str:
-    href = f"?screen=pages&amp;ask=new&amp;programme={_e(_q(prog, safe=''))}" + (
-        f"&amp;parent={_e(_q(parent, safe=''))}" if parent else "")
-    return (f"<a class='wb-tadd' style='padding-left:{8 + 16 * depth}px' href='{href}' "
-            f"target='_self'>{_e(text)}</a>")
-
-
-def _node(n: dict, prog: str, pid: str | None, depth: int) -> str:
-    cur = n["page_id"] == pid
-    st = "1 open item" if len(n["open_items"]) == 1 else (
-        f"{len(n['open_items'])} open items" if n["open_items"] else n["status"])
-    cls = "bad" if n["open_items"] else STATE_CLASS.get(n["status"], "ok")
-    out = [f"<a class='wb-tnode{' wb-tnode-on' if cur else ''}' style='padding-left:{8 + 16 * depth}px'"
-           f" href='{_link(prog, n['page_id'])}' target='_self'{' aria-current=page' if cur else ''}>"
-           f"<span>{_e(n['label'])}</span><span class='wb-t-{cls}'>{_e(st)}</span></a>"]
-    for c in n["children"]:
-        out.append(_node(c, prog, pid, depth + 1))
-    if cur and n["page_type"] != "overview" and n["status"] != "removed":
-        out.append(_add(f"+ Add sub-page under {n['label']}", prog, n["page_id"], depth + 1))
-    return "".join(out)
-
-
-def tree_html(nodes: list[dict], programme: str | None, pid: str | None) -> str:
-    out = ["<nav class='wb-tree'>"]
-    for p in nodes:
-        open_ = p["programme"] == programme
-        cls = "ok" if p["summary"] == "all released" else "bad" if "blocked" in p["summary"] else "nb"
-        out.append(f"<a class='wb-tprog{' wb-tnode-on' if open_ and not pid else ''}' "
-                   f"href='{_link(p['programme'])}' target='_self'>"
-                   f"<span>{'▾' if open_ else '▸'} {_e(p['name'])}</span>"
-                   f"<span class='wb-t-{cls}'>{_e(p['summary'])}</span></a>")
-        if open_:
-            for n in p["children"]:
-                out.append(_node(n, p["programme"], pid, 1))
-            out.append(_add(f"+ Add page under {p['name']}", p["programme"], None, 1))
-    out.append("<a class='wb-tadd' href='?screen=pages&amp;ask=new' target='_self'>+ Add programme</a>")
-    return "".join(out) + "</nav>"
-
-
 # ---------- compact check views (the user 2026-12-02: "too long ... scroll forever") ----------
 
 WORD = {"fail": "failed", "not_run": "not run", "note": "score notes", "pass": "passed"}
@@ -238,13 +150,81 @@ def rows_html(rows: list[dict]) -> str:
             + body + "</table>")
 
 
-def preview_checks(results: list, page_type: str) -> list:
-    """The preview bar's results for one page. Its keyword check uses the programme's keyword
-    list, which only fits the overview page; on other pages it reads 'not run' and points to
-    the page's own keyword check, so the screen never shows two answers."""
-    if page_type == "overview":
-        return results
-    from pipeline.checks.text import not_run
-    return [not_run("keywords", "score", "checked against this page's own keyword set: see "
-                    "'Checks on this page'", {"keywords": "page"}) if r.name == "keywords"
-            else r for r in results]
+
+# ---------- groups and the three lines per failed check (reset checklist 9, 12, 15) ----------
+
+GROUP_ORDER = ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
+               "Structure & next step", "Performance"]
+GROUP_OF = {
+    **dict.fromkeys(["claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
+                     "no_proof_on_page", "top_facts", "price_label", "external_framing",
+                     "iu_framing", "support"], "Facts & trust"),
+    **dict.fromkeys(["du", "no_pressure", "glossary", "tone_voice", "style_guide_fit"],
+                    "Tone & voice"),
+    **dict.fromkeys(["readability", "refinement"], "Readability"),
+    **dict.fromkeys(["keyword_minimum", "keyword_fit", "keyword_placement",
+                     "no_keyword_stuffing", "seo", "keywords"], "SEO & keywords"),
+    **dict.fromkeys(["headings", "one_primary_cta", "page_design", "links", "coverage",
+                     "sections"], "Structure & next step"),
+    "lighthouse": "Performance",
+}
+
+
+def grouped(rows: list[dict]) -> list[dict]:
+    """[{group, rows (failed first), failed, not_run, notes, passed}] in GROUP_ORDER; a check
+    no group knows goes to 'Other checks', never dropped."""
+    out: dict[str, list] = {}
+    for r in rows:
+        out.setdefault(GROUP_OF.get(r["name"], "Other checks"), []).append(r)
+    order = GROUP_ORDER + ["Other checks"]
+    return [{"group": g, "rows": sorted(out[g], key=lambda r: ORDER.index(r["status"])),
+             **{k: sum(r["status"] == st for r in out[g])
+                for k, st in (("failed", "fail"), ("not_run", "not_run"), ("notes", "note"),
+                              ("passed", "pass"))}}
+            for g in order if g in out]
+
+
+BUTTON_TEXT = {"improve": "Improve with the agent", "rebuild": "Rebuild this page",
+               "recheck": "Re-run checks on this page", "decide": "Decide above"}
+_DO = {"Facts & trust": ("Give the agents a source for it (paste the IU page that shows it in "
+                         "the chat), or accept it as a gap.", "improve"),
+       "Tone & voice": ("Rebuild the page: the writer starts again from the style guide.",
+                        "rebuild"),
+       "Readability": ("Rebuild the page: the reviser shortens sentences by the style guide.",
+                       "rebuild"),
+       "SEO & keywords": ("Tell the agent which search phrase matters most and where; it "
+                          "rewrites with that.", "improve"),
+       "Structure & next step": ("Tell the agent what the page should lead to; it restructures.",
+                                 "improve"),
+       "Performance": ("Run the checks again; Lighthouse audits the page as it is now.",
+                       "recheck"),
+       "Other checks": ("Tell the agent what should change.", "improve")}
+
+
+FACT_KINDS = {"top_fact_gap", "unresolved_conflict", "release_blocked"}
+
+
+def fact_items(open_items: list[dict]) -> bool:
+    """Is one of the open items about facts? Only then does a fact check point to it."""
+    return any(e.get("exception_kind") in FACT_KINDS for e in open_items or [])
+
+
+def explain_failure(r: dict, open_items: bool) -> dict:
+    """What the agents tried · why it still fails · what the user can do now + the one button.
+    Only from the report: tries from the round history, the reason from the check's issues."""
+    group = GROUP_OF.get(r["name"], "Other checks")
+    rounds = [h for h in r.get("history") or [] if h.startswith("round ")]
+    if r["status"] == "not_run":
+        return {"tried": "The check couldn't run.",
+                "why": r.get("why") or "Its input is missing.",
+                "do": "Run the checks again once the input exists.", "button": "recheck"}
+    tried = (f"Checked in {len(rounds)} rounds ({'; '.join(rounds)}); it failed in each."
+             if len(rounds) > 1 else f"Checked in {rounds[0]}; it failed." if rounds else
+             "The round history is not recorded for this check.")
+    why = r.get("why") or "No reason was recorded."
+    if group == "Facts & trust" and open_items:
+        return {"tried": tried, "why": why, "button": "decide",
+                "do": "Decide on the open item at the top of this page (add proof or accept "
+                      "the gap)."}
+    do, button = _DO[group]
+    return {"tried": tried, "why": why, "do": do, "button": button}

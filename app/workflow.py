@@ -235,31 +235,8 @@ def track_line(slug: str, experiments_cfg: dict, experiments_dir: Path) -> str:
     return f"{ran} of {len(mine)} A/B tests run" + (" (simulated)" if simulated else "")
 
 
-# ---------- Pages screen at scale (approved 2026-12-02) ----------
-PAGE_STATUSES = {"all": "All pages", "waits": "Waits for you", "ready": "Ready to publish (local)",
-                 "ok": "Nothing to do", "not_built": "Page not built yet"}
-_ORDER = ["waits", "ready", "ok", "not_built"]
 
 
-def page_status(open_exc: list[dict], page_built: bool) -> str:
-    """waits = an exception other than 'ready to publish' is open; ready = only publishing
-    waits; not_built = no page yet and nothing open; ok = nothing to do."""
-    kinds = {e.get("exception_kind") for e in open_exc}
-    if kinds - {"ready_to_publish"}:
-        return "waits"
-    if kinds:
-        return "ready"
-    return "ok" if page_built else "not_built"
-
-
-def filter_pages(rows: list[dict], query: str, status: str) -> list[dict]:
-    """Search by name or slug (case-insensitive), filter by status ('all' or unknown = all),
-    'waits for you' first, then ready, ok, not built; by name inside a group."""
-    q = (query or "").strip().lower()
-    out = [r for r in rows if (not q or q in r["page"].lower() or q in r["slug"].lower())
-           and (status not in _ORDER or r["status"] == status)]
-    return sorted(out, key=lambda r: (_ORDER.index(r["status"]) if r["status"] in _ORDER
-                                      else len(_ORDER), r["page"].lower()))
 
 
 def research_line(slug: str, sources: list[dict]) -> str:

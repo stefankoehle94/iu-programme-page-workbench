@@ -27,12 +27,12 @@ SPEND = {"id": "d_sp", "step": "seo", "exception_kind": "spend_approval", "actio
 
 def test_button_says_create_page_for_a_new_page():
     label, help_text = button_label(page_built=False)
-    assert label == "Build all pages of this programme"     # says exactly what it does (Part 1)
+    assert label == "Create page"          # exact label (reset checklist 15)
 
 
 def test_button_says_run_again_once_the_page_exists():
     label, help_text = button_label(page_built=True)
-    assert label == "Rebuild all pages of this programme"
+    assert label == "Rebuild this page"    # a built page never shows "Create page" (item 17)
     assert "saved" in help_text and "changed" in help_text      # says what a rerun reuses
 
 

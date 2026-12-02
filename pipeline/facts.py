@@ -82,8 +82,6 @@ QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
 BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])        # IU rules: programme or IU-wide pages
 OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared
 YES_NO_FIELDS = set(_RULES.get("yes_no_fields", []))    # "ohne NC" vs "NC" contradicts
-# Fields whose QUOTE must also be free of outside-world words (career_roles, 2026-12-02)
-QUOTE_EXTERNAL_FIELDS = set(_RULES.get("external_words_in_quote_fields", []))
 IU_TIER, INDEPENDENT_TIER = 1, 2
 
 
@@ -711,24 +709,6 @@ def scope_problems(field: dict, meta: dict, programme: str | None = None) -> lis
     return out
 
 
-def section_problems(field: dict | None, heading, quote: str, source_id: str,
-                     sources_dir: Path) -> tuple[str, list[str]]:
-    """(text the value gates read, problems) for facts read from a page section by rule
-    (pipeline/page_sections.py): the heading must be on the page word for word, the gates read
-    heading + quote, and for career_roles (IU's own role text, the user 2026-12-02 "Allow,
-    clearly framed") the quote must carry no job-market words."""
-    heading, out = _norm(heading), []
-    gate_quote = f"{heading} {quote}".strip() if heading else quote
-    if heading and not quote_in_source(heading, source_id, sources_dir):
-        out.append("heading not found word for word in the cited source")
-    if field and field["key"] in QUOTE_EXTERNAL_FIELDS:
-        m = EXTERNAL_WORDS.search(gate_quote) if EXTERNAL_WORDS else None
-        if m:
-            out.append(f"external claim: {m.group(0)!r} in a '{field['key']}' quote is a claim "
-                       "about the job market; IU's own page cannot prove it")
-    return gate_quote, out
-
-
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
                   sources_cfg: dict, programme: str | None = None,
                   today: str | None = None) -> tuple[dict | None, list[str]]:
@@ -743,9 +723,7 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         problems.append("value is empty")
     if not quote:
         problems.append("quote is empty")
-    elif len(quote.split()) < QUOTE_MIN_WORDS or (len(quote) < QUOTE_MIN_CHARS
-                                                  and not isinstance(raw.get("item"), dict)):
-        # a course-plan row ("Recht 5") is located by its table, not by free text: chars exempt
+    elif len(quote.split()) < QUOTE_MIN_WORDS or len(quote) < QUOTE_MIN_CHARS:
         problems.append(f"quote too short (min {QUOTE_MIN_WORDS} words, "
                         f"{QUOTE_MIN_CHARS} characters): {quote!r}")
     missing = numbers_missing(value, quote)
@@ -773,10 +751,8 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         elif page_family_model and model and _family(model) != _family(page_family_model):
             problems.append(f"model page: {url} is about {page_family_model}, "
                             f"but the fact names {model}")
-        gate_quote, found = section_problems(field, raw.get("heading"), quote, sid, sources_dir)
-        problems += found
         if model != "":
-            problems += value_problems(field, value, gate_quote, model, sid, sources_dir,
+            problems += value_problems(field, value, quote, model, sid, sources_dir,
                                        meta.get("model") or page_family_model, today)
         if field:
             problems += scope_problems(field, meta, programme)
@@ -791,8 +767,7 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         problems += promo_elsewhere_problems(value, model, meta, sources_dir)
     if problems:
         return None, problems
-    id_value = value + (f" | {raw['item'].get('group')}" if isinstance(raw.get("item"), dict) else "")
-    fact = {"id": _fact_id(sid, field["key"], model, id_value),
+    fact = {"id": _fact_id(sid, field["key"], model, value),
             "field": field["key"], "value": value, "quote": quote, "source_id": sid,
             "model": model, "risk": field["risk"], "tier": tier,
             "authority": field.get("authority", "iu"), "page_kind": page_kind(meta),
@@ -810,10 +785,6 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             fact["evidence"] = evidence
     if raw.get("proposed_by"):
         fact["proposed_by"] = raw["proposed_by"]
-    if raw.get("heading"):                   # read by rule from the page structure
-        fact["heading"] = _norm(raw["heading"])
-    if isinstance(raw.get("item"), dict):    # course plan row: group, ects, elective
-        fact["item"] = dict(raw["item"])
     # contract with the page builder (2026-12-02): layer = deepest page level the fact is stated
     # for; scope = slug path under the programme ("", "fernstudium", "fernstudium/180-ects-de")
     fact["layer"], fact["scope"] = page_layer(meta)
@@ -1013,13 +984,16 @@ def gaps(programme_facts: list[dict], fields: list[dict], rejected: list[dict] |
 
 def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list[dict]:
     """The fields an extractor should look for on this page: an independent page only the
-    external fields its host is listed for; every other page all fields."""
+    external fields its host is listed for; a variant page only sources.yaml
+    layers.variant_fields (reset 2026-12-02: the overview takes price, duration, ECTS and trial
+    month from one variant page per study model, nothing else); every other page all fields."""
     if meta.get("role") in ("brief", "baseline"):   # brief: by rule; baseline: never a source
         return []
     if page_kind(meta) != "independent":
-        from pipeline.page_sections import rule_only_fields   # read by rule from the markup
-        skip = rule_only_fields()
-        return [f for f in fields if f["key"] not in skip] if skip else fields
+        only = (sources_cfg.get("layers") or {}).get("variant_fields")
+        if meta.get("role") == "variant" and only:
+            return [f for f in fields if f["key"] in set(only)]
+        return fields
     listed = (sources_cfg.get("independent_fields") or {}).get(
         urlsplit(meta.get("url", "")).netloc.lower()) or []
     by_rule = set(_rule_extract_specs().get(meta.get("rule"), {}))   # read by rule, not LLM
@@ -1205,13 +1179,7 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
     if not meta.get("url"):
         return [f"source {fact.get('source_id')!r} not found; the fact cannot be proven now"]
     out = authority_problems(field, meta["url"], sources_cfg)
-    gate_quote, found = section_problems(field, fact.get("heading"), fact.get("quote", ""),
-                                         fact["source_id"], sources_dir)
-    out += found
-    if str(fact.get("proposed_by", "")).startswith("rule:section:") and \
-            not quote_in_source(fact.get("quote", ""), fact["source_id"], sources_dir):
-        out.append("quote no longer on the page: the section changed, the fact is dropped")
-    out += value_problems(field, fact.get("value", ""), gate_quote,
+    out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),
                           fact.get("model"), fact["source_id"], sources_dir, meta.get("model") or model_page_model(meta))
     if field["key"] == "price" and not (_euros(fact.get("value", "")) &
                                         (struck_amounts(fact["source_id"], sources_dir) or set())):
@@ -1309,13 +1277,6 @@ def render_report(doc: dict, open_exceptions: list[dict] | None = None) -> str:
     lines += ["", "## Gaps per study model", ""]
     lines += [f"- **{g['field']}** ({g['model']}): {g['reason']}"
               for g in doc.get("model_gaps", [])] or ["- none"]
-    coverage = [c for c in doc.get("section_coverage") or [] if c.get("status") != "absent"]
-    lines += ["", "## Page sections read by rule (course plan, career roles)", ""]
-    lines += [f"- {c['status']}: {c['section']} → {c['field']} on {c.get('scope') or 'hub'}: "
-              f"{c['kept']} of {c['found']} kept"
-              + (f" — {c['reason']}" if c.get("reason") else "")
-              + (f" — {'; '.join(c['reasons'])}" if c.get("reasons") else "")
-              for c in coverage] or ["- none"]
     lines += ["", "## Open exceptions (wait for the user)", ""]
     lines += [f"- {e.get('exception_kind')}: {e['subject']} — {e['reason']}"
               for e in open_exceptions or []] or ["- none"]

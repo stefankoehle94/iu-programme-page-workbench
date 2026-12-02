@@ -256,6 +256,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "independent": [],
                 "failures": [], "reused": [], "changed": [], "baseline_missing": []}
     max_depth = int((sources_cfg.get("layers") or {}).get("max_depth", 2))
+    # reset 2026-12-02: one variant page per study model is enough for the overview
+    per_model = (sources_cfg.get("layers") or {}).get("variants_per_model")
     robots: dict[str, str | None] = {}
     done: dict[str, str | None] = {}
     ids: dict[str, str] = {}
@@ -431,7 +433,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                         mhtml = (out_dir / entry["models"][model] / "snapshot.html").read_text(
                             encoding="utf-8")
                         vkept, _vdropped = discover_model_urls(url, mhtml)
-                        for vurl in vkept:
+                        for vurl in vkept[:per_model] if per_model else vkept:
                             variant = urlsplit(vurl).path.rstrip("/").rsplit("/", 1)[-1]
                             entry.setdefault("variants", {}).setdefault(model, {})[variant] = \
                                 snap(vurl, {"programme": slug, "role": "variant",
