@@ -169,6 +169,10 @@ def set_auto_refresh(path, slug: str | None, mode: str) -> None:
     tmp.replace(path)
 
 
+# Control 2026-12-02: these concern keyword volume spend, not the page's correctness.
+NOT_BLOCKING_PUBLISH = ("ready_to_publish", "spend_approval", "stale_data", "budget_cap")
+
+
 def version_ready(root, slug: str, version: str, open_exc: list[dict],
                   card: dict) -> tuple[bool, list[str]]:
     """Control decision 2026-12-02: offer 'Publish this version' only when that version is
@@ -191,7 +195,7 @@ def version_ready(root, slug: str, version: str, open_exc: list[dict],
                        + (dec.get("reason") or f"build status {status or 'unknown'}"))
     for e in open_exc:
         if e.get("id") != card.get("id") and e.get("exception_kind") not in (
-                "ready_to_publish", "spend_approval"):
+                NOT_BLOCKING_PUBLISH):
             reasons.append(f"Still open: {e.get('reason') or e.get('exception_kind') or 'an exception'}")
     return not reasons, reasons
 

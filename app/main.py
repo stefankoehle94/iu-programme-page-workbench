@@ -529,7 +529,7 @@ def spend_card(slug: str, req: dict, where: str) -> None:
     start here and spends exactly the approved amount."""
     c = spend_view.card_info(req)
     ev = req.get("evidence") or {}
-    money = lambda v: f"${v:.2f}" if isinstance(v, (int, float)) else "unknown"
+    money = spend_view.money
     st.write(f"Paid search volume for **{c['keywords']} keywords**: estimate "
              f"**{money(c['estimate_usd'])}**. Spent so far {money(c['spent_usd'])} of the "
              f"{money(c['total_cap_usd'])} cap ({money(c['remaining_usd'])} left"
@@ -655,7 +655,7 @@ def keyword_panel(prog: dict) -> None:
     No checkboxes, no manual approve: the user only overrules."""
     slug = prog["slug"]
     log = decisionlog.load_decisions(DECISIONS, slug)
-    for req in spend_view.spend_requests(decisionlog.open_exceptions(log)):
+    for req in spend_view.all_requests(log, decisionlog.open_exceptions(log)):
         spend_card(slug, req, "step4")
     view = kwdb.keyword_view(slug, None, log)
     if not view:
