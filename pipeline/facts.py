@@ -257,6 +257,51 @@ def _promo(value: str, quote: str, source_id: str, sources_dir: Path):
     return [], note, (_rebuild_price(value, regular) if used_promo else None)
 
 
+PROMO_WORDS = re.compile(r"rabatt|aktion|\bspar(en|e)?\b|\bstatt\b|nur bis|angebot|%|reduziert"
+                         r"|gutschein", re.IGNORECASE)
+MARKUP_MAX = 500
+
+
+def _markup(el) -> str | None:
+    text = re.sub(r"\s+", " ", str(el)).strip()
+    return text if len(text) <= MARKUP_MAX else None
+
+
+def price_evidence(value: str, quote: str, source_id: str, sources_dir: Path) -> dict | None:
+    """Why the price is the REGULAR price, for the page builder's judge (contract with the
+    page builder, 2026-12-02: a price without price_kind "regular" never shows).
+    - the value's amount is struck through on the page -> markup = the struck element's
+      parent (regular and promo side by side);
+    - nothing is struck on the page, the quote holds exactly one amount and no promo word ->
+      markup = the smallest element holding that amount.
+    Anything else (no snapshot.html, promo words, several amounts): None."""
+    d = _source_dir(source_id, sources_dir)
+    html_path = d / "snapshot.html" if d else None
+    in_value = _euros(value)
+    if not html_path or not html_path.exists() or not in_value:
+        return None
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser")
+    struck = [el for el in soup.find_all(True)
+              if el.name in ("s", "del", "strike")
+              or any("line-through" in c for c in (el.get("class") or []))]
+    if struck:
+        for el in struck:
+            if _numbers(el.get_text(" ")) & in_value:
+                markup = (_markup(el.parent) if el.parent is not None else None) or _markup(el)
+                return {"price_kind": "regular", "markup": markup} if markup else None
+        return None
+    in_quote = _euros(quote)
+    if len(in_quote) != 1 or not in_quote <= in_value or PROMO_WORDS.search(quote or ""):
+        return None
+    amount = next(iter(in_quote))
+    holding = [el for el in soup.find_all(True) if amount in _numbers(el.get_text(" "))]
+    if not holding:
+        return None
+    markup = _markup(min(holding, key=lambda el: len(str(el))))
+    return {"price_kind": "regular", "markup": markup} if markup else None
+
+
 def price_problems(field: dict, value: str, quote: str, source_id: str,
                    sources_dir: Path) -> list[str]:
     """Only for price: never publish a promo price as the price (regular = struck through)."""
@@ -505,7 +550,44 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         if regular_value:                    # promo cut out: value = regular price only
             fact.update(value=regular_value, value_as_proposed=value,
                         id=_fact_id(sid, field["key"], model, regular_value))
+        evidence = price_evidence(fact["value"], quote, sid, sources_dir)
+        if evidence:                         # page builder shows only price_kind "regular"
+            fact["evidence"] = evidence
+    if raw.get("proposed_by"):
+        fact["proposed_by"] = raw["proposed_by"]
     return fact, []
+
+
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def model_offer_raws(programme: str, sources_dir: Path, source_ids=None) -> list[dict]:
+    """One study_models proposal per study-model page of the programme: the page exists on the
+    hub, so the model is offered (engineering decision 2026-12-02: reproducible, no LLM). The
+    quote is the first sentence on the page naming the model; none -> no proposal."""
+    out = []
+    base = Path(sources_dir)
+    for d in sorted(base.iterdir()) if base.exists() else []:
+        meta_path = d / "meta.json"
+        if not meta_path.exists() or (source_ids is not None and d.name not in source_ids):
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("role") != "model" or meta.get("programme") != programme:
+            continue
+        model = canonical_model(meta.get("model"))
+        if not model:
+            continue
+        names = [n.lower() for n in [model, *(_MODELS.get(model) or [])]]
+        for sentence in _SENTENCE_SPLIT.split(visible_text(d.name, base) or ""):
+            s = re.sub(r"[ \t]+", " ", sentence).strip()
+            if s and len(s) <= 300 and any(n in s.lower() for n in names):
+                # the page may be about a more specific model of the family (Duales myStudium)
+                fam = [m for m in _models_named(s) if _family(m) == _family(model)]
+                model = max(fam, key=len) if fam else model
+                out.append({"field": "study_models", "value": model, "model": model,
+                            "quote": s, "source_id": d.name, "proposed_by": "rule:model_page"})
+                break
+    return out
 
 
 def raw_id(raw: dict) -> str:

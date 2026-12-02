@@ -178,6 +178,8 @@ def _facts_one(slug: str, args) -> int:
         except Exception as e:  # noqa: BLE001 - report and continue with the other sources
             failed.append(sid)
             print(f"  {sid}: FAILED ({e})")
+    from pipeline.facts import model_offer_raws    # one "model offered" fact per model page
+    raws += model_offer_raws(slug, SOURCES_DIR, set(sources))
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
