@@ -1,6 +1,6 @@
 # Fact report: wirtschaftspsychologie
 
-35 accepted facts · 9 gaps · 0 unresolved conflicts · 98 rejected proposals
+41 accepted facts · 8 gaps · 0 unresolved conflicts · 98 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -30,7 +30,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
 - **career_fields**: Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.  
   „Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.  
+- **career_fields**: Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.  
   „Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: In der Erwachsenenbildung und der Sozialberatung erklären sie psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.  
   „In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
@@ -60,6 +60,18 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).  
   „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **next_degree**: Coaching, Beratung, Supervision  
+  „Coaching, Beratung, Supervision (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Kommunikationspsychologie  
+  „Kommunikationspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Markt-, Kommunikationsforschung  
+  „Markt-, Kommunikationsforschung (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Psychologie  
+  „Psychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftspsychologie  
+  „Wirtschaftspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftswissenschaften  
+  „Wirtschaftswissenschaften (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
 - **specialisations**: In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen  
@@ -83,7 +95,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **duration** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **contents** (iu): proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 - **practice** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
