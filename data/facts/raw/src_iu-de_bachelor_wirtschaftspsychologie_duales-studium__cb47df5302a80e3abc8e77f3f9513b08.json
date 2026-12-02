@@ -1,0 +1,74 @@
+[
+  {
+    "field": "degree",
+    "value": "B.Sc.",
+    "quote": "Wirtschaftspsychologie (B.Sc.)",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbststudium über Lernplattform myCampus mit KI-Lernassistent Syntea, optionale Live-Begleitveranstaltungen online",
+    "quote": "Selbstständige Aneignung der Theorie über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert als duales Fernstudium; IU systemakkreditiert",
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt die Studiengebühren (0€)",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_models",
+    "value": "Duales myStudium",
+    "quote": "Deinen Bachelor Wirtschaftspsychologie studierst Du im Studienmodell Duales myStudium.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "HR-Abteilungen, Unternehmensberatungen, Marketingagenturen",
+    "quote": "Karrieremöglichkeiten offen, z. B. in HR-Abteilungen, Unternehmensberatungen oder Marketingagenturen.",
+    "model": null
+  }
+]

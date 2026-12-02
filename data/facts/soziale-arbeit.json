@@ -78,25 +78,6 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_soziale-arbeit_specialisations_all_6874c8",
-      "field": "specialisations",
-      "value": "Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität",
-      "quote": "Dazu gehören unter anderem",
-      "source_id": "src_iu-de_bachelor_soziale-arbeit",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/soziale-arbeit/",
-      "fetched_at": "2026-12-02T01:22:46Z",
-      "hash": "sha256:d5f90a7a21986a7783a24d863ad75a36739c8a0891f36082077fb30aee392ce0",
-      "programme": "soziale-arbeit",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
       "field": "duration",
       "value": "7 Semester",
@@ -340,6 +321,10 @@
       "hash": "sha256:12b18cc71abeb08bb0ccf2d61bbb9a4ae62d63076ba5f5de364c34cdc599a3b6",
       "note": "The value is the regular price (399 €, struck through on the page). The page also shows a promo price (351 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "351 € 399 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">351 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">399 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -361,6 +346,10 @@
       "hash": "sha256:12b18cc71abeb08bb0ccf2d61bbb9a4ae62d63076ba5f5de364c34cdc599a3b6",
       "note": "The value is the regular price (344 €, struck through on the page). The page also shows a promo price (308 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "308 € 344 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">308 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">344 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -382,6 +371,10 @@
       "hash": "sha256:12b18cc71abeb08bb0ccf2d61bbb9a4ae62d63076ba5f5de364c34cdc599a3b6",
       "note": "The value is the regular price (259 €, struck through on the page). The page also shows a promo price (235 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "235 € 259 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">235 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">259 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -597,12 +590,12 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
+      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
       "field": "admission_abitur",
       "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -616,12 +609,12 @@
       "decision_reason": "Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
+      "id": "f_src_iu-de_duales-studium_faq_nc_Duales-Studium_4fc3fd",
       "field": "nc",
       "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -654,12 +647,12 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_exam_format_all_a2dc24",
-      "field": "exam_format",
-      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
-      "quote": "kannst Du Deine Prüfungen entweder",
+      "id": "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_3b3e01",
+      "field": "learning_method",
+      "value": "Lehrveranstaltungen am Campus mit festem Wochenplan",
+      "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -673,12 +666,31 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
+      "id": "f_src_iu-de_duales-studium_faq_exam_format_Duales-Studium_a2dc24",
+      "field": "exam_format",
+      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+      "quote": "kannst Du Deine Prüfungen entweder",
+      "source_id": "src_iu-de_duales-studium_faq",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/duales-studium/faq/",
+      "fetched_at": "2026-12-01T20:17:41Z",
+      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_finanzierung_nc_Duales-Studium_b20d21",
       "field": "nc",
       "value": "Kein Numerus Clausus",
       "quote": "Kein Numerus Clausus",
       "source_id": "src_iu-de_duales-studium_finanzierung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -692,12 +704,31 @@
       "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_duales-studium_studienmodell_exam_format_all_63a993",
+      "id": "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb",
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren komplett",
+      "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+      "source_id": "src_iu-de_duales-studium_finanzierung",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/duales-studium/finanzierung/",
+      "fetched_at": "2026-12-01T20:17:33Z",
+      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_63a993",
       "field": "exam_format",
       "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
       "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
       "source_id": "src_iu-de_duales-studium_studienmodell",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -711,12 +742,12 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_all_3c36c0",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_3c36c0",
       "field": "admission_abitur",
       "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -730,12 +761,12 @@
       "decision_reason": "Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
       "field": "admission_ohne_abitur",
       "value": "abgeschlossene mindestens zweijährige Berufsausbildung*",
       "quote": "abgeschlossene mindestens zweijährige Berufsausbildung*",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -749,12 +780,12 @@
       "decision_reason": "The value says more than the quote: drei, Jahre, erlernten, fachlich, passend, zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_de4f11",
       "field": "admission_ohne_abitur",
       "value": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
       "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -768,12 +799,12 @@
       "decision_reason": "The value says more than the quote: Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
+      "id": "f_src_iu-de_duales-studium_zulassung_nc_Duales-Studium_b20d21",
       "field": "nc",
       "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
       "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -787,12 +818,12 @@
       "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_9582a4",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4",
       "field": "admission_abitur",
       "value": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "quote": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -806,12 +837,12 @@
       "decision_reason": "Same meaning as 'Zugangsberechtigung in Form eines Abiturs oder Fachabiturs'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_5a32b6",
       "field": "admission_ohne_abitur",
       "value": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -825,31 +856,12 @@
       "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_all_10a169",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_10a169",
       "field": "trial_month",
       "value": "Einen Monat kostenlos testen",
       "quote": "Du hast die Möglichkeit, unser Angebot als Gasthörer:in einen Monat lang kostenlos zu testen*, ohne Dich vorher um Deine Unterlagen zu kümmern.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "iu",
-      "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
-      "programme": "soziale-arbeit",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
-    },
-    {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
-      "field": "study_start",
-      "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
-      "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
-      "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -860,15 +872,34 @@
       "programme": "soziale-arbeit",
       "status": "rejected",
       "decision": "reject",
-      "decision_reason": "Lost a conflict: '2x im Jahr: 1. April, 1. Oktober' comes from a stronger source (programme page beats iu page)."
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+      "field": "study_start",
+      "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+      "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+      "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+      "fetched_at": "2026-12-01T20:17:27Z",
+      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "programme": "soziale-arbeit",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Ab heute, Comfort Start oder Wunschtermin'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_5c08af",
       "field": "admission_ohne_abitur",
       "value": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -882,31 +913,12 @@
       "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_trial_month_all_5d3a15",
+      "id": "f_src_iu-de_fernstudium_faq_trial_month_Fernstudium_5d3a15",
       "field": "trial_month",
       "value": "Vier Wochen kostenlos und unverbindlich testen",
       "quote": "Nach Deiner Immatrikulation kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen.",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "iu",
-      "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
-      "programme": "soziale-arbeit",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
-    },
-    {
-      "id": "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4",
-      "field": "study_start",
-      "value": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
-      "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
-      "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -917,15 +929,34 @@
       "programme": "soziale-arbeit",
       "status": "rejected",
       "decision": "reject",
-      "decision_reason": "Lost a conflict: '2x im Jahr: 1. April, 1. Oktober' comes from a stronger source (programme page beats iu page)."
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8",
+      "id": "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
+      "field": "study_start",
+      "value": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
+      "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
+      "source_id": "src_iu-de_fernstudium_faq",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/faq/",
+      "fetched_at": "2026-12-01T20:17:40Z",
+      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "programme": "soziale-arbeit",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Ab heute, Comfort Start oder Wunschtermin'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8",
       "field": "learning_method",
       "value": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
       "quote": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -939,12 +970,31 @@
       "decision_reason": "The value says more than the quote: optionalen, Formaten. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_all_7fd55b",
+      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_7fd55b",
       "field": "trial_month",
       "value": "Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten",
       "quote": "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang",
       "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
-      "model": null,
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
+      "fetched_at": "2026-12-01T20:17:32Z",
+      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "programme": "soziale-arbeit",
+      "status": "rejected",
+      "decision": "reject",
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515",
+      "field": "study_start",
+      "value": "Comfort Start oder Classic Start",
+      "quote": "Du kannst Dich zwischen den zwei Startoptionen",
+      "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -955,15 +1005,15 @@
       "programme": "soziale-arbeit",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Ab heute, Comfort Start oder Wunschtermin'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f",
+      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f",
       "field": "exam_format",
       "value": "Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz",
       "quote": "Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen",
       "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -975,6 +1025,25 @@
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_learning_method_Fernstudium_253f4e",
+      "field": "learning_method",
+      "value": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+      "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+      "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
+      "fetched_at": "2026-12-01T20:17:34Z",
+      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Digitale, Intensive, Sessions, Learning, Sprints, Übungsklausuren. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
       "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
@@ -1083,8 +1152,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:18:36Z",
-      "hash": "sha256:0cedcc5a50f529c0b9539fad63d3d18c3e9478221383aba725c0708ee88e9eba",
+      "fetched_at": "2026-12-02T11:59:09Z",
+      "hash": "sha256:1775ba0578fc93e4309b692ef3cad6116a019c546fd239959922463b621d2b60",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1102,46 +1171,65 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:18:36Z",
-      "hash": "sha256:0cedcc5a50f529c0b9539fad63d3d18c3e9478221383aba725c0708ee88e9eba",
+      "fetched_at": "2026-12-02T11:59:09Z",
+      "hash": "sha256:1775ba0578fc93e4309b692ef3cad6116a019c546fd239959922463b621d2b60",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_0e8331",
       "field": "career_fields",
-      "value": "Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe",
+      "value": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.",
       "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.",
-      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
       "model": null,
       "risk": "low",
       "tier": 2,
       "authority": "external",
       "page_kind": "independent",
-      "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T02:18:33Z",
-      "hash": "sha256:5f48c30fef8afa1b469e1ce47d0e8f0c7c6397066e617340f07a4bd649a55ae8",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
+      "fetched_at": "2026-12-02T11:59:08Z",
+      "hash": "sha256:065d7c37fda4ab74f757de644d15b0cf3a76873489cc5f9ed7681c99f137891e",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_687fa8",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_687fa8",
       "field": "career_fields",
       "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
       "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
-      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
       "model": null,
       "risk": "low",
       "tier": 2,
       "authority": "external",
       "page_kind": "independent",
-      "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T02:18:33Z",
-      "hash": "sha256:5f48c30fef8afa1b469e1ce47d0e8f0c7c6397066e617340f07a4bd649a55ae8",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
+      "fetched_at": "2026-12-02T11:59:08Z",
+      "hash": "sha256:065d7c37fda4ab74f757de644d15b0cf3a76873489cc5f9ed7681c99f137891e",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_4bb022",
+      "field": "career_fields",
+      "value": "Sie beraten z.B. Suchtkranke, Schuldner bzw. Schuldnerinnen, Asylsuchende und Migranten bzw. Migrantinnen oder führen Anti-Gewalt-Trainings durch.",
+      "quote": "Sie unterstützen die Betroffenen bei der Entwicklung von Strategien für ein selbstbestimmtes Leben, beraten z.B. Suchtkranke, Schuldner bzw. Schuldnerinnen, Asylsuchende und Migranten bzw. Migrantinnen oder führen Anti-Gewalt-Trainings durch.",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
+      "fetched_at": "2026-12-02T11:59:08Z",
+      "hash": "sha256:065d7c37fda4ab74f757de644d15b0cf3a76873489cc5f9ed7681c99f137891e",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1159,8 +1247,48 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-02T02:18:37Z",
-      "hash": "sha256:4d4bd31aab4253f2eae05a548d4d5aeb3dfaef31c50e297219464b30038578ed",
+      "fetched_at": "2026-12-02T11:59:11Z",
+      "hash": "sha256:c8f6e20aa3d32c937b9c9cfd537f5181e7c56e611f82b21eae92c7a66f29ca2a",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+      "field": "study_models",
+      "value": "Duales Studium",
+      "quote": "IU Duales Studium | Bachelor Soziale Arbeit",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+      "fetched_at": "2026-12-02T01:22:51Z",
+      "hash": "sha256:8bd7b80b7df52c18f743efdbabdfede1268241cdf6ae5cadcfb393d44f63699c",
+      "proposed_by": "rule:model_page",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+      "field": "study_models",
+      "value": "Fernstudium",
+      "quote": "IU Fernstudium | Bachelor Soziale Arbeit",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+      "fetched_at": "2026-12-02T01:22:54Z",
+      "hash": "sha256:12b18cc71abeb08bb0ccf2d61bbb9a4ae62d63076ba5f5de364c34cdc599a3b6",
+      "proposed_by": "rule:model_page",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1171,7 +1299,7 @@
   "variants": [
     {
       "field": "nc",
-      "model": null,
+      "model": "Duales Studium",
       "values": [
         "kein nc",
         "kein numerus clausus",
@@ -1179,49 +1307,63 @@
         "ohne nc (iu verzichtet auf numerus clausus)"
       ],
       "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_nc_Duales-Studium_4fc3fd",
+        "f_src_iu-de_duales-studium_finanzierung_nc_Duales-Studium_b20d21",
+        "f_src_iu-de_duales-studium_zulassung_nc_Duales-Studium_b20d21",
         "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd",
-        "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
-        "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
-        "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
         "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
         "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
       ]
     },
     {
       "field": "admission_abitur",
-      "model": null,
+      "model": "Duales Studium",
       "values": [
         "abitur oder fachabitur als klassische zugangsberechtigung",
         "allgemeine hochschulreife oder fachhochschulreife: direkte zulassung",
         "allgemeine oder fachgebundene hochschulreife (abitur) berechtigt direkt zur zulassung zum dualen bachelorstudium",
         "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
-        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung",
         "zugangsberechtigung in form eines abiturs oder fachabiturs"
       ],
       "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
+        "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_3c36c0",
         "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_62ec67",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_60bca4",
-        "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
-        "f_src_iu-de_duales-studium_zulassung_admission_abitur_all_3c36c0",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_9582a4",
         "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
       ]
     },
     {
-      "field": "trial_month",
+      "field": "admission_abitur",
       "model": "Fernstudium",
       "values": [
-        "1 monat kostenlos testen",
-        "einen monat kostenlos testen",
-        "einen monat probemonat, in dieser zeit kostenlos zurücktreten",
-        "vier wochen kostenlos und unverbindlich testen"
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
+        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung",
+        "zugangsberechtigung in form eines abiturs oder fachabiturs"
       ],
       "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_all_10a169",
-        "f_src_iu-de_fernstudium_faq_trial_month_all_5d3a15",
-        "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_all_7fd55b"
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_62ec67",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_abitur_all_60bca4",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "study_start",
+      "model": "Fernstudium",
+      "values": [
+        "ab heute, comfort start oder wunschtermin",
+        "comfort start oder classic start",
+        "comfort start: sofort als gasthörer:in oder zum wunschtermin; classic start: frühestens in 10 tagen",
+        "jederzeit, keine festen einschreibetermine (comfort start oder classic start)"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_cd3e4c",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+        "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515"
       ]
     }
   ],
@@ -1232,7 +1374,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it"
+      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it"
     },
     {
       "field": "accreditation",
@@ -1240,7 +1382,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
+      "reason": "no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it"
     },
     {
       "field": "next_degree",
@@ -1282,6 +1424,18 @@
       },
       "problems": [
         "claim: the fact names the study model 'Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "specialisations",
+        "value": "Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität",
+        "quote": "Dazu gehören unter anderem",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_soziale-arbeit"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
       ]
     },
     {
@@ -1404,7 +1558,8 @@
         "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
       },
       "problems": [
-        "external claim: 'Staatlich anerkannte' in a 'degree' value is a claim about the outside world; it needs an independent official source"
+        "external claim: 'Staatlich anerkannte' in a 'degree' value is a claim about the outside world; it needs an independent official source",
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
       ]
     },
     {
@@ -1506,7 +1661,6 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'price' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1559,6 +1713,7 @@
       },
       "problems": [
         "number(s) in value not in quote: 3,5, 7, 8",
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in",
         "scope: 'duration' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1610,6 +1765,7 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in",
         "scope: 'degree' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1677,18 +1833,6 @@
     },
     {
       "raw": {
-        "field": "learning_method",
-        "value": "Lehrveranstaltungen am Campus mit festem Wochenplan",
-        "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
         "field": "study_models",
         "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
         "quote": "Wie Du studierst, entscheidest Du: am Campus oder virtuell. Dafür hast Du",
@@ -1696,22 +1840,9 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "claim: the fact names the study model 'Duales myStudium', but the quote does not",
         "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not",
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "funding",
-        "value": "Praxispartner übernimmt Studiengebühren komplett",
-        "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_finanzierung"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
       ]
     },
     {
@@ -1760,7 +1891,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'ects' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1773,7 +1903,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'duration' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1786,8 +1915,7 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "number(s) in value not in quote: 1",
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
+        "number(s) in value not in quote: 1"
       ]
     },
     {
@@ -1799,7 +1927,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'practice' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1952,18 +2079,6 @@
     },
     {
       "raw": {
-        "field": "study_start",
-        "value": "Comfort Start oder Classic Start",
-        "quote": "Du kannst Dich zwischen den zwei Startoptionen",
-        "model": "Fernstudium",
-        "source_id": "src_iu-de_fernstudium_finanzielles_probemonat"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Fernstudium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
         "field": "exam_format",
         "value": "Online-Klausuren (24/7) oder Präsenzklausuren vor Ort in Prüfungszentren",
         "quote": "kannst Du im IU Fernstudium frei entscheiden, ob Du Deine Klausuren",
@@ -1972,18 +2087,6 @@
       },
       "problems": [
         "number(s) in value not in quote: 24, 7"
-      ]
-    },
-    {
-      "raw": {
-        "field": "learning_method",
-        "value": "Digitale Studienskripte, Lernvideos, Intensive Live Sessions, Learning Sprints, Übungsklausuren über myCampus",
-        "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
-        "model": "Fernstudium",
-        "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Fernstudium', but the quote does not"
       ]
     },
     {
@@ -2541,10 +2644,7 @@
       "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html"
     ],
     "career_fields": [
-      "src_web-arbeitsagentur-de_berufenet_beruf_58775"
-    ],
-    "accreditation": [
-      "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
+      "src_web-arbeitsagentur-de_berufenet_beruf_93948"
     ],
     "public_funding": [
       "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
@@ -2610,5 +2710,64 @@
       "reason": "no accepted fact for this study model"
     }
   ],
-  "failed_sources": []
+  "failed_sources": [],
+  "source_rules": [
+    {
+      "rule": "berufenet_study_subject",
+      "action": "source",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
+      "reason": "the one result whose title is the name: 'Soziale Arbeit (grundständig)'",
+      "field": "career_fields",
+      "fields": [
+        "career_fields"
+      ]
+    },
+    {
+      "rule": "kmk_hochschulzugang",
+      "action": "source",
+      "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
+      "reason": "topic page for every programme",
+      "field": "admission_legal_basis",
+      "fields": [
+        "admission_legal_basis"
+      ]
+    },
+    {
+      "rule": "bafoeg_was_wird_gefoerdert",
+      "action": "source",
+      "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+      "reason": "topic page for every programme",
+      "field": "public_funding",
+      "fields": [
+        "public_funding"
+      ]
+    },
+    {
+      "rule": "hochschulkompass_institution",
+      "action": "none",
+      "reason": "www.hochschulkompass.de answers 503 to robots; no verifiable search address",
+      "field": "state_recognition",
+      "fields": [
+        "state_recognition"
+      ]
+    },
+    {
+      "rule": "akkreditierungsrat_programme",
+      "action": "none",
+      "reason": "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it",
+      "field": "accreditation",
+      "fields": [
+        "accreditation"
+      ]
+    }
+  ],
+  "discovery_none": {
+    "state_recognition": [
+      "hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address"
+    ],
+    "accreditation": [
+      "akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
+    ]
+  },
+  "open_exceptions": 1
 }

@@ -13,7 +13,7 @@
   },
   {
     "field": "duration",
-    "value": "36, 48, 72 Monate je nach Zeitmodell",
+    "value": "Je nach Zeitmodell 36, 48, 72 Monate",
     "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
     "model": null
   },
@@ -24,6 +24,18 @@
     "model": null
   },
   {
+    "field": "study_start",
+    "value": "ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin",
+    "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "model": null
+  },
+  {
     "field": "study_models",
     "value": "Vollzeit oder Berufsbegleitend",
     "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
@@ -31,8 +43,14 @@
   },
   {
     "field": "specialisations",
-    "value": "Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+    "value": "Kinder- und Jugendlichenpsychologie, Kriminal-/Forensische und Verkehrspsychologie, Personalentwicklung KI, Positive Psychologie, Sportpsychologie und Psychische Gesundheit, Störungslehre und Psychopathologie, Wirtschaftspsychologie",
     "quote": "Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung; Personalentwicklung, Organisationsberatung, Beratung in sozialen Einrichtungen",
+    "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
     "model": null
   },
   {
@@ -42,15 +60,9 @@
     "model": null
   },
   {
-    "field": "career_fields",
-    "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung",
-    "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
-    "model": null
-  },
-  {
-    "field": "price",
-    "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
-    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "field": "exam_format",
+    "value": "Prüfungen online oder am nächsten Prüfungszentrum",
+    "quote": "Prüfungen online oder am nächsten Prüfungszentrum",
     "model": null
   }
 ]

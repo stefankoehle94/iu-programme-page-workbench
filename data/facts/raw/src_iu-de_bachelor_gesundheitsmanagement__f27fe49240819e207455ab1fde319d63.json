@@ -1,0 +1,56 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+    "quote": "kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zugangsberechtigung mit Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate",
+    "quote": "Der Gesundheitsmanagement Bachelor im Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "in der Regel 7 Semester",
+    "quote": "dauert in der Regel 7 Semester.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Arts (B.A.)",
+    "quote": "Gesundheits­management (B.A.)",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Verwaltung, Personalwesen oder Ausbildungssektor",
+    "quote": "kannst Du als Gesundheitsexperte in der Verwaltung, im Personalwesen oder im Ausbildungssektor durchstarten.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Medizin für Nichtmediziner:innen, Recht im Gesundheitswesen, E-Health, Projektmanagement, Gesundheit und Prävention",
+    "quote": "Inhalte des Studiums sind unter anderem",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "Deinen Gesundheitsmanagement Bachelor kannst Du in verschiedenen Studienformen studieren.",
+    "model": null
+  }
+]

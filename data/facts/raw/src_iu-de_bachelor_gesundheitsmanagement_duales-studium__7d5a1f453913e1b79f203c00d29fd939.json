@@ -1,0 +1,62 @@
+[
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+    "quote": "Virtuelles Duales Studium: Gemeinsam lernen in virtuellen Live-Lehrveranstaltungen – ortsunabhängig",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 oder 210 ECTS-Punkte je nach Studienmodell",
+    "quote": "7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienstart 2x im Jahr möglich:",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche bei Praxispartner",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Gesundheitsmanagement (B.A.)",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt die Studiengebühren (0€)",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "model": null
+  }
+]

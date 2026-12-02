@@ -425,4 +425,16 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
                             action="resolve", reason="No longer applies after the latest run.",
                             evidence={}, overrules=e["id"])
             n += 1
+    # one open copy per exception: a newer one (changed evidence) replaces the older ones
+    newest: dict[tuple, dict] = {}
+    for e in open_exceptions(load_decisions(base_dir, slug)):
+        if e["step"] == "facts" and e["who"] == "pipeline":
+            key = (e["subject"], e.get("exception_kind"))
+            if key in newest:
+                append_decision(base_dir, slug, step="facts", subject=e["subject"],
+                                action="resolve", reason="Replaced by a newer copy of the "
+                                "same exception (changed evidence).", evidence={},
+                                overrules=newest[key]["id"])
+                n += 1
+            newest[key] = e
     return n

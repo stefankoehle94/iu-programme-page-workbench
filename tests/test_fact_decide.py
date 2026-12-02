@@ -247,3 +247,33 @@ def test_changed_gap_reason_is_logged_again(tmp_path):
     assert log_new_decisions(tmp_path, "x", [d1]) == 1
     assert log_new_decisions(tmp_path, "x", [d1]) == 0
     assert log_new_decisions(tmp_path, "x", [d2]) == 1
+
+
+def _gap_exc(reason):
+    return {"step": "facts", "subject": "field:state_recognition", "action": "exception",
+            "exception_kind": "top_fact_gap", "reason": "Top fact missing.",
+            "evidence": {"gap_reason": reason}}
+
+
+def test_plant_changed_exception_evidence_leaves_one_open_exception(tmp_path):
+    """PLANT (seen 2026-12-02: 6 copies of one exception): the same exception with new
+    evidence replaces the old one; exactly one stays open."""
+    from pipeline.fact_decide import log_new_decisions
+    for reason in ("reason A", "reason B", "reason C"):
+        log_new_decisions(tmp_path, "x", [_gap_exc(reason)])
+    still = [e for e in open_exceptions(load_decisions(tmp_path, "x"))
+             if e["subject"] == "field:state_recognition"]
+    assert len(still) == 1 and still[0]["evidence"]["gap_reason"] == "reason C"
+
+
+def test_old_duplicate_exceptions_are_closed_on_the_next_run(tmp_path):
+    """Logs written before the fix hold several open copies; the next run closes all but the
+    newest, even when nothing changed."""
+    from pipeline.decisions import append_decision
+    from pipeline.fact_decide import log_new_decisions
+    for reason in ("reason A", "reason B"):
+        append_decision(tmp_path, "x", **_gap_exc(reason))
+    log_new_decisions(tmp_path, "x", [_gap_exc("reason B")])
+    still = [e for e in open_exceptions(load_decisions(tmp_path, "x"))
+             if e["subject"] == "field:state_recognition"]
+    assert len(still) == 1 and still[0]["evidence"]["gap_reason"] == "reason B"

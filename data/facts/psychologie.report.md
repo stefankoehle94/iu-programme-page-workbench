@@ -1,73 +1,101 @@
 # Fact report: psychologie
 
-25 accepted facts · 9 gaps · 0 unresolved conflicts · 91 rejected proposals
+35 accepted facts · 7 gaps · 0 unresolved conflicts · 86 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
 ## Accepted facts
 
-- **admission_abitur**: Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
+- **admission_abitur** (Duales Studium): Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
   „Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
-- **admission_legal_basis**: erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
-  „erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
-- **admission_legal_basis**: werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
-  „werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
+- **admission_abitur** (Fernstudium): kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.  
+  „kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+- **admission_legal_basis**: Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
+  „Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
+- **admission_legal_basis**: Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
+  „Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung  
-  „wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
-- **admission_ohne_abitur**: abgeschlossene mindestens zweijährige Berufsausbildung*  
-  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
-- **admission_ohne_abitur**: Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.  
-  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
-- **admission_ohne_abitur**: Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
-  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
-- **admission_ohne_abitur**: Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
-  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+  „Psychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
 - **admission_ohne_abitur**: haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen  
   „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-01, an IU-wide page
 - **admission_ohne_abitur**: Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.  
   „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-01, an IU-wide page
-- **degree**: Psychologie (B.Sc.)  
-  „Psychologie (B.Sc.)“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
-- **duration** (Fernstudium): 36, 48, 72 Monate je nach Zeitmodell  
-  „Je nach Zeitmodell 36, 48, 72 Monate“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
+- **admission_ohne_abitur** (Duales Studium): abgeschlossene mindestens zweijährige Berufsausbildung*  
+  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+- **admission_ohne_abitur** (Duales Studium): Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.  
+  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+- **admission_ohne_abitur** (Fernstudium): Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
+  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+- **admission_ohne_abitur** (Fernstudium): Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
+  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+- **career_fields**: In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und  
+  „In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **career_fields**: In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.  
+  „In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **career_fields**: Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken  
+  „Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **career_fields**: Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.  
+  „Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **degree**: B.Sc.  
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+- **duration** (Fernstudium): Je nach Zeitmodell 36, 48, 72 Monate  
+  „Je nach Zeitmodell 36, 48, 72 Monate“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS-Punkte  
-  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
-- **exam_format**: Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+- **exam_format**: Prüfungen online oder am nächsten Prüfungszentrum  
+  „Prüfungen online oder am nächsten Prüfungszentrum“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+- **exam_format** (Duales Studium): Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
   „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
-- **exam_format**: Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
+- **exam_format** (Duales Studium): Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
   „Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio“ — https://www.iu.de/duales-studium/studienmodell/, 2026-12-01, an IU-wide page
-- **exam_format**: Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz  
+- **exam_format** (Fernstudium): Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz  
   „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren  
   „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
-- **learning_method**: Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht  
+- **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren komplett  
+  „Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett“ — https://www.iu.de/duales-studium/finanzierung/, 2026-12-01, an IU-wide page
+- **learning_method** (Duales Studium): Lehrveranstaltungen am Campus mit festem Wochenplan  
+  „Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+- **learning_method** (Fernstudium): Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht  
   „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+- **learning_method** (Fernstudium): Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.  
+  „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).  
-  „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
+  „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
 - **price** (Fernstudium): Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell  
-  „Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
-- **specialisations**: Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie  
-  „Dich wahlweise in den Bereichen“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
-- **specialisations**: Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie  
-  „Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
+  „Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+- **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
+  „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
+- **specialisations**: Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie  
+  „Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
 - **study_models**: Fernstudium  
-  „Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
-- **study_start**: Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
+  „Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
+- **study_models** (Fernstudium): Fernstudium  
+  „IU Fernstudium | Bachelor Psychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+- **study_start** (Fernstudium): Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
   „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
 - **trial_month** (Fernstudium): 1 Monat kostenlos testen  
-  „Du kannst uns dann 1 Monat kostenlos testen“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
+  „Du kannst uns dann 1 Monat kostenlos testen“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
 
 ## Gaps (stay off the page)
 
-- **public_funding** (external): no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it
-- **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it
-- **accreditation** (external): independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it
-- **career_fields** (external): only IU's own pages say this; it needs an independent official source, and none was found
+- **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
+- **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
 - **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **contents** (iu): not found in sources
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 - **practice** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not
 - **semester_abroad** (iu): not found in sources
+
+## Gaps per study model
+
+- **price** (Duales Studium): no accepted fact for this study model
+- **duration** (Duales Studium): no accepted fact for this study model
+- **ects** (Duales Studium): no accepted fact for this study model
+- **practice** (Fernstudium): no accepted fact for this study model
+- **practice** (Duales Studium): no accepted fact for this study model
+- **semester_abroad** (Fernstudium): no accepted fact for this study model
+- **semester_abroad** (Duales Studium): no accepted fact for this study model
 
 ## Open exceptions (wait for the user)
 
@@ -80,53 +108,53 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 ## Rejected by the decision step
 
 - admission_abitur: 'Abitur oder Fachabitur' (src_iu-de_bachelor_psychologie) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
-- degree: 'B.Sc.' (src_iu-de_bachelor_psychologie_fernstudium) — Same meaning as 'Psychologie (B.Sc.)'; kept that version (the user's, or the one closest to its quote).
+- study_start: 'ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin' (src_iu-de_bachelor_psychologie_fernstudium) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus.' (src_iu-de_duales-studium_faq) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
-- admission_abitur: 'kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.' (src_iu-de_fernstudium_einschreibung-und-zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
-- trial_month: 'Einen Monat kostenlos testen' (src_iu-de_fernstudium_einschreibung-und-zulassung) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
-- trial_month: 'Vier Wochen kostenlos und unverbindlich testen' (src_iu-de_fernstudium_faq) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
+- trial_month: 'Einen Monat kostenlos testen' (src_iu-de_fernstudium_einschreibung-und-zulassung) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
+- trial_month: 'Vier Wochen kostenlos und unverbindlich testen' (src_iu-de_fernstudium_faq) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
 - study_start: 'Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich' (src_iu-de_fernstudium_faq) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
-- trial_month: 'Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote).
+- trial_month: 'Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten' (src_iu-de_fernstudium_finanzielles_probemonat) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
+- study_start: 'Comfort Start oder Classic Start' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 
 ## Rejected proposals (failed the gates)
 
-- duration: '36, 48 oder 72 Monate je nach Zeitmodell' (src_iu-de_bachelor_psychologie) — claim: the fact names the study model 'Fernstudium', but the quote does not
+- duration: '36, 48 oder 72 Monate, je nach Zeitmodell' (src_iu-de_bachelor_psychologie) — claim: the fact names the study model 'Fernstudium', but the quote does not
+- degree: 'Bachelor of Science (B.Sc.)' (src_iu-de_bachelor_psychologie) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- specialisations: 'Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie' (src_iu-de_bachelor_psychologie) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - practice: 'berufsbezogenes Praktikum zum Ende des Studiums' (src_iu-de_bachelor_psychologie) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Marktforschung, Personalwesen, Unternehmensberatung' (src_iu-de_bachelor_psychologie) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - study_models: 'Vollzeit oder Berufsbegleitend' (src_iu-de_bachelor_psychologie_fernstudium) — marketing: the quote contains the marketing phrase '100%'
+- career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung; Personalentwicklung, Organisationsberatung, Beratung in sozialen Einrichtungen' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_psychologie_fernstudium) — marketing: the quote contains the marketing phrase 'exzellenten'; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - admission_ohne_abitur: 'Berufsausbildung (mind. 2 Jahre) plus 3 Jahre Berufserfahrung, Meisterbrief oder Techniker/Betriebswirt' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 2, 3
-- price: '0 €' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'price' is a programme fact; IU-wide pages may not back it
+- price: '0 €' (src_iu-de_duales-studium_faq) — scope: 'price' is a programme fact; IU-wide pages may not back it
 - price: 'komplett kostenfrei' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; scope: 'price' is a programme fact; IU-wide pages may not back it
 - price: '0 €' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales myStudium', but the quote does not; scope: 'price' is a programme fact; IU-wide pages may not back it
 - public_funding: 'BAföG-berechtigt grundsätzlich; Probestudium nicht förderfähig' (src_iu-de_duales-studium_faq) — scope: 'public_funding' is a programme fact; IU-wide pages may not back it; authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- duration: '7 Semester (3,5 Jahre); Architektur 8 Semester' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 3,5, 7, 8; scope: 'duration' is a programme fact; IU-wide pages may not back it
+- duration: '7 Semester (3,5 Jahre); Architektur 8 Semester' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 3,5, 7, 8; lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in; scope: 'duration' is a programme fact; IU-wide pages may not back it
 - study_start: 'Oktober 2027' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
 - state_recognition: 'staatlich anerkannt' (src_iu-de_duales-studium_faq) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - accreditation: 'akkreditiert; FIBAA systemakkreditiert' (src_iu-de_duales-studium_faq) — institution: the value does not name the university; the claim may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- degree: 'B.A., B.Sc. oder B.Eng.' (src_iu-de_duales-studium_faq) — scope: 'degree' is a programme fact; IU-wide pages may not back it
+- degree: 'B.A., B.Sc. oder B.Eng.' (src_iu-de_duales-studium_faq) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in; scope: 'degree' is a programme fact; IU-wide pages may not back it
 - ects: '180 oder 210 Credit Points' (src_iu-de_duales-studium_faq) — scope: 'ects' is a programme fact; IU-wide pages may not back it
 - modules_per_semester: '30 ECTS-Punkte, in der Regel 6 Prüfungsleistungen pro Semester' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales myStudium', but the quote does not; scope: 'modules_per_semester' is a programme fact; IU-wide pages may not back it
 - practice: '20 Stunden pro Woche beim Praxispartner' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 20; scope: 'practice' is a programme fact; IU-wide pages may not back it
 - learning_method: 'Theorie selbstständig, optionale Live-Begleitveranstaltungen' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - learning_method: 'Live-Lehrveranstaltungen virtuell zu festen Terminen' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
-- learning_method: 'Lehrveranstaltungen am Campus mit festem Wochenplan' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales Studium', but the quote does not
-- study_models: 'Duales Studium, Virtuelles Duales Studium, Duales myStudium' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales Studium', but the quote does not; claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
-- funding: 'Praxispartner übernimmt Studiengebühren komplett' (src_iu-de_duales-studium_finanzierung) — claim: the fact names the study model 'Duales Studium', but the quote does not
+- study_models: 'Duales Studium, Virtuelles Duales Studium, Duales myStudium' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
 - public_funding: 'BAföG möglich im dualen Studium (Überblick über Regelungen)' (src_iu-de_duales-studium_finanzierung) — scope: 'public_funding' is a programme fact; IU-wide pages may not back it; authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - study_models: 'Duales Studium, Virtuelles Duales Studium, Duales myStudium' (src_iu-de_duales-studium_studienmodell) — scope: 'study_models' is a programme fact; IU-wide pages may not back it
 - degree: 'Bachelor of Arts, Bachelor of Science, Bachelor of Engineering' (src_iu-de_duales-studium_studienmodell) — scope: 'degree' is a programme fact; IU-wide pages may not back it
-- ects: '180 ECTS' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'ects' is a programme fact; IU-wide pages may not back it
-- duration: '7 Semester' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'duration' is a programme fact; IU-wide pages may not back it
-- study_start: '1. Oktober und 1. April (2x im Jahr)' (src_iu-de_duales-studium_studienmodell) — number(s) in value not in quote: 1; claim: the fact names the study model 'Duales Studium', but the quote does not
-- practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales Studium', but the quote does not; scope: 'practice' is a programme fact; IU-wide pages may not back it
+- ects: '180 ECTS' (src_iu-de_duales-studium_studienmodell) — scope: 'ects' is a programme fact; IU-wide pages may not back it
+- duration: '7 Semester' (src_iu-de_duales-studium_studienmodell) — scope: 'duration' is a programme fact; IU-wide pages may not back it
+- study_start: '1. Oktober und 1. April (2x im Jahr)' (src_iu-de_duales-studium_studienmodell) — number(s) in value not in quote: 1
+- practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — scope: 'practice' is a programme fact; IU-wide pages may not back it
 - practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — claim: the fact names the study model 'Duales myStudium', but the quote does not; scope: 'practice' is a programme fact; IU-wide pages may not back it
 - funding: 'Studiengebühren übernimmt der Praxispartner (0€)' (src_iu-de_duales-studium_studienmodell) — number(s) in value not in quote: 0
 - accreditation: 'Duales Präsenzstudium / Duales Fernstudium' (src_iu-de_duales-studium_studienmodell) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
@@ -138,9 +166,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - exam_format: 'Online-Klausuren oder Präsenzklausuren an Prüfungszentren' (src_iu-de_fernstudium_faq) — marketing: the quote contains the marketing phrase '100%'
 - study_models: 'Drei Zeitmodelle: Vollzeit, Teilzeit I, Teilzeit II' (src_iu-de_fernstudium_faq) — claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not; claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not; claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
 - public_funding: 'BAföG als Finanzierungshilfe genannt' (src_iu-de_fernstudium_faq) — scope: 'public_funding' is a programme fact; IU-wide pages may not back it; authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- study_start: 'Comfort Start oder Classic Start' (src_iu-de_fernstudium_finanzielles_probemonat) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - exam_format: 'Online-Klausuren (24/7) oder Präsenzklausuren vor Ort in Prüfungszentren' (src_iu-de_fernstudium_lerntools-und-pruefungen) — number(s) in value not in quote: 24, 7
-- learning_method: 'Digitale Studienskripte, Lernvideos, Intensive Live Sessions, Learning Sprints, Übungsklausuren über myCampus' (src_iu-de_fernstudium_lerntools-und-pruefungen) — claim: the fact names the study model 'Fernstudium', but the quote does not
 - price: '399 €/mtl. (Gesamtkosten: 15.063 €)' (src_iu-de_fernstudium_studienmodell-und-gebuehren) — scope: 'price' is a programme fact; IU-wide pages may not back it
 - price: '344 €/mtl. (Gesamtkosten: 17.211 €)' (src_iu-de_fernstudium_studienmodell-und-gebuehren) — scope: 'price' is a programme fact; IU-wide pages may not back it
 - price: '259 €/mtl. (Gesamtkosten: 19.347 €)' (src_iu-de_fernstudium_studienmodell-und-gebuehren) — scope: 'price' is a programme fact; IU-wide pages may not back it
@@ -184,6 +210,3 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - accreditation: 'Akkreditierte Abschlüsse' (src_iu-de_zulassung_studieren-ohne-abitur) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; scope: 'accreditation' is a programme fact; IU-wide pages may not back it; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - funding: 'Studiengebühren werden vom Praxispartner übernommen' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Duales Studium', but the quote does not
 - study_models: 'Fernstudium und Duales Studium (auch Präsenz genannt)' (src_iu-de_zulassung_studieren-ohne-abitur) — claim: the fact names the study model 'Fernstudium', but the quote does not; scope: 'study_models' is a programme fact; IU-wide pages may not back it
-- accreditation: 'IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution
-- accreditation: 'Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution
-- accreditation: 'Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)' (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html) — number(s) in value not in quote: 2021; time: time-limited statement without a start year in the quote ('auf zehn Jahre'); it may have expired; institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution

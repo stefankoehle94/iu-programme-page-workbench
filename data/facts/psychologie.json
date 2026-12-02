@@ -13,8 +13,8 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
+      "fetched_at": "2026-12-01T20:17:11Z",
+      "hash": "sha256:eee8dc48ab0bf11a4e962121fb931a98f8efecdd87d68704f80336fdbf2e88d3",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -32,8 +32,8 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
+      "fetched_at": "2026-12-01T20:17:11Z",
+      "hash": "sha256:eee8dc48ab0bf11a4e962121fb931a98f8efecdd87d68704f80336fdbf2e88d3",
       "programme": "psychologie",
       "status": "rejected",
       "decision": "merge",
@@ -43,7 +43,7 @@
       "id": "f_src_iu-de_bachelor_psychologie_admission_ohne_abitur_all_25e9dd",
       "field": "admission_ohne_abitur",
       "value": "Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
-      "quote": "wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+      "quote": "Psychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
       "source_id": "src_iu-de_bachelor_psychologie",
       "model": null,
       "risk": "high",
@@ -51,46 +51,8 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
-      "programme": "psychologie",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4",
-      "field": "degree",
-      "value": "Psychologie (B.Sc.)",
-      "quote": "Psychologie (B.Sc.)",
-      "source_id": "src_iu-de_bachelor_psychologie",
-      "model": null,
-      "risk": "high",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
-      "programme": "psychologie",
-      "status": "auto_accepted",
-      "decision": "trim",
-      "decision_reason": "The value says more than the quote: Bachelor, Science. Value set to the exact quote, so it says nothing the page doesn't."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_psychologie_specialisations_all_ef3596",
-      "field": "specialisations",
-      "value": "Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie",
-      "quote": "Dich wahlweise in den Bereichen",
-      "source_id": "src_iu-de_bachelor_psychologie",
-      "model": null,
-      "risk": "low",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
+      "fetched_at": "2026-12-01T20:17:11Z",
+      "hash": "sha256:eee8dc48ab0bf11a4e962121fb931a98f8efecdd87d68704f80336fdbf2e88d3",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -108,8 +70,8 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/",
-      "fetched_at": "2026-12-02T02:21:09Z",
-      "hash": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
+      "fetched_at": "2026-12-01T20:17:11Z",
+      "hash": "sha256:eee8dc48ab0bf11a4e962121fb931a98f8efecdd87d68704f80336fdbf2e88d3",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -127,12 +89,12 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
       "programme": "psychologie",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as 'Psychologie (B.Sc.)'; kept that version (the user's, or the one closest to its quote)."
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_ects_Fernstudium_396c7b",
@@ -146,17 +108,17 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_90543d",
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_duration_Fernstudium_38d62a",
       "field": "duration",
-      "value": "36, 48, 72 Monate je nach Zeitmodell",
+      "value": "Je nach Zeitmodell 36, 48, 72 Monate",
       "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
       "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
       "model": "Fernstudium",
@@ -165,8 +127,8 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -184,31 +146,31 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_1c33a2",
-      "field": "specialisations",
-      "value": "Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
-      "quote": "Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_5b332c",
+      "field": "study_start",
+      "value": "ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin",
+      "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
       "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
       "programme": "psychologie",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_price_Fernstudium_3e7dc0",
@@ -222,20 +184,62 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
-      "fetched_at": "2026-12-02T02:21:16Z",
-      "hash": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<p>Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell</p>"
+      },
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_e6a3b5",
+      "field": "specialisations",
+      "value": "Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+      "quote": "Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Forensische, Verkehrspsychologie, Positive, Sportpsychologie, Gesundheit, Störungslehre, Wirtschaftspsychologie. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_exam_format_all_317f25",
+      "field": "exam_format",
+      "value": "Prüfungen online oder am nächsten Prüfungszentrum",
+      "quote": "Prüfungen online oder am nächsten Prüfungszentrum",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
       "field": "admission_abitur",
       "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -249,12 +253,12 @@
       "decision_reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
+      "id": "f_src_iu-de_duales-studium_faq_nc_Duales-Studium_4fc3fd",
       "field": "nc",
       "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -287,12 +291,12 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_faq_exam_format_all_a2dc24",
-      "field": "exam_format",
-      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
-      "quote": "kannst Du Deine Prüfungen entweder",
+      "id": "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_3b3e01",
+      "field": "learning_method",
+      "value": "Lehrveranstaltungen am Campus mit festem Wochenplan",
+      "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.",
       "source_id": "src_iu-de_duales-studium_faq",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -306,12 +310,31 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
+      "id": "f_src_iu-de_duales-studium_faq_exam_format_Duales-Studium_a2dc24",
+      "field": "exam_format",
+      "value": "Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum",
+      "quote": "kannst Du Deine Prüfungen entweder",
+      "source_id": "src_iu-de_duales-studium_faq",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/duales-studium/faq/",
+      "fetched_at": "2026-12-01T20:17:41Z",
+      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_finanzierung_nc_Duales-Studium_b20d21",
       "field": "nc",
       "value": "Kein Numerus Clausus",
       "quote": "Kein Numerus Clausus",
       "source_id": "src_iu-de_duales-studium_finanzierung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -325,12 +348,31 @@
       "decision_reason": "Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_duales-studium_studienmodell_exam_format_all_63a993",
+      "id": "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb",
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren komplett",
+      "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+      "source_id": "src_iu-de_duales-studium_finanzierung",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/duales-studium/finanzierung/",
+      "fetched_at": "2026-12-01T20:17:33Z",
+      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_63a993",
       "field": "exam_format",
       "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
       "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
       "source_id": "src_iu-de_duales-studium_studienmodell",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -344,12 +386,12 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_all_3c36c0",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_3c36c0",
       "field": "admission_abitur",
       "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -363,12 +405,12 @@
       "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
       "field": "admission_ohne_abitur",
       "value": "abgeschlossene mindestens zweijährige Berufsausbildung*",
       "quote": "abgeschlossene mindestens zweijährige Berufsausbildung*",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -382,12 +424,12 @@
       "decision_reason": "The value says more than the quote: drei, Jahre, erlernten, fachlich, passend, zunächst, Probestudium. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+      "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_de4f11",
       "field": "admission_ohne_abitur",
       "value": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
       "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -401,12 +443,12 @@
       "decision_reason": "The value says more than the quote: Fortbildung, staatlich, geprüften, Techniker, Betriebswirt. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
+      "id": "f_src_iu-de_duales-studium_zulassung_nc_Duales-Studium_b20d21",
       "field": "nc",
       "value": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
       "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus",
       "source_id": "src_iu-de_duales-studium_zulassung",
-      "model": null,
+      "model": "Duales Studium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -420,12 +462,12 @@
       "decision_reason": "Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_9582a4",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4",
       "field": "admission_abitur",
       "value": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "quote": "kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -434,17 +476,17 @@
       "fetched_at": "2026-12-01T20:17:27Z",
       "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
       "programme": "psychologie",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: allgemeiner, fachgebundener, Hochschulreife, Fachhochschulreife. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_5a32b6",
       "field": "admission_ohne_abitur",
       "value": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -458,12 +500,12 @@
       "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_all_10a169",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_10a169",
       "field": "trial_month",
       "value": "Einen Monat kostenlos testen",
       "quote": "Du hast die Möglichkeit, unser Angebot als Gasthörer:in einen Monat lang kostenlos zu testen*, ohne Dich vorher um Deine Unterlagen zu kümmern.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -473,16 +515,16 @@
       "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
       "programme": "psychologie",
       "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+      "decision": "reject",
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
+      "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
       "field": "study_start",
       "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
       "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
       "source_id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -496,12 +538,12 @@
       "decision_reason": "The value says more than the quote: Comfort, sofort, Wunschtermin. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+      "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_5c08af",
       "field": "admission_ohne_abitur",
       "value": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "high",
       "tier": 1,
       "authority": "iu",
@@ -515,12 +557,12 @@
       "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_trial_month_all_5d3a15",
+      "id": "f_src_iu-de_fernstudium_faq_trial_month_Fernstudium_5d3a15",
       "field": "trial_month",
       "value": "Vier Wochen kostenlos und unverbindlich testen",
       "quote": "Nach Deiner Immatrikulation kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen.",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -530,16 +572,16 @@
       "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
       "programme": "psychologie",
       "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+      "decision": "reject",
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4",
+      "id": "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
       "field": "study_start",
       "value": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
       "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -553,12 +595,12 @@
       "decision_reason": "Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_faq_learning_method_all_00c7a8",
+      "id": "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_00c7a8",
       "field": "learning_method",
       "value": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
       "quote": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
       "source_id": "src_iu-de_fernstudium_faq",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -572,12 +614,31 @@
       "decision_reason": "The value says more than the quote: optionalen, Formaten. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_all_7fd55b",
+      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_7fd55b",
       "field": "trial_month",
       "value": "Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten",
       "quote": "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang",
       "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
-      "model": null,
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
+      "fetched_at": "2026-12-01T20:17:32Z",
+      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "programme": "psychologie",
+      "status": "rejected",
+      "decision": "reject",
+      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515",
+      "field": "study_start",
+      "value": "Comfort Start oder Classic Start",
+      "quote": "Du kannst Dich zwischen den zwei Startoptionen",
+      "source_id": "src_iu-de_fernstudium_finanzielles_probemonat",
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -588,15 +649,15 @@
       "programme": "psychologie",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as '1 Monat kostenlos testen'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_all_1d1a1f",
+      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f",
       "field": "exam_format",
       "value": "Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz",
       "quote": "Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen",
       "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
-      "model": null,
+      "model": "Fernstudium",
       "risk": "low",
       "tier": 1,
       "authority": "iu",
@@ -608,6 +669,25 @@
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_fernstudium_lerntools-und-pruefungen_learning_method_Fernstudium_253f4e",
+      "field": "learning_method",
+      "value": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+      "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
+      "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "iu",
+      "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
+      "fetched_at": "2026-12-01T20:17:34Z",
+      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Digitale, Intensive, Sessions, Learning, Sprints, Übungsklausuren. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
       "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
@@ -705,10 +785,10 @@
       "decision_reason": "Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_ebf6de",
+      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_853cba",
       "field": "admission_legal_basis",
-      "value": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
-      "quote": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "value": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "quote": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
       "source_id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
       "model": null,
       "risk": "low",
@@ -716,18 +796,18 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:21:19Z",
-      "hash": "sha256:bc67ae16bf99f06c27f6ed7b77d3d050ae64b197536019335e236792e47495c0",
+      "fetched_at": "2026-12-02T11:59:27Z",
+      "hash": "sha256:dfc188accde7cd53fcc58bb816fa76f852fbda4318f98e06b54d33d7438ca2db",
       "programme": "psychologie",
       "status": "auto_accepted",
-      "decision": "trim",
-      "decision_reason": "The value says more than the quote: Inhaber, eines, landesrechtlich, geregelten, Abschlusses, Fachschule, Techniker, Absolventen, einer, Fortbildungsprüfung, Berufsbildungsgesetz, Handwerksordnung, Meister, Fachwirte. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_40aa32",
+      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_f88998",
       "field": "admission_legal_basis",
-      "value": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
-      "quote": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "value": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "quote": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
       "source_id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
       "model": null,
       "risk": "low",
@@ -735,19 +815,134 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:21:19Z",
-      "hash": "sha256:bc67ae16bf99f06c27f6ed7b77d3d050ae64b197536019335e236792e47495c0",
+      "fetched_at": "2026-12-02T11:59:27Z",
+      "hash": "sha256:dfc188accde7cd53fcc58bb816fa76f852fbda4318f98e06b54d33d7438ca2db",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bb2059",
+      "field": "career_fields",
+      "value": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und",
+      "quote": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+      "fetched_at": "2026-12-02T11:59:26Z",
+      "hash": "sha256:79b9c0afd2ff55f6e8b92ae9a4952cf9b4e60e6dd70a2694d549000acff46576",
       "programme": "psychologie",
       "status": "auto_accepted",
       "decision": "trim",
-      "decision_reason": "The value says more than the quote: Personen, dualem, Berufsabschluss, BBiG, Landesrecht, geregelten, Ausbildung, mindestens, zwei, Jahren. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision_reason": "The value says more than the quote: Palliativpatienten. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_6bd435",
+      "field": "career_fields",
+      "value": "In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.",
+      "quote": "In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+      "fetched_at": "2026-12-02T11:59:26Z",
+      "hash": "sha256:79b9c0afd2ff55f6e8b92ae9a4952cf9b4e60e6dd70a2694d549000acff46576",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Psychologen, Psychologinnen. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_4a696f",
+      "field": "career_fields",
+      "value": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken",
+      "quote": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+      "fetched_at": "2026-12-02T11:59:26Z",
+      "hash": "sha256:79b9c0afd2ff55f6e8b92ae9a4952cf9b4e60e6dd70a2694d549000acff46576",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_502532",
+      "field": "career_fields",
+      "value": "Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.",
+      "quote": "Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+      "fetched_at": "2026-12-02T11:59:26Z",
+      "hash": "sha256:79b9c0afd2ff55f6e8b92ae9a4952cf9b4e60e6dd70a2694d549000acff46576",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Psychologen, Psychologinnen. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784",
+      "field": "public_funding",
+      "value": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+      "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+      "source_id": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html",
+      "model": null,
+      "risk": "high",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+      "fetched_at": "2026-12-02T11:59:28Z",
+      "hash": "sha256:bc0f7763e208c598c29a4f95109f312b8c6ff32c3cb7b1cfe0d43752800a2053",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+      "field": "study_models",
+      "value": "Fernstudium",
+      "quote": "IU Fernstudium | Bachelor Psychologie",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+      "fetched_at": "2026-12-01T20:17:12Z",
+      "hash": "sha256:1c3ca5eb1ae71203c0a884fe4c20b168722f3c5924d5ddb7e0206e006434c51d",
+      "proposed_by": "rule:model_page",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     }
   ],
   "conflicts": [],
   "variants": [
     {
       "field": "nc",
-      "model": null,
+      "model": "Duales Studium",
       "values": [
         "kein nc",
         "kein numerus clausus",
@@ -755,89 +950,69 @@
         "ohne nc (iu verzichtet auf numerus clausus)"
       ],
       "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_nc_Duales-Studium_4fc3fd",
+        "f_src_iu-de_duales-studium_finanzierung_nc_Duales-Studium_b20d21",
+        "f_src_iu-de_duales-studium_zulassung_nc_Duales-Studium_b20d21",
         "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd",
-        "f_src_iu-de_duales-studium_faq_nc_all_4fc3fd",
-        "f_src_iu-de_duales-studium_finanzierung_nc_all_b20d21",
-        "f_src_iu-de_duales-studium_zulassung_nc_all_b20d21",
         "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
         "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
       ]
     },
     {
       "field": "admission_abitur",
-      "model": null,
+      "model": "Duales Studium",
       "values": [
         "abitur oder fachabitur",
         "abitur oder fachabitur als klassische zugangsberechtigung",
         "allgemeine hochschulreife oder fachhochschulreife: direkte zulassung",
-        "allgemeine oder fachgebundene hochschulreife (abitur) berechtigt direkt zur zulassung zum dualen bachelorstudium",
-        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung"
+        "allgemeine oder fachgebundene hochschulreife (abitur) berechtigt direkt zur zulassung zum dualen bachelorstudium"
       ],
       "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
+        "f_src_iu-de_duales-studium_zulassung_admission_abitur_Duales-Studium_3c36c0",
         "f_src_iu-de_bachelor_psychologie_admission_abitur_all_1e44d2",
-        "f_src_iu-de_duales-studium_faq_admission_abitur_all_0d5762",
-        "f_src_iu-de_duales-studium_zulassung_admission_abitur_all_3c36c0",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_all_9582a4",
         "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
       ]
     },
     {
-      "field": "degree",
-      "model": null,
-      "values": [
-        "b.sc.",
-        "bachelor of science (b.sc.)"
-      ],
-      "fact_ids": [
-        "f_src_iu-de_bachelor_psychologie_degree_all_8be2f4",
-        "f_src_iu-de_bachelor_psychologie_fernstudium_degree_all_7cc5db"
-      ]
-    },
-    {
-      "field": "trial_month",
+      "field": "admission_abitur",
       "model": "Fernstudium",
       "values": [
-        "1 monat kostenlos testen",
-        "einen monat kostenlos testen",
-        "einen monat probemonat, in dieser zeit kostenlos zurücktreten",
-        "vier wochen kostenlos und unverbindlich testen"
+        "abitur oder fachabitur",
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "mit allgemeiner/fachgebundener hochschulreife oder fachhochschulreife sofort und ohne prüfung"
       ],
       "fact_ids": [
-        "f_src_iu-de_bachelor_psychologie_fernstudium_trial_month_Fernstudium_1fa9de",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_all_10a169",
-        "f_src_iu-de_fernstudium_faq_trial_month_all_5d3a15",
-        "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_all_7fd55b"
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4",
+        "f_src_iu-de_bachelor_psychologie_admission_abitur_all_1e44d2",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
       ]
     },
     {
       "field": "study_start",
-      "model": null,
+      "model": "Fernstudium",
       "values": [
+        "ab heute mit dem comfort start oder jederzeit zum wunschtermin",
+        "comfort start oder classic start",
         "comfort start: sofort als gasthörer:in oder zum wunschtermin; classic start: frühestens in 10 tagen",
         "jederzeit, keine festen einschreibetermine (comfort start oder classic start)"
       ],
       "fact_ids": [
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_all_e8c900",
-        "f_src_iu-de_fernstudium_faq_study_start_all_10e0e4"
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_5b332c",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+        "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515"
       ]
     }
   ],
   "gaps": [
-    {
-      "field": "public_funding",
-      "label": "Staatliche Förderung",
-      "question": "cost",
-      "authority": "external",
-      "risk": "high",
-      "reason": "no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it"
-    },
     {
       "field": "state_recognition",
       "label": "Staatliche Anerkennung",
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it"
+      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it"
     },
     {
       "field": "accreditation",
@@ -845,15 +1020,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
-    },
-    {
-      "field": "career_fields",
-      "label": "Berufsfelder",
-      "question": "career",
-      "authority": "external",
-      "risk": "low",
-      "reason": "only IU's own pages say this; it needs an independent official source, and none was found"
+      "reason": "no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it"
     },
     {
       "field": "next_degree",
@@ -900,7 +1067,7 @@
     {
       "raw": {
         "field": "duration",
-        "value": "36, 48 oder 72 Monate je nach Zeitmodell",
+        "value": "36, 48 oder 72 Monate, je nach Zeitmodell",
         "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
         "model": "Fernstudium",
         "source_id": "src_iu-de_bachelor_psychologie"
@@ -911,9 +1078,33 @@
     },
     {
       "raw": {
+        "field": "degree",
+        "value": "Bachelor of Science (B.Sc.)",
+        "quote": "Psychologie (B.Sc.)",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_psychologie"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "specialisations",
+        "value": "Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie",
+        "quote": "Dich wahlweise in den Bereichen",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_psychologie"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
         "field": "practice",
         "value": "berufsbezogenes Praktikum zum Ende des Studiums",
-        "quote": "Für einen erfolgreichen Abschluss in Psychologie absolvierst Du zum Ende hin ein berufsbezogenes Praktikum",
+        "quote": "absolvierst Du zum Ende hin ein berufsbezogenes Praktikum, um wichtige Erfahrungen zu sammeln",
         "model": "Fernstudium",
         "source_id": "src_iu-de_bachelor_psychologie"
       },
@@ -947,6 +1138,18 @@
     },
     {
       "raw": {
+        "field": "career_fields",
+        "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung; Personalentwicklung, Organisationsberatung, Beratung in sozialen Einrichtungen",
+        "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_psychologie_fernstudium"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
         "field": "state_recognition",
         "value": "Staatlich anerkannt",
         "quote": "Profitiere von einem akkreditierten Abschluss mit exzellenten Karriereperspektiven.",
@@ -958,18 +1161,6 @@
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
         "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
-      ]
-    },
-    {
-      "raw": {
-        "field": "career_fields",
-        "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung",
-        "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
-        "model": null,
-        "source_id": "src_iu-de_bachelor_psychologie_fernstudium"
-      },
-      "problems": [
-        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
     {
@@ -993,7 +1184,6 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'price' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1046,6 +1236,7 @@
       },
       "problems": [
         "number(s) in value not in quote: 3,5, 7, 8",
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in",
         "scope: 'duration' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1097,6 +1288,7 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in",
         "scope: 'degree' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1164,18 +1356,6 @@
     },
     {
       "raw": {
-        "field": "learning_method",
-        "value": "Lehrveranstaltungen am Campus mit festem Wochenplan",
-        "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_faq"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
         "field": "study_models",
         "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
         "quote": "Wie Du studierst, entscheidest Du: am Campus oder virtuell. Dafür hast Du",
@@ -1183,22 +1363,9 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "claim: the fact names the study model 'Duales myStudium', but the quote does not",
         "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not",
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
-      ]
-    },
-    {
-      "raw": {
-        "field": "funding",
-        "value": "Praxispartner übernimmt Studiengebühren komplett",
-        "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
-        "model": "Duales Studium",
-        "source_id": "src_iu-de_duales-studium_finanzierung"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
       ]
     },
     {
@@ -1247,7 +1414,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'ects' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1260,7 +1426,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'duration' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1273,8 +1438,7 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "number(s) in value not in quote: 1",
-        "claim: the fact names the study model 'Duales Studium', but the quote does not"
+        "number(s) in value not in quote: 1"
       ]
     },
     {
@@ -1286,7 +1450,6 @@
         "source_id": "src_iu-de_duales-studium_studienmodell"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales Studium', but the quote does not",
         "scope: 'practice' is a programme fact; IU-wide pages may not back it"
       ]
     },
@@ -1439,18 +1602,6 @@
     },
     {
       "raw": {
-        "field": "study_start",
-        "value": "Comfort Start oder Classic Start",
-        "quote": "Du kannst Dich zwischen den zwei Startoptionen",
-        "model": "Fernstudium",
-        "source_id": "src_iu-de_fernstudium_finanzielles_probemonat"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Fernstudium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
         "field": "exam_format",
         "value": "Online-Klausuren (24/7) oder Präsenzklausuren vor Ort in Prüfungszentren",
         "quote": "kannst Du im IU Fernstudium frei entscheiden, ob Du Deine Klausuren",
@@ -1459,18 +1610,6 @@
       },
       "problems": [
         "number(s) in value not in quote: 24, 7"
-      ]
-    },
-    {
-      "raw": {
-        "field": "learning_method",
-        "value": "Digitale Studienskripte, Lernvideos, Intensive Live Sessions, Learning Sprints, Übungsklausuren über myCampus",
-        "quote": "Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.",
-        "model": "Fernstudium",
-        "source_id": "src_iu-de_fernstudium_lerntools-und-pruefungen"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Fernstudium', but the quote does not"
       ]
     },
     {
@@ -2015,50 +2154,6 @@
         "claim: the fact names the study model 'Fernstudium', but the quote does not",
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
       ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)",
-        "quote": "wird vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)",
-        "quote": "wird vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
-        "institution: the value does not name the university; the claim may be about another institution"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)",
-        "quote": "Bei fristgerechter Erfüllung der Auflagen verlängert sich der Reakkreditierungszeitraum auf zehn Jahre.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('auf zehn Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
-        "institution: the value does not name the university; the claim may be about another institution"
-      ]
     }
   ],
   "independent_checked": {
@@ -2071,8 +2166,11 @@
     "admission_legal_basis": [
       "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html"
     ],
-    "accreditation": [
-      "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
+    "career_fields": [
+      "src_web-arbeitsagentur-de_berufenet_beruf_93692"
+    ],
+    "public_funding": [
+      "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
     ]
   },
   "waiting_for_hand_saved": {},
@@ -2081,12 +2179,112 @@
       "akkreditierungsrat.de",
       "antrag.akkreditierungsrat.de"
     ],
-    "public_funding": [
-      "www.xn--bafg-7qa.de"
-    ],
     "state_recognition": [
       "www.hochschulkompass.de"
     ]
   },
-  "failed_sources": []
+  "model_gaps": [
+    {
+      "field": "price",
+      "model": "Duales Studium",
+      "label": "Preis je Studien- und Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "duration",
+      "model": "Duales Studium",
+      "label": "Studiendauer je Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "ects",
+      "model": "Duales Studium",
+      "label": "ECTS-Punkte",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Fernstudium",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Duales Studium",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "semester_abroad",
+      "model": "Fernstudium",
+      "label": "Auslandssemester",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "semester_abroad",
+      "model": "Duales Studium",
+      "label": "Auslandssemester",
+      "reason": "no accepted fact for this study model"
+    }
+  ],
+  "failed_sources": [],
+  "source_rules": [
+    {
+      "rule": "berufenet_study_subject",
+      "action": "source",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+      "reason": "the one result whose title is the name: 'Psychologie (grundständig)'",
+      "field": "career_fields",
+      "fields": [
+        "career_fields"
+      ]
+    },
+    {
+      "rule": "kmk_hochschulzugang",
+      "action": "source",
+      "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
+      "reason": "topic page for every programme",
+      "field": "admission_legal_basis",
+      "fields": [
+        "admission_legal_basis"
+      ]
+    },
+    {
+      "rule": "bafoeg_was_wird_gefoerdert",
+      "action": "source",
+      "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+      "reason": "topic page for every programme",
+      "field": "public_funding",
+      "fields": [
+        "public_funding"
+      ]
+    },
+    {
+      "rule": "hochschulkompass_institution",
+      "action": "none",
+      "reason": "www.hochschulkompass.de answers 503 to robots; no verifiable search address",
+      "field": "state_recognition",
+      "fields": [
+        "state_recognition"
+      ]
+    },
+    {
+      "rule": "akkreditierungsrat_programme",
+      "action": "none",
+      "reason": "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it",
+      "field": "accreditation",
+      "fields": [
+        "accreditation"
+      ]
+    }
+  ],
+  "discovery_none": {
+    "state_recognition": [
+      "hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address"
+    ],
+    "accreditation": [
+      "akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
+    ]
+  },
+  "open_exceptions": 1
 }
