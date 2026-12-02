@@ -46,6 +46,14 @@ def load_rules(path: Path | None = None) -> list[dict]:
             problems.append(f"pick must be one of {PICKS}")
         if r.get("kind") == "topic" and not r.get("urls"):
             problems.append("topic rule needs urls")
+        for key, spec in (r.get("extract") or {}).items():
+            if key not in (r.get("fields") or []):
+                problems.append(f"extract field {key!r} is not one of the rule's fields")
+            try:
+                if "value" not in re.compile(spec.get("line_pattern", "")).groupindex:
+                    problems.append(f"extract {key!r}: line_pattern needs a (?P<value>...) group")
+            except re.error as e:
+                problems.append(f"extract {key!r}: bad line_pattern ({e})")
         hosts = ([r.get("search_url", "")] if r.get("kind") == "search" else
                  r.get("urls") or [] if r.get("kind") == "topic" else [])
         for host in {urlsplit(u).netloc.lower() for u in hosts}:

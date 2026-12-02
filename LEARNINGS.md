@@ -50,6 +50,7 @@
 - Refresh loop: "keep the old page" only in memory is not keeping it; the build deletes files first. Back up to disk before any step that overwrites user-facing output.
 - A prefix match ("title starts with the name") would have picked another programme's page; compare the whole title head. And a robots.txt timeout once cost a whole field: retry network errors, then fail closed.
 - Logging an exception again with new evidence left the old copy open (6 open copies of one exception); a newer copy must close the older one.
+- Official pages list things as lines, not sentences (BERUFENET "<Name> (weiterführend)"); an LLM told to quote whole sentences then picks a generic sentence. Read such lists by a rule in config, one fact per line.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).

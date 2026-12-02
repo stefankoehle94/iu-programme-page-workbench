@@ -1,6 +1,6 @@
 # Fact report: psychologie
 
-35 accepted facts · 7 gaps · 0 unresolved conflicts · 86 rejected proposals
+48 accepted facts · 6 gaps · 0 unresolved conflicts · 86 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -15,7 +15,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **admission_legal_basis**: Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
   „Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung  
-  „Psychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
+  „Psychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen  
   „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-01, an IU-wide page
 - **admission_ohne_abitur**: Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.  
@@ -28,22 +28,18 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
   „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
-- **career_fields**: In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und  
-  „In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.  
   „In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken  
-  „Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.  
   „Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
 - **degree**: B.Sc.  
-  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium): Je nach Zeitmodell 36, 48, 72 Monate  
-  „Je nach Zeitmodell 36, 48, 72 Monate“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „Je nach Zeitmodell 36, 48, 72 Monate“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS-Punkte  
-  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **exam_format**: Prüfungen online oder am nächsten Prüfungszentrum  
-  „Prüfungen online oder am nächsten Prüfungszentrum“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „Prüfungen online oder am nächsten Prüfungszentrum“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **exam_format** (Duales Studium): Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
   „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
 - **exam_format** (Duales Studium): Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
@@ -61,27 +57,56 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **learning_method** (Fernstudium): Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.  
   „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).  
-  „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
+  „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
+- **next_degree**: Coaching, Beratung, Supervision  
+  „Coaching, Beratung, Supervision (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Gender Studies  
+  „Gender Studies (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Gesundheits-, Rehabilitationspsychologie  
+  „Gesundheits-, Rehabilitationspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Klinische Psychologie  
+  „Klinische Psychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Kognitionswissenschaft  
+  „Kognitionswissenschaft (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Kommunikationspsychologie  
+  „Kommunikationspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Kriminologie  
+  „Kriminologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Kunsttherapie  
+  „Kunsttherapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Musiktherapie  
+  „Musiktherapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Pädagogische Psychologie  
+  „Pädagogische Psychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Psychologie  
+  „Psychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Psychosoziale Beratung und Therapie  
+  „Psychosoziale Beratung und Therapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Psychotherapie  
+  „Psychotherapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Sportpsychologie  
+  „Sportpsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftspsychologie  
+  „Wirtschaftspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-02, an independent official source
 - **price** (Fernstudium): Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell  
-  „Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
 - **specialisations**: Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie  
-  „Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „Entscheide Dich für innovative Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **study_models**: Fernstudium  
-  „Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-01, the programme's own IU page
+  „Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.“ — https://www.iu.de/bachelor/psychologie/, 2026-12-02, the programme's own IU page
 - **study_models** (Fernstudium): Fernstudium  
-  „IU Fernstudium | Bachelor Psychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „IU Fernstudium | Bachelor Psychologie“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **study_start** (Fernstudium): Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
   „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
 - **trial_month** (Fernstudium): 1 Monat kostenlos testen  
-  „Du kannst uns dann 1 Monat kostenlos testen“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-01, the programme's own IU page
+  „Du kannst uns dann 1 Monat kostenlos testen“ — https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-02, the programme's own IU page
 
 ## Gaps (stay off the page)
 
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **contents** (iu): not found in sources
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 - **practice** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not

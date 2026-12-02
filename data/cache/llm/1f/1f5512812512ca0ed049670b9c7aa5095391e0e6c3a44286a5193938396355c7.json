@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+    "value": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

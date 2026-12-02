@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "next_degree",
+    "model": null,
+    "quote": "Absolventen und Absolventinnen können ihr grundständiges Studium mit einem weiterführenden Studienfach fortsetzen.",
+    "value": "Gesundheitsförderung, -pädagogik (weiterführend); Gesundheitsmanagement, -ökonomie (weiterführend); Gesundheitswissenschaft, Public Health (weiterführend); Pflegemanagement (weiterführend); Sozialmanagement (weiterführend)"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und",
+    "value": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation wahr."
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und",
+    "value": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation wahr."
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.",
+    "value": "Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden."
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

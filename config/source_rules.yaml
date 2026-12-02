@@ -10,7 +10,7 @@
 # kind: disabled = no reproducible source yet; the gap says why.
 rules:
   - id: berufenet_study_subject
-    fields: [career_fields]         # next_degree stays a gap: the user, 2026-12-02 ("Keep it a gap")
+    fields: [career_fields, next_degree]   # next_degree allowed by the user, 2026-12-02
     kind: search
     # BERUFENET public search, filtered to "Studienfach grundständig" (berufsgruppen=301)
     search_url: "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter={name}&berufsgruppen=301&page=0"
@@ -18,6 +18,11 @@ rules:
     result_link: "^/berufenet/beruf/\\d+$"
     pick: title_equals_name         # title head before ',' or ' (' equals the name
     page_suffix: "#perspektiven"          # tab with "Tätigkeitsfelder" and "weiterführende Studienfächer"
+    # The page lists follow-on study subjects as lines "<Name> (weiterführend)", not sentences:
+    # read them by rule, one fact per subject (quote = the line). The LLM is not asked for them.
+    extract:
+      next_degree:
+        line_pattern: "^(?P<value>[^()]{3,120}?) \\(weiterführend\\)$"
   - id: kmk_hochschulzugang
     fields: [admission_legal_basis]
     kind: topic

@@ -1,6 +1,6 @@
 # Fact report: betriebswirtschaftslehre
 
-40 accepted facts · 7 gaps · 0 unresolved conflicts · 92 rejected proposals
+51 accepted facts · 6 gaps · 0 unresolved conflicts · 92 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -68,6 +68,28 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: Die IU verzichtet komplett auf einen Numerus Clausus (NC).  
   „Die IU verzichtet komplett auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/, 2026-12-01, the programme's own IU page
+- **next_degree**: Betriebswirtschaftslehre, Business Administration  
+  „Betriebswirtschaftslehre, Business Administration (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Handelsbetriebswirtschaft  
+  „Handelsbetriebswirtschaft (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Industriebetriebswirtschaft  
+  „Industriebetriebswirtschaft (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Internationale Wirtschaft  
+  „Internationale Wirtschaft (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Unternehmensberatung  
+  „Unternehmensberatung (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Unternehmensführung, Management  
+  „Unternehmensführung, Management (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Verwaltungsmanagement, Public Management  
+  „Verwaltungsmanagement, Public Management (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Volkswirtschaftslehre  
+  „Volkswirtschaftslehre (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftsingenieurwesen  
+  „Wirtschaftsingenieurwesen (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftspädagogik  
+  „Wirtschaftspädagogik (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Wirtschaftswissenschaften  
+  „Wirtschaftswissenschaften (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven, 2026-12-02, an independent official source
 - **practice** (Duales Studium): 20 h/Woche bei Praxispartner-Unternehmen  
   „Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/, 2026-12-01, the programme's own IU page
 - **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
@@ -92,7 +114,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **price** (iu): proposed, but every proposal failed the checks: scope: 'price' is a programme fact; IU-wide pages may not back it
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **contents** (iu): not found in sources
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 - **semester_abroad** (iu): not found in sources

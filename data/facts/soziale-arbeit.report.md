@@ -1,6 +1,6 @@
 # Fact report: soziale-arbeit
 
-50 accepted facts · 4 gaps · 0 unresolved conflicts · 97 rejected proposals
+56 accepted facts · 3 gaps · 0 unresolved conflicts · 97 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -32,8 +32,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.  
   „An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
-- **career_fields**: Sie beraten z.B. Suchtkranke, Schuldner bzw. Schuldnerinnen, Asylsuchende und Migranten bzw. Migrantinnen oder führen Anti-Gewalt-Trainings durch.  
-  „Sie unterstützen die Betroffenen bei der Entwicklung von Strategien für ein selbstbestimmtes Leben, beraten z.B. Suchtkranke, Schuldner bzw. Schuldnerinnen, Asylsuchende und Migranten bzw. Migrantinnen oder führen Anti-Gewalt-Trainings durch.“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
 - **contents**: Sozialpädagogik, Sozialrecht, Sozialwirtschaft, Psychologie, Ethik und Recht  
   „Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
@@ -78,6 +76,20 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: ohne NC  
   „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-02, the programme's own IU page
+- **next_degree**: Coaching, Beratung, Supervision  
+  „Coaching, Beratung, Supervision (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Psychosoziale Beratung und Therapie  
+  „Psychosoziale Beratung und Therapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Religionspädagogik, Gemeindearbeit - Evangelische Gemeinden  
+  „Religionspädagogik, Gemeindearbeit - Evangelische Gemeinden (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Religionspädagogik, Gemeindearbeit - Freikirchliche Gemeinden  
+  „Religionspädagogik, Gemeindearbeit - Freikirchliche Gemeinden (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Soziale Arbeit  
+  „Soziale Arbeit (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Sozialmanagement  
+  „Sozialmanagement (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Tanz- und Bewegungstherapie  
+  „Tanz- und Bewegungstherapie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-02, an independent official source
 - **practice** (Duales Studium): 20 h/Woche bei Praxispartner-Unternehmen  
   „Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit I): 344 € mtl.  
@@ -111,7 +123,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 
 ## Gaps per study model

@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.",
+    "value": "Wirtschaftspsychologen wenden psychologisches Wissen auf wirtschaftliche Fragen an: Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen; im Personalwesen Personalauswahl- und Recruitingsysteme sowie Aus- und Weiterbildungsmaßnahmen; Erwachsenenbildung und Sozialberatung"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an",
+    "value": "In der Forschung untersuchen Wirtschaftspsychologen das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an Hochschulen"
+   },
+   {
+    "field": "next_degree",
+    "model": null,
+    "quote": "Absolventen und Absolventinnen können ihr grundständiges Studium mit einem weiterführenden Studienfach fortsetzen.",
+    "value": "Coaching, Beratung, Supervision (weiterführend); Kommunikationspsychologie (weiterführend); Markt-, Kommunikationsforschung (weiterführend); Psychologie (weiterführend); Wirtschaftspsychologie (weiterführend); Wirtschaftswissenschaften (weiterführend)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -19,8 +19,8 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 | accreditation | external | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t | gap: no independent official source checked; no source by rule: akkreditierungsrat_programme: t |
 | degree | iu | 1 | 1 | 3 | 2 | 2 |
 | ects | iu | 3 | 1 | 3 | 2 | 1 |
-| career_fields | external | 3 | 4 | 1 | 2 | 4 |
-| next_degree | external | gap: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinha | gap: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinha | gap: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinha | gap: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinha | gap: independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinha |
+| career_fields | external | 2 | 2 | 1 | 2 | 4 |
+| next_degree | external | 7 | 15 | 11 | 5 | 6 |
 | contents | iu | 1 | gap: not found in sources | gap: not found in sources | gap: proposed, but every proposal failed the checks: lead-in: the quote contains none of the va | gap: proposed, but every proposal failed the checks: lead-in: the quote contains none of the va |
 | specialisations | iu | 2 | 1 | 1 | 2 | 2 |
 | modules_per_semester | iu | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua | gap: proposed, but every proposal failed the checks: claim: the fact names the study model 'Dua |
@@ -33,8 +33,8 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 
 | programme | accepted | gaps | per-model gaps | open exceptions |
 |---|---|---|---|---|
-| soziale-arbeit | 50 | 4 | 8 | 1 |
-| psychologie | 35 | 7 | 7 | 1 |
-| betriebswirtschaftslehre | 40 | 7 | 9 | 2 |
-| gesundheitsmanagement | 46 | 5 | 2 | 1 |
-| wirtschaftspsychologie | 35 | 9 | 14 | 3 |
+| soziale-arbeit | 56 | 3 | 8 | 1 |
+| psychologie | 48 | 6 | 7 | 1 |
+| betriebswirtschaftslehre | 51 | 6 | 9 | 2 |
+| gesundheitsmanagement | 51 | 4 | 2 | 1 |
+| wirtschaftspsychologie | 41 | 8 | 14 | 3 |
