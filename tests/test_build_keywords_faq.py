@@ -79,11 +79,15 @@ def test_every_word_must_be_there_one_missing_word_is_a_miss():
 
 # ---------- check_keyword_fit: targets ----------
 
-@pytest.mark.parametrize("target", ["title", "h1", "meta"])
-def test_head_targets_look_in_title_h1_and_meta(target):
-    # "Testprogramm" is in title and h1; "wichtigen Infos" only in the meta description
-    assert kfit([fx.keyword_entry("Testprogramm", target, section="head")]).score == 100
-    assert kfit([fx.keyword_entry("wichtigen Infos", target, section="head")]).score == 100
+@pytest.mark.parametrize("target,found", [("title", {"Testprogramm"}), ("h1", {"Testprogramm"}),
+                                          ("meta", {"wichtigen Infos"})])
+def test_head_targets_read_only_their_own_text(target, found):
+    # Changed 2026-12-02 (spec "Keyword variants + keyword minimum"): title, h1 and meta each
+    # read their own text, no longer one shared head text. "Testprogramm" is in title and H1;
+    # "wichtigen Infos" only in the meta description.
+    for kw in ("Testprogramm", "wichtigen Infos"):
+        want = 100 if kw in found else 0
+        assert kfit([fx.keyword_entry(kw, target, section="head")]).score == want, kw
     assert kfit([fx.keyword_entry("Abitur", target, section="head")]).score == 0   # body only
 
 
@@ -494,10 +498,11 @@ def test_run_gates_runs_stuffing_with_a_map_and_not_without():
     page = fx.good_page_faq()
     html = fx.render_faq(page)
     args = (page, html, fx.facts_by_id(), fx.ALLOWED, URLS, fx.SOURCES_CFG)
-    kw = dict(judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY)
+    kw = dict(judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY, **fx.gate_cfg())
     with_map = {g.name: g for g in run_gates(*args, **kw, keyword_map=fx.keyword_map_faq())}
     assert status(with_map["no_keyword_stuffing"]) == "pass"
-    assert {n: status(g) for n, g in with_map.items()} == {n: "pass" for n in with_map}
+    applies = {n: g for n, g in with_map.items() if n not in fx.NOT_APPLICABLE_OK}
+    assert {n: status(g) for n, g in applies.items()} == {n: "pass" for n in applies}
     without = {g.name: g for g in run_gates(*args, **kw)}
     assert status(without["no_keyword_stuffing"]) == "not_run"
 
@@ -506,7 +511,7 @@ def test_run_gates_fails_the_stuffed_page():
     page = fx.page_with_repeated_keyword("Studienstart", 4)
     km = fx.keyword_map_faq()
     km["keywords"].append(fx.keyword_entry("Studienstart", "section", section="admission"))
-    results = run_gates(page, fx.render_faq(page), fx.facts_by_id(), fx.ALLOWED, URLS, fx.SOURCES_CFG,
+    results = run_gates(page, fx.render_faq(page), fx.facts_by_id(), fx.ALLOWED, URLS, fx.SOURCES_CFG, **fx.gate_cfg(),
                         judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY, keyword_map=km)
     assert status(next(g for g in results if g.name == "no_keyword_stuffing")) == "fail"
 

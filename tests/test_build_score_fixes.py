@@ -17,7 +17,7 @@ def test_judge_payload_names_every_question_section_from_config(tmp_path):
     runner = FakeRunner(writer_outputs=[content_writer_output()])
     build_page(fx.PROGRAMME, content_doc(), runner, settings=fx.settings(),
                build_cfg=fx.real_build_cfg(), models=fx.MODELS, source_urls=fx.make_sources(tmp_path),
-               sources_cfg=fx.SOURCES_CFG, keyword_map=fx.keyword_map(), glossary=fx.CLEAN_GLOSSARY)
+               sources_cfg=fx.SOURCES_CFG, keyword_map=fx.keyword_map_primary(), glossary=fx.CLEAN_GLOSSARY)
     qs = judge_payload(runner)["question_sections"]
     keys = [q["key"] for q in qs]
     assert keys == [s["key"] for s in fx.real_build_cfg()["sections"] if s.get("question")]

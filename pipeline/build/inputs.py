@@ -4,6 +4,8 @@ A section field with no usable fact is a gap. Gaps go to the report, never onto 
 """
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 
 import yaml
@@ -34,17 +36,69 @@ def page_gaps(usable: list[dict], sections: list[dict]) -> list[dict]:
 def _brief(f: dict) -> dict:
     """The quote is the evidence. The value (the extractor's summary) can say more than the
     quote, so it never reaches the writer, reviser or judge (first real run, 2026-12-02)."""
-    return {"id": f["id"], "field": f["field"], "model": f.get("model"), "quote": f["quote"]}
+    return {"id": f["id"], "field": f["field"], "model": f.get("model"), "quote": f["quote"],
+            "authority": f.get("authority")}
 
 
 HEAD_TARGETS = {"title", "h1", "meta", "head"}
 SECTION_TARGETS = {"section", "heading", "cta"}
 
 
-def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[dict]) -> dict:
+def _backing_ids(entry: dict, decisions: list[dict]) -> list[str]:
+    """The fact ids behind a keyword: the entry's own fact_ids, else the evidence of the
+    decision its decision_id names, else of the latest seo pick for that keyword."""
+    if entry.get("fact_ids"):
+        return list(entry["fact_ids"])
+    named = next((d for d in decisions if entry.get("decision_id")
+                  and d.get("id") == entry["decision_id"]), None)
+    if named is None:
+        picks = [d for d in decisions if d.get("step") == "seo" and d.get("action") == "pick"
+                 and d.get("subject") == entry.get("keyword")]
+        named = max(picks, key=lambda d: d.get("at") or "", default=None)
+    return list(((named or {}).get("evidence") or {}).get("fact_ids") or [])
+
+
+def _gap_backed(entry: dict, usable: list[dict], all_facts: list[dict],
+                decisions: list[dict]) -> str | None:
+    """Skip reason when every fact behind the keyword is unusable and no usable fact has one of
+    their fields; None when it is backed or nothing says what backs it."""
+    ids = _backing_ids(entry, decisions)
+    if not ids:
+        return None
+    usable_ids = {f["id"] for f in usable}
+    if usable_ids & set(ids):
+        return None
+    by_id = {f["id"]: f for f in all_facts}
+    fields = {by_id[i]["field"] for i in ids if i in by_id}
+    from_ids = {_field_in_id(i) for i in ids if i not in by_id} - {None}
+    if not fields and not from_ids:
+        # Ids unknown to the fact doc and with no readable field: nothing says the fact is a
+        # gap, so the section rule decides (code review 2026-12-02).
+        return None
+    # Field level on purpose (logged in the spec): the skip only decides whether the writer
+    # is asked for the keyword; every sentence is still judged against its own quote.
+    every = sorted(fields | from_ids)
+    if {f["field"] for f in usable} & set(every):
+        return None
+    note = "; field read from the fact id: the keyword map is older than the facts" \
+        if from_ids - fields else ""
+    return f"no fact: its backing fact(s) {', '.join(every)} have no usable fact{note}"
+
+
+def _field_in_id(fact_id: str) -> str | None:
+    """The field of a fact id f_{source}_{field}_{model}_{hash} (pipeline/facts.py), matched
+    against the config field keys; the longest key wins. None when no key fits."""
+    keys = [f["key"] for f in load_fields() if f"_{f['key']}_" in fact_id]
+    return max(keys, key=len) if keys else None
+
+
+def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[dict],
+                 all_facts: list[dict] | None = None, decisions: list[dict] | None = None) -> dict:
     """Which approved keywords go where. A keyword never adds a claim: a must_appear keyword
-    whose section has no usable fact is skipped ("no fact") and reported, never written around."""
+    whose backing facts are all gaps, or whose section has no usable fact, is skipped
+    ("no fact") and reported, never written around."""
     plan = {"head": [], "sections": {}, "faq_questions": [], "skipped": []}
+    all_facts, decisions = list(all_facts or usable), list(decisions or [])
     have = {f["field"] for f in usable}
     with_facts = {s["key"] for s in sections if have & set(s.get("fields") or [])}
     entries = sorted((keyword_map or {}).get("keywords") or [],
@@ -52,6 +106,11 @@ def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[di
     for k in entries:
         kw, target, sec = k.get("keyword", ""), k.get("target"), k.get("section")
         if not kw.strip():
+            continue
+        gap = _gap_backed(k, usable, all_facts, decisions) if k.get("must_appear") else None
+        if gap:
+            plan["skipped"].append({"keyword": kw, "target": target, "section": sec,
+                                    "reason": gap})
             continue
         if target in HEAD_TARGETS or sec == "head":
             plan["head"].append(kw)
@@ -69,6 +128,43 @@ def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[di
                 plan["skipped"].append({"keyword": kw, "target": target, "section": sec,
                                         "reason": f"no fact: section {sec!r} has no usable fact"})
     return plan
+
+
+HEADING_WORD = re.compile(r"[a-zäöüß]+")
+
+
+def heading_word_set(text: str | None) -> set[str]:
+    return set(HEADING_WORD.findall((text or "").lower()))
+
+
+def section_keyword_words(keyword_map: dict | None, key: str, skipped=()) -> set[str]:
+    """Words of this page's map keywords that target this section (heading or section),
+    without keywords skipped for having no fact."""
+    out: set[str] = set()
+    for k in (keyword_map or {}).get("keywords") or []:
+        if k.get("keyword") in set(skipped):
+            continue
+        if k.get("section") == key and k.get("target") in ("heading", "section"):
+            out |= heading_word_set(k.get("keyword"))
+    return out
+
+
+def heading_for(section_cfg: dict, programme_name: str, keyword_map: dict | None,
+                build_cfg: dict, skipped=()) -> tuple[str | None, bool, str]:
+    """(heading shown, template used?, why). The template (with {programme}) is used only when
+    every other word of it is in the base heading, heading_words or this section's map keywords
+    (Stefan: "Yes, option A", 2026-12-02); otherwise the plain deciding question stays."""
+    base, tpl = section_cfg.get("heading"), section_cfg.get("heading_template")
+    if not tpl:
+        return base, False, "no heading_template in config/build.yaml: plain heading"
+    allowed = (heading_word_set(base) | set(build_cfg.get("heading_words") or [])
+               | section_keyword_words(keyword_map, section_cfg["key"], skipped))
+    extra = sorted(heading_word_set(tpl.replace("{programme}", " ")) - allowed)
+    if extra:
+        return base, False, (f"template word(s) {', '.join(extra)} not in the base heading, "
+                             f"heading_words or this section's keywords: plain heading")
+    return tpl.replace("{programme}", programme_name), True, \
+        "template words all backed by the base heading, heading_words or this section's keywords"
 
 
 def writer_input(programme: dict, usable: list[dict], sections: list[dict],

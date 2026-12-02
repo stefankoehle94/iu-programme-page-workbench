@@ -28,7 +28,7 @@ def root(tmp_path, monkeypatch):
     (tmp_path / "data/facts").mkdir(parents=True)
     (tmp_path / "data/facts/testprogramm.json").write_text(json.dumps(fx.fact_doc()), encoding="utf-8")
     (tmp_path / "data/keywords").mkdir(parents=True)
-    (tmp_path / "data/keywords/testprogramm.json").write_text(json.dumps(fx.keyword_map()),
+    (tmp_path / "data/keywords/testprogramm.json").write_text(json.dumps(fx.keyword_map_primary()),
                                                               encoding="utf-8")
     return tmp_path
 

@@ -354,8 +354,8 @@ def faq_keyword_entries() -> list:
 
 
 def keyword_map_faq() -> dict:
-    """keyword_map() plus the two FAQ keywords. All of them are on good_page_faq()."""
-    return keyword_map(keyword_map()["keywords"] + faq_keyword_entries())
+    """keyword_map_primary() plus the two FAQ keywords. All of them are on good_page_faq()."""
+    return keyword_map_primary(faq_keyword_entries())
 
 
 def good_writer_output_faq() -> dict:
@@ -511,3 +511,191 @@ def rationale_inputs_text(ctx: dict) -> str:
     return "\n".join(json.dumps(ctx[k], ensure_ascii=False, sort_keys=True, default=str)
                      for k in ("report", "page", "fact_doc", "keyword_map", "decisions",
                                "build_cfg", "settings"))
+
+
+# ---------- keyword variants + keyword minimum (spec section "Keyword variants + keyword minimum") ----------
+# Helpers only; the checks live in pipeline/build/gates.py (keyword_fit, keyword_placement,
+# keyword_minimum). The code-built H1 of the fixture build is "Testprogramm studieren".
+
+KW_PRIMARY = "Testprogramm studieren"     # on good_page(): title and H1
+KW_VARIANT = "Testprogramm Bachelor"      # first close variant: on the page nowhere
+KW_NEVER_ON_PAGE = "Raumfahrttechnik"
+
+
+def primary_entry(keyword=KW_PRIMARY, **extra) -> dict:
+    return keyword_entry(keyword, "title", section="head", priority="primary", **extra)
+
+
+def variant_entry(keyword=KW_VARIANT, **extra) -> dict:
+    return keyword_entry(keyword, "h1", section="head", priority="primary_variant", **extra)
+
+
+def keyword_map_primary(extra=(), variant=True) -> dict:
+    """keyword_map() plus a primary (target title) and, by default, variant 1 (target h1).
+    All entries are fine on good_page(): the H1 holds the primary, so the variant counts."""
+    entries = keyword_map()["keywords"] + [primary_entry()] + ([variant_entry()] if variant else [])
+    return keyword_map(entries + list(extra))
+
+
+def set_head(html: str, *, title=None, h1=None, meta=None) -> str:
+    """Copy of the rendered html with title / H1 text / meta description replaced."""
+    soup = BeautifulSoup(html, "html.parser")
+    if title is not None:
+        soup.title.string = title
+    if h1 is not None:
+        tag = soup.find("h1")
+        tag.clear()
+        tag.append(h1)
+    if meta is not None:
+        soup.find("meta", attrs={"name": "description"})["content"] = meta
+    return str(soup)
+
+
+def keyword_poor_writer_output() -> dict:
+    """good_writer_output() whose title lacks the primary keyword and 'Zugang'. With
+    keyword_loop_map() that is 4 of 6 must_appear keywords found (66.7 %): placement and
+    minimum both fail."""
+    out = good_writer_output(title="Alle Infos zum Studium")
+    # The meta must not hold "Zugang" either: an old "head" target reads title + H1 + meta.
+    out["meta_description"] = "Alle wichtigen Infos zum Studium. Du siehst, was zu Dir passt."
+    return out
+
+
+def keyword_loop_map() -> dict:
+    """6 must_appear keywords, all reachable by good_writer_output(): Testprogramm (head),
+    primary (title), variant (h1, found through the primary in the H1), 'Zugang' (head),
+    Abitur, fernstudium."""
+    return keyword_map_primary([])     # keyword_map() already holds Testprogramm, Zugang, Abitur, fernstudium
+
+
+def kw_build_cfg(min_fit=75) -> dict:
+    """build_cfg() with keyword_placement and keyword_minimum required, keywords.min_fit set and
+    a guidelines mapping, whether or not config/build.yaml has them yet (like faq_build_cfg)."""
+    cfg = build_cfg()
+    cfg["required_checks"] = list(cfg["required_checks"]) + [
+        c for c in ("keyword_placement", "keyword_minimum") if c not in cfg["required_checks"]]
+    cfg["keywords"] = {**(cfg.get("keywords") or {}), "min_fit": min_fit}
+    if not cfg.get("guidelines"):
+        row = [{"doc": "docs/seo_rules.md", "contains": TITLE_RULE_START}]
+        cfg["guidelines"] = {k: list(row) for k in
+                             ("keyword_fit", "keyword_placement", "keyword_minimum", "keywords")}
+    return cfg
+
+
+TITLE_RULE_START = "Primary keyword in `<title>`"
+
+
+# ---------- outside-world facts in the text (spec section "Outside-world facts in the text") ----------
+# Helpers only. The gate check_external_framing lives in pipeline/build/gates.py.
+# The fact doc has no "authority" key by default; the new cases add it. A fact without an
+# authority key counts as "not external" (nothing to check).
+
+EXT_SRC = "src_web-arbeitsagentur-de_berufenet_beruf_x"
+EXT_URL = "https://web.arbeitsagentur.de/berufenet/beruf/x"
+EXT_FACT_ID = "f_ext_career"
+GOOD_EXTERNAL_SENTENCE = "Typische Arbeitsfelder von Sozialarbeiter*innen sind Beratung und Betreuung."
+
+# What the spec puts in config/build.yaml (the dict that run_gates gets as external_framing=).
+EXTERNAL_FRAMING_CFG = {
+    "fields": ["career_fields", "public_funding"],
+    "require_any": ["typisch"],
+    "forbid": ["IU", "Absolvent", "nach dem Studium", "nach Deinem Studium", "Du wirst", "danach"],
+}
+
+
+def external_cfg(**override) -> dict:
+    """Fresh copy of the spec's external_framing config, with keys replaced."""
+    cfg = copy.deepcopy(EXTERNAL_FRAMING_CFG)
+    cfg.update(override)
+    return cfg
+
+
+def external_fact(fid=EXT_FACT_ID, field="career_fields", authority="external") -> dict:
+    """An outside-world fact from an independent host (tier 2)."""
+    f = _fact(fid, field, "Beratung und Betreuung",
+              "Sozialarbeiter*innen arbeiten in der Beratung und Betreuung.", "approved",
+              source_id=EXT_SRC)
+    f["authority"] = authority
+    return f
+
+
+def facts_with_external(**kw) -> dict:
+    """facts_by_id() plus the external career fact."""
+    facts = facts_by_id()
+    facts[EXT_FACT_ID] = external_fact(**kw)
+    return facts
+
+
+def doc_with_external(**kw) -> dict:
+    doc = fact_doc()
+    doc["facts"].append(external_fact(**kw))
+    return doc
+
+
+def sources_cfg_with_external() -> dict:
+    cfg = copy.deepcopy(SOURCES_CFG)
+    cfg["tiers"][2]["domains"] = list(cfg["tiers"][2]["domains"]) + ["web.arbeitsagentur.de"]
+    return cfg
+
+
+def make_sources_with_external(tmp_path: Path) -> dict:
+    """make_sources() plus the independent source (returns source_id -> url)."""
+    urls = make_sources(tmp_path)
+    urls[EXT_SRC] = EXT_URL
+    return urls
+
+
+def page_with_career_sentence(text=GOOD_EXTERNAL_SENTENCE, fact_ids=(EXT_FACT_ID,), page=None) -> dict:
+    """good_page() (or `page`) where the career sentence s6 says `text` and cites `fact_ids`."""
+    return edit_sentence(page or good_page(), "s6", text=text, fact_ids=list(fact_ids), type="fact")
+
+
+def page_with_faq_answer(text, fact_ids=(EXT_FACT_ID,)) -> dict:
+    """good_page_faq() where the first FAQ answer (s8) says `text` and cites `fact_ids`."""
+    return edit_sentence(good_page_faq(), "s8", text=text, fact_ids=list(fact_ids), type="fact")
+
+
+def writer_output_with_career(text, fact_ids=(EXT_FACT_ID,)) -> dict:
+    """good_writer_output() whose career sentence says `text` and cites `fact_ids`."""
+    out = good_writer_output()
+    career = next(s for s in out["sections"] if s["key"] == "career")
+    career["sentences"] = [_s(text, list(fact_ids))]
+    return out
+
+
+def box_entry(field, model, value, fid=None) -> dict:
+    """One fact-box entry for study_models() tests."""
+    return _box(fid or f"f_{field}_{(model or 'none').replace(' ', '_')}", field, model, value)
+
+
+def facts_with_ects_doc() -> dict:
+    """fact_doc() plus the approved Fernstudium ECTS fact (so the fact box has all five fields)."""
+    doc = fact_doc()
+    doc["facts"].append(_fact("f_ects_fern", "ects", "180 ECTS",
+                              "Das Studium umfasst 180 ECTS-Punkte.", "approved", "Fernstudium"))
+    return doc
+
+
+def model_gap(field, model, reason="no accepted fact for this study model") -> dict:
+    """One row of fact_doc["model_gaps"] (shape from the IU · 2 branch, commit c428538)."""
+    return {"field": field, "model": model, "label": field, "reason": reason}
+
+
+def gate_cfg() -> dict:
+    """run_gates kwargs every full-page test needs since the headings gate (2026-12-02): the
+    build config and the programme name. Without them `headings` is not_run (never a pass)."""
+    return {"build_cfg": build_cfg(), "programme_name": PROGRAMME["name"]}
+
+
+# Gates that are "not run" by design on a page without what they check (external_framing:
+# no sentence cites an outside-world fact). Full-page tests don't count that as a problem.
+NOT_APPLICABLE_OK = {"external_framing"}
+
+
+def counts(g) -> bool:
+    """A gate result (CheckResult or report dict) that counts against a known-good page: a
+    fail, or a not_run of any gate except the ones in NOT_APPLICABLE_OK."""
+    name = g["name"] if isinstance(g, dict) else g.name
+    st = (g.get("status") if isinstance(g, dict) else getattr(g, "status", None)) or (
+        "pass" if (g["passed"] if isinstance(g, dict) else g.passed) else "fail")
+    return st == "fail" or (st == "not_run" and name not in NOT_APPLICABLE_OK)

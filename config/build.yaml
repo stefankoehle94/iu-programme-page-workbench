@@ -14,14 +14,37 @@ h1_with_degree: "{name} ({degree}) studieren"
 # question: true = counts for decision coverage.
 sections:
   - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
-  - {key: content,     heading: "Was lernst Du?",                   question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
-  - {key: admission,   heading: "Kann ich das studieren?",          question: true,  fields: [admission_abitur, admission_ohne_abitur, nc]}
-  - {key: cost,        heading: "Was kostet das Studium?",          question: true,  fields: [price, trial_month, funding]}
-  - {key: time_model,  heading: "Passt das Studium in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
-  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     question: true,  fields: [state_recognition, accreditation, degree, ects]}
-  - {key: career,      heading: "Was kann ich danach machen?",      question: true,  fields: [career_fields, next_degree]}
+  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
+  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, nc]}
+  - {key: cost,        heading: "Was kostet das Studium?",          heading_template: "Welche Kosten hat das Studium {programme}?",    question: true,  fields: [price, trial_month, funding]}
+  - {key: time_model,  heading: "Passt das Studium in mein Leben?", heading_template: "Passt das Studium {programme} in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
+  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, degree, ects]}
+  - {key: career,      heading: "Was kann ich danach machen?",      heading_template: "Was kann ich mit {programme} danach machen?",   question: true,  fields: [career_fields, next_degree]}
   - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # Phase 4b step 4: questions from the keyword map (target faq), answers only from facts
   - {key: next_step,   heading: "Dein nächster Schritt",            question: false, fields: []}
+
+# Headings with the programme name (Stefan: "Yes, option A", 2026-12-02). A question section's
+# heading_template is used only when every word of it (besides {programme}) is in its plain
+# heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
+# question_words: a deciding-question heading must start with one of these (gate "headings").
+heading_words: [welche, hat, in, mit, das, der, die]
+question_words: [was, wie, welche, kann, ist, passt, wann, wo, wer, gibt, hat]
+
+# Outside-world facts (authority external, e.g. BERUFENET careers, bafög.de) are said as such,
+# never as an IU outcome or a promise to IU students (Control 2026-12-02). Gate
+# "external_framing": a sentence citing such a fact needs one require_any word and no forbid
+# phrase (case-insensitive, matched from a word start). Not required: not_run without such a
+# sentence; a failing one still blocks the release.
+external_framing:
+  fields: [career_fields, public_funding]
+  require_any:                       # per field (code review 2026-12-02: a BAföG fact reads
+    career_fields: [typisch]         # naturally with "BAföG" itself, not with "typisch")
+    public_funding: [typisch, BAföG]
+  forbid: [IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach]
+
+# Per-study-model tiles (page.json study_models): the fact-box fields each tile shows.
+study_models:
+  fields: [duration, price, ects]
 
 # The one primary CTA, placed once in next_step. href "#" until Phase 7 adds the thank-you page.
 cta:
@@ -38,12 +61,25 @@ fact_box:
 # no check passes without its input). A required check that is "not run" → exception.
 required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
                   du, one_primary_cta, no_pressure, glossary, top_facts, keyword_fit,
-                  no_keyword_stuffing]
+                  no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings]
 
 # Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
 # section (DRAFT, docs/seo_rules.md). FAQ questions don't count.
+# min_fit: keyword_fit must reach this % of the non-skipped must_appear keywords, or the page
+# goes back to the reviser; after max_rounds it is exception "keywords below minimum" (DRAFT,
+# Control 2026-12-02).
 keywords:
   stuffing_max: 3
+  min_fit: 75
+
+# Guideline rows the reviser gets per failing check, quoted word for word from the rule docs
+# (pipeline/build/guidelines.py). A row that can't be found is sent as "not run: …".
+guidelines:
+  keywords:
+    - {doc: docs/seo_rules.md, contains: "Primary keyword in `<title>`"}
+    - {doc: docs/seo_rules.md, contains: "Long-tail keywords only where they help a visitor decide"}
+  keyword_placement:
+    - {doc: docs/seo_rules.md, contains: "Entity clarity: title and H1 name the programme"}
 
 # Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
 quality_weights:

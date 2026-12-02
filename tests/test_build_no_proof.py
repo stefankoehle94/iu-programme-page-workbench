@@ -37,10 +37,10 @@ def test_known_good_page_passes_no_proof_on_page_and_every_gate():
     page = fx.good_page_with_fact_box()
     html = html_of(page)
     assert check_no_proof_on_page(html).passed
-    results = run_gates(page, html, fx.facts_with_ects(), fx.ALLOWED, URLS, fx.SOURCES_CFG,
+    results = run_gates(page, html, fx.facts_with_ects(), fx.ALLOWED, URLS, fx.SOURCES_CFG, **fx.gate_cfg(),
                         judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY,
-                        keyword_map=fx.keyword_map())
-    assert {g.name: g.issues for g in results if not g.passed} == {}
+                        keyword_map=fx.keyword_map_primary())
+    assert {g.name: g.issues for g in results if fx.counts(g)} == {}
     assert "no_proof_on_page" in {g.name for g in results}
 
 

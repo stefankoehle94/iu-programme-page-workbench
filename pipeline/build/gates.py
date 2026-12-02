@@ -170,66 +170,291 @@ def visible_text(html: str) -> str:
 
 
 WORD = re.compile(r"[a-zäöüß0-9]+")
-HEAD_TARGETS = {"title", "h1", "meta", "head"}
 
 
 def _words(text: str) -> set[str]:
     return set(WORD.findall((text or "").lower()))
 
 
-def _targets(html: str):
-    """Text per keyword target: head (title, H1, meta), each section (heading included, H1
-    excluded), and the FAQ questions."""
+def _targets(html: str) -> dict:
+    """Text per keyword target (spec "Keyword variants + keyword minimum"): title, h1, meta,
+    head (title + H1 + meta, old maps), per section: its text (H1 excluded) and its own
+    headings (h2, h3; a section without one, like the hero, uses its text), the FAQ questions
+    and the primary CTA label."""
     soup = BeautifulSoup(html, "html.parser")
     meta = soup.find("meta", attrs={"name": "description"})
-    head = " ".join([soup.title.get_text(" ") if soup.title else "",
-                     " ".join(h.get_text(" ") for h in soup.find_all("h1")),
-                     meta.get("content", "") if meta else ""])
-    sections = {}
+    t = {"title": soup.title.get_text(" ") if soup.title else "",
+         "h1": " ".join(h.get_text(" ") for h in soup.find_all("h1")),
+         "meta": meta.get("content", "") if meta else "",
+         "sections": {}, "headings": {}}
+    t["head"] = " ".join([t["title"], t["h1"], t["meta"]])
     for sec in soup.find_all("section", attrs={"data-section": True}):
         part = BeautifulSoup(str(sec), "html.parser")
         for h in part.find_all("h1"):
             h.decompose()
-        sections[sec["data-section"]] = part.get_text(" ")
+        text = part.get_text(" ")
+        heads = " ".join(h.get_text(" ") for h in part.find_all(["h2", "h3"]))
+        t["sections"][sec["data-section"]] = text
+        t["headings"][sec["data-section"]] = heads if heads.strip() else text
     faq = soup.find("section", attrs={"data-section": "faq"})
-    questions = " ".join(h.get_text(" ") for h in faq.find_all("h3")) if faq else ""
-    return head, sections, questions
+    t["faq"] = " ".join(h.get_text(" ") for h in faq.find_all("h3")) if faq else ""
+    t["cta"] = " ".join(a.get_text(" ") for a in soup.find_all(attrs={"data-cta": "primary"}))
+    return t
+
+
+SECTION_TARGETS = {"section", "heading", "cta"}
+TARGETS = {"title", "h1", "meta", "head", "faq"} | SECTION_TARGETS
+
+
+def _keyword_text(entry: dict, t: dict) -> tuple[str, str] | None:
+    """(where, text) a keyword-map entry is checked against; None when it names no usable
+    target. Old maps use a section key as the target ("admission"): read as that section."""
+    target, sec = entry.get("target"), entry.get("section")
+    if target in ("title", "h1", "meta"):
+        return target, t[target]
+    if target == "head" or (sec == "head" and target not in ("faq", "cta")):
+        return "head", t["head"]
+    if target == "faq":
+        return "faq questions", t["faq"]
+    if target == "cta":
+        sec = sec or "next_step"
+        if sec not in t["sections"]:
+            return None
+        text = t["sections"][sec] + (" " + t["cta"] if sec == "next_step" else "")
+        return f"cta ({sec})", text
+    if target in ("section", "heading"):
+        if not sec or sec not in t["sections"]:
+            return None
+        return (f"heading of {sec}", t["headings"][sec]) if target == "heading" \
+            else (sec, t["sections"][sec])
+    where = target or sec                   # old maps: the target is a section key
+    if where and where in t["sections"] and (not sec or sec == where):
+        return where, t["sections"][where]
+    return None
+
+
+def _primary_and_variant(keyword_map: dict | None) -> tuple[dict | None, dict | None]:
+    """The primary keyword and variant 1 (the first primary_variant with target h1)."""
+    entries = (keyword_map or {}).get("keywords") or []
+    primary = next((k for k in entries if k.get("priority") == "primary"
+                    and (k.get("keyword") or "").strip()), None)
+    variant = next((k for k in entries if k.get("priority") == "primary_variant"
+                    and k.get("target") == "h1" and (k.get("keyword") or "").strip()), None)
+    return primary, variant
+
+
+def _fit(html: str, keyword_map: dict, skipped) -> tuple[list, list, list]:
+    """(wanted entries, missing messages, missing entries as {keyword, target, section})."""
+    wanted = [k for k in keyword_map.get("keywords") or []
+              if k.get("must_appear") and k.get("keyword") not in set(skipped)]
+    t = _targets(html)
+    primary, variant = _primary_and_variant(keyword_map)
+    missing, entries = [], []
+    for k in wanted:
+        kw = (k.get("keyword") or "").strip()
+        place = _keyword_text(k, t) if kw else None
+        if not kw:
+            missing.append(f"blank keyword in the map (target {k.get('target')!r}): "
+                           f"counts as missing")
+        elif place is None:
+            missing.append(f"keyword '{kw}' has no target in the map: counts as missing")
+        else:
+            where, text = place
+            ok = _words(kw) <= _words(text)
+            if not ok and where == "h1" and primary is not None and variant is not None \
+                    and (k is variant or k is primary):         # either-or H1 slot, both ways
+                other = primary if k is variant else variant
+                ok = _words(other["keyword"]) <= _words(t["h1"])
+            if ok:
+                continue
+            missing.append(f"keyword '{kw}' missing at {where}")
+            entries.append({"keyword": kw, "target": k.get("target"),
+                            "section": k.get("section")})
+            continue
+    return wanted, missing, entries
+
+
+def missing_keywords(html: str, keyword_map: dict | None, skipped=()) -> list[dict]:
+    """The must_appear keywords not at their target, as {keyword, target, section}."""
+    return _fit(html, keyword_map, skipped)[2] if keyword_map else []
 
 
 def check_keyword_fit(page: dict, html: str, keyword_map: dict | None,
                       skipped=()) -> CheckResult:
-    """Share of must_appear keywords present at their target. Present = every word of the
-    keyword appears there (case-insensitive, any order), so the wording can stay natural.
-    Skipped keywords (no usable fact for them) don't count. A missing one → status fail."""
+    """Share of must_appear keywords present at their exact target. Present = every word of
+    the keyword appears there (case-insensitive, any order), so the wording can stay natural.
+    H1 slot: variant 1 also counts when the H1 holds the primary (docs/seo_rules.md: the H1
+    holds the primary or its first variant). Skipped keywords (no usable fact) don't count.
+    A missing one → status fail."""
     if keyword_map is None:
         return not_run("keyword_fit", "score", "no keyword map for this page")
-    wanted = [k for k in keyword_map.get("keywords") or []
-              if k.get("must_appear") and k.get("keyword") not in set(skipped)]
+    wanted, missing, _ = _fit(html, keyword_map, skipped)
     if not wanted:
         return not_run("keyword_fit", "score", "the keyword map has no must_appear keyword")
-    head, sections, questions = _targets(html)
-    missing = []
-    for k in wanted:
-        kw, target, sec = (k.get("keyword") or "").strip(), k.get("target"), k.get("section")
-        if not kw:
-            missing.append(f"blank keyword in the map (target {target!r}): counts as missing")
-            continue
-        if target in HEAD_TARGETS or sec == "head":
-            where, text = "head", head
-        elif target == "faq":
-            where, text = "faq questions", questions
-        elif sec or target:
-            where = sec or target
-            text = sections.get(where, "")
-        else:
-            missing.append(f"keyword '{kw}' has no target in the map: counts as missing")
-            continue
-        if not _words(kw) <= _words(text):
-            missing.append(f"keyword '{kw}' missing at {where}")
     score = round(100 * (len(wanted) - len(missing)) / len(wanted), 1)
     return CheckResult("keyword_fit", "score", not missing, score, missing,
                        input={"must_appear": len(wanted), "skipped": len(set(skipped))},
                        checked=f"{len(wanted)} must_appear keywords at their targets")
+
+
+def check_page_design(html: str) -> CheckResult:
+    """IU page rules owned by Design system (pipeline/images/reuse.py page_design_problems):
+    logo only with the case-study banner; a header button is an outline button to the primary
+    CTA's target. Required (page builder, 2026-12-02): it protects the one-primary-CTA rule."""
+    if not (html or "").strip():
+        return not_run("page_design", "gate", "no rendered page")
+    soup = BeautifulSoup(html, "html.parser")
+    if not (soup.find("header") or soup.find(attrs={"data-cta": True}) or soup.find("img")):
+        return not_run("page_design", "gate", "the page has no header, CTA or logo to check")
+    from pipeline.images.reuse import page_design_problems
+    problems = page_design_problems(html)
+    return CheckResult("page_design", "gate", not problems, None, problems,
+                       input="rendered page html",
+                       checked="logo with case-study banner; header buttons vs the primary CTA")
+
+
+def _phrase_at_word_start(phrase: str, text: str) -> bool:
+    """Case-insensitive; the phrase starts at a word start and may run on ("Absolvent" hits
+    "Absolventen", "typisch" hits "Typische"; "IU" doesn't hit "Studium")."""
+    return re.search(r"(?<!\w)" + re.escape(phrase), text, re.I) is not None
+
+
+def check_external_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckResult:
+    """An outside-world fact (authority external, field in cfg fields; e.g. BERUFENET careers,
+    bafög.de) is said as such ("Typische Arbeitsfelder …"), never as an IU outcome or promise.
+    Control 2026-12-02. not_run when no sentence cites such a fact."""
+    if not cfg:
+        return not_run("external_framing", "gate", "no external_framing config")
+    fields = set(cfg.get("fields") or [])
+    hits, issues = 0, []
+    for sec in page.get("sections") or []:
+        for snt in sec.get("sentences") or []:
+            ext = [facts_by_id.get(i) or {} for i in snt.get("fact_ids") or []]
+            if snt.get("type") != "fact" or not any(
+                    f.get("authority") == "external" and f.get("field") in fields for f in ext):
+                continue
+            hits += 1
+            text = snt.get("text") or ""
+            need = cfg.get("require_any") or []
+            if isinstance(need, dict):        # per field: the words for this sentence's fields
+                need = sorted({w for f in ext if f.get("field") in need for w in need[f["field"]]})
+            if not any(_phrase_at_word_start(w, text) for w in need):
+                issues.append(f"{snt['id']}: outside-world fact not said as one (needs one of "
+                              f"{', '.join(need)}): '{text}'")
+            bad = [w for w in cfg.get("forbid") or [] if _phrase_at_word_start(w, text)]
+            if bad:
+                issues.append(f"{snt['id']}: outside-world fact stated as an IU outcome "
+                              f"({', '.join(bad)}): '{text}'")
+    if not hits:
+        return not_run("external_framing", "gate",
+                       "no sentence cites an outside-world fact of a listed field")
+    return CheckResult("external_framing", "gate", not issues, None, issues,
+                       input={"sentences": hits, "fields": sorted(fields)},
+                       checked=f"{hits} sentences citing outside-world facts")
+
+
+def check_headings(page: dict, html: str, keyword_map: dict | None, build_cfg: dict | None,
+                   programme_name: str | None) -> CheckResult:
+    """Each deciding-question heading on the rendered page is still a question (ends with "?",
+    starts with a question_words word) and holds only words of its base heading, heading_words,
+    the programme name or this section's map keywords (Stefan: "Yes, option A")."""
+    from pipeline.build.inputs import heading_word_set, section_keyword_words
+    if not build_cfg:
+        return not_run("headings", "gate", "no build config given")
+    if not programme_name:
+        return not_run("headings", "gate", "no programme name given")
+    questions = [s for s in build_cfg.get("sections") or [] if s.get("question")]
+    if not questions:
+        return not_run("headings", "gate", "the config has no question section")
+    soup = BeautifulSoup(html or "", "html.parser")
+    qwords = set(build_cfg.get("question_words") or [])
+    issues, checked = [], 0
+    for sec in questions:
+        node = soup.find("section", attrs={"data-section": sec["key"]})
+        h2 = node.find("h2") if node else None
+        if node is None:
+            continue
+        if h2 is None:
+            checked += 1
+            issues.append(f"{sec['key']}: the section has no heading (h2)")
+            continue
+        checked += 1
+        text = " ".join(h2.get_text(" ").split())
+        first = next(iter(re.findall(r"[a-zäöüß]+", text.lower())), "")
+        if not text.endswith("?"):
+            issues.append(f"{sec['key']}: heading '{text}' is not a question (no '?')")
+        if first not in qwords:
+            issues.append(f"{sec['key']}: heading '{text}' does not start with a question word")
+        allowed = (heading_word_set(sec.get("heading_base", sec.get("heading")))
+                   | set(build_cfg.get("heading_words") or []) | qwords
+                   | heading_word_set(programme_name)
+                   | section_keyword_words(keyword_map, sec["key"]))
+        extra = sorted(heading_word_set(text) - allowed)
+        if extra:
+            issues.append(f"{sec['key']}: heading word(s) {', '.join(extra)} come from no map "
+                          f"keyword of this section, the base heading or heading_words")
+    if not checked:
+        return not_run("headings", "gate", "the page has no question section heading")
+    return CheckResult("headings", "gate", not issues, None, issues,
+                       input={"question_sections": checked},
+                       checked=f"{checked} question headings")
+
+
+H1_NOTE = "; the H1 is built from the h1 template in config/build.yaml, not by the writer"
+
+
+def check_keyword_placement(page: dict, html: str, keyword_map: dict | None) -> CheckResult:
+    """Hard gate (docs/seo_rules.md): the primary keyword is in <title>; the H1 holds the
+    primary OR variant 1, never both. not_run without a map or without a primary."""
+    if keyword_map is None:
+        return not_run("keyword_placement", "gate", "no keyword map for this page")
+    primary, variant = _primary_and_variant(keyword_map)
+    if primary is None:
+        return not_run("keyword_placement", "gate", "the keyword map has no primary keyword")
+    t = _targets(html)
+    p, issues = primary["keyword"].strip(), []
+    if not _words(p) <= _words(t["title"]):
+        issues.append(f"primary keyword '{p}' is not in the <title>")
+    in_h1 = _words(p) <= _words(t["h1"])
+    if variant is None:
+        if not in_h1:
+            issues.append(f"H1 lacks the primary keyword '{p}' (no variant 1 in the map)"
+                          + H1_NOTE)
+    else:
+        v = variant["keyword"].strip()
+        v_in_h1 = _words(v) <= _words(t["h1"])
+        pw, vw = _words(p), _words(v)
+        if pw <= vw or vw <= pw:
+            # One keyword's words hold the other's ("X" / "X Studium"):
+            # words can't tell "both" from "the longer one", so the longer one counts alone.
+            in_h1 = v_in_h1 = in_h1 or v_in_h1
+            if in_h1:
+                v_in_h1 = False
+        if not in_h1 and not v_in_h1:
+            issues.append(f"H1 holds neither the primary '{p}' nor variant 1 '{v}'" + H1_NOTE)
+        elif in_h1 and v_in_h1:
+            issues.append(f"H1 holds both the primary '{p}' and variant 1 '{v}' (never both)"
+                          + H1_NOTE)
+    return CheckResult("keyword_placement", "gate", not issues, None, issues,
+                       input={"primary": p, "variant_1": variant["keyword"] if variant else None},
+                       checked=f"title and H1 for primary '{p}'"
+                               + (f" / variant 1 '{variant['keyword']}'" if variant else ""))
+
+
+KEYWORD_MIN_FIT = 75   # default; config/build.yaml keywords.min_fit (DRAFT, Control 2026-12-02)
+
+
+def check_keyword_minimum(fit: CheckResult, min_fit: float | None = None) -> CheckResult:
+    """Release minimum: keyword_fit ≥ min_fit % of the non-skipped must_appear keywords."""
+    min_fit = KEYWORD_MIN_FIT if min_fit is None else min_fit
+    if status(fit) == "not_run" or fit.score is None:
+        return not_run("keyword_minimum", "gate",
+                       f"keyword_fit did not run ({'; '.join(fit.issues) or 'no score'})")
+    ok = fit.score >= min_fit
+    issues = [] if ok else [f"keywords below minimum ({fit.score:g} % < {min_fit:g} %)"]
+    return CheckResult("keyword_minimum", "gate", ok, fit.score, issues,
+                       input={"keyword_fit": fit.score, "min_fit": min_fit},
+                       checked=f"keyword_fit {fit.score:g} % ≥ {min_fit:g} %" if ok else "")
 
 
 STUFFING_MAX = 3      # default; config/build.yaml keywords.stuffing_max (DRAFT, docs/seo_rules.md)
@@ -249,7 +474,7 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
     soup = BeautifulSoup(html, "html.parser")
     for h3 in soup.select('section[data-section="faq"] h3'):
         h3.decompose()
-    _, sections, _ = _targets(str(soup))
+    sections = _targets(str(soup))["sections"]
     issues = []
     for key, text in sections.items():
         low = " ".join(text.lower().split())
@@ -264,7 +489,11 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
 def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
               sources_cfg: dict, judge: dict | None = None, rules: dict | None = None,
               glossary: dict | None = None, keyword_map: dict | None = None,
-              stuffing_max: int | None = None) -> list[CheckResult]:
+              stuffing_max: int | None = None, skipped=(),
+              min_fit: float | None = None, fit: CheckResult | None = None,
+              build_cfg: dict | None = None, programme_name: str | None = None,
+              external_framing: dict | None = None) -> list[CheckResult]:
+    """All gates. `fit`: this round's keyword_fit, when the caller already has it."""
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
     text = visible_text(html)
@@ -280,4 +509,11 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             needs_text("no_pressure", check_pressure(html, rules)),
             needs_text("glossary", check_glossary(html, glossary)) if glossary.get("forbidden")
             else not_run("glossary", "gate", "the glossary has no forbidden terms"),
-            check_no_keyword_stuffing(page, html, keyword_map, stuffing_max)]
+            check_no_keyword_stuffing(page, html, keyword_map, stuffing_max),
+            check_keyword_placement(page, html, keyword_map),
+            check_page_design(html),
+            check_headings(page, html, keyword_map, build_cfg, programme_name),
+            check_external_framing(page, facts_by_id, external_framing
+                                   or (build_cfg or {}).get("external_framing")),
+            check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
+                                  min_fit)]
