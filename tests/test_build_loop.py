@@ -95,8 +95,8 @@ def with_sentence(out, sentence_text, **changes):
     return out
 
 
-PRICE = "Das Fernstudium kostet 359 € im Monat."
-INVENTED = "Das Studium kostet 299 € im Monat."
+PRICE = "Regulär kostet das Fernstudium 359 € im Monat."
+INVENTED = "Regulär kostet das Studium 299 € im Monat."
 BAD_NUMBER = with_sentence(fx.good_writer_output(), PRICE, text=INVENTED)
 
 
@@ -495,9 +495,11 @@ def test_coverage_of_an_empty_section_is_no_whatever_the_judge_says(tmp_path):
     for sec in out["sections"]:
         if sec["key"] == "career":
             sec["sentences"] = []
-    full = run(FakeRunner(), tmp_path=tmp_path)["report"]["rounds"][0]["score"]["quality"]
-    empty = run(FakeRunner(writer_outputs=[out]), tmp_path=tmp_path)["report"]["rounds"][0]["score"]["quality"]
-    assert full - empty == pytest.approx(30.0 / 5, abs=0.5)
+    # compare the coverage part: dropping a sentence also changes the prose readability
+    # (scored on our sentences since 2026-12-02), so the quality total moves for two reasons
+    full = run(FakeRunner(), tmp_path=tmp_path)["report"]["rounds"][0]["score"]["parts"]["coverage"]
+    empty = run(FakeRunner(writer_outputs=[out]), tmp_path=tmp_path)["report"]["rounds"][0]["score"]["parts"]["coverage"]
+    assert full - empty == pytest.approx(1 / 5, abs=0.01)
 
 
 def test_h1_carries_the_degree_from_a_usable_degree_fact(tmp_path):

@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 5 (2026-12-02: outside-world facts). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 6 (2026-12-02: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -12,6 +12,7 @@ field, study model, quote, authority and source URL), and the section headings.
   - `partly`: the core matches, but the sentence adds a detail, name, condition, hedge ("unter bestimmten Voraussetzungen") or tone the quote doesn't carry, or states a fact for the whole programme that the quote limits to one study model.
   - `unsupported`: the cited facts don't back it, or contradict it.
   - A cited fact with `authority: "external"` (careers, BAföG: a typical fact about the outside world) stated as an IU outcome or a promise to IU students ("Du wirst … arbeiten", "Absolvent*innen der IU …") is `partly`, with the reason "outside-world fact stated as an IU outcome".
+  - A price item carries its `label` and `evidence` (IU · 2's price gate: `price_kind`, the `markup` it came from). A regular price whose evidence says `price_kind: "regular"` and whose label names the regular price ("Regulärer Preis …") is `supported`. A price shown without the regular label, or labelled regular without that evidence, is `partly`. A price sentence that doesn't say the amount is the regular one ("regulär") is `partly`.
 - `framing` sentence:
   - `framing_ok`: it adds no information (transition, question, invitation).
   - `framing_has_claim`: it states something a reader could check or rely on (a number, admission, cost, recognition, duration, career, a quality claim like "beliebt" or "praxisnah"). This is a failure, even if the claim is true.

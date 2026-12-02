@@ -65,7 +65,7 @@ def test_report_has_the_full_trail_for_every_claim(tmp_path):
     trace = result["report"]["trace"]
     by_id = {t["id"]: t for t in trace}
     s = by_id["s4"]                                # the 359 € sentence
-    assert s["text"] == "Das Fernstudium kostet 359 € im Monat."
+    assert s["text"] == "Regulär kostet das Fernstudium 359 € im Monat."
     f = s["facts"][0]
     assert f["fact_id"] == "f_price_fern" and f["quote"] == fx.facts_by_id()["f_price_fern"]["quote"]
     assert f["source_url"] == fx.SOURCE_META[fx.GOOD_SRC]["url"]

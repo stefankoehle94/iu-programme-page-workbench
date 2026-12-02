@@ -353,6 +353,57 @@ def check_external_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> C
                        checked=f"{hits} sentences citing outside-world facts")
 
 
+def check_price_label(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckResult:
+    """Stefan: "Regular price, labelled". Every code-built price (fact box, tables,
+    study_models) comes from a fact IU · 2 marked as the regular price and carries the regular
+    label; every sentence citing a price fact says "regulär". not_run without a price."""
+    if not cfg:
+        return not_run("price_label", "gate", "no price_label config")
+    fields, label = set(cfg.get("fields") or []), cfg.get("regular")
+
+    from pipeline.build.inputs import is_regular_price
+
+    def regular(fid):
+        return is_regular_price(facts_by_id.get(fid))
+    issues, n = [], 0
+    values = [("fact box", e) for e in page.get("fact_box") or []]
+    values += [("table", r) for sec in page.get("sections") or [] for r in sec.get("table") or []]
+    for where, e in values:
+        if e.get("field") not in fields:
+            continue
+        n += 1
+        if e.get("label") != label:
+            issues.append(f"{where} price {e.get('fact_id')} ({e.get('value')}) without the "
+                          f"label '{label}'")
+        if not regular(e.get("fact_id")):
+            issues.append(f"{where} price {e.get('fact_id')} ({e.get('value')}) is not marked "
+                          f"as the regular price (a promo amount can't be shown as the price)")
+    for m in page.get("study_models") or []:
+        if m.get("price") is not None:
+            n += 1
+            if m.get("price_label") != label:
+                issues.append(f"study model {m.get('model')}: price without the label '{label}'")
+            if not regular((m.get("fact_ids") or {}).get("price")):
+                issues.append(f"study model {m.get('model')}: price is not marked as the regular "
+                              f"price")
+    for snt in _sentences(page):
+        cites = [i for i in snt.get("fact_ids") or []
+                 if (facts_by_id.get(i) or {}).get("field") in fields]
+        if snt.get("type") == "fact" and cites:
+            n += 1
+            if not _phrase_at_word_start("regulär", snt.get("text") or ""):
+                issues.append(f"{snt['id']}: price sentence without 'regulär': "
+                              f"'{snt.get('text')}'")
+            for fid in cites:
+                if not regular(fid):
+                    issues.append(f"{snt['id']}: cites price {fid}, which is not marked as the "
+                                  f"regular price (a promo amount can't be said as the price)")
+    if not n:
+        return not_run("price_label", "gate", "the page shows and cites no price")
+    return CheckResult("price_label", "gate", not issues, None, issues, input={"prices": n},
+                       checked=f"{n} price values and price sentences")
+
+
 def check_headings(page: dict, html: str, keyword_map: dict | None, build_cfg: dict | None,
                    programme_name: str | None) -> CheckResult:
     """Each deciding-question heading on the rendered page is still a question (ends with "?",
@@ -492,7 +543,8 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
               stuffing_max: int | None = None, skipped=(),
               min_fit: float | None = None, fit: CheckResult | None = None,
               build_cfg: dict | None = None, programme_name: str | None = None,
-              external_framing: dict | None = None) -> list[CheckResult]:
+              external_framing: dict | None = None,
+              price_label: dict | None = None) -> list[CheckResult]:
     """All gates. `fit`: this round's keyword_fit, when the caller already has it."""
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
@@ -515,5 +567,7 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_headings(page, html, keyword_map, build_cfg, programme_name),
             check_external_framing(page, facts_by_id, external_framing
                                    or (build_cfg or {}).get("external_framing")),
+            check_price_label(page, facts_by_id,
+                              price_label or (build_cfg or {}).get("price_label")),
             check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
                                   min_fit)]

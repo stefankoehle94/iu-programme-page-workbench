@@ -3,4 +3,4 @@
 from tests.planted_errors.build import fixtures as fx
 
 GATE = "numbers_in_facts"
-PAGE = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
+PAGE = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")

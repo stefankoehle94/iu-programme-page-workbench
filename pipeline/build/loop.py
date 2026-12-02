@@ -10,13 +10,14 @@ from __future__ import annotations
 
 import copy
 import re
+from html import escape as html_escape
 from dataclasses import asdict
 
 from pipeline.build import agents
 from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, run_gates, status,
                                   visible_text)
 from pipeline.build.guidelines import rules_for
-from pipeline.build.inputs import (field_labels, heading_for, keyword_plan, model_fields, page_gaps, usable_facts,
+from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
@@ -47,9 +48,9 @@ def score(judge: dict, page: dict, html: str, rules: dict, glossary: dict, cfg: 
                 if questions else 0.0)
     if not questions and "coverage" not in not_run_parts:
         not_run_parts.append("coverage")
-    read = check_readability(html, rules)
+    read = check_readability(prose_html(page), rules)       # our own sentences only
     readability = (read.score or 0.0) / 100
-    if status(read) == "not_run" or not visible_text(html):   # a CTA label alone is no text
+    if status(read) == "not_run" or not any(s["sentences"] for s in page["sections"]):
         not_run_parts.append("readability")
     if glossary.get("forbidden"):
         gloss = 1.0 if check_glossary(html, glossary).passed else 0.0
@@ -71,15 +72,35 @@ def score(judge: dict, page: dict, html: str, rules: dict, glossary: dict, cfg: 
                       "readability": round(readability, 3), "glossary": gloss}}
 
 
-def _tables(section: dict, usable: list[dict], labels: dict) -> list[dict]:
+def _price_rule(build_cfg: dict, fact: dict) -> tuple[bool, str | None]:
+    """(show?, label override) for a code-built value (Stefan: "Regular price, labelled").
+    A price field without regular-price evidence is never shown: it can't be told apart from
+    a promo amount."""
+    pl = build_cfg.get("price_label") or {}
+    if fact["field"] not in (pl.get("fields") or []):
+        return True, None
+    return (True, pl.get("regular")) if is_regular_price(fact) else (False, None)
+
+
+def prose_html(page: dict) -> str:
+    """Our own text only: one <p> per section with sentences (FAQ answers included), in page
+    order. What readability is scored on (page builder's decision, 2026-12-02)."""
+    return "".join("<p>" + html_escape(" ".join(s["text"] for s in sec["sentences"])) + "</p>"
+                   for sec in page["sections"] if sec.get("sentences"))
+
+
+def _tables(section: dict, usable: list[dict], labels: dict,
+            build_cfg: dict | None = None) -> list[dict]:
     """Per-study-model rows for this section's model-scoped fields, straight from facts."""
     rows, seen = [], set()
     for f in sorted(usable, key=lambda f: f["id"]):
         if f["field"] in (section.get("fields") or []) and f["field"] in labels and f.get("model"):
-            if (f["model"], f["field"]) in seen:
+            show, label = _price_rule(build_cfg or {}, f)
+            if not show or (f["model"], f["field"]) in seen:
                 continue
             seen.add((f["model"], f["field"]))
-            rows.append({"model": f["model"], "field": f["field"], "label": labels[f["field"]],
+            rows.append({"model": f["model"], "field": f["field"],
+                         "label": label or labels[f["field"]],
                          "value": f["value"], "fact_id": f["id"]})
     return rows
 
@@ -90,9 +111,10 @@ def fact_box(usable: list[dict], build_cfg: dict, labels: dict) -> list[dict]:
     fields = (build_cfg.get("fact_box") or {}).get("fields") or []
     seen, out = set(), []
     for f in sorted(usable, key=lambda f: f["id"]):
-        if f["field"] in fields and (f["field"], f.get("model")) not in seen:
+        show, label = _price_rule(build_cfg, f)
+        if show and f["field"] in fields and (f["field"], f.get("model")) not in seen:
             seen.add((f["field"], f.get("model")))
-            out.append({"field": f["field"], "label": labels.get(f["field"], f["field"]),
+            out.append({"field": f["field"], "label": label or labels.get(f["field"], f["field"]),
                         "model": f.get("model"), "value": f["value"], "fact_id": f["id"]})
     return sorted(out, key=lambda e: (fields.index(e["field"]), e["model"] is not None,
                                       e["model"] or ""))
@@ -111,7 +133,7 @@ def study_models(fact_box: list[dict], model_gaps: list[dict] | None = None,
 
     def entry_for(m):
         return out.setdefault(m, {"model": m, "family": m, **{f: None for f in fields},
-                                  "fact_ids": {}, "gaps": []})
+                                  "fact_ids": {}, "gaps": [], "price_label": None})
     for e in fact_box or []:
         m = e.get("model")
         if not m or e.get("field") not in fields:
@@ -120,6 +142,8 @@ def study_models(fact_box: list[dict], model_gaps: list[dict] | None = None,
         if entry[e["field"]] is None:
             entry[e["field"]] = e["value"]
             entry["fact_ids"][e["field"]] = e["fact_id"]
+            if e["field"] == "price":
+                entry["price_label"] = e.get("label")
     for g in model_gaps or []:            # a model with only gaps still gets its tile
         if g.get("model") and g.get("field") in fields:
             entry_for(g["model"])
@@ -132,9 +156,14 @@ def study_models(fact_box: list[dict], model_gaps: list[dict] | None = None,
     return [out[m] for m in names]
 
 
-def eyebrow(fact_box: list[dict]) -> dict | None:
-    """Hero eyebrow: the judged study_models values in fact-box order; None when none is left."""
-    entries = [e for e in fact_box or [] if e.get("field") == "study_models"]
+def eyebrow(fact_box: list[dict], facts_by_id: dict | None = None,
+            marker: str | None = None) -> dict | None:
+    """Hero eyebrow: the judged study_models values in fact-box order; None when none is left.
+    With a marker (config eyebrow.proposed_by, IU · 2's "rule:model_page"), only facts that
+    marker proposed count: one per model page, never a combined list."""
+    entries = [e for e in fact_box or [] if e.get("field") == "study_models"
+               and (marker is None
+                    or ((facts_by_id or {}).get(e["fact_id"]) or {}).get("proposed_by") == marker)]
     if not entries:
         return None
     return {"text": " / ".join(e["value"] for e in entries),
@@ -189,7 +218,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             entry["table"] = []
         else:
             entry["sentences"] = numbered((by_key.get(sec["key"]) or {}).get("sentences") or [])
-            entry["table"] = _tables(sec, usable, labels)
+            entry["table"] = _tables(sec, usable, labels, build_cfg)
         sections.append(entry)
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
     short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
@@ -246,7 +275,11 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                    for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
                "text": f"{e.get('label', e['field'])} ({e.get('model') or 'alle Studienmodelle'}): "
-                       f"{e['value']}"}
+                       f"{e['value']}",
+               # a price: the label shown and IU · 2's evidence that the amount is the regular one
+               **({"label": e.get("label"),
+                   "evidence": (facts_by_id.get(e["fact_id"]) or {}).get("evidence")}
+                  if e.get("field") == "price" else {})}
               for vid, where, e in _copied_values(page)]
     return {"sections": [{"key": sec["key"], "heading": sec["heading"]} for sec in page["sections"]],
             "question_sections": list(question_sections or []),
@@ -375,8 +408,15 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     allowed = set(build_cfg["allowed_statuses"])
     usable = usable_facts(fact_doc, allowed)
     gaps = page_gaps(usable, build_cfg["sections"])
+    pl = build_cfg.get("price_label") or {}
     report = {"programme": programme["slug"], "models": dict(models), "gaps": gaps,
-              "usable_facts": len(usable), "rounds": []}
+              "usable_facts": len(usable), "rounds": [],
+              "price_unlabelled": [{"fact_id": f["id"], "value": f["value"],
+                                    "reason": "no evidence that this is the regular price: "
+                                              "left off the page"}
+                                   for f in sorted(usable, key=lambda f: f["id"])
+                                   if f["field"] in (pl.get("fields") or [])
+                                   and not is_regular_price(f)]}
     top = settings.get("top_facts")
     top_gaps = sorted(set(top or []) - {f["field"] for f in usable})   # independent of sections
     if not top:
@@ -420,7 +460,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     skipped = {k["keyword"] for k in (plan or {}).get("skipped", [])}
     report["keywords_skipped"] = list((plan or {}).get("skipped", []))
     report["faq_dropped"] = []
-    given = writer_input(programme, usable, build_cfg["sections"], keyword_plan=plan)
+    # The writer and reviser never see a price fact that isn't the regular price (review
+    # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
+    writable = [f for f in usable if _price_rule(build_cfg, f)[0]]
+    given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan)
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}
@@ -475,7 +518,8 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         page["study_models"] = study_models(
             page.get("fact_box"), fact_doc.get("model_gaps"),
             tuple((build_cfg.get("study_models") or {}).get("fields") or MODEL_FIELDS))
-        brow = eyebrow(page.get("fact_box"))
+        brow = eyebrow(page.get("fact_box"), facts_by_id,
+                       (build_cfg.get("eyebrow") or {}).get("proposed_by"))
         if brow:
             page["eyebrow"] = brow
         html = render(page, facts_by_id, source_urls, source_info, build_cfg)
@@ -494,7 +538,16 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         decision_not_run[:] = round_not_run
         warnings = [] if any(s["sentences"] for s in page["sections"] if s["key"] == "hero") \
             else ["hero has no sentences: the page opens with the H1 only"]
+        prose = prose_html(page)
+        prose_read = check_readability(prose, rules) if prose else None
+        copied_text = " ".join(str(v["value"]) for _, _, v in _copied_values(page))
+        readability_block = {
+            "prose_score": prose_read.score if prose_read else None,
+            "page_score": check_readability(html, rules).score,   # IU source wording included
+            "prose_words": len(visible_text(prose).split()) if prose else 0,
+            "copied_words": len(copied_text.split())}
         report["rounds"].append({"round": n, "agent": "writer" if n == 1 else "reviser",
+                                 "readability": readability_block,
                                  "dropped_values": dropped, "faq_dropped": faq_dropped,
                                  "warnings": warnings,
                                  "gates": [_entry(g, page, verdict, glossary, keyword_map,
@@ -527,7 +580,8 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                 "rules": rules_for(["keywords", *kw_failed], build_cfg)}
         read_score = round(100 * sc["parts"]["readability"], 1)
         if read_target is not None:
-            hard = sorted((p for p in paragraph_readability(html, rules) if p["score"] is not None),
+            hard = sorted((p for p in paragraph_readability(prose_html(page), rules)
+                           if p["score"] is not None),
                           key=lambda p: p["score"])[:3]
             prev_failures["readability"] = {"score": read_score, "target": read_target,
                                             "below_target": read_score < read_target,

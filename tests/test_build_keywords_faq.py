@@ -322,7 +322,7 @@ def test_assemble_builds_the_faq_section_before_next_step():
     faq = faq_of(page)
     assert faq["heading"] == fx.FAQ_HEADING
     assert [s["text"] for s in faq["sentences"]] == ["Du kannst mit Abitur oder Fachabitur starten.",
-                                                     "Das Fernstudium kostet 359 € im Monat."]
+                                                     "Regulär kostet das Fernstudium 359 € im Monat."]
 
 
 def test_assemble_gives_faq_sentences_page_order_ids_and_lists_them_per_question():

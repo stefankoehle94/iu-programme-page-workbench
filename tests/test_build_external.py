@@ -269,7 +269,9 @@ def prompt(name):
 @pytest.mark.parametrize("name", ["writer.md", "judge.md"])
 def test_prompt_is_version_5_and_states_the_outside_world_rule(name):
     text = prompt(name)
-    assert re.search(r"^Version: 5\b", text, re.M), text.splitlines()[2]
+    # version 5 brought the rule; later versions (6: regular price) must keep it
+    m = re.search(r"^Version: (\d+)\b", text, re.M)
+    assert m and int(m.group(1)) >= 5, text.splitlines()[2]
     low = text.lower()
     assert "authority" in low and "external" in low
     assert "typisch" in low or "typical" in low
@@ -357,7 +359,7 @@ def by_model(models):
     return {m["model"]: m for m in models}
 
 
-ENTRY_KEYS = {"model", "family", "duration", "price", "ects", "fact_ids", "gaps"}
+ENTRY_KEYS = {"model", "family", "duration", "price", "ects", "fact_ids", "gaps", "price_label"}
 
 
 def test_empty_box_gives_nothing():
@@ -480,6 +482,8 @@ def eyebrow_doc():
                  "approved", "Fernstudium"),
         fx._fact("f_sm_dual", "study_models", "Duales Studium", "Du kannst dual studieren.",
                  "approved", "Duales Studium")]
+    for f in doc["facts"][-2:]:
+        f["proposed_by"] = "rule:model_page"        # IU · 2's model-page rule (config eyebrow)
     return doc
 
 
@@ -607,3 +611,23 @@ def test_study_model_fields_come_from_the_argument():
     box = [fx.box_entry("price", "Fernstudium", "1 €"), fx.box_entry("ects", "Fernstudium", "180")]
     res = study_models(box, None, ("price",))
     assert "ects" not in res[0] and res[0]["price"] == "1 €"
+
+
+# ---------- eyebrow from model-page facts only (Control 2026-12-02, IU · 2 marker) ----------
+
+def test_eyebrow_uses_only_facts_with_the_configured_marker():
+    from pipeline.build.loop import eyebrow
+    box = [fx.box_entry("study_models", None, "Duales Studium, Duales myStudium"),
+           fx.box_entry("study_models", "Duales Studium", "Duales Studium"),
+           fx.box_entry("study_models", "Fernstudium", "Fernstudium")]
+    facts = {e["fact_id"]: {"id": e["fact_id"], "field": "study_models",
+                            "proposed_by": "rule:model_page" if e["model"] else None} for e in box}
+    got = eyebrow(box, facts, "rule:model_page")
+    assert got["text"] == "Duales Studium / Fernstudium"
+    assert got["fact_ids"] == [box[1]["fact_id"], box[2]["fact_id"]]
+    assert eyebrow(box[:1], facts, "rule:model_page") is None          # no marked fact left
+    assert eyebrow(box, facts, None)["text"].count("/") == 2           # no marker: all entries
+
+
+def test_config_names_the_eyebrow_marker():
+    assert fx.real_build_cfg()["eyebrow"]["proposed_by"] == "rule:model_page"
