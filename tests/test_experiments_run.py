@@ -226,3 +226,12 @@ def test_crash_before_the_end_leaves_no_result_so_the_test_can_run(tmp_path, sim
     with pytest.raises(RuntimeError):
         run(tmp_path, sim_cfg, tracking_cfg)
     assert not (tmp_path / "w" / "experiments" / "exp-cta-1" / "result.json").exists()
+
+
+def test_run_stores_the_tested_page_and_variant_hashes(tmp_path, sim_cfg, tracking_cfg):
+    base = tmp_path / "w"
+    result = run_experiment(fx.spec(), fx.rule(), exp_dir=base / "experiments",
+                            events_path=base / "events.jsonl", decisions_dir=base / "decisions",
+                            sim_cfg=sim_cfg, tracking_cfg=tracking_cfg, sections=SECTIONS,
+                            page_hash="p" * 64, variant_hashes={"default": "v" * 64})
+    assert result["page_hash"] == "p" * 64 and result["variant_hashes"] == {"default": "v" * 64}

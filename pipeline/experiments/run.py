@@ -50,6 +50,7 @@ def run_id_for(spec: dict) -> str:
 
 def run_experiment(spec: dict, rule: dict, *, exp_dir: Path, events_path: Path,
                    decisions_dir: Path, sim_cfg: dict, tracking_cfg: dict, sections: dict,
+                   page_hash: str | None = None, variant_hashes: dict | None = None,
                    at: str | None = None) -> dict:
     problems = validate_spec(spec, rule)
     if problems:
@@ -76,7 +77,8 @@ def run_experiment(spec: dict, rule: dict, *, exp_dir: Path, events_path: Path,
     challenger = spec["arms"]["challenger"]
     by_intent = intent_stats(events, run_id, challenger)
     result = {"experiment": spec["id"], "run_id": run_id, "simulated": True,
-              "stats": stats, "intent_stats": by_intent, "decision": decision}
+              "stats": stats, "intent_stats": by_intent, "decision": decision,
+              "page_hash": page_hash, "variant_hashes": dict(variant_hashes or {})}
     report = render_report(plan, stats, decision, by_intent, None, True)
     check = check_report(report, True)
     if not check.passed:  # never write a simulated report that does not say so

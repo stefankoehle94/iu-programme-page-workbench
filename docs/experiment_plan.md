@@ -28,6 +28,17 @@
    user as a `ready_to_publish` exception. A proposal that fails a gate is logged and dropped.
    Click data never chooses wording, so the loop cannot learn pressure tactics.
 
+## Auto-promote winners (the user, 2026-12-02)
+A clear winner goes live by itself, with no Publish click; the user can overrule afterwards. Normal new versions still wait for Publish. Switch: `auto_promote` in `config/experiments.yaml`.
+- **Only a clear winner:** decision `winner` under the frozen rule. `hold` and `not_run` never promote and write nothing.
+- **Real visitors only (option A, the user):** a winner from simulated visitors is logged `would_promote` ("SIMULATED …") and waits for the user as `ready_to_publish`. In the case study nothing goes live, because there are no real visitors yet.
+- **Checked again on the current page and facts**, otherwise it waits for the user (`hold` with the failed checks): frozen plan unchanged (hash), default page is the one that was tested (hash), page `auto_released`, no blocking open exception, stored section order still fits, and all 6 proposal gates pass.
+- **What goes live:** a flow variant gets status `live` (with `previous_status`, `promoted_by`) in `variants/<slug>.yaml`; no server reads that file yet. If our default page wins (Test 1) it already is the live page: logged as `keep`, nothing changes.
+- **Overrule:** `python -m pipeline.experiments overrule <decision-id> --slug <slug> --reason "…"` restores the previous status and logs `restore` (who = user, overrules the promote decision). That test never promotes that variant again.
+- Also checked: the result must say explicitly whether its visitors were simulated (missing = "not run"), and the tested variant's section order is fingerprinted at test time (`variant_unchanged`). A variant set live by hand is not touched. After an overrule the variant waits for the user again.
+- Known limit: today every test runs on simulated visitors, so the "goes live" path is exercised by tests only. When real tracking arrives, the explicit `simulated: false` is the guard.
+- New decision verbs: `keep`, `would_promote`, `promote`, `restore`.
+
 ## Winner rule (DRAFT values, approved by Stefan with the Phase 8 plan, 2026-12-02)
 | value | | why |
 |---|---|---|
@@ -64,6 +75,8 @@ Each intent variant vs the default **within its own traffic** (e.g. only `ohne-a
 ## Commands
 - `python -m pipeline.experiments list`: configured tests and whether they ran.
 - `python -m pipeline.experiments run <id>`: freeze, run once, decide, report, propose a flow.
+- `python -m pipeline.experiments promote <id>`: auto-promote the test's winner if every check passes (also runs after `run`).
+- `python -m pipeline.experiments overrule <decision-id> --slug <slug> --reason "…"`: the user takes a promotion back.
 - `python -m pipeline.experiments propose <id>`: propose a flow again from a finished test (e.g. after the default page was rebuilt). Never asks the user twice for the same proposal.
 - A proposal is **blocked** (logged, nothing new for the user) when the default page itself fails the gates or has an open exception (e.g. a top-fact gap; Control 2026-12-02: such a page is a valid test baseline, but no flow built on it moves towards release); it is **rejected** when the reordered page fails; it **waits for the user** only when every gate passes.
 

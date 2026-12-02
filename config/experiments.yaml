@@ -13,6 +13,13 @@ winner_rule:
   power: 0.80
   guardrail_tolerance: 0.02   # a guardrail may get worse by at most 2 points (absolute)
 
+# Auto-promote (the user, 2026-12-02): a clear winner goes live by itself, logged, after every
+# check passes again on the current page and facts; the user can overrule afterwards
+# (`python -m pipeline.experiments overrule <decision-id> --reason ...`). Option A: only
+# results from REAL visitors go live; a simulated winner is logged "would_promote" and waits
+# for the user. false = every winner waits for the user.
+auto_promote: true
+
 experiments:
   - id: t1-soziale-arbeit-default-vs-control
     slug: soziale-arbeit
