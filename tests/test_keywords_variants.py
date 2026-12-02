@@ -166,7 +166,8 @@ def test_good_two_variants_file_order_and_targets(tmp_path, sources, facts_path)
     assert variants(d) == [STUDIEN, STUDIUM]          # no volume: score tie -> keyword order
     v1, v2 = by_kw(d)[STUDIEN], by_kw(d)[STUDIUM]
     assert (v1["target"], v1["section"], v1["must_appear"]) == ("h1", "head", True)
-    assert (v2["target"], v2["section"], v2["must_appear"]) == ("heading", "hero", True)
+    # hero has no heading in config/build.yaml, so the second variant goes into its text
+    assert (v2["target"], v2["section"], v2["must_appear"]) == ("section", "hero", True)
     assert [k["keyword"] for k in ks].count(STUDIUM) == 1      # not also secondary/long_tail
     assert valid(tmp_path, d) == []
 
@@ -187,7 +188,7 @@ def test_good_higher_volume_variant_comes_first_as_h1(tmp_path, sources, facts_p
     d = run(tmp_path, sources, facts_path, templates=tmpl(TWO),
             provider=volumes({STUDIUM: 900, STUDIEN: 100}))
     assert variants(d) == [STUDIUM, STUDIEN]
-    assert by_kw(d)[STUDIUM]["target"] == "h1" and by_kw(d)[STUDIEN]["target"] == "heading"
+    assert by_kw(d)[STUDIUM]["target"] == "h1" and by_kw(d)[STUDIEN]["target"] == "section"
     assert valid(tmp_path, d) == []
 
 

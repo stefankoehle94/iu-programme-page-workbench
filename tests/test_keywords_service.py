@@ -693,3 +693,17 @@ def test_keyword_config_names_no_programme():
     from tests.test_programme_agnostic import find_programme_mentions, programme_terms
     files = [ROOT / "config" / "keyword_templates.yaml", ROOT / "config" / "keyword_volume.yaml"]
     assert find_programme_mentions(files, programme_terms()) == []
+
+
+def test_planted_heading_target_in_section_without_heading_becomes_section(tmp_path):
+    # PLANTED: hero has no heading in config/build.yaml; a "heading" keyword there can't be placed.
+    cands = build_candidates(PROG, TEMPLATES, tmp_path / "none")
+    fern = next(c for c in cands if c["keyword"] == "x-kurs fernstudium")
+    assert fern["section"] == "hero" and fern["target"] == "section"
+
+
+def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sources, facts_path):
+    from pipeline.keywords.candidates import section_headings
+    heads = section_headings()
+    d = run(tmp_path, sources, facts_path)
+    assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")

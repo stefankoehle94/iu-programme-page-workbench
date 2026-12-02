@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T03:12:44Z",
+  "decided_at": "2026-12-02T11:45:29Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -98,12 +98,12 @@
       "search_intent": "commercial",
       "volume": 8100,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "hero",
       "priority": "secondary",
       "source": "template:{name} duales studium",
       "must_appear": true,
-      "decision_id": "d_702b3353fe76",
+      "decision_id": "d_68eb6d9b97cb",
       "fact_ids": [
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9"
       ]

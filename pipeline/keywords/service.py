@@ -11,7 +11,7 @@ from pathlib import Path
 
 from pipeline.decisions import (EXCEPTION_KINDS, append_decision, latest, load_decisions,
                                 open_exceptions)
-from pipeline.keywords.candidates import build_candidates
+from pipeline.keywords.candidates import build_candidates, placeable_target, section_headings
 from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, missing_fields,
                                     pick_keywords, pick_score)
 from pipeline.keywords.volume import _valid_volume, apply_volumes
@@ -239,8 +239,9 @@ def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules):
     names = {c["keyword"] for c, _, _ in chosen}
     picked = [p for p in picked if p["keyword"] not in names]
     for i, (c, ids, why) in enumerate(chosen):
+        sec = templates["topics"][c["topic"]]["section"]
         place = ({"target": "h1", "section": "head"} if i == 0 else
-                 {"target": "heading", "section": templates["topics"][c["topic"]]["section"]})
+                 {"target": placeable_target("heading", sec, section_headings()), "section": sec})
         fields = list(dict.fromkeys(field_of[x] for x in ids))
         picked.append({**c, **place, "fact_ids": ids, "priority": "primary_variant",
                        "must_appear": True, "variant_of": primary["keyword"],
