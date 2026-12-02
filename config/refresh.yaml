@@ -1,0 +1,28 @@
+# Freshness loop (Stefan 2026-12-02: "Pages daily, volumes monthly"). Run: make refresh.
+# Pages: every source is re-fetched when its last check is older than pages_max_age_hours.
+# Only programmes whose sources changed (or whose time-limited facts expired) are rebuilt.
+
+# Off by default (Stefan 2026-12-02): a finished page should not change every 24 h on
+# its own. Switch on for all programmes here, or per programme below (override wins).
+# The Workbench reads and writes these same keys.
+auto_refresh: false
+programmes: {}          # e.g. {<slug>: {auto_refresh: true}}
+
+# A manual one-off check always works: python -m pipeline.refresh --programme <slug>.
+# A released page is never replaced silently: a rebuild with a different result is kept
+# under data/pages/<slug>/versions/<time>/ and waits for the user (ready_to_publish).
+
+pages_max_age_hours: 24
+
+# Keyword search volumes: older than this = stale. Refreshing costs money (DataForSEO),
+# so it runs only with approved: true and a spend cap; otherwise the loop logs an
+# exception "volumes older than 30 days" and spends nothing.
+volumes_max_age_days: 30
+volume_refresh:
+  approved: false
+  approve_usd: null      # the user's cap PER PROGRAMME for one refresh run, e.g. 0.10
+                         # (5 programmes due = up to 5 x this amount in one run)
+volume_retry_days: 7     # after a paid attempt, wait this long before trying again
+
+state_file: data/refresh/last_checked.json
+runs_dir: data/runs
