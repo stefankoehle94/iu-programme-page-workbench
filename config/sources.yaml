@@ -57,6 +57,8 @@ independent_pages:
     programme: null                                              # IUBH/IU institutional reaccreditation 2021
   - url: https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html
     programme: null                                              # Hochschulzugang über berufliche Bildung
+  - url: https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html
+    programme: null                                              # BAföG: which education is funded (general rules)
 # Pages only a person can save (open the url in a browser, "Save as… > Web page, HTML only",
 # store it under `file`). Until the file exists, its fields are gaps "waiting for hand-saved source".
 # Accreditation stays a gap for now (the user, 2026-12-02: "Leave it as a gap"). To fill it

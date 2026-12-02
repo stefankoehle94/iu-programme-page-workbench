@@ -1072,10 +1072,10 @@
       "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
     },
     {
-      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_ebf6de",
+      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_853cba",
       "field": "admission_legal_basis",
-      "value": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
-      "quote": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "value": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "quote": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
       "source_id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
       "model": null,
       "risk": "low",
@@ -1083,18 +1083,18 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:11:37Z",
-      "hash": "sha256:06b40bf256a6f47f2c674faf6f67ed99dd1c2ce5e9d0da3affa8f2e8478dc880",
+      "fetched_at": "2026-12-02T02:18:36Z",
+      "hash": "sha256:0cedcc5a50f529c0b9539fad63d3d18c3e9478221383aba725c0708ee88e9eba",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
-      "decision": "trim",
-      "decision_reason": "The value says more than the quote: Inhaber, eines, landesrechtlich, geregelten, Abschlusses, Fachschule, Techniker, Absolventen, einer, Fortbildungsprüfung, Berufsbildungsgesetz, Handwerksordnung, Meister, Fachwirte. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_40aa32",
+      "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_f88998",
       "field": "admission_legal_basis",
-      "value": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
-      "quote": "werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "value": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+      "quote": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
       "source_id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
       "model": null,
       "risk": "low",
@@ -1102,18 +1102,18 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T02:11:37Z",
-      "hash": "sha256:06b40bf256a6f47f2c674faf6f67ed99dd1c2ce5e9d0da3affa8f2e8478dc880",
+      "fetched_at": "2026-12-02T02:18:36Z",
+      "hash": "sha256:0cedcc5a50f529c0b9539fad63d3d18c3e9478221383aba725c0708ee88e9eba",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
-      "decision": "trim",
-      "decision_reason": "The value says more than the quote: Personen, dualem, Berufsabschluss, BBiG, Landesrecht, geregelten, Ausbildung, mindestens, zwei, Jahren. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
       "field": "career_fields",
       "value": "Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe",
-      "quote": "leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe",
+      "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
       "model": null,
       "risk": "low",
@@ -1121,17 +1121,17 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T02:11:33Z",
-      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
+      "fetched_at": "2026-12-02T02:18:33Z",
+      "hash": "sha256:5f48c30fef8afa1b469e1ce47d0e8f0c7c6397066e617340f07a4bd649a55ae8",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_b6790e",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_687fa8",
       "field": "career_fields",
-      "value": "An Kindertagesstätten, Horten und Schulen übernehmen sie pädagogische Aufgaben",
+      "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
       "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
       "model": null,
@@ -1140,27 +1140,27 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T02:11:33Z",
-      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
+      "fetched_at": "2026-12-02T02:18:33Z",
+      "hash": "sha256:5f48c30fef8afa1b469e1ce47d0e8f0c7c6397066e617340f07a4bd649a55ae8",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_bce27c",
-      "field": "career_fields",
-      "value": "In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln Hilfen",
-      "quote": "In der Sachbearbeitung und Planung ermitteln sie den Bedarf an materieller, persönlicher und finanzieller Unterstützung und vermitteln die entsprechenden Hilfen.",
-      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_58775",
+      "id": "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784",
+      "field": "public_funding",
+      "value": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+      "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
+      "source_id": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html",
       "model": null,
-      "risk": "low",
+      "risk": "high",
       "tier": 2,
       "authority": "external",
       "page_kind": "independent",
-      "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T02:11:33Z",
-      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
+      "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+      "fetched_at": "2026-12-02T02:18:37Z",
+      "hash": "sha256:4d4bd31aab4253f2eae05a548d4d5aeb3dfaef31c50e297219464b30038578ed",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1227,14 +1227,6 @@
   ],
   "gaps": [
     {
-      "field": "public_funding",
-      "label": "Staatliche Förderung",
-      "question": "cost",
-      "authority": "external",
-      "risk": "high",
-      "reason": "no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it"
-    },
-    {
       "field": "state_recognition",
       "label": "Staatliche Anerkennung",
       "question": "recognition",
@@ -1248,7 +1240,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
+      "reason": "independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
     },
     {
       "field": "next_degree",
@@ -2536,50 +2528,6 @@
         "claim: the fact names the study model 'Fernstudium', but the quote does not",
         "scope: 'study_models' is a programme fact; IU-wide pages may not back it"
       ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "IUBH Internationale Hochschule, Erfurt: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)",
-        "quote": "wird vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "Hochschule der Wirtschaft für Management, Mannheim: vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert (institutionelle Reakkreditierung, Entscheidung Januar 2021)",
-        "quote": "wird vom Wissenschaftsrat unter Auflagen für fünf Jahre reakkreditiert.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
-        "institution: the value does not name the university; the claim may be about another institution"
-      ]
-    },
-    {
-      "raw": {
-        "field": "accreditation",
-        "value": "Provadis Hochschule, Frankfurt am Main: unter Auflagen zunächst fünf Jahre reakkreditiert; bei fristgerechter Erfüllung der Auflagen verlängert sich der Zeitraum auf zehn Jahre (Entscheidung Januar 2021)",
-        "quote": "Bei fristgerechter Erfüllung der Auflagen verlängert sich der Reakkreditierungszeitraum auf zehn Jahre.",
-        "model": null,
-        "source_id": "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
-      },
-      "problems": [
-        "number(s) in value not in quote: 2021",
-        "time: time-limited statement without a start year in the quote ('auf zehn Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
-        "institution: the value does not name the university; the claim may be about another institution"
-      ]
     }
   ],
   "independent_checked": {
@@ -2597,6 +2545,9 @@
     ],
     "accreditation": [
       "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
+    ],
+    "public_funding": [
+      "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
     ]
   },
   "waiting_for_hand_saved": {},
@@ -2605,12 +2556,59 @@
       "akkreditierungsrat.de",
       "antrag.akkreditierungsrat.de"
     ],
-    "public_funding": [
-      "www.xn--bafg-7qa.de"
-    ],
     "state_recognition": [
       "www.hochschulkompass.de"
     ]
   },
+  "model_gaps": [
+    {
+      "field": "price",
+      "model": "Duales Studium",
+      "label": "Preis je Studien- und Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "price",
+      "model": "Duales myStudium",
+      "label": "Preis je Studien- und Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Fernstudium Vollzeit",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Fernstudium Teilzeit I",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Fernstudium Teilzeit II",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Duales myStudium",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "semester_abroad",
+      "model": "Duales Studium",
+      "label": "Auslandssemester",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "semester_abroad",
+      "model": "Duales myStudium",
+      "label": "Auslandssemester",
+      "reason": "no accepted fact for this study model"
+    }
+  ],
   "failed_sources": []
 }

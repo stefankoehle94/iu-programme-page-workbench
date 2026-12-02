@@ -365,6 +365,15 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                 subject, "exception", f"Top fact missing: {fld['label']}. The page can't "
                 "answer its deciding question without it." + ask, exc_ev, "top_fact_gap")
     doc["gaps"] = gaps
+    # gaps per study model (high-risk, model-scoped fields): logged, never an exception
+    from pipeline.facts import model_gaps, offered_models
+    doc["model_gaps"] = model_gaps(facts, fields, offered_models(facts))
+    for g in doc["model_gaps"]:
+        subject = f"field:{g['field']}:{g['model']}"
+        decisions[subject] = _dec(subject, "gap", f"No accepted fact for {g['label']} in the "
+                                  f"study model {g['model']}; the page shows it as a gap for "
+                                  "that model, never a guess.",
+                                  {"field": g["field"], "model": g["model"], "why": g["reason"]})
     # only conflicts that are still open (settled-by-rank ones are decisions, not conflicts)
     doc["conflicts"] = [{**c, "fact_ids": [i for i in c["fact_ids"] if i in unresolved]}
                         for c in held_groups

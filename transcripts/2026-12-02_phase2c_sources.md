@@ -21,5 +21,11 @@ Give outside-world facts real proof: browser fetch for script-built official pag
 - bafög.de is listed for public_funding but no page is configured.
 - Gaps are per field, not per study model (auditor: semester_abroad / practice / price for some models have no gap row).
 
+## Follow-ups done (same day)
+- Accreditation stays a gap (the user's choice); changed gap reasons are logged once.
+- Gaps per study model for high-risk, model-scoped fields (price, duration, ects, practice, semester_abroad): logged as decisions, no exceptions. Soziale Arbeit: 8 model gaps (price for both dual models, practice for the Fernstudium time models and Duales myStudium, semester abroad for both dual models).
+- bafög.de "Was wird gefördert?" fetched for public_funding: 1 general fact. The independent prompt (v3) skips rules for schools and vocational training (the "duales System" rule would mislead on a dual-study page) and asks for complete sentences with their subject.
+- `pytest`: 2086 passed.
+
 ## Time spent
 About 3 hours.

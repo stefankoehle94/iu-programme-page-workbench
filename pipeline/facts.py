@@ -627,6 +627,45 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict) ->
     return out
 
 
+_OK = ("auto_accepted", "approved")
+
+
+def offered_models(facts: list[dict]) -> list[str]:
+    """The study models the programme offers: named in accepted study_models values, plus the
+    model of every accepted fact."""
+    out: set[str] = set()
+    for f in facts:
+        if f.get("status") not in _OK:
+            continue
+        if f.get("field") == "study_models":
+            out |= _models_named(f.get("value", ""))
+        if f.get("model"):
+            out.add(f["model"])
+    order = {m: i for i, m in enumerate(MODEL_NAMES)}          # config order reads best
+    return sorted(out, key=lambda m: (order.get(m, len(order)), m))
+
+
+def model_gaps(facts: list[dict], fields: list[dict], offered: list[str]) -> list[dict]:
+    """Gaps per study model for high-risk, model-scoped fields: a model the programme offers
+    without an accepted fact for it (or for its family, or for all models). A family
+    ("Fernstudium") is not checked itself when its sub-models ("Fernstudium Vollzeit") are
+    offered."""
+    order = {m: i for i, m in enumerate(MODEL_NAMES)}
+    offered = sorted(set(offered), key=lambda m: (order.get(m, len(order)), m))
+    leaves = [m for m in offered if not any(o != m and o.startswith(m + " ") for o in offered)]
+    out = []
+    for fld in fields:
+        if fld.get("scope") != "model" or fld.get("risk") != "high":
+            continue
+        models = [f.get("model") for f in facts
+                  if f.get("field") == fld["key"] and f.get("status") in _OK]
+        for leaf in leaves:
+            if not any(m is None or m == leaf or leaf.startswith(m + " ") for m in models):
+                out.append({"field": fld["key"], "model": leaf, "label": fld["label"],
+                            "reason": "no accepted fact for this study model"})
+    return out
+
+
 def independent_unfetched(programme: str, sources_dir: Path, sources_cfg: dict) -> dict:
     """{field: [hosts]} listed for the field in independent_fields with no snapshot at all for
     this programme: the gap is "not checked yet", never "nothing found"."""
@@ -690,7 +729,8 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
             "variants": variants,
             "gaps": gaps(facts, fields, rejected, checked, waiting, unfetched),
             "rejected": rejected, "independent_checked": checked,
-            "waiting_for_hand_saved": waiting, "independent_unfetched": unfetched}
+            "waiting_for_hand_saved": waiting, "independent_unfetched": unfetched,
+            "model_gaps": model_gaps(facts, fields, offered_models(facts))}
 
 
 def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> list[str]:
@@ -794,6 +834,9 @@ def render_report(doc: dict, open_exceptions: list[dict] | None = None) -> str:
                      f"{(f.get('fetched_at') or '')[:10]}, {KIND_TEXT.get(f.get('page_kind'), '?')}")
     lines += ["", "## Gaps (stay off the page)", ""]
     lines += [f"- **{g['field']}** ({g.get('authority')}): {g['reason']}" for g in doc.get("gaps", [])]
+    lines += ["", "## Gaps per study model", ""]
+    lines += [f"- **{g['field']}** ({g['model']}): {g['reason']}"
+              for g in doc.get("model_gaps", [])] or ["- none"]
     lines += ["", "## Open exceptions (wait for the user)", ""]
     lines += [f"- {e.get('exception_kind')}: {e['subject']} — {e['reason']}"
               for e in open_exceptions or []] or ["- none"]
