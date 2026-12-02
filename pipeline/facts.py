@@ -813,6 +813,8 @@ def gaps(programme_facts: list[dict], fields: list[dict], rejected: list[dict] |
 def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list[dict]:
     """The fields an extractor should look for on this page: an independent page only the
     external fields its host is listed for; every other page all fields."""
+    if meta.get("role") == "brief":          # brief sentences become facts by rule, no LLM
+        return []
     if page_kind(meta) != "independent":
         return fields
     listed = (sources_cfg.get("independent_fields") or {}).get(
