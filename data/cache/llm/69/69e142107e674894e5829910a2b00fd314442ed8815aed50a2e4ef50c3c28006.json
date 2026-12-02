@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+    "value": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht."
+   },
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.",
+    "value": "Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen."
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

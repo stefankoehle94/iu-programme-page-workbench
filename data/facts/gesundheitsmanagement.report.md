@@ -1,6 +1,6 @@
 # Fact report: gesundheitsmanagement
 
-46 accepted facts · 5 gaps · 0 unresolved conflicts · 92 rejected proposals
+51 accepted facts · 4 gaps · 0 unresolved conflicts · 92 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -72,6 +72,16 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
 - **nc**: ohne NC  
   „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+- **next_degree**: Gesundheitsförderung, -pädagogik  
+  „Gesundheitsförderung, -pädagogik (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Gesundheitsmanagement, -ökonomie  
+  „Gesundheitsmanagement, -ökonomie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Gesundheitswissenschaft, Public Health  
+  „Gesundheitswissenschaft, Public Health (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Pflegemanagement  
+  „Pflegemanagement (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **next_degree**: Sozialmanagement  
+  „Sozialmanagement (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
 - **practice** (Duales Studium): 20 h/Woche bei Praxispartner  
   „Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
 - **practice** (Fernstudium): Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.  
@@ -103,7 +113,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **contents** (iu): proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 

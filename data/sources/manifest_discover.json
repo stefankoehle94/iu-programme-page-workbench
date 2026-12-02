@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-02T12:00:20Z",
+  "run_at": "2026-12-02T12:39:00Z",
   "programmes": {},
   "iu_wide": [],
   "independent": [
@@ -8,5 +8,9 @@
       "id": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
     }
   ],
-  "failures": []
+  "failures": [],
+  "reused": [],
+  "changed": [
+    "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html"
+  ]
 }

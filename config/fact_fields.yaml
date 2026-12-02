@@ -35,7 +35,7 @@ rules:
                     learning_method]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
-  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
+  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, next_degree, study_models,
                        contents, specialisations, modules_per_semester, learning_method,
                        admission_legal_basis, public_funding]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
@@ -100,8 +100,8 @@ fields:
   - {key: degree,                question: recognition, authority: iu,       risk: high, scope: programme, label: "Abschluss", hint: "Abschluss (Titel, z. B. B.A.)"}
   - {key: ects,                  question: recognition, authority: iu,       risk: high, scope: model,     label: "ECTS-Punkte"}
   # 5 Where does it lead?
-  - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder"}
-  - {key: next_degree,           question: career,      authority: external, risk: low,  scope: programme, label: "Weiterführender Abschluss"}
+  - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder", about: subject}
+  - {key: next_degree,           question: career,      authority: external, risk: low,  scope: programme, label: "Weiterführender Abschluss", about: subject}
   # What will I learn? (Stefan, 2026-12-02)
   - {key: contents,              question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte"}
   - {key: specialisations,       question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte"}

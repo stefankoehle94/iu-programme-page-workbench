@@ -63,6 +63,9 @@ EXTERNAL_WORDS = _phrase_pattern(_RULES.get("external_claim_words") or [])
 _INST = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get("institution_names") or []
 INSTITUTION = re.compile("|".join(rf"(?<![\w-]){re.escape(n)}(?![\w-])" for n in _INST)) \
     if _INST else None
+# also "IU-Bachelor", "IU-Absolventen" (a hyphen after the name still names it)
+_INSTITUTION_WORD = re.compile("|".join(rf"(?<![\w-]){re.escape(n)}(?!\w)" for n in _INST)) \
+    if _INST else None
 LEGAL_WORDS = {k: _phrase_pattern(v)                    # admission split (2026-12-02)
                for k, v in (_RULES.get("legal_rule_words_by_field") or {}).items()}
 _MODELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))["study_models"]
@@ -365,6 +368,77 @@ def time_limit_problems(value: str, quote: str, today: str | None = None) -> lis
     return out
 
 
+_START_DATE = re.compile(r"\b(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\b")
+_START_MONTH = re.compile(r"\b(?:(\d{1,2})\.\s*)?(" + "|".join(_MONTHS) + r")\s+(\d{4})\b",
+                          re.IGNORECASE)
+
+
+def valid_until(field_key: str, value: str, quote: str) -> str | None:
+    """The LAST day a fact holds (ISO date), from a time limit in its value or quote; None when
+    there is none (never guessed). Contract with the refresh loop (IU · 7): a fact is stale when
+    valid_until < today. Earliest limit wins."""
+    import calendar
+    from datetime import date
+    text, ends = f"{value or ''} {quote or ''}", []
+
+    def add(y, m, d):
+        try:
+            ends.append(date(y, m, d))
+        except ValueError:
+            pass                                     # an invalid date is never a limit
+    m = _FOR_YEARS.search(text)
+    years = [int(y) for y in _YEAR.findall(quote or "")]
+    if m and years:                                  # same rule as the time gate
+        n = int(m.group(1)) if m.group(1).isdigit() else _NUM_WORDS[m.group(1).lower()]
+        add(max(years) + n - 1, 12, 31)
+    for d in _UNTIL_DATE.finditer(text):
+        add(int(d.group(3)) + (2000 if len(d.group(3)) == 2 else 0), int(d.group(2)),
+            int(d.group(1)))
+    for d in _UNTIL_MONTH.finditer(text):
+        y, mth = int(d.group(3)), _MONTHS[d.group(2).lower()]
+        add(y, mth, int(d.group(1)) if d.group(1) else calendar.monthrange(y, mth)[1])
+    covered = {x.start() for x in _UNTIL_DATE.finditer(text)} | \
+        {x.start() for x in _UNTIL_MONTH.finditer(text)}
+    for y in _UNTIL_YEAR.finditer(text):
+        if y.start() not in covered:
+            add(int(y.group(1)), 12, 31)
+    if field_key == "study_start":    # a list of starts holds until its LAST start has begun
+        limits, ends[:] = ends[:], []
+        for d in _START_DATE.finditer(value or ""):
+            add(int(d.group(3)), int(d.group(2)), int(d.group(1)))
+        for d in _START_MONTH.finditer(value or ""):
+            add(int(d.group(3)), _MONTHS[d.group(2).lower()], int(d.group(1) or 1))
+        ends[:] = limits + ([max(ends)] if ends else [])
+    return min(ends).isoformat() if ends else None
+
+
+def apply_valid_until(fact: dict, today: str | None = None) -> list[str]:
+    """Set (or drop) fact["valid_until"] from the fact's current value and quote; a fact that
+    is already over is a problem (fail closed). Used by validate_fact, the merge re-check and
+    after auto_decide trims a value, so the date always matches what the fact says."""
+    from datetime import date
+    until = valid_until(fact.get("field", ""), fact.get("value", ""), fact.get("quote", ""))
+    if until and until < (today or date.today().isoformat()):
+        return [f"time: expired, valid until {until}"]
+    if until:
+        fact["valid_until"] = until
+    else:
+        fact.pop("valid_until", None)
+    return []
+
+
+def subject_problems(field: dict, value: str) -> list[str]:
+    """A fact about the study SUBJECT (career fields, next degrees; BERUFENET) is general
+    information, never a promise about IU: its value must not name the institution
+    (the user, 2026-12-02)."""
+    if (field or {}).get("about") != "subject" or _INSTITUTION_WORD is None:
+        return []
+    if _INSTITUTION_WORD.search(value or ""):
+        return [f"subject: {field['key']} is general information about the subject and must "
+                "not name the university (it would read as a promise about IU)"]
+    return []
+
+
 def institution_problems(field: dict, quote: str, value: str | None = None) -> list[str]:
     """A fact about the institution (accreditation, recognition) must name it in the quote
     and, when given, in the value (a quote naming several universities is not enough)."""
@@ -391,6 +465,7 @@ def value_problems(field: dict, value: str, quote: str, model, source_id: str,
     if field:
         out += external_claim_problems(field, value)
         out += institution_problems(field, quote, value)
+        out += subject_problems(field, value)
     out += model_claim_problems(value, model, quote, page_model)
     if not (field and field.get("key") in YES_NO_FIELDS):   # yes/no: own negation check
         out += lead_in_problems(value, quote)
@@ -555,6 +630,9 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             fact["evidence"] = evidence
     if raw.get("proposed_by"):
         fact["proposed_by"] = raw["proposed_by"]
+    expired = apply_valid_until(fact, today)
+    if expired:                                            # fail closed: already over
+        return None, expired
     return fact, []
 
 
@@ -739,7 +817,42 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
         return fields
     listed = (sources_cfg.get("independent_fields") or {}).get(
         urlsplit(meta.get("url", "")).netloc.lower()) or []
-    return [f for f in fields if f["key"] in listed]
+    by_rule = set(_rule_extract_specs().get(meta.get("rule"), {}))   # read by rule, not LLM
+    return [f for f in fields if f["key"] in listed and f["key"] not in by_rule]
+
+
+def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
+    """{rule id: {field: spec}} from config/source_rules.yaml `extract`."""
+    if rules is None:
+        from pipeline.discover import load_rules
+        rules = load_rules()
+    return {r["id"]: r.get("extract") or {} for r in rules}
+
+
+def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | None = None,
+                      source_ids=None) -> list[dict]:
+    """Proposals read by rule from independent pages a source rule found for this programme:
+    one per line matching the rule's line_pattern (quote = the whole line, word for word)."""
+    specs, out = _rule_extract_specs(rules), []
+    base = Path(sources_dir)
+    for d in sorted(base.iterdir()) if base.exists() else []:
+        meta_path = d / "meta.json"
+        if not meta_path.exists() or (source_ids is not None and d.name not in source_ids):
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("role") != "independent" or meta.get("for_programme") != programme:
+            continue
+        lines = [re.sub(r"\s+", " ", ln).strip()
+                 for ln in (visible_text(d.name, base) or "").splitlines()]
+        for key, spec in specs.get(meta.get("rule"), {}).items():
+            pattern = re.compile(spec["line_pattern"])
+            for ln in lines:
+                m = pattern.match(ln)
+                if m:
+                    out.append({"field": key, "value": m.group("value").strip(), "quote": ln,
+                                "model": None, "source_id": d.name,
+                                "proposed_by": f"rule:{meta.get('rule')}"})
+    return out
 
 
 def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
@@ -885,6 +998,7 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
     out = authority_problems(field, meta["url"], sources_cfg)
     out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),
                           fact.get("model"), fact["source_id"], sources_dir, meta.get("model") or model_page_model(meta))
+    out += apply_valid_until(fact)          # old facts get the date, a passed one is dropped
     return out
 
 
@@ -924,6 +1038,8 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
 
     for f in new_doc.get("facts", []):
         kept = decided.get(f["id"])
+        if kept:                    # same value found again: the page's current quote counts
+            kept = {**kept, "quote": f.get("quote", kept.get("quote"))}
         if kept and keep(kept):
             facts.append({k: v for k, v in kept.items() if k != "not_refound"})
         elif not kept:

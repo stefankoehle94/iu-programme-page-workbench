@@ -24,10 +24,16 @@ Clean-state run (fresh copy, empty data): exit 0, 5 minutes. All 15 rule lookups
 - Control (Stefan's decisions): brief file shape; price "regular, labelled" with evidence; study models fact by rule.
 
 ## Open issues
-- next_degree is a gap for every programme: BERUFENET lists follow-on study subjects but is approved only for career_fields. Stefan to decide.
+- next_degree stays a gap for every programme (the user, 2026-12-02: "Keep it a gap"); BERUFENET proves career_fields only.
 - Price is a gap for BWL and Wirtschaftspsychologie (only IU-wide pages name a price; they may not back a programme price).
 - Psychologie price is a "from" price ("Ab 249 Euro im Monat"); labelled regular because it is the only amount and no promo word is near it.
 - Queued: valid_until for time-limited facts (IU · 7), programme brief as an IU source.
 
 ## Time spent
 About 3 hours.
+
+## Follow-up (same day): valid_until, next_degree from BERUFENET
+- `valid_until` (contract with the IU · 7 refresh loop): accepted facts carry the last valid day (ISO) when the value or quote names a limit ("für N Jahre" + start year, "bis …", a dated study start; a list of starts holds until its last start). A fact already over is rejected, in every field, also on merge and after a trim. No limit → no key, never guessed.
+- next_degree: the user first said "Keep it a gap", then allowed BERUFENET ("Yes, allow it", confirmed here and on Control's card). BERUFENET lists follow-on subjects as lines "<Name> (weiterführend)", so they are read by rule (`extract` in config/source_rules.yaml), one fact per subject; the LLM only found a generic sentence that was the same for every programme. New gate: a career_fields/next_degree value must not name IU (`about: subject`).
+- Result: next_degree facts 7 / 15 / 11 / 5 / 6. Gaps per programme: SozArb accreditation, modules_per_semester, state_recognition; Psych + contents, practice, semester_abroad; BWL + contents, price, semester_abroad; GesMgmt + contents; WiPsy + contents, duration, practice, price, semester_abroad.
+- Tests: 2732 passed.

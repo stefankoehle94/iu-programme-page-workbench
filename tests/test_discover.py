@@ -285,7 +285,7 @@ def test_known_good_real_rules_use_listed_fields_and_known_pick():
     rules = load_rules()
     assert {r["pick"] for r in rules if r["kind"] == "search"} == {"title_equals_name"}
     by_id = {r["id"]: r for r in rules}
-    assert by_id["berufenet_study_subject"]["fields"] == ["career_fields"]
+    assert by_id["berufenet_study_subject"]["fields"] == ["career_fields", "next_degree"]
 
 
 def test_plant_decisions_are_one_per_field_with_only_that_field(tmp_path):

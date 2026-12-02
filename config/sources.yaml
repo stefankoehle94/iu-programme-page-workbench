@@ -35,7 +35,7 @@ independent_fields:
   antrag.akkreditierungsrat.de:  [accreditation]
   zfu.de:                        []         # ZFU approval is not one of our fields yet
   www.xn--bafg-7qa.de:           [public_funding]
-  web.arbeitsagentur.de:         [career_fields]
+  web.arbeitsagentur.de:         [career_fields, next_degree]   # next_degree: the user, 2026-12-02 ("Yes, allow it"); general info about the subject only
   www.kmk.org:                   [next_degree, state_recognition, admission_legal_basis]
   www.wissenschaftsrat.de:       [accreditation]
   www.hochschulkompass.de:       [state_recognition]

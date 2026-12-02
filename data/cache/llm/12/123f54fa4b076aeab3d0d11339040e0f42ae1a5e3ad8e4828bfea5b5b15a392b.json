@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.",
+    "value": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und Palliativpatienten; in der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie; Medienwirkung, Vorbeugung posttraumatischer Belastungsstörungen, Gerichtsmedizin"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.",
+    "value": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken. Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch."
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from pipeline.facts import _match_norm, model_page_model, visible_text
+from pipeline.facts import _match_norm, apply_valid_until, model_page_model, visible_text
 
 STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
         "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
@@ -200,7 +200,8 @@ def _trim_blocked(f: dict, sources_dir: Path) -> list[str]:
     field = next((x for x in load_fields() if x["key"] == f.get("field")), None)
     meta = _meta(f.get("source_id"), sources_dir)
     return value_problems(field, f.get("quote", ""), f.get("quote", ""), f.get("model"),
-                          f.get("source_id"), sources_dir, meta.get("model") or model_page_model(meta))
+                          f.get("source_id"), sources_dir, meta.get("model") or model_page_model(meta)) \
+        + apply_valid_until({**f, "value": f.get("quote", "")})   # trimmed value already over
 
 
 def _user_fact(f: dict) -> bool:
@@ -248,6 +249,7 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         elif warns:
             original = f["value"]
             f["value"], f["status"] = f["quote"], "auto_accepted"
+            apply_valid_until(f)                  # the date follows the trimmed value
             ev.update(original_value=original, value=f["value"])
             decisions[f["id"]] = _dec(f["id"], "trim", warns[0][1] + ". Value set to the exact "
                                       "quote, so it says nothing the page doesn't.", ev)

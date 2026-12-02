@@ -185,6 +185,8 @@ def _facts_one(slug: str, args) -> int:
             print(f"  {sid}: FAILED ({e})")
     from pipeline.facts import model_offer_raws    # one "model offered" fact per model page
     raws += model_offer_raws(slug, SOURCES_DIR, set(sources))
+    from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
+    raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources))
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
