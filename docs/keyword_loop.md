@@ -51,6 +51,21 @@ Sources: https://developers.google.com/google-ads/api/docs/keyword-planning/gene
 https://developers.google.com/google-ads/api/docs/access-levels, https://dataforseo.com/pricing/keywords-data/google-ads,
 https://www.sistrix.com/pricing, https://www.sistrix.com/api/
 
+## DataForSEO (chosen 2026-12-02, account holds $1)
+
+- Endpoint: DataForSEO Labs keyword overview, live (Germany 2276, German), one request per run
+  with all keywords. Price estimate $0.012 + $0.00012 per keyword (config/keyword_volume.yaml).
+- Only fact-backed keywords are looked up (primary candidates first, at most 20).
+- Hard caps: $0.50 in total, $0.05 per call; a call that would pass a cap is not sent (logged).
+  Spending is recorded before the call ("pending, assumed charged"), then corrected with the real
+  cost from the response. A real cost above 1.5x the estimate blocks further calls until the
+  price in the config is fixed.
+- Ledger and cache live in the main checkout (git-ignored), shared by all worktrees. Cached
+  answers (incl. "no data") are reused for 30 days, so a re-run costs $0.
+- `--volume dry-run` shows the keywords, the estimate and the budget left, and calls nothing.
+  `--volume live --approve-usd <amount>` runs only if the estimate is within the approved amount.
+- Credentials: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD from .env (this checkout, else the main one).
+
 ## The loop after go-live (design only; scheduling is Phase 10)
 
 Each scheduled run (proposal: weekly) does the normal run above, plus:

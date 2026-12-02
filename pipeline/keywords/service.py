@@ -9,9 +9,9 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pipeline.decisions import append_decision, latest, load_decisions
+from pipeline.decisions import EXCEPTION_KINDS, append_decision, latest, load_decisions
 from pipeline.keywords.candidates import build_candidates
-from pipeline.keywords.pick import is_usable_fact, pick_keywords
+from pipeline.keywords.pick import backing, is_usable_fact, pick_keywords
 from pipeline.keywords.volume import _valid_volume, apply_volumes
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
@@ -81,18 +81,62 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
     return problems
 
 
+def volume_shortlist(cands: list[dict], facts: list[dict], templates: dict, allowed_statuses,
+                     max_keywords: int) -> list[str]:
+    """Keywords worth a paid volume lookup: fact-backed only (never pay for a keyword we cannot
+    use), primary candidates first, then by score, at most max_keywords."""
+    weights = templates["intent_weight"]
+    backed = [(c, len(backing(c, facts, allowed_statuses))) for c in cands]
+    backed = sorted(((c, n) for c, n in backed if n),
+                    key=lambda cn: (not cn[0].get("primary_candidate"),
+                                    -(weights.get(cn[0]["search_intent"], 1) * 10 + min(cn[1], 3)),
+                                    cn[0]["keyword"]))
+    return [c["keyword"] for c, _ in backed[:max_keywords]]
+
+
+def _volume_decisions(provider, picked: list[dict], cands: list[dict]) -> list[dict]:
+    """One decision about search volume for this run (subject "search_volume")."""
+    events = list(getattr(provider, "events", []))
+    by_kind = {e["kind"]: e for e in events}
+    evidence = {"provider": provider.name, "picked": len(picked), "candidates": len(cands),
+                "events": [{"kind": e["kind"], **e["evidence"]} for e in events]}
+    if "budget_cap" in by_kind:
+        reason = by_kind["budget_cap"]["reason"] + " Keywords ranked without volume."
+        if "budget_cap" in EXCEPTION_KINDS:
+            return [{"subject": "search_volume", "action": "exception",
+                     "exception_kind": "budget_cap", "reason": reason, "evidence": evidence}]
+        return [{"subject": "search_volume", "action": "hold", "reason": reason,
+                 "evidence": evidence}]
+    if "api_error" in by_kind:
+        return [{"subject": "search_volume", "action": "hold",
+                 "reason": by_kind["api_error"]["reason"] + " Keywords ranked without volume.",
+                 "evidence": evidence}]
+    no_volume = sum(1 for p in picked if p["volume"] is None)
+    if not no_volume:
+        return []
+    notes = " ".join(e["reason"] for e in events)
+    reason = (f"No search volume for {no_volume} of {len(picked)} picked keywords "
+              f"(source: {provider.name}). Ranked by search intent and fact backing only."
+              + (" No keyword data source is connected." if provider.name == "none" else "")
+              + (f" {notes}" if notes else ""))
+    return [{"subject": "search_volume", "action": "gap", "reason": reason,
+             "evidence": {**evidence, "picked_without_volume": no_volume}}]
+
+
 def _same(prev: dict, action: str, reason: str, evidence: dict) -> bool:
     return (prev["action"], prev["reason"], prev["evidence"]) == (action, reason, evidence)
 
 
 def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, section_keys,
                  allowed_statuses, provider, out_dir, decisions_dir, now: str | None = None,
-                 sections: dict | None = None) -> dict:
+                 sections: dict | None = None, max_keywords: int = 20) -> dict:
     """One run. Plans every decision, checks the file against them, and only then writes the
     log and the file. A failed check writes nothing (log and file stay in step)."""
     slug = programme["slug"]
     facts = json.loads(Path(facts_path).read_text(encoding="utf-8"))["facts"]
-    cands = apply_volumes(build_candidates(programme, templates, sources_dir, sections), provider)
+    cands = build_candidates(programme, templates, sources_dir, sections)
+    shortlist = set(volume_shortlist(cands, facts, templates, allowed_statuses, max_keywords))
+    cands = apply_volumes(cands, provider, only=shortlist)
     picked, gaps = pick_keywords(cands, facts, templates, allowed_statuses)
     picked = sorted(picked, key=lambda p: PRIORITIES.index(p["priority"]))
     picked_kw, gap_kw = {p["keyword"] for p in picked}, {g["keyword"] for g in gaps}
@@ -130,16 +174,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
             plan.append({"subject": subject, "action": "drop",
                          "reason": "Not a candidate any more (template or source changed).",
                          "evidence": {"previous_decision": d["id"]}})
-    no_volume = sum(1 for p in picked if p["volume"] is None)
-    if no_volume:
-        plan.append({"subject": "search_volume", "action": "gap",
-                     "reason": (f"No search volume for {no_volume} of {len(picked)} picked "
-                                f"keywords (source: {provider.name}). Ranked by search intent "
-                                "and fact backing only."
-                                + (" No keyword data source is connected."
-                                   if provider.name == "none" else "")),
-                     "evidence": {"provider": provider.name, "picked_without_volume": no_volume,
-                                  "picked": len(picked), "candidates": len(cands)}})
+    plan += _volume_decisions(provider, picked, cands)
 
     def row(p, decision_id):
         return {"keyword": p["keyword"], "topic": p["topic"], "search_intent": p["search_intent"],

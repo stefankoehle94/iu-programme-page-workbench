@@ -1,34 +1,39 @@
-"""python -m pipeline.keywords <slug> : run the keyword service for one programme."""
+"""python -m pipeline.keywords <slug> [--volume none|dry-run|live]"""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import argparse
 
-import yaml
-
-from pipeline.decisions import DECISIONS_DIR
-from pipeline.keywords.candidates import ROOT, build_sections
-from pipeline.keywords.service import run_keywords
-from pipeline.keywords.volume import NoVolumeProvider
+from pipeline.keywords import VOLUME_MODES, run_for_programme
 
 
-def main(slug: str) -> None:
-    cfg = lambda p: yaml.safe_load((ROOT / p).read_text(encoding="utf-8"))
-    prog = next((p for p in cfg("config/programmes.yaml")["programmes"] if p["slug"] == slug), None)
-    if prog is None:
-        sys.exit(f"unknown programme {slug!r} (config/programmes.yaml)")
-    build = cfg("config/build.yaml")
-    sections = build_sections()
-    doc = run_keywords(prog, facts_path=ROOT / "data" / "facts" / f"{slug}.json",
-                       sources_dir=ROOT / "data" / "sources",
-                       templates=cfg("config/keyword_templates.yaml"),
-                       section_keys=set(sections), allowed_statuses=build["allowed_statuses"],
-                       provider=NoVolumeProvider(), out_dir=ROOT / "data" / "keywords",
-                       decisions_dir=DECISIONS_DIR, sections=sections)
-    for k in doc["keywords"]:
-        print(f"{k['priority']:<10} {k['target']:<8} {k['section']:<12} {k['keyword']}")
-    print(f"{len(doc['keywords'])} keywords -> data/keywords/{slug}.json")
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="python -m pipeline.keywords")
+    ap.add_argument("slug")
+    ap.add_argument("--volume", choices=VOLUME_MODES, default="none")
+    ap.add_argument("--approve-usd", type=float, default=None,
+                    help="required with --volume live: the dry-run amount the user approved")
+    a = ap.parse_args(argv)
+    if a.volume == "live" and a.approve_usd is None:
+        ap.error("--volume live needs --approve-usd <amount the user OK'd after the dry run>")
+    out = run_for_programme(a.slug, volume=a.volume, approve_usd=a.approve_usd)
+    if "dry_run" in out:
+        p = out["dry_run"]
+        print(f"DRY RUN (no call made) · endpoint {p['endpoint']}")
+        print(f"keywords: {p['requested']} shortlisted · {p['cached']} cached · "
+              f"{len(p['to_fetch'])} to fetch · {len(p['too_long'])} too long")
+        for k in p["to_fetch"]:
+            print(f"  - {k}")
+        print(f"estimated cost: ${p['estimate_usd']:.4f} · spent so far ${p['spent_usd']:.4f} · "
+              f"total cap ${p['total_cap_usd']:.2f} (remaining ${p['remaining_usd']:.4f}) · "
+              f"per-run cap ${p['per_run_cap_usd']:.2f}")
+        print(f"a live run would send: {'yes' if p['would_send'] or p['block_reason'] == 'dry run' else 'no'}"
+              + (f" · blocked: {p['block_reason']}" if p['block_reason'] not in (None, 'dry run') else ""))
+        return
+    for k in out["keywords"]:
+        vol = "-" if k["volume"] is None else k["volume"]
+        print(f"{k['priority']:<10} {k['target']:<8} {k['section']:<12} {vol!s:>6}  {k['keyword']}")
+    print(f"{len(out['keywords'])} keywords -> data/keywords/{out['programme']}.json")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: python -m pipeline.keywords <slug>"))
+    main()

@@ -18,10 +18,15 @@ def _valid_volume(v) -> bool:
     return v is None or (isinstance(v, int) and not isinstance(v, bool) and v >= 0)
 
 
-def apply_volumes(candidates: list[dict], provider) -> list[dict]:
-    """Set volume and volume_source on each candidate. Raises ValueError on any doubtful value."""
-    asked = [c["keyword"] for c in candidates]
-    got = provider.lookup(list(asked))
+def apply_volumes(candidates: list[dict], provider, only: set[str] | None = None) -> list[dict]:
+    """Set volume and volume_source on each candidate. Raises ValueError on any doubtful value.
+
+    Only keywords in `only` (default: all) are asked. A keyword gets volume_source = provider
+    name only if the provider really answered it (attribute `answered`, if it has one);
+    otherwise None / "none".
+    """
+    asked = [c["keyword"] for c in candidates if only is None or c["keyword"] in only]
+    got = provider.lookup(list(asked)) if asked else {}
     extra, missing = set(got) - set(asked), set(asked) - set(got)
     if extra or missing:
         raise ValueError(f"provider {provider.name!r} answered for other keywords: "
@@ -31,6 +36,11 @@ def apply_volumes(candidates: list[dict], provider) -> list[dict]:
             raise ValueError(f"volume for {kw!r} must be a whole number >= 0 or None, got {v!r}")
         if provider.name == "none" and v is not None:
             raise ValueError(f"provider 'none' returned a number for {kw!r}: invented volume")
+    answered = getattr(provider, "answered", set(asked))
     for c in candidates:
-        c["volume"], c["volume_source"] = got[c["keyword"]], provider.name
+        k = c["keyword"]
+        if k in got and k in answered:
+            c["volume"], c["volume_source"] = got[k], provider.name
+        else:                     # not asked, or not really answered: no number kept
+            c["volume"], c["volume_source"] = None, "none"
     return candidates
