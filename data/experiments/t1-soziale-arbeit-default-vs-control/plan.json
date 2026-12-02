@@ -1,0 +1,39 @@
+{
+  "spec": {
+    "id": "t1-soziale-arbeit-default-vs-control",
+    "slug": "soziale-arbeit",
+    "hypothesis": "Our new default page gets more visitors to the next step than today's iu.de page, without more visitors leaving at once.",
+    "arms": {
+      "current": "control",
+      "challenger": "default"
+    },
+    "split": {
+      "control": 0.5,
+      "default": 0.5
+    },
+    "primary_metric": "cta_rate",
+    "guardrails": [
+      "bounce_rate",
+      "read_to_end_rate"
+    ],
+    "unmeasured_guardrails": [
+      "advisor_load",
+      "unsubscribe_complaint_rate",
+      "qualified_signup_rate"
+    ],
+    "baseline_rate": 0.03,
+    "mde": 0.03,
+    "duration": null,
+    "seed": 8001
+  },
+  "rule": {
+    "test": "two_proportion_z",
+    "alpha": 0.05,
+    "power": 0.8,
+    "guardrail_tolerance": 0.02
+  },
+  "min_per_arm": 749,
+  "visits": 1648,
+  "hash": "6b756fb9b4f7d531bf6ff5e6e115817ed49bc19556ff48fb288e6456d1199c56",
+  "frozen_at": "2026-12-02T01:40:33Z"
+}
