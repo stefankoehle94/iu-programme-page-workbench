@@ -633,3 +633,15 @@ def test_malformed_decline_line_is_ignored(tmp_path):
     append_decision(tmp_path, "x", step="seo", subject=SUBJECT, action="decline_spend",
                     who="user", reason="odd", evidence={"keywords": "not a list"})
     assert spend().declined_keywords(tmp_path, "x") == set()
+
+
+def test_approve_logs_the_users_typed_reason(tmp_path):
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    rec = spend().approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=req["id"],
+                          reason="Need volumes before the launch")
+    assert rec["reason"] == "Need volumes before the launch"
+
+
+def test_approve_without_reason_keeps_the_default_text(tmp_path):
+    rec = spend().approve(tmp_path, "x", 0.05, ["a b"], reason="   ")
+    assert rec["reason"].startswith("The user approved up to $0.0500")

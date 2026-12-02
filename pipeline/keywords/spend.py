@@ -106,7 +106,8 @@ def request_approval(decisions_dir: Path, slug: str, plan: dict,
 
 
 def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[str],
-            request_id: str | None = None, caps: dict | None = None) -> dict:
+            request_id: str | None = None, caps: dict | None = None,
+            reason: str | None = None) -> dict:
     """The user's approval (the Workbench "Approve $X" button calls this)."""
     if not isinstance(amount_usd, (int, float)) or isinstance(amount_usd, bool) or amount_usd <= 0:
         raise ValueError("amount_usd must be a positive number")
@@ -125,8 +126,9 @@ def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[st
             evidence |= {k: req["evidence"].get(k) for k in CAP_KEYS}
     return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
                            action="approve_spend", who="user", overrules=request_id,
-                           reason=f"The user approved up to ${amount_usd:.4f} for "
-                                  f"{len(kws)} keyword volume(s).", evidence=evidence)
+                           reason=((reason or "").strip()
+                                   or f"The user approved up to ${amount_usd:.4f} for "
+                                      f"{len(kws)} keyword volume(s)."), evidence=evidence)
 
 
 def decline(decisions_dir: Path, slug: str, request_id: str, reason: str | None = None) -> dict:
@@ -142,7 +144,7 @@ def decline(decisions_dir: Path, slug: str, request_id: str, reason: str | None 
     ev = req.get("evidence") or {}
     return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
                            action="decline_spend", who="user", overrules=request_id,
-                           reason=(reason or "The user skipped the paid volume check; "
+                           reason=((reason or "").strip() or "The user skipped the paid volume check; "
                                    "these keywords stay without volume for now."),
                            evidence={"keywords": ev.get("keywords") or [],
                                      "estimate_usd": ev.get("estimate_usd")})
