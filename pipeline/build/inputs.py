@@ -52,7 +52,11 @@ def _brief(f: dict) -> dict:
     quote, so it never reaches the writer, reviser or judge (first real run, 2026-12-02)."""
     return {"id": f["id"], "field": f["field"], "model": f.get("model"), "quote": f["quote"],
             "authority": f.get("authority"),
-            "price_kind": (f.get("evidence") or {}).get("price_kind")}
+            "price_kind": (f.get("evidence") or {}).get("price_kind"),
+            # a module: compulsory (elective false) modules set a variant apart; every
+            # sibling lists the same electives (Fact checking, course plan 2026-12-02)
+            **({"elective": bool((f.get("item") or {}).get("elective"))}
+               if isinstance(f.get("item"), dict) and "elective" in f["item"] else {})}
 
 
 HEAD_TARGETS = {"title", "h1", "meta", "head"}
