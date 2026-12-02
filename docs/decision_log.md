@@ -36,6 +36,11 @@ The pipeline decides by itself and writes down why. The user only gets exception
 | `spend_approval` | a paid search-volume call is estimated and waits for the user's approval in the Workbench (amount, keywords) |
 | `stale_data` | search volumes older than 30 days without approval to refresh, or a fetch that keeps failing |
 
+**User answers to a missing top fact** (Workbench, 2026-12-02), all `who: user`, `step: facts`:
+- `resolve` with `overrules` = the gap's id: the user accepts the gap (the page builder then releases without it). A `release_blocked` with the same cause gets its own `resolve` with `evidence.same_cause_as`.
+- `add_source` with `evidence.exception_id`, `source`, `url`: the user saved the proof page by hand; a Create run follows. The gap closes only if that source proves the fact.
+- `wait` with `evidence.exception_id`: "check again later". The exception stays open; the card shows since when.
+
 ## Rules
 
 1. **One line per decision.** For each subject, the latest non-exception line counts (`latest`).

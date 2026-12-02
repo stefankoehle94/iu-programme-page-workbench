@@ -3,6 +3,8 @@
 While pipeline/refresh.py is not on main, both say so instead of guessing."""
 from __future__ import annotations
 
+from app.exception_view import merge_causes, when as plain
+
 
 def refresh_api():
     """(last_checked, promote_version) from pipeline.refresh, or (None, None)."""
@@ -11,6 +13,13 @@ def refresh_api():
     except ImportError:
         return None, None
     return getattr(refresh, "last_checked", None), getattr(refresh, "promote_version", None)
+
+
+# The user, 2026-12-02: no CMS is connected, so "Publish" must say plainly what it does.
+LOCAL_PUBLISH = ("Local only: marks this version as live inside the Workbench (the copy in "
+                 "data/pages/<slug>/, used by the local preview and the A/B tests). The old "
+                 "version is archived and the click is logged. Nothing is published to iu.de "
+                 "or any CMS.")
 
 
 def _when(slug: str, root, last_checked):
@@ -27,7 +36,7 @@ def last_checked_text(slug: str, root, last_checked) -> str:
     if last_checked is None:
         return "Never checked (source check not available yet)"
     when = _when(slug, root, last_checked)
-    return f"Last checked {when}" if when else "Never checked"
+    return f"Last checked {plain(when)}" if when else "Never checked"
 
 
 def refreshed_versions(open_exc: list[dict]) -> list[dict]:
@@ -55,11 +64,11 @@ def publish_version(slug: str, version: str, root, promote_version) -> None:
 
 
 def last_checked_short(slug: str, root, last_checked) -> str:
-    """Compact form for the Pages table: '2026-12-02 08:00', 'never' or 'not available yet'."""
+    """Compact form for the Pages table: 'today 08:00', 'never' or 'not available yet'."""
     if last_checked is None:
         return "not available yet"
     when = _when(slug, root, last_checked)
-    return str(when).replace("T", " ")[:16] if when else "never"
+    return plain(when) if when else "never"
 
 
 # ---------- daily source check switches (Stefan, 2026-12-02: off by default) ----------
@@ -193,7 +202,7 @@ def version_ready(root, slug: str, version: str, open_exc: list[dict],
     if status != "auto_released":
         reasons.append("This version was not released: "
                        + (dec.get("reason") or f"build status {status or 'unknown'}"))
-    for e in open_exc:
+    for e in merge_causes(open_exc):           # one line per cause
         if e.get("id") != card.get("id") and e.get("exception_kind") not in (
                 NOT_BLOCKING_PUBLISH):
             reasons.append(f"Still open: {e.get('reason') or e.get('exception_kind') or 'an exception'}")
@@ -232,4 +241,4 @@ def last_run_line(runs_dir, slug: str) -> str:
     if not found:
         return ""
     at, what = max(found)
-    return f"Last run {at}: {what}"
+    return f"Last run {plain(at)}: {what}"

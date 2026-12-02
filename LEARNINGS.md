@@ -23,6 +23,7 @@
 - Phase 2c: the real run caught two traps no plan listed: an official page about three universities, and a "für fünf Jahre" accreditation from 2021. Run real sources before trusting a new source type.
 - Refresh loop: tests written before any code failed for the right reason; the product change (off by default) came in before coding and cost only a test update.
 - Source discovery by rule (search / topic / disabled) gave comparable results for all 5 programmes from a clean state in one command; a gap now names the rule that could not find a source.
+- Exception cards: one card per cause (fold "not released" into the gap that causes it) and plain-words context (what was checked, what happens if nobody acts) turned a log line into a decision the user can make.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
@@ -51,7 +52,7 @@
 - A prefix match ("title starts with the name") would have picked another programme's page; compare the whole title head. And a robots.txt timeout once cost a whole field: retry network errors, then fail closed.
 - Logging an exception again with new evidence left the old copy open (6 open copies of one exception); a newer copy must close the older one.
 - Official pages list things as lines, not sentences (BERUFENET "<Name> (weiterführend)"); an LLM told to quote whole sentences then picks a generic sentence. Read such lists by a rule in config, one fact per line.
-- A source that can disappear (a brief someone deletes or breaks) must take its snapshot with it; otherwise facts a person already approved live on, backed by a file nobody stands behind any more.
+- A request saved as "hold" before its exception kind existed never showed as a card, and "$0.01" hid a $0.0125 estimate. Check a new card against the live data, not only against the contract.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).

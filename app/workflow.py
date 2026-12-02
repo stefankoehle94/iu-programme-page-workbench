@@ -117,7 +117,9 @@ FLOW = [
      "agents": ("writer", "judge", "reviser")},
     {"who": "user", "steps": (), "title": "Publish",
      "text": "All hard checks pass and the score is {target_score}+: the page is <b>ready to "
-             "publish</b> and waits for the user's OK. <b>Why this page</b> explains the result.",
+             "publish</b> and waits for the user's OK. <b>Why this page</b> explains the result. "
+             "Publish is local: it marks the version live in the Workbench; nothing goes to "
+             "iu.de or a CMS.",
      "agents": ()},
 ]
 LOOP_STEPS = ("variants", "interact", "tracking")
@@ -131,7 +133,8 @@ LOOP_TEXT = {"variants": "variants per entry point",
              "interact": "personalisation for what the visitor tells us",
              "tracking": "tracking and A/B tests on simulated visitors; a fixed statistical rule "
                          "picks the winner (or keeps the current page) and proposes the next "
-                         "page flow, re-checked by the gates"}
+                         "page flow, re-checked by the gates; the winner is to promote itself "
+                         "to live (decided, not built yet)"}
 HAND_SAVED = "Some official pages must be saved by hand first. "
 
 
@@ -235,7 +238,7 @@ def track_line(slug: str, experiments_cfg: dict, experiments_dir: Path) -> str:
 
 
 # ---------- Pages screen at scale (approved 2026-12-02) ----------
-PAGE_STATUSES = {"all": "All pages", "waits": "Waits for you", "ready": "Ready to publish",
+PAGE_STATUSES = {"all": "All pages", "waits": "Waits for you", "ready": "Ready to publish (local)",
                  "ok": "Nothing to do", "not_built": "Page not built yet"}
 _ORDER = ["waits", "ready", "ok", "not_built"]
 

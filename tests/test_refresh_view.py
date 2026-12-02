@@ -1,12 +1,13 @@
 """Workbench side of the 24h freshness loop (IU · 7 builds pipeline/refresh.py; contract
 2026-12-02): 'last checked' per programme and publishing a refreshed version. Read only; the
 loop itself is not built here."""
+from app.exception_view import when
 from app.refresh_view import last_checked_text, publish_version, refreshed_versions
 
 
 def test_last_checked_shows_the_time():
     assert last_checked_text("x", ".", lambda slug, root: "2026-12-02T08:00:00Z") == \
-        "Last checked 2026-12-02T08:00:00Z"
+        f"Last checked {when('2026-12-02T08:00:00Z')}"
 
 
 def test_never_checked_is_said_not_blank():
@@ -73,7 +74,7 @@ def test_promote_errors_become_a_plain_message(tmp_path):
 
 def test_short_form_for_the_pages_table():
     from app.refresh_view import last_checked_short
-    assert last_checked_short("x", ".", lambda s, r: "2026-12-02T08:00:00Z") == "2026-12-02 08:00"
+    assert last_checked_short("x", ".", lambda s, r: "2026-12-02T08:00:00Z") == when("2026-12-02T08:00:00Z")
     assert last_checked_short("x", ".", lambda s, r: None) == "never"
     assert last_checked_short("x", ".", None) == "not available yet"
 
@@ -82,8 +83,8 @@ def test_last_checked_dict_shape_from_the_refresh_module():
     """pipeline.refresh.last_checked returns {last_checked, last_rebuilt}."""
     from app.refresh_view import last_checked_short
     f = lambda s, r: {"last_checked": "2026-12-02T08:00:00Z", "last_rebuilt": None}
-    assert last_checked_text("x", ".", f) == "Last checked 2026-12-02T08:00:00Z"
-    assert last_checked_short("x", ".", f) == "2026-12-02 08:00"
+    assert last_checked_text("x", ".", f) == f"Last checked {when('2026-12-02T08:00:00Z')}"
+    assert last_checked_short("x", ".", f) == when("2026-12-02T08:00:00Z")
     g = lambda s, r: {"last_checked": None, "last_rebuilt": None}
     assert last_checked_text("x", ".", g) == "Never checked"
     assert last_checked_short("x", ".", g) == "never"
@@ -101,5 +102,5 @@ def test_last_run_line_includes_cli_and_refresh_runs(tmp_path):
         {"at": "2026-12-02T13:00:00Z", "mode": "scheduled", "rebuilt": ["other"],
          "new_versions": []}))
     line = last_run_line(tmp_path, "x")
-    assert line.startswith("Last run 2026-12-02T12:13:36Z") and "source check" in line
+    assert line.startswith(f"Last run {when('2026-12-02T12:13:36Z')}") and "source check" in line
     assert last_run_line(tmp_path, "nobody") == ""

@@ -22,7 +22,7 @@ import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
 from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
-                 refresh_view, review, spend_view,
+                 exception_view, refresh_view, review, spend_view,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -268,7 +268,8 @@ def _apply_switch(slug: str | None, widget_key: str, to_mode) -> None:
 
 def refresh_switch(slug: str) -> None:
     """Per page: check its sources daily? use the global setting / on / off (default: global,
-    which is off). A refresh that changes the page makes a new version that waits for publish."""
+    which is off). A refresh that changes the page makes a new version that waits for the
+    user's Publish click (local only)."""
     state = refresh_view.auto_refresh_state(REFRESH_CFG, slug)
     labels = {"global": f"Use the setting for all pages (now {'on' if state['global'] else 'off'})",
               "on": "On: check this page's sources every day",
@@ -278,7 +279,8 @@ def refresh_switch(slug: str) -> None:
                  index=list(labels).index(state["mode"]), key=key,
                  on_change=_apply_switch, args=(slug, key, lambda m: m),
                  help="A change found by the daily check becomes a new version that waits "
-                      "for you to publish; the live page never changes by itself.")
+                      "for your Publish click (local only: nothing goes to iu.de); the live "
+                      "page never changes by itself.")
     if err := st.session_state.pop("_switch_error", None):
         st.error(err)
 
@@ -350,7 +352,10 @@ def workspace_screen() -> None:
     open_exc = decisionlog.open_exceptions(log)
     lines = step_lines(prog, open_exc)
     st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
-    st.caption(f"{len(open_exc)} exception(s) wait for you" if open_exc
+    cards = exception_view.merge_causes(open_exc)
+    held = sum(bool(exception_view.waiting(c, log)) for c in cards)
+    st.caption((f"{len(cards) - held} exception(s) wait for you"
+                + (f" · {held} waiting for a source" if held else "")) if cards
                else "Nothing waits for you: the pipeline decided everything so far.")
     open_step = st.session_state.get("open_step")
     st.html(workflow.progress_strip_html(slug, steps, status, lines,
@@ -422,17 +427,19 @@ def create_page_button(slug: str, key: str = "create") -> None:
     exceptions, which land in the exception inbox."""
     kind = f"create-{slug}"
     c1, c2 = st, st                       # button on its own line: never squeezed
-    if c1.button("Create page", width="content", key=f"{key}_{slug}", type="primary",
-                 help="Research → facts → keywords → write + checks → release decision. "
-                      "Stops only for exceptions."):
+    built = (PAGES / slug / "default.html").exists()
+    label, help_text = exception_view.button_label(built)   # "Run again" once the page exists
+    if c1.button(label, width="content", key=f"{key}_{slug}", type="primary", help=help_text):
         start_run(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    if built:
+        c2.caption(help_text)
     run_panel(kind)
     line = refresh_view.last_run_line(RUNS, slug)    # Workbench, CLI and source-check runs
     if line:
         c2.caption(line)
 EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflict the rules "
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
-             "ready_to_publish": "Ready to publish",
+             "ready_to_publish": "Ready to publish (local)",
              "release_blocked": "Page not released", "step_failed": "A step failed",
              "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
              "stale_data": "Data out of date",
@@ -470,7 +477,8 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
     if not open_exc:
         return
     slug = prog["slug"]
-    for e in open_exc:
+    log = decisionlog.load_decisions(DECISIONS, slug)
+    for e in exception_view.merge_causes(open_exc):   # one card per cause
         with st.container(key=f"wb-exc-{e['id']}"):
             st.html(f"<p class='wb-eyebrow'>Exception · {escape(e['step'])}</p>")
             is_version = bool(refresh_view.refreshed_versions([e]))
@@ -492,23 +500,23 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                                                                 note or "kept by the user",
                                                                 FACT_LOG, who="user"))
             elif e.get("exception_kind") == "top_fact_gap":
-                st.caption("Add a page that states this fact and run research and facts again, "
-                           "or accept the gap: the page then says it openly.")
-                if st.button("Accept as gap", key=f"gap_{e['id']}"):
-                    _user_resolves(slug, e, note or "gap accepted by the user")
+                gap_card(slug, e, note, log)
             elif e.get("exception_kind") == "spend_approval":
                 spend_card(slug, e, "inbox")
             elif is_version:
                 version = (e.get("evidence") or {}).get("version", "")
                 st.caption(f"The daily source check found changes and built a new version "
-                           f"(data/pages/{slug}/versions/{version}/). The live page stays as it "
-                           "is until you publish.")
+                           f"(data/pages/{slug}/versions/{version}/). The live page in the "
+                           "Workbench stays as it is until you click Publish.")
                 busy = st.session_state.get(f"_publishing_{e['id']}", False)
                 ready, why_not = refresh_view.version_ready(ROOT, slug, version, open_exc, e)
                 for reason in why_not:
-                    st.caption(f"Not ready to publish: {reason}")
+                    st.caption(f"Not ready to publish (local): {reason}")
+                if ready:
+                    st.caption(refresh_view.LOCAL_PUBLISH.replace("<slug>", slug))
                 if ready and st.button("Publish this version", key=f"pub_{e['id']}",
-                                       type="primary", disabled=busy):
+                                       type="primary", disabled=busy,
+                                       help=refresh_view.LOCAL_PUBLISH):
                     st.session_state[f"_publishing_{e['id']}"] = True   # no double publish
                     try:
                         refresh_view.publish_version(slug, version, ROOT,
@@ -521,6 +529,89 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
             else:
                 if st.button("Resolve", key=f"res_{e['id']}"):
                     _user_resolves(slug, e, note or "resolved by the user")
+
+
+def gap_card(slug: str, e: dict, note: str, log: list[dict]) -> None:
+    """A missing top fact with its context and three choices (the user, 2026-12-02): add the
+    proof by hand, accept the gap, or check again later. Each choice is logged with the reason."""
+    also = e.get("_also_closes") or []
+    c = exception_view.gap_context(
+        e, SOURCES, load_yaml("config/build.yaml").get("sections") or [],
+        load_yaml("config/fact_fields.yaml").get("fields") or [], load_yaml("config/sources.yaml"),
+        load_yaml("config/source_rules.yaml").get("rules") or [], blocks_release=bool(also))
+    since = exception_view.waiting(e, log)
+    if since:
+        st.info(f"Waiting for a source since {exception_view.when(since)}. The next source "
+                "check or Run again tries again. You can still decide now.")
+    st.markdown(f"**Why it matters:** {c['matters']}")
+    if c["checked"]:
+        st.markdown("**What was checked:**\n" + "\n".join(f"- {x}" for x in c["checked"]))
+    st.markdown(f"**If nobody acts:** {c['if_nothing']}")
+    st.markdown("**Your choices**")
+    if c["proof_hosts"]:
+        with st.expander("Add the proof by hand"):
+            st.caption("Open one of these official sites, find the page that states it, save "
+                       "the page as HTML (browser: File → Save page as) and upload it here. "
+                       "Then the page runs again with it.")
+            st.markdown(" · ".join(f"[{h}](https://{h}/)" for h in c["proof_hosts"]))
+            url = st.text_input("The page's address", key=f"proof_url_{e['id']}",
+                                placeholder=f"https://{c['proof_hosts'][0]}/…")
+            up = st.file_uploader("Saved page (.html)", type=["html", "htm"],
+                                  key=f"proof_file_{e['id']}")
+            if st.button("Save proof and run again", key=f"proof_go_{e['id']}",
+                         disabled=not (url and up)):
+                _save_proof(slug, e, url, up, note, c["proof_hosts"])
+    c1, c2 = st.columns(2)
+    if c1.button("Accept the gap", key=f"gap_{e['id']}",
+                 help="The page says nothing about it. It is checked again when a source "
+                      "appears."):
+        _user_resolves(slug, e, note or "gap accepted by the user", also_closes=also)
+    if not since and c2.button("Check again later", key=f"wait_{e['id']}",
+                               help="Leaves this open; the next source check tries again."):
+        decisionlog.append_decision(DECISIONS, slug, step=e["step"], subject=e["subject"],
+                                    action="wait", who="user",
+                                    reason=note or "the user waits for a source",
+                                    evidence={"exception_id": e["id"]})
+        st.rerun()
+
+
+def _save_proof(slug: str, e: dict, url: str, upload, note: str, hosts: list[str]) -> None:
+    """Store the hand-saved page as an independent source (pipeline.fetch.import_source checks
+    the host), log it, then start Run again."""
+    import tempfile
+    from pipeline.fetch import import_source
+    body = upload.getvalue() if upload else b""
+    if not body.strip():
+        st.error("Not saved: the uploaded file is empty.")
+        return
+    if not exception_view.proof_host_ok(url, hosts):
+        st.warning("This site is not one that may prove this fact, so the card will likely "
+                   "stay open. Saved anyway if the site is allowed at all.")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / briefs.safe_name(upload.name or "page.html")
+            f.write_bytes(body)
+            d = import_source(url.strip(), f, load_yaml("config/sources.yaml"), SOURCES,
+                              programme=slug)
+    except ValueError as err:
+        st.error(f"Not saved: {err}")
+        return
+    except OSError as err:
+        st.error(f"Not saved: the file could not be stored ({err.strerror or err}).")
+        return
+    decisionlog.append_decision(DECISIONS, slug, step=e["step"], subject=e["subject"],
+                                action="add_source", who="user",
+                                reason=note or "the user saved the proof by hand",
+                                evidence={"exception_id": e["id"], "source": d.name,
+                                          "url": url.strip()})
+    kind = f"create-{slug}"
+    if data.start_run(RUNS, kind, [PY, "-m", "pipeline.run", "create", "--programme", slug]):
+        st.session_state[f"_watch_{kind}"] = True
+        st.success("Proof saved. The page runs again with it; the card closes if the source "
+                   "proves the fact.")
+    else:
+        st.info("Proof saved. A run is already going; the proof is used on the next run "
+                "(click Run again when it ends).")
 
 
 def spend_card(slug: str, req: dict, where: str) -> None:
@@ -567,13 +658,15 @@ def spend_card(slug: str, req: dict, where: str) -> None:
         run_panel(f"keywords-{slug}")
 
 
-def _user_resolves(slug: str, exc: dict, reason: str, action=None) -> None:
+def _user_resolves(slug: str, exc: dict, reason: str, action=None,
+                   also_closes: list[str] = ()) -> None:
+    """Close the exception (and any folded into its card: one cause, one decision)."""
     try:
         if action:
             action()
-        decisionlog.append_decision(DECISIONS, slug, step=exc["step"], subject=exc["subject"],
-                                    action="resolve", reason=reason, evidence={}, who="user",
-                                    overrules=exc["id"])
+        for kw in exception_view.resolve_lines({**exc, "_also_closes": list(also_closes)},
+                                               reason):
+            decisionlog.append_decision(DECISIONS, slug, **kw)
     except ValueError as err:
         st.session_state["fact_error"] = str(err)
     st.rerun()
@@ -634,8 +727,9 @@ def decision_log_panel(prog: dict) -> None:
 
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
-    st.title("The user defines the page and publishes it. Agents do the rest, log why, "
+    st.title("The user defines the page and marks it live. Agents do the rest, log why, "
              "and stop only for exceptions.")
+    st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
     st.html(workflow.how_it_works_html(load_yaml("config/models.yaml")["agents"]))
 
 
@@ -922,7 +1016,7 @@ def system_screen() -> None:
     st.toggle("Check sources daily (all pages)", value=glob, key=key,
               on_change=_apply_switch, args=(None, key, lambda on: "on" if on else "off"),
               help="Off by default. Each page can override this in its step 1. A change found "
-                   "by the check becomes a new version that waits for you to publish.")
+                   "by the check becomes a new version that waits for your Publish click (local only).")
     if err := st.session_state.pop("_switch_error", None):
         st.error(err)
     st.caption("Developer things: tests and a full data refresh.")

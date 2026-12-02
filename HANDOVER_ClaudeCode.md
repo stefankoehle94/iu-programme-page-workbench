@@ -1,6 +1,7 @@
 # Handover: IU Programme Page Workbench
 
 > **For Claude Code.** This file is the brief for building the project. Read all of it before writing code. Build in the phases in §10, one phase per session, and stop at each "Done when" so the human can review.
+> **Update:** read [`docs/HANDOVER_UPDATE_01.md`](docs/HANDOVER_UPDATE_01.md) (with `docs/journey_v2.png`) too. It extends this file and **wins where they conflict**; its steps start only after Phase 5.
 > **Owner:** Stefan Köhle (product owner, not an engineer). Explain decisions in plain words, keep the code simple, and prefer boring tech.
 
 ---
@@ -109,14 +110,16 @@ SOURCES  →  FACTS  →  PAGES
 ### 3.2 Source registry and reliability tiers (enforced in code)
 | Tier | Examples | Allowed for |
 |---|---|---|
-| 1 Official | iu.de, iu.org, IU admission/legal pages, Akkreditierungsrat, ZFU, Hochschulkompass | Any programme fact |
-| 2 Public statistics | Bundesagentur für Arbeit (BERUFENET, Entgeltatlas), Destatis | Career and market context, always attributed |
+| 1 IU's own pages | iu.de | **IU's own offer only** (fields with `authority: iu`: price, duration, study models, admission rules, start dates, exams) |
+| 2 Independent official | Akkreditierungsrat, ZFU, BAföG.de, Bundesagentur für Arbeit (BERUFENET, Entgeltatlas), KMK, Hochschulkompass | **Outside-world claims** (`authority: external`: state recognition, accreditation, career fields, BAföG), and only the fields listed for that host in `independent_fields` |
 | 3 Research | Peer-reviewed studies (optionally screened with scite for retractions or contrasting citations) | Only when a claim needs it |
 | ✗ Blocked | Blogs, forums, portals, social media, competitors, AI-generated text | Never |
 
+Fact rule (the user, 2026-12-02): IU's own pages never prove an outside-world claim; with no independent source listed for that field, the field is a gap and stays off the page. No source list on the page: the proof lives in the fact report and the decision log. When sources conflict, the order is `conflict_page_order` in `config/fact_fields.yaml` (independent, programme, IU-wide, external).
+
 Rule: an **allowlist in `config/sources.yaml`** decides the tier. An agent may *suggest* a tier for an unknown domain, but unknown means blocked until a human adds it.
 
-**Page kind (Stefan, 2026-12-02).** Besides the tier, the kind of iu.de page matters. Programme and study-model facts (price, duration, ECTS, degree, accreditation…) come only from the programme's own pages. IU-wide rules (NC, Probemonat, funding, study start, exam format, admission, state recognition) may come from the programme's pages or from IU-wide pages. The list lives in `config/fact_fields.yaml` (`rules.both_page_kinds`). Study models come from a fixed list in the same file; the extractor cannot invent a model name.
+**Page kind (Stefan, 2026-12-02).** Besides the tier, the kind of iu.de page matters. Programme and study-model facts about IU's offer (price, duration, ECTS, degree…) come only from the programme's own pages. IU-wide rules (NC, Probemonat, funding, study start, exam format, admission) may come from the programme's pages or from IU-wide pages. Accreditation and state recognition are outside-world claims: they need an independent source (tier 2), never an iu.de page. The list lives in `config/fact_fields.yaml` (`rules.both_page_kinds`). Study models come from a fixed list in the same file; the extractor cannot invent a model name.
 
 ### 3.3 Deterministic vs. agent steps
 | Step | Type | Why |
@@ -147,22 +150,21 @@ Rule: an **allowlist in `config/sources.yaml`** decides the tier. An agent may *
 - **Loop:** on fail → reviser gets the structured failure report → rewrite → re-check. Max `max_rounds` (config, start at 3), then escalate to a human.
 
 ### 3.5 Human in the loop: exceptions only
-The human does **not** approve everything. Auto-accept when all of the following hold:
-- the fact comes from a tier-1 source, the quote matches exactly, and no conflicting source exists, and
-- it's not a high-risk field (price, admission, recognition, duration).
+The pipeline decides on its own (the user, 2026-12-02; this replaces the earlier review queue for high-risk facts and the 1-in-20 audit sample). For every fact, keyword, release, variant and A/B winner it accepts, trims, rejects or records a gap, using coded gates (source tier, exact quote, conflicts, the fact rule in §3.6). Each decision goes to the decision log (`data/decisions/<slug>.jsonl`, `docs/decision_log.md`) with a plain-words reason and its evidence. High-risk fields (price, admission, recognition, duration) get no human queue. They pass stricter coded gates; a top fact that fails them becomes a gap, never a guess.
 
-**Goes to the review queue:** conflicts, low judge confidence, new or unknown sources, high-risk facts, every final page, plus a **random 1-in-20 audit sample**.
-Every human decision is classified as **fact / rule / check / page-specific** and stored. Repeated decisions should become new rules or checks, so the queue shrinks over time.
+**Goes to the user (exceptions only):** a top fact is missing, a conflict the rules can't settle, a hard check that still fails after `max_rounds`, a step that failed or isn't built, the keyword spend cap, a paid lookup to approve, out-of-date data, and **Publish** for a released page or refreshed version. The full list is `EXCEPTION_KINDS` in `pipeline/decisions.py`. The user can overrule any logged decision; an overrule is stored with its reason and classified as **fact / rule / check / page-specific**. Repeated overrules should become new rules or checks, so the exceptions shrink over time.
+
+**Publish is local only** (the user, 2026-12-02: no CMS is connected). The button marks a version as the live one inside the Workbench (the copy in `data/pages/<slug>/`, served by the local preview and used by the A/B tests). The old version is archived and the click is logged. Nothing is sent to iu.de or any CMS. Every "publish" in this file means this.
 
 **Rule-improvement loop** (decided by Stefan 2026-12-01). Word lists and thresholds in `config/text_rules.yaml` improve from what the checks find:
 1. **Log every hit:** phrase, page, surrounding sentence → `data/check_log.jsonl`.
 2. **Find mistakes both ways:** a hit overruled by a human or the judge = false alarm → proposal to remove/narrow; a problem the judge or page-reviewer finds that no list caught = miss → proposal to add.
 3. **Report after every run:** which rules fired, how often they were overruled, proposed changes.
-4. **Stefan approves** each change before it reaches the config; the change log records who decided what and why.
+4. **The user approves** each change before it reaches the config; the change log records who decided what and why.
 5. **Every approved change gets a test:** the real sentence becomes a planted error or a known-good case, so a fixed mistake cannot return unnoticed.
 
 ### 3.6 New programme with no public source
-Core facts (price, duration, modules, admission, recognition) are **decisions IU makes**; no AI can find them. Input is a **programme brief** (`briefs/<slug>.yaml`, ~10 fields) treated as a tier-1 internal source. The system reuses IU-wide facts (trial month, exam format, state recognition of the university), adds tier-2 context (job market), and outputs a **gap list** for missing facts instead of inventing them.
+Core facts about IU's own offer (price, duration, modules, admission, start dates, exams) are **decisions IU makes**; no AI can find them. Input is a **programme brief** (`briefs/<slug>.yaml`, ~10 fields) treated as a tier-1 internal source, **for IU's own offer only** (the user's fact rule, 2026-12-02). Claims about the outside world (state recognition, accreditation, career fields, BAföG) can't come from a brief or from IU's pages. They need an independent official source (e.g. ZFU, Akkreditierungsrat, BERUFENET, BAföG.de); with none, they stay a gap and don't appear on the page. The system reuses IU-wide facts about the offer (trial month, exam format), adds tier-2 context (job market) from independent sources, and outputs a **gap list** for missing facts instead of inventing them.
 
 ---
 
@@ -172,11 +174,11 @@ One local app, three actions, one pipeline underneath.
 
 | Screen / action | Input | Output |
 |---|---|---|
-| **Pages list** | — | All pages with state: `draft · in_review · approved · needs_update · rejected`, scores, last run |
-| **Create** | Programme slug + source URLs, or a programme brief | New page + variants → review queue |
+| **Pages list** | — | All pages with state (what waits for the user, ready to publish, needs update), scores, last run |
+| **Create** | Programme slug + source URLs, or a programme brief | New page + variants; the pipeline decides and logs; exceptions go to the user (§3.5) |
 | **Review** | Any URL (also current iu.de pages) | Audit report: facts found, sources, gates, scores, issues. **No rewrite.** |
-| **Fix / Improve** | URL or page + optional instruction ("too long", "lead with admission") | Rewritten page through all checks → review queue |
-| **Review queue** | — | Side-by-side: page · claim → fact → source quote · check results · diff vs. previous/old page · approve / reject + comment |
+| **Fix / Improve** | URL or page + optional instruction ("too long", "lead with admission") | Rewritten page through all checks; the same automatic decisions and exceptions |
+| **Exceptions and decision log** | — | Only what needs the user (§3.5): open exceptions and pages ready to publish, plus every logged decision with its reason. Side-by-side: page · claim → fact → source quote · check results · diff vs. previous/old page. The user resolves an exception or overrules a decision with a reason (classified fact/rule/check/page-specific), or clicks **Publish** (local only, §3.5) |
 | **Compare** | Old IU page vs. new page | Both scored on the same proxies (§2) |
 
 Click any sentence to see its fact id, value, source URL and quote. This is the demo moment.
@@ -214,7 +216,7 @@ Different prices per person · fake urgency or scarcity · claims about the pers
 
 ## 6. Experiment design, tracking and learning loop (run in the case)
 
-> Changed 2026-12-01 by Stefan: A/B tests are **run**, and learnings feed back into the user flow. Stefan approves every winning change. **For the case, everything runs locally with simulated visitors** and our own simple tracking; no external host or tracking service. Real hosting/tracking (e.g. a static host + PostHog EU) is a later swap behind the same interface. Draft: `docs/proposal_handover_update_tracking.md`.
+> Changed 2026-12-01 by Stefan: A/B tests are **run**, and learnings feed back into the user flow. A clear winner is **promoted to live by the pipeline** (the user chose "Auto-promote winners", 2026-12-02), using the fixed statistical rule, and logged with why; the user can overrule afterwards. Other new versions still wait for the user's Publish click (local only, §3.5). **For the case, everything runs locally with simulated visitors** and our own simple tracking; no external host or tracking service. Real hosting/tracking (e.g. a static host + PostHog EU) is a later swap behind the same interface. Draft: `docs/proposal_handover_update_tracking.md`.
 
 ### 6.1 Local test pages, own tracking, simulated visitors
 - **Hosting:** pages are served locally (one command). Every page carries `noindex` and a banner "Fallstudie – nicht die offizielle IU-Seite", so a later real deploy needs no change.
@@ -223,20 +225,20 @@ Different prices per person · fake urgency or scarcity · claims about the pers
 - **Control:** our copy of today's iu.de page vs. the new page; later variants vs. the default.
 - **CTAs:** tracked as clicks, lead to a "Danke – das ist eine Fallstudie" page. No form collects names or emails (principle 5).
 
-### 6.2 Learning loop (Stefan approves each winner)
+### 6.2 Learning loop (a clear winner auto-promotes; the user can overrule)
 1. **Measure** per page and per intent.
 2. **Learn:** weekly report names weak spots.
 3. **Propose:** agent suggests a new flow (block order, hero, CTA) from already-verified blocks only → `variants/*.yaml`. Never new facts.
 4. **Check:** all gates re-run (one CTA, same core facts, no pressure words). The loop may never learn pressure tactics, even if they get more clicks.
 5. **Test:** A/B vs. the current winner. Minimum sample size fixed before the test starts.
-6. **Approve:** Stefan approves or rejects the winner in the workbench. No automatic bandit.
+6. **Promote:** a fixed statistical rule picks the winner; a clear winner is promoted to live (local, §3.5) by the pipeline and logged with its data and why. The user can overrule afterwards in the workbench. No automatic bandit.
 7. **Log:** every change with its data, decision and result in `data/experiments/`.
 
 ### 6.3 Test design
 1. **Test 1:** new default page vs. current page, 50/50. Primary metric: qualified sign-up rate (lead → enrolment once known). Guardrails: bounce, advisor load, unsubscribe/complaint rate.
 2. **Test 2+:** each intent variant vs. the default **within its own traffic** (e.g. only "ohne Abitur" ad traffic), never 5-way splits across all traffic.
 3. Decide metric, guardrails, minimum detectable effect and duration **before** starting; duration comes from the baseline traffic and conversion IU provides.
-4. No automatic bandit: Stefan approves each winner (decided 2026-12-01).
+4. No automatic bandit: a fixed rule decides, and a clear winner auto-promotes to live, logged; the user can overrule (decided 2026-12-01; auto-promote 2026-12-02).
 
 Write this as `docs/experiment_plan.md`; fill in real numbers from our own tracking as they come in.
 
@@ -349,20 +351,20 @@ For every programme in `config/programmes.yaml`, fetch the hub page, discover it
 *Done when:* every snapshot has url/date/hash/tier; a short findings note lists what's confirmed or wrong in §1.
 
 **Workbench v1** (moved earlier by Stefan on 2026-12-01, so he can follow and review each phase; it grows with every phase, Phase 9 completes it)
-Streamlit app over plain files: Overview (phase status, last fetch and test run), Sources (all snapshots, status, text, meta), **full page preview** of any snapshot (later: our pages) with check hits highlighted, Checks (run the text checks on any page), Gaps (filled from Phase 2), Docs. Review: approve/reject + comment classified fact/rule/check/page-specific → `data/reviews/decisions.jsonl` (feeds §3.5). Buttons: Run fetch (asks before overwriting) and Run tests, with live log.
+Streamlit app over plain files: Overview (phase status, last fetch and test run), Sources (all snapshots, status, text, meta), **full page preview** of any snapshot (later: our pages) with check hits highlighted, Checks (run the text checks on any page), Gaps (filled from Phase 2), Docs. Review: approve/reject + comment classified fact/rule/check/page-specific → `data/reviews/decisions.jsonl` (feeds §3.5; since 2026-12-02 the decision log is `data/decisions/<slug>.jsonl`). Buttons: Run fetch (asks before overwriting) and Run tests, with live log.
 *Done when:* Stefan can open the app, see all snapshots and a full preview of each, run the checks and see hits highlighted, store a classified review decision, and run fetch/tests from the UI.
 
 **Workbench v2** (Stefan, 2026-12-01: organise the workbench around his job — building a page — not around files)
 The page journey (steps live in `config/workflow.yaml`; each lights up as its phase lands):
 1. Find a page or define a new one · 2. Research (existing page + facts out there) · 3. Collect, rank and analyse facts with agents · 4. SEO, keywords, search volume · 5. Write and design the page with facts embedded · 6. Variants per entry point · 7. Interactive / personalisation · 8. Tracking that feeds improvements.
 Screens: **Pages** (one row per page, progress across the 8 steps, "+ New page") · **Page workspace** (steps with Run/Re-run, preview of *our* page with the **checks shown on the page**: marks on each hit with check + rule on hover, a check bar for page-level checks, hard paragraphs underlined; today's iu.de page as a "before" tab) · **Rules & knowledge** (all checks and their rules; edit style guide, glossary, word lists, keyword brief, page blueprint, SEO rules, facts DB — every edit needs a reason, is logged, and a word-list change takes an example sentence that becomes a test; pattern view across pages) · System (tests, fetch, logs) kept small.
-**Keyword research is continuous, aimed at conversion** (Stefan, 2026-12-01): step 4 is a loop, not a one-off. Each run (on demand now, scheduled in Phase 10) suggests keywords per page from public sources — today IU's own pages (FAQ questions, headings, programme × study model), later Google Trends / Search Console / a paid API — each with the source it came from; new suggestions since the last run are flagged; Stefan approves before anything enters `config/keywords.yaml`. From Phase 7–8 every keyword/entry intent gets its conversion signal from tracking (CTA rate per entry intent), so the list is ranked by what converts, and weak keywords are proposed for removal.
-Defaults (Stefan, "build it"): one page per programme; keywords = keyword brief per programme in `config/keywords.yaml` (filled by Stefan/IU, never invented) checked on the page; search volume needs a data source (Google Trends / Keyword Planner / paid API) — decided later.
+**Keyword research is continuous, aimed at conversion** (Stefan, 2026-12-01): step 4 is a loop, not a one-off. Each run (on demand now, scheduled in Phase 10) suggests keywords per page from public sources — today IU's own pages (FAQ questions, headings, programme × study model), later Google Trends / Search Console / a paid API — each with the source it came from; new suggestions since the last run are flagged; the pipeline picks each keyword and logs its reason (§3.5), and the user can overrule; a paid search-volume lookup needs the user's approval (`spend_approval` exception). From Phase 7–8 every keyword/entry intent gets its conversion signal from tracking (CTA rate per entry intent), so the list is ranked by what converts, and weak keywords are proposed for removal.
+Defaults (Stefan, "build it"): one page per programme; keywords = keyword brief per programme in `config/keywords.yaml` (filled by IU, never invented) checked on the page; search volume needs a data source (Google Trends / Keyword Planner / paid API) — decided later.
 *Done when:* Stefan can pick a page, see its progress over the 8 steps, run the built steps, see checks on the page preview, and edit the rule files and facts with logged reasons.
 
 **Phase 2: Facts**
-Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowlist. Conflict detection. Auto-accept vs. review queue per §3.5.
-*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed. "Complete" (proposal 2026-12-02, Stefan to confirm) = every field in `config/fact_fields.yaml` is either a fact or a listed gap, and Stefan has reviewed the review queue.
+Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowlist. Conflict detection. Automatic decisions with logged reasons, exceptions to the user, per §3.5.
+*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed. "Complete" (confirmed by the user 2026-12-02) = every field in `config/fact_fields.yaml` is either a fact or a listed gap, and all fact exceptions are resolved by the user or accepted as gaps.
 
 **Phase 3: Checks first** (before writing)
 Implement all gates and scores. Build the **planted-errors suite** (invented price, quote not in source, "Sie", second CTA, blocked source, urgency phrase, variant with a different fact, unsupported claim). Run **Review** mode on the current iu.de pages → `data/baseline/`.
@@ -387,15 +389,15 @@ Local server, banner, `noindex`, own tracker → `events.jsonl`, thank-you page,
 
 **Phase 8: A/B tests and learning loop** (§6.2)
 Experiment config with sample size fixed upfront, A/B split, report, flow proposals from verified blocks, gates re-run, change log in `data/experiments/`.
-*Done when:* one A/B test runs on simulated visitors, the report is generated automatically (marked "simulated"), and one proposed flow change has passed the gates and waits for Stefan's approval.
+*Done when:* one A/B test runs on simulated visitors, the report is generated automatically (marked "simulated"), and one proposed flow change has passed the gates and waits for its A/B test (a clear winner then auto-promotes, §6.2).
 
 **Phase 9: Workbench UI**
-Pages list with states, Create / Review / Fix, review queue with claim→source click-through, approve/reject + classified comments, approval queue for winning flow changes and for proposed rule/word-list changes (§3.5), experiment log.
-*Done when:* a full loop works in the UI (create → review → reject with comment → fix → approve), and a winning flow change can be approved there.
+Pages list with states, Create / Review / Fix, exceptions and decision log with claim→source click-through, overrule with a classified reason (including an auto-promoted winner), Publish (local only) for released pages, approval of proposed rule/word-list changes (§3.5), experiment log.
+*Done when:* a full loop works in the UI (create → exception → overrule with a reason → fix → mark live (Publish, local only)), and an auto-promoted winner can be overruled there.
 
 **Phase 10: Automation and reproducibility**
-Scheduled re-fetch → source hash changes → `needs_update` → regenerate → gates → queue. After every run, the rule-improvement report (§3.5) proposes list changes for Stefan's approval. Docker + one command. CI runs `pytest` on every change.
-*Done when:* a changed source flows through to an updated page in the queue without manual steps, and a fresh clone runs end to end with one command.
+Scheduled re-fetch → source hash changes → `needs_update` → regenerate → gates → a new version waits for the user's Publish click (local only). After every run, the rule-improvement report (§3.5) proposes list changes for the user's approval. Docker + one command. CI runs `pytest` on every change.
+*Done when:* a changed source flows through to an updated version ready to publish without manual steps, and a fresh clone runs end to end with one command.
 
 **Phase 11: Images, readme, presentation material**
 Image reuse with provenance; generation stub behind flag; vision check. README (setup, run, what each step does, limits). Export the session log index. Note total time spent.

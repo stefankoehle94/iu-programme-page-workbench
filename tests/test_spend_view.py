@@ -200,3 +200,15 @@ def test_plant_hold_and_newer_exception_give_one_card():
 
 def test_hold_from_another_step_is_not_a_request():
     assert pending_holds([{**HOLD, "step": "write"}]) == []
+
+
+def test_plant_same_cause_listed_once_on_the_version_card(tmp_path):
+    """PLANT: the gap and the release it blocks were two 'Still open' lines for one cause."""
+    version(tmp_path, "auto_released")
+    card = {"id": "d_v", "exception_kind": "ready_to_publish", "subject": "refresh:x"}
+    gap = {"id": "d_g", "exception_kind": "top_fact_gap", "reason": "Top fact missing: X",
+           "evidence": {"field": "x"}}
+    rel = {"id": "d_r", "exception_kind": "release_blocked", "reason": "Not released: gaps x",
+           "evidence": {"top_fact_gaps": ["x"]}}
+    ok, reasons = version_ready(tmp_path, "x", "v1", [card, gap, rel], card)
+    assert reasons == ["Still open: Top fact missing: X"]
