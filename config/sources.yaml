@@ -29,6 +29,9 @@ tiers:
 blocked:
   label: Blogs, forums, portals, social media, competitors, AI-generated text
   domains: []
+# Programme briefs (data/briefs/<slug>.yaml, snapshot brief://brief-<slug>) are IU's own
+# statements: tier 1, so they prove only fields with authority iu (the user, 2026-12-02).
+brief_sources: {scheme: brief, tier: 1}
 # Which external field each independent domain may prove. A domain proves nothing else.
 independent_fields:
   akkreditierungsrat.de:         [accreditation]

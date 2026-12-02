@@ -64,7 +64,11 @@ def source_id(url: str) -> str:
 
 
 def tier_for(url: str, sources_cfg: dict):
-    """Tier number for an exactly listed host; 'blocked' for blocked or unknown hosts."""
+    """Tier number for an exactly listed host; 'blocked' for blocked or unknown hosts. A
+    programme brief (brief://...) has the tier config/sources.yaml brief_sources gives it."""
+    brief = sources_cfg.get("brief_sources") or {}
+    if brief and urlsplit(url).scheme == brief.get("scheme"):
+        return int(brief["tier"])
     host = urlsplit(url).netloc.lower()
     if host in (sources_cfg.get("blocked", {}).get("domains") or []):
         return "blocked"
@@ -321,6 +325,10 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
         def snap(url: str, extra: dict) -> str | None:
             if url in done:
                 return done[url]
+            if urlsplit(url).scheme == (sources_cfg.get("brief_sources") or {}).get("scheme", "brief"):
+                fail(url, "brief sources are written by pipeline/brief_source.py, never fetched")
+                done[url] = None
+                return None
             tier = tier_for(url, sources_cfg)
             sid = source_id(url)
             saved = out_dir / sid
@@ -401,7 +409,10 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
         for prog in programmes:
             if only and prog["slug"] != only:
                 continue
-            slug, hub = prog["slug"], prog["hub_url"]
+            slug, hub = prog["slug"], prog.get("hub_url") or ""
+            if not hub:                      # brief-only programme: no iu.de page to fetch
+                manifest["programmes"][slug] = {"hub": None, "models": {}, "dropped_links": {}}
+                continue
             hub_id = snap(hub, {"programme": slug, "role": "hub"})
             entry = {"hub": hub_id, "models": {}, "dropped_links": {}}
             if hub_id:

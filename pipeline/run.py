@@ -144,6 +144,10 @@ def _facts_one(slug: str, args) -> int:
                                 merge_with_previous, render_report, visible_text)
     from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
+    from pipeline.brief_source import brief_raws, snapshot_brief
+    brief_id, brief_problems = snapshot_brief(slug, sources_dir=SOURCES_DIR)
+    for p in brief_problems:                   # refused brief: nothing of it is used
+        print(f"BRIEF REFUSED for {slug}: {p}")
     discovery, selected = ([], None) if args.dry_run else _discover_sources(slug)
     hand = import_hand_saved(_load("sources.yaml").get("hand_saved_pages") or [],
                              _load("sources.yaml"), SOURCES_DIR, ROOT)
@@ -185,11 +189,15 @@ def _facts_one(slug: str, args) -> int:
             print(f"  {sid}: FAILED ({e})")
     from pipeline.facts import model_offer_raws    # one "model offered" fact per model page
     raws += model_offer_raws(slug, SOURCES_DIR, set(sources))
+    if brief_id:                               # one proposal per brief sentence (by rule)
+        from pipeline.brief_source import BRIEFS_DIR
+        raws += brief_raws(slug, BRIEFS_DIR, brief_id)
     from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
     raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources))
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
+    doc["brief"] = {"source_id": brief_id, "problems": brief_problems}
     doc["source_rules"] = discovery
     doc["discovery_none"] = {}
     for d in discovery:
