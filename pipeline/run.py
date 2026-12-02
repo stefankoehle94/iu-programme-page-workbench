@@ -37,7 +37,8 @@ def cmd_fetch(args) -> int:
                          retries=settings.get("retries", 2),
                          backoff_seconds=settings.get("backoff_seconds", 2.0),
                          user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
-                         pause_seconds=settings.get("pause_seconds", 1.0))
+                         pause_seconds=settings.get("pause_seconds", 1.0),
+                         reuse=args.reuse)
     for slug, entry in manifest["programmes"].items():
         print(f"{slug}: hub={'ok' if entry['hub'] else 'FAILED'} "
               f"models={sorted(entry['models']) or 'none found'}")
@@ -45,6 +46,10 @@ def cmd_fetch(args) -> int:
           f"/{len(manifest['iu_wide'])}")
     print(f"Independent pages: {sum(1 for p in manifest['independent'] if p['id'])}"
           f"/{len(manifest['independent'])}")
+    if manifest["reused"]:
+        print(f"Reused saved snapshots: {len(manifest['reused'])}")
+    for sid in manifest["changed"]:
+        print(f"CHANGED {sid}: the page differs from the saved snapshot (needs update)")
     for f in manifest["failures"]:
         print(f"FAILED {f['url']}: {f['reason']}")
     bad = {d.name: verify_snapshot(d) for d in SOURCES_DIR.iterdir() if d.is_dir()}
@@ -76,7 +81,7 @@ def cmd_facts(args) -> int:
     from pipeline.extract import Extractor
     from pipeline.facts import (build_fact_file, fields_for_source, load_fields,
                                 merge_with_previous, render_report, visible_text)
-    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+    from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
     if args.programme not in slugs:
@@ -93,8 +98,8 @@ def cmd_facts(args) -> int:
         return 0
     fields = load_fields()
     model = _load("models.yaml")["agents"]["extractor"]
-    extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw")
-    ind_extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw",
+    extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw")
+    ind_extractor = Extractor(cached_runner(claude_code_runner), model, ROOT / "data" / "facts" / "raw",
                               prompt_path=ROOT / "prompts" / "extractor_independent.md")
     sources_cfg = _load("sources.yaml")
     raws, failed = [], []
@@ -169,10 +174,10 @@ def cmd_import_source(args) -> int:
 
 def cmd_build(args) -> int:
     from pipeline.build.command import build
-    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+    from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     try:
-        code, summary = build(args.programme, claude_code_runner)
+        code, summary = build(args.programme, cached_runner(claude_code_runner))
     except ClaudeUnavailable as e:
         print(f"STOPPED: {e}")
         return 3
@@ -183,11 +188,24 @@ def cmd_build(args) -> int:
     return code
 
 
+def cmd_create(a) -> int:
+    from pipeline import create
+    if a.all:
+        return create.main_all(volume=a.volume, approve_usd=a.approve_usd, refresh=a.refresh)
+    out = create.create_page(a.programme, log=print, volume=a.volume, approve_usd=a.approve_usd,
+                             refresh=a.refresh)
+    print(f"Create page {a.programme}: {out['status']}"
+          + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
     f = sub.add_parser("fetch", help="snapshot hub, model and IU-wide pages")
     f.add_argument("--programme", help="only this programme slug")
+    f.add_argument("--reuse", action="store_true",
+                   help="keep intact saved snapshots; only fetch missing or broken ones")
     f.add_argument("--independent-only", action="store_true",
                    help="only the independent official pages in config/sources.yaml")
     f.set_defaults(func=cmd_fetch)
@@ -202,8 +220,17 @@ def main(argv=None) -> int:
     i.set_defaults(func=cmd_import_source)
     c = sub.add_parser("create", help="the whole process for one page: research, facts, "
                        "keywords, write + checks, release decision (stops only for exceptions)")
-    c.add_argument("--programme", required=True)
-    c.set_defaults(func=lambda a: __import__("pipeline.create", fromlist=["main"]).main(a.programme))
+    target = c.add_mutually_exclusive_group(required=True)
+    target.add_argument("--programme", help="one programme slug")
+    target.add_argument("--all", action="store_true",
+                        help="every programme in config/programmes.yaml (Phase 10)")
+    c.add_argument("--volume", choices=("none", "dry-run", "live"), default=None,
+                   help="keyword search volume; default: cached volumes only, no paid call")
+    c.add_argument("--approve-usd", type=float, default=None,
+                   help="the user's spend cap for --volume live")
+    c.add_argument("--refresh", action="store_true",
+                   help="fetch every page again (default: reuse intact saved snapshots)")
+    c.set_defaults(func=cmd_create)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)
