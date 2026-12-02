@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T01:33:45Z",
+  "decided_at": "2026-12-02T01:43:34Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -14,6 +14,19 @@
       "source": "template:{name} studieren",
       "must_appear": true,
       "decision_id": "d_0f089d294d5c"
+    },
+    {
+      "keyword": "soziale arbeit studium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": 18100,
+      "volume_source": "dataforseo",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "template:{name} studium",
+      "must_appear": true,
+      "decision_id": "d_ed511424614a"
     },
     {
       "keyword": "soziale arbeit studieren ohne abitur",
@@ -131,19 +144,6 @@
       "source": "template:{name} fernstudium kostenlos testen",
       "must_appear": false,
       "decision_id": "d_783d659364b6"
-    },
-    {
-      "keyword": "soziale arbeit studium",
-      "topic": "basics",
-      "search_intent": "commercial",
-      "volume": 18100,
-      "volume_source": "dataforseo",
-      "target": "h1",
-      "section": "head",
-      "priority": "long_tail",
-      "source": "template:{name} studium",
-      "must_appear": false,
-      "decision_id": "d_5e4bfd1679af"
     },
     {
       "keyword": "soziale arbeit fernstudium",

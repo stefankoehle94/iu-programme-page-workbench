@@ -67,5 +67,6 @@ templates:
   - {pattern: "{name} berufsfelder",                   topic: career, search_intent: informational, target: heading, needs: [{field: career_fields}]}
   - {pattern: "Was kann ich nach dem Studium {Name} beruflich machen?", topic: career, search_intent: informational, target: faq, needs: [{field: career_fields}]}
 
-limits: {max_secondary: 5, max_long_tail: 10}
+# max_variants: close word forms of the primary (e.g. studieren/studium), user rule 2026-12-02: at most 2.
+limits: {max_secondary: 5, max_long_tail: 10, max_variants: 2}
 intent_weight: {transactional: 3, commercial: 2, informational: 1, navigational: 1}   # conversion first

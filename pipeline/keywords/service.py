@@ -12,14 +12,16 @@ from pathlib import Path
 from pipeline.decisions import (EXCEPTION_KINDS, append_decision, latest, load_decisions,
                                 open_exceptions)
 from pipeline.keywords.candidates import build_candidates
-from pipeline.keywords.pick import missing_fields, backing, is_usable_fact, pick_keywords, pick_score
+from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, missing_fields,
+                                    pick_keywords, pick_score)
 from pipeline.keywords.volume import _valid_volume, apply_volumes
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
           "navigational"}
 INTENTS = {"informational", "commercial", "transactional", "navigational"}
 TARGETS = {"title", "h1", "meta", "heading", "section", "faq", "cta"}
-PRIORITIES = ["primary", "secondary", "long_tail"]
+PRIORITIES = ["primary", "primary_variant", "secondary", "long_tail"]
+MAX_VARIANTS = 2
 FIELDS = ["keyword", "topic", "search_intent", "volume", "volume_source", "target", "section",
           "priority", "source", "must_appear", "decision_id"]
 EXTRA_SECTIONS = {"head", "faq"}
@@ -79,6 +81,20 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
                         problems.append(f"{name!r}: fact {i} is unknown or not usable")
     if primaries > 1:
         problems.append(f"{primaries} primary keywords; at most 1 per page")
+    variants = [k for k in doc.get("keywords", []) if k.get("priority") == "primary_variant"]
+    prim = next((k["keyword"] for k in doc.get("keywords", []) if k.get("priority") == "primary"),
+                None)
+    if len(variants) > MAX_VARIANTS:
+        problems.append(f"{len(variants)} primary variants; at most {MAX_VARIANTS} per page")
+    for v in variants:
+        if prim is None:
+            problems.append(f"{v.get('keyword')!r}: primary variant without a primary keyword")
+            continue
+        dec = by_id.get(v.get("decision_id"))
+        if dec is not None and (dec.get("evidence") or {}).get("variant_of") != prim:
+            problems.append(f"{v.get('keyword')!r}: primary variant, but its decision says "
+                            f"variant_of {(dec.get('evidence') or {}).get('variant_of')!r}, "
+                            f"not the primary {prim!r}")
     return problems
 
 
@@ -176,6 +192,38 @@ def _apply_overrules(cands, picked, facts, templates, allowed_statuses, overrule
     return sorted(picked, key=lambda p: PRIORITIES.index(p["priority"])), conflicts
 
 
+def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules):
+    """Up to max_variants close variants of the final primary become "primary_variant"."""
+    primary = next((p for p in picked if p["priority"] == "primary"), None)
+    limit = min(templates["limits"].get("max_variants", MAX_VARIANTS), MAX_VARIANTS)  # user: max 2
+    if primary is None or limit <= 0:
+        return picked
+    field_of = {f["id"]: f["field"] for f in facts}
+    found = []
+    for c in cands:
+        if c["keyword"] in overrules or c["target"] == "faq":   # user ruling wins; FAQ stays FAQ
+            continue
+        why = is_close_variant(c, primary)
+        ids = backing(c, facts, allowed_statuses) if why else []
+        if ids:
+            found.append((c, ids, why))
+    found.sort(key=lambda t: (t[0].get("volume") is None, -(t[0].get("volume") or 0),
+                              -pick_score(t[0], len(t[1]), templates["intent_weight"]),
+                              t[0]["keyword"]))
+    chosen = found[:limit]
+    names = {c["keyword"] for c, _, _ in chosen}
+    picked = [p for p in picked if p["keyword"] not in names]
+    for i, (c, ids, why) in enumerate(chosen):
+        place = ({"target": "h1", "section": "head"} if i == 0 else
+                 {"target": "heading", "section": templates["topics"][c["topic"]]["section"]})
+        fields = list(dict.fromkeys(field_of[x] for x in ids))
+        picked.append({**c, **place, "fact_ids": ids, "priority": "primary_variant",
+                       "must_appear": True, "variant_of": primary["keyword"],
+                       "score": pick_score(c, len(ids), templates["intent_weight"]),
+                       "reason": f"{why} Backed by usable fact(s) for {', '.join(fields)}."})
+    return sorted(picked, key=lambda p: PRIORITIES.index(p["priority"]))
+
+
 def _same(prev: dict, action: str, reason: str, evidence: dict) -> bool:
     return (prev["action"], prev["reason"], prev["evidence"]) == (action, reason, evidence)
 
@@ -204,6 +252,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     picked, gaps = pick_keywords(cands, facts, templates, allowed_statuses)
     picked, conflicts = _apply_overrules(cands, picked, facts, templates, allowed_statuses,
                                          {k: o for k, o in overrules.items() if k not in dropped})
+    picked = _add_variants(picked, cands, facts, templates, allowed_statuses, overrules)
     conflict_kw = {kw for kw, _ in conflicts}
     gaps = [g for g in gaps if g["keyword"] not in conflict_kw]
     picked_kw, gap_kw = {p["keyword"] for p in picked}, {g["keyword"] for g in gaps}
@@ -219,7 +268,8 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
                                   "volume_source": p["volume_source"],
                                   "allowed_statuses": list(allowed_statuses),
                                   "intent_weight": templates["intent_weight"]}
-                     | ({"user_overrule": p["user_overrule"]} if p.get("user_overrule") else {})})
+                     | ({"user_overrule": p["user_overrule"]} if p.get("user_overrule") else {})
+                     | ({"variant_of": p["variant_of"]} if p.get("variant_of") else {})})
     open_exc = {(e["subject"], e.get("exception_kind")) for e in open_exceptions(existing)}
     for kw, o in conflicts:
         if (kw, "unresolved_conflict") not in open_exc:
