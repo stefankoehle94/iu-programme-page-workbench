@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.build.render import render
+from pipeline.create import RUN_KINDS
 from pipeline.decisions import append_decision, latest, load_decisions, open_exceptions
 from pipeline.experiments import propose
 from pipeline.experiments.analyse import arm_stats, decide
@@ -94,6 +95,36 @@ def run_experiment(spec: dict, rule: dict, *, exp_dir: Path, events_path: Path,
     return result
 
 
+RELEASED = "auto_released"
+
+
+def _ts(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _page_exceptions(decisions_dir: Path, slug: str, page_report: dict | None):
+    """Open exceptions that hold the page back, and those not counted (with why).
+
+    A run exception (outcome of one build, kinds in pipeline.create.RUN_KINDS) logged before
+    the current page was built belongs to a replaced build: create.py closes those itself on
+    its next run, but a build started another way leaves them open. They don't count. Every
+    other open exception (e.g. a top-fact gap) counts, however old. ready_to_publish never
+    blocks: it is the user's publish step."""
+    built = (page_report or {}).get("built_at")
+    counted, ignored = [], []
+    for e in open_exceptions(load_decisions(decisions_dir, slug)):
+        kind = e["exception_kind"]
+        if kind == "ready_to_publish":
+            continue
+        label = f"{kind} ({e['subject']})"
+        if built and kind in RUN_KINDS and _ts(e["at"]) < _ts(built):
+            ignored.append({"exception": label, "at": e["at"], "id": e["id"],
+                            "why": f"older than the current build ({built})"})
+        else:
+            counted.append(label)
+    return counted, ignored
+
+
 def _gate_rows(results) -> list[dict]:
     return [{"name": r.name, "passed": r.passed, "issues": list(r.issues)} for r in results]
 
@@ -114,7 +145,8 @@ def _write_variant(path: Path, variant: dict) -> None:
 def propose_flow(plan: dict, decision: dict, intent_rates: dict, page: dict, *,
                  facts_by_id: dict, allowed: set, source_urls: dict, sources_cfg: dict,
                  rules: dict, flow_cfg: dict, exp_dir: Path, decisions_dir: Path,
-                 variants_path: Path, at: str | None = None) -> dict:
+                 variants_path: Path, page_report: dict | None = None,
+                 at: str | None = None) -> dict:
     spec = plan["spec"]
     stamp = at or _now()
     log = {"at": stamp, "experiment": spec["id"], "kind": "proposal"}
@@ -142,11 +174,16 @@ def propose_flow(plan: dict, decision: dict, intent_rates: dict, page: dict, *,
     broken = [g["name"] for g in base if not g["passed"]]
     # A page with an open exception (e.g. a top-fact gap) is a valid test baseline, but no flow
     # built on it may move towards release while the exception is open (Control 2026-12-02).
-    page_exc = [f"{e['exception_kind']} ({e['subject']})"
-                for e in open_exceptions(load_decisions(Path(decisions_dir), spec["slug"]))
-                if e["exception_kind"] != "ready_to_publish"]
-    if broken or page_exc:
+    page_exc, ignored = _page_exceptions(Path(decisions_dir), spec["slug"], page_report)
+    status = (page_report or {}).get("status")
+    if broken or page_exc or status != RELEASED:
         why = []
+        if not page_report:
+            why.append("not run: no build report for the default page, so its release "
+                       "status is unknown")
+        elif status != RELEASED:
+            why.append(f"the default page is not released (build status '{status}'; "
+                       f"a flow is proposed only from a released page)")
         if broken:
             why.append(f"the default page itself fails gates {', '.join(broken)} "
                        f"(rebuild it from the current facts)")
@@ -162,6 +199,7 @@ def propose_flow(plan: dict, decision: dict, intent_rates: dict, page: dict, *,
                             subject=subject, action="hold", reason=reason,
                             evidence={"default_page_gates": base, "weak_spot": spot,
                                       "open_page_exceptions": page_exc,
+                                      "page_status": status,
                                       "simulated": True}, at=stamp)
         _log(exp_dir, {**log, "status": "blocked", "reason": reason, "gates": base})
         return {"status": "blocked", "variant": None, "gates": base, "reason": reason,
@@ -178,7 +216,9 @@ def propose_flow(plan: dict, decision: dict, intent_rates: dict, page: dict, *,
     evidence = {"intent": spot["intent"], "section": spot["section"],
                 "cta_rate": spot["cta_rate"], "views": spot["views"], "simulated": True,
                 "min_views_per_intent": flow_cfg.get("min_views_per_intent"),
-                "section_order": variant["section_order"], "gates": gates}
+                "section_order": variant["section_order"], "gates": gates,
+                "page_status": status, "page_built_at": page_report.get("built_at"),
+                "ignored_page_exceptions": ignored}
     failed = [g["name"] for g in gates if not g["passed"]]
     slug = spec["slug"]
     if failed:

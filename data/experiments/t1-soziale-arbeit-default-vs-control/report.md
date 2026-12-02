@@ -28,7 +28,7 @@ Hold: control stays. Difference not clear enough: cta_rate 4.4% (control) vs 2.6
 
 ## Weakest spot
 
-Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own question is answered in section 'admission', which is not near the top, so the proposal moves it directly under the hero.
+Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own question is answered in section 'admission', which is not near the top, so the proposal moves it to the top, directly after the hero block (hero and fact box).
 
 ## Not measured
 
@@ -38,7 +38,9 @@ Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own 
 
 ## Flow proposal
 
-Status: **blocked**. Blocked: the page has open exceptions: release_blocked (run:write) (the user resolves them first). No flow is proposed until then; afterwards run `python -m pipeline.experiments propose t1-soziale-arbeit-default-vs-control`.
+Status: **proposed**. Entry intent 'ohne-abitur' has the lowest CTA rate (1.8% of 165 views). Its own question is answered in section 'admission', which is not near the top, so the proposal moves it to the top, directly after the hero block (hero and fact box).
+
+- Variant `flow-ohne-abitur` for entry intent `ohne-abitur`: section order hero → admission → content → cost → time_model → recognition → career → faq → next_step. Same text, facts, hero and CTA.
 
 | gate | result | issues |
 |---|---|---|
@@ -48,3 +50,5 @@ Status: **blocked**. Blocked: the page has open exceptions: release_blocked (run
 | du | pass | – |
 | one_primary_cta | pass | – |
 | no_pressure | pass | – |
+
+It waits for the user (exception `ready_to_publish`). Publishing it starts Test 2 within this intent's own traffic.

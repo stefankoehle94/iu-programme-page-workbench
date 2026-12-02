@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soziale Arbeit studieren: Bachelor an der IU</title>
+<meta name="description" content="Soziale Arbeit Bachelor und Studium an der IU: Erfahre mehr zu Studienformen, Zulassung, Kosten und Berufsfeldern.">
+<style>
+/* IU design language (Stefan 2026-12-02, Phase 4b step 2). Values from docs/design_system.md
+   Part 1 (iu.de Tailwind build, fetched 2026-12-01). No web font, logo or images are loaded.
+   Swap a variable here to restyle every page. */
+:root {
+  --text: #1d1d1f;          /* gray-1000 */
+  --muted: #59595e;         /* gray-800 */
+  --bg: #ffffff;
+  --gray-50: #f3f3f5;       /* section theme "gray" */
+  --gray-200: #d9d9dd;      /* strokes */
+  --accent: #00f9ff;        /* default accent (blue) */
+  --accent-light: #d2fafb;  /* scheme-light, hover */
+  --font: "Source Sans Pro", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font: 400 1rem/1.5 var(--font); color: var(--text); background: var(--bg);
+       -webkit-font-smoothing: antialiased; }
+main { margin: 0; }
+
+/* sections: full-width bands, content in a container */
+section { padding: 3rem 0; }
+section[data-theme="white"] { background: var(--bg); }
+section[data-theme="gray"] { background: var(--gray-50); }
+section[data-theme="scheme-light"] { background: var(--accent-light); }
+.container { max-width: 80rem; margin: 0 auto; padding: 0 1rem; }
+.measure { max-width: 48rem; }
+
+/* type scale (rich-text h1/h2: 2xl → 3xl → 4xl; weights 400/700 only) */
+h1, h2 { font-weight: 700; line-height: 1.2; margin: 0 0 1rem; }
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; line-height: 1.556; font-weight: 700; }
+p { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.hero p { font-size: 1.25rem; }
+
+/* fact box "Kurz und knapp" */
+.factbox dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+              gap: 1rem; margin: 0; }
+.factbox .tile { background: var(--bg); border: 1px solid var(--gray-200); border-radius: 1rem;
+                 padding: 1rem 1.25rem; }
+.factbox dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+              color: var(--muted); margin-bottom: 0.25rem; }
+.factbox dd { margin: 0 0 0.25rem; font-weight: 700; }
+.factbox dd .model { font-weight: 400; color: var(--muted); }
+
+/* tables (per study model) */
+table { width: 100%; max-width: 48rem; border-collapse: collapse; margin: 1rem 0;
+        background: var(--bg); border: 1px solid var(--gray-200); border-radius: 1rem; overflow: hidden; }
+th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+/* the one primary CTA: accent pill, dark border, uppercase, bold */
+.cta { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 1rem 1.5rem;
+       border: 2px solid var(--text); border-radius: 9999px; background: var(--accent);
+       color: var(--text); font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+       letter-spacing: 0.02em; text-decoration: none; margin-top: 0.5rem; }
+.cta:hover { background: var(--accent-light); }
+.cta:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* links in text: bold, underlined; underline removed on hover */
+a { color: inherit; }
+.measure a, section.sources a { font-weight: 700; }
+a:hover { text-decoration: none; }
+
+/* claims and footnotes */
+.claim[data-fact-ids] { cursor: help; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+@media (min-width: 40rem) { .container { padding: 0 1.5rem; } }
+@media (min-width: 48rem) {
+  section { padding: 4rem 0; }
+  h1 { font-size: 2.25rem; } h2 { font-size: 1.875rem; }
+}
+@media (min-width: 64rem) {
+  .container { padding: 0 2rem; }
+  h1 { font-size: 3rem; max-width: 48rem; } h2 { font-size: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" data-section="hero" data-theme="gray">
+<div class="container">
+<h1 data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1">Soziale Arbeit (B.A.) studieren</h1>
+
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s1" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1 f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81">Du kannst den Bachelor of Arts Soziale Arbeit in verschiedenen Studienformen studieren.</span> <span class="claim" data-sentence-id="s2" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9">Soziale Arbeit im dualen Studium gibt es als Duales Studium und als Duales myStudium.</span> <span class="claim" data-sentence-id="s3" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_d5d00f">Im Fernstudium kannst Du über Deine Studiendauer selbst entscheiden.</span></p>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="fact_box factbox" data-section="fact_box" data-theme="white">
+<div class="container">
+
+<h2>Kurz und knapp</h2>
+
+<dl>
+<div class="tile"><dt>Abschluss</dt><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1">Bachelor of Arts (B.A.) Soziale Arbeit</dd></div>
+<div class="tile"><dt>Studiendauer je Zeitmodell</dt><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3"><span class="model">Duales Studium: </span>7 Semester</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"><span class="model">Duales myStudium: </span>7 Semester</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c"><span class="model">Fernstudium: </span>36, 48 oder 72 Monate, je nach Zeitmodell</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65"><span class="model">Fernstudium Teilzeit I: </span>48 Monate</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797"><span class="model">Fernstudium Teilzeit II: </span>72 Monate</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3"><span class="model">Fernstudium Vollzeit: </span>36 Monate</dd></div>
+<div class="tile"><dt>Preis je Studien- und Zeitmodell</dt><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254"><span class="model">Duales Studium: </span>0€, Praxispartner übernimmt Studiengebühren</dd></div>
+<div class="tile"><dt>ECTS-Punkte</dt><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"><span class="model">Duales Studium: </span>180 ECTS</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d"><span class="model">Duales myStudium: </span>210 ECTS</dd><dd data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e"><span class="model">Fernstudium: </span>180 ECTS</dd></div>
+</dl>
+
+</div>
+</section>
+
+<section class="admission" data-section="admission" data-theme="gray">
+<div class="container">
+
+<h2>Kann ich das studieren?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s9" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0">Du kannst Soziale Arbeit ohne Abitur studieren, zum Beispiel mit einem Meisterbrief.</span> <span class="claim" data-sentence-id="s10" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0">Auch mit einer mindestens zweijährigen Berufsausbildung und darauf aufbauend mindestens drei Jahren Berufserfahrung ist das möglich.</span> <span class="claim" data-sentence-id="s11" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd">Das Soziale Arbeit Studium ist ganz ohne NC möglich.</span> <span class="claim" data-sentence-id="s12" data-fact-ids="f_src_iu-de_duales-studium_faq_admission_abitur_all_4c5bb5">Mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium zugelassen werden.</span></p>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="content" data-section="content" data-theme="white">
+<div class="container">
+
+<h2>Was lernst Du?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s4" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e">Im Fernstudium lernst Du zeit- und ortsunabhängig, mit interaktiven Online-Lehrveranstaltungen.</span> <span class="claim" data-sentence-id="s5" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_contents_all_e002ce">Die Inhalte reichen von Sozialpädagogik und Beratung bis zu Recht und professioneller Fallarbeit.</span> <span class="claim" data-sentence-id="s6" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182">In den höheren Semestern kannst Du einen fachlichen Schwerpunkt wählen.</span> <span class="claim" data-sentence-id="s7" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09">Im Dualen Studium arbeitest Du 20 h/Woche bei Deinem Praxispartner-Unternehmen.</span> <span class="claim" data-sentence-id="s8" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131">Für die staatliche Anerkennung ist im Fernstudium ein Praktikum im Umfang von 100 Tagen notwendig.</span></p>
+
+<div class="table-scroll"><table>
+<thead><tr><th>Studienmodell</th><th>Lernmethode</th><th>Praxis / Praktikum</th><th>Auslandssemester</th></tr></thead>
+<tbody>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_a33ff4 f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09"><th scope="row">Duales Studium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_a33ff4">Lehrveranstaltungen an zwei Tagen pro Woche am Campus</td><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09">Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.</td><td></td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-myStudium_c9eedb"><th scope="row">Duales myStudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-myStudium_c9eedb">Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.</td><td></td><td></td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131 f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_60b32b"><th scope="row">Fernstudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e">Zeit- &amp; ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea</td><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131">Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.</td><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_60b32b">Optional möglich</td></tr>
+</tbody>
+</table></div>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="cost" data-section="cost" data-theme="gray">
+<div class="container">
+
+<h2>Was kostet das Studium?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s13" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254">Bei den Kosten für das Studium Soziale Arbeit zahlst Du im Dualen Studium 0€, denn Dein Praxispartner übernimmt Deine Studiengebühren.</span> <span class="claim" data-sentence-id="s14" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de">Im Fernstudium kannst Du 1 Monat kostenlos testen.</span> <span class="claim" data-sentence-id="s15" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de">Gebühren zahlst Du dafür nur, wenn Du weitermachst.</span> <span class="claim" data-sentence-id="s16" data-fact-ids="f_src_iu-de_finanzielles_kosten_funding_all_f20448">Ob Stipendium, BAföG, Studienkredit oder Unterstützung durch Deinen Arbeitgeber – es gibt viele Wege, Dein Studium zu finanzieren.</span></p>
+
+<div class="table-scroll"><table>
+<thead><tr><th>Studienmodell</th><th>Preis je Studien- und Zeitmodell</th><th>Probemonat</th><th>Finanzierung / Kostenübernahme</th></tr></thead>
+<tbody>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254 f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_795543"><th scope="row">Duales Studium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254">0€, Praxispartner übernimmt Studiengebühren</td><td></td><td data-fact-ids="f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_795543">Praxispartner übernimmt die Studiengebühren komplett</td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de"><th scope="row">Fernstudium</th><td></td><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de">1 Monat kostenlos testen</td><td></td></tr>
+</tbody>
+</table></div>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="time_model" data-section="time_model" data-theme="white">
+<div class="container">
+
+<h2>Passt das Studium in mein Leben?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s17" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c">Im Fernstudium dauert das Studium 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.</span> <span class="claim" data-sentence-id="s18" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65">Du kannst Soziale Arbeit im Fernstudium in Teilzeit studieren: In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate.</span> <span class="claim" data-sentence-id="s19" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797">In Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate.</span> <span class="claim" data-sentence-id="s20" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5">Im Dualen Studium ist der Studienstart 2x im Jahr möglich, am 1. April und am 1. Oktober.</span> <span class="claim" data-sentence-id="s21" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_ae143c">Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.</span></p>
+
+<div class="table-scroll"><table>
+<thead><tr><th>Studienmodell</th><th>Studiendauer je Zeitmodell</th><th>Studienstart</th></tr></thead>
+<tbody>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3 f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5"><th scope="row">Duales Studium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3">7 Semester</td><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5">2x im Jahr: 1. April, 1. Oktober</td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"><th scope="row">Duales myStudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3">7 Semester</td><td></td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02"><th scope="row">Fernstudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c">36, 48 oder 72 Monate, je nach Zeitmodell</td><td data-fact-ids="f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02">Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.</td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797"><th scope="row">Fernstudium Teilzeit II</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797">72 Monate</td><td></td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65"><th scope="row">Fernstudium Teilzeit I</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65">48 Monate</td><td></td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3"><th scope="row">Fernstudium Vollzeit</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3">36 Monate</td><td></td></tr>
+</tbody>
+</table></div>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="recognition" data-section="recognition" data-theme="gray">
+<div class="container">
+
+<h2>Ist der Abschluss anerkannt?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s22" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_state_recognition_all_aa82d4">Du studierst Soziale Arbeit an der IU, die staatlich anerkannt und systemakkreditiert ist.</span> <span class="claim" data-sentence-id="s23" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1">Dein Abschluss ist der Bachelor of Arts Soziale Arbeit.</span> <span class="claim" data-sentence-id="s24" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e">Im Fernstudium hat der Bachelor 180 ECTS-Punkte.</span> <span class="claim" data-sentence-id="s25" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_269736">Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium.</span></p>
+
+<div class="table-scroll"><table>
+<thead><tr><th>Studienmodell</th><th>ECTS-Punkte</th></tr></thead>
+<tbody>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"><th scope="row">Duales Studium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e">180 ECTS</td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d"><th scope="row">Duales myStudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d">210 ECTS</td></tr>
+<tr data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e"><th scope="row">Fernstudium</th><td data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e">180 ECTS</td></tr>
+</tbody>
+</table></div>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="career" data-section="career" data-theme="white">
+<div class="container">
+
+<h2>Was kann ich danach machen?</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s26" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d">Du kannst in Einrichtungen der Sozialen Arbeit, im öffentlichen Dienst, im ambulanten Kontext oder bei Trägern der Sozialen Arbeit arbeiten.</span> <span class="claim" data-sentence-id="s27" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_354931">Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.</span></p>
+
+
+</div>
+
+</div>
+</section>
+
+<section class="faq" data-section="faq" data-theme="gray">
+<div class="container">
+
+<h2>Häufige Fragen</h2>
+
+<div class="measure">
+<h3>Kann ich Soziale Arbeit ohne Abitur studieren?</h3>
+<p><span class="claim" data-sentence-id="s28" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0">Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.</span></p>
+<h3>Was kostet das Studium Soziale Arbeit?</h3>
+<p><span class="claim" data-sentence-id="s29" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254">Im Dualen Studium zahlst Du 0€, denn Dein Praxispartner übernimmt Deine Studiengebühren.</span> <span class="claim" data-sentence-id="s30" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de">Im Fernstudium kannst Du 1 Monat kostenlos testen.</span> <span class="claim" data-sentence-id="s31" data-fact-ids="f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de">Gebühren zahlst Du dafür nur, wenn Du weitermachst.</span></p>
+</div>
+
+</div>
+</section>
+
+<section class="next_step" data-section="next_step" data-theme="white">
+<div class="container">
+
+<h2>Dein nächster Schritt</h2>
+
+<div class="measure">
+<p><span class="claim" data-sentence-id="s32">Wenn Du mehr wissen möchtest, schau Dir in Ruhe die Broschüre an.</span></p>
+
+<a class="cta" data-cta="primary" href="#">Studienbroschüre anfordern</a>
+</div>
+
+</div>
+</section>
+
+</main>
+</body>
+</html>
