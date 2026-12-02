@@ -291,12 +291,12 @@ def run_refresh(*, cfg: dict, root: Path, runner, now: datetime, slugs: list[str
               "new_versions": [], "thresholds": thresholds,
               "mode": f"manual:{only}" if only else "scheduled"}
 
-    for slug in skipped_off:
-        append_decision(decisions_dir, slug, step=STEP, subject=f"refresh:{slug}", action="skip",
-                        reason="Not checked: auto_refresh off for this programme.",
-                        evidence={"auto_refresh": False,
-                                  "pending_changes": state["pending"].get(slug, [])}, at=now_s)
-        result["skipped"].append(slug)
+    # Switched-off programmes: noted only in the run file, not in the decision log
+    # (Control 2026-12-02: the decision log holds real checks, rebuilds and exceptions).
+    result["skipped_off"] = [{"slug": s, "reason": "auto_refresh off",
+                              "pending_changes": state["pending"].get(s, [])}
+                             for s in skipped_off]
+    result["skipped"].extend(skipped_off)
 
     for slug in targets:
         why_sources = list(state["pending"].get(slug, []))

@@ -400,15 +400,17 @@ def test_load_refresh_config_custom_path(tmp_path):
 
 # auto_refresh switch ----------------------------------------------------------
 def test_default_off_no_fetch_no_create_all_skip(w):
-    """With auto_refresh off everywhere, nothing runs and every slug logs a skip."""
+    """With auto_refresh off everywhere, nothing runs; the skip goes to the run file only."""
     w.cfg["auto_refresh"] = False
     r = Runner("CHANGED src-iu: x\n")
     res = w.run(r)
     assert r.calls == []
     for s in w.slugs:
-        d = w.decisions(s)
-        assert [x["action"] for x in d] == ["skip"]
-        assert "auto_refresh off" in d[0]["reason"]
+        assert w.decisions(s) == []        # planted: no daily noise in the decision log
+    assert {x["slug"] for x in res["skipped_off"]} == set(w.slugs)
+    assert all(x["reason"] == "auto_refresh off" for x in res["skipped_off"])
+    run_file = next((w.root / w.cfg["runs_dir"]).glob("refresh_*.json"))
+    assert "auto_refresh off" in run_file.read_text()
     assert res["rebuilt"] == [] and res["fetched"] is False
 
 
@@ -419,8 +421,7 @@ def test_per_programme_override_on(w):
     r = Runner("CHANGED src-iu: x\n")
     w.run(r)
     assert len(r.create_for("prog-a")) == 1 and r.create_for("prog-b") == []
-    assert "auto_refresh off" in w.decisions("prog-b")[0]["reason"]
-    assert w.decisions("prog-b")[0]["action"] == "skip"
+    assert w.decisions("prog-b") == []
 
 
 def test_per_programme_override_off(w):
@@ -429,7 +430,7 @@ def test_per_programme_override_off(w):
     r = Runner("CHANGED src-iu: x\n")
     w.run(r)
     assert len(r.create_for("prog-a")) == 1 and r.create_for("prog-b") == []
-    assert "auto_refresh off" in w.decisions("prog-b")[0]["reason"]
+    assert w.decisions("prog-b") == []
 
 
 def test_disabled_slug_volumes_not_checked(w):

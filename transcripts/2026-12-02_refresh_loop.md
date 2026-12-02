@@ -25,6 +25,8 @@
   - `promote_version` now archives the old page and validates names.
 - **Real run:** `make refresh` with the default (off) fetched and rebuilt nothing and logged "skip: auto_refresh off" for all 5 programmes; the demo log lines were removed again.
 
+- **Control (noise):** switched-off programmes are noted only in the run file, not in the decision log.
+
 ## Results
 - `pytest`: 2,214 passed, 5 failed. All 5 failures wait for `stale_data` in `EXCEPTION_KINDS`; with it added locally, all 52 refresh tests pass.
 
@@ -32,7 +34,6 @@
 - `stale_data` exception kind (IU · 1–3). Until then a fallback logs `stale_data_pending`.
 - `valid_until` on time-limited facts (IU · 2).
 - Scheduler install needs the user's OK (Control asks).
-- With auto_refresh off, each scheduled run still logs one "skip" per programme per day.
 
 ## Time spent
 About 1.5 hours.

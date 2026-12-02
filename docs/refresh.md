@@ -7,7 +7,7 @@ A finished page should not change on its own. `auto_refresh` in `config/refresh.
 - Switch on for all programmes: `auto_refresh: true`.
 - Switch on (or off) for one programme: `programmes: {<slug>: {auto_refresh: true}}`. The per-programme value wins.
 - The Workbench reads and writes these same keys.
-- Switched off, a scheduled run does nothing for that programme and logs "skip: auto_refresh off".
+- Switched off, a scheduled run does nothing for that programme; the run file (`data/runs/refresh_<time>.json`, `skipped_off`) notes "auto_refresh off". The decision log stays quiet: it only gets real checks, rebuilds and exceptions.
 - A one-off check always works: `python -m pipeline.refresh --programme <slug>` (fetches now, even if checked recently).
 
 ## What one run does (programmes switched on)
