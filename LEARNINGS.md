@@ -21,6 +21,7 @@
 - Phase 2b: the real re-run found 3 bugs the plants missed (prices quoted without amounts, "im Dualen Studium" inflection, "staatliche Anerkennung" in a practice fact). Run real data before calling a gate done.
 
 - Phase 2c: the real run caught two traps no plan listed: an official page about three universities, and a "für fünf Jahre" accreditation from 2021. Run real sources before trusting a new source type.
+- Source discovery by rule (search / topic / disabled) gave comparable results for all 5 programmes from a clean state in one command; a gap now names the rule that could not find a source.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
@@ -44,6 +45,8 @@
 
 - Phase 2b: two sessions built the same decision step in parallel (fact_decide vs log_decisions) because ownership moved mid-task. Move ownership before work starts, not during.
 - Phase 2b: the first fact rule let IU's own pages prove claims about the outside world; Stefan had to point it out. Ask "who is the authority for this claim?" per field up front.
+- A prefix match ("title starts with the name") would have picked another programme's page; compare the whole title head. And a robots.txt timeout once cost a whole field: retry network errors, then fail closed.
+- Logging an exception again with new evidence left the old copy open (6 open copies of one exception); a newer copy must close the older one.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).
