@@ -24,7 +24,7 @@ import streamlit.components.v1 as components  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import data, facts as factsdb, keywords as kwdb, review, rules as rulesdb, workflow  # noqa: E402
+from app import data, facts as factsdb, keywords as kwdb, rationale, review, rules as rulesdb, workflow  # noqa: E402
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
                                   load_explanations, load_glossary, load_rules,
@@ -197,8 +197,38 @@ def workspace_screen() -> None:
         with st.container(border=True):
             st.markdown(f"**{step['id']}. {step['name']}**  ·  click the chip again to close")
             step_panel(step, prog)
+    why_this_page(prog["slug"])
     st.subheader("Page with checks")
     preview_panel(prog)
+
+
+RATIONALE_LABEL = {"keywords": "Keywords", "sections": "Sections", "facts": "Facts",
+                   "decisions": "Decisions", "checks": "Checks"}
+
+
+def why_this_page(slug: str) -> None:
+    """Between the strip and the preview (Stefan, 2026-12-02): 5-line TL;DR always visible,
+    the full report one click away. Source: data/pages/<slug>/rationale.json."""
+    r = rationale.load_rationale(slug, PAGES)
+    with st.container(border=True):
+        st.markdown("**Why this page**")
+        if r["status"] != "ok":
+            st.markdown(f"<span style='color:#888'>⚪ not run: {escape(r['missing'])}</span>",
+                        unsafe_allow_html=True)
+            return
+        st.markdown(rationale.tldr_markdown(r["tldr"]))      # escaped: shown as text only
+        if r["tldr_more"]:
+            st.caption(f"+{r['tldr_more']} more line(s): the page builder wrote more than 5")
+        with st.expander("Full report: keywords, sections, facts, decisions, checks"):
+            for part, rows in r["parts"].items():
+                st.markdown(f"**{RATIONALE_LABEL[part]}**")
+                if rows:
+                    try:
+                        st.dataframe(pd.DataFrame(rows), **WIDE)
+                    except Exception:            # never let one odd part break the screen
+                        st.caption("not run: these rows can't be shown as a table")
+                else:
+                    st.caption("not run: the page builder wrote nothing for this part")
 
 
 def step_panel(step: dict, prog: dict) -> None:
