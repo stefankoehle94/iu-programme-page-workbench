@@ -38,6 +38,7 @@
 - Phase 8: the A/B "Done when" depended on a page another session owns; its staleness only showed at the end. Check that upstream outputs are current (input hashes) before planning a phase on them.
 
 ## Change for the real run
+- Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.
 - 2026-12-02: phases now run in parallel (Phase 7 and keyword research next to Phase 2/4b). This replaces "one phase at a time". Decide it at the start, not mid-run.
 - Finish setup (plugins, flags, global CLAUDE.md), then start a new session before Phase 0.

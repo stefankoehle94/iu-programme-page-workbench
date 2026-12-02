@@ -130,3 +130,39 @@ Input: `data/keywords/<slug>.json`, shape agreed with Control:
   - Rendered as `<section data-section="faq">` with `<h3>` per question and the answer `<p>`.
   - No FAQPage JSON-LD: the page has no `<script>` (a design test). Google stopped showing FAQ rich results on 2026-05-07 (`docs/seo_rules.md`).
 - **New gate `no_keyword_stuffing`:** fails when the same keyword phrase occurs more than 3 times in one section (DRAFT threshold from `docs/seo_rules.md`). It is not run without a keyword map, and it is required.
+
+## "Why this page" rationale (Stefan: "Yes, build it"; Workbench shape from app/rationale.py)
+`pipeline/build/rationale.py`:
+- `build_rationale(slug, report, page, fact_doc, keyword_map, decisions, build_cfg, settings) -> dict`
+- `write_rationale(out_dir, rationale)` writes `rationale.json` and `rationale.md`.
+
+`command.build()` calls it last, also when the page is an exception. Template text only, no model. Every row is built from logged data: `report.json` (incl. `trace`), `page.json`, `data/facts/<slug>.json`, `data/keywords/<slug>.json`, `data/decisions/<slug>.jsonl`, config.
+
+Shape (extra keys allowed; the Workbench shows nested values as text):
+- `tldr`: at most 5 lines:
+  - main keyword with volume (or "no volume data") and the reason from its decision;
+  - the first deciding question on the page;
+  - facts used / usable / gaps;
+  - score total (quality, SEO, target) and status;
+  - open exception reason, or "none".
+- `keywords`: one row per map keyword: `{keyword, where, volume, reason, intent, priority, on_page}`.
+  - `reason` = the decision log entry for its `decision_id`.
+  - `on_page` = found / missing / skipped (no fact), from keyword_fit and `keywords_skipped`.
+  - Keyword decisions with action `drop` are added as rows with `where: "dropped"`.
+- `sections`: page order: `{section, heading, why, question, fact_ids}`.
+  - `why` is template text: the hero opens the page; the fact box is built by code; a question section is "deciding question #i in config order"; the FAQ comes from keyword-map questions; next_step holds the one CTA.
+- `facts`: `{field, value, source, status, used}`.
+  - Used facts come from `trace`.
+  - Usable but unused facts say "usable, not used by the writer".
+  - Not usable facts carry their status and the reason from the decision log for that fact id.
+  - Gaps are rows with `value: "gap"`.
+- `decisions`: `{subject, action, reason, step}` for every logged decision that is not a routine pick/accept/merge, plus one count line per routine kind, plus the build's own release decision.
+- `checks`: `{name, status, why}` for every check of the released/kept round, `why` = issues or `checked`. Plus one row per score part: `score:<part>` with "value × weight = points, lost N". `score:total` is "0.7 × quality + 0.3 × SEO".
+- `derived`: every number the builder computed itself (e.g. points lost), with how it was computed.
+- A missing input makes that part a single row `"not run: <what is missing>"`. Examples: no keyword file → keywords and the keyword tl;dr line; no decision log → reasons say "not run: no decision log"; no page → sections.
+- **Guards** in the same module:
+  - `check_rationale(rationale, inputs_text)` → CheckResult `rationale`.
+  - It fails when a number in the rationale appears neither in the inputs nor in `derived`.
+  - It fails when a picked keyword has an empty reason.
+  - It fails when tldr has more than 5 lines.
+  - The check result goes into `rationale.json` → `checks` and into `report.json`.
