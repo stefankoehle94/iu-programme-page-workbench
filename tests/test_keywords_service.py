@@ -707,3 +707,40 @@ def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sour
     heads = section_headings()
     d = run(tmp_path, sources, facts_path)
     assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")
+
+
+# ---------- search names (short names people search for, e.g. an abbreviation) ----------
+
+def test_search_names_build_extra_candidates_but_not_questions(tmp_path):
+    prog = {**PROG, "search_names": ["XK"]}
+    kws = {c["keyword"]: c for c in build_candidates(prog, TEMPLATES, tmp_path / "none")}
+    assert "xk studieren" in kws and "x-kurs studieren" in kws
+    assert kws["xk studieren"]["primary_candidate"] is True
+    assert kws["xk studieren"]["needs"] == kws["x-kurs studieren"]["needs"]   # same facts
+    assert "search name" in kws["xk studieren"]["source"]
+    assert not any("XK" in k for k in kws)            # questions ({Name}) keep the full name
+
+
+def test_no_search_names_changes_nothing(tmp_path):
+    a = build_candidates(PROG, TEMPLATES, tmp_path / "none")
+    b = build_candidates({**PROG, "search_names": []}, TEMPLATES, tmp_path / "none")
+    assert a == b
+
+
+def test_search_name_with_more_volume_becomes_primary(tmp_path, sources, facts_path):
+    prog = {**PROG, "search_names": ["XK"]}
+    prov = Fake("fake", lambda ks: {k: (5000 if k.startswith("xk ") else 100) for k in ks})
+    d = run_keywords(prog, facts_path=facts_path, sources_dir=sources, templates=TEMPLATES,
+                     section_keys=SECTION_KEYS, allowed_statuses=ALLOWED, provider=prov,
+                     out_dir=tmp_path / "out", decisions_dir=tmp_path / "dec", now=NOW)
+    prim = next(k for k in d["keywords"] if k["priority"] == "primary")
+    assert prim["keyword"] == "xk studieren"
+
+
+def test_real_programmes_search_names_are_lists_of_strings():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    for p in progs["programmes"]:
+        names = p.get("search_names", [])
+        assert isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names)

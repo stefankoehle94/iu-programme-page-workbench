@@ -1,4 +1,6 @@
 # Programmes the pipeline runs on. Adding a programme = adding one entry here.
+# search_names (optional): short names people search for (e.g. an abbreviation); the keyword
+# service builds search phrases with them too, and search volume decides which leads.
 # Study models are NOT listed: Phase 1 discovers them from each hub page.
 # Degrees are from Handover §1 (observed Dec 2026) and get re-verified in Phase 1.
 # Hub URLs checked on 2026-12-01 (HTTP 200).
@@ -14,6 +16,7 @@ programmes:
   - slug: betriebswirtschaftslehre
     name: Betriebswirtschaftslehre
     degree: B.A.
+    search_names: [BWL]   # what people type (DataForSEO 2026-12-02: "betriebswirtschaftslehre studieren" 170/month); user OK 2026-12-02
     hub_url: https://www.iu.de/bachelor/betriebswirtschaftslehre/
   - slug: gesundheitsmanagement
     name: Gesundheitsmanagement

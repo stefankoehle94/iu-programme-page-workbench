@@ -87,17 +87,25 @@ def build_candidates(programme: dict, templates: dict, sources_dir: Path,
             seen.add(key)
             out.append(c)
 
-    for t in templates["templates"]:
+    # Search names: short names people type instead of the full name (config/programmes.yaml
+    # search_names, e.g. an abbreviation). Used for search phrases only; questions keep the
+    # full name. Same facts back them; search volume decides which one leads.
+    search_names = [n.strip() for n in programme.get("search_names") or [] if n.strip()]
+    variants = [(t, name.lower(), f"template:{t['pattern']}") for t in templates["templates"]]
+    variants += [(t, n.lower(), f"template:{t['pattern']} (search name {n})")
+                 for n in search_names for t in templates["templates"]
+                 if "{name}" in t["pattern"] and "{Name}" not in t["pattern"]]
+    for t, spelled, source in variants:
         if t["topic"] not in topics:
             raise ValueError(f"template {t['pattern']!r}: topic {t['topic']!r} is not in topics")
         section = _section(topics[t["topic"]], t["target"])
-        add({"keyword": t["pattern"].replace("{name}", name.lower()).replace("{Name}", name),
+        add({"keyword": t["pattern"].replace("{name}", spelled).replace("{Name}", name),
              "topic": t["topic"], "search_intent": t["search_intent"],
              "target": placeable_target(t["target"], section, headings),
              "section": section,
              "needs": [dict(n) for n in t["needs"]], "needs_mode": t.get("needs_mode", "all"),
              "primary_candidate": bool(t.get("primary_candidate", False)),
-             "source": f"template:{t['pattern']}"})
+             "source": source})
 
     for d in _own_snapshots(programme["slug"], sources_dir):
         text = (d / "text.txt").read_text(encoding="utf-8")
