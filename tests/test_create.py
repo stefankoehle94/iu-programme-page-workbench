@@ -1,0 +1,182 @@
+"""One "Create page" run (Stefan, 2026-12-02): research -> facts -> keywords -> write/checks ->
+release decision. Stops only for exceptions; every outcome lands in the decision log."""
+import json
+
+import pytest
+
+from pipeline.create import STEP_ORDER, create_page
+from pipeline.decisions import load_decisions, open_exceptions
+
+ALL_BUILT = {k: True for k in ("research", "facts", "seo", "write")}
+
+
+class FakeRunner:
+    """Returns (exit code, output) per step; records the order of calls."""
+
+    def __init__(self, codes=None):
+        self.codes, self.calls = codes or {}, []
+
+    def __call__(self, step, args):
+        self.calls.append(step)
+        return self.codes.get(step, 0), f"{step} ok"
+
+
+def report(tmp_path, status, reason="all checks passed (score 86)", **extra):
+    """The report the (fake) build writes when its write step runs."""
+    (tmp_path / "next_report.json").write_text(json.dumps({"status": status, "decision": {
+        "status": status, "reason": reason}, **extra}), encoding="utf-8")
+
+
+def go(tmp_path, runner, built=ALL_BUILT):
+    def run(step, args):
+        nxt = tmp_path / "next_report.json"
+        if step == "write" and nxt.exists():
+            d = tmp_path / "pages" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "report.json").write_text(nxt.read_text(encoding="utf-8"), encoding="utf-8")
+        return runner(step, args)
+    return create_page("x", runner=run, built=built, decisions_dir=tmp_path / "dec",
+                       pages_dir=tmp_path / "pages")
+
+
+def test_runs_all_steps_in_order(tmp_path):
+    report(tmp_path, "auto_released")
+    r = FakeRunner()
+    go(tmp_path, r)
+    assert r.calls == list(STEP_ORDER) == ["research", "facts", "seo", "write"]
+
+
+def test_released_page_waits_only_for_publish(tmp_path):
+    report(tmp_path, "auto_released")
+    out = go(tmp_path, FakeRunner())
+    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert out["status"] == "ready_to_publish"
+    assert [e["exception_kind"] for e in exc] == ["ready_to_publish"]
+
+
+def test_build_exception_becomes_release_blocked(tmp_path):
+    """PLANT: the build could not release (a required check not run) -> exception, no release."""
+    report(tmp_path, "exception", "not run: keyword_fit (no keyword map for this page)")
+    out = go(tmp_path, FakeRunner({"write": 1}))
+    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert out["status"] == "exception"
+    assert [e["exception_kind"] for e in exc] == ["release_blocked"]
+    assert "keyword" in exc[0]["reason"]
+
+
+@pytest.mark.parametrize("failing", ["research", "seo"])
+def test_failed_step_stops_the_run(tmp_path, failing):
+    """PLANT: a step crashes -> stop there, exception, later steps never run."""
+    r = FakeRunner({failing: 2})
+    out = go(tmp_path, r)
+    assert r.calls[-1] == failing and "write" not in r.calls
+    assert out["status"] == "exception" and out["stopped_at"] == failing
+    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert exc[0]["exception_kind"] == "step_failed"
+
+
+def test_not_built_step_is_an_exception_not_a_pass(tmp_path):
+    """PLANT: keywords not built -> the run stops with 'not built', never a silent pass."""
+    r = FakeRunner()
+    out = go(tmp_path, r, built={**ALL_BUILT, "seo": False})
+    assert "seo" not in r.calls and "write" not in r.calls
+    assert out["status"] == "exception"
+    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert exc[0]["exception_kind"] == "not_built"
+
+
+def test_facts_partial_failure_continues(tmp_path):
+    """facts exit 1 = some sources failed but facts exist: logged, the run goes on."""
+    report(tmp_path, "auto_released")
+    r = FakeRunner({"facts": 1})
+    go(tmp_path, r)
+    assert r.calls == list(STEP_ORDER)
+
+
+def test_missing_report_after_build_is_an_exception(tmp_path):
+    out = go(tmp_path, FakeRunner())
+    assert out["status"] == "exception"
+
+
+def test_rerun_does_not_duplicate_open_exception(tmp_path):
+    report(tmp_path, "exception", "not run: keyword_fit")
+    go(tmp_path, FakeRunner({"write": 1}))
+    go(tmp_path, FakeRunner({"write": 1}))
+    assert len(open_exceptions(load_decisions(tmp_path / "dec", "x"))) == 1
+
+
+def test_new_release_closes_old_blocked_exception(tmp_path):
+    report(tmp_path, "exception", "not run: keyword_fit")
+    go(tmp_path, FakeRunner({"write": 1}))
+    report(tmp_path, "auto_released")
+    go(tmp_path, FakeRunner())
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["ready_to_publish"]
+
+
+def test_gates_still_failing_after_max_rounds_is_hard_fail(tmp_path):
+    """Page builder mapping: max rounds used and the kept round still has failed gates."""
+    report(tmp_path, "exception", "no pass after 3 rounds", kept_round=3,
+           rounds=[{"round": i, "failed": ["du"]} for i in (1, 2, 3)])
+    go(tmp_path, FakeRunner({"write": 1}))
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["hard_fail_3x"]
+
+
+def test_stale_report_from_last_run_is_never_released(tmp_path):
+    """PLANT (review 2026-12-02): build exits 1 before writing a report; the old auto_released
+    report.json from the last run must not become a false ready_to_publish."""
+    report(tmp_path, "auto_released")
+    go(tmp_path, FakeRunner())                       # last run: released, report on disk
+    (tmp_path / "next_report.json").unlink()        # this run's build writes nothing
+
+    class NoReport(FakeRunner):
+        def __call__(self, step, args):
+            super().__call__(step, args)
+            return (1, "FAILED: ValueError: bad input") if step == "write" else (0, "ok")
+
+    out = go(tmp_path, NoReport())
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert out["status"] == "exception" and "ready_to_publish" not in kinds
+
+
+def test_release_closes_old_hard_fail(tmp_path):
+    """hard_fail_3x is a run outcome: a later release closes it."""
+    test_gates_still_failing_after_max_rounds_is_hard_fail(tmp_path)
+    report(tmp_path, "auto_released")
+    go(tmp_path, FakeRunner())
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["ready_to_publish"]
+
+
+def test_same_exception_again_still_closes_other_stale_ones(tmp_path):
+    """An old not_built stays open only if it is this run's outcome."""
+    go(tmp_path, FakeRunner(), built={**ALL_BUILT, "seo": False})          # not_built
+    report(tmp_path, "exception", "not run: keyword_fit")
+    go(tmp_path, FakeRunner({"write": 1}))                                 # release_blocked
+    # an older run outcome still open next to it (e.g. written before the closing existed)
+    from pipeline.decisions import append_decision
+    append_decision(tmp_path / "dec", "x", step="seo", subject="run:seo", action="exception",
+                    exception_kind="not_built", reason="old", evidence={})
+    go(tmp_path, FakeRunner({"write": 1}))                                 # same blocked again
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["release_blocked"]
+
+
+def test_facts_and_keyword_exceptions_survive_a_run(tmp_path):
+    """Create closes only its own run outcomes, never a top_fact_gap or budget_cap."""
+    from pipeline.decisions import append_decision
+    append_decision(tmp_path / "dec", "x", step="facts", subject="price", action="exception",
+                    exception_kind="top_fact_gap", reason="no price", evidence={})
+    report(tmp_path, "auto_released")
+    go(tmp_path, FakeRunner())
+    kinds = sorted(e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x")))
+    assert kinds == ["ready_to_publish", "top_fact_gap"]
+
+
+def test_main_exit_code_zero_for_clean_stop(monkeypatch, tmp_path):
+    """A stop for an exception is the run working as designed: exit 0. Only a crash is non-zero."""
+    import pipeline.create as c
+    monkeypatch.setattr(c, "create_page", lambda slug, log: {"status": "exception",
+                                                             "stopped_at": "write", "outputs": {}})
+    assert c.main("x") == 0

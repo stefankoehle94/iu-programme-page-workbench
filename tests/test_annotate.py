@@ -47,7 +47,8 @@ def test_checkbar_lists_all_results(rules):
            CheckResult("glossary", "gate", False, None, ["x"])]
     bar = run(page("<p>Hi</p>"), res, rules).find("div", id="wb-checkbar")
     text = bar.get_text(" ")
-    assert all(n in text for n in ("du", "seo", "glossary"))
+    # plain names since 2026-12-02 (config/check_explanations.yaml)
+    assert all(n in text for n in ("Du, never Sie", "SEO basics", "Glossary terms"))
     assert "FAIL" in text and "pass" in text and "60" in text
     assert bar.find_parent("body") is not None
 
@@ -106,3 +107,25 @@ def test_hostile_hit_and_issue_text_stay_text(rules):
                        hits=["Sie"])]
     out = annotate(page("<p>Wir beraten Sie gern.</p>"), URL, res, rules)
     assert "<img src=x" not in out
+
+
+# ---- not run + explanations in the check bar (Stefan, 2026-12-02) ----
+
+def test_not_run_check_is_grey_and_explained():
+    from app.annotate import annotate
+    from pipeline.checks.text import check_keywords, load_rules
+    html = "<html><head><title>T</title></head><body><p>Text hier.</p></body></html>"
+    out = annotate(html, "", [check_keywords(html, [])], load_rules())
+    bar = out.split('id="wb-checkbar"')[1].split("</div>")[0]
+    assert "class=\"nr\"" in bar and "not run" in bar
+    assert "Keywords used" in bar                        # plain label, not the raw name
+    assert "no keyword map" in bar                       # what is missing, on hover
+
+
+def test_every_bar_entry_has_a_plain_explanation_on_hover():
+    from app.annotate import annotate
+    from pipeline.checks.text import load_rules, run_text_checks
+    html = ("<html lang='de'><head><title>T</title></head><body><h1>H</h1>"
+            "<p>Du kannst hier studieren.</p></body></html>")
+    out = annotate(html, "", run_text_checks(html, load_rules()), load_rules())
+    assert "Readability (Flesch-Amstad)" in out and "Flesch-Amstad reading ease" in out

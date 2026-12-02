@@ -1,0 +1,19 @@
+{
+  "run_at": "2026-12-02T01:22:44Z",
+  "programmes": {
+    "soziale-arbeit": {
+      "hub": "src_iu-de_bachelor_soziale-arbeit",
+      "models": {
+        "duales-studium": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+        "fernstudium": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
+      },
+      "dropped_links": {
+        "hub_itself": 1,
+        "not_child_of_hub": 362,
+        "other_host": 15
+      }
+    }
+  },
+  "iu_wide": [],
+  "failures": []
+}

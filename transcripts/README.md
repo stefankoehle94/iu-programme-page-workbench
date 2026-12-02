@@ -14,3 +14,4 @@ corrected, open issues, time spent.
 | 2026-12-02 | 4 | [2026-12-02_phase4.md](2026-12-02_phase4.md) | page build code + 16 planted errors; real page blocked (CLI too old, 1 usable fact) |
 | 2026-12-02 | 7 | [2026-12-02_phase7.md](2026-12-02_phase7.md) | local server, own tracker, seeded visitor simulator; ready for review |
 | 2026-12-02 | 4 (step 4) | [2026-12-02_step4_keywords.md](2026-12-02_step4_keywords.md) | keyword service + map for Soziale Arbeit; no volume source yet |
+| 2026-12-02 | 8 | [2026-12-02_phase8.md](2026-12-02_phase8.md) | A/B test 1 on simulated visitors (hold), auto report, flow proposal blocked by stale default page |

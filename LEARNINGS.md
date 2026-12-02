@@ -14,6 +14,8 @@
 - Phase 7: a browser-enforced rule (Content-Security-Policy) found a leak my HTML filter missed (imagesrcset). For privacy, add a second guard the browser enforces.
 
 - Step 4 keywords: running on the real config and facts right after the tests passed found 3 bugs the fixture tests missed (missing topic, a question backed by the wrong fact, wrong field).
+- Phase 8: running the new loop on the real page right away showed the default page was built from an older fact file; the proposal gates caught it. Gate the starting page too, so a stale base is "blocked", not blamed on the change.
+- Phase 8: deliberate breaks (6 mutations) plus code review found that "same core facts" ignored headings and sentence placement. A "nothing new" gate must compare everything a reader sees.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
@@ -33,6 +35,7 @@
 - Step 4 keywords: matching a fact by a related word ("BAföG", "Teilzeit") let keywords promise more than the fact says; code review caught it. A keyword's backing must state the promise itself.
 - Step 4 keywords: the plan changed three times before coding (task redefined, file contract, FAQ approval). Agree the consumer's file shape before planning.
 - Step 4 keywords: my own check run (free mode) overwrote volumes we had paid for. Any mode that writes the shared output must keep data it did not fetch itself.
+- Phase 8: the A/B "Done when" depended on a page another session owns; its staleness only showed at the end. Check that upstream outputs are current (input hashes) before planning a phase on them.
 
 ## Change for the real run
 - Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.

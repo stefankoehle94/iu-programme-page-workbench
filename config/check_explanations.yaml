@@ -1,0 +1,38 @@
+# What every check means, in plain words (Stefan, 2026-12-02: "what are we checking?").
+# Shown on hover/click in the check bar and in "What the checks mean". A check without an
+# entry here fails tests/test_checks_not_run.py. Thresholds are read from the files named.
+du:
+  label: "Du, never Sie"
+  what: "The page talks to the reader with 'Du', never with 'Sie' (IU principle 2)."
+  how: "Looks for the formal words (Sie, Ihr, Ihnen…) in the visible text, title and meta description. Mid-sentence = fail; at a sentence start = warning (could be 'sie' = they)."
+  threshold: "Gate: 0 formal words mid-sentence. Word list: config/text_rules.yaml: formal_address"
+one_primary_cta:
+  label: "One clear next step"
+  what: "The page has exactly one main call to action (IU principle 3)."
+  how: "Counts links and buttons marked as the primary CTA."
+  threshold: "Gate: exactly 1. Marker: config/text_rules.yaml: cta.attribute / cta.primary_value"
+no_pressure:
+  label: "No pressure or false urgency"
+  what: "No pushy or misleading phrases such as fake scarcity or deadlines (IU principle 4)."
+  how: "Finds the listed phrases as whole words in the visible text, title and meta description. Warning phrases only flag for a closer look."
+  threshold: "Gate: 0 pressure or banned phrases. Lists: config/text_rules.yaml: pressure_phrases, banned_phrases, warning_phrases"
+readability:
+  label: "Readability (Flesch-Amstad)"
+  what: "How easy the German text is to read. This is a text formula, not Lighthouse and not a speed or accessibility test."
+  how: "Flesch-Amstad reading ease for German (Amstad 1978, the German version of Flesch's formula): 180 − words per sentence − 58.5 × syllables per word, 0–100, higher = easier. Syllables are counted from vowel groups."
+  threshold: "Score: at least the target. config/text_rules.yaml: readability.target_min"
+seo:
+  label: "SEO basics"
+  what: "The five basics search engines need: title, German meta description, one h1, html lang, and no 'noindex'."
+  how: "Checks each of the five items in the page source; sources for each rule are in docs/seo_rules.md (Google Search Central)."
+  threshold: "Score: each missing item costs points. config/text_rules.yaml: seo.points_per_item"
+glossary:
+  label: "Glossary terms"
+  what: "The page avoids the terms our glossary forbids and uses the preferred wording."
+  how: "Finds each forbidden term as whole words in the visible text, title and meta description."
+  threshold: "Gate: 0 forbidden terms. List: docs/glossary.yaml: forbidden"
+keywords:
+  label: "Keywords used"
+  what: "The keywords chosen by keyword research appear where search engines and readers look."
+  how: "For each keyword: is it in the title, the h1, the meta description and the body text? Score = places found ÷ (4 × keywords)."
+  threshold: "Score: each keyword in title or h1, and in the body. Keyword map: data/keywords/<slug>.json"

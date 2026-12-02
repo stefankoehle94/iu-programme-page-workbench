@@ -1,0 +1,87 @@
+{
+  "experiment": "t1-soziale-arbeit-default-vs-control",
+  "run_id": "sim-soziale-arbeit-seed8001",
+  "simulated": true,
+  "stats": {
+    "control": {
+      "views": 815,
+      "cta": 36,
+      "cta_rate": 0.044171779141104296,
+      "bounce_rate": 0.2282208588957055,
+      "read_to_end_rate": 0.06503067484662577
+    },
+    "default": {
+      "views": 833,
+      "cta": 22,
+      "cta_rate": 0.026410564225690276,
+      "bounce_rate": 0.1332533013205282,
+      "read_to_end_rate": 0.19327731092436976
+    }
+  },
+  "intent_stats": {
+    "berufsbegleitend": {
+      "views": 160,
+      "cta_rate": 0.03125
+    },
+    "none": {
+      "views": 342,
+      "cta_rate": 0.029239766081871343
+    },
+    "ohne-abitur": {
+      "views": 165,
+      "cta_rate": 0.01818181818181818
+    },
+    "quereinstieg": {
+      "views": 166,
+      "cta_rate": 0.024096385542168676
+    }
+  },
+  "decision": {
+    "action": "hold",
+    "winner": "control",
+    "evidence": {
+      "rule": "two-sided pooled two-proportion z-test",
+      "alpha": 0.05,
+      "power": 0.8,
+      "guardrail_tolerance": 0.02,
+      "min_per_arm": 749,
+      "plan_hash": "6b756fb9b4f7d531bf6ff5e6e115817ed49bc19556ff48fb288e6456d1199c56",
+      "primary_metric": "cta_rate",
+      "arms": {
+        "control": {
+          "views": 815,
+          "cta": 36,
+          "cta_rate": 0.044171779141104296,
+          "bounce_rate": 0.2282208588957055,
+          "read_to_end_rate": 0.06503067484662577
+        },
+        "default": {
+          "views": 833,
+          "cta": 22,
+          "cta_rate": 0.026410564225690276,
+          "bounce_rate": 0.1332533013205282,
+          "read_to_end_rate": 0.19327731092436976
+        }
+      },
+      "z": -1.956320560067334,
+      "p": 0.05042740367584039,
+      "guardrails": [
+        {
+          "metric": "bounce_rate",
+          "current": 0.2282208588957055,
+          "challenger": 0.1332533013205282,
+          "worse_by": -0.095,
+          "ok": true
+        },
+        {
+          "metric": "read_to_end_rate",
+          "current": 0.06503067484662577,
+          "challenger": 0.19327731092436976,
+          "worse_by": -0.1282,
+          "ok": true
+        }
+      ]
+    },
+    "reason": "Hold: control stays. Difference not clear enough: cta_rate 4.4% (control) vs 2.6% (default), p = 0.0504, not below alpha 0.05."
+  }
+}
