@@ -1,0 +1,48 @@
+# A/B tests (Handover §6.2, §6.3; Phase 8). Change values here, not in code.
+# Every value is fixed BEFORE a test starts: `python -m pipeline.experiments run <id>` freezes
+# the experiment and the winner rule into data/experiments/<id>/plan.json (with a hash).
+# Changing them afterwards makes the run refuse; a changed test needs a new id.
+#
+# Winner rule (decided 2026-12-02: the pipeline picks the winner by this fixed rule and logs
+# why; the user only gets exceptions and the final publish; no automatic bandit).
+# DRAFT values (docs/proposal_handover_agent_decisions.md §3). This file is the one source
+# for them (Control 2026-12-02). Stefan OK'd them with the Phase 8 plan as DRAFT; he can overrule.
+winner_rule:
+  test: two_proportion_z      # two-sided, pooled
+  alpha: 0.05
+  power: 0.80
+  guardrail_tolerance: 0.02   # a guardrail may get worse by at most 2 points (absolute)
+
+experiments:
+  - id: t1-soziale-arbeit-default-vs-control
+    slug: soziale-arbeit
+    hypothesis: >-
+      Our new default page gets more visitors to the next step than today's iu.de page,
+      without more visitors leaving at once.
+    # Handover §6.3 test 1: new default page vs current page, 50/50, all traffic.
+    arms: {current: control, challenger: default}
+    split: {control: 0.5, default: 0.5}
+    # Proxy (Stefan 2026-12-02): our tracking cannot see a qualified sign-up, so the primary
+    # metric is CTA clicks per page view.
+    primary_metric: cta_rate
+    guardrails: [bounce_rate, read_to_end_rate]
+    # Handover guardrails our tracking cannot measure. Shown as "not measured", never as pass.
+    unmeasured_guardrails: [advisor_load, unsubscribe_complaint_rate, qualified_signup_rate]
+    # ASSUMPTION (docs/assumptions.md): IU has not given us a baseline CTA rate. 3 % is a
+    # planning value only. Smallest change worth finding: +3 points (absolute).
+    baseline_rate: 0.03
+    mde: 0.03
+    # Gap: duration comes from IU's real traffic, which we don't have.
+    duration: null
+    seed: 8001
+
+# Flow proposals (Handover §6.2 step 3). STAND-IN for Phase 6 (Stefan 2026-12-02): until
+# Phase 6 variants exist, a proposal only moves one existing section of the default page
+# to the top for the weakest entry intent. Same text, same facts, same hero, same one CTA.
+flow_proposals:
+  min_views_per_intent: 30     # an intent with fewer views in the test is not judged
+  intent_sections:
+    ohne-abitur: admission
+    berufsbegleitend: time_model
+    quereinstieg: career
+    budget: cost
