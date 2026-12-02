@@ -341,3 +341,27 @@ def test_run_lock_stale_is_taken_over(tmp_path):
     tmp_path.mkdir(exist_ok=True)
     (tmp_path / "fetch.lock").write_text("999999999", encoding="utf-8")
     assert data.acquire_lock(tmp_path, "fetch") is True
+
+
+def test_lock_follows_the_child_run_not_the_app(tmp_path):
+    """PLANT (review 2026-12-02): the app page reloads mid-run; the child keeps running.
+    The lock holds the child's pid, so a second run of the same kind can't start."""
+    import subprocess, sys
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        assert data.acquire_lock(tmp_path, "create-x") is True
+        data.hold_lock(tmp_path, "create-x", child.pid)
+        assert data.acquire_lock(tmp_path, "create-x") is False     # child alive
+    finally:
+        child.kill(); child.wait()
+    assert data.acquire_lock(tmp_path, "create-x") is True          # child gone: lock is stale
+
+
+def test_finished_unreaped_child_does_not_hold_the_lock(tmp_path):
+    """PLANT (re-review): after a page reload nobody waits on the finished child; it is a
+    zombie, which os.kill(pid, 0) still sees. The lock must count it as gone."""
+    import subprocess, sys, time
+    child = subprocess.Popen([sys.executable, "-c", "pass"])
+    data.hold_lock(tmp_path, "create-x", child.pid)
+    time.sleep(0.5)                                   # exited, not reaped (no wait())
+    assert data.acquire_lock(tmp_path, "create-x") is True

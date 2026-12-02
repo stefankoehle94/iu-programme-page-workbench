@@ -142,6 +142,10 @@ def main(argv=None) -> int:
     x.add_argument("--programme", required=True)
     x.add_argument("--dry-run", action="store_true", help="only list the sources")
     x.set_defaults(func=cmd_facts)
+    c = sub.add_parser("create", help="the whole process for one page: research, facts, "
+                       "keywords, write + checks, release decision (stops only for exceptions)")
+    c.add_argument("--programme", required=True)
+    c.set_defaults(func=lambda a: __import__("pipeline.create", fromlist=["main"]).main(a.programme))
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
     b.set_defaults(func=cmd_build)

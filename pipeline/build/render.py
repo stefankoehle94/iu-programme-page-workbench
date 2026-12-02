@@ -1,5 +1,6 @@
-"""Page dict → static HTML (Jinja2 + one CSS file). Every claim carries its fact ids and a
-hover with the fact's value, quote and source URL, so the page itself shows traceability."""
+"""Page dict → static HTML (Jinja2 + one CSS file). Claims carry their fact ids as invisible
+data attributes only: no quotes, sources or footnotes on the page (Stefan 2026-12-02). The
+proof trail lives in report.json (`trace`) for the workbench."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,19 +12,17 @@ TEMPLATES = ROOT / "templates"
 CTA_SECTION = "next_step"
 
 
-def _tooltip(ids: list[str], facts_by_id: dict, source_urls: dict) -> str:
-    parts = []
-    for i in ids:
-        f = facts_by_id.get(i)
-        if f is None:
-            parts.append(f"{i}: unknown fact")
-            continue
-        parts.append(f"{f['value']} — „{f['quote']}“ — "
-                     f"{source_urls.get(f.get('source_id'), f.get('source_id', ''))}")
-    return " | ".join(parts)
+def cited_in_order(page: dict) -> list[str]:
+    """Fact ids by first appearance: H1, fact box, sentences in page order, table rows."""
+    ids = list(page.get("h1_fact_ids") or [])
+    ids += [e["fact_id"] for e in page.get("fact_box") or []]
+    ids += [fid for sec in page.get("sections") or [] for s in sec.get("sentences") or []
+            for fid in s.get("fact_ids") or []]
+    ids += [row["fact_id"] for sec in page.get("sections") or [] for row in sec.get("table") or []]
+    return list(dict.fromkeys(ids))
 
 
-def _table(rows: list[dict], facts_by_id: dict, source_urls: dict) -> tuple[list, list]:
+def _table(rows: list[dict]) -> tuple[list, list]:
     """Flat table rows (model, field, label, value, fact_id) → columns + one row per model."""
     columns, models = [], []
     for r in rows:
@@ -33,34 +32,55 @@ def _table(rows: list[dict], facts_by_id: dict, source_urls: dict) -> tuple[list
             models.append(r["model"])
     out = []
     for m in models:
-        cells = []
-        for c in columns:
-            hit = next((r for r in rows if r["model"] == m and r["field"] == c["field"]), None)
-            cells.append(None if hit is None else {
-                "value": hit["value"], "fact_id": hit["fact_id"],
-                "tooltip": _tooltip([hit["fact_id"]], facts_by_id, source_urls)})
-        out.append({"model": m, "cells": cells,
-                    "fact_ids": [c["fact_id"] for c in cells if c]})
+        cells = [next((r for r in rows if r["model"] == m and r["field"] == c["field"]), None)
+                 for c in columns]
+        out.append({"model": m, "cells": cells, "fact_ids": [c["fact_id"] for c in cells if c]})
     return columns, out
 
 
-def render(page: dict, facts_by_id: dict, source_urls: dict) -> str:
+def _box_rows(box: list[dict]) -> list[dict]:
+    """Fact box entries grouped by field: one tile per field, one value per study model."""
+    rows = []
+    for e in box:
+        if not rows or rows[-1]["field"] != e["field"]:
+            rows.append({"field": e["field"], "label": e["label"], "values": []})
+        rows[-1]["values"].append(e)
+    return rows
+
+
+def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None = None,
+           source_info: dict | None = None, build_cfg: dict | None = None) -> str:
+    """facts_by_id / source_urls / source_info are kept in the signature for callers; the page
+    itself shows no proof, so render no longer needs them."""
+    from pipeline.build.inputs import load_build_config
     env = Environment(loader=FileSystemLoader(TEMPLATES),
                       autoescape=select_autoescape(["html", "j2"]))
+    build_cfg = build_cfg or load_build_config()
     sections = []
     for s in page.get("sections") or []:
-        sentences = [{**c, "tooltip": _tooltip(c.get("fact_ids") or [], facts_by_id, source_urls)}
-                     for c in s.get("sentences") or []]
+        sentences = s.get("sentences") or []
         table = s.get("table") or []
         if not sentences and not table and s["key"] != CTA_SECTION:
             continue
-        columns, rows = _table(table, facts_by_id, source_urls)
+        columns, rows = _table(table)
+        by_id = {c["id"]: c for c in sentences}
+        faq = [{"question": q["question"], "answer": [by_id[i] for i in q["sentence_ids"] if i in by_id]}
+               for q in s.get("faq") or []]
+        if s["key"] == "faq" and not faq:
+            continue
         sections.append({"key": s["key"], "heading": s.get("heading"), "sentences": sentences,
-                         "table": bool(table), "columns": columns, "rows": rows})
+                         "table": bool(table), "columns": columns, "rows": rows, "faq": faq})
     if CTA_SECTION not in [s["key"] for s in sections]:
         sections.append({"key": CTA_SECTION, "heading": None, "sentences": [],
                          "table": False, "columns": [], "rows": []})
+    if "hero" not in [s["key"] for s in sections]:         # the hero always holds the H1
+        sections.insert(0, {"key": "hero", "heading": None, "sentences": [],
+                            "table": False, "columns": [], "rows": []})
+    if page.get("fact_box"):
+        sections.insert(1, {"key": "fact_box", "heading": (build_cfg.get("fact_box") or {})
+                            .get("heading", "Kurz und knapp"), "box": _box_rows(page["fact_box"])})
+    for i, s in enumerate(sections):                       # IU section themes: hero gray, alternate
+        s["theme"] = "gray" if i % 2 == 0 else "white"
     css = (TEMPLATES / "page.css").read_text(encoding="utf-8")
-    return env.get_template("programme.html.j2").render(
-        page=page, sections=sections, css=css, cta_section=CTA_SECTION,
-        h1_tooltip=_tooltip(page.get("h1_fact_ids") or [], facts_by_id, source_urls))
+    return env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
+                                                        cta_section=CTA_SECTION)

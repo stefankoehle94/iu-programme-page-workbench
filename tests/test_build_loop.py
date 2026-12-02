@@ -49,6 +49,11 @@ class FakeRunner:
                     i += 1
                     default = "supported" if s["type"] == "fact" else "framing_ok"
                     sents.append({"id": f"s{i}", "verdict": over.get(i, default), "reason": "ok"})
+            # values the code copied into the fact box / tables: supported unless overridden by id
+            for item in json.loads(user).get("sentences", []):
+                if item["id"].startswith(("box:", "table:")):
+                    sents.append({"id": item["id"], "verdict": over.get(item["id"], "supported"),
+                                  "reason": "ok"})
             return {"sentences": sents,
                     "coverage": [{"section": k, "answer": self.coverage, "reason": "ok"}
                                  for k in fx.QUESTION_SECTIONS]}
@@ -61,11 +66,16 @@ class FakeRunner:
         return sum(c["role"] == role for c in self.calls)
 
 
-def run(runner, doc=None, tmp_path=None, **settings):
+_DEFAULT_MAP = object()
+
+
+def run(runner, doc=None, tmp_path=None, keyword_map=_DEFAULT_MAP, **settings):
+    """Known-good inputs by default, including a keyword map (no check passes without its input)."""
     src = fx.make_sources(tmp_path)
     return build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner,
                       settings=fx.settings(**settings), build_cfg=fx.build_cfg(), models=M,
-                      source_urls=src, sources_cfg=fx.SOURCES_CFG)
+                      source_urls=src, sources_cfg=fx.SOURCES_CFG,
+                      keyword_map=fx.keyword_map() if keyword_map is _DEFAULT_MAP else keyword_map)
 
 
 def failed(round_):
@@ -160,7 +170,7 @@ def scoring(tmp_path):
 
     def do(judge_out=None, html_=None, glossary=None):
         return score(judge_out or fx.judge_ok(page), page, html_ or html, load_rules(),
-                     glossary or fx.EMPTY_GLOSSARY, cfg)
+                     glossary or fx.CLEAN_GLOSSARY, cfg, keyword_map=fx.keyword_map())
     do.page, do.html = page, html
     return do
 
@@ -217,15 +227,17 @@ def test_forbidden_glossary_term_costs_the_10_percent_glossary_share(scoring):
 
 def test_score_seo_drops_when_the_title_is_missing(scoring):
     tampered = scoring.html.replace("<title>", "<x-title>").replace("</title>", "</x-title>")
-    assert scoring(html_=tampered)["seo"] == 80.0
+    # check_seo drops to 80; since 2026-12-02 the keyword item is mixed in (1 part in 6)
+    assert check_seo(tampered, load_rules()).score == 80.0
+    assert scoring(html_=tampered)["seo"] < scoring()["seo"]
 
 
 # ---------- build_page: pass and fail ----------
 
-def test_pass_in_round_one_is_in_review_and_the_reviser_is_not_called(tmp_path):
+def test_pass_in_round_one_is_auto_released_and_the_reviser_is_not_called(tmp_path):
     runner = FakeRunner()
     result = run(runner, tmp_path=tmp_path)
-    assert result["status"] == "in_review"
+    assert result["status"] == "auto_released"
     assert len(result["report"]["rounds"]) == 1
     assert (runner.count("writer"), runner.count("judge"), runner.count("reviser")) == (1, 1, 0)
     assert failed(result["report"]["rounds"][0]) == set()
@@ -271,7 +283,7 @@ def test_fail_then_reviser_fixes_in_two_rounds_and_gets_the_failure_report(tmp_p
     runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[fx.good_writer_output()])
     result = run(runner, tmp_path=tmp_path)
     rounds = result["report"]["rounds"]
-    assert result["status"] == "in_review" and len(rounds) == 2
+    assert result["status"] == "auto_released" and len(rounds) == 2
     assert failed(rounds[0]) == {"numbers_in_facts"} and failed(rounds[1]) == set()
     assert runner.count("writer") == 1 and runner.count("reviser") == 1
     r = next(c for c in runner.calls if c["role"] == "reviser")
@@ -279,11 +291,11 @@ def test_fail_then_reviser_fixes_in_two_rounds_and_gets_the_failure_report(tmp_p
     assert "299" not in result["html"]
 
 
-def test_always_failing_ends_needs_human_after_max_rounds_from_settings(tmp_path):
+def test_always_failing_ends_as_exception_after_max_rounds_from_settings(tmp_path):
     for max_rounds in (2, 4):
         runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[BAD_NUMBER])
         result = run(runner, tmp_path=tmp_path, max_rounds=max_rounds)
-        assert result["status"] == "needs_human"
+        assert result["status"] == "exception"
         assert len(result["report"]["rounds"]) == max_rounds
         assert (runner.count("writer"), runner.count("reviser")) == (1, max_rounds - 1)
         assert result["report"]["reason"]
@@ -291,20 +303,20 @@ def test_always_failing_ends_needs_human_after_max_rounds_from_settings(tmp_path
 
 def test_a_score_below_target_keeps_the_page_out_of_review(tmp_path):
     result = run(FakeRunner(), tmp_path=tmp_path, target_score=101)
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert failed(result["report"]["rounds"][0]) == set()      # all gates green, only the score is short
 
 
 def test_unsupported_verdict_never_passes_even_with_target_zero(tmp_path):
     runner = FakeRunner(verdicts=[{4: "unsupported"}])   # s4 = the price sentence
     result = run(runner, tmp_path=tmp_path, target_score=0)
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert all("no_unsupported" in failed(r) for r in result["report"]["rounds"])
 
 
 def test_partly_does_not_block_a_pass(tmp_path):
     result = run(FakeRunner(verdicts=[{4: "partly"}]), tmp_path=tmp_path, target_score=0)
-    assert result["status"] == "in_review"
+    assert result["status"] == "auto_released"
 
 
 def test_best_round_is_kept_fewest_failed_gates_first(tmp_path):
@@ -316,7 +328,7 @@ def test_best_round_is_kept_fewest_failed_gates_first(tmp_path):
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
     counts = [len(failed(r)) for r in result["report"]["rounds"]]
     assert counts == [2, 1, 2]
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert result["page"]["title"].startswith("Runde 2")
     assert "Runde 2" in result["html"]
 
@@ -339,7 +351,7 @@ def test_reviser_citing_an_id_the_writer_never_got_fails_facts_allowed(tmp_path)
     runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[cheat])
     result = run(runner, tmp_path=tmp_path, max_rounds=2)
     assert "facts_allowed" in failed(result["report"]["rounds"][1])
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
 
 
 def test_reviser_citing_an_unknown_id_fails_facts_allowed(tmp_path):
@@ -353,19 +365,19 @@ def test_blocked_host_fact_in_the_writer_output_fails_the_page(tmp_path):
     out = with_sentence(fx.good_writer_output(), "Der Abschluss ist staatlich anerkannt.",
                         text="Der Studiengang ist akkreditiert.", fact_ids=["f_blocked"])
     result = run(FakeRunner(writer_outputs=[out], reviser_outputs=[out]), tmp_path=tmp_path, max_rounds=2)
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert "facts_allowed" in failed(result["report"]["rounds"][0])
 
 
 # ---------- build_page: no facts, gaps ----------
 
-def test_no_usable_facts_means_no_model_call_and_needs_human(tmp_path):
+def test_no_usable_facts_means_no_model_call_and_an_exception(tmp_path):
     doc = fx.fact_doc()
     doc["facts"] = [f for f in doc["facts"] if f["status"] not in fx.ALLOWED]
     runner = FakeRunner()
     result = run(runner, doc=doc, tmp_path=tmp_path)
     assert runner.calls == []
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert result["report"]["reason"]
     assert not result["report"].get("rounds")
     assert result["report"]["gaps"]
@@ -374,12 +386,12 @@ def test_no_usable_facts_means_no_model_call_and_needs_human(tmp_path):
 def test_empty_fact_file_is_handled_the_same(tmp_path):
     runner = FakeRunner()
     result = run(runner, doc={"programme": "testprogramm", "facts": []}, tmp_path=tmp_path)
-    assert runner.calls == [] and result["status"] == "needs_human"
+    assert runner.calls == [] and result["status"] == "exception"
 
 
 def test_gaps_are_in_the_report_but_not_on_the_page(tmp_path):
     result = run(FakeRunner(), tmp_path=tmp_path)
-    cfg = load_build_config()
+    cfg = fx.build_cfg()               # the config the run used (fixture: no content section)
     expected = page_gaps(usable_facts(fx.fact_doc(), fx.ALLOWED), cfg["sections"])
     got = result["report"]["gaps"]
     assert {(g["section"], g["field"]) for g in got} == {(g["section"], g["field"]) for g in expected}
@@ -412,7 +424,7 @@ def test_a_fact_sentence_the_judge_skips_counts_as_unsupported(tmp_path):
                 out["sentences"] = [v for v in out["sentences"] if v["id"] != "s4"]
             return out
     result = run(SkippingJudge(), tmp_path=tmp_path, target_score=0, max_rounds=1)
-    assert result["status"] == "needs_human"
+    assert result["status"] == "exception"
     assert "no_unsupported" in failed(result["report"]["rounds"][0])
 
 
@@ -552,3 +564,49 @@ def test_prompts_say_the_quote_is_the_only_evidence_and_ban_added_conditions():
     for text in (judge_p, writer_p, reviser_p):
         assert "only evidence" in text
     assert "condition" in reviser_p and "hedge" in reviser_p
+
+
+
+# ---------- values copied by code are judged too (code-reviewer, 2026-12-02) ----------
+# The fact box and the tables show a fact's VALUE (the extractor's summary). The judge checks
+# each one against its quote; a value it doesn't fully support is dropped and logged.
+
+def test_box_and_table_values_go_to_the_judge_with_their_quote(tmp_path):
+    runner = FakeRunner()
+    run(runner, tmp_path=tmp_path)
+    items = {i["id"]: i for i in _payload(runner, "judge")["sentences"]}
+    assert "table:f_price_dual" in items and items["table:f_price_dual"]["text"].endswith("699 €")
+    assert items["table:f_price_dual"]["cited_facts"][0]["quote"].startswith("Im Dualen Studium")
+    assert items["table:f_price_dual"]["type"] == "fact"
+
+
+def test_a_value_the_judge_does_not_support_is_dropped_and_logged(tmp_path):
+    runner = FakeRunner(verdicts=[{"table:f_price_dual": "partly"}])
+    result = run(runner, tmp_path=tmp_path)
+    cost = next(s for s in result["page"]["sections"] if s["key"] == "cost")
+    assert "f_price_dual" not in {r["fact_id"] for r in cost["table"]}
+    assert "699 €" not in result["html"]
+    dropped = result["report"]["rounds"][0]["dropped_values"]
+    assert [d["fact_id"] for d in dropped] == ["f_price_dual"] and dropped[0]["verdict"] == "partly"
+    assert result["status"] == "auto_released"      # the rest of the page can still pass
+
+
+def test_a_value_the_judge_skips_is_dropped(tmp_path):
+    class Skipper(FakeRunner):
+        def __call__(self, **kw):
+            out = super().__call__(**kw)
+            if kw["model"] == M["judge"]:
+                out["sentences"] = [v for v in out["sentences"] if v["id"] != "table:f_price_dual"]
+            return out
+    result = run(Skipper(), tmp_path=tmp_path)
+    assert "699 €" not in result["html"]
+
+
+def test_h1_uses_the_short_degree_in_brackets_from_a_long_degree_value(tmp_path):
+    doc = fx.fact_doc()
+    for f in doc["facts"]:
+        if f["id"] == "f_deg":
+            f["value"] = "Bachelor of Arts (B.A.) Testprogramm"
+            f["quote"] = "Du schließt mit dem Bachelor of Arts (B.A.) Testprogramm ab."
+    result = run(FakeRunner(), doc=doc, tmp_path=tmp_path)
+    assert result["page"]["h1"] == "Testprogramm (B.A.) studieren"

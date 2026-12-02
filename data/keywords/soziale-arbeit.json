@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T01:00:16Z",
+  "decided_at": "2026-12-02T01:22:56Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -13,10 +13,23 @@
       "priority": "primary",
       "source": "template:{name} studieren",
       "must_appear": true,
-      "decision_id": "d_c5056410fb78"
+      "decision_id": "d_8f522de28127"
     },
     {
-      "keyword": "soziale arbeit teilzeit studieren",
+      "keyword": "soziale arbeit studieren ohne abitur",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "admission",
+      "priority": "secondary",
+      "source": "template:{name} studieren ohne abitur",
+      "must_appear": true,
+      "decision_id": "d_fdeb087ce2df"
+    },
+    {
+      "keyword": "soziale arbeit studium start",
       "topic": "time_model",
       "search_intent": "transactional",
       "volume": null,
@@ -24,9 +37,9 @@
       "target": "section",
       "section": "time_model",
       "priority": "secondary",
-      "source": "template:{name} teilzeit studieren",
+      "source": "template:{name} studium start",
       "must_appear": true,
-      "decision_id": "d_05eb75a29791"
+      "decision_id": "d_f8d900304adf"
     },
     {
       "keyword": "soziale arbeit studium finanzieren",
@@ -39,7 +52,7 @@
       "priority": "secondary",
       "source": "template:{name} studium finanzieren",
       "must_appear": true,
-      "decision_id": "d_eeddf7b587b5"
+      "decision_id": "d_6a45ce863b4f"
     },
     {
       "keyword": "soziale arbeit duales studium",
@@ -52,20 +65,85 @@
       "priority": "secondary",
       "source": "template:{name} duales studium",
       "must_appear": true,
-      "decision_id": "d_f8a636c0fb3e"
+      "decision_id": "d_4e6442dac982"
     },
     {
-      "keyword": "soziale arbeit berufsfelder",
-      "topic": "career",
-      "search_intent": "informational",
+      "keyword": "soziale arbeit staatlich anerkannt",
+      "topic": "recognition",
+      "search_intent": "commercial",
       "volume": null,
       "volume_source": "none",
       "target": "heading",
-      "section": "career",
+      "section": "recognition",
       "priority": "secondary",
-      "source": "template:{name} berufsfelder",
+      "source": "template:{name} staatlich anerkannt",
       "must_appear": true,
-      "decision_id": "d_ffb1673c7cba"
+      "decision_id": "d_8f145c2d5578"
+    },
+    {
+      "keyword": "Kann ich Soziale Arbeit ohne Abitur studieren?",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:Kann ich {Name} ohne Abitur studieren?",
+      "must_appear": true,
+      "decision_id": "d_c6f0b1fcc17c"
+    },
+    {
+      "keyword": "soziale arbeit fernstudium kostenlos testen",
+      "topic": "cost",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "cta",
+      "section": "next_step",
+      "priority": "long_tail",
+      "source": "template:{name} fernstudium kostenlos testen",
+      "must_appear": false,
+      "decision_id": "d_dcb8f72adeab"
+    },
+    {
+      "keyword": "soziale arbeit studium ohne nc",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium ohne nc",
+      "must_appear": false,
+      "decision_id": "d_8a4a12ce7759"
+    },
+    {
+      "keyword": "soziale arbeit teilzeit studieren",
+      "topic": "time_model",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "time_model",
+      "priority": "long_tail",
+      "source": "template:{name} teilzeit studieren",
+      "must_appear": false,
+      "decision_id": "d_21c16317ca84"
+    },
+    {
+      "keyword": "Was kostet das Studium Soziale Arbeit?",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "cost",
+      "priority": "long_tail",
+      "source": "template:Was kostet das Studium {Name}?",
+      "must_appear": true,
+      "decision_id": "d_03bb6ea83a15"
     },
     {
       "keyword": "soziale arbeit studium",
@@ -78,85 +156,59 @@
       "priority": "long_tail",
       "source": "template:{name} studium",
       "must_appear": false,
-      "decision_id": "d_b1eb867ed493"
+      "decision_id": "d_82042d476b07"
     },
     {
-      "keyword": "soziale arbeit fernstudium",
-      "topic": "basics",
+      "keyword": "soziale arbeit studium kosten",
+      "topic": "cost",
       "search_intent": "commercial",
       "volume": null,
       "volume_source": "none",
       "target": "heading",
-      "section": "hero",
+      "section": "cost",
       "priority": "long_tail",
-      "source": "template:{name} fernstudium",
+      "source": "template:{name} studium kosten",
       "must_appear": false,
-      "decision_id": "d_327904d1cfc8"
+      "decision_id": "d_5f7ede9605e4"
     },
     {
-      "keyword": "soziale arbeit online studieren",
+      "keyword": "Ist der Abschluss in Soziale Arbeit staatlich anerkannt?",
+      "topic": "recognition",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "recognition",
+      "priority": "long_tail",
+      "source": "template:Ist der Abschluss in {Name} staatlich anerkannt?",
+      "must_appear": true,
+      "decision_id": "d_b0d707702849"
+    },
+    {
+      "keyword": "soziale arbeit bachelor",
       "topic": "basics",
       "search_intent": "commercial",
       "volume": null,
       "volume_source": "none",
-      "target": "section",
-      "section": "hero",
+      "target": "meta",
+      "section": "head",
       "priority": "long_tail",
-      "source": "template:{name} online studieren",
+      "source": "template:{name} bachelor",
       "must_appear": false,
-      "decision_id": "d_20648ed4b3b7"
+      "decision_id": "d_a648d66e5b43"
     },
     {
-      "keyword": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
-      "topic": "career",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "career",
-      "priority": "long_tail",
-      "source": "template:Was kann ich nach dem Studium {Name} beruflich machen?",
-      "must_appear": true,
-      "decision_id": "d_d41cfd83e5c0"
-    },
-    {
-      "keyword": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
-      "topic": "career",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "career",
-      "priority": "long_tail",
-      "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
-      "must_appear": true,
-      "decision_id": "d_672a0c801315"
-    },
-    {
-      "keyword": "Wie laufen die Prüfungen im Studium Soziale Arbeit ab?",
-      "topic": "time_model",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "time_model",
-      "priority": "long_tail",
-      "source": "template:Wie laufen die Prüfungen im Studium {Name} ab?",
-      "must_appear": true,
-      "decision_id": "d_ec55e25b9f8e"
-    },
-    {
-      "keyword": "soziale arbeit prüfungen online",
-      "topic": "time_model",
-      "search_intent": "informational",
+      "keyword": "soziale arbeit studium akkreditiert",
+      "topic": "recognition",
+      "search_intent": "commercial",
       "volume": null,
       "volume_source": "none",
       "target": "section",
-      "section": "time_model",
+      "section": "recognition",
       "priority": "long_tail",
-      "source": "template:{name} prüfungen online",
+      "source": "template:{name} studium akkreditiert",
       "must_appear": false,
-      "decision_id": "d_4936b3052d8e"
+      "decision_id": "d_3421ac05c6ac"
     }
   ]
 }

@@ -14,7 +14,12 @@ from pathlib import Path
 
 STEPS = ("define", "research", "facts", "seo", "write", "variants", "interact", "tracking")
 WHO = ("pipeline", "user")
-EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish")
+EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish",
+                   # Create-page run (2026-12-02): a step crashed, a step isn't built yet,
+                   # or the build could not release the page (e.g. a required check not run)
+                   "step_failed", "not_built", "release_blocked",
+                   # keyword research: a paid volume call would exceed the budget cap
+                   "budget_cap")
 DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 

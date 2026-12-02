@@ -10,15 +10,17 @@ allowed_statuses: [approved, auto_accepted]
 h1: "{name} studieren"
 h1_with_degree: "{name} ({degree}) studieren"
 
-# Section order = the 5 deciding questions (Handover §2). Headings are fixed text.
+# Section order = the deciding questions (Handover §2, plus "content" from 2026-12-02). Headings are fixed text.
 # question: true = counts for decision coverage.
 sections:
   - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
+  - {key: content,     heading: "Was lernst Du?",                   question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
   - {key: admission,   heading: "Kann ich das studieren?",          question: true,  fields: [admission_abitur, admission_ohne_abitur, nc]}
   - {key: cost,        heading: "Was kostet das Studium?",          question: true,  fields: [price, trial_month, funding]}
   - {key: time_model,  heading: "Passt das Studium in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
   - {key: recognition, heading: "Ist der Abschluss anerkannt?",     question: true,  fields: [state_recognition, accreditation, degree, ects]}
   - {key: career,      heading: "Was kann ich danach machen?",      question: true,  fields: [career_fields, next_degree]}
+  - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # Phase 4b step 4: questions from the keyword map (target faq), answers only from facts
   - {key: next_step,   heading: "Dein nächster Schritt",            question: false, fields: []}
 
 # The one primary CTA, placed once in next_step. href "#" until Phase 7 adds the thank-you page.
@@ -26,10 +28,17 @@ cta:
   label: "Studienbroschüre anfordern"
   href: "#"
 
-# References on the page (Phase 4b, Stefan 2026-12-02): short quote + link + fetch date.
-sources:
-  heading: "Quellen"
-  quote_max_words: 25
+# "Kurz und knapp" fact box right after the hero (Phase 4b step 2): built by code from usable
+# facts only, never by a model. A field without a usable fact is left out (it's a gap).
+fact_box:
+  heading: "Kurz und knapp"
+  fields: [degree, study_models, duration, price, ects]
+
+# Checks that must actually run before a page can be auto-released (Stefan 2026-12-02:
+# no check passes without its input). A required check that is "not run" → exception.
+required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
+                  du, one_primary_cta, no_pressure, glossary, top_facts, keyword_fit,
+                  no_keyword_stuffing]
 
 # Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
 quality_weights:

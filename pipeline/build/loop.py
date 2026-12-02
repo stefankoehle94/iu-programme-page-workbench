@@ -1,42 +1,66 @@
 """Writer → render → coded gates → judge → score → reviser, until pass or max_rounds.
 
 Pass = every gate passes (no 'unsupported' verdict among them) AND total ≥ target_score.
-Otherwise the best round goes to a human: fewest failed gates, then highest total.
+The pipeline then decides on its own and logs why (Stefan 2026-12-02):
+auto_released = pass and no top fact (config/settings.yaml `top_facts`) is a gap;
+exception     = anything else; the best round (fewest failed gates, then highest total) is kept
+                and the user is asked.
 """
 from __future__ import annotations
 
 import copy
+import re
 from dataclasses import asdict
 
 from pipeline.build import agents
-from pipeline.build.gates import run_gates
-from pipeline.build.inputs import model_fields, page_gaps, usable_facts, writer_input
+from pipeline.build.gates import check_keyword_fit, not_run, run_gates, status, visible_text
+from pipeline.build.inputs import (field_labels, keyword_plan, model_fields, page_gaps, usable_facts,
+                                   writer_input)
 from pipeline.build.render import render
-from pipeline.checks.text import check_glossary, check_readability, check_seo, load_glossary, load_rules
+from pipeline.checks.text import CheckResult, check_glossary, check_readability, check_seo, load_glossary, load_rules
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
 
 
-def score(judge: dict, page: dict, html: str, rules: dict, glossary: dict, cfg: dict) -> dict:
-    """Quality and SEO, 0–100 each (docs/verification_rubric.md §5)."""
+def score(judge: dict, page: dict, html: str, rules: dict, glossary: dict, cfg: dict, *,
+          keyword_map: dict | None = None, skipped=()) -> dict:
+    """Quality and SEO, 0–100 each (docs/verification_rubric.md §5). A part whose input is
+    missing adds 0 and is listed in "not_run" — never full marks by default."""
+    not_run_parts = []
     w = cfg["quality_weights"]
     verdicts = {v["id"]: v["verdict"] for v in judge.get("sentences") or []}
     facts = [s["id"] for sec in page["sections"] for s in sec["sentences"] if s["type"] == "fact"]
     support = sum(SUPPORT.get(verdicts.get(i), 0.0) for i in facts) / len(facts) if facts else 0.0
+    if not facts:
+        not_run_parts.append("support")
+    if not judge.get("coverage"):
+        not_run_parts.append("coverage")
     questions = [s["key"] for s in cfg["sections"] if s.get("question")]
     answers = {c["section"]: c["answer"] for c in judge.get("coverage") or []}
     for sec in page["sections"]:     # an empty section answers nothing, whatever the judge says
         if not sec["sentences"] and not sec.get("table"):
             answers[sec["key"]] = "no"
     coverage = sum(COVERAGE.get(answers.get(q, "no"), 0.0) for q in questions) / len(questions)
-    readability = (check_readability(html, rules).score or 0.0) / 100
-    gloss = 1.0 if check_glossary(html, glossary).passed else 0.0
+    read = check_readability(html, rules)
+    readability = (read.score or 0.0) / 100
+    if status(read) == "not_run" or not visible_text(html):   # a CTA label alone is no text
+        not_run_parts.append("readability")
+    if glossary.get("forbidden"):
+        gloss = 1.0 if check_glossary(html, glossary).passed else 0.0
+    else:
+        gloss = 0.0
+        not_run_parts.append("glossary")
     quality = 100 * (w["support"] * support + w["coverage"] * coverage
                      + w["readability"] * readability + w["glossary"] * gloss)
     seo = check_seo(html, rules).score or 0.0
+    kw = check_keyword_fit(page, html, keyword_map, skipped)
+    if status(kw) == "not_run":
+        not_run_parts.append("keyword_fit")      # the keyword item then earns 0 of its points
+    seo = (seo + 0.2 * (kw.score or 0.0)) / 1.2  # keyword fit = a sixth 20-point SEO item
     weights = cfg["weights"]
-    return {"quality": round(quality, 1), "seo": round(seo, 1),
+    return {"quality": round(quality, 1), "seo": round(seo, 1), "not_run": not_run_parts,
+            "keyword_fit": kw.score,
             "total": round(weights["quality"] * quality + weights["seo"] * seo, 1),
             "parts": {"support": round(support, 3), "coverage": round(coverage, 3),
                       "readability": round(readability, 3), "glossary": gloss}}
@@ -55,26 +79,110 @@ def _tables(section: dict, usable: list[dict], labels: dict) -> list[dict]:
     return rows
 
 
-def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict) -> dict:
-    """Writer output → page.json: fixed headings, sentence ids s1…sN, code-built tables, CTA."""
+def fact_box(usable: list[dict], build_cfg: dict, labels: dict) -> list[dict]:
+    """"Kurz und knapp": one entry per (field, study model) from usable facts, built by code.
+    Order: config fields, then model name (no model first). A field without a fact is left out."""
+    fields = (build_cfg.get("fact_box") or {}).get("fields") or []
+    seen, out = set(), []
+    for f in sorted(usable, key=lambda f: f["id"]):
+        if f["field"] in fields and (f["field"], f.get("model")) not in seen:
+            seen.add((f["field"], f.get("model")))
+            out.append({"field": f["field"], "label": labels.get(f["field"], f["field"]),
+                        "model": f.get("model"), "value": f["value"], "fact_id": f["id"]})
+    return sorted(out, key=lambda e: (fields.index(e["field"]), e["model"] is not None,
+                                      e["model"] or ""))
+
+
+def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[dict]]:
+    """FAQ answers to keep: the question is a faq keyword from the map (case-insensitive,
+    exact) and the answer has at least one fact sentence. Returns (kept, dropped)."""
+    asked = {(k.get("keyword") or "").strip().lower(): k["keyword"].strip()
+             for k in (keyword_map or {}).get("keywords") or []
+             if k.get("target") == "faq" and (k.get("keyword") or "").strip()}
+    kept, dropped = [], []
+    for item in out.get("faq") or []:
+        q = item.get("question", "").strip()
+        if q.lower() not in asked:
+            dropped.append({"question": q, "reason": "not a faq keyword in the keyword map"})
+        elif not any(s.get("type") == "fact" for s in item.get("sentences") or []):
+            dropped.append({"question": q, "reason": "the answer has no fact sentence"})
+        else:
+            kept.append({"question": asked[q.lower()], "sentences": item["sentences"]})
+    return kept, dropped
+
+
+def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
+             keyword_map: dict | None = None) -> dict:
+    """Writer output → page.json: fixed headings, sentence ids s1…sN, code-built tables, CTA,
+    and the FAQ section (questions from the keyword map, answers as normal page sentences)."""
     by_key = {s["key"]: s for s in out["sections"]}
     labels = model_fields()
+    faq_kept, faq_dropped = _faq_items(out, keyword_map)
     sections, n = [], 0
-    for sec in build_cfg["sections"]:
-        sentences = []
-        for s in (by_key.get(sec["key"]) or {}).get("sentences") or []:
+
+    def numbered(raw):
+        nonlocal n
+        result = []
+        for s in raw:
             n += 1
-            sentences.append({"id": f"s{n}", "text": s["text"], "type": s["type"],
-                              "fact_ids": list(s.get("fact_ids") or [])})
-        sections.append({"key": sec["key"], "heading": sec.get("heading"),
-                         "sentences": sentences, "table": _tables(sec, usable, labels)})
+            result.append({"id": f"s{n}", "text": s["text"], "type": s["type"],
+                           "fact_ids": list(s.get("fact_ids") or [])})
+        return result
+
+    for sec in build_cfg["sections"]:
+        entry = {"key": sec["key"], "heading": sec.get("heading")}
+        if sec["key"] == "faq":
+            entry["sentences"], entry["faq"] = [], []
+            for item in faq_kept:
+                answer = numbered(item["sentences"])
+                entry["sentences"] += answer
+                entry["faq"].append({"question": item["question"],
+                                     "sentence_ids": [s["id"] for s in answer]})
+            entry["table"] = []
+        else:
+            entry["sentences"] = numbered((by_key.get(sec["key"]) or {}).get("sentences") or [])
+            entry["table"] = _tables(sec, usable, labels)
+        sections.append(entry)
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
-    h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=degree[0]["value"])
+    short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
+    h1 = (build_cfg["h1_with_degree"].format(name=programme["name"],
+                                             degree=short[0] if short else degree[0]["value"])
           if degree else build_cfg["h1"].format(name=programme["name"]))
     return {"programme": programme["slug"], "title": out["title"],
             "meta_description": out["meta_description"], "h1": h1,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
-            "sections": sections, "cta": dict(build_cfg["cta"])}
+            "fact_box": fact_box(usable, build_cfg, field_labels()),
+            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped}
+
+
+def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
+    """Values code copied from facts onto the page: (judge id, where, entry)."""
+    out = [(f"box:{e['fact_id']}", "fact_box", e) for e in page.get("fact_box") or []]
+    out += [(f"table:{r['fact_id']}", sec["key"], r)
+            for sec in page["sections"] for r in sec.get("table") or []]
+    return out
+
+
+def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict], dict]:
+    """A copied value (fact box, table) the judge doesn't call `supported` leaves the page:
+    the value is the extractor's summary and may say more than the quote."""
+    verdicts = {v["id"]: v for v in judge["sentences"]}
+    copied = _copied_values(page)
+    # one value, one decision: rejected in one place → off the page everywhere
+    rejected = {e["fact_id"] for vid, _, e in copied
+                if (verdicts.get(vid) or {}).get("verdict") != "supported"}
+    dropped = [{"fact_id": e["fact_id"], "where": where, "value": e["value"],
+                "verdict": (verdicts.get(vid) or {}).get("verdict", "no verdict"),
+                "reason": (verdicts.get(vid) or {}).get("reason", "judge gave no verdict")}
+               for vid, where, e in copied
+               if (verdicts.get(vid) or {}).get("verdict") != "supported"]
+    page = copy.deepcopy(page)
+    page["fact_box"] = [e for e in page.get("fact_box") or [] if e["fact_id"] not in rejected]
+    for sec in page["sections"]:
+        sec["table"] = [r for r in sec.get("table") or [] if r["fact_id"] not in rejected]
+    gone = {vid for vid, _, e in copied if e["fact_id"] in rejected}
+    judge = {**judge, "sentences": [v for v in judge["sentences"] if v["id"] not in gone]}
+    return page, dropped, judge
 
 
 def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict) -> dict:
@@ -84,10 +192,14 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict) -> dict:
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
+    copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
+               "text": f"{e.get('label', e['field'])} ({e.get('model') or 'alle Studienmodelle'}): "
+                       f"{e['value']}"}
+              for vid, where, e in _copied_values(page)]
     return {"sections": [{"key": sec["key"], "heading": sec["heading"]} for sec in page["sections"]],
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
                                   "type": s["type"], "cited_facts": cited(s["fact_ids"])}
-                                 for sec in page["sections"] for s in sec["sentences"]]}
+                                 for sec in page["sections"] for s in sec["sentences"]] + copied}
 
 
 FACT_VERDICTS = {"supported", "partly", "unsupported"}
@@ -100,6 +212,7 @@ def _complete_judge(judge: dict, page: dict) -> dict:
     given = {v["id"]: v for v in judge["sentences"]}
     items = [(k, "framing") for k in ("title", "meta_description")]
     items += [(s["id"], s["type"]) for sec in page["sections"] for s in sec["sentences"]]
+    items += [(vid, "fact") for vid, _, _ in _copied_values(page)]
     out = []
     for sid, kind in items:
         ok, worst = ((FACT_VERDICTS, "unsupported") if kind == "fact"
@@ -116,7 +229,7 @@ def _complete_judge(judge: dict, page: dict) -> dict:
 
 
 def _failures(gates: list, judge: dict) -> dict:
-    return {"gates": [{"name": g.name, "issues": g.issues} for g in gates if not g.passed],
+    return {"gates": [{"name": g.name, "issues": g.issues} for g in gates if status(g) == "fail"],
             "sentences": [v for v in judge["sentences"]
                           if v["verdict"] not in ("supported", "framing_ok")],
             "coverage": [c for c in judge["coverage"] if c["answer"] != "yes"]}
@@ -127,8 +240,80 @@ def _page_for_reviser(page: dict) -> dict:
             "sections": [{"key": s["key"], "sentences": s["sentences"]} for s in page["sections"]]}
 
 
+def _trace(page: dict, judge: dict, facts_by_id: dict, source_urls: dict,
+           source_info: dict) -> list[dict]:
+    """The proof trail the page no longer shows: every claim → its facts → quote → source."""
+    verdicts = {v["id"]: v for v in (judge or {}).get("sentences") or []}
+
+    def facts(ids):
+        out = []
+        for fid in ids:
+            f = facts_by_id.get(fid) or {}
+            sid = f.get("source_id")
+            out.append({"fact_id": fid, "field": f.get("field"), "model": f.get("model"),
+                        "value": f.get("value"), "quote": f.get("quote"), "status": f.get("status"),
+                        "source_id": sid, "source_url": source_urls.get(sid),
+                        "fetched_at": (source_info.get(sid) or {}).get("fetched_at")})
+        return out
+
+    items = [{"id": k, "where": "head", "type": "framing", "text": page.get(k, ""), "facts": []}
+             for k in ("title", "meta_description")]
+    items += [{"id": "h1", "where": "h1", "type": "fact" if page.get("h1_fact_ids") else "framing",
+              "text": page["h1"], "facts": facts(page.get("h1_fact_ids") or [])}]
+    items += [{"id": f"box:{e['fact_id']}", "where": "fact_box", "type": "fact",
+               "text": e["value"], "facts": facts([e["fact_id"]])} for e in page.get("fact_box") or []]
+    for sec in page["sections"]:
+        items += [{"id": s["id"], "where": sec["key"], "type": s["type"], "text": s["text"],
+                   "facts": facts(s["fact_ids"])} for s in sec["sentences"]]
+        items += [{"id": f"table:{r['fact_id']}", "where": sec["key"], "type": "fact",
+                   "text": r["value"], "facts": facts([r["fact_id"]])} for r in sec.get("table") or []]
+    items.append({"id": "cta", "where": "next_step", "type": "framing",
+                  "text": f"{page['cta']['label']} → {page['cta']['href']}", "facts": []})
+    for it in items:
+        v = verdicts.get(it["id"])
+        it["judge"] = {"verdict": v["verdict"], "reason": v.get("reason")} if v else None
+    return items
+
+
+def _missing(name: str, checks: list, sc: dict) -> str:
+    g = next((c for c in checks if c.name == name), None)
+    if g is not None and status(g) == "not_run":
+        return g.issues[0].removeprefix("not run: ")
+    return {"glossary": "the glossary has no forbidden terms",
+            "keyword_fit": "no keyword map or no must_appear keyword"}.get(name, "no input")
+
+
+def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id: dict,
+           top) -> dict:
+    """One check in report.json: status, what was checked (with numbers), and its input."""
+    sents = [s for sec in page["sections"] for s in sec["sentences"]]
+    cited = {fid for s in sents for fid in s["fact_ids"]} | {
+        e["fact_id"] for e in page.get("fact_box") or []} | {
+        r["fact_id"] for sec in page["sections"] for r in sec.get("table") or []}
+    fact_verdicts = [v for v in judge["sentences"] if v["verdict"] in SUPPORT or v["verdict"] == "unsupported"]
+    wanted = [k for k in (keyword_map or {}).get("keywords") or [] if k.get("must_appear")]
+    about = {
+        "claims_cited": (f"{len(sents)} sentences, {sum(s['type'] == 'fact' for s in sents)} fact "
+                         f"sentences", "page sentences + judge verdicts"),
+        "facts_allowed": (f"{len(cited)} cited fact ids", "data/facts/<slug>.json + config/sources.yaml"),
+        "numbers_in_facts": (f"{len(sents)} sentences + title/meta + "
+                             f"{len(page.get('fact_box') or [])} fact-box values", "fact quotes"),
+        "no_unsupported": (f"{len(fact_verdicts)} judge verdicts on facts", "judge answer"),
+        "no_proof_on_page": ("rendered HTML", "rendered HTML"),
+        "du": ("visible text, title, meta", "config/text_rules.yaml formal_address"),
+        "one_primary_cta": ("primary CTAs in the HTML", "config/text_rules.yaml cta"),
+        "no_pressure": ("visible text, title, meta", "config/text_rules.yaml phrase lists"),
+        "glossary": (f"{len(glossary.get('forbidden') or [])} forbidden terms", "docs/glossary.yaml"),
+        "top_facts": (f"{len(top or [])} top facts against {len(facts_by_id)} facts",
+                      "config/settings.yaml top_facts"),
+        "keyword_fit": (f"{len(wanted)} must_appear keywords", "data/keywords/<slug>.json"),
+    }.get(g.name, (g.name, "-"))
+    return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1]}
+
+
 def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
                models: dict, source_urls: dict, sources_cfg: dict,
+               source_info: dict | None = None, keyword_map: dict | None = None,
                rules: dict | None = None, glossary: dict | None = None) -> dict:
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
@@ -137,15 +322,66 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     gaps = page_gaps(usable, build_cfg["sections"])
     report = {"programme": programme["slug"], "models": dict(models), "gaps": gaps,
               "usable_facts": len(usable), "rounds": []}
+    top = settings.get("top_facts")
+    top_gaps = sorted(set(top or []) - {f["field"] for f in usable})   # independent of sections
+    if not top:
+        top_check = not_run("top_facts", "gate", "no top_facts list in config/settings.yaml"
+                            if top is None else "the top_facts list is empty")
+    else:
+        top_check = CheckResult("top_facts", "gate", not top_gaps, None,
+                                [f"top fact is a gap: {f}" for f in top_gaps])
+    required = set(build_cfg.get("required_checks") or [])
+    note = "" if top else top_check.issues[0]
+    decision_not_run: list[str] = []
+
+    def decide(state: str, reason: str) -> None:
+        report["decision"] = {"status": state, "reason": reason, "top_fact_gaps": top_gaps,
+                              "not_run": list(decision_not_run), "note": note}
+        if state == "exception":
+            report["reason"] = reason
+
     if not usable:
-        report["reason"] = "no facts with an allowed status; nothing to write from"
-        return {"status": "needs_human", "page": None, "html": None, "report": report}
+        decide("exception", "no facts with an allowed status; nothing to write from")
+        return {"status": "exception", "page": None, "html": None, "report": report}
 
     facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
-    given = writer_input(programme, usable, build_cfg["sections"])
+    plan = (keyword_plan(keyword_map, usable, build_cfg["sections"])
+            if keyword_map is not None else None)
+    skipped = {k["keyword"] for k in (plan or {}).get("skipped", [])}
+    report["keywords_skipped"] = list((plan or {}).get("skipped", []))
+    report["faq_dropped"] = []
+    given = writer_input(programme, usable, build_cfg["sections"], keyword_plan=plan)
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
-    best, prev_page, prev_failures = None, None, None
+    best, candidate, prev_page, prev_failures = None, None, None, None
+
+    def finish(r: dict) -> dict:
+        """Release decision for a round that passed every gate and the score."""
+        page, html, verdict, n, sc, checks = (r[k] for k in ("page", "html", "verdict", "n",
+                                                               "sc", "checks"))
+        report["passed_round"] = n
+        decision_not_run[:] = r["not_run"]
+        report["trace"] = _trace(page, verdict, facts_by_id, source_urls, source_info or {})
+        blocking = [c for c in decision_not_run if c in required]
+        never = sorted(required - {c.name for c in checks} - set(sc["not_run"]))
+        if blocking or never:
+            why = "; ".join([f"{c} ({_missing(c, checks, sc)})" for c in blocking]
+                            + [f"{c} (required check never ran)" for c in never])
+            decide("exception", f"not run: {why}. A required check had no input, so the "
+                                f"page can't be released (score {sc['total']}).")
+            return {"status": "exception", "page": page, "html": html, "report": report}
+        if top_gaps:
+            decide("exception", f"all checks passed in round {n} (score {sc['total']}), "
+                                f"but top facts are gaps: {', '.join(top_gaps)}")
+            return {"status": "exception", "page": page, "html": html, "report": report}
+        kw = next(c for c in checks if c.name == "keyword_fit")
+        kw_note = ("" if status(kw) != "fail" else
+                   f"; keywords still missing ({len(kw.issues)}), see keyword_fit")
+        decide("auto_released", f"all gates passed in round {n}, no unsupported claim, "
+                                f"score {sc['total']} ≥ {settings['target_score']}, "
+                                f"no top-fact gap{kw_note}")
+        return {"status": "auto_released", "page": page, "html": html, "report": report}
+
     for n in range(1, settings["max_rounds"] + 1):
         if n == 1:
             out = agents.write(runner, models["writer"], given)
@@ -153,27 +389,57 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(prev_page),
                                  "failures": prev_failures, "facts": writer_facts})
-        page = assemble(out, programme, usable, build_cfg)
-        html = render(page, facts_by_id, source_urls)
+        page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map)
+        faq_dropped = page.pop("faq_dropped", [])
+        for d in faq_dropped:                       # every question dropped in any round
+            if d not in report["faq_dropped"]:
+                report["faq_dropped"].append(d)
         verdict = _complete_judge(agents.judge(runner, models["judge"],
                                                _judge_payload(page, facts_by_id, source_urls)), page)
+        page, dropped, verdict = _drop_unsupported_values(page, verdict)
+        html = render(page, facts_by_id, source_urls, source_info, build_cfg)
         gates = run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
-                          judge=verdict, rules=rules, glossary=glossary)
-        sc = score(verdict, page, html, rules, glossary, cfg)
-        failed = [g.name for g in gates if not g.passed]
+                          judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map)
+        sc = score(verdict, page, html, rules, glossary, cfg, keyword_map=keyword_map,
+                   skipped=skipped)
+        kw = check_keyword_fit(page, html, keyword_map, skipped)
+        failed = [g.name for g in gates if status(g) == "fail"]
+        checks = gates + [top_check, kw]
+        round_not_run = sorted({g.name for g in checks if status(g) == "not_run"}
+                               | set(sc["not_run"]))
+        decision_not_run[:] = round_not_run
+        warnings = [] if any(s["sentences"] for s in page["sections"] if s["key"] == "hero") \
+            else ["hero has no sentences: the page opens with the H1 only"]
         report["rounds"].append({"round": n, "agent": "writer" if n == 1 else "reviser",
-                                 "gates": [asdict(g) for g in gates], "failed": failed,
+                                 "dropped_values": dropped, "faq_dropped": faq_dropped,
+                                 "warnings": warnings,
+                                 "gates": [_entry(g, page, verdict, glossary, keyword_map,
+                                                  facts_by_id, top) for g in checks],
+                                 "failed": failed, "not_run": list(round_not_run),
                                  "score": sc, "judge": verdict})
-        rank = (len(failed), -sc["total"])
+        kw_missing = len(kw.issues) if status(kw) == "fail" else 0
+        rank = (len(failed), len(round_not_run), kw_missing, -sc["total"])
+        this = {"page": page, "html": html, "verdict": verdict, "n": n, "sc": sc,
+                "checks": checks, "not_run": round_not_run, "faq_dropped": faq_dropped}
         if best is None or rank < best[0]:
-            best = (rank, page, html, n)
+            best = (rank, page, html, n, verdict)
         if not failed and sc["total"] >= settings["target_score"]:
-            report["passed_round"] = n
-            return {"status": "in_review", "page": page, "html": html, "report": report}
-        prev_page, prev_failures = page, _failures(gates, verdict)
+            if not kw_missing or n == settings["max_rounds"]:
+                return finish(this)
+            # passes, but keywords are missing: keep it, give the reviser one more try
+            if candidate is None or (kw_missing, -sc["total"]) < candidate[0]:
+                candidate = ((kw_missing, -sc["total"]), this)
+        prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
 
-    report["reason"] = (f"no pass after {settings['max_rounds']} rounds; kept the round with the "
-                        f"fewest failed gates, then the highest score")
+    if candidate is not None:
+        return finish(candidate[1])
+    kept = report["rounds"][best[3] - 1]
+    decision_not_run[:] = kept["not_run"]
+    decide("exception", f"no pass after {settings['max_rounds']} rounds; kept round {best[3]} "
+                        f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
+                        f"{', '.join(kept['not_run']) or 'none'}; score "
+                        f"{kept['score']['total']}, target {settings['target_score']})")
     report["kept_round"] = best[3]
-    return {"status": "needs_human", "page": best[1], "html": best[2], "report": report}
+    report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
+    return {"status": "exception", "page": best[1], "html": best[2], "report": report}

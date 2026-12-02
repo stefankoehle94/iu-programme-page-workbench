@@ -57,7 +57,7 @@ And in §3.5 facts bullet: "accepted when … the source is allowed **for this k
 **Proposed:**
 - Intro: "Winners are picked by a fixed statistical rule and logged with their evidence; the user can overrule and decides on publishing."
 - 6.2 title: "Learning loop (rule picks the winner, the user publishes)"
-- Step 6: "**Decide:** the winner is the variant whose primary metric beats the current winner in a two-sided two-proportion z-test at `ab.alpha`, after at least `ab.min_visitors_per_arm` visitors per arm, with no guardrail worse by more than `ab.guardrail_tolerance`. Otherwise the current winner stays. No automatic bandit. The decision and its numbers go into the decision log."
+- Step 6: "**Decide:** the winner is picked by the fixed rule in `config/experiments.yaml` (owned by "IU · 8 A/B tests, learning loop"; e.g. a two-sided two-proportion test, a minimum sample per arm, guardrail limits), set before the test starts. Otherwise the current winner stays. No automatic bandit. The decision and its numbers go into the decision log."
 - 6.3 point 4: "No automatic bandit; the winner rule is fixed before the test starts (decided 2026-12-02)."
 
 ## 4. "Done when" lines that name a human gate (§10)
@@ -83,7 +83,7 @@ Plus add `pipeline/llm.py`, `pipeline/decisions.py` and `pipeline/build/` to the
 
 In the diagram, Workbench labels, prompts and docs: "Stefan" → "the user". Past decisions in the handover keep "(Stefan, date)" as their record. Log entries stay as they are.
 
-## 7. `config/settings.yaml`: new block (DRAFT values)
+## 7. `config/settings.yaml`: new block (DRAFT values; A/B values live in `config/experiments.yaml`)
 
 ```yaml
 decisions:
@@ -91,10 +91,6 @@ decisions:
   max_rounds: 3                # hard check still failing after this many rounds -> exception
   # top_facts: already a top-level key (Control contract), not repeated here
   audit_every: 20              # 1 in N accepted facts re-checked by the fact-auditor agent
-ab:
-  alpha: 0.05                  # two-sided two-proportion z-test
-  min_visitors_per_arm: 1000   # DRAFT; real value from IU baseline traffic
-  guardrail_tolerance: 0.10    # a guardrail may get at most 10 % worse (relative)
 ```
 
 `target_score` and `max_rounds` already exist at the top of the file. Proposal: keep a single source, so `decisions.release_score` replaces `target_score` and the page builder reads it from there.
