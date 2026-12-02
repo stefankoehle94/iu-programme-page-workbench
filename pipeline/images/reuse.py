@@ -183,6 +183,37 @@ def external_refs(html: str) -> list[str]:
     return found
 
 
+LOGO_ALT = "IU Internationale Hochschule"
+
+
+def page_design_problems(html: str) -> list[str]:
+    """Rules from Stefan (2026-12-02, "Yes, both"):
+    - the IU logo appears only together with the case-study banner (data-case-banner, "Fallstudie");
+    - a button in the header is an outline (secondary) button to the SAME target as the one
+      primary CTA, never a second primary."""
+    soup = BeautifulSoup(html, "html.parser")
+    problems = []
+    logos = [i for i in soup.find_all("img") if (i.get("alt") or "").strip() == LOGO_ALT]
+    banner = soup.find(attrs={"data-case-banner": True})
+    if logos and (banner is None or "Fallstudie" not in banner.get_text()):
+        problems.append("IU logo shown without the case-study banner")
+    primary = soup.find_all(attrs={"data-cta": "primary"})
+    target = primary[0].get("href") if len(primary) == 1 else None
+    for header in soup.find_all("header"):
+        for b in header.find_all(["a", "button"]):
+            if not b.get("data-cta"):
+                continue
+            classes = b.get("class") or []
+            if b["data-cta"] == "primary":
+                problems.append("header button is marked primary")
+            elif "cta" in classes and "cta-secondary" not in classes:
+                problems.append("header button has primary styling, needs the outline (cta-secondary) style")
+            if b.get("href") != target:
+                problems.append(f"header button must link to the same target as the primary CTA "
+                                f"({target!r}), not {b.get('href')!r}")
+    return problems
+
+
 # ---------- generated template files ----------
 
 def data_uri(path: Path) -> str:
@@ -202,6 +233,11 @@ def assets_template(root: Path = ROOT) -> str:
     logo = next((e for e in site.get("images") or [] if e.get("slot") == "logo"), None)
     logo_src = data_uri(root / IMAGES / SITE / logo["file"]) if logo else ""
     lines.append("{% set logo = " + _jinja_str(logo_src) + " %}")
+    # The logo never appears without this banner (Stefan 2026-12-02). Same text the local server
+    # injects (config/tracking.yaml `banner`); the server replaces it, so it shows once.
+    import yaml
+    cfg = yaml.safe_load((root / "config" / "tracking.yaml").read_text(encoding="utf-8")) or {}
+    lines.append("{% set case_banner = " + _jinja_str(cfg.get("banner") or "") + " %}")
     images = {}
     for path in sorted((root / IMAGES).glob("*/manifest.json")):
         m = json.loads(path.read_text(encoding="utf-8"))

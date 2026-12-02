@@ -88,6 +88,8 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   min-height:180px;font:16px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-box h3{margin:0 0 8px;font:700 20px/1.25 var(--wb-font)}
 .wb-box p{margin:0}
+.wb-box .wb-steps{font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--wb-muted);margin:4px 0 8px}
 .wb-flow .wb-box:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:45%;
   font-size:22px;color:var(--wb-muted)}
 .wb-box .wb-models{margin-top:10px;font-size:13px;color:var(--wb-muted)}

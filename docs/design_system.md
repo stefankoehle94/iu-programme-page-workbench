@@ -335,11 +335,20 @@ Task from Control (Stefan's words: "scrape the page, understand the design langu
 - **Font:** Source Sans Pro 400/700 (SIL Open Font License), the files IU serves.
 - **Programmes without a manifest** render without pictures (tested).
 
+### 4.4b Round 2–3 decisions (2026-12-02)
+- **Primary CTA in the hero**, above the fold (Stefan via Control). The same next step is repeated as IU's outline button in the header and in "Dein nächster Schritt" (`data-cta="secondary"`, same `href`), so exactly one primary CTA remains.
+- **Logo only with the banner** (Stefan: "Yes, both"): the template renders the case-study banner (text from `config/tracking.yaml`, the server swaps in its own, so it shows once). `pipeline/images/reuse.py: page_design_problems` fails a logo without banner, a header button with another target, primary styling or a primary mark (planted tests).
+- **Hero picture at 36 %** from 64rem (IU about 34 %). The cyan H1 boxes may overlap its edge, as on IU; body text and the button stop at 34 %, so no reading text sits on the photo. 44 % below 64rem.
+- **"Kurz und knapp"** copies IU's `#zusammenfassung`: icon, 24 px bold title, values; no cards.
+- **Paragraphs** hold at most 2 sentences; reading text 18 px / 1.6.
+- **Manifests for all 5 programmes** (3–4 own photos each). Not used: pictures implying a job the degree may not lead to (e.g. a therapy session for Psychologie), other programmes' heroes, seals, logos, portraits.
+- **Status tokens** for the Workbench: `--success #066a06`, `--success-light #edf8ed`, `--error #c42b38` (derived, IU's reds fail 4.5:1 as text), `--error-light #fff0f2`.
+
 ### 4.5 Differences that remain (desktop 1280 px, mobile 375 px)
 1. No hero eyebrow ("Fernstudium / Duales Studium"): it would need a study-model fact with an id. Could come from the build as a field.
-2. Header has no CTA buttons, menu, search or login (one primary CTA; no pages behind the links).
+2. Header has one outline button (same next step), but no menu, search or login (no pages behind the links).
 3. No trust seals in the hero, no floating contact button.
-4. Hero picture starts at 44 % width (IU about 34 %), so our text never sits on the picture.
+4. Hero picture starts at 36 % (IU about 34 %).
 5. FAQ answers are open (IU: closed).
-6. Only 4 pictures (IU hub uses more), and only for Soziale Arbeit so far; the other programmes need a manifest each.
+6. 3–4 pictures per programme (IU hubs use more).
 7. Readability score barely moves (42.2 → 41.8): section labels and "KI-generiert" add a few short words. It was below target (60) before this change.
