@@ -12,9 +12,8 @@ Generated files (run `python -m pipeline.images.reuse write`):
 - templates/assets.j2  — `logo` and `images` (programme → slot → src/alt/ai) for the template
 - templates/fonts.css  — Source Sans Pro 400/700 as data: URIs (SIL Open Font License)
 
-`python -m pipeline.images.reuse fetch <programme>` downloads the pictures listed in that
-programme's manifest (only from allowed hosts, robots.txt respected, only URLs that appear in
-the programme's own snapshot), then fills in file, sha256 and fetched_at.
+Which pictures, alt texts and downloads: pipeline/images/select.py (rules in config/images.yaml);
+the manifests are generated, never hand-edited.
 """
 from __future__ import annotations
 
@@ -23,7 +22,6 @@ import hashlib
 import json
 import re
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -79,16 +77,20 @@ def _in_snapshot(url: str, refs: set[str]) -> bool:
     return url in refs or (p.netloc == "www.iu.de" and p.path in refs)   # iu.de uses /iu-logo.svg
 
 
+UPLOAD_REQUIRED = ("slot", "file", "source", "sha256", "alt", "rights")
+
+
 def entry_problems(e: dict, refs: set[str], folder: Path, known: set[str]) -> list[str]:
     name = e.get("file") or e.get("slot") or "?"
+    upload = e.get("origin") == "upload"
     problems = [f"{name}: missing {key}" + (" (alt text)" if key == "alt" else "")
-                for key in REQUIRED if not e.get(key)]
+                for key in (UPLOAD_REQUIRED if upload else REQUIRED) if not e.get(key)]
     if e.get("slot") and e["slot"] not in known:
         problems.append(f"{name}: unknown slot {e['slot']!r}")
     url = e.get("source_url") or ""
-    if urlsplit(url).netloc not in ALLOWED_HOSTS:
+    if not upload and urlsplit(url).netloc not in ALLOWED_HOSTS:
         problems.append(f"{name}: host {urlsplit(url).netloc!r} not allowed")
-    if not _in_snapshot(url, refs):
+    if not upload and not _in_snapshot(url, refs):
         problems.append(f"{name}: source_url not found in snapshot {e.get('source_id')}")
     file = e.get("file") or ""
     if file and Path(file).name != file:
@@ -197,6 +199,9 @@ def page_design_problems(html: str) -> list[str]:
     banner = soup.find(attrs={"data-case-banner": True})
     if logos and (banner is None or "Fallstudie" not in banner.get_text()):
         problems.append("IU logo shown without the case-study banner")
+    hero = soup.find("section", attrs={"data-section": "hero"})
+    if hero is not None and hero.find("img") is None and hero.select_one(".frame.no-photo") is None:
+        problems.append("hero has neither a photo nor the no-photo frame (looks unfinished)")
     primary = soup.find_all(attrs={"data-cta": "primary"})
     target = primary[0].get("href") if len(primary) == 1 else None
     for header in soup.find_all("header"):
@@ -267,61 +272,13 @@ def write(root: Path = ROOT) -> None:
     (root / "templates" / "fonts.css").write_text(fonts_css(root), encoding="utf-8")
 
 
-# ---------- network ----------
-
-def fetch(programme: str, root: Path = ROOT) -> list[str]:
-    """Download what a manifest lists and has no file for yet. Each URL must be on an allowed
-    host, allowed by robots.txt and (pictures) referenced in its snapshot BEFORE it is
-    fetched; a bad entry is skipped, the rest go on, and the manifest is always written."""
-    import httpx
-    from pipeline.fetch import robots_allows
-    path = root / IMAGES / programme / "manifest.json"
-    m = json.loads(path.read_text(encoding="utf-8"))
-    robots: dict[str, str] = {}
-    cache: dict = {}
-    problems: list[str] = []
-    try:
-        with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=False) as c:
-            for kind in ("images", "fonts"):
-                for e in m.get(kind) or []:
-                    if e.get("file") and (path.parent / e["file"]).is_file():
-                        continue
-                    url = e.get("source_url") or ""
-                    p = urlsplit(url)
-                    if p.netloc not in ALLOWED_HOSTS:
-                        problems.append(f"{url}: host not allowed")
-                        continue
-                    if kind == "images" and not _in_snapshot(url, _refs(root, e.get("source_id"), cache)):
-                        problems.append(f"{url}: not referenced in snapshot {e.get('source_id')}")
-                        continue
-                    host = f"{p.scheme}://{p.netloc}"
-                    if host not in robots:
-                        r = c.get(host + "/robots.txt")
-                        robots[host] = r.text if r.status_code == 200 else ""
-                    if not robots_allows(robots[host], url, USER_AGENT):
-                        problems.append(f"{url}: robots.txt disallows")
-                        continue
-                    r = c.get(url)
-                    ctype = r.headers.get("content-type", "")
-                    if r.status_code != 200 or not ctype.startswith(("image/", "font/", "application/font", "application/octet-stream")):
-                        problems.append(f"{url}: HTTP {r.status_code} {ctype}")
-                        continue
-                    e["file"] = e.get("file") or Path(p.path).name
-                    (path.parent / e["file"]).write_bytes(r.content)
-                    e["sha256"] = sha256(r.content)
-                    e["fetched_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                    time.sleep(1)                               # polite
-    finally:
-        path.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return problems + image_problems(m, root)
+# Downloads and manifests: pipeline/images/select.py (generated, reproducible).
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "fetch" and len(sys.argv) == 3:
-        print("\n".join(fetch(sys.argv[2])) or "ok")
-    elif cmd == "write":
+    if cmd == "write":
         write()
         print("wrote templates/assets.j2, templates/fonts.css")
     else:
-        print("usage: python -m pipeline.images.reuse fetch <programme|_site> | write")
+        print("usage: python -m pipeline.images.reuse write   (selection: python -m pipeline.images.select --all)")

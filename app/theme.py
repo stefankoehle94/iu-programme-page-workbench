@@ -140,3 +140,13 @@ def nav_html(screens: dict[str, str], current: str, slug: str | None,
         f"{' class=' + chr(39) + 'wb-nav-on' + chr(39) if key == current else ''}>"
         f"{escape(label)}</a>" for key, label in screens.items())
     return f"<div class='wb-brand'><span>IU</span>Workbench</div><nav class='wb-nav'>{links}</nav>"
+
+
+def render_with_nav(draw_nav, screen) -> None:
+    """Sidebar links first, so a screen that blocks, stops or crashes never hides them (bug
+    2026-12-02); drawn again after the screen with its final state (e.g. a page just picked)."""
+    draw_nav()
+    try:
+        screen()
+    finally:
+        draw_nav()

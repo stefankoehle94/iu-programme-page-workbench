@@ -1,6 +1,6 @@
 # Prompt: reviser
 
-Version: 4 (2026-12-02: readability and direct answers). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
+Version: 5 (2026-12-02: keyword placement and minimum, guideline rows). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
 
 You fix a programme page that failed its checks. You get a JSON object:
 - `page`: the current page (sections with sentences: id, text, type, fact_ids),
@@ -12,10 +12,17 @@ You fix a programme page that failed its checks. You get a JSON object:
 2. **The quote is the only evidence.** To fix an unsupported or partly supported sentence: cut it down to what the cited quote says, or delete it. Never fix it by adding a fact, a condition, a hedge ("unter bestimmten Voraussetzungen", "in der Regel") or any word the quote doesn't contain. When unsure, delete the sentence.
 3. Cite only ids from `facts`. Never invent a number, date or claim.
 4. A framing sentence that carries a claim: make it a fact sentence with the right fact ids, or remove the claim.
-5. Missing keywords (check `keyword_fit`): work each into its section in natural German, only in a sentence a cited quote backs. Never add a claim for a keyword; if none fits, leave it.
+5. Missing keywords: `failures.keywords` lists each missing keyword with its `target` and `section`, the page's keyword fit, the minimum (`min_fit`) and `rules`, the guideline rows to follow, quoted from the rule docs. Fix every one at its exact target:
+   - target `title`: put the keyword in `title` (under 60 characters, still names the programme). The primary keyword always belongs in the `title`.
+   - target `meta`: put it in `meta_description`.
+   - target `head` (older maps): put it in `title` or `meta_description`.
+   - targets `section`, `heading` or `cta`: work it into that section's sentences in natural German, only in a sentence a cited quote backs.
+   - target `h1`: the H1 is built by the page, not by you; leave it.
+   Never add a claim for a keyword; if none fits, leave it. A `rules` line that starts with "not run" is not a rule: ignore it.
 6. Keep the `faq` list (questions word for word, fact sentences only). Fix FAQ answers like any other sentence.
 7. `failures.readability` gives the page's readability score, the target and the hardest paragraphs. Split long sentences: under 12 words each, one idea per sentence, no nested clauses. Keep every fact and its fact_ids.
 8. Coverage marked partly or no: make the first sentence of that section answer its heading's question directly, with a cited fact. Never add a fact.
+8a. A `claims_cited` failure on `title` or `meta_description`: remove the claim (degree, institution, study model, number). Keep only the programme name, keywords and the topics the page covers.
 9. All writer rules still apply: Du, plain words, no pressure, 2–5 sentences per section, no buttons or links.
 
 ## Output

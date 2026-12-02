@@ -201,3 +201,25 @@ def test_no_hard_coded_colour_in_app_main():
     from pathlib import Path
     src = (Path(__file__).parent.parent / "app" / "main.py").read_text(encoding="utf-8")
     assert not re.findall(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b(?![\w-])", src.replace("# noqa", ""))
+
+
+# ---- sidebar always there (bug, Stefan 2026-12-02: stuck on Page workspace) ----
+
+def test_plant_screen_that_raises_still_has_the_sidebar():
+    from app.theme import render_with_nav
+    drawn = []
+
+    def boom():
+        raise RuntimeError("screen crashed")
+
+    with pytest.raises(RuntimeError):
+        render_with_nav(lambda: drawn.append(1), boom)
+    assert len(drawn) >= 1
+
+
+def test_sidebar_is_drawn_before_the_screen_runs():
+    """A screen that blocks (a live log) must find the links already on the page."""
+    from app.theme import render_with_nav
+    order = []
+    render_with_nav(lambda: order.append("nav"), lambda: order.append("screen"))
+    assert order[0] == "nav" and order[-1] == "nav" and "screen" in order

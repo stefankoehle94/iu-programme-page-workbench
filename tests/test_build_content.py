@@ -37,7 +37,7 @@ def run_real(tmp_path, doc, out):
     runner = FakeRunner(writer_outputs=[out], reviser_outputs=[out])
     return build_page(fx.PROGRAMME, doc, runner, settings=fx.settings(), build_cfg=cfg,
                       models=fx.MODELS, source_urls=fx.make_sources(tmp_path),
-                      sources_cfg=fx.SOURCES_CFG, keyword_map=fx.keyword_map(),
+                      sources_cfg=fx.SOURCES_CFG, keyword_map=fx.keyword_map_primary(),
                       glossary=fx.CLEAN_GLOSSARY), runner
 
 
@@ -62,8 +62,11 @@ def test_page_shows_was_lernst_du_after_the_fact_box_and_before_admission(tmp_pa
     keys = [s["key"] for s in result["page"]["sections"]]
     assert keys.index("content") == keys.index("hero") + 1
     html = result["html"]
-    assert html.index("Was lernst Du?") < html.index("Kann ich das studieren?")
-    assert html.index("Kurz und knapp") < html.index("Was lernst Du?")
+    # headings may carry the programme name (heading templates, 2026-12-02): read them from the page
+    shown = {s["key"]: s["heading"] for s in result["page"]["sections"]}
+    assert shown["content"].startswith("Was lernst Du")
+    assert html.index(shown["content"]) < html.index(shown["admission"])
+    assert html.index("Kurz und knapp") < html.index(shown["content"])
     assert result["status"] == "auto_released", result["report"].get("reason")
 
 

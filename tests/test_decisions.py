@@ -63,7 +63,7 @@ def test_open_exceptions_until_resolved(tmp_path):
 def test_exception_kinds_and_steps_are_fixed():
     assert {"hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish",
             "step_failed", "not_built", "release_blocked",
-            "budget_cap"} == set(EXCEPTION_KINDS)
+            "budget_cap", "stale_data"} == set(EXCEPTION_KINDS)
     assert STEPS[:3] == ("define", "research", "facts")
 
 
@@ -79,3 +79,25 @@ def test_resolve_lines_do_not_count_as_the_subjects_decision(tmp_path):
     append_decision(tmp_path, "x", step="facts", subject="field:degree", action="resolve",
                     reason="done", evidence={}, overrules=e["id"])
     assert latest(load_decisions(tmp_path, "x"))["field:degree"]["id"] == a["id"]
+
+
+def test_stale_data_and_budget_cap_are_exception_kinds(tmp_path):
+    """IU · 7 refresh loop: volumes older than 30 days without approval, or a fetch that keeps
+    failing -> stale_data. Keyword research: a paid call over the cap -> budget_cap."""
+    from pipeline.decisions import EXCEPTION_KINDS, append_decision
+    for kind in ("stale_data", "budget_cap"):
+        assert kind in EXCEPTION_KINDS
+        append_decision(tmp_path, "x", step="research", subject=f"s-{kind}", action="exception",
+                        exception_kind=kind, reason="r", evidence={})
+
+
+def test_every_exception_kind_has_an_inbox_title_and_a_doc_line():
+    from pathlib import Path
+    from pipeline.decisions import EXCEPTION_KINDS
+    root = Path(__file__).parent.parent
+    main = (root / "app" / "main.py").read_text(encoding="utf-8")
+    doc = (root / "docs" / "decision_log.md").read_text(encoding="utf-8")
+    titles = main[main.index("EXC_TITLE = {"):main.index("}", main.index("EXC_TITLE = {"))]
+    for kind in EXCEPTION_KINDS:
+        assert f'"{kind}"' in titles, kind
+        assert f"`{kind}`" in doc, kind

@@ -17,7 +17,7 @@ from pipeline.build.render import render
 from tests.planted_errors.build import fixtures as fx
 
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build"
-PLANT_FILES = sorted(p for p in PLANT_DIR.glob("*.py") if p.name != "fixtures.py")
+PLANT_FILES = sorted(p for p in PLANT_DIR.glob("*.py") if not p.name.startswith("fixtures"))
 GATE_NAMES = {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
               "du", "one_primary_cta", "no_pressure", "glossary"}
 
@@ -36,9 +36,9 @@ def gates(page, env, html=None, judge="ok", glossary=None):
         html = render(page, env["facts"], env["source_urls"])
     judge = fx.judge_ok(page) if judge == "ok" else judge
     return {g.name: g for g in run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"],
-                                         fx.SOURCES_CFG, judge=judge,
+                                         fx.SOURCES_CFG, **fx.gate_cfg(), judge=judge,
                                          glossary=glossary or fx.CLEAN_GLOSSARY,
-                                         keyword_map=fx.keyword_map())}
+                                         keyword_map=fx.keyword_map_primary())}
 
 
 # ---------- known good ----------
@@ -46,7 +46,7 @@ def gates(page, env, html=None, judge="ok", glossary=None):
 def test_known_good_page_passes_every_gate(env):
     results = gates(fx.good_page(), env)
     assert set(results) >= GATE_NAMES
-    failed = {n: g.issues for n, g in results.items() if not g.passed}
+    failed = {n: g.issues for n, g in results.items() if fx.counts(g)}
     assert failed == {}
 
 
@@ -57,9 +57,9 @@ def test_every_gate_is_kind_gate(env):
 def test_known_good_passes_with_the_real_glossary_and_rules(env):
     page = fx.good_page()
     html = render(page, env["facts"], env["source_urls"])
-    results = run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"], fx.SOURCES_CFG,
-                        judge=fx.judge_ok(page), keyword_map=fx.keyword_map())
-    assert [g.name for g in results if not g.passed] == []
+    results = run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"], fx.SOURCES_CFG, **fx.gate_cfg(),
+                        judge=fx.judge_ok(page), keyword_map=fx.keyword_map_primary())
+    assert [g.name for g in results if fx.counts(g)] == []
 
 
 def test_individual_gates_have_their_names(env):
@@ -98,7 +98,8 @@ def test_planted_error_fails_its_gate(plant, env):
                     glossary=ns.get("GLOSSARY"))
     assert not results[ns["GATE"]].passed, f"{plant.name}: {ns['GATE']} did not fail"
     if ns.get("ONLY", True):
-        others = {n for n, g in results.items() if not g.passed} - {ns["GATE"]}
+        others = ({n for n, g in results.items() if fx.counts(g)} - {ns["GATE"]}
+                  - set(ns.get("ALSO", ())))
         assert others == set(), f"{plant.name}: unexpected extra failures {others}"
 
 
@@ -237,13 +238,13 @@ def test_no_unsupported_passes_with_partly_and_framing_verdicts():
 def test_run_gates_reports_each_planted_failure_once_and_keeps_others_green(env):
     page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
     results = gates(page, env)
-    assert [n for n, g in results.items() if not g.passed] == ["numbers_in_facts"]
+    assert [n for n, g in results.items() if fx.counts(g)] == ["numbers_in_facts"]
 
 
 def test_run_gates_catches_two_errors_at_once(env):
     page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 299 € im Monat.")
     page = fx.edit_sentence(page, "s2", text="Du kannst starten, wenn Sie Abitur haben.")
-    failed = {n for n, g in gates(page, env).items() if not g.passed}
+    failed = {n for n, g in gates(page, env).items() if fx.counts(g)}
     assert failed == {"numbers_in_facts", "du"}
 
 

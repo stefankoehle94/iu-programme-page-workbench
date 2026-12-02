@@ -19,7 +19,10 @@ EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready
                    # or the build could not release the page (e.g. a required check not run)
                    "step_failed", "not_built", "release_blocked",
                    # keyword research: a paid volume call would exceed the budget cap
-                   "budget_cap")
+                   "budget_cap",
+                   # refresh loop (IU · 7): volumes older than 30 days without approval,
+                   # or a fetch that keeps failing
+                   "stale_data")
 DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 

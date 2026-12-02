@@ -6,10 +6,7 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 from __future__ import annotations
 
 import json
-import os
-import subprocess
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,7 +20,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (data, facts as factsdb, keywords as kwdb, rationale, review,  # noqa: E402
+from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale, review,  # noqa: E402
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -57,34 +54,34 @@ def programmes() -> list[dict]:
     return load_yaml("config/programmes.yaml").get("programmes", [])
 
 
-def run_live(kind: str, args: list[str]) -> int | None:
-    """Run a pipeline command with a live log. One run per kind at a time."""
-    if not data.acquire_lock(RUNS, kind):
-        st.warning(f"A {kind} run is already going. Wait for it to finish.")
-        return None
-    box, proc = st.empty(), None
-    log_path = Path(RUNS) / f"{kind}.log"
-    try:
-        # output goes to a file, not a pipe: if this page reloads mid-run, the child keeps
-        # writing (no broken pipe) and keeps the lock until it ends
-        with log_path.open("w", encoding="utf-8") as out:
-            proc = subprocess.Popen(args, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
-                                    text=True, env={**os.environ, "PYTHONUNBUFFERED": "1"})
-        data.hold_lock(RUNS, kind, proc.pid)     # the lock follows the run, not this page
-        while proc.poll() is None:
-            box.code(log_path.read_text(encoding="utf-8", errors="replace")[-8000:])
-            time.sleep(0.5)
-        code = proc.returncode
-    finally:
-        if proc is None or proc.poll() is not None:
-            data.release_lock(RUNS, kind)
-    lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
-    box.code("\n".join(lines[-200:]))
-    data.save_run(RUNS, kind, code, "\n".join(lines))
-    tail = next((ln for ln in reversed(lines) if ln.strip()), "")
-    (st.success if code == 0 else st.error)(
-        f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
-    return code
+def start_run(kind: str, args: list[str]) -> None:
+    """Start a pipeline command in the background (bug fix 2026-12-02: the app never waits on
+    a run). One run per kind at a time; run_panel shows its live log."""
+    if data.start_run(RUNS, kind, args) is None:
+        st.warning(f"A {kind} run is already going. Its log is below.")
+    st.session_state[f"_watch_{kind}"] = True
+
+
+@st.fragment(run_every=2)
+def run_panel(kind: str) -> None:
+    """Live log of a background run, refreshed every 2 s without blocking the app. When the
+    run ends, the whole screen reloads once so strip and inbox show the outcome."""
+    s = data.run_status(RUNS, kind)
+    watching = st.session_state.get(f"_watch_{kind}")
+    if s["running"]:
+        st.info(f"{kind} is running. You can switch screens; it keeps going.")
+        st.code(s["log"][-8000:] or "starting…")
+        st.session_state[f"_watch_{kind}"] = True
+    elif watching and s["exit_code"] is not None:
+        st.session_state[f"_watch_{kind}"] = False
+        tail = next((ln for ln in reversed(s["log"].splitlines()) if ln.strip()), "")
+        st.session_state[f"_done_{kind}"] = (s["exit_code"], tail)
+        st.rerun(scope="app")
+    done = st.session_state.get(f"_done_{kind}")
+    if done and not s["running"]:
+        code, tail = done
+        (st.success if code == 0 else st.error)(
+            f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
 
 
 def all_checks(html: str, slug: str) -> list:
@@ -130,21 +127,147 @@ def pages_screen() -> None:
     create_page_button(pick, key="create_pages")
 
     with st.expander("+ New page"):
-        with st.form("new_page"):
-            c1, c2 = st.columns(2)
-            new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
-            name = c2.text_input("Name", placeholder="e.g. Informatik")
-            degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
-            hub = c2.text_input("Existing iu.de page (optional)",
-                                help="Leave empty for a new programme without a public page "
-                                     "(then a programme brief is needed, Handover §3.6).")
-            if st.form_submit_button("Add page"):
-                try:
-                    workflow.add_programme(PROGRAMMES, new_slug, name, degree, hub,
-                                           load_yaml("config/sources.yaml"))
-                    st.success(f"Added {name}. Open it and run step 2 (research).")
-                except ValueError as e:
-                    st.error(str(e))
+        new_page_form()
+
+
+def new_page_form() -> None:
+    """Step 1 'Define a new page' (2026-12-02): an existing iu.de page, or a programme brief
+    (data/briefs/<slug>.yaml, format agreed with Control and IU · 2) that the pipeline quotes
+    like a page. Only IU-authority fields; outside-world claims need official sources."""
+    fact_fields = load_yaml("config/fact_fields.yaml")
+    fields = briefs.brief_fields(fact_fields)
+    label_to_key = {f"{f['label']}": f["key"] for f in fields}
+    with st.form("new_page"):
+        c1, c2 = st.columns(2)
+        new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
+        name = c2.text_input("Name", placeholder="e.g. Informatik")
+        degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
+        hub = c2.text_input("Existing iu.de page (optional)",
+                            help="Leave empty for a new programme without a public page; "
+                                 "then fill in the programme brief below.")
+        st.html("<p class='wb-eyebrow'>Programme brief (needed without an iu.de page)</p>")
+        b1, b2 = st.columns(2)
+        provided_by = b1.selectbox("Provided by (role)", [""] + briefs.load_roles(),
+                                   help="A role or team at IU, never a person's name. "
+                                        "Roles: config/briefs.yaml")
+        provided_at = b2.date_input("Provided on", value=None, format="YYYY-MM-DD")
+        models = st.text_input("Study models (comma separated)",
+                               placeholder="e.g. fernstudium, duales-studium")
+        st.caption("One row per statement, written as IU states it (the pipeline quotes it "
+                   "word for word). Leave the study model empty when it holds for all. "
+                   "Fields: " + " · ".join(f["label"] + (f" ({f['hint']})" if f["hint"] else "")
+                                           for f in fields))
+        rows = st.data_editor(
+            pd.DataFrame({"field": pd.Series(dtype="str"), "study model": pd.Series(dtype="str"),
+                          "statement": pd.Series(dtype="str")}),
+            num_rows="dynamic", key="brief_rows", **WIDE,
+            column_config={"field": st.column_config.SelectboxColumn(
+                "field", options=list(label_to_key), required=True)})
+        mode = st.selectbox("Pictures", briefs.IMAGE_MODES, index=0,
+                            format_func=lambda m: {
+                                "none": "none: IU design without photos (cyan hero, icons)",
+                                "upload": "upload: IU's own photos attached to this brief",
+                                "pool": "pool: photos from other IU pages, picked by rule",
+                                "generate": "generate: AI pictures (not available yet)"}[m])
+        topics = st.text_input("Picture topics (only for pool, comma separated)",
+                               placeholder="e.g. campus, studierende, beratung")
+        photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
+                                  accept_multiple_files=True)
+        st.caption("One row per uploaded photo: its file name exactly as uploaded, the place on "
+                   "the page, who took it and when, a German alt text that only describes the "
+                   "picture, and the rights.")
+        photo_rows = st.data_editor(
+            pd.DataFrame({c: pd.Series(dtype="str") for c in
+                          ("file name", "slot", "source", "alt", "rights")}),
+            num_rows="dynamic", key="brief_photos", **WIDE,
+            column_config={"slot": st.column_config.SelectboxColumn(
+                "slot", options=list(briefs.SLOTS), required=True)})
+        if st.form_submit_button("Add page"):
+            add_new_page(new_slug, name, degree, hub, provided_by, provided_at, models, rows,
+                         label_to_key, mode, topics, photos, photo_rows, fact_fields)
+
+
+def safe_name(filename: str) -> str:
+    """An uploaded file's name, reduced to letters, digits, '-', '_' and '.' (no folders)."""
+    import re
+    base = re.sub(r"[^A-Za-z0-9._-]", "_", Path(filename).name).lstrip(".")
+    return base or "photo"
+
+
+def add_new_page(slug, name, degree, hub, provided_by, provided_at, models, rows, label_to_key,
+                 mode, topics, photos, photo_rows, fact_fields) -> None:
+    model_set = {m.strip() for m in (models or "").split(",") if m.strip()}
+    fields: dict[str, list] = {}
+    bad_models = set()
+    for r in rows.to_dict("records"):
+        text = str(r.get("statement") or "").strip()
+        if not text or not r.get("field"):
+            continue
+        model = str(r.get("study model") or "").strip() or None
+        if model and model not in model_set:
+            bad_models.add(model)
+        fields.setdefault(label_to_key[r["field"]], []).append({"model": model, "text": text})
+    if bad_models:
+        st.error(f"Study model not in the list above: {', '.join(sorted(bad_models))}")
+        return
+    if not hub and not fields:
+        st.error("Give the existing iu.de page, or fill in the programme brief.")
+        return
+    brief = None
+    if fields:
+        uploaded = {safe_name(p.name): p for p in photos or []}
+        files = []
+        for r in photo_rows.to_dict("records"):
+            if not str(r.get("file name") or "").strip():
+                continue
+            fname = safe_name(str(r["file name"]))
+            if fname not in uploaded:
+                st.error(f"Photo row '{r['file name']}': no uploaded file with that name")
+                return
+            files.append({"slot": r.get("slot") or "", "file": f"data/briefs/{slug}/{fname}",
+                          "source": str(r.get("source") or "").strip(),
+                          "alt": str(r.get("alt") or "").strip(),
+                          "rights": str(r.get("rights") or "").strip(), "ai_generated": False})
+        if mode == "upload" and set(uploaded) - {f["file"].rsplit("/", 1)[1] for f in files}:
+            st.error("Every uploaded photo needs a row (slot, source, alt, rights).")
+            return
+        brief = {"programme": slug, "name": name, "degree": degree, "provided_by": provided_by,
+                 "provided_at": provided_at.isoformat() if provided_at else "",
+                 "fields": fields,
+                 "images": {"mode": mode,
+                            **({"files": files} if mode == "upload" else {}),
+                            **({"topics": [t.strip() for t in topics.split(",") if t.strip()]}
+                               if mode == "pool" and topics.strip() else {})}}
+        problems = briefs.validate_brief(brief, fact_fields)
+        if problems:
+            st.error("Brief not saved: " + "; ".join(problems))
+            return
+    if slug in {p["slug"] for p in load_yaml("config/programmes.yaml").get("programmes", [])}:
+        st.error(f"slug '{slug}' already exists")
+        return
+    written: list[Path] = []              # brief + photos first, the programme entry last
+    try:
+        if brief:
+            if mode == "upload":
+                folder = ROOT / "data" / "briefs" / slug
+                folder.mkdir(parents=True, exist_ok=True)
+                for ph in photos or []:
+                    target = folder / safe_name(ph.name)
+                    target.write_bytes(ph.getvalue())
+                    written.append(target)
+            written.append(briefs.save_brief(ROOT / "data" / "briefs", brief, fact_fields))
+        workflow.add_programme(PROGRAMMES, slug, name, degree, hub,
+                               load_yaml("config/sources.yaml"))
+    except (ValueError, OSError) as e:
+        for f in written:                 # nothing half-saved stays behind
+            f.unlink(missing_ok=True)
+        st.error(str(e))
+        return
+    if brief:
+        st.success(f"Added {name} with its brief (data/briefs/{slug}.yaml). "
+                   "Open it and click Create page.")
+    else:
+        st.success(f"Added {name}. Open it and click Create page.")
 
 
 def pages_table(rows: list[dict], steps: list[dict]) -> str:
@@ -255,9 +378,8 @@ def create_page_button(slug: str, key: str = "create") -> None:
     if c1.button("Create page", width="content", key=f"{key}_{slug}", type="primary",
                  help="Research → facts → keywords → write + checks → release decision. "
                       "Stops only for exceptions."):
-        # no rerun: the live log and result line stay; strip and inbox render after
-        # this button, so they already show the new outcome
-        run_live(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+        start_run(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    run_panel(kind)
     last = data.last_run(RUNS, kind)
     if last:
         tail = (last.get("output_tail") or "").strip().splitlines()
@@ -266,7 +388,8 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
              "ready_to_publish": "Ready to publish",
              "release_blocked": "Page not released", "step_failed": "A step failed",
-             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget"}
+             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
+             "stale_data": "Data out of date"}
 
 
 def _facts_doc(slug: str) -> dict:
@@ -683,7 +806,8 @@ def system_screen() -> None:
         st.write(f"**{label}:** " + (f"{'ok' if run['ok'] else 'failed'} · {run['at']}"
                                      if run else "never run here"))
         if st.button(label, key=f"btn_{kind}"):
-            run_live(kind, args)
+            start_run(kind, args)
+        run_panel(kind)
     st.subheader("Review decisions")
     rows = data.load_decisions(REVIEWS)
     if rows:
@@ -708,10 +832,17 @@ if not st.session_state.get("_nav_from_url"):
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
-SCREENS[screen][1]()
-# after the screen, so a page picked in the selectbox this run is already in the links + URL
-page, step = st.session_state.get("page"), st.session_state.get("open_step")
-st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
-                           **({"step": step} if step and screen == "workspace" else {})})
-st.sidebar.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
-                               page, step))
+nav_slot = st.sidebar.empty()
+
+
+def draw_nav() -> None:
+    """Sidebar links + URL from the current state. Drawn before the screen (so a running or
+    crashing screen never hides them) and again after it (a page just picked)."""
+    page, step = st.session_state.get("page"), st.session_state.get("open_step")
+    st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
+                               **({"step": step} if step and screen == "workspace" else {})})
+    nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
+                                 page, step))
+
+
+theme.render_with_nav(draw_nav, SCREENS[screen][1])

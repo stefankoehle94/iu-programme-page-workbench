@@ -57,9 +57,9 @@ def box_section(soup):
 
 def gates(page, html, facts):
     judge = fx.judge_ok(page)
-    return {g.name: g for g in run_gates(page, html, facts, fx.ALLOWED, URLS, fx.SOURCES_CFG,
+    return {g.name: g for g in run_gates(page, html, facts, fx.ALLOWED, URLS, fx.SOURCES_CFG, **fx.gate_cfg(),
                                          judge=judge, rules=load_rules(), glossary=fx.CLEAN_GLOSSARY,
-                                         keyword_map=fx.keyword_map())}
+                                         keyword_map=fx.keyword_map_primary())}
 
 
 # ---------- fact_box() ----------
@@ -239,7 +239,7 @@ def test_known_good_page_with_fact_box_passes_every_gate():
     facts = fx.facts_with_ects()
     page = fx.good_page_with_fact_box()
     results = gates(page, html_of(page, facts), facts)
-    bad = {n: g.issues for n, g in results.items() if not g.passed}
+    bad = {n: g.issues for n, g in results.items() if fx.counts(g)}
     assert not bad, bad
 
 

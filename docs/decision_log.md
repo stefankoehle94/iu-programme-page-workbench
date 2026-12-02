@@ -19,7 +19,21 @@ The pipeline decides by itself and writes down why. The user only gets exception
 | `evidence` | yes | a dict of the data behind the decision (quote found, tier, scores, sample sizes, p-value…) |
 | `who` | yes | `pipeline` (agent or coded rule) or `user` (overrule or exception answer). No personal names. |
 | `overrules` | no | id of the earlier decision this one replaces or resolves (must exist) |
-| `exception_kind` | for `action: exception` | `hard_fail_3x`, `top_fact_gap`, `unresolved_conflict` or `ready_to_publish` |
+| `exception_kind` | for `action: exception` | one of the kinds below |
+
+## Exception kinds (what waits for the user)
+
+| kind | when |
+|---|---|
+| `hard_fail_3x` | a hard check still fails after `max_rounds` writer/reviser rounds |
+| `top_fact_gap` | a fact in `top_facts` has no verified value |
+| `unresolved_conflict` | sources disagree and the rules can't pick one |
+| `ready_to_publish` | the page (or a refreshed version) passed everything and waits for the publish OK |
+| `step_failed` | a Create-page step crashed or returned an error |
+| `not_built` | a step the run needs is not built yet |
+| `release_blocked` | the build could not release the page (e.g. score below target, a required check not run) |
+| `budget_cap` | a paid search-volume call would go over the approved budget |
+| `stale_data` | search volumes older than 30 days without approval to refresh, or a fetch that keeps failing |
 
 ## Rules
 

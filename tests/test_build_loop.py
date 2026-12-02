@@ -75,15 +75,14 @@ def run(runner, doc=None, tmp_path=None, keyword_map=_DEFAULT_MAP, **settings):
     return build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner,
                       settings=fx.settings(**settings), build_cfg=fx.build_cfg(), models=M,
                       source_urls=src, sources_cfg=fx.SOURCES_CFG,
-                      keyword_map=fx.keyword_map() if keyword_map is _DEFAULT_MAP else keyword_map)
+                      keyword_map=fx.keyword_map_primary() if keyword_map is _DEFAULT_MAP else keyword_map)
 
 
 def failed(round_):
     out = set()
     for g in round_["gates"]:
-        name, passed = (g["name"], g["passed"]) if isinstance(g, dict) else (g.name, g.passed)
-        if not passed:
-            out.add(name)
+        if fx.counts(g):
+            out.add(g["name"] if isinstance(g, dict) else g.name)
     return out
 
 
@@ -170,7 +169,7 @@ def scoring(tmp_path):
 
     def do(judge_out=None, html_=None, glossary=None):
         return score(judge_out or fx.judge_ok(page), page, html_ or html, load_rules(),
-                     glossary or fx.CLEAN_GLOSSARY, cfg, keyword_map=fx.keyword_map())
+                     glossary or fx.CLEAN_GLOSSARY, cfg, keyword_map=fx.keyword_map_primary())
     do.page, do.html = page, html
     return do
 
@@ -252,7 +251,10 @@ def test_result_shape_and_page_built_by_code(tmp_path):
     assert page["cta"] == cfg["cta"]
     ids = [s["id"] for sec in page["sections"] for s in sec["sentences"]]
     assert ids == [f"s{i}" for i in range(1, len(ids) + 1)]
-    headings = {s["key"]: s["heading"] for s in cfg["sections"]}
+    # a question section shows its template heading or its plain heading (report["headings"]);
+    # every other section keeps its config heading
+    shown = {r["section"]: r["heading"] for r in result["report"]["headings"]}
+    headings = {s["key"]: shown.get(s["key"], s["heading"]) for s in cfg["sections"]}
     assert all(sec["heading"] == headings[sec["key"]] for sec in page["sections"])
     rnd = result["report"]["rounds"][0]
     assert {"gates", "score", "judge"} <= set(rnd) and {"quality", "seo", "total"} <= set(rnd["score"])

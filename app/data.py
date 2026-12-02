@@ -161,6 +161,8 @@ def save_run(runs_dir: Path, kind: str, exit_code: int, output: str) -> dict:
     runs_dir.mkdir(parents=True, exist_ok=True)
     (runs_dir / f"{kind}_latest.json").write_text(
         json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    with (runs_dir / f"{kind}_history.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps({k: v for k, v in rec.items() if k != "output_tail"}) + "\n")
     return rec
 
 
@@ -207,6 +209,61 @@ def hold_lock(runs_dir: Path, kind: str, pid: int) -> None:
     if not RUN_KIND.match(kind or ""):
         raise ValueError(f"bad run kind: {kind!r}")
     (Path(runs_dir) / f"{kind}.lock").write_text(str(int(pid)), encoding="utf-8")
+
+
+def start_run(runs_dir: Path, kind: str, args: list[str], cwd: Path | None = None) -> int | None:
+    """Start a command in the background (app.runner writes its exit code when done) and return
+    its pid at once; None if a run of this kind is already going. Output: <kind>.log."""
+    import subprocess
+    import sys
+    run_status(runs_dir, kind)            # an unread result of the last run is saved first
+    if not acquire_lock(runs_dir, kind):
+        return None
+    runs_dir = Path(runs_dir)
+    exit_file = runs_dir / f"{kind}.exit"
+    exit_file.unlink(missing_ok=True)
+    root = Path(__file__).resolve().parent.parent
+    path = os.pathsep.join(p for p in (str(root), os.environ.get("PYTHONPATH", "")) if p)
+    try:
+        with (runs_dir / f"{kind}.log").open("w", encoding="utf-8") as out:
+            proc = subprocess.Popen([sys.executable, "-m", "app.runner", str(exit_file), *args],
+                                    cwd=cwd or root, stdout=out, stderr=subprocess.STDOUT,
+                                    env={**os.environ, "PYTHONUNBUFFERED": "1",
+                                         "PYTHONPATH": path},
+                                    start_new_session=True)
+        hold_lock(runs_dir, kind, proc.pid)
+    except OSError:
+        release_lock(runs_dir, kind)      # never leave the app's own pid holding the lock
+        return None
+    return proc.pid
+
+
+def run_status(runs_dir: Path, kind: str) -> dict:
+    """{running, log, exit_code}. When a run has just ended, its result is saved (last_run)
+    and the lock freed, exactly once."""
+    runs_dir = Path(runs_dir)
+    log_path, exit_file, lock = (runs_dir / f"{kind}.log", runs_dir / f"{kind}.exit",
+                                 runs_dir / f"{kind}.lock")
+    log = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
+    running = False
+    if lock.exists():
+        try:
+            running = _alive(int(lock.read_text().strip()))
+        except ValueError:
+            running = False
+    code = None
+    if exit_file.exists():
+        try:
+            code = int(exit_file.read_text().strip())
+        except ValueError:
+            code = None
+    if not running and lock.exists():
+        if code is None:                  # runner killed (sleep, reboot): no exit file
+            code = -1
+            log += "\n[the run stopped without an exit code: killed or the computer slept]"
+        save_run(runs_dir, kind, code, log)
+        release_lock(runs_dir, kind)
+    return {"running": running, "log": log, "exit_code": code}
 
 
 def release_lock(runs_dir: Path, kind: str) -> None:

@@ -43,7 +43,7 @@ def test_runs_all_steps_in_order(tmp_path):
     report(tmp_path, "auto_released")
     r = FakeRunner()
     go(tmp_path, r)
-    assert r.calls == list(STEP_ORDER) == ["research", "facts", "seo", "write"]
+    assert r.calls == list(STEP_ORDER) == ["research", "facts", "images", "seo", "write"]
 
 
 def test_released_page_waits_only_for_publish(tmp_path):
@@ -180,3 +180,99 @@ def test_main_exit_code_zero_for_clean_stop(monkeypatch, tmp_path):
     monkeypatch.setattr(c, "create_page", lambda slug, log: {"status": "exception",
                                                              "stopped_at": "write", "outputs": {}})
     assert c.main("x") == 0
+
+
+# ---- Phase 10: one command for every programme (approved 2026-12-02) ----
+
+def test_images_step_runs_between_facts_and_keywords(tmp_path):
+    report(tmp_path, "auto_released")
+    r = FakeRunner()
+    create_page("x", runner=r, built={**ALL_BUILT, "images": True},
+                decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages")
+    assert r.calls == ["research", "facts", "images", "seo", "write"]
+
+
+def test_image_problems_stop_the_run(tmp_path):
+    """PLANT: the selector reports image problems (exit 1) -> step_failed, no build."""
+    r = FakeRunner({"images": 1})
+    out = go(tmp_path, r)
+    assert out["stopped_at"] == "images" and "write" not in r.calls
+
+
+def test_keyword_volume_flags_reach_the_keyword_step():
+    from pipeline.create import step_args
+    assert step_args("seo", "x") == ["-m", "pipeline.keywords", "x"]
+    assert step_args("seo", "x", volume="live", approve_usd=2.5) == [
+        "-m", "pipeline.keywords", "x", "--volume", "live", "--approve-usd", "2.5"]
+
+
+def test_create_all_runs_every_programme_and_goes_on_after_an_exception(tmp_path):
+    from pipeline.create import create_all
+    calls = []
+
+    def fake_create(slug, **kw):
+        calls.append(slug)
+        return ({"status": "exception", "stopped_at": "write", "outputs": {}} if slug == "b"
+                else {"status": "ready_to_publish", "stopped_at": None, "outputs": {}})
+
+    summary = create_all(["a", "b", "c"], create=fake_create, runs_dir=tmp_path,
+                         decisions_dir=tmp_path / "dec")
+    assert calls == ["a", "b", "c"]
+    assert [p["status"] for p in summary["programmes"]] == ["ready_to_publish", "exception",
+                                                           "ready_to_publish"]
+    files = list(tmp_path.glob("create-all_*.json"))
+    assert len(files) == 1 and json.loads(files[0].read_text())["programmes"][1]["slug"] == "b"
+
+
+def test_create_all_survives_a_crash_in_one_programme(tmp_path):
+    """PLANT: one programme raises (e.g. no Claude login) -> recorded, others still run."""
+    from pipeline.create import create_all
+
+    def fake_create(slug, **kw):
+        if slug == "a":
+            raise RuntimeError("claude login missing")
+        return {"status": "ready_to_publish", "stopped_at": None, "outputs": {}}
+
+    s = create_all(["a", "b"], create=fake_create, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
+    assert s["programmes"][0]["status"] == "crashed" and "login" in s["programmes"][0]["error"]
+    assert s["programmes"][1]["status"] == "ready_to_publish"
+
+
+def test_all_slugs_come_from_programmes_yaml():
+    import yaml
+    from pathlib import Path
+    from pipeline.create import programme_slugs
+    cfg = yaml.safe_load((Path(__file__).parent.parent / "config" / "programmes.yaml")
+                         .read_text(encoding="utf-8"))
+    assert programme_slugs() == [p["slug"] for p in cfg["programmes"]]
+
+
+def test_research_reuses_snapshots_unless_refresh():
+    from pipeline.create import step_args
+    assert step_args("research", "x")[-1] == "--reuse"
+    assert "--reuse" not in step_args("research", "x", refresh=True)
+
+
+def test_crashed_programme_lands_in_the_exception_inbox(tmp_path):
+    from pipeline.create import create_all
+
+    def fake_create(slug, **kw):
+        raise RuntimeError("claude login missing")
+
+    s = create_all(["a"], create=fake_create, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
+    exc = open_exceptions(load_decisions(tmp_path / "d", "a"))
+    assert [e["exception_kind"] for e in exc] == ["step_failed"]
+    assert s["programmes"][0]["open_exceptions"] == ["step_failed"]
+
+
+def test_two_summaries_in_the_same_second_do_not_overwrite(tmp_path):
+    from pipeline.create import create_all
+    ok = lambda slug, **kw: {"status": "ready_to_publish", "stopped_at": None, "outputs": {}}
+    create_all(["a"], create=ok, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
+    create_all(["a"], create=ok, runs_dir=tmp_path, decisions_dir=tmp_path / "d")
+    assert len(list(tmp_path.glob("create-all_*.json"))) == 2
+
+
+def test_images_step_uses_the_selectors_per_programme_form():
+    from pipeline.create import step_args
+    assert step_args("images", "x") == ["-m", "pipeline.images.select", "x"]
