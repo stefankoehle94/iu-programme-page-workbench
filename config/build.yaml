@@ -1,0 +1,34 @@
+# Page build settings (Phase 4). Rules: docs/page_blueprint.md, docs/verification_rubric.md
+# (both approved by Stefan 2026-12-02). target_score, max_rounds and the 0.7/0.3 weights
+# live in config/settings.yaml.
+
+# Only facts with these statuses may appear on a page (Stefan, 2026-12-02).
+allowed_statuses: [approved, auto_accepted]
+
+# H1: programme name from config/programmes.yaml; the degree only when a usable degree fact
+# exists (then the H1 cites that fact). Approved blueprint: "{Programme} ({degree}) studieren".
+h1: "{name} studieren"
+h1_with_degree: "{name} ({degree}) studieren"
+
+# Section order = the 5 deciding questions (Handover §2). Headings are fixed text.
+# question: true = counts for decision coverage.
+sections:
+  - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
+  - {key: admission,   heading: "Kann ich das studieren?",          question: true,  fields: [admission_abitur, admission_ohne_abitur, nc]}
+  - {key: cost,        heading: "Was kostet das Studium?",          question: true,  fields: [price, trial_month, funding]}
+  - {key: time_model,  heading: "Passt das Studium in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
+  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     question: true,  fields: [state_recognition, accreditation, degree, ects]}
+  - {key: career,      heading: "Was kann ich danach machen?",      question: true,  fields: [career_fields, next_degree]}
+  - {key: next_step,   heading: "Dein nächster Schritt",            question: false, fields: []}
+
+# The one primary CTA, placed once in next_step. href "#" until Phase 7 adds the thank-you page.
+cta:
+  label: "Studienbroschüre anfordern"
+  href: "#"
+
+# Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
+quality_weights:
+  support: 0.4
+  coverage: 0.3
+  readability: 0.2
+  glossary: 0.1

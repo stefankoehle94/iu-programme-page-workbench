@@ -1,0 +1,62 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Möglich: staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+    "quote": "Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "in der Regel 7 Semester",
+    "quote": "dauert in der Regel 7 Semester. Falls Du mehr Zeit und Semester für Dein Studium benötigst, ist auch das absolut kein Problem.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit starten, ab heute oder zum Wunschtermin",
+    "quote": "Jederzeit starten:",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Arts (B.A.)",
+    "quote": "Soziale Arbeit (B.A.)",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium",
+    "quote": "Deinen Soziale Arbeit Bachelor kannst Du in verschiedenen Studienformen studieren.",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in nach erfolgreichem Anerkennungspraktikum",
+    "quote": "Zeitgleich mit Deinem akademischen Abschluss erhältst Du den Titel “",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Einrichtungen der Sozialen Arbeit, öffentlicher Dienst, ambulanter Kontext, Unternehmen bzw. Träger der Sozialen Arbeit",
+    "quote": "egal, ob in Einrichtungen der Sozialen Arbeit, im öffentlichen Dienst, im ambulanten Kontext oder bei Unternehmen bzw. Trägern der Sozialen Arbeit.",
+    "model": null
+  }
+]

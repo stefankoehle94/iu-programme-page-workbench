@@ -123,3 +123,10 @@ def test_value_change_resets_to_needs_review(env):
     facts, src, log = env
     update_fact(facts, src, "f1", {"value": "7 Semester"}, "typo", log)
     assert stored(facts)["status"] == "needs_review"
+
+
+def test_update_marks_fact_as_human_decided(env):
+    """A workbench edit sets decided_by, so a rerun of `facts` keeps it."""
+    facts, src, log = env
+    update_fact(facts, src, "f1", {"status": "approved"}, "checked", log)
+    assert stored(facts)["decided_by"] == "Stefan"

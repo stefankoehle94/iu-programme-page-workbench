@@ -1,0 +1,85 @@
+"""`python -m pipeline.run build --programme X`: load inputs, run the loop, write the page.
+
+Writes data/pages/<slug>/default.html, page.json and report.json. The report records which
+inputs (by hash) and which models made the page, so a run can be traced and repeated.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict, is_dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from pipeline.build.inputs import load_build_config
+from pipeline.build.loop import build_page
+
+ROOT = Path(__file__).resolve().parents[2]
+INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml",
+               "config/text_rules.yaml", "config/sources.yaml", "config/fact_fields.yaml",
+               "docs/glossary.yaml", "prompts/writer.md", "prompts/judge.md",
+               "prompts/reviser.md", "templates/programme.html.j2", "templates/page.css"]
+
+
+def _yaml(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def _sha(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16] if path.exists() else None
+
+
+def source_urls(sources_dir: Path) -> dict:
+    out = {}
+    for meta in sorted(sources_dir.glob("*/meta.json")):
+        url = json.loads(meta.read_text(encoding="utf-8")).get("url")
+        if url:
+            out[meta.parent.name] = url
+    return out
+
+
+def _plain(o):
+    return asdict(o) if is_dataclass(o) else str(o)
+
+
+def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
+    """Returns (exit code, one-line summary). 0 = in_review, 1 = needs_human, 2 = bad input."""
+    programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
+    if slug not in programmes:
+        return 2, f"Unknown programme: {slug}"
+    facts_path = root / "data" / "facts" / f"{slug}.json"
+    if not facts_path.exists():
+        return 2, f"No fact file {facts_path.relative_to(root)}: run `facts --programme {slug}` first"
+    fact_doc = json.loads(facts_path.read_text(encoding="utf-8"))
+    settings = _yaml(root / "config/settings.yaml")
+    agents = _yaml(root / "config/models.yaml")["agents"]
+    models = {k: agents[k] for k in ("writer", "judge", "reviser")}
+    result = build_page(programmes[slug], fact_doc, runner, settings=settings,
+                        build_cfg=load_build_config(root / "config/build.yaml"), models=models,
+                        source_urls=source_urls(root / "data" / "sources"),
+                        sources_cfg=_yaml(root / "config/sources.yaml"))
+    report = {**result["report"], "status": result["status"],
+              "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "inputs": {"facts": {"path": str(facts_path.relative_to(root)),
+                                   "sha256": _sha(facts_path)},
+                         **{p: _sha(root / p) for p in INPUT_FILES}}}
+    out = root / "data" / "pages" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("default.html", "page.json"):
+        (out / name).unlink(missing_ok=True)      # never leave an older page next to a new report
+    if result["page"] is not None:
+        (out / "default.html").write_text(result["html"], encoding="utf-8")
+        (out / "page.json").write_text(json.dumps(result["page"], ensure_ascii=False, indent=2),
+                                       encoding="utf-8")
+    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2,
+                                                default=_plain), encoding="utf-8")
+    rounds = report["rounds"]
+    last = rounds[-1] if rounds else None
+    summary = (f"{slug}: {result['status']} · rounds {len(rounds)} · "
+               + (f"score {last['score']['total']} · failed gates {last['failed'] or 'none'} · "
+                  if last else "")
+               + f"usable facts {report['usable_facts']} · gaps {len(report['gaps'])}"
+               + (f" · {report['reason']}" if report.get("reason") else ""))
+    return (0 if result["status"] == "in_review" else 1), summary

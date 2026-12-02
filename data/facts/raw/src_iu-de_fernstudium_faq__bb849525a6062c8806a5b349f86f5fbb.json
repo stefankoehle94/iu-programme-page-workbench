@@ -1,0 +1,62 @@
+[
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung (Vollzeit); alternativ Meisterbrief oder Aufstiegsfortbildung",
+    "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "4 Wochen kostenlos und unverbindlich testen",
+    "quote": "Nach Deiner Immatrikulation kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Bachelor Regelstudienzeit)",
+    "quote": "Die Regelstudienzeit für den Bachelor beträgt 36 Monate.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 oder 72 Monate (Bachelor, verlängerte Studienzeiten)",
+    "quote": "Wenn Du zu Beginn schon weißt, dass Du mehr Zeit brauchst, hast Du im Vorfeld die Möglichkeit, zwischen den verlängerten Studienzeiten von 48 oder 72 Monaten zu wählen.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit, keine festen Einschreibetermine; Comfort Start oder Classic Start",
+    "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "Alle Studienprogramme staatlich anerkannt und akkreditiert",
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert",
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Klausuren oder Präsenzklausuren an über 45 Prüfungszentren",
+    "quote": "Du kannst alle Deine Prüfungen zu 100% online bei uns ablegen – genau dann, wenn Du Dich optimal vorbereitet fühlst.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Drei Zeitmodelle: Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Daher kannst Du zwischen drei Zeitmodellen wechseln und Dir Deine Lerninhalte so individuell einteilen.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "admission_abitur",
+    "value": "(Fach-)Abitur als Hochschulzugangsberechtigung",
+    "quote": "z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde",
+    "model": null
+  }
+]

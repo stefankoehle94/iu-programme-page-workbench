@@ -1,0 +1,74 @@
+[
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannte Hochschule",
+    "quote": "Als staatlich anerkannte und systemakkreditierte Hochschule mit über 20 Jahren Erfahrung bieten wir Dir höchste Qualität in allen Studienformaten – ob Fernstudium oder Duales Studium.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Programmakkreditierung durch den deutschen Akkreditierungsrat; IU ist systemakkreditiert",
+    "quote": "Alle von der IU angebotenen Studiengänge werden bis zum jeweiligen Studienstart akkreditiert und tragen das Siegel des deutschen Akkreditierungsrates.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "100% online, alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
+    "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Vor Ort an IU-Standorten",
+    "quote": "Vor Ort an IU-Standorten",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit möglich nach erstmaligem Studienstart",
+    "quote": "Jederzeit möglich nach erstmaligen Studienstart",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Jedes Semester: 1. April und 1. Oktober",
+    "quote": "Jedes Semester: 1. April und 1.Oktober",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge)",
+    "quote": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge****)",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "Vollzeit und Teilzeit, Semester je nach Studiengang und Abschlussgrad",
+    "quote": "Vollzeit und Teilzeit, Semester und ECTS-Punkte je nach Studiengang und Abschlussgrad",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit), Architektur 8 Semester",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS (Architektur 180 ECTS)",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit)",
+    "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+    "model": "Duales myStudium"
+  }
+]

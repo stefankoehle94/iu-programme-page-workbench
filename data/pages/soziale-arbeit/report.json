@@ -1,0 +1,688 @@
+{
+  "programme": "soziale-arbeit",
+  "models": {
+    "writer": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5",
+    "reviser": "claude-sonnet-5-5"
+  },
+  "gaps": [
+    {
+      "field": "degree",
+      "section": "hero",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "admission_abitur",
+      "section": "admission",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "section": "admission",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "nc",
+      "section": "admission",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "price",
+      "section": "cost",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "trial_month",
+      "section": "cost",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "duration",
+      "section": "time_model",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "study_start",
+      "section": "time_model",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "state_recognition",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "accreditation",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "degree",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "ects",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "next_degree",
+      "section": "career",
+      "reason": "no fact with an allowed status"
+    }
+  ],
+  "usable_facts": 21,
+  "rounds": [
+    {
+      "round": 1,
+      "agent": "writer",
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        }
+      ],
+      "failed": [],
+      "score": {
+        "quality": 64.4,
+        "seo": 100.0,
+        "total": 75.1,
+        "parts": {
+          "support": 0.846,
+          "coverage": 0.4,
+          "readability": 0.429,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "Page title that only names the programme; it adds no claim a reader would rely on."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "Only describes what the page contains. Note that it promises 'Prüfungen' and 'Finanzierung', which the page covers only for the dual models."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "The quote says the Soziale Arbeit Bachelor can be studied."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "The quote says 'in verschiedenen Studienformen'."
+          },
+          {
+            "id": "s3",
+            "verdict": "partly",
+            "reason": "The quote is a fragment with no verb ('Im Dualen Studium oder im Dualen myStudium') and does not itself say that you can study this programme in these models. Cite a complete quote. The page also leaves out other forms (e.g. Fernstudium, cited in s8/s13), so this list looks complete when it isn't."
+          },
+          {
+            "id": "s4",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word and is scoped to Duales Studium as in the quote. The source is the general dual-study FAQ, not a page for this programme."
+          },
+          {
+            "id": "s5",
+            "verdict": "partly",
+            "reason": "The quote says the costs start at 0 € because the Praxispartner pays. 'Eine Finanzierung ab 0€' turns this into a garbled statement. Rephrase, e.g. 'Im Dualen Studium zahlst Du ab 0 €, weil Dein Praxispartner finanziert.'"
+          },
+          {
+            "id": "s6",
+            "verdict": "partly",
+            "reason": "The wording matches, but the quote comes from a general IU page ('wer kann an der IU studieren') and does not say this applies to Soziale Arbeit or to the dual models in s3. Scope it to the study model the source covers, or cite a source for this programme."
+          },
+          {
+            "id": "s7",
+            "verdict": "partly",
+            "reason": "Same issue as s6: the generic IU quote does not tie 24/7 online exams to this programme or its dual models. Scope it to the right study model."
+          },
+          {
+            "id": "s8",
+            "verdict": "supported",
+            "reason": "Matches the quote: 'je nach Modul online oder an einem Prüfungszentrum'. The source is the Fernstudium page, so it may be worth saying so."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "The quote (model Duales myStudium) names the IU Campus and an external Prüfungszentrum as on-site options."
+          },
+          {
+            "id": "s10",
+            "verdict": "supported",
+            "reason": "The quote names 'Einrichtungen der Sozialen Arbeit' and 'öffentlicher Dienst'."
+          },
+          {
+            "id": "s11",
+            "verdict": "supported",
+            "reason": "The quote names 'ambulanter Kontext' and 'Unternehmen bzw. Träger der Sozialen Arbeit'."
+          },
+          {
+            "id": "s12",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word."
+          },
+          {
+            "id": "s13",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word."
+          },
+          {
+            "id": "s14",
+            "verdict": "framing_ok",
+            "reason": "A question and invitation with no checkable claim."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "admission",
+            "answer": "no",
+            "reason": "The section is missing. Nothing on the page says who can be admitted (e.g. Abitur or other entry routes, or whether a Praxispartner is needed for the dual models)."
+          },
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "It only covers the Duales Studium, where the Praxispartner pays. There are no fee figures for the Duales myStudium or the other study forms, and 'ab 0€' is unclear."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "It only covers exam formats. It doesn't give the length of study, full-time or part-time options, or how the study and practice phases are split."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "The section is missing. Nothing on the page covers state recognition, accreditation or the staatliche Anerkennung as Sozialarbeiter/in."
+          },
+          {
+            "section": "career",
+            "answer": "yes",
+            "reason": "It names concrete employers and fields of work, all backed by the quotes."
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "agent": "reviser",
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        }
+      ],
+      "failed": [],
+      "score": {
+        "quality": 69.7,
+        "seo": 100.0,
+        "total": 78.8,
+        "parts": {
+          "support": 1.0,
+          "coverage": 0.4,
+          "readability": 0.386,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "The title only names the programme and the university. It adds no checkable detail."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "It only describes what the page covers. No claim."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "The quote says you can study the Soziale Arbeit Bachelor."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "The quote says 'in verschiedenen Studienformen'."
+          },
+          {
+            "id": "s3",
+            "verdict": "supported",
+            "reason": "The sentence matches the quote word for word. Note: the source is the general dual-study FAQ, not a page about Soziale Arbeit."
+          },
+          {
+            "id": "s4",
+            "verdict": "supported",
+            "reason": "The quote 'Ab 0€ - Finanzierung durch Deinen Praxispartner' is tagged Duales Studium, and the sentence keeps that scope."
+          },
+          {
+            "id": "s5",
+            "verdict": "supported",
+            "reason": "It paraphrases the quote and adds nothing. Note: the source URL is the Fernstudium page, so consider limiting the scope if the writer knows it only applies there."
+          },
+          {
+            "id": "s6",
+            "verdict": "supported",
+            "reason": "The quote is tagged Duales myStudium and names on-site exams at an IU Campus or an external Prüfungszentrum. The word 'auch' fits because the quote also mentions online exams."
+          },
+          {
+            "id": "s7",
+            "verdict": "supported",
+            "reason": "The quote names Einrichtungen der Sozialen Arbeit and öffentlicher Dienst."
+          },
+          {
+            "id": "s8",
+            "verdict": "supported",
+            "reason": "The quote names ambulanter Kontext and Unternehmen bzw. Träger der Sozialen Arbeit."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "The sentence matches the quote word for word. Note: the source is the dual-study page."
+          },
+          {
+            "id": "s10",
+            "verdict": "supported",
+            "reason": "The sentence matches the quote word for word."
+          },
+          {
+            "id": "s11",
+            "verdict": "framing_ok",
+            "reason": "A question and an invitation. No claim."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "admission",
+            "answer": "no",
+            "reason": "This section has no sentences, so it does not say what the entry requirements are."
+          },
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "Only the dual-study funding is covered. Fees for the other study models (e.g. Fernstudium) are missing."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "Only the exam format is covered. It does not say how long the study takes, whether it can be full-time or part-time, or what each study model involves."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "This section has no sentences, so it says nothing about the degree's state recognition, accreditation or professional recognition (staatliche Anerkennung)."
+          },
+          {
+            "section": "career",
+            "answer": "yes",
+            "reason": "Lists the employers and fields of work in concrete terms."
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "agent": "reviser",
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "du",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "no_pressure",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        },
+        {
+          "name": "glossary",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": []
+        }
+      ],
+      "failed": [],
+      "score": {
+        "quality": 68.6,
+        "seo": 100.0,
+        "total": 78.0,
+        "parts": {
+          "support": 0.962,
+          "coverage": 0.4,
+          "readability": 0.405,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "verdict": "framing_ok",
+            "reason": "Title only names the programme and the university. It adds no checkable claim."
+          },
+          {
+            "id": "meta_description",
+            "verdict": "framing_ok",
+            "reason": "Describes what the page covers. It makes no claim about the programme."
+          },
+          {
+            "id": "s1",
+            "verdict": "supported",
+            "reason": "The quote says you can study the Soziale Arbeit Bachelor."
+          },
+          {
+            "id": "s2",
+            "verdict": "supported",
+            "reason": "The quote says 'in verschiedenen Studienformen'."
+          },
+          {
+            "id": "s3",
+            "verdict": "supported",
+            "reason": "The sentence repeats the quote word for word. Note: the source is the general dual-study FAQ, not a page for this programme."
+          },
+          {
+            "id": "s4",
+            "verdict": "supported",
+            "reason": "Matches the quote 'Ab 0€ - Finanzierung durch Deinen Praxispartner', scoped to Duales Studium."
+          },
+          {
+            "id": "s5",
+            "verdict": "supported",
+            "reason": "Matches the quote 'BAföG, Studienkredit und mehr' for the Fernstudium."
+          },
+          {
+            "id": "s6",
+            "verdict": "supported",
+            "reason": "The Fernstudium page quote says 'Vollzeit oder Berufsbegleitend'."
+          },
+          {
+            "id": "s7",
+            "verdict": "supported",
+            "reason": "The quote names 'Dualen Studium' and 'Dualen myStudium'."
+          },
+          {
+            "id": "s8",
+            "verdict": "partly",
+            "reason": "The quote comes from the Fernstudium page, but the sentence states it for the whole programme. Limit it to the Fernstudium (e.g. 'Im Fernstudium …')."
+          },
+          {
+            "id": "s9",
+            "verdict": "supported",
+            "reason": "The quote says online or on site at an IU Campus or an external exam centre, scoped to Duales myStudium."
+          },
+          {
+            "id": "s10",
+            "verdict": "supported",
+            "reason": "The quote names Einrichtungen der Sozialen Arbeit and öffentlicher Dienst."
+          },
+          {
+            "id": "s11",
+            "verdict": "supported",
+            "reason": "The quote names ambulanter Kontext and Unternehmen bzw. Träger der Sozialen Arbeit."
+          },
+          {
+            "id": "s12",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word. Note: the source is the dual-study page."
+          },
+          {
+            "id": "s13",
+            "verdict": "supported",
+            "reason": "Matches the quote word for word. Note: the source is the Fernstudium page."
+          },
+          {
+            "id": "s14",
+            "verdict": "framing_ok",
+            "reason": "A call to action with no factual claim."
+          }
+        ],
+        "coverage": [
+          {
+            "section": "admission",
+            "answer": "no",
+            "reason": "No sentences answer this: the page has no admission requirements (e.g. Abitur or vocational qualification)."
+          },
+          {
+            "section": "cost",
+            "answer": "partly",
+            "reason": "Only dual-study funding (ab 0 €) and Fernstudium funding options are given. Fernstudium fees and amounts are missing."
+          },
+          {
+            "section": "time_model",
+            "answer": "partly",
+            "reason": "Lists study forms and exam options, but gives no duration, weekly workload or start dates."
+          },
+          {
+            "section": "recognition",
+            "answer": "no",
+            "reason": "No sentences answer this: nothing on accreditation or state recognition (staatliche Anerkennung)."
+          },
+          {
+            "section": "career",
+            "answer": "yes",
+            "reason": "Names several concrete employers and fields of work, with sources."
+          }
+        ]
+      }
+    }
+  ],
+  "reason": "no pass after 3 rounds; kept the round with the fewest failed gates, then the highest score",
+  "kept_round": 2,
+  "status": "needs_human",
+  "built_at": "2026-12-02T00:12:52+00:00",
+  "inputs": {
+    "facts": {
+      "path": "data/facts/soziale-arbeit.json",
+      "sha256": "0487e4c1e2f006d4"
+    },
+    "config/build.yaml": "ab1fc8c40394c143",
+    "config/settings.yaml": "394f9fb7bcf5df90",
+    "config/models.yaml": "bbb9edd73851b4f3",
+    "config/text_rules.yaml": "81883d629b4bd897",
+    "config/sources.yaml": "9b3654fa648fd535",
+    "config/fact_fields.yaml": "185c52398587fa9e",
+    "docs/glossary.yaml": "0a6ab887dd4f6965",
+    "prompts/writer.md": "dc1b0ee3149a8c45",
+    "prompts/judge.md": "0410ed79b911ac8e",
+    "prompts/reviser.md": "194cf3ca22596e6c",
+    "templates/programme.html.j2": "f6edf023232d27ae",
+    "templates/page.css": "3dbde46138a0fbe3"
+  }
+}

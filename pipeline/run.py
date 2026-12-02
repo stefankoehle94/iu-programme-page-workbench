@@ -42,12 +42,100 @@ def cmd_fetch(args) -> int:
     return 1 if (manifest["failures"] or bad) else 0
 
 
+def _sources_for(slug: str) -> list[str]:
+    """This programme's own snapshots plus all IU-wide ones (ok snapshots only)."""
+    import json
+    out = []
+    for d in sorted(SOURCES_DIR.iterdir()):
+        meta = d / "meta.json"
+        if d.is_dir() and meta.exists() and not verify_snapshot(d):
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            if m.get("programme") == slug or m.get("role") == "iu_wide":
+                out.append(d.name)
+    return out
+
+
+def cmd_facts(args) -> int:
+    import json
+
+    from pipeline.extract import Extractor
+    from pipeline.facts import (build_fact_file, load_fields, merge_with_previous,
+                                visible_text)
+    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+
+    slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
+    if args.programme not in slugs:
+        print(f"Unknown programme: {args.programme}")
+        return 2
+    sources = _sources_for(args.programme)
+    print(f"{len(sources)} sources for {args.programme}")
+    if args.dry_run:
+        print("\n".join(sources))
+        return 0
+    fields = load_fields()
+    model = _load("models.yaml")["agents"]["extractor"]
+    extractor = Extractor(claude_code_runner, model, ROOT / "data" / "facts" / "raw")
+    raws, failed = [], []
+    for sid in sources:
+        text = (visible_text(sid, SOURCES_DIR) or "").strip()
+        if not text:
+            failed.append(sid)
+            print(f"  {sid}: SKIPPED (no visible text)")
+            continue
+        try:
+            found = extractor.extract(sid, text, fields)
+            raws += found
+            print(f"  {sid}: {len(found)} proposed")
+        except ClaudeUnavailable as e:     # not installed / not logged in: stop, nothing saved
+            print(f"STOPPED: {e}\nLog in with `claude`, then /login, and run again.")
+            return 2
+        except Exception as e:  # noqa: BLE001 - report and continue with the other sources
+            failed.append(sid)
+            print(f"  {sid}: FAILED ({e})")
+    doc = build_fact_file(args.programme, raws, fields, SOURCES_DIR, _load("sources.yaml"))
+    doc["failed_sources"] = failed
+    out = ROOT / "data" / "facts" / f"{args.programme}.json"
+    previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+    doc = merge_with_previous(doc, previous, fields, failed)  # keep Stefan's decisions
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    status = {}
+    for f in doc["facts"]:
+        status[f["status"]] = status.get(f["status"], 0) + 1
+    print(f"facts: {len(doc['facts'])} {status} · rejected: {len(doc['rejected'])} · "
+          f"conflicts: {len(doc['conflicts'])} · gaps: {[g['field'] for g in doc['gaps']]}")
+    return 1 if failed else 0
+
+
+def cmd_build(args) -> int:
+    from pipeline.build.command import build
+    from pipeline.llm import ClaudeUnavailable, claude_code_runner
+
+    try:
+        code, summary = build(args.programme, claude_code_runner)
+    except ClaudeUnavailable as e:
+        print(f"STOPPED: {e}")
+        return 3
+    except (ValueError, RuntimeError) as e:
+        print(f"FAILED: {e}")
+        return 1
+    print(summary)
+    return code
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
     f = sub.add_parser("fetch", help="snapshot hub, model and IU-wide pages")
     f.add_argument("--programme", help="only this programme slug")
     f.set_defaults(func=cmd_fetch)
+    x = sub.add_parser("facts", help="extract and gate facts for one programme")
+    x.add_argument("--programme", required=True)
+    x.add_argument("--dry-run", action="store_true", help="only list the sources")
+    x.set_defaults(func=cmd_facts)
+    b = sub.add_parser("build", help="write, check and render one programme page")
+    b.add_argument("--programme", required=True)
+    b.set_defaults(func=cmd_build)
     args = parser.parse_args(argv)
     return args.func(args)
 

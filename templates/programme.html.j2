@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.meta_description }}">
+<style>
+{{ css | safe }}
+</style>
+</head>
+<body>
+<main>
+<h1{% if page.h1_fact_ids %} data-fact-ids="{{ page.h1_fact_ids | join(' ') }}" title="{{ h1_tooltip }}"{% endif %}>{{ page.h1 }}</h1>
+{% for s in sections %}
+<section class="{{ s.key }}" data-section="{{ s.key }}">
+{% if s.heading %}<h2>{{ s.heading }}</h2>{% endif %}
+{% if s.sentences %}<p>{% for c in s.sentences %}<span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}" title="{{ c.tooltip }}"{% endif %}>{{ c.text }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
+{% if s.table %}
+<table>
+<thead><tr><th>Studienmodell</th>{% for col in s.columns %}<th>{{ col.label }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in s.rows %}<tr data-fact-ids="{{ row.fact_ids | join(" ") }}"><th scope="row">{{ row.model }}</th>{% for cell in row.cells %}<td{% if cell %} data-fact-ids="{{ cell.fact_id }}" title="{{ cell.tooltip }}"{% endif %}>{{ cell.value if cell else "" }}</td>{% endfor %}</tr>
+{% endfor %}</tbody>
+</table>
+{% endif %}
+{% if s.key == cta_section %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

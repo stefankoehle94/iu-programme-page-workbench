@@ -116,6 +116,8 @@ SOURCES  →  FACTS  →  PAGES
 
 Rule: an **allowlist in `config/sources.yaml`** decides the tier. An agent may *suggest* a tier for an unknown domain, but unknown means blocked until a human adds it.
 
+**Page kind (Stefan, 2026-12-02).** Besides the tier, the kind of iu.de page matters. Programme and study-model facts (price, duration, ECTS, degree, accreditation…) come only from the programme's own pages. IU-wide rules (NC, Probemonat, funding, study start, exam format, admission, state recognition) may come from the programme's pages or from IU-wide pages. The list lives in `config/fact_fields.yaml` (`rules.both_page_kinds`). Study models come from a fixed list in the same file; the extractor cannot invent a model name.
+
 ### 3.3 Deterministic vs. agent steps
 | Step | Type | Why |
 |---|---|---|
@@ -253,7 +255,7 @@ Write this as `docs/experiment_plan.md`; fill in real numbers from our own track
 | Concern | Choice | Reason |
 |---|---|---|
 | Language | Python 3.11+ | Simple, well supported |
-| LLM | Anthropic API via official SDK; models configurable per agent in `config/models.yaml` | Swap without code changes |
+| LLM | Claude Code headless (`claude -p`, `pipeline/llm.py`) on the owner's Claude Code login, no API key (Stefan, 2026-12-02); models configurable per agent in `config/models.yaml` | Swap without code changes; reproducing needs Claude Code installed and logged in |
 | Structured output | JSON schemas + Pydantic validation; reject and retry on invalid output | Agents return data, not prose |
 | Grounded writing | Claude's citations feature where useful, plus our own fact ids | Traceability by construction |
 | Fetching | `httpx` + `trafilatura`/BeautifulSoup; Playwright (pre-installed) if content is rendered by JS (e.g. collapsed FAQ answers) | Robust snapshots |
@@ -261,7 +263,7 @@ Write this as `docs/experiment_plan.md`; fill in real numbers from our own track
 | Page rendering | Jinja2 templates → static HTML | Plain pages are fine per the brief |
 | Workbench UI | Streamlit (or FastAPI + simple HTML if Streamlit gets in the way) | Fastest to build and run locally |
 | Tests | pytest, including a **planted-errors suite** | Proves the checks work |
-| Secrets | `.env` with `ANTHROPIC_API_KEY`; `.env.example` committed | Shareable |
+| Secrets | None for model calls (Claude Code login). `.env` only for future outside tools (e.g. keyword data); `.env.example` committed | Shareable |
 | CMS | **None now.** `publishers/` interface with a `LocalPublisher`; Storyblok adapter later | Keeps the core independent |
 | Hosting | Local only for the case; static host (e.g. Cloudflare Pages) later as a second publisher | No setup, swap later |
 | Tracking + A/B | Own local tracker → `data/tracking/events.jsonl`, simulated visitors with fixed seed; PostHog EU later | No external service, reproducible |
@@ -336,6 +338,8 @@ pytest                                          # incl. planted-errors suite
 
 ## 10. Build phases (one per session; stop and show the human at each "Done when")
 
+> **Focus (Stefan, 2026-12-01): core first.** The brief's main deliverable is the pipeline and the five pages it produced. Workbench v2 is frozen. Next: Phase 2 (facts) → Phase 3 (remaining checks) → Phases 4–5 (one command produces all five pages) → Phase 6 (personalisation on one programme) → readme. Tracking/A-B (Phases 7–8), the continuous keyword loop and automation (Phase 10) become "what I'd do next as owner" unless time remains.
+
 **Phase 0: Setup**
 Repo skeleton, config files, `docs/principles.md`, `.env.example`, `transcripts/README.md` index.
 *Done when:* repo runs `pytest` (empty) and the README explains setup.
@@ -358,7 +362,7 @@ Defaults (Stefan, "build it"): one page per programme; keywords = keyword brief 
 
 **Phase 2: Facts**
 Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowlist. Conflict detection. Auto-accept vs. review queue per §3.5.
-*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed.
+*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed. "Complete" (proposal 2026-12-02, Stefan to confirm) = every field in `config/fact_fields.yaml` is either a fact or a listed gap, and Stefan has reviewed the review queue.
 
 **Phase 3: Checks first** (before writing)
 Implement all gates and scores. Build the **planted-errors suite** (invented price, quote not in source, "Sie", second CTA, blocked source, urgency phrase, variant with a different fact, unsupported claim). Run **Review** mode on the current iu.de pages → `data/baseline/`.

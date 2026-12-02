@@ -1,0 +1,161 @@
+{
+  "programme": "soziale-arbeit",
+  "title": "Soziale Arbeit Bachelor an der IU",
+  "meta_description": "Soziale Arbeit als Bachelor studieren: Hier siehst Du Studienformen, Finanzierung, Prüfungen und mögliche Arbeitsfelder.",
+  "h1": "Soziale Arbeit studieren",
+  "h1_fact_ids": [],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Du kannst Soziale Arbeit als Bachelor studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "Dafür gibt es verschiedene Studienformen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "admission",
+      "heading": "Kann ich das studieren?",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "cost",
+      "heading": "Was kostet das Studium?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_funding_all_1695c4"
+          ]
+        },
+        {
+          "id": "s4",
+          "text": "Im Dualen Studium zahlst Du ab 0 €, weil Dein Praxispartner finanziert.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_finanzielles_kosten_funding_Duales-Studium_d5cabc"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Duales Studium",
+          "field": "funding",
+          "label": "Finanzierung / Kostenübernahme",
+          "value": "Praxispartner übernimmt die Studiengebühren",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_1695c4"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "funding",
+          "label": "Finanzierung / Kostenübernahme",
+          "value": "Finanzierungs-Check zu BAföG, Studienkredit und mehr",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_funding_Fernstudium_341410"
+        }
+      ]
+    },
+    {
+      "key": "time_model",
+      "heading": "Passt das Studium in mein Leben?",
+      "sentences": [
+        {
+          "id": "s5",
+          "text": "Je nach Modul sind Prüfungen online oder an einem Prüfungszentrum möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_ae143c"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Im Dualen myStudium kannst Du Prüfungen auch vor Ort an einem IU Campus oder in einem externen Prüfungszentrum ablegen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_7b48d3"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist der Abschluss anerkannt?",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "career",
+      "heading": "Was kann ich danach machen?",
+      "sentences": [
+        {
+          "id": "s7",
+          "text": "Du kannst in Einrichtungen der Sozialen Arbeit oder im öffentlichen Dienst arbeiten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "Auch der ambulante Kontext oder Unternehmen bzw. Träger der Sozialen Arbeit sind möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_7af582"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_f7e9fd"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "next_step",
+      "heading": "Dein nächster Schritt",
+      "sentences": [
+        {
+          "id": "s11",
+          "text": "Möchtest Du mehr erfahren? Dann hol Dir die Broschüre.",
+          "type": "framing",
+          "fact_ids": []
+        }
+      ],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienbroschüre anfordern",
+    "href": "#"
+  }
+}

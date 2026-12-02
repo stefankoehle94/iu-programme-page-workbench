@@ -151,3 +151,20 @@ def test_plant_programmes_not_last_block(tmp_path):
     with pytest.raises(ValueError):
         add(p)
     assert p.read_text(encoding="utf-8") == text
+
+
+def test_every_step_has_one_word_label_and_hover_text():
+    """Overview table: one-word header per step, full explanation on hover (Stefan, 2026-12-02)."""
+    from app.workflow import load_steps
+    for s in load_steps():
+        assert s.get("short") and " " not in s["short"].strip(), s
+        assert len(s.get("hint", "")) > 20, s
+
+
+def test_pages_table_header_shows_label_and_hover():
+    from app.main import pages_table
+    from app.workflow import load_steps
+    steps = load_steps()
+    html = pages_table([], steps)
+    for s in steps:
+        assert s["short"] in html and s["hint"][:20] in html

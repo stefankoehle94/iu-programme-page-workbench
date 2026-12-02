@@ -1,0 +1,50 @@
+[
+  {
+    "field": "price",
+    "value": "Ab 259€/Monat (je nach Zeitmodell und Programm)",
+    "quote": "Ab 259€/Monat",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "price",
+    "value": "Ab 0€ - Finanzierung durch Praxispartner",
+    "quote": "Ab 0€",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
+    "quote": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "funding",
+    "value": "Finanzierung durch den Praxispartner",
+    "quote": "Finanzierung durch Deinen Praxispartner",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Stipendien, BAföG, Studienkredite, Arbeitgeberfinanzierung möglich",
+    "quote": "Ob Stipendium, BAföG, Studienkredit oder Unterstützung durch Deinen Arbeitgeber – es gibt viele Wege, Dein Studium zu finanzieren.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und Duales Studium; Vollzeit, Teilzeit oder berufsbegleitend",
+    "quote": "Ob Vollzeit, Teilzeit oder berufsbegleitend: Finde das Studienmodell und die Finanzierung, die zu Dir passen.",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "Fernstudium: Bachelor, Master, MBA, Weiterbildung; Duales Studium: Bachelor",
+    "quote": "Bachelor, Master, MBA, Weiterbildung",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Klausuren",
+    "quote": "Online-Klausuren",
+    "model": null
+  }
+]

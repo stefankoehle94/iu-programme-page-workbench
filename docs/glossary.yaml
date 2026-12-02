@@ -2,5 +2,207 @@
 # Filled by Stefan in the workbench (Rules & knowledge). Do not invent terms.
 # preferred: [{term: ..., explanation: ...}]
 # forbidden: [{term: ..., use_instead: ...}]   # a forbidden term on a page fails the glossary check
-preferred: []
-forbidden: []
+#
+# Extra fields (read by people and the writer, ignored by check_glossary):
+#   source: {id: <data/sources folder>, quote: <verbatim visible text, line breaks = spaces>}
+#   more_sources: extra quotes for a second fact in the explanation
+#   note: open question, conflict or gap for Stefan
+# Every quote is from tier-1 www.iu.de text before the "=== FAQ" marker.
+# Scope: Bachelor programmes (Fernstudium + Duales Studium) as snapshotted on 2026-12-01.
+
+status: DRAFT (2026-12-02, Stefan to approve)
+
+preferred:
+  # ---------- Study models ----------
+  - term: Fernstudium
+    explanation: "Du studierst aus der Ferne, ohne Präsenzveranstaltungen vor Ort."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Studium, das Du aus der Distanz und nicht über Präsenzveranstaltungen absolvierst."}
+
+  - term: Duales Studium
+    explanation: "Du verbindest Theorie an der Hochschule mit Praxis in einem Unternehmen."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "Im dualen Studium an der IU verbindest Du die Theorie an der Hochschule mit beruflicher Praxis im Unternehmen"}
+    note: "DECIDE: IU uses 'Duales Studium' both as the umbrella term and as the name of one model (Lehre am Campus). Which meaning do our pages use?"
+
+  - term: Duales myStudium
+    explanation: "Duales Studium, bei dem Du die Theorie selbstständig online lernst – an zwei Tagen pro Woche, von überall."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "Selbstbestimmt online lernen – virtuell ortsunabhängig"}
+    note: "Spelling as on iu.de: 'Duales myStudium' (small m, capital S). No other spelling seen in the snapshots."
+
+  - term: Virtuelles Duales Studium
+    explanation: "Duales Studium mit festen Live-Terminen per Videokonferenz statt am Campus. Startet ab Oktober 2027, nur für ausgewählte Studiengänge."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "Gemeinsam lernen in Live-Lehrveranstaltungen – virtuell ortsunabhängig"}
+    more_sources:
+      - {id: src_iu-de_duales-studium_studienmodell, quote: "Start: Oktober 2027 (für ausgewählte Studiengänge)"}
+
+  - term: geteilte Woche
+    explanation: "Im dualen Studium lernst Du an 2 Tagen pro Woche und arbeitest an 3 Tagen im Unternehmen."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "Geteilte Woche: Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis"}
+
+  - term: Praxispartner
+    explanation: "Das Unternehmen, in dem Du während Deines dualen Studiums arbeitest."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "20 h/Woche bei Deinem Praxispartner-Unternehmen"}
+
+  # ---------- Time models (Fernstudium, Bachelor) ----------
+  - term: Zeitmodell
+    explanation: "Wie schnell Du studierst: Vollzeit, Teilzeit I oder Teilzeit II."
+    source: {id: src_iu-de_bachelor_soziale-arbeit, quote: "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest."}
+    note: "DECIDE: iu.de mixes 'Zeitmodell' and 'Studienmodell' for Vollzeit/Teilzeit (e.g. 'Studienmodell und Preise' above the Vollzeit/Teilzeit boxes). Proposal: 'Zeitmodell' = Vollzeit/Teilzeit, 'Studienmodell' = Fernstudium/dual models."
+
+  - term: Studienmodell
+    explanation: "Wie und wo Du studierst, z. B. Fernstudium oder eines der dualen Modelle."
+    source: {id: src_iu-de_duales-studium_studienmodell, quote: "Duale Studienmodelle im Vergleich"}
+    note: "See DECIDE under Zeitmodell."
+
+  - term: Vollzeit
+    explanation: "Dein Bachelor im Fernstudium dauert 36 Monate. Du lernst etwa 40 Stunden pro Woche."
+    source: {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Vollzeit Vollzeit 36 Monate"}
+    more_sources:
+      - {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Ca. 40 Stunden Lernaufwand in der Woche."}
+
+  - term: Teilzeit I
+    explanation: "Dein Bachelor im Fernstudium dauert 48 Monate. Du lernst etwa 30 Stunden pro Woche."
+    source: {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Teilzeit I Teilzeit I 48 Monate"}
+    more_sources:
+      - {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Ca. 30 Stunden Lernaufwand in der Woche."}
+    note: "Durations are for the Bachelor. Master and other programmes differ (not covered here)."
+
+  - term: Teilzeit II
+    explanation: "Dein Bachelor im Fernstudium dauert 72 Monate. Du lernst etwa 20 Stunden pro Woche."
+    source: {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Teilzeit II Teilzeit II 72 Monate"}
+    more_sources:
+      - {id: src_iu-de_bachelor_gesundheitsmanagement_fernstudium, quote: "Ca. 20 Stunden Lernaufwand in der Woche."}
+
+  # ---------- Start and trial (Fernstudium) ----------
+  - term: Probemonat
+    explanation: "Am Anfang Deines Fernstudiums probierst Du alles aus. Passt es nicht, kündigst Du in dieser Zeit und zahlst nichts."
+    source: {id: src_iu-de_fernstudium_finanzielles_probemonat, quote: "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang in vollem Umfang aus"}
+    more_sources:
+      - {id: src_iu-de_fernstudium_finanzielles_probemonat, quote: "Probemonat bleibt kostenlos"}
+      - {id: src_iu-de_fernstudium_faq, quote: "kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen"}
+    note: "CONFLICT: 'einen Monat' (Probemonat page) vs 'vier Wochen' (Fernstudium FAQ, Gebühren page '4 Wochen kostenlos testen'). Explanation names no length until Stefan decides. GAP: no source says the Duales Studium has a Probemonat (dual pages only link to it in the Fernstudium menu)."
+
+  - term: Comfort Start
+    explanation: "Du startest sofort oder zu Deinem Wunschtermin, erst als Gasthörer:in. Nach der Prüfung Deiner Unterlagen bist Du offiziell Studierende:r."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Du kannst sofort oder zu einem flexiblen Termin starten, zunächst als Gasthörer:in, und wirst nach Prüfung Deiner Unterlagen offiziell Studierende:r."}
+
+  - term: Classic Start
+    explanation: "Du wählst ein Startdatum in der Zukunft. Du startest direkt als Studierende:r, sobald Deine Unterlagen geprüft sind."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Du wählst ein Startdatum in der Zukunft und startest als Studierende:r, sobald Deine Unterlagen vollständig eingereicht und geprüft sind"}
+
+  - term: Gasthörer:in
+    explanation: "So heißt Du im Comfort Start, bis Deine Unterlagen geprüft sind. Prüfungen kannst Du erst danach ablegen."
+    source: {id: src_iu-de_fernstudium_lerntools-und-pruefungen, quote: "nicht während Deiner Gasthörerschaft (Comfort Start)"}
+
+  # ---------- Study basics ----------
+  - term: ECTS-Punkte
+    explanation: "Punkte für Deine Studienleistungen, die in ganz Europa zählen, z. B. wenn Du die Hochschule wechselst. Ein Studienjahr bringt 60 ECTS-Punkte."
+    source: {id: src_iu-de_fernstudium_faq, quote: "60 ECTS-Punkte werden zum Beispiel für ein komplettes Studienjahr angerechnet."}
+    more_sources:
+      - {id: src_iu-de_fernstudium_faq, quote: "Bei einem Wechsel an eine andere Hochschule im EU-Raum würde Dir diese Studienleistung anerkannt."}
+    note: "Spelling: iu.de mostly writes 'ECTS-Punkte'; also '180 ECTS', 'ECTS Punkten' and 'Credit Points' (see candidates_forbidden)."
+
+  - term: Semester
+    explanation: "Ein halbes Jahr im Studium."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Semester ist die Bezeichnung für ein Halbjahr."}
+
+  - term: Regelstudienzeit
+    explanation: "Die normale Dauer Deines Studiums in Vollzeit, festgelegt in der Prüfungsordnung."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Diese beschreibt die reguläre Dauer eines Studiums in Vollzeit. Die Regelstudienzeit ist in der Prüfungsordnung festgelegt."}
+
+  - term: Bachelor
+    explanation: "Dein erster Hochschulabschluss, z. B. B.A. oder B.Sc. Danach kannst Du einen Master machen."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Der Bachelor ist ein grundständiger Studienabschluss, den Du nach ca. 6 bis 8 Semestern erhältst. Als Folgestudium kannst Du ein Masterprogramm beginnen."}
+
+  - term: myCampus
+    explanation: "Die Online-Lernplattform der IU. Dort findest Du z. B. interaktive Skripte und Lernvideos."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Über den Online-Campus myCampus stehen Dir rund um die Uhr digitale Lerntools wie interaktive Skripte oder Lernvideos zur Verfügung."}
+    note: "DECIDE: iu.de says 'myCampus', 'Online-Campus' and 'Virtueller Campus'. Pick one for our pages."
+
+  # ---------- Admission ----------
+  - term: Hochschulzugangsberechtigung
+    explanation: "Der Nachweis, dass Du studieren darfst, z. B. Dein (Fach-)Abitur, eine Aufstiegsfortbildung oder eine bestandene Eingangsprüfung."
+    source: {id: src_iu-de_fernstudium_einschreibung-und-zulassung, quote: "Lade einfach eine Kopie Deiner Hochschulzugangsberechtigung in unserem IU Dokumentenportal hoch (z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde)."}
+    more_sources:
+      - {id: src_iu-de_zulassung_studieren-ohne-abitur, quote: "Hochschulzugangsberechtigung für Dein IU Wunschstudium durch eine Eingangsprüfung erhalten."}
+    note: "GAP: iu.de gives examples but no definition. 'Nachweis, dass Du studieren darfst' is the plain meaning of the word; Stefan to confirm."
+
+  - term: NC (Numerus Clausus)
+    explanation: "Eine Zugangsgrenze für Studienfächer, wenn sich sehr viele Menschen bewerben. Die IU hat keinen NC."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Die Zugangsbeschränkung für einzelne Studienfächer durch eine hohe Anzahl an Studieninteressierten nennt man Numerus Clausus."}
+    more_sources:
+      - {id: src_iu-de_bachelor_betriebswirtschaftslehre, quote: "Die IU verzichtet komplett auf einen Numerus Clausus (NC)."}
+
+  - term: Eingangsprüfung
+    explanation: "Eine Prüfung, mit der Du ohne Abitur studieren darfst, z. B. nach Ausbildung und Berufserfahrung."
+    source: {id: src_iu-de_zulassung_studieren-ohne-abitur, quote: "Hochschulzugangsberechtigung für Dein IU Wunschstudium durch eine Eingangsprüfung erhalten."}
+    note: "Exact rules (e.g. 2 Jahre Ausbildung + 3 Jahre Berufserfahrung) are facts per programme, not glossary text."
+
+  - term: Einschreibung
+    explanation: "Deine Anmeldung an der Hochschule. Danach kannst Du mit dem Studium beginnen."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Die Einschreibung ist der Anmeldeprozess an einer Hochschule oder Universität. Sobald Du Dich eingeschrieben hast, kannst Du mit dem Studium beginnen."}
+
+  - term: Anrechnung
+    explanation: "Was Du schon geleistet hast, z. B. in einem früheren Studium oder einer Ausbildung, kann für Dein Studium zählen."
+    source: {id: src_iu-de_fernstudium_faq, quote: "kannst Du Dir vergleichbare Vorleistungen auf demselben Niveau für Dein Studium anrechnen lassen. Auch eine abgeschlossene Aus-/Weiterbildung"}
+    more_sources:
+      - {id: src_iu-de_hochschule_faq, quote: "Die Anrechnung von außerhochschulischen Kompetenzen darf nicht mehr als maximal 50 Prozent der im Studiengang zu erreichenden ECTS-Punkte umfassen."}
+
+  - term: BAföG
+    explanation: "Staatliche Unterstützung für Studierende in Deutschland."
+    source: {id: src_iu-de_fernstudium_faq, quote: "Das Bundesausbildungsförderungsgesetz (BAföG) in Deutschland regelt die staatliche Unterstützung von Studierenden und ist eine Sozialleistung."}
+    note: "Who gets BAföG at the IU is a fact with conditions ('sofern die Vorgaben erfüllt sind'), not glossary text."
+
+  # ---------- Quality and recognition (legal terms: tier-1 iu.de only) ----------
+  - term: staatlich anerkannt
+    explanation: "Das Bundesland hat die private Hochschule anerkannt. Erst dann darf sie Bachelor- und Masterabschlüsse vergeben, die staatlichen Abschlüssen gleichgestellt sind."
+    source: {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "Eine private Hochschule muss von dem Bundesland, in dem sie ihren Sitz hat, staatlich anerkannt werden. Erst dann darf sie z.B. Bachelor- und Masterabschlüsse vergeben, die staatlichen Abschlüssen gleichgestellt sind."}
+
+  - term: Akkreditierung
+    explanation: "Unabhängige Stellen prüfen nach festen Kriterien, ob eine Hochschule oder ein Studiengang gute Qualität in Lehre und Studium bietet."
+    source: {id: src_iu-de_hochschule_faq, quote: "beschreibt die Anerkennung von Hochschuleinrichtungen oder Studienprogrammen nach bestimmten Kriterien, um die Qualität von Lehre und Studium zu sichern."}
+    more_sources:
+      - {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "werden regelmäßig durch unabhängige Institutionen geprüft"}
+
+  - term: Programmakkreditierung
+    explanation: "Ein einzelner Studiengang wird geprüft und akkreditiert."
+    source: {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "müssen Studiengänge (Programmakkreditierung) oder das Qualitätsmanagement der Hochschule insgesamt (Systemakkreditierung) von dafür zugelassenen Akkreditierungsagenturen geprüft und akkreditiert werden."}
+
+  - term: Systemakkreditierung
+    explanation: "Geprüft wird das Qualitätsmanagement der ganzen Hochschule. Danach darf die Hochschule das Siegel des Akkreditierungsrats für geprüfte Studiengänge selbst vergeben."
+    source: {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "als Ergebnis einer externen Begutachtung des Qualitätsmanagementsystems, darf die IU das Siegel des Akkreditierungsrates für geprüfte Studiengänge selbst verleihen."}
+
+  - term: Akkreditierungsrat
+    explanation: "Legt die Regeln für Akkreditierungen fest. Geprüfte Studiengänge tragen sein Siegel."
+    source: {id: src_iu-de_hochschule_faq, quote: "Die jeweiligen Grundsätze hierfür werden vom Akkreditierungsrat festgelegt."}
+
+  - term: Wissenschaftsrat
+    explanation: "Berät Bund und Länder. Er prüft private Hochschulen als Ganzes (institutionelle Akkreditierung)."
+    source: {id: src_iu-de_hochschule_faq, quote: "Die institutionelle Akkreditierung von Privathochschulen übernimmt der Wissenschaftsrat"}
+    more_sources:
+      - {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "Der deutsche Wissenschaftsrat berät seit 1957 Bund und Länder in Fragen der Hochschulentwicklung, Wissenschaft und Forschung"}
+
+  - term: ZFU (Staatliche Zentralstelle für Fernunterricht)
+    explanation: "Staatliche Stelle, die prüft, ob Fernstudiengänge die gesetzlichen Vorgaben erfüllen."
+    source: {id: src_iu-de_hochschule_qualitaet_akkreditierung, quote: "Die ZFU prüft als staatliche Einrichtung, ob Fernstudienprogramme den formalen Ansprüchen des Fernunterrichtsschutzgesetzes (FernUSG) entsprechen."}
+
+# Active: these fail the glossary gate. Only inconsistent spellings the sources show.
+forbidden:
+  - term: Teilzeit 1
+    use_instead: Teilzeit I
+    source: {id: src_iu-de_hochschule_faq, quote: "48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2)"}
+    note: "iu.de writes 'Teilzeit I' on the programme and Gebühren pages; only the Hochschule FAQ writes 'Teilzeit 1'."
+  - term: Teilzeit 2
+    use_instead: Teilzeit II
+    source: {id: src_iu-de_hochschule_faq, quote: "48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2)"}
+
+# NOT active (check_glossary ignores this list). Jargon or second names that Stefan
+# decides on; move an entry to 'forbidden' only after his OK.
+candidates_forbidden:
+  - term: Credit Points
+    use_instead: ECTS-Punkte
+    source: {id: src_iu-de_duales-studium_faq, quote: "Wie viele Credit Points gemäß dem European Credit Transfer System (ECTS) umfassen die Studiengänge?"}
+    note: "Would flag the real Duales-Studium FAQ page."
+  - term: Immatrikulation
+    use_instead: Einschreibung
+    source: {id: src_iu-de_fernstudium_faq, quote: "Ein Synonym für die Immatrikulation ist die Einschreibung."}
+    note: "Would flag the real Fernstudium FAQ and Hochschule FAQ pages."

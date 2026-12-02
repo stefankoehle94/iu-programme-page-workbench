@@ -7,6 +7,8 @@
 - Phase 1: probing one real page before planning found two big things early (menu links to other programmes, FAQ answers already in the HTML).
 - Tests written before the config (test-engineer) failed for the right reason first, then passed; the planted error proved the guard.
 - spec-guardian caught scope creep in the plan before anything was built.
+- Phase 2: a fact-auditor pass on the real output found 2 gate bugs that unit tests missed (line breaks before punctuation, model-less facts on model pages). Audit real output, not only plants.
+- Phase 4: the code-reviewer found 4 ways an unbacked claim could pass every check (title/meta unchecked, judge skipping a sentence, wrong-type verdicts). Treat anything the judge did not explicitly clear as a fail.
 
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
@@ -17,7 +19,11 @@
 - Phase 1: the fetch saved pages from any host; only code review caught it. Safety rules need their own planted tests, not just the helpers.
 - i-have-adhd always-on and the global CLAUDE.md were set up mid-session, so they never loaded in this session.
 - The handover changed mid-session (programme-agnostic rule); the plan had to be adjusted.
+- Phase 2: the first run flagged 114 of 135 facts as conflicts. Comparing raw text is too crude; compare what can contradict (numbers) and route wording differences to a human.
+- A running Streamlit without watchdog keeps old helper modules: "has no attribute" errors after edits. Watchdog is now in requirements.
+- Phase 4: the build was done before a real page could run: 1 usable fact, and the Claude Code CLI was too old for the configured model. Check the real inputs and the tools before planning a "Done when".
 
 ## Change for the real run
 - Finish setup (plugins, flags, global CLAUDE.md), then start a new session before Phase 0.
 - Freeze the handover before Phase 0 starts.
+- Decide field types up front: single value (price, ECTS) vs option list (admission routes, funding). Conflict logic differs per type.

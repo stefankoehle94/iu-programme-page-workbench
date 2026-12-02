@@ -6,6 +6,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pipeline.facts import quote_in_source  # one quote check for pipeline and workbench
+
 CHANGEABLE = ("value", "quote", "status", "source_id")
 STATUSES = ("auto_accepted", "needs_review", "approved", "rejected", "conflict", "needs_source")
 
@@ -25,14 +27,6 @@ def load_facts(facts_dir: Path) -> list[dict]:
     return rows
 
 
-def quote_in_source(quote: str, source_id: str, sources_dir: Path) -> bool:
-    """True if the quote appears word for word (spaces normalised) in the source text."""
-    p = Path(sources_dir) / str(source_id) / "text.txt"
-    if not re.match(r"^src_[a-z0-9_-]+$", str(source_id)) or not p.exists():
-        return False
-    return _norm(quote) in _norm(p.read_text(encoding="utf-8"))
-
-
 def update_fact(facts_dir: Path, sources_dir: Path, fact_id: str, changes: dict, reason: str,
                 log_path: Path, who: str = "Stefan") -> dict:
     """Change one fact. A quote that is no longer in its source forces 'needs_source'."""
@@ -48,7 +42,7 @@ def update_fact(facts_dir: Path, sources_dir: Path, fact_id: str, changes: dict,
         for i, fact in enumerate(doc.get("facts", [])):
             if fact.get("id") != fact_id:
                 continue
-            new = {**fact, **changes}
+            new = {**fact, **changes, "decided_by": who}
             if "value" in changes and changes["value"] != fact.get("value") \
                     and "status" not in changes:
                 new["status"] = "needs_review"

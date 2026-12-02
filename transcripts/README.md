@@ -8,5 +8,7 @@ corrected, open issues, time spent.
 | 2026-12-01 | 0 | [2026-12-01_phase0.md](2026-12-01_phase0.md) | Setup ready for review |
 | 2026-12-01 | 1 | [2026-12-01_phase1.md](2026-12-01_phase1.md) | 28 snapshots, findings, handover widened; ready for review |
 | 2026-12-01 | 3a | [2026-12-01_phase3a.md](2026-12-01_phase3a.md) | 5 text checks with planted errors; word lists DRAFT |
+| 2026-12-02 | 2 | [2026-12-02_phase2.md](2026-12-02_phase2.md) | facts for Soziale Arbeit via Claude Code login; gates, 92 facts, review queue open |
 | 2026-12-01 | UI v1 | [2026-12-01_workbench_v1.md](2026-12-01_workbench_v1.md) | Workbench v1 with full page preview and review; ready for review |
 | 2026-12-01 | UI v2 | [2026-12-01_workbench_v2.md](2026-12-01_workbench_v2.md) | Page journey, checks on the page, editable rules; ready for review |
+| 2026-12-02 | 4 | [2026-12-02_phase4.md](2026-12-02_phase4.md) | page build code + 16 planted errors; real page blocked (CLI too old, 1 usable fact) |

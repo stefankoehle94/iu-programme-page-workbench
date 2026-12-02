@@ -1,0 +1,86 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Abitur oder Fachabitur",
+    "quote": "Neben der „klassischen“ Zugangsberechtigung zu einem Hochschulstudium in Form eines Abiturs oder Fachabiturs haben auch viele Interessent*innen ohne Abitur die Möglichkeit",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Möglich aufgrund beruflicher Qualifikation (Bachelorprogramm)",
+    "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos und unverbindlich testen",
+    "quote": "lang kostenlos und unverbindlich testen. In dieser Zeit stehen Dir alle Angebote und Services der IU zur Verfügung.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Bachelor, Vollzeit)",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "model": "Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate (Bachelor, Teilzeit 1)",
+    "quote": "besteht im Fernstudium die Möglichkeit, die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen.",
+    "model": "Teilzeit 1"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate (Bachelor, Teilzeit 2)",
+    "quote": "besteht im Fernstudium die Möglichkeit, die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen.",
+    "model": "Teilzeit 2"
+  },
+  {
+    "field": "duration",
+    "value": "42 Monate (Bachelor, duales Studium)",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannte Abschlüsse",
+    "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "2021 für 5 Jahre reakkreditiert",
+    "quote": "Ja. Die IU wurde 2021 für einen Zeitraum von 5 Jahren reakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor- oder Masterabschluss",
+    "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "30 ECTS pro Semester",
+    "quote": "Bei einem Vollzeitstudium belegst Du dabei pro Semester Module im Umfang von 30 ECTS Punkten",
+    "model": "Vollzeit"
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit und Teilzeit",
+    "quote": "Unsere Studiengänge können sowohl als Vollzeit- als auch als Teilzeitprogramm studiert werden.",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Studiengebühren werden im dualen Studium in der Regel vom Praxisunternehmen übernommen",
+    "quote": "Lediglich im dualen Studienmodell der IU werden diese Gebühren in der Regel vom Praxisunternehmen übernommen",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "next_degree",
+    "value": "Masterprogramm",
+    "quote": "Als Folgestudium kannst Du ein Masterprogramm beginnen.",
+    "model": null
+  }
+]

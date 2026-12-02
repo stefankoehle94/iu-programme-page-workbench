@@ -1,0 +1,49 @@
+# Fact fields the extractor looks for, grouped by the 5 deciding questions (Handover §2).
+# Approved by Stefan on 2026-12-01. risk: high = always goes to human review (§3.5).
+# scope: programme = per programme · model = per study model · iu = IU-wide (same for all)
+# Gate rules (§3.2, §3.5). DRAFT values from 2026-12-02, Stefan to confirm.
+rules:
+  quote_min_words: 2        # shorter quotes ("359 €") match almost anywhere
+  quote_min_chars: 8
+  tier2_questions: [career] # tier 2 sources may only back these questions
+  audit_every: 20           # 1 in N low-risk facts still goes to human review
+  # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
+  # (Stefan, 2026-12-02). All other fields keep their strict scope.
+  both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
+                    admission_abitur, admission_ohne_abitur, state_recognition]
+  # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
+  # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
+  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models]
+# Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
+# name from this list; aliases map other spellings onto it. Unknown names are rejected.
+study_models:
+  Fernstudium:               [Fernstudium]
+  Fernstudium Vollzeit:      [Vollzeit, Fernstudium Vollzeit]
+  Fernstudium Teilzeit I:    [Teilzeit I, Teilzeit 1, Fernstudium Teilzeit I, Fernstudium Teilzeit 1]
+  Fernstudium Teilzeit II:   [Teilzeit II, Teilzeit 2, Fernstudium Teilzeit II, Fernstudium Teilzeit 2]
+  Duales Studium:            [Duales Studium, Dual]
+  Duales myStudium:          [Duales myStudium]
+  Virtuelles Duales Studium: [Virtuelles Duales Studium]
+fields:
+  # 1 Can I get in?
+  - {key: admission_abitur,      question: admission,   risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
+  - {key: admission_ohne_abitur, question: admission,   risk: high, scope: iu,        label: "Zulassung ohne Abitur"}
+  - {key: nc,                    question: admission,   risk: high, scope: programme, label: "Numerus clausus (NC)"}
+  # 2 Can I afford it?
+  - {key: price,                 question: cost,        risk: high, scope: model,     label: "Preis je Studien- und Zeitmodell"}
+  - {key: trial_month,           question: cost,        risk: low,  scope: model,     label: "Probemonat"}
+  - {key: funding,               question: cost,        risk: low,  scope: model,     label: "Finanzierung / Kostenübernahme"}
+  # 3 Can I manage it alongside my life?
+  - {key: duration,              question: time_model,  risk: high, scope: model,     label: "Studiendauer je Zeitmodell"}
+  - {key: study_start,           question: time_model,  risk: low,  scope: model,     label: "Studienstart"}
+  - {key: exam_format,           question: time_model,  risk: low,  scope: iu,        label: "Prüfungsform"}
+  # 4 Is it recognised?
+  - {key: state_recognition,     question: recognition, risk: high, scope: iu,        label: "Staatliche Anerkennung"}
+  - {key: accreditation,         question: recognition, risk: high, scope: programme, label: "Akkreditierung"}
+  - {key: degree,                question: recognition, risk: high, scope: programme, label: "Abschluss"}
+  - {key: ects,                  question: recognition, risk: high, scope: model,     label: "ECTS-Punkte"}
+  # 5 Where does it lead?
+  - {key: career_fields,         question: career,      risk: low,  scope: programme, label: "Berufsfelder"}
+  - {key: next_degree,           question: career,      risk: low,  scope: programme, label: "Weiterführender Abschluss"}
+  # Basics
+  - {key: study_models,          question: basics,      risk: low,  scope: programme, label: "Angebotene Studienmodelle"}

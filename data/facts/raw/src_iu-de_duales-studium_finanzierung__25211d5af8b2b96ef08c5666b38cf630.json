@@ -1,0 +1,14 @@
+[
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt Studiengebühren komplett (Privates Studium für 0€)",
+    "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Kein Numerus Clausus",
+    "model": null
+  }
+]

@@ -108,10 +108,11 @@ def pages_screen() -> None:
     st.caption("Click a page name to open it. ✅ done · ⬜ to do · ❌ failed · "
                "○ not built yet (lights up with its phase)")
     st.html(pages_table(rows, steps))
-    with st.expander("The 8 steps"):
-        for s in steps:
-            st.write(f"**{s['id']}. {s['name']}** · phase {s['phase']}"
-                     + ("" if s["built"] else " · not built yet"))
+    st.subheader("How the pipeline works")
+    st.caption("Blue = agent (model in brackets) · grey = code and coded checks · "
+               "orange = you decide · dashed = not built yet. Dotted arrows are loops.")
+    st.graphviz_chart(workflow.pipeline_dot(steps, load_yaml("config/models.yaml")["agents"]),
+                      use_container_width=True)
 
     with st.expander("+ New page"):
         with st.form("new_page"):
@@ -133,7 +134,9 @@ def pages_screen() -> None:
 
 def pages_table(rows: list[dict], steps: list[dict]) -> str:
     """Plain HTML table; the page name is a normal link that opens the workspace."""
-    head = "".join(f"<th title='{escape(s['name'])}'>{s['id']}</th>" for s in steps)
+    head = "".join(f"<th class='wb-step' title='{s['id']}. "
+                   f"{escape(s['name'])}: {escape(s.get('hint', ''))}'>"
+                   f"{escape(s.get('short', str(s['id'])))}</th>" for s in steps)
     body = ""
     for r in rows:
         link = f"?page={escape(r['slug'])}"
@@ -142,7 +145,8 @@ def pages_table(rows: list[dict], steps: list[dict]) -> str:
                  f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>{cells}</tr>")
     return ("<style>.wb-pages{border-collapse:collapse;width:100%;font-size:15px}"
             ".wb-pages th,.wb-pages td{padding:8px 10px;border-bottom:1px solid #444;"
-            "text-align:left}.wb-pages a{font-weight:600}</style>"
+            "text-align:left}.wb-pages a{font-weight:600}"
+            ".wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}</style>"
             "<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
             f"{head}</tr></thead><tbody>{body}</tbody></table>")
 

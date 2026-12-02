@@ -1,0 +1,116 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A. (Bachelor of Arts), Soziale Arbeit",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Vollzeit)",
+    "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate (Teilzeit I)",
+    "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate (Teilzeit II)",
+    "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "price",
+    "value": "351 €/Monat (Vollzeit, 36 Monate)",
+    "quote": "Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "308 €/Monat (Teilzeit I, 48 Monate)",
+    "quote": "Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "235 €/Monat (Teilzeit II, 72 Monate)",
+    "quote": "Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife berechtigt zum direkten Einstieg",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert, AR-Siegel, ZFU: 169216",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II (Fernstudium)",
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Kinder- und Jugendhilfe, Gemeinwesenarbeit, Erwachsene in besonderen Lebenslagen, Beratung, Bildungsarbeit, Integration",
+    "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Prüfungen oder am Prüfungszentrum",
+    "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Finanzierungs-Check zu BAföG, Studienkredit und mehr",
+    "quote": "BAföG, Studienkredit und mehr",
+    "model": null
+  }
+]

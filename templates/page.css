@@ -1,0 +1,27 @@
+/* Plain page style (Stefan 2026-12-02: plain CSS in one file until the design system is
+   decided; docs/design_system.md §3.4 q4). Swap the variables to restyle the page. */
+:root {
+  --text: #1d1d1f;
+  --muted: #59595e;
+  --bg: #ffffff;
+  --block: #f3f3f5;
+  --line: #d9d9dd;
+  --accent: #1d1d1f;
+  --accent-text: #ffffff;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 var(--font); color: var(--text); background: var(--bg); }
+main { max-width: 48rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
+section { border-top: 1px solid var(--line); }
+section.hero { border-top: 0; }
+p { margin: 0 0 0.75rem; }
+.claim[data-fact-ids] { cursor: help; }
+table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; background: var(--block); }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; }
+.cta { display: inline-block; margin-top: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 999px;
+       background: var(--accent); color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.cta:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
