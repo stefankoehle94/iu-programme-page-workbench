@@ -215,21 +215,17 @@ def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
     programmes = _yaml(root / "config/programmes.yaml")["programmes"]
     name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
     page_types = _page_types(root)
-    from pipeline import page_selection
+    from pipeline import page_selection, registry
     layers = load_layers(slug, root)
-    selection = None
-    if layers is not None:           # the user's per-page switches (today's pages start "on")
-        page_selection.seed(slug, layers, root)
-        selection = page_selection.load(slug, root)
-    every = requests_for(slug, layers, page_types)
-    reqs = requests_for(slug, layers, page_types, selection=selection)
-    kept = {request_id(r) for r in reqs}
+    # the page registry (pipeline/registry.py) is the page list: discovery + pages added by
+    # request, with the user's switches (today's pages start "on", new ones wait)
+    entries = registry.sync(slug, root)["pages"]
+    reqs = [e["request"] for e in entries if registry.buildable(e)]
     skipped = {"off": [], "waits": []}
-    for r in every:
-        if request_id(r) not in kept:
-            st = page_selection.state(selection, r["page_type"], r["scope"])
-            skipped["off" if st == "off" else "waits"].append(page_selection.key(r["page_type"],
-                                                                                 r["scope"]))
+    for e in entries:
+        if e["switch"]["build"] != "on" and e.get("in_discovery") is not False:
+            skipped["off" if e["switch"]["build"] == "off" else "waits"].append(
+                page_selection.key(e["page_type"], e["scope"]))
     if skipped["off"] or skipped["waits"]:     # not an error: the user's choice / not chosen yet
         keys = skipped["off"] + skipped["waits"]
         append_decision(root / "data" / "decisions", slug, step="write", subject="pages",
@@ -383,57 +379,196 @@ def _mark_near_duplicate(d: dict, req: dict, root: Path) -> None:
     path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _build_status(folder: Path, root: Path, *, on: bool = True) -> dict | None:
+    """What the reports on disk say about one page; None = not built (never a score).
+    Shared by tree.json and the page registry."""
+    rep_path, html = folder / "report.json", folder / "default.html"
+    if not on or not rep_path.is_file() or not html.is_file():
+        return None
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    score = None
+    if rep.get("rounds"):
+        n = rep.get("passed_round") or rep.get("kept_round") or len(rep["rounds"])
+        score = rep["rounds"][n - 1]["score"]["total"]
+    stale, stale_reason, stale_sources = None, None, []
+    recorded = rep.get("source_hashes")
+    if recorded is None:
+        stale_reason = "not run: this page was built before source hashes were recorded"
+    else:
+        stale_sources = sorted(sid for sid, h in recorded.items() if source_hash(root, sid) != h)
+        stale = bool(stale_sources)
+        stale_reason = (", ".join(stale_sources) + " changed since build ("
+                        + str(rep.get("built_at", ""))[:10] + ")") if stale else None
+    return {"status": rep.get("status"), "score": score,
+            "path": str(html.relative_to(root)), "built_at": rep.get("built_at"),
+            "rounds": len(rep.get("rounds") or []),
+            "report_path": str(rep_path.relative_to(root)),
+            "stale": stale, "stale_reason": stale_reason, "stale_sources": stale_sources}
+
+
 def write_tree_index(slug: str, *, root: Path = ROOT) -> dict:
     """data/pages/<slug>/tree.json: every page of the programme's tree in order, for the
     Workbench (request_id, page_type, scope, model, label, path, status, score, built).
-    Read from the reports on disk; a page without a report is "not built", never a score."""
-    from pipeline.build.request import load_layers, output_dir, request_id, requests_for
-    programmes = _yaml(root / "config/programmes.yaml")["programmes"]
-    name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
-    layers = load_layers(slug, root)
-    labels = {"/".join(x for x in str(e.get("scope") or "").split("/") if x): e.get("label")
-              for e in layers or []}
-    from pipeline import page_selection
-    sel = page_selection.load(slug, root) if layers is not None else None
+    A derived view of the page registry (pipeline/registry.py) during the transition; read
+    from the reports on disk; a page without a report is "not built", never a score."""
+    from pipeline import registry
+    from pipeline.build.request import load_layers, output_dir
+    load_layers(slug, root)               # a bad brief `pages:` still raises here, as before
+    entries = registry.sync(slug, root)["pages"]      # fresh switches and discovery
     pages = []
-    for req in requests_for(slug, layers, _page_types(root)):
-        switch = page_selection.state(sel, req["page_type"], req["scope"]) if sel else "on"
+    for e in entries:
+        req = e["request"]
         overview = req["page_type"] == "overview" and req.get("shape", "layered") == "layered"
         folder = root / "data" / "pages" / slug if overview else output_dir(req, root)
-        rep_path, html = folder / "report.json", folder / "default.html"
-        rep = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.is_file() else None
-        built = switch == "on" and rep is not None and html.is_file()
-        score = None
-        if built and rep.get("rounds"):
-            n = rep.get("passed_round") or rep.get("kept_round") or len(rep["rounds"])
-            score = rep["rounds"][n - 1]["score"]["total"]
-        stale, stale_reason, stale_sources = None, None, []
-        if built:
-            recorded = rep.get("source_hashes")
-            if recorded is None:
-                stale_reason = "not run: this page was built before source hashes were recorded"
-            else:
-                stale_sources = sorted(sid for sid, h in recorded.items()
-                                       if source_hash(root, sid) != h)
-                stale = bool(stale_sources)
-                stale_reason = (", ".join(stale_sources) + " changed since build ("
-                                + str(rep.get("built_at", ""))[:10] + ")") if stale else None
-        scope = req["scope"]
-        label = labels.get(scope) or (name if overview else (req.get("model") or scope))
-        pages.append({"request_id": request_id(req), "page_type": req["page_type"],
-                      "scope": scope, "model": req.get("model"), "label": label,
-                      "path": str(html.relative_to(root)), "built": built,
-                      "status": rep.get("status") if built else
-                      {"off": "switched off", "waits": "waits for the user's switch"}
-                      .get(switch, "not built"), "score": score,
-                      "stale": stale, "stale_reason": stale_reason,
-                      "stale_sources": stale_sources})
+        switch = e["switch"]["build"]
+        b = _build_status(folder, root, on=registry.buildable(e))
+        if e.get("in_discovery") is False:
+            switch = "gone"                  # kept in the registry, no longer built
+        pages.append({"request_id": e["id"], "page_type": e["page_type"],
+                      "scope": e["scope"], "model": req.get("model"), "label": e["label"],
+                      "path": str((folder / "default.html").relative_to(root)),
+                      "built": b is not None,
+                      "status": b["status"] if b else
+                      {"off": "switched off", "waits": "waits for the user's switch",
+                       "gone": "no longer on iu.de (kept, not built)"}
+                      .get(switch, "not built"),
+                      "score": b["score"] if b else None,
+                      "stale": b["stale"] if b else None,
+                      "stale_reason": b["stale_reason"] if b else None,
+                      "stale_sources": b["stale_sources"] if b else []})
+    layers_file = (root / f"data/sources/layers_{slug}.json").is_file()
+    layers = load_layers(slug, root)
     index = {"programme": slug, "pages": pages,
              "layer_pages": NO_TREE.replace("layer pages not run", "not run") if layers is None
-             else "built from " + ("the layers file" if (root / f"data/sources/layers_{slug}.json")
-                                   .is_file() else "the brief's pages")}
+             else "built from " + ("the layers file" if layers_file else "the brief's pages")}
     out = root / "data" / "pages" / slug
     out.mkdir(parents=True, exist_ok=True)
     (out / "tree.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n",
                                    encoding="utf-8")
     return index
+
+
+# ---------- one page (Workbench page workspace, Control 2026-12-02) ----------
+
+def _page_entry(page_id: str, root: Path):
+    from pipeline import registry
+    slug = str(page_id).split("__", 1)[0]
+    registry.sync(slug, root)
+    entry = registry.get(page_id, root=root)
+    if entry is None:
+        raise ValueError(f"unknown page '{page_id}' (not in data/registry/{slug}.json)")
+    return slug, entry
+
+
+def _page_folder(entry: dict, root: Path) -> Path:
+    from pipeline.build.request import output_dir
+    req = entry["request"]
+    overview = req["page_type"] == "overview" and req.get("shape", "layered") == "layered"
+    return root / "data" / "pages" / entry["programme"] if overview else output_dir(req, root)
+
+
+def rebuild_page(page_id: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
+    """Write, check and render ONE page of the registry again (same build and gates as the
+    tree run, links to the tree's pages). Returns (exit code, summary) like build()."""
+    from pipeline import registry
+    from pipeline.build.request import links_for, request_id, validate
+    root = Path(root)
+    slug, entry = _page_entry(page_id, root)
+    if not registry.buildable(entry):
+        raise ValueError(f"{page_id} is not built: switch '{entry['switch']['build']}'"
+                         + (", no longer on iu.de" if entry.get("in_discovery") is False else ""))
+    programmes = _yaml(root / "config/programmes.yaml")["programmes"]
+    errors = validate(entry["request"], _page_types(root), programmes)
+    if errors:
+        raise ValueError("invalid page request: " + "; ".join(errors))
+    name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
+    reqs = registry.requests(slug, root=root)
+    overview = entry["page_type"] == "overview" and \
+        entry["request"].get("shape", "layered") == "layered"
+    code, summary = build(slug, runner, root=root,
+                          request=None if overview else entry["request"],
+                          links=links_for(reqs, name).get(page_id),
+                          link_targets=[request_id(r) for r in reqs])
+    _log_built(slug, entry["request"], page_id, overview, root)
+    write_tree_index(slug, root=root)               # also refreshes the registry's build
+    return code, summary
+
+
+def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
+                 audit=None) -> dict:
+    """Run every check on ONE built page again WITHOUT rewriting it: no model call; the page,
+    its HTML and report.json stay as they are. The judge's verdict is the one stored for the
+    shown round (same text). Lighthouse is audited again when asked. The result is written to
+    <page folder>/recheck.json and logged (step write, action "recheck", with request_id)."""
+    import hashlib
+    from pipeline.build.gates import check_keyword_fit, run_gates
+    from pipeline.build.request import adapt
+    root = Path(root)
+    slug, entry = _page_entry(page_id, root)
+    folder = _page_folder(entry, root)
+    paths = {k: folder / f for k, f in (("page", "page.json"), ("html", "default.html"),
+                                         ("report", "report.json"))}
+    missing = [f.name for f in paths.values() if not f.is_file()]
+    if missing:
+        raise ValueError(f"{page_id} is not built ({', '.join(missing)} missing): rebuild it")
+    page = json.loads(paths["page"].read_text(encoding="utf-8"))
+    html = paths["html"].read_text(encoding="utf-8")
+    rep = json.loads(paths["report"].read_text(encoding="utf-8"))
+    fact_doc = json.loads((root / "data/facts" / f"{slug}.json").read_text(encoding="utf-8"))
+    build_cfg = load_build_config(root / "config/build.yaml")
+    overview = entry["page_type"] == "overview" and \
+        entry["request"].get("shape", "layered") == "layered"
+    from pipeline import registry
+    reqs = registry.requests(slug, root=root)
+    from pipeline.build.request import request_id
+    if not overview:
+        build_cfg, fact_doc, meta = adapt(entry["request"], build_cfg, fact_doc, _page_types(root))
+        build_cfg["page_meta"] = meta
+    build_cfg["page_link_targets"] = [request_id(r) for r in reqs]
+    kw_path = root / "data" / "keywords" / f"{slug}.json"
+    keyword_map = json.loads(kw_path.read_text(encoding="utf-8")) if kw_path.exists() else None
+    if not isinstance(keyword_map, dict):
+        keyword_map = None
+    shown = rep.get("passed_round") or rep.get("kept_round") or len(rep.get("rounds") or [])
+    judge = rep["rounds"][shown - 1].get("judge") if shown else None
+    skipped = [k["keyword"] for k in rep.get("keywords_skipped") or []]
+    kw_cfg = build_cfg.get("keywords") or {}
+    facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
+    programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
+    fit = check_keyword_fit(page, html, keyword_map, skipped)
+    checks = run_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
+                       source_urls(root / "data" / "sources"), _yaml(root / "config/sources.yaml"),
+                       judge=judge, keyword_map=keyword_map,
+                       stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
+                       min_fit=kw_cfg.get("min_fit"), fit=fit, build_cfg=build_cfg,
+                       programme_name=programmes[slug]["name"]) + [fit]
+    lh_note = "not asked"
+    if lighthouse:
+        from pipeline.checks.lighthouse import check_lighthouse, load_result
+        from pipeline.lighthouse import audit_built_page, load_lighthouse_config
+        cfg = load_lighthouse_config()
+        base = root / "data" / "pages" / slug
+        rel = "" if folder == base else str(folder.relative_to(base))
+        try:
+            (audit or audit_built_page)(root, slug, rel, cfg)
+            lh_note = "audited now"
+        except Exception as e:     # noqa: BLE001 - a missing Chrome is "not run", never a pass
+            lh_note = f"audit failed: {type(e).__name__}: {e}"[:200]
+        checks.append(check_lighthouse(load_result(folder), cfg))
+    rows = [{"name": c.name, "kind": c.kind, "status": status(c), "score": c.score,
+             "issues": list(c.issues)} for c in checks]
+    out = {"request_id": page_id, "checked_at": datetime.now(timezone.utc)
+           .isoformat(timespec="seconds"),
+           "page_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
+           "judge_from_round": shown or None, "lighthouse": lh_note,
+           "failed": [r["name"] for r in rows if r["status"] == "fail"],
+           "not_run": [r["name"] for r in rows if r["status"] == "not_run"], "checks": rows}
+    (folder / "recheck.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
+                                         encoding="utf-8")
+    append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{page_id}",
+                    action="recheck", who="pipeline",
+                    reason=f"checks re-run without rewriting: {len(out['failed'])} failed, "
+                           f"{len(out['not_run'])} not run",
+                    evidence={"request_id": page_id, "failed": out["failed"],
+                              "lighthouse": lh_note})
+    return out

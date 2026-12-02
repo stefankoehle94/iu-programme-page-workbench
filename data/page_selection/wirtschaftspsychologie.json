@@ -1,0 +1,34 @@
+{
+  "pages": {
+    "study_model:duales-studium": {
+      "at": "2026-12-02T18:23:00Z",
+      "build": true,
+      "reason": "existed when the page switches came in (on by default)",
+      "who": "pipeline"
+    },
+    "study_model:fernstudium": {
+      "at": "2026-12-02T18:23:00Z",
+      "build": true,
+      "reason": "existed when the page switches came in (on by default)",
+      "who": "pipeline"
+    },
+    "variant:duales-studium/dms": {
+      "at": "2026-12-02T18:23:00Z",
+      "build": true,
+      "reason": "existed when the page switches came in (on by default)",
+      "who": "pipeline"
+    },
+    "variant:fernstudium/180-ects-de": {
+      "at": "2026-12-02T18:23:00Z",
+      "build": true,
+      "reason": "existed when the page switches came in (on by default)",
+      "who": "pipeline"
+    },
+    "variant:fernstudium/180-ects-en": {
+      "at": "2026-12-02T18:23:00Z",
+      "build": true,
+      "reason": "existed when the page switches came in (on by default)",
+      "who": "pipeline"
+    }
+  }
+}

@@ -85,9 +85,13 @@ def validate(req: dict, page_types: dict, programmes: list[dict],
         want = SEGMENTS.get(ptype.get("scope_level"), 0)
         got = _segments(req["scope"])
         raw = str(req["scope"] or "")
-        if len(got) != want or (want == 0 and raw.strip()):
-            errors.append(f"scope: '{raw}' needs {want} slug segment(s) for a "
-                          f"{req.get('page_type')} page ({ptype.get('scope_level')})")
+        # a variant is any sub-page below a study model, at any depth (the user: "its a page
+        # tree"; Control STEP 2 2026-12-02: add a sub-page under ANY page)
+        deep = ptype.get("scope_level") == "variant"
+        if (len(got) < want if deep else len(got) != want) or (want == 0 and raw.strip()):
+            errors.append(f"scope: '{raw}' needs {'at least ' if deep else ''}{want} slug "
+                          f"segment(s) for a {req.get('page_type')} page "
+                          f"({ptype.get('scope_level')})")
     known = ({s["key"] for s in build_cfg.get("sections") or []}
              | set(page_types.get("extra_sections") or {}))
     secs = req.get("sections") or {}

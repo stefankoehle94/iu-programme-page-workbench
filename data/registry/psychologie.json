@@ -1,0 +1,657 @@
+{
+  "programme": {
+    "slug": "psychologie",
+    "name": "Psychologie",
+    "degree": "B.Sc.",
+    "origin": "iu.de"
+  },
+  "pages": [
+    {
+      "id": "psychologie__overview",
+      "programme": "psychologie",
+      "page_type": "overview",
+      "scope": "",
+      "label": "Bachelor Psychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "overview",
+        "scope": "",
+        "goal": "help_decide"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": null,
+        "reason": "the overview is always built"
+      },
+      "tracking": {
+        "data-page-type": "overview",
+        "data-request-id": "psychologie__overview",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 83.1,
+        "path": "data/pages/psychologie/default.html",
+        "built_at": "2026-12-02T16:56:52+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": null
+    },
+    {
+      "id": "psychologie__study_model__fernstudium",
+      "programme": "psychologie",
+      "page_type": "study_model",
+      "scope": "fernstudium",
+      "label": "Fernstudium Bachelor Psychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "study_model",
+        "scope": "fernstudium",
+        "goal": "start_application",
+        "model": "Fernstudium"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "study_model",
+        "data-request-id": "psychologie__study_model__fernstudium",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "exception",
+        "score": 84.9,
+        "path": "data/pages/psychologie/study_model/fernstudium/default.html",
+        "built_at": "2026-12-02T16:59:42+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/study_model/fernstudium/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__overview"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--180-ects-de",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "label": "Fernstudium Bachelor Psychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/180-ects-de",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--180-ects-de",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 82.0,
+        "path": "data/pages/psychologie/variant/fernstudium--180-ects-de/default.html",
+        "built_at": "2026-12-02T17:01:57+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--180-ects-de/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-kinder-und-jugendpsychologie",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-kinder-und-jugendpsychologie",
+      "label": "Fernstudium Bachelor Psychologie - Kinder- und Jugendlichenpsychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-kinder-und-jugendpsychologie",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Kinder- und Jugendlichenpsychologie"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-kinder-und-jugendpsychologie",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 88.1,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-kinder-und-jugendpsychologie/default.html",
+        "built_at": "2026-12-02T17:03:55+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-kinder-und-jugendpsychologie/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie",
+      "label": "Fernstudium Bachelor Psychologie - Kriminal-, Forensische und Verkehrspsychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-kriminal-forensische-und-verkehrspsychologie",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Kriminal-, Forensische und Verkehrspsychologie"
+      },
+      "switch": {
+        "build": "off",
+        "who": "user",
+        "at": "2026-12-02T17:46:34Z",
+        "reason": "switched off by the user in the page picker"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-kriminal-forensische-und-verkehrspsychologie",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": null,
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-personalentwicklung-und-ki",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-personalentwicklung-und-ki",
+      "label": "Fernstudium Bachelor Psychologie - Personalentwicklung und KI",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-personalentwicklung-und-ki/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-personalentwicklung-und-ki",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Personalentwicklung und KI"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-personalentwicklung-und-ki",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 82.9,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-personalentwicklung-und-ki/default.html",
+        "built_at": "2026-12-02T17:08:27+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-personalentwicklung-und-ki/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-positive-psychologie",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-positive-psychologie",
+      "label": "Fernstudium Bachelor Psychologie - Positive Psychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-positive-psychologie",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Positive Psychologie"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-positive-psychologie",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 81.3,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-positive-psychologie/default.html",
+        "built_at": "2026-12-02T17:10:22+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-positive-psychologie/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit",
+      "label": "Fernstudium Bachelor Psychologie - Sportpsychologie und Psychische Gesundheit",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Sportpsychologie und Psychische Gesundheit"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 84.4,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit/default.html",
+        "built_at": "2026-12-02T17:12:49+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-sportpsychologie-und-psychische-gesundheit/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-stoerungslehre-und-psychopathologie",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-stoerungslehre-und-psychopathologie",
+      "label": "Fernstudium Bachelor Psychologie - Störungslehre und Psychopathologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-stoerungslehre-und-psychopathologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-stoerungslehre-und-psychopathologie",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Störungslehre und Psychopathologie"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-stoerungslehre-und-psychopathologie",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 81.0,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-stoerungslehre-und-psychopathologie/default.html",
+        "built_at": "2026-12-02T17:15:19+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-stoerungslehre-und-psychopathologie/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    },
+    {
+      "id": "psychologie__variant__fernstudium--psychologie-wirtschaftspsychologie",
+      "programme": "psychologie",
+      "page_type": "variant",
+      "scope": "fernstudium/psychologie-wirtschaftspsychologie",
+      "label": "Fernstudium Bachelor Psychologie - Wirtschaftspsychologie",
+      "origin": {
+        "kind": "iu.de",
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-wirtschaftspsychologie/"
+      },
+      "request": {
+        "shape": "layered",
+        "study_models": "auto",
+        "market": "DE",
+        "language": "de",
+        "audience_intent": "default",
+        "journey_stage": "exploring",
+        "entry_channel": "seo",
+        "deciding_questions": [
+          "admission",
+          "cost",
+          "time_model",
+          "recognition",
+          "career"
+        ],
+        "sections": {
+          "include": [],
+          "exclude": []
+        },
+        "length": "standard",
+        "personalisation": "off",
+        "images": "reuse",
+        "seo_target_queries": "auto",
+        "programme": "psychologie",
+        "page_type": "variant",
+        "scope": "fernstudium/psychologie-wirtschaftspsychologie",
+        "goal": "start_application",
+        "model": "Fernstudium",
+        "label": "Fernstudium Bachelor Psychologie - Wirtschaftspsychologie"
+      },
+      "switch": {
+        "build": "on",
+        "who": "pipeline",
+        "at": "2026-12-02T17:46:12Z",
+        "reason": "existed when the page switches came in (on by default)"
+      },
+      "tracking": {
+        "data-page-type": "variant",
+        "data-request-id": "psychologie__variant__fernstudium--psychologie-wirtschaftspsychologie",
+        "data-shape": "layered"
+      },
+      "in_discovery": true,
+      "added_by": "discovery",
+      "build": {
+        "status": "auto_released",
+        "score": 84.6,
+        "path": "data/pages/psychologie/variant/fernstudium--psychologie-wirtschaftspsychologie/default.html",
+        "built_at": "2026-12-02T17:17:41+00:00",
+        "rounds": 3,
+        "report_path": "data/pages/psychologie/variant/fernstudium--psychologie-wirtschaftspsychologie/report.json",
+        "stale": null,
+        "stale_reason": "not run: this page was built before source hashes were recorded",
+        "stale_sources": []
+      },
+      "parent": "psychologie__study_model__fernstudium"
+    }
+  ]
+}

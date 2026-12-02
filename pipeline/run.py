@@ -269,6 +269,13 @@ def cmd_build(args) -> int:
     from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     try:
+        if not getattr(args, "page", None) and not args.programme:
+            print("FAILED: give --programme (with or without --tree) or --page <id>")
+            return 2
+        if getattr(args, "page", None):         # ONE page of the registry, by its id
+            code, summary = command.rebuild_page(args.page, cached_runner(claude_code_runner))
+            print(summary)
+            return code
         if getattr(args, "tree", False):        # the whole page tree, one page per page
             rows = command.build_tree(args.programme, cached_runner(claude_code_runner))
             for r in rows:
@@ -285,6 +292,18 @@ def cmd_build(args) -> int:
         return 1
     print(summary)
     return code
+
+
+def cmd_recheck(a) -> int:
+    from pipeline.build import command
+    try:
+        out = command.recheck_page(a.page, lighthouse=not a.no_lighthouse)
+    except ValueError as e:
+        print(f"FAILED: {e}")
+        return 1
+    print(f"{a.page}: {len(out['checks'])} checks · failed {out['failed'] or 'none'} · "
+          f"not run {out['not_run'] or 'none'} · lighthouse {out['lighthouse']}")
+    return 1 if out["failed"] else 0
 
 
 def cmd_add(a) -> int:
@@ -378,10 +397,16 @@ def main(argv=None) -> int:
                    help="fetch every page again (default: reuse intact saved snapshots)")
     c.set_defaults(func=cmd_create)
     b = sub.add_parser("build", help="write, check and render one programme page")
-    b.add_argument("--programme", required=True)
+    b.add_argument("--programme")
     b.add_argument("--tree", action="store_true",
                    help="build the whole page tree (overview, study models, variants), linked")
+    b.add_argument("--page", help="rebuild ONE page by its registry id (request_id)")
     b.set_defaults(func=cmd_build)
+    rc = sub.add_parser("recheck", help="re-run every check on ONE built page without "
+                        "rewriting it (no model call); Lighthouse unless --no-lighthouse")
+    rc.add_argument("--page", required=True, help="the page's registry id (request_id)")
+    rc.add_argument("--no-lighthouse", action="store_true")
+    rc.set_defaults(func=cmd_recheck)
     cp = sub.add_parser("compare", help="Phase 5: score the old iu.de pages and the new pages "
                         "the same way (offline)")
     cp.set_defaults(func=cmd_compare)

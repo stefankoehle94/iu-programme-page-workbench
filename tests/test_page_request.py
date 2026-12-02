@@ -166,7 +166,9 @@ def test_every_enum_outside_values_fails(pt, key):
 def test_scope_rules(pt):
     assert any("scope" in e for e in R.validate(mk(pt, scope="x"), pt, PROGRAMMES))
     assert any("scope" in e for e in R.validate(mk(pt, "study_model", scope="a/b"), pt, PROGRAMMES))
-    assert any("scope" in e for e in R.validate(mk(pt, "variant", scope="a/b/c"), pt, PROGRAMMES))
+    assert any("scope" in e for e in R.validate(mk(pt, "variant", scope="a"), pt, PROGRAMMES))
+    # a sub-page below a variant is a variant too (page tree at any depth, Control STEP 2)
+    assert not any("scope" in e for e in R.validate(mk(pt, "variant", scope="a/b/c"), pt, PROGRAMMES))
     assert any("scope" in e for e in R.validate(mk(pt, "variant", scope=""), pt, PROGRAMMES))
 
 
