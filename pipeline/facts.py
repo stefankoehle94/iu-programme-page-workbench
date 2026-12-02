@@ -66,6 +66,8 @@ INSTITUTION = re.compile("|".join(rf"(?<![\w-]){re.escape(n)}(?![\w-])" for n in
 LEGAL_WORDS = {k: _phrase_pattern(v)                    # admission split (2026-12-02)
                for k, v in (_RULES.get("legal_rule_words_by_field") or {}).items()}
 _MODELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))["study_models"]
+MODEL_URL_SEGMENTS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get(
+    "model_url_segments") or {}
 MODEL_NAMES = list(_MODELS)
 _ALIASES = {re.sub(r"\s+", " ", a).strip().lower(): name
             for name, aliases in _MODELS.items() for a in [name, *aliases]}
@@ -345,6 +347,8 @@ def value_problems(field: dict, value: str, quote: str, model, source_id: str,
         out += external_claim_problems(field, value)
         out += institution_problems(field, quote, value)
     out += model_claim_problems(value, model, quote, page_model)
+    if not (field and field.get("key") in YES_NO_FIELDS):   # yes/no: own negation check
+        out += lead_in_problems(value, quote)
     if field and field.get("key") == "price":
         out += price_problems(field, value, quote, source_id, sources_dir)
         if not model:
@@ -362,6 +366,35 @@ def _model_pattern() -> re.Pattern:
 def _models_named(text: str) -> set[str]:
     return {_ALIASES[re.sub(r"\s+", " ", m.group(1)).lower()]
             for m in _model_pattern().finditer(text or "")}
+
+
+def _content_words(text: str) -> list[str]:
+    return [w for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", text or "")]
+
+
+def lead_in_problems(value: str, quote: str) -> list[str]:
+    """The quote must itself cover at least one content word of the value. Page text after
+    the quote may fill details for low-risk fields, but a bare lead-in ("Inhalte des Studiums
+    sind unter anderem") proves nothing (fact-auditor, 2026-12-02)."""
+    words = _content_words(value)
+    low = (quote or "").lower()
+    if words and not any(w.lower()[:5] in low for w in words):
+        return ["lead-in: the quote contains none of the value's words; quote the statement "
+                "itself, not only its lead-in"]
+    return []
+
+
+def _family(model: str | None) -> str | None:
+    return None if not model else ("Fernstudium" if model.startswith("Fernstudium") else "Duales")
+
+
+def model_page_model(meta: dict) -> str | None:
+    """The study model an IU-wide page is about, from the URL's first path segment
+    (config/fact_fields.yaml model_url_segments), e.g. /duales-studium/... = Duales Studium."""
+    if meta.get("role") != "iu_wide" or meta.get("model"):
+        return None
+    segs = [s for s in urlsplit(meta.get("url", "")).path.split("/") if s]
+    return MODEL_URL_SEGMENTS.get(segs[0]) if segs else None
 
 
 def model_claim_problems(value: str, model, quote: str, page_model) -> list[str]:
@@ -439,9 +472,15 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         kind = page_kind(meta)
         if model is None and field and field["scope"] == "model" and meta.get("model"):
             model = canonical_model(meta["model"]) or None   # study-model page: its model
+        page_family_model = model_page_model(meta)            # e.g. /duales-studium/... page
+        if page_family_model and model is None:
+            model = page_family_model
+        elif page_family_model and model and _family(model) != _family(page_family_model):
+            problems.append(f"model page: {url} is about {page_family_model}, "
+                            f"but the fact names {model}")
         if model != "":
             problems += value_problems(field, value, quote, model, sid, sources_dir,
-                                       meta.get("model"), today)
+                                       meta.get("model") or page_family_model, today)
         if field:
             problems += scope_problems(field, meta, programme)
             problems += authority_problems(field, url, sources_cfg)
@@ -498,8 +537,17 @@ MONTHS = ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august"
 _NEG = re.compile(r"\b(kein\w*|nicht|ohne|verzicht\w*|entf[äa]llt)\b", re.I)
 
 
+_UNIT_NUM_WORDS = {"ein": "1", "eine": "1", "einen": "1", "einem": "1", "eins": "1", "zwei": "2",
+              "drei": "3", "vier": "4", "fünf": "5", "sechs": "6", "sieben": "7", "acht": "8",
+              "neun": "9", "zehn": "10", "elf": "11", "zwölf": "12"}
+_NUM_WORD_UNIT = re.compile(r"\b(" + "|".join(_UNIT_NUM_WORDS) + r")\s+(?=(woche|monat|jahr|semester|tag)\w*)",
+                            re.I)
+
+
 def _markers(value: str, field: str = "") -> frozenset:
-    """What can contradict: numbers, month names, and for yes/no fields the polarity."""
+    """What can contradict: numbers (also "vier Wochen" = 4), month names, and for yes/no
+    fields the polarity."""
+    value = _NUM_WORD_UNIT.sub(lambda m: _UNIT_NUM_WORDS[m.group(1).lower()] + " ", value or "")
     low = (value or "").lower()
     months = {m for m in MONTHS if re.search(rf"\b{m}\b", low)}
     pol = set()
@@ -754,7 +802,7 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
         return [f"source {fact.get('source_id')!r} not found; the fact cannot be proven now"]
     out = authority_problems(field, meta["url"], sources_cfg)
     out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),
-                          fact.get("model"), fact["source_id"], sources_dir, meta.get("model"))
+                          fact.get("model"), fact["source_id"], sources_dir, meta.get("model") or model_page_model(meta))
     return out
 
 

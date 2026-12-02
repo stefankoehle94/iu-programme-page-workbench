@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 
-from pipeline.facts import _match_norm, visible_text
+from pipeline.facts import _match_norm, model_page_model, visible_text
 
 STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
         "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
@@ -103,7 +103,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     authority_bad += external_claim_problems(field, fact.get("value", "")) if field else []
     marketing_bad = marketing_problems(fact.get("value", ""), fact.get("quote", ""))
     claim_bad = model_claim_problems(fact.get("value", ""), model, fact.get("quote", ""),
-                                     meta.get("model"))
+                                     meta.get("model") or model_page_model(meta))
     promo_bad = price_problems(field, fact.get("value", ""), fact.get("quote", ""),
                                fact.get("source_id"), sources_dir) if field else []
     if field and field["key"] == "price" and not model:
@@ -200,7 +200,7 @@ def _trim_blocked(f: dict, sources_dir: Path) -> list[str]:
     field = next((x for x in load_fields() if x["key"] == f.get("field")), None)
     meta = _meta(f.get("source_id"), sources_dir)
     return value_problems(field, f.get("quote", ""), f.get("quote", ""), f.get("model"),
-                          f.get("source_id"), sources_dir, meta.get("model"))
+                          f.get("source_id"), sources_dir, meta.get("model") or model_page_model(meta))
 
 
 def _user_fact(f: dict) -> bool:
