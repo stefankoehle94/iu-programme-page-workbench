@@ -24,7 +24,7 @@ from pipeline.fetch import write_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors" / "price_promo_elsewhere"
-REAL = ROOT / "data" / "sources"
+REAL = ROOT / "tests/fixtures/real/data/sources"   # frozen copies
 NOW = "2026-12-02T10:00:00Z"
 CFG = {"tiers": {1: {"domains": ["www.iu.de"]}}, "blocked": {"domains": []},
        "independent_fields": {}}
@@ -194,8 +194,7 @@ def test_switch_off_check_lets_planted_case_pass(tmp_path, monkeypatch):
 
 def test_real_psychologie_fernstudium_price_is_rejected():
     sid = "src_iu-de_bachelor_psychologie_fernstudium"
-    if not (REAL / sid).exists() or not (REAL / (sid + "_180-ects-de")).exists():
-        pytest.skip("real Psychologie snapshots not present")
+    assert (REAL / sid).exists() and (REAL / (sid + "_180-ects-de")).exists()   # never skipped
     cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     raw = {"field": "price", "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
            "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",

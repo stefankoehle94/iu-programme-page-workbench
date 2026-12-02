@@ -584,30 +584,6 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
     return CheckResult("no_keyword_stuffing", "gate", not issues, None, issues)
 
 
-def check_links(page: dict, targets) -> CheckResult:
-    """Links between the pages of one tree: each points to another page of the same tree, with
-    an href. not_run when the page has no links (a one-page tree)."""
-    links = page.get("links") or []
-    if not links:
-        return not_run("links", "gate", "the page links to no other page")
-    if targets is None:
-        return not_run("links", "gate", "no list of the tree's pages to check the links against")
-    me = (page.get("meta") or {}).get("request_id")
-    known = set(targets)
-    issues = []
-    for l in links:
-        if l.get("target") == me:
-            issues.append(f"link '{l.get('label')}' points to this page itself")
-        elif l.get("target") not in known:
-            issues.append(f"link '{l.get('label')}' points to {l.get('target')}, which is not "
-                          "a page of this tree")
-        if not (l.get("href") or "").strip():
-            issues.append(f"link '{l.get('label')}' has no href")
-    return CheckResult("links", "gate", not issues, None, issues,
-                       input={"links": len(links), "pages": len(known)},
-                       checked=f"{len(links)} links against {len(known)} pages of the tree")
-
-
 def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
               sources_cfg: dict, judge: dict | None = None, rules: dict | None = None,
               glossary: dict | None = None, keyword_map: dict | None = None,
@@ -642,5 +618,4 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_price_label(page, facts_by_id,
                               price_label or (build_cfg or {}).get("price_label")),
             check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
-                                  min_fit),
-            check_links(page, (build_cfg or {}).get("page_link_targets"))]
+                                  min_fit)]

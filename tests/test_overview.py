@@ -30,24 +30,18 @@ def _tree(root, slug, pages):
 
 @pytest.fixture
 def root(tmp_path):
-    # programme a: overview + 2 study models (one held back) + 1 variant removed by the user
+    # programme a: overview + 2 study models (one held back)
     _page(tmp_path, "a", "", diag=[("keyword_minimum", "price_label"), ()])
     _page(tmp_path, "a", "study_model/fs", status="exception", score=84.9,
           diag=[("keyword_minimum",), ("price_label",), ("keyword_minimum",)])
     _page(tmp_path, "a", "study_model/ds", diag=[("price_label",), ()])
-    _page(tmp_path, "a", "variant/fs--x", diag=[("keyword_minimum",)])
     _tree(tmp_path, "a", [
         {"page_type": "overview", "scope": "", "label": "Bachelor A", "path": "data/pages/a/default.html"},
         {"page_type": "study_model", "scope": "fs", "label": "Fernstudium Bachelor A",
          "path": "data/pages/a/study_model/fs/default.html"},
         {"page_type": "study_model", "scope": "ds", "label": "Duales Studium Bachelor A",
-         "path": "data/pages/a/study_model/ds/default.html"},
-        {"page_type": "variant", "scope": "fs/x", "label": "X Bachelor A",
-         "path": "data/pages/a/variant/fs--x/default.html"}])
-    from pipeline.page_selection import seed, set_switch
-    seed("a", [{"layer": "study_model", "scope": "fs"}, {"layer": "study_model", "scope": "ds"},
-               {"layer": "variant", "scope": "fs/x"}], tmp_path)
-    set_switch("a", "variant", "fs/x", False, "", tmp_path, tmp_path / "data" / "decisions")
+         "path": "data/pages/a/study_model/ds/default.html"}])
+    # page switches were removed with the scope reduction (2026-12-02)
     # programme b: overview only, held back, two open exceptions
     _page(tmp_path, "b", "", status="exception", score=70.0, diag=[("keyword_minimum",)])
     dec = tmp_path / "data" / "decisions"
@@ -68,7 +62,7 @@ PROGS = [{"slug": "a", "name": "A", "degree": "B.A."}, {"slug": "b", "name": "B"
 
 def test_programme_counts_from_the_tree(root):
     s = programme_summary(PROGS[0], root)
-    assert (s["pages"], s["built"], s["released"], s["held"], s["removed"]) == (3, 3, 2, 1, 1)
+    assert (s["pages"], s["built"], s["released"], s["held"], s["removed"]) == (3, 3, 2, 1, 0)   # no page switches since 2026-12-02
 
 
 def test_programme_without_tree_counts_its_overview(root):
@@ -145,7 +139,6 @@ def test_plant_missing_spend_ledger_is_unknown_not_zero(root):
 def test_activity_newest_first_and_names_user_actions(root):
     items = activity(PROGS, root)
     assert items[0]["at"] >= items[-1]["at"]
-    assert any(i["who"] == "user" and "removed" in i["text"] for i in items)
 
 
 def test_plant_score_notes_on_every_page_are_not_patterns(root):
@@ -154,7 +147,7 @@ def test_plant_score_notes_on_every_page_are_not_patterns(root):
     rep = json.loads(d.read_text())
     rep["rounds"][0]["diagnosis"].append({"kind": "score", "name": "support", "cause": "partly"})
     d.write_text(json.dumps(rep))
-    for slug_rel in ("study_model/fs", "study_model/ds", "variant/fs--x"):
+    for slug_rel in ("study_model/fs", "study_model/ds"):
         p = root / "data" / "pages" / "a" / slug_rel / "report.json"
         r = json.loads(p.read_text())
         r["rounds"][0]["diagnosis"].append({"kind": "score", "name": "support", "cause": "partly"})
@@ -195,7 +188,7 @@ def test_no_pattern_says_so():
 
 def test_activity_html_marks_the_users_actions(root):
     html = activity_html(activity(PROGS, root))
-    assert "wb-feed" in html and "You removed" in html
+    assert "wb-feed" in html
 
 
 @pytest.mark.parametrize("subject,shown", [("field:state_recognition", "Staatliche Anerkennung"),

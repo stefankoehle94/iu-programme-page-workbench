@@ -1,5 +1,7 @@
 # Assumptions
 
+> Scope reduced 2026-12-02: the tracking, simulated-visitor and A/B assumptions were removed with that code (tag `before-reset-2026-12-02` has them).
+
 | Assumption | Why | How to test | What changes if wrong |
 |---|---|---|---|
 | A programme's study-model pages are direct child pages of its hub URL (`<hub>/<model>/`) | Seen on all 5 demo hubs (Phase 1) | Run fetch for a new programme (e.g. a Master) and compare models found with the hub's "Wie möchtest Du … studieren" section | Discovery misses models; add a second rule (e.g. read the model-choice section) |
@@ -8,11 +10,3 @@
 | The 14 IU-wide pages in `config/iu_wide_pages.yaml` cover admission, cost, time model and recognition for all programmes | Picked from hub links, grouped by deciding question | Phase 2: list fields still missing after extraction | Add pages to the config (no code change) |
 | `www.iu.de` (exact host) is the only tier-1 domain needed for Phase 1–2 | Stefan approved it on 2026-12-01 | Phase 2: count facts that need another domain | Stefan adds domains to `config/sources.yaml` |
 | A snapshot from 2026-12-01 is fresh enough for the case | Prices and promos change often | Phase 10: scheduled re-fetch compares hashes | Facts and pages get flagged `needs_update` |
-| Simulated visitor behaviour (Phase 7–8) reflects nothing real | No IU traffic data in the case | n/a: always labelled "simulated" | Swap in real tracking later |
-| Simulated visitors: 4 visitor types (none 40 %, ohne-abitur / berufsbegleitend / quereinstieg 20 % each), their scroll and CTA chances per page (`config/simulation.yaml`) | Needed to show the tracking loop works; no IU traffic data | n/a: made-up numbers, always labelled "simulated" | Replace with real tracking data; the numbers decide nothing real |
-| Sections sit evenly along the page, so scrolling to d % means every section in the first d % was reached (simulator only) | Simple, and real browsers send the real event | Compare simulated with real section_reached events once real visits exist | Weight sections by their real height |
-| Control page = today's iu.de hub snapshot; links whose text is in `control_cta_labels` (`config/tracking.yaml`) count as its CTAs | Today's page has no CTA markers; the labels are the ones seen on the hub snapshots | Count labels on the other hub snapshots | Add labels to the config (no code change) |
-| "Section reached" cannot be measured on the control page (no section markers) | Guessing sections from headings would be inventing | n/a | Reports compare scroll depth instead; marked as a gap |
-| A/B planning values: baseline CTA rate 3 %, smallest effect worth finding +3 points (`config/experiments.yaml`) | IU has not given a baseline; the minimum sample needs both numbers before a test starts | Replace with IU's real CTA rate per page | The minimum sample per arm changes; a frozen test keeps its old values, a new test id gets the new ones |
-| CTA clicks per view stand in for qualified sign-ups (Phase 8 primary metric, DRAFT) | Our tracker stores no personal data, so lead → enrolment is invisible | Compare with IU's CRM numbers once available | The A/B winner may differ; swap the metric in `config/experiments.yaml` |
-| Entry intent → section to move up: ohne-abitur → admission, berufsbegleitend → time model, quereinstieg → career, budget → cost (DRAFT) | The intent names the visitor's first question | Test 2+ within each intent's own traffic | Change the mapping in `config/experiments.yaml` (no code change) |

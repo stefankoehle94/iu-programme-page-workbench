@@ -170,12 +170,6 @@ framing_vocab: [infos, kosten, zeitmodell, prüfung, start, studium, beruf, stud
 framing_never: [kostenlos, gratis, günstig, ohne, nc, staatlich, anerkannt, akkreditiert,
                 garantiert, garantie, sicher, beste, schnell, schneller, jobgarantie, bafög]
 
-# Sibling pages (variants of one study model, or the study-model pages) whose sentence text is
-# more alike than this, while their sources or own facts differ, become exceptions
-# (pipeline/build/command.check_distinct; 8 near-identical variants, real tree run 2026-12-02).
-distinct_pages:
-  max_similarity: 0.9
-
 # Career roles (the user 2026-12-02: "Allow, clearly framed"): a sentence citing such a fact says
 # it is IU's description of the study focus, never a job-market fact or promise
 # (pipeline/build/gates.check_iu_framing). Not in required_checks; a failure still blocks.
@@ -184,7 +178,7 @@ iu_framing:
   require_any: [laut Studienschwerpunkt, nennt die IU, beschreibt die IU, Typische Tätigkeiten laut]
   forbid: [Du wirst, garantiert, sicher, Jobgarantie]
 
-# Lighthouse after a tree run (`build --tree`; agreed with IU · 7, Control STEP 7): a score,
+# Lighthouse after a released build (agreed with IU · 7, Control STEP 7): a score,
 # never a gate. A page failing only on audits the writer can fix (config/lighthouse.yaml
 # fixable_audits) gets this many reviser rounds from that page; a fix that un-releases a
 # page is thrown away. 0 = audit only.

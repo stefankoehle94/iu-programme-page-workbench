@@ -25,5 +25,5 @@ workbench:        ## the local Workbench (localhost only)
 refresh:          ## freshness loop: only programmes with auto_refresh on (config/refresh.yaml)
 	$(PY) -m pipeline.refresh
 
-lighthouse:       ## Lighthouse on every built page + today's iu.de snapshots (config/lighthouse.yaml)
-	$(PY) -m pipeline.lighthouse --before
+lighthouse:       ## Lighthouse on every built overview page (config/lighthouse.yaml)
+	$(PY) -m pipeline.lighthouse

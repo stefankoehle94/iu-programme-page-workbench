@@ -238,11 +238,11 @@ def assets_template(root: Path = ROOT) -> str:
     logo = next((e for e in site.get("images") or [] if e.get("slot") == "logo"), None)
     logo_src = data_uri(root / IMAGES / SITE / logo["file"]) if logo else ""
     lines.append("{% set logo = " + _jinja_str(logo_src) + " %}")
-    # The logo never appears without this banner (Stefan 2026-12-02). Same text the local server
-    # injects (config/tracking.yaml `banner`); the server replaces it, so it shows once.
+    # The logo never appears without this banner (Stefan 2026-12-02): config/images.yaml
+    # `case_banner` (moved from the removed tracking config, 2026-12-02).
     import yaml
-    cfg = yaml.safe_load((root / "config" / "tracking.yaml").read_text(encoding="utf-8")) or {}
-    lines.append("{% set case_banner = " + _jinja_str(cfg.get("banner") or "") + " %}")
+    cfg = yaml.safe_load((root / "config" / "images.yaml").read_text(encoding="utf-8")) or {}
+    lines.append("{% set case_banner = " + _jinja_str(cfg.get("case_banner") or "") + " %}")
     images = {}
     for path in sorted((root / IMAGES).glob("*/manifest.json")):
         m = json.loads(path.read_text(encoding="utf-8"))

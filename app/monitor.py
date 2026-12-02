@@ -5,7 +5,7 @@ each page of one programme and why, read from tree.json + each page's report.jso
   why_line(report)       -> the reason in plain words, from the round diagnoses (gates only)
   run_line(rows)         -> the last agent run in one line
   chips_html(summaries, current) -> one link per programme with its state
-Read only. Overrides (remove, add back) stay in main.py and go through page_selection.
+Read only.
 """
 from __future__ import annotations
 

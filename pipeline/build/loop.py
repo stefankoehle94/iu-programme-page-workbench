@@ -18,7 +18,7 @@ from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, 
                                   visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.guidelines import rules_for
-from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, layer_keyword_skips, model_fields, not_for_degree, page_gaps, usable_facts,
+from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
@@ -110,11 +110,9 @@ def fact_box(usable: list[dict], build_cfg: dict, labels: dict) -> list[dict]:
     """"Kurz und knapp": one entry per (field, study model) from usable facts, built by code.
     Order: config fields, then model name (no model first). A field without a fact is left out."""
     fields = (build_cfg.get("fact_box") or {}).get("fields") or []
-    # per (field, model) the fact closest to the page's own level wins: a variant page shows its
-    # own price, not its study model's; the overview prefers study-model values over variants
-    page_scope = "/".join(x for x in str((build_cfg.get("page_meta") or {}).get("scope") or "")
-                          .split("/") if x)
-    depth = len([x for x in page_scope.split("/") if x])
+    # per (field, model) the fact at the programme level wins over a deeper one (a page
+    # section of the source)
+    page_scope, depth = "", 0
 
     def _depth(f):
         return len([x for x in str(f.get("scope") or "").split("/") if x])
@@ -237,8 +235,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
         sections.append(entry)
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
     short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
-    model = (build_cfg.get("page_meta") or {}).get("model") or ""   # layer pages
-    label = (build_cfg.get("page_meta") or {}).get("label") or model   # variant pages
+    model = label = ""                # the overview names no single study model
     deg = (short[0] if short else degree[0]["value"]) if degree else None
     # optional short_name (config/programmes.yaml, the user 2026-12-02: "Short name in
     # heading"), e.g. when the primary keyword uses an abbreviation of the programme name
@@ -255,10 +252,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             "meta_description": out["meta_description"], "h1": h1,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
-            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
-            **({"meta": dict(build_cfg["page_meta"])} if build_cfg.get("page_meta") else {}),
-            **({"links": [dict(l) for l in build_cfg["page_links"]]}
-               if build_cfg.get("page_links") else {})}
+            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped}
 
 
 def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
@@ -559,8 +553,7 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         from pipeline.facts import load_fields, top_facts_for
         top = top_facts_for(top, degree or "", load_fields())
     all_top_gaps = sorted(set(top or []) - {f["field"] for f in usable})  # independent of sections
-    report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps,
-                                            (build_cfg.get("page_meta") or {}).get("model"))
+    report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps, None)
     top_gaps = [g for g in all_top_gaps
                 if g not in {a["field"] for a in report["accepted_gaps"]}]
     if not top:
@@ -598,11 +591,6 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
             if keyword_map is not None else None)
     # Headings shown on this page (config template with the programme name, or the plain
     # deciding question). The base question stays in heading_base for the headings gate.
-    if plan is not None:      # keywords this page type can't hold (layer pages); this reason
-        # is the more basic one, so it replaces an earlier skip of the same keyword
-        extra = layer_keyword_skips(keyword_map, build_cfg)
-        mine = {k["keyword"] for k in extra}
-        plan["skipped"] = [k for k in plan["skipped"] if k["keyword"] not in mine] + extra
     plan_skipped = [k["keyword"] for k in (plan or {}).get("skipped", [])]
     shown, report["headings"] = [], []
     for sec in build_cfg["sections"]:
@@ -622,14 +610,6 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
     writable = [f for f in usable if _price_rule(build_cfg, f)[0]]
     given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan)
-    page_meta = build_cfg.get("page_meta") or {}
-    if page_meta.get("page_type") not in (None, "overview"):
-        # a layer page leads with its own facts (scope == page scope); the rest is context
-        # from parent scopes (8 near-identical variants, real tree run 2026-12-02)
-        scope_of = {f["id"]: f.get("scope") or "" for f in usable}
-        for s in given["sections"]:
-            for f in s["facts"]:
-                f["own"] = scope_of.get(f["id"]) == (page_meta.get("scope") or "")
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}

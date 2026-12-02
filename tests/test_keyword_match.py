@@ -182,9 +182,9 @@ def test_match_plants_must_not_match(name, tmp_path):
 # ---------- gates: the real Soziale Arbeit overview page ----------
 
 def real():
-    html = (ROOT / "data/pages/soziale-arbeit/default.html").read_text(encoding="utf-8")
-    page = json.loads((ROOT / "data/pages/soziale-arbeit/page.json").read_text(encoding="utf-8"))
-    km = json.loads((ROOT / "data/keywords/soziale-arbeit.json").read_text(encoding="utf-8"))
+    html = (ROOT / "tests/fixtures/real/data/pages/soziale-arbeit/default.html").read_text(encoding="utf-8")
+    page = json.loads((ROOT / "tests/fixtures/real/data/pages/soziale-arbeit/page.json").read_text(encoding="utf-8"))
+    km = json.loads((ROOT / "tests/fixtures/real/data/keywords/soziale-arbeit.json").read_text(encoding="utf-8"))
     return page, html, km
 
 

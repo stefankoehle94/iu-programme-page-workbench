@@ -9,7 +9,6 @@ Contracts pinned (from the brief):
   decision.not_run still lists price_label; decision["excused_not_run"] ==
     [{"check": "price_label", "fields": ["price"], "because": "top-fact gap"}].
   Accepted by the user -> auto_released, reason mentions "accepted by the user" and "price".
-  compare.status_of(report of the open-price-gap page) == "exception: price".
 Planted errors: tests/planted_errors/build_price_gap/*.py; each defines scenario() -> kwargs for
   fpg.run and must stay an exception whose reason starts "not run:"
   (or, with EXPECT = "open_gap": reason "top facts are gaps", price still open).
@@ -20,7 +19,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-from pipeline.compare import status_of
 from tests.planted_errors.build import fixtures as fx
 from tests.planted_errors.build import fixtures_price_gap as fpg
 
@@ -49,11 +47,6 @@ def test_the_not_run_stays_honest_and_the_excuse_is_listed(tmp_path):
     dec = fpg.run(tmp_path, decisions=[])["report"]["decision"]
     assert "price_label" in dec["not_run"]
     assert dec["excused_not_run"] == EXCUSED
-
-
-def test_status_of_names_the_price_gap(tmp_path):
-    r = fpg.run(tmp_path, decisions=[])
-    assert status_of({**r["report"], "status": r["status"]}) == "exception: price"
 
 
 def test_user_accepted_price_gap_releases_the_page(tmp_path):
@@ -121,15 +114,6 @@ def test_decision_says_what_blocked_it(tmp_path):
     cfg = fpg.cfg_with(None)
     assert fpg.run(tmp_path / "b", decisions=[], cfg=cfg)["report"]["decision"]["blocked_by"] == "not_run"
     assert fpg.run(tmp_path / "c", decisions=accepted())["report"]["decision"].get("blocked_by") is None
-
-
-def test_status_of_uses_blocked_by_not_the_reason_text():
-    rep = {"status": "exception", "passed_round": 1,
-           "decision": {"status": "exception", "reason": "reworded text", "blocked_by": "top_fact_gap",
-                        "top_fact_gaps": ["price"], "not_run": ["price_label"]}}
-    assert status_of(rep) == "exception: price"
-    rep["decision"]["blocked_by"] = "not_run"
-    assert status_of(rep) == "exception: reworded text"
 
 
 def test_real_config_not_run_when_gap_maps_checks_to_lists_of_fields():
