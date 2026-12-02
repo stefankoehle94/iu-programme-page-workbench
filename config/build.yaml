@@ -40,6 +40,11 @@ required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported,
                   du, one_primary_cta, no_pressure, glossary, top_facts, keyword_fit,
                   no_keyword_stuffing]
 
+# Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
+# section (DRAFT, docs/seo_rules.md). FAQ questions don't count.
+keywords:
+  stuffing_max: 3
+
 # Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
 quality_weights:
   support: 0.4

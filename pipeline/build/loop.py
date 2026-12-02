@@ -17,7 +17,7 @@ from pipeline.build.gates import check_keyword_fit, not_run, run_gates, status, 
 from pipeline.build.inputs import (field_labels, keyword_plan, model_fields, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
-from pipeline.checks.text import CheckResult, check_glossary, check_readability, check_seo, load_glossary, load_rules
+from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
@@ -185,20 +185,25 @@ def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict],
     return page, dropped, judge
 
 
-def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict) -> dict:
+def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
+                   question_sections: list[dict] | None = None) -> dict:
     def cited(ids):
         return [{"id": i, "field": facts_by_id[i]["field"], "model": facts_by_id[i].get("model"),
                  "quote": facts_by_id[i]["quote"], "source_url": source_urls.get(facts_by_id[i].get("source_id"))}
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
+    question_of = {sid: q["question"] for sec in page["sections"] for q in sec.get("faq") or []
+                   for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
                "text": f"{e.get('label', e['field'])} ({e.get('model') or 'alle Studienmodelle'}): "
                        f"{e['value']}"}
               for vid, where, e in _copied_values(page)]
     return {"sections": [{"key": sec["key"], "heading": sec["heading"]} for sec in page["sections"]],
+            "question_sections": list(question_sections or []),
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
-                                  "type": s["type"], "cited_facts": cited(s["fact_ids"])}
+                                  "type": s["type"], "cited_facts": cited(s["fact_ids"]),
+                                  **({"question": question_of[s["id"]]} if s["id"] in question_of else {})}
                                  for sec in page["sections"] for s in sec["sentences"]] + copied}
 
 
@@ -353,6 +358,9 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     given = writer_input(programme, usable, build_cfg["sections"], keyword_plan=plan)
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
+    question_sections = [{"key": s["key"], "heading": s.get("heading")}
+                         for s in build_cfg["sections"] if s.get("question")]
+    read_target = (rules.get("readability") or {}).get("target_min")
     best, candidate, prev_page, prev_failures = None, None, None, None
 
     def finish(r: dict) -> dict:
@@ -395,11 +403,13 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
             if d not in report["faq_dropped"]:
                 report["faq_dropped"].append(d)
         verdict = _complete_judge(agents.judge(runner, models["judge"],
-                                               _judge_payload(page, facts_by_id, source_urls)), page)
+                                               _judge_payload(page, facts_by_id, source_urls,
+                                                              question_sections)), page)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
         html = render(page, facts_by_id, source_urls, source_info, build_cfg)
         gates = run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
-                          judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map)
+                          judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
+                          stuffing_max=(build_cfg.get("keywords") or {}).get("stuffing_max"))
         sc = score(verdict, page, html, rules, glossary, cfg, keyword_map=keyword_map,
                    skipped=skipped)
         kw = check_keyword_fit(page, html, keyword_map, skipped)
@@ -424,12 +434,19 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         if best is None or rank < best[0]:
             best = (rank, page, html, n, verdict)
         if not failed and sc["total"] >= settings["target_score"]:
-            if not kw_missing or n == settings["max_rounds"]:
+            if not kw_missing:
                 return finish(this)
-            # passes, but keywords are missing: keep it, give the reviser one more try
+            # passes, but keywords are missing: keep the best such round, try once more
             if candidate is None or (kw_missing, -sc["total"]) < candidate[0]:
                 candidate = ((kw_missing, -sc["total"]), this)
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
+        prev_failures["faq_dropped"] = faq_dropped
+        read_score = round(100 * sc["parts"]["readability"], 1)
+        if read_target is not None and read_score < read_target:
+            hard = sorted((p for p in paragraph_readability(html, rules) if p["score"] is not None),
+                          key=lambda p: p["score"])[:3]
+            prev_failures["readability"] = {"score": read_score, "target": read_target,
+                                            "hardest": hard}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
 
     if candidate is not None:

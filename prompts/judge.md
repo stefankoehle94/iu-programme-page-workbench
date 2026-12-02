@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 2 (2026-12-02: the quote is the only evidence). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 4 (2026-12-02: question sections come from question_sections). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -20,8 +20,14 @@ A claim the quote doesn't make is not supported, even if you believe it is true.
 If your own reason says the quote does not name or say something the sentence says, the verdict cannot be `supported`.
 Give every verdict a one-line reason in plain German or English that tells a writer what to fix.
 
+## FAQ answers
+A sentence with a `question` is an FAQ answer. Judge it as a fact sentence, and also: does it
+answer that question? A true sentence that answers a different question is `partly`, with the
+reason "doesn't answer the question". The question itself is not a claim; only its answer is.
+
 ## Per question section (`coverage`)
-For each section that answers a deciding question (admission, cost, time_model, recognition, career):
+For each section listed in `question_sections` (each answers a deciding question; the list comes
+from the page config, so it can grow):
 does it answer its heading's question for a prospective student? `yes`, `partly` or `no`, with a one-line reason.
 A section that is missing from the page is `no`.
 

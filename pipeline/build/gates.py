@@ -232,32 +232,39 @@ def check_keyword_fit(page: dict, html: str, keyword_map: dict | None,
                        checked=f"{len(wanted)} must_appear keywords at their targets")
 
 
-STUFFING_MAX = 3      # DRAFT threshold from docs/seo_rules.md
+STUFFING_MAX = 3      # default; config/build.yaml keywords.stuffing_max (DRAFT, docs/seo_rules.md)
 
 
-def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None) -> CheckResult:
-    """No keyword phrase more than STUFFING_MAX times in one section."""
+def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
+                              limit: int | None = None) -> CheckResult:
+    """No keyword phrase more than `limit` times in one section's text. FAQ questions don't
+    count: each question is a keyword by design."""
+    limit = limit or STUFFING_MAX
     if keyword_map is None:
         return not_run("no_keyword_stuffing", "gate", "no keyword map for this page")
     kws = [k["keyword"].strip() for k in keyword_map.get("keywords") or []
            if (k.get("keyword") or "").strip()]
     if not kws:
         return not_run("no_keyword_stuffing", "gate", "the keyword map has no keyword")
-    _, sections, _ = _targets(html)
+    soup = BeautifulSoup(html, "html.parser")
+    for h3 in soup.select('section[data-section="faq"] h3'):
+        h3.decompose()
+    _, sections, _ = _targets(str(soup))
     issues = []
     for key, text in sections.items():
         low = " ".join(text.lower().split())
         for kw in dict.fromkeys(kws):
             n = len(re.findall(r"(?<![\wäöüß])" + r"\s+".join(map(re.escape, kw.lower().split()))
                                + r"(?![\wäöüß])", low))
-            if n > STUFFING_MAX:
-                issues.append(f"keyword '{kw}' appears {n}× in section {key} (max {STUFFING_MAX})")
+            if n > limit:
+                issues.append(f"keyword '{kw}' appears {n}× in section {key} (max {limit})")
     return CheckResult("no_keyword_stuffing", "gate", not issues, None, issues)
 
 
 def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
               sources_cfg: dict, judge: dict | None = None, rules: dict | None = None,
-              glossary: dict | None = None, keyword_map: dict | None = None) -> list[CheckResult]:
+              glossary: dict | None = None, keyword_map: dict | None = None,
+              stuffing_max: int | None = None) -> list[CheckResult]:
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
     text = visible_text(html)
@@ -273,4 +280,4 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             needs_text("no_pressure", check_pressure(html, rules)),
             needs_text("glossary", check_glossary(html, glossary)) if glossary.get("forbidden")
             else not_run("glossary", "gate", "the glossary has no forbidden terms"),
-            check_no_keyword_stuffing(page, html, keyword_map)]
+            check_no_keyword_stuffing(page, html, keyword_map, stuffing_max)]
