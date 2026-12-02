@@ -446,6 +446,11 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "spend_approval": "Approve spend"}
 
 
+def _segments() -> dict:
+    """Study-model names for scope labels (config/fact_fields.yaml model_url_segments)."""
+    return load_yaml("config/fact_fields.yaml").get("model_url_segments") or {}
+
+
 def _facts_doc(slug: str) -> dict:
     path = FACTS / f"{slug}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -494,7 +499,8 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                 for fid in ids:
                     f = facts.get(fid, {})
                     c1, c2 = st.columns([3, 1])
-                    c1.caption(f"{f.get('value', fid)} — “{f.get('quote', '')}”")
+                    c1.caption(f"{review.value_with_scope(f, _segments()) if f else fid} — "
+                               f"“{f.get('quote', '')}”")
                     if c2.button("Keep this one", key=f"keep_{e['id']}_{fid}"):
                         _user_resolves(slug, e, note or "kept by the user",
                                        lambda: factsdb.keep_one(FACTS, SOURCES, fid, ids,
@@ -715,7 +721,8 @@ def decision_log_panel(prog: dict) -> None:
     rows = []
     for subj, d in now.items():
         f = facts.get(subj, {})
-        what = (f"{labels.get(f.get('field'), f.get('field'))} · {f.get('model') or 'all'}"
+        what = (f"{labels.get(f.get('field'), f.get('field'))} · "
+                f"{review.scope_label(f, _segments()) or f.get('model') or 'all'}"
                 if f else labels.get(subj, subj))
         rows.append({"fact": what, "decision": d["action"], "value": f.get("value", ""),
                      "reason": d["reason"], "by": d["who"], "id": subj})
@@ -760,7 +767,8 @@ def rejected_panel(doc: dict) -> None:
     summary = review.rejected_summary(doc)
     for g in summary:
         st.write(f"{g['count']} × {g['why']}")
-    rows = [{"why": g["why"], "field": e.get("field"), "value": e.get("value"),
+    rows = [{"why": g["why"], "field": e.get("field"),
+             "value": review.value_with_scope(e, _segments()),
              "detail": e.get("problem")} for g in summary for e in g["examples"]]
     st.dataframe(pd.DataFrame(rows), height=220, **WIDE)
 

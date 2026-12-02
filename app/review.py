@@ -23,6 +23,29 @@ REASON_TEXT = {
 ORDER = {"conflict": 0, "needs_source": 1, "high_risk": 1, "same_meaning": 2, "not_tier1": 3,
          "audit": 4, "not_refound": 5, "unknown": 6}
 OPEN = {"needs_review", "conflict", "needs_source"}
+UPPER = {"ects", "ba", "ma", "mba"}
+
+
+def scope_label(f: dict, segments: dict | None = None) -> str:
+    """Which study model or variant a fact belongs to, for people: 'duales-studium/dms' ->
+    'Duales Studium / dms' (study-model names from fact_fields.yaml model_url_segments).
+    '' for a programme-wide fact. Unknown parts are shown as they are."""
+    scope = str(f.get("scope") or "").strip("/")
+    if not scope:
+        return ""
+    head, *rest = scope.split("/")
+    parts = [(segments or {}).get(head, head)]
+    parts += [" ".join(w.upper() if w in UPPER else w for w in r.split("-")) for r in rest]
+    return " / ".join(parts)
+
+
+def value_with_scope(f: dict, segments: dict | None = None) -> str:
+    """'7 Semester (Duales Studium)'; a programme-wide value stays as it is."""
+    label = scope_label(f, segments)
+    value = str(f.get("value", ""))
+    return f"{value} ({label})" if label else value
+
+
 def _is_open(f: dict) -> bool:
     return f.get("status") in OPEN and not f.get("decided_by")
 
@@ -38,10 +61,11 @@ def _priority(facts: list[dict]) -> int:
     return min(ORDER.get(c, 9) for c in codes)
 
 
-def review_queue(doc: dict) -> list[dict]:
+def review_queue(doc: dict, segments: dict | None = None) -> list[dict]:
     """Open facts as cards: conflicts and same-meaning groups together, then single facts.
     Each card: kind, field, model, facts, why (plain words). Sorted most important first."""
-    open_facts = {f["id"]: f for f in doc.get("facts", []) if _is_open(f)}
+    open_facts = {f["id"]: {**f, "scope_label": scope_label(f, segments)}
+                  for f in doc.get("facts", []) if _is_open(f)}
     used: set[str] = set()
     items = []
     for kind, groups in (("conflict", doc.get("conflicts", [])),
