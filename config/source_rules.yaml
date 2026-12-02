@@ -10,7 +10,7 @@
 # kind: disabled = no reproducible source yet; the gap says why.
 rules:
   - id: berufenet_study_subject
-    fields: [career_fields]         # next_degree: host not listed for it (sources.yaml)
+    fields: [career_fields]         # next_degree stays a gap: the user, 2026-12-02 ("Keep it a gap")
     kind: search
     # BERUFENET public search, filtered to "Studienfach grundständig" (berufsgruppen=301)
     search_url: "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter={name}&berufsgruppen=301&page=0"

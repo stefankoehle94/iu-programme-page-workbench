@@ -24,7 +24,7 @@ Clean-state run (fresh copy, empty data): exit 0, 5 minutes. All 15 rule lookups
 - Control (Stefan's decisions): brief file shape; price "regular, labelled" with evidence; study models fact by rule.
 
 ## Open issues
-- next_degree is a gap for every programme: BERUFENET lists follow-on study subjects but is approved only for career_fields. Stefan to decide.
+- next_degree stays a gap for every programme (the user, 2026-12-02: "Keep it a gap"); BERUFENET proves career_fields only.
 - Price is a gap for BWL and Wirtschaftspsychologie (only IU-wide pages name a price; they may not back a programme price).
 - Psychologie price is a "from" price ("Ab 249 Euro im Monat"); labelled regular because it is the only amount and no promo word is near it.
 - Queued: valid_until for time-limited facts (IU · 7), programme brief as an IU source.
