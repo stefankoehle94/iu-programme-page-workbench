@@ -1,0 +1,56 @@
+{
+  "lighthouseVersion": "13.0.1",
+  "configSettings": {
+    "formFactor": "mobile"
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "performance",
+      "score": 1.0
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "accessibility",
+      "score": 1.0
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "best-practices",
+      "score": 1.0
+    },
+    "seo": {
+      "id": "seo",
+      "title": "seo",
+      "score": 1.0
+    }
+  },
+  "audits": {
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 1200
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0.01
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 50
+    }
+  },
+  "runtimeError": {
+    "code": "NO_FCP",
+    "message": "The page did not paint any content."
+  },
+  "_planted": "Plants: Lighthouse runtimeError."
+}

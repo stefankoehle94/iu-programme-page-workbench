@@ -26,3 +26,4 @@ data/tracking/
 data/keywords/volume_spend.jsonl
 data/keywords/volume_cache/
 data/refresh/
+node_modules/

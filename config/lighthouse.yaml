@@ -1,0 +1,76 @@
+# Lighthouse on every built page, locally (user request 2026-12-02). Run: make lighthouse.
+# Lighthouse is pinned in package.json (npm ci). It uses Playwright's Chromium.
+
+form_factors: [mobile, desktop]
+categories: [performance, accessibility, best-practices, seo]
+
+# A page passes when every category score and metric meets these, for every form factor.
+# Scores are 0–1 (Lighthouse shows them x100). Starting values; tune here, not in code.
+thresholds:
+  performance: 0.9
+  accessibility: 0.95
+  best-practices: 0.9
+  seo: 0.95
+  lcp_ms: 2500      # Largest Contentful Paint
+  cls: 0.1          # Cumulative Layout Shift
+  tbt_ms: 200       # Total Blocking Time
+
+# "gate" blocks a release, "score" only reports. Wiring agreed with the Page builder.
+check_kind: score
+
+# Chrome: $CHROME_PATH if set, else the first match of these globs (Playwright's Chromium).
+chrome_globs:
+  - "~/Library/Caches/ms-playwright/chromium-*/chrome-mac*/*.app/Contents/MacOS/*"
+  - "~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome"
+timeout_seconds: 120
+
+# Audits the reviser (page writer) can fix in the page itself: fixable: true, and these
+# plain-words lines go to the self-fix loop (Page builder 2026-12-02).
+fixable_audits:
+  image-alt: "Every picture needs a short alt text."
+  meta-description: "The page needs a meta description."
+  document-title: "The page needs a <title>."
+  link-text: "Some links say only \"hier\" or \"mehr\"; say where they lead."
+  link-name: "Some links have no readable text."
+  heading-order: "Headings skip a level (e.g. h2 straight to h4)."
+
+# Audits with a known cause outside the writer: fixable: false, shown with who can fix it.
+# Any other failing audit is listed with Lighthouse's own title, fixable: false.
+audit_words:
+  html-has-lang: "The <html> tag needs lang=\"de\" (page template)."
+  viewport: "The page needs a mobile viewport meta tag (page template)."
+  button-name: "Some buttons have no readable text (page template)."
+  label: "A form field has no label (page template)."
+  hreflang: "The hreflang tags are not valid (page template)."
+  canonical: "The canonical link is not valid (page template)."
+  is-crawlable: "The page blocks search engines (noindex) (page template)."
+  color-contrast: "Some text has too little contrast to its background (design system)."
+  target-size: "Some tap targets are too small or too close together (design system)."
+  font-size: "Some text is too small to read on a phone (design system)."
+  unminified-css: "The page's CSS can be minified (design system)."
+  unused-css-rules: "The page loads CSS it does not use (design system)."
+  render-blocking-resources: "Something blocks the first paint; inline or defer it (design system)."
+  unsized-images: "Pictures need a width and height so the page does not jump (image pipeline)."
+  uses-optimized-images: "Pictures can be compressed more (image pipeline)."
+  modern-image-formats: "Pictures can use a smaller format, WebP/AVIF (image pipeline)."
+  uses-responsive-images: "Pictures are larger than they are shown (image pipeline)."
+  total-byte-weight: "The page is heavy; inline pictures (data: URIs) add most of it (image pipeline)."
+  total-blocking-time: "The browser is busy parsing a large page (page size: design system + image pipeline)."
+  mainthread-work-breakdown: "The browser does a lot of work to show the page (page size)."
+  errors-in-console: "The browser logged errors (e.g. a missing file) (page template)."
+
+# How to read the numbers (user 2026-12-02: make it clear). Written into every result file
+# so the Workbench and the compare table can show it next to the numbers.
+measurement:
+  kind: "lab estimate, local"
+  fair: "SEO, accessibility, best practices, page weight (KB) and number of requests depend only on the page itself; they compare fairly."
+  skewed: "Performance score, LCP and TBT are lab estimates on this computer: our page is served locally with everything in one file, and the iu.de copy has its scripts (tracking, chat, consent) removed. Both look faster than they would live."
+  real: "In a real setup the page is hosted and these become actual readings: Lighthouse on the live URL plus field data from real visitors (Core Web Vitals, e.g. Chrome UX Report or own real-user monitoring)."
+
+# Where the "Before" results for today's iu.de pages go (saved snapshot, scripts removed).
+baseline_dir: data/baseline/lighthouse
+before_label: "snapshot, scripts removed"
+
+# Overall time budget for one run (all pages); later pages get "not audited" instead of
+# waiting. 15 pages x 2 form factors usually take ~10 minutes.
+max_total_minutes: 45

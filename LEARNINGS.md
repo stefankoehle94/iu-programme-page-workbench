@@ -26,6 +26,7 @@
 - Exception cards: one card per cause (fold "not released" into the gap that causes it) and plain-words context (what was checked, what happens if nobody acts) turned a log line into a decision the user can make.
 - Auto-promote: code review found that a missing `simulated` flag counted as real visitors. A guard that lets something go live must accept only an explicit "yes, real", never a missing value.
 - Phase 5: one comparison module scores the old iu.de snapshot and the new page with the same code; a measure the old page can't support shows "not measurable", never 0.
+- Lighthouse: the audit of today's iu.de copies found a real SEO problem (noindex on every study-model page) on the first run. Run new checks on the real "before" pages early.
 
 - Variant content: reading IU's own page markup by rule (section ids, accordion items) beat the LLM extractor for lists. It ran unchanged on 5 programmes and gave every specialisation its own modules and roles.
 
@@ -63,6 +64,7 @@
 - A field list that is "the same for every programme" hid a Bachelor assumption (Abitur) that stopped every Master page; say per field which degrees it applies to, in config, with a safe fallback for unknown degrees.
 - A "missing" fact can be a page the crawl never reached: BWL and Wirtschaftspsychologie prices sat one layer deeper. Before calling a fact missing, check which page layers were fetched.
 - A new source kind must not reuse the key other readers rely on (`programme`): SEA baselines would have fed refresh and keywords. Give it its own key (`baseline_for`).
+- Lighthouse: a saved result had no link to the page it was made on, so an outdated good score would still pass. Every stored check result needs a fingerprint of its input.
 
 - A price check that reads only one page passed a promo amount ("Ab 249 Euro" on the model page while every variant strikes 259 €). Facts that repeat across layers need a cross-page check.
 - The decision step's trim compared value vs quote only and turned role titles into their descriptions. A new evidence key (heading) must reach every step that reads the quote.

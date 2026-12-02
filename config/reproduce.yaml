@@ -23,3 +23,6 @@ ignore_keys: [at, built_at, page_built_at, decided_at, run_at, started]
 ignore_keys_in:
   data/decisions/*.jsonl: [id, overrules]
   data/keywords/*.json: [decision_id]
+  # Lighthouse scores and timings vary from run to run (machine load): the numbers are
+  # ignored, but which form factors ran and whether one errored are still compared.
+  data/pages/*/lighthouse.json: [audited_at, scores, metrics, failing, weight_kb, requests, lighthouse_version]
