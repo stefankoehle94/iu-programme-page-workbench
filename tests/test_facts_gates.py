@@ -98,7 +98,7 @@ def good_raw(**kw):
 
 def test_load_fields_real_file():
     fields = load_fields()
-    assert len(fields) == 24        # 16 (2026-12-01) + 6 content + public_funding + admission_legal_basis (2026-12-02)
+    assert len(fields) == 25        # 16 (2026-12-01) + 6 content + public_funding + admission_legal_basis + admission_first_degree (2026-12-02)
     keys = {f["key"] for f in fields}
     assert {"price", "admission_ohne_abitur", "ects"} <= keys
     assert {"contents", "specialisations", "modules_per_semester", "practice",

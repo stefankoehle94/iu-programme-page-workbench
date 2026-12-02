@@ -52,6 +52,7 @@
 - Logging an exception again with new evidence left the old copy open (6 open copies of one exception); a newer copy must close the older one.
 - Official pages list things as lines, not sentences (BERUFENET "<Name> (weiterführend)"); an LLM told to quote whole sentences then picks a generic sentence. Read such lists by a rule in config, one fact per line.
 - A source that can disappear (a brief someone deletes or breaks) must take its snapshot with it; otherwise facts a person already approved live on, backed by a file nobody stands behind any more.
+- A field list that is "the same for every programme" hid a Bachelor assumption (Abitur) that stopped every Master page; say per field which degrees it applies to, in config, with a safe fallback for unknown degrees.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).
