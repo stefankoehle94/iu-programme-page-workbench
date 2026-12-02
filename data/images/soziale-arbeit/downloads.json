@@ -1,0 +1,27 @@
+{
+  "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Soziale%20Arbeit/2010-soziale-arbeit-karriere-1_mkulxi.jpg": {
+    "file": "b74d10a31e46.jpg",
+    "sha256": "71e5b65ea1fc6aaa98fa9553d5a480993455cdbb552ea748ddfc0a308e649a02",
+    "fetched_at": "2026-12-02T11:10:23Z"
+  },
+  "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Soziale%20Arbeit/2011-soziale-arbeit-karriere-4_m1jily.jpg": {
+    "file": "b98cc3a69a68.jpg",
+    "sha256": "91451f4b0a7964f3b1ae85a8b943d894ff71e7ac198397f3fea41b83069992c0",
+    "fetched_at": "2026-12-02T11:08:56Z"
+  },
+  "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/21-duales-studium/podcast/DS_SA_Karriere-4.jpg": {
+    "file": "e570e680fdef.jpg",
+    "sha256": "ecd99b13b9dad56bf1c10d6dea78c9d4c8ed18fa3929ccd181661e77d0550d5f",
+    "fetched_at": "2026-12-02T11:08:55Z"
+  },
+  "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/duales-studium-soziale-arbeit_ip6syp.jpg": {
+    "file": "667aa2cb3cd2.jpg",
+    "sha256": "2d06bac60e613fd3bee04599fb4f47aed9de6ed2d3a63518fbb2d258a1d50e0e",
+    "fetched_at": "2026-12-02T11:08:54Z"
+  },
+  "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Soziale-Arbeit_tuxal3.webp": {
+    "file": "8f9c66290f99.jpg",
+    "sha256": "79b65cc84e42e1562bc2438d422c96564fb4ae8f5270c1cdf2a1641ae66ceab5",
+    "fetched_at": "2026-12-02T11:08:53Z"
+  }
+}

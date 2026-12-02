@@ -1,0 +1,17 @@
+{
+  "https://www.iu.de/build/assets/sourcesanspro-bold-webfont-D7-0d-05.woff2": {
+    "file": "9d3ff9630c3b.woff2",
+    "sha256": "c9566e71ac3b9a3b8a4e5ebe7d35432696e3b1cdf13601a421ab52fd683e8e06",
+    "fetched_at": "2026-12-02T11:09:24Z"
+  },
+  "https://www.iu.de/build/assets/sourcesanspro-regular-webfont-DJzoQIb1.woff2": {
+    "file": "cf5015189a78.woff2",
+    "sha256": "6cfcb32974a1520975add082f088fa227bc66d264bed0a930944cb0df57a6343",
+    "fetched_at": "2026-12-02T11:09:23Z"
+  },
+  "https://www.iu.de/iu-logo.svg": {
+    "file": "79a76b3a009e.svg",
+    "sha256": "5768430c08b0fea722b93af3657a570700af5e6f2c7afb9ada035b06e9044b9b",
+    "fetched_at": "2026-12-02T11:08:51Z"
+  }
+}

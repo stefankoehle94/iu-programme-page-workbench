@@ -352,3 +352,12 @@ Task from Control (Stefan's words: "scrape the page, understand the design langu
 5. FAQ answers are open (IU: closed).
 6. 3–4 pictures per programme (IU hubs use more).
 7. Readability score barely moves (42.2 → 41.8): section labels and "KI-generiert" add a few short words. It was below target (60) before this change.
+
+### 4.6 Picture selection is a pipeline step (2026-12-02)
+Stefan's rule: "write a system that's reproducible". The hand-picked lists and hand-written alt texts of §4.4 are replaced.
+- **Command:** `python -m pipeline.images.select --all` (any programme in `config/programmes.yaml`). Rules: `config/images.yaml`. Code: `pipeline/images/select.py`, with no programme names in it.
+- **Candidates:** every `<img>` in the programme's own snapshots, hub first.
+- **Exclusions** (each logged with rule + reason in `data/images/<programme>/selection_log.json`): SVG, seal/award/logo, portrait (1:1), IU's AI badge, cross-sell/partner/award/lecturer/testimonial sections, another programme named in IU's alt (matched against IU's own programme menu), another degree level's folder (e.g. MBA), no usable IU alt text, a licensed profession no usable fact grants (Psychotherapeut:in, Psycholog:in, Ärztin/Arzt, Pflegefachkraft), a claim in the alt text.
+- **Alt texts:** IU's own alt, cleaned by rule (IU page prefixes and the "AI-generated" suffix removed; the suffix sets the AI label). No model by default (`alt_model: false`). Without an IU alt the picture drops out.
+- **Output:** `manifest.json` (generated, rules version + snapshot hashes inside), `selection_log.json`, `downloads.json` (file, sha256, fetch time; a file is fetched only when missing or changed). A second run gives byte-identical manifests (tested).
+- **Result:** every programme has a hero; 2–4 pictures each. Diff old vs new: side-session notes `design/image_selection_diff.md`.

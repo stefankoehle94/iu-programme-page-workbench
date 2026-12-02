@@ -1,42 +1,53 @@
 {
   "programme": "psychologie",
-  "note": "IU's own pictures, reused with Stefan's OK (2026-12-02). Chosen by IU · Design system: this programme's own people photos only; no seals, logos, portraits, other programmes' heroes, or pictures implying a job the degree may not lead to (e.g. therapy for Psychologie). Alt text describes the picture only.",
+  "generated_by": "pipeline.images.select",
   "images": [
     {
       "slot": "hero",
-      "file": "hero.jpg",
       "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Psychologie_psci4t.webp",
       "source_id": "src_iu-de_bachelor_psychologie",
+      "section_id": null,
       "alt": "Student unterhält sich mit Kommilitonen",
+      "alt_source": "iu",
       "ai_generated": true,
-      "ai_basis": "IU's alt text on the source page says 'AI-generated'",
+      "ai_basis": "IU's alt text says 'AI-generated'",
       "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "1ab9a7b42435.jpg",
       "sha256": "1301b1d33cb922c1aeb8d0f6d787bc66f1c118ef5268580a770cc20b36126f7f",
-      "fetched_at": "2026-12-02T02:18:29Z"
+      "fetched_at": "2026-12-02T11:08:58Z"
     },
     {
       "slot": "content",
-      "file": "content.jpg",
-      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-3_zb3wvg.jpg",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-2_udqnyh.jpg",
       "source_id": "src_iu-de_bachelor_psychologie",
-      "alt": "Gruppe von Leuten bei einer Diskussion",
+      "section_id": "v-3",
+      "alt": "Mann und Frau diskutieren auf Sitz-Säcken",
+      "alt_source": "iu",
       "ai_generated": false,
-      "ai_basis": "IU gives no AI label for this picture; not labelled",
+      "ai_basis": "IU gives no AI label",
       "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
-      "sha256": "9b28d655a459a5c8c320f03a18773f892a9a1bd3361245c11c9359ea5ec42b6a",
-      "fetched_at": "2026-12-02T02:18:31Z"
+      "file": "877ea07c480c.jpg",
+      "sha256": "f9822759f1e8e8bb790386101819a0a3b257e48c7e63a75d00e6669914a775ec",
+      "fetched_at": "2026-12-02T11:08:59Z"
     },
     {
       "slot": "career",
-      "file": "career.jpg",
-      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-2_udqnyh.jpg",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-3_zb3wvg.jpg",
       "source_id": "src_iu-de_bachelor_psychologie",
-      "alt": "Mann und Frau sprechen miteinander auf Sitzsäcken",
+      "section_id": "v-3",
+      "alt": "Gruppe von Leuten bei einer Diskussion",
+      "alt_source": "iu",
       "ai_generated": false,
-      "ai_basis": "IU gives no AI label for this picture; not labelled",
+      "ai_basis": "IU gives no AI label",
       "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
-      "sha256": "f9822759f1e8e8bb790386101819a0a3b257e48c7e63a75d00e6669914a775ec",
-      "fetched_at": "2026-12-02T02:18:32Z"
+      "file": "0cc249c8e3f9.jpg",
+      "sha256": "9b28d655a459a5c8c320f03a18773f892a9a1bd3361245c11c9359ea5ec42b6a",
+      "fetched_at": "2026-12-02T11:09:00Z"
     }
-  ]
+  ],
+  "rules_version": "sha256:892d356fc9071e7f",
+  "snapshots": {
+    "src_iu-de_bachelor_psychologie": "sha256:c01a0568d068183f444b1853b0bf4361321904b36d088ace3a7611ac519faf6a",
+    "src_iu-de_bachelor_psychologie_fernstudium": "sha256:11633f16d23952ba4a548355db3ccfe34319b782c69c6f6ae932d59503d5aed4"
+  }
 }
