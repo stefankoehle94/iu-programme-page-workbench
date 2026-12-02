@@ -1,19 +1,19 @@
 {
   "programme": "betriebswirtschaftslehre",
-  "decided_at": "2026-12-02T12:03:55Z",
+  "decided_at": "2026-12-02T12:13:30Z",
   "keywords": [
     {
       "keyword": "betriebswirtschaftslehre studieren",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 170,
+      "volume_source": "dataforseo",
       "target": "title",
       "section": "head",
       "priority": "primary",
       "source": "template:{name} studieren",
       "must_appear": true,
-      "decision_id": "d_be8de98b2649",
+      "decision_id": "d_42735cf07017",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
@@ -24,14 +24,14 @@
       "keyword": "betriebswirtschaftslehre studium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 170,
+      "volume_source": "dataforseo",
       "target": "h1",
       "section": "head",
       "priority": "primary_variant",
       "source": "template:{name} studium",
       "must_appear": true,
-      "decision_id": "d_47c135ff9036",
+      "decision_id": "d_2eea586d0729",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
@@ -43,13 +43,13 @@
       "topic": "admission",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "secondary",
       "source": "template:{name} studieren ohne abitur",
       "must_appear": true,
-      "decision_id": "d_9750bf8c6bea",
+      "decision_id": "d_e31d84095c5c",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_admission_ohne_abitur_all_5bc42e",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -65,16 +65,33 @@
       "topic": "time_model",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "time_model",
       "priority": "secondary",
       "source": "template:{name} studium start",
       "must_appear": true,
-      "decision_id": "d_2188a3d45d2b",
+      "decision_id": "d_15f9df5ae384",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_28fbd5",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
+      ]
+    },
+    {
+      "keyword": "betriebswirtschaftslehre duales studium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": 70,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "hero",
+      "priority": "secondary",
+      "source": "template:{name} duales studium",
+      "must_appear": true,
+      "decision_id": "d_1397223e25b0",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19"
       ]
     },
     {
@@ -82,34 +99,17 @@
       "topic": "cost",
       "search_intent": "commercial",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "cost",
       "priority": "secondary",
       "source": "template:{name} studium finanzieren",
       "must_appear": true,
-      "decision_id": "d_3e57bf08366b",
+      "decision_id": "d_632b81bc5960",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_ef3ee7",
         "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_9ccf48",
         "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb"
-      ]
-    },
-    {
-      "keyword": "betriebswirtschaftslehre duales studium",
-      "topic": "basics",
-      "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
-      "target": "section",
-      "section": "hero",
-      "priority": "secondary",
-      "source": "template:{name} duales studium",
-      "must_appear": true,
-      "decision_id": "d_db686c3327d0",
-      "fact_ids": [
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_1b97b9",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19"
       ]
     },
     {
@@ -133,13 +133,13 @@
       "topic": "admission",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "faq",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:Kann ich {Name} ohne Abitur studieren?",
       "must_appear": true,
-      "decision_id": "d_5f68d1e78def",
+      "decision_id": "d_f241a276df18",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_admission_ohne_abitur_all_5bc42e",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -155,13 +155,13 @@
       "topic": "cost",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "cta",
       "section": "next_step",
       "priority": "long_tail",
       "source": "template:{name} fernstudium kostenlos testen",
       "must_appear": false,
-      "decision_id": "d_d7fc8dfe2920",
+      "decision_id": "d_93186fdb3bf9",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_trial_month_Fernstudium_1fa9de"
       ]
@@ -171,13 +171,13 @@
       "topic": "admission",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:{name} studium ohne nc",
       "must_appear": false,
-      "decision_id": "d_b86e36d6712b",
+      "decision_id": "d_5d0d94534da5",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
       ]
@@ -186,14 +186,14 @@
       "keyword": "betriebswirtschaftslehre bachelor",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 720,
+      "volume_source": "dataforseo",
       "target": "meta",
       "section": "head",
       "priority": "long_tail",
       "source": "template:{name} bachelor",
       "must_appear": false,
-      "decision_id": "d_ab5f6b4286e2",
+      "decision_id": "d_c8a854087114",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_degree_all_f4282f",
@@ -204,14 +204,14 @@
       "keyword": "betriebswirtschaftslehre fernstudium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 50,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "long_tail",
       "source": "template:{name} fernstudium",
       "must_appear": false,
-      "decision_id": "d_c3a912151f3f",
+      "decision_id": "d_9ff996d7367a",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a"
       ]
@@ -221,69 +221,67 @@
       "topic": "basics",
       "search_intent": "commercial",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "long_tail",
       "source": "template:{name} online studieren",
       "must_appear": false,
-      "decision_id": "d_b2621a4518a2",
+      "decision_id": "d_203cb81d5af1",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a"
-      ]
-    },
-    {
-      "keyword": "Wie laufen die Prüfungen im Studium Betriebswirtschaftslehre ab?",
-      "topic": "time_model",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "time_model",
-      "priority": "long_tail",
-      "source": "template:Wie laufen die Prüfungen im Studium {Name} ab?",
-      "must_appear": true,
-      "decision_id": "d_370f109bcbc6",
-      "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_exam_format_Duales-Studium_a2dc24",
-        "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_63a993",
-        "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f"
-      ]
-    },
-    {
-      "keyword": "betriebswirtschaftslehre prüfungen online",
-      "topic": "time_model",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "section",
-      "section": "time_model",
-      "priority": "long_tail",
-      "source": "template:{name} prüfungen online",
-      "must_appear": false,
-      "decision_id": "d_c9f49105ae59",
-      "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_exam_format_Duales-Studium_a2dc24",
-        "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_63a993",
-        "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f"
       ]
     },
     {
       "keyword": "iu betriebswirtschaftslehre",
       "topic": "navigational",
       "search_intent": "navigational",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 320,
+      "volume_source": "dataforseo",
       "target": "meta",
       "section": "head",
       "priority": "long_tail",
       "source": "template:iu {name}",
       "must_appear": false,
-      "decision_id": "d_ce0693d93765",
+      "decision_id": "d_3e7ef14b230a",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_degree_all_f4282f",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_degree_all_f4282f"
+      ]
+    },
+    {
+      "keyword": "betriebswirtschaftslehre studium dauer",
+      "topic": "time_model",
+      "search_intent": "informational",
+      "volume": 10,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "time_model",
+      "priority": "long_tail",
+      "source": "template:{name} studium dauer",
+      "must_appear": false,
+      "decision_id": "d_69a704da78fb",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_duration_Duales-myStudium_599ae3"
+      ]
+    },
+    {
+      "keyword": "betriebswirtschaftslehre studium voraussetzungen",
+      "topic": "admission",
+      "search_intent": "informational",
+      "volume": 10,
+      "volume_source": "dataforseo",
+      "target": "heading",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium voraussetzungen",
+      "must_appear": false,
+      "decision_id": "d_bdd98440fc94",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4"
       ]
     }
   ]
