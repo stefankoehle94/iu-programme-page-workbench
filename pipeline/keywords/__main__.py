@@ -11,10 +11,10 @@ def main(argv=None) -> None:
     ap.add_argument("slug")
     ap.add_argument("--volume", choices=VOLUME_MODES, default="none")
     ap.add_argument("--approve-usd", type=float, default=None,
-                    help="required with --volume live: the dry-run amount the user approved")
+                    help="terminal use: the dry-run amount the user approved; without it, --volume live uses the approval logged from the Workbench")
     a = ap.parse_args(argv)
-    if a.volume == "live" and a.approve_usd is None:
-        ap.error("--volume live needs --approve-usd <amount the user OK'd after the dry run>")
+    # --volume live without --approve-usd: spends only against the user's approval in the
+    # decision log (given in the Workbench); without one it asks there and runs free.
     try:
         out = run_for_programme(a.slug, volume=a.volume, approve_usd=a.approve_usd)
     except ValueError as e:          # plain message as the last line (the orchestrator shows it)

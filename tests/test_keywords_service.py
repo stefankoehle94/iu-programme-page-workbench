@@ -707,3 +707,68 @@ def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sour
     heads = section_headings()
     d = run(tmp_path, sources, facts_path)
     assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")
+
+
+# ---------- search names (short names people search for, e.g. an abbreviation) ----------
+
+def test_search_names_build_extra_candidates_but_not_questions(tmp_path):
+    prog = {**PROG, "search_names": ["XK"]}
+    kws = {c["keyword"]: c for c in build_candidates(prog, TEMPLATES, tmp_path / "none")}
+    assert "xk studieren" in kws and "x-kurs studieren" in kws
+    assert kws["xk studieren"]["primary_candidate"] is True
+    assert kws["xk studieren"]["needs"] == kws["x-kurs studieren"]["needs"]   # same facts
+    assert "search name" in kws["xk studieren"]["source"]
+    assert not any("XK" in k for k in kws)            # questions ({Name}) keep the full name
+
+
+def test_no_search_names_changes_nothing(tmp_path):
+    a = build_candidates(PROG, TEMPLATES, tmp_path / "none")
+    b = build_candidates({**PROG, "search_names": []}, TEMPLATES, tmp_path / "none")
+    assert a == b
+
+
+def test_search_name_with_more_volume_becomes_primary(tmp_path, sources, facts_path):
+    prog = {**PROG, "search_names": ["XK"]}
+    prov = Fake("fake", lambda ks: {k: (5000 if k.startswith("xk ") else 100) for k in ks})
+    d = run_keywords(prog, facts_path=facts_path, sources_dir=sources, templates=TEMPLATES,
+                     section_keys=SECTION_KEYS, allowed_statuses=ALLOWED, provider=prov,
+                     out_dir=tmp_path / "out", decisions_dir=tmp_path / "dec", now=NOW)
+    prim = next(k for k in d["keywords"] if k["priority"] == "primary")
+    assert prim["keyword"] == "xk studieren"
+
+
+def test_real_programmes_search_names_are_lists_of_strings():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    for p in progs["programmes"]:
+        names = p.get("search_names", [])
+        assert isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names)
+
+
+# ---------- heading targets must fit the section's heading words (page builder rule) ----------
+
+def test_heading_words_rule_unit():
+    from pipeline.keywords.candidates import placeable_target
+    words = {"career": {"was", "kann", "ich", "danach", "machen", "mit"}, "hero": None}
+    prog = {"x", "kurs"}
+    # "berufsfelder" is not a heading word of career -> section text
+    assert placeable_target("heading", "career", "x-kurs berufsfelder", prog, words) == "section"
+    # all words (minus the programme's) fit -> heading stays
+    assert placeable_target("heading", "career", "x-kurs danach", prog, words) == "heading"
+    # section without a heading -> section text
+    assert placeable_target("heading", "hero", "x-kurs danach", prog, words) == "section"
+    assert placeable_target("section", "career", "x-kurs berufsfelder", prog, words) == "section"
+
+
+def test_planted_heading_target_with_foreign_words_flagged():
+    # PLANTED: a heading keyword whose words are not in the section's heading words.
+    words = {"admission": {"kann", "ich", "das", "studieren"}, "head": None}
+    d = doc(kw(), kw("x-kurs berufsfelder", "secondary", target="heading", section="admission"))
+    probs = validate_keyword_file(d, SECTION_KEYS, [decision(k["keyword"]) for k in d["keywords"]],
+                                  FACTS, ALLOWED, heading_words=words, programme_words={"x", "kurs"})
+    assert has(probs, "heading")
+    ok = doc(kw(), kw("x-kurs studieren!", "secondary", target="heading", section="admission"))
+    probs = validate_keyword_file(ok, SECTION_KEYS, [decision(k["keyword"]) for k in ok["keywords"]],
+                                  FACTS, ALLOWED, heading_words=words, programme_words={"x", "kurs"})
+    assert not has(probs, "heading words")

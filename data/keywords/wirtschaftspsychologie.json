@@ -1,19 +1,19 @@
 {
   "programme": "wirtschaftspsychologie",
-  "decided_at": "2026-12-02T12:03:55Z",
+  "decided_at": "2026-12-02T12:29:30Z",
   "keywords": [
     {
       "keyword": "wirtschaftspsychologie studieren",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 5400,
+      "volume_source": "dataforseo",
       "target": "title",
       "section": "head",
       "priority": "primary",
       "source": "template:{name} studieren",
       "must_appear": true,
-      "decision_id": "d_e785038f82c6",
+      "decision_id": "d_35924a8afdb7",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
@@ -24,14 +24,14 @@
       "keyword": "wirtschaftspsychologie studium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 5400,
+      "volume_source": "dataforseo",
       "target": "h1",
       "section": "head",
       "priority": "primary_variant",
       "source": "template:{name} studium",
       "must_appear": true,
-      "decision_id": "d_cd43d0fda1a5",
+      "decision_id": "d_b109bdc13c54",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
@@ -42,14 +42,14 @@
       "keyword": "wirtschaftspsychologie studieren ohne abitur",
       "topic": "admission",
       "search_intent": "transactional",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 10,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "secondary",
       "source": "template:{name} studieren ohne abitur",
       "must_appear": true,
-      "decision_id": "d_bf37dd7b86a5",
+      "decision_id": "d_6dcdae7d5b6a",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_admission_ohne_abitur_all_2fd76d",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -65,13 +65,13 @@
       "topic": "time_model",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "time_model",
       "priority": "secondary",
       "source": "template:{name} studium start",
       "must_appear": true,
-      "decision_id": "d_a04f6f4c6643",
+      "decision_id": "d_0f5f3183ea96",
       "fact_ids": [
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900"
       ]
@@ -80,14 +80,14 @@
       "keyword": "wirtschaftspsychologie duales studium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 1000,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "secondary",
       "source": "template:{name} duales studium",
       "must_appear": true,
-      "decision_id": "d_3bad88b21aa8",
+      "decision_id": "d_35e9da5202de",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
@@ -98,13 +98,13 @@
       "topic": "cost",
       "search_intent": "commercial",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "cost",
       "priority": "secondary",
       "source": "template:{name} studium finanzieren",
       "must_appear": true,
-      "decision_id": "d_d385dc45731a",
+      "decision_id": "d_f8a44bc5edc2",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_9ccf48",
         "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_87a6fb"
@@ -115,13 +115,13 @@
       "topic": "career",
       "search_intent": "informational",
       "volume": null,
-      "volume_source": "none",
-      "target": "heading",
+      "volume_source": "dataforseo",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_d52d5a5b2df9",
+      "decision_id": "d_2a90a53eb171",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
@@ -134,13 +134,13 @@
       "topic": "admission",
       "search_intent": "transactional",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "faq",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:Kann ich {Name} ohne Abitur studieren?",
       "must_appear": true,
-      "decision_id": "d_b781bca97f1a",
+      "decision_id": "d_de1a3df9ef21",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_admission_ohne_abitur_all_2fd76d",
         "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_aba984",
@@ -152,49 +152,49 @@
       ]
     },
     {
-      "keyword": "wirtschaftspsychologie fernstudium kostenlos testen",
-      "topic": "cost",
-      "search_intent": "transactional",
-      "volume": null,
-      "volume_source": "none",
-      "target": "cta",
-      "section": "next_step",
-      "priority": "long_tail",
-      "source": "template:{name} fernstudium kostenlos testen",
-      "must_appear": false,
-      "decision_id": "d_c99e1fe1ea7e",
-      "fact_ids": [
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_trial_month_Fernstudium_1fa9de"
-      ]
-    },
-    {
       "keyword": "wirtschaftspsychologie studium ohne nc",
       "topic": "admission",
       "search_intent": "transactional",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 20,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:{name} studium ohne nc",
       "must_appear": false,
-      "decision_id": "d_5d0089cbfc19",
+      "decision_id": "d_1150cc2f8077",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd"
+      ]
+    },
+    {
+      "keyword": "wirtschaftspsychologie fernstudium kostenlos testen",
+      "topic": "cost",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "cta",
+      "section": "next_step",
+      "priority": "long_tail",
+      "source": "template:{name} fernstudium kostenlos testen",
+      "must_appear": false,
+      "decision_id": "d_2055711d9319",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_trial_month_Fernstudium_1fa9de"
       ]
     },
     {
       "keyword": "wirtschaftspsychologie bachelor",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 210,
+      "volume_source": "dataforseo",
       "target": "meta",
       "section": "head",
       "priority": "long_tail",
       "source": "template:{name} bachelor",
       "must_appear": false,
-      "decision_id": "d_21725fac49b1",
+      "decision_id": "d_9812f6ee2097",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_degree_all_7cc5db",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_degree_all_7cc5db"
@@ -204,14 +204,14 @@
       "keyword": "wirtschaftspsychologie fernstudium",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 590,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "long_tail",
       "source": "template:{name} fernstudium",
       "must_appear": false,
-      "decision_id": "d_bc624f4bb130",
+      "decision_id": "d_9ecb20ab3482",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
       ]
@@ -220,16 +220,50 @@
       "keyword": "wirtschaftspsychologie online studieren",
       "topic": "basics",
       "search_intent": "commercial",
-      "volume": null,
-      "volume_source": "none",
+      "volume": 50,
+      "volume_source": "dataforseo",
       "target": "section",
       "section": "hero",
       "priority": "long_tail",
       "source": "template:{name} online studieren",
       "must_appear": false,
-      "decision_id": "d_9c5b3276fd7a",
+      "decision_id": "d_a2fc5ba5adb4",
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "iu wirtschaftspsychologie",
+      "topic": "navigational",
+      "search_intent": "navigational",
+      "volume": 480,
+      "volume_source": "dataforseo",
+      "target": "meta",
+      "section": "head",
+      "priority": "long_tail",
+      "source": "template:iu {name}",
+      "must_appear": false,
+      "decision_id": "d_40e5c6d93148",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_degree_all_7cc5db",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_degree_all_7cc5db"
+      ]
+    },
+    {
+      "keyword": "wirtschaftspsychologie studium voraussetzungen",
+      "topic": "admission",
+      "search_intent": "informational",
+      "volume": 20,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium voraussetzungen",
+      "must_appear": false,
+      "decision_id": "d_c2da9011d34b",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4"
       ]
     },
     {
@@ -237,55 +271,18 @@
       "topic": "career",
       "search_intent": "informational",
       "volume": null,
-      "volume_source": "none",
+      "volume_source": "dataforseo",
       "target": "faq",
       "section": "career",
       "priority": "long_tail",
       "source": "template:Was kann ich nach dem Studium {Name} beruflich machen?",
       "must_appear": true,
-      "decision_id": "d_65be4eedf2a2",
+      "decision_id": "d_64b3045d365f",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_84de5b",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_114df4"
-      ]
-    },
-    {
-      "keyword": "Welche Berufsperspektiven bietet das Fernstudium Wirtschaftspsychologie?",
-      "topic": "career",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "career",
-      "priority": "long_tail",
-      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
-      "must_appear": true,
-      "decision_id": "d_3f0261340279",
-      "fact_ids": [
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_84de5b",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_114df4"
-      ]
-    },
-    {
-      "keyword": "Wie laufen die Prüfungen im Studium Wirtschaftspsychologie ab?",
-      "topic": "time_model",
-      "search_intent": "informational",
-      "volume": null,
-      "volume_source": "none",
-      "target": "faq",
-      "section": "time_model",
-      "priority": "long_tail",
-      "source": "template:Wie laufen die Prüfungen im Studium {Name} ab?",
-      "must_appear": true,
-      "decision_id": "d_af7fdadb131f",
-      "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_exam_format_Duales-Studium_a2dc24",
-        "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_63a993",
-        "f_src_iu-de_fernstudium_lerntools-und-pruefungen_exam_format_Fernstudium_1d1a1f"
       ]
     }
   ]

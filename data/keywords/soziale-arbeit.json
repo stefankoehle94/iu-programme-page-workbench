@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T12:03:47Z",
+  "decided_at": "2026-12-02T12:29:28Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -119,12 +119,12 @@
       "search_intent": "informational",
       "volume": null,
       "volume_source": "none",
-      "target": "heading",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_f17a03990481",
+      "decision_id": "d_f4e61bab234c",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_0e8331",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_687fa8",
