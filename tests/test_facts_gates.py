@@ -29,6 +29,8 @@ PLANTED = Path(__file__).parent / "planted_errors"
 SOURCES_CFG = {
     "tiers": {1: {"domains": ["www.iu.de"]}, 2: {"domains": ["www.kmk.org"]}},
     "blocked": {"domains": ["blog.example"]},
+    # which external field each independent host may prove (2026-12-02 authority rule)
+    "independent_fields": {"www.kmk.org": ["next_degree", "state_recognition"]},
 }
 X_ID = "src_iu-de_bachelor_x"
 Y_ID = "src_iu-de_bachelor_y"
@@ -89,12 +91,13 @@ def good_raw(**kw):
 
 def test_load_fields_real_file():
     fields = load_fields()
-    assert len(fields) == 16
+    assert len(fields) == 23
     keys = {f["key"] for f in fields}
     assert {"price", "admission_ohne_abitur", "ects"} <= keys
     for f in fields:
         assert f["risk"] in ("high", "low")
         assert f["scope"] in ("programme", "model", "iu")
+        assert f["authority"] in ("iu", "external")
         assert f["question"] and f["label"]
 
 
@@ -158,15 +161,16 @@ def test_valid_fact_with_model_none(sources_dir, fields):
 
 
 def test_plant_tier_2_source_not_allowed_for_programme_fact(sources_dir, fields):
-    """PLANT: Handover 3.2: tier 2 is only for career/market context, not programme facts."""
+    """PLANT: tier 2 may only back the external fields listed for its host, not IU facts."""
     fact, problems = validate_fact(good_raw(field="ects", value="180", model=None,
                                             quote="180 ECTS", source_id=KMK_ID),
                                    fields, sources_dir, SOURCES_CFG)
     assert fact is None and problems
 
 
-def test_tier_2_source_allowed_for_career_and_tier_recorded(sources_dir, fields):
-    fact, problems = validate_fact(good_raw(field="career_fields", value="180 ECTS",
+def test_tier_2_source_allowed_for_listed_external_field_and_tier_recorded(sources_dir, fields):
+    # kmk.org is listed for next_degree (authority external), not for career_fields any more
+    fact, problems = validate_fact(good_raw(field="next_degree", value="180 ECTS",
                                             model=None, quote="180 ECTS", source_id=KMK_ID),
                                    fields, sources_dir, SOURCES_CFG)
     assert problems == [] and fact["tier"] == 2
@@ -292,42 +296,31 @@ def test_status_conflict_wins():
     assert decide_status(S(), {"f_1"}) == "conflict"
 
 
-def test_high_risk_never_auto_accepted():
-    """PLANT: high risk, tier 1, no conflict, audit off by huge interval."""
+def test_high_risk_is_auto_accepted():
+    """No human review queue (2026-12-02): risk no longer sends a clean fact to a human."""
     for i in range(300):
-        assert decide_status(S(f"f_{i}", risk="high"), set(), audit_every=10**9) == "needs_review"
+        assert decide_status(S(f"f_{i}", risk="high"), set()) == "auto_accepted"
 
 
-def test_non_tier1_needs_review():
-    assert decide_status(S(tier=2), set(), audit_every=10**9) == "needs_review"
-    assert decide_status(S(tier=3), set(), audit_every=10**9) == "needs_review"
-
-
-def test_low_risk_tier1_auto_accepted_when_not_sampled():
+def test_status_is_only_auto_accepted_or_conflict():
+    """PLANT: the old audit sample (1 in 20 -> needs_review) and tier rules are gone."""
     ids = [f"f_{i}" for i in range(200)]
-    statuses = {i: decide_status(S(i), set()) for i in ids}
-    assert "auto_accepted" in statuses.values()
-    assert all(v in ("auto_accepted", "needs_review") for v in statuses.values())
+    for tier in (1, 2):
+        for risk in ("low", "high"):
+            assert {decide_status(S(i, risk=risk, tier=tier), set()) for i in ids} \
+                == {"auto_accepted"}
 
 
-def test_audit_sample_is_small_and_deterministic():
-    ids = [f"f_{i}" for i in range(200)]
-    run1 = {i for i in ids if decide_status(S(i), set()) == "needs_review"}
-    run2 = {i for i in ids if decide_status(S(i), set()) == "needs_review"}
-    assert 1 <= len(run1) <= 30
-    assert run1 == run2
-    expected = {i for i in ids if int(hashlib.sha1(i.encode()).hexdigest(), 16) % 20 == 0}
-    assert run1 == expected
-
-
-def test_audit_every_one_reviews_all():
-    assert decide_status(S("f_7"), set(), audit_every=1) == "needs_review"
+def test_review_reasons_only_conflict_or_empty():
+    from pipeline.facts import review_reasons
+    assert review_reasons(S("a", risk="high", tier=2), set()) == []
+    assert review_reasons(S("a"), {"a"}) == ["conflict"]
 
 
 # ---- gaps ----
 
 def test_gap_for_each_missing_field(fields):
-    """PLANT: only ects present, all other 15 fields must be gaps."""
+    """PLANT: only ects present, all other fields must be gaps."""
     facts = [{"field": "ects", "model": None}]
     out = gaps(facts, fields)
     assert {g["field"] for g in out} == {f["key"] for f in fields} - {"ects"}
@@ -335,7 +328,8 @@ def test_gap_for_each_missing_field(fields):
     for g in out:
         assert g["label"] == by[g["field"]]["label"]
         assert g["question"] == by[g["field"]]["question"]
-        assert g["reason"] == "not found in sources"
+        assert g["authority"] == by[g["field"]]["authority"]
+        assert g["reason"].strip()
 
 
 def test_no_gaps_when_all_present(fields):
@@ -365,7 +359,7 @@ def test_build_structure_and_invariants(sources_dir, fields):
     assert len(doc["facts"]) + len(doc["rejected"]) == len(raws)
     assert len(doc["facts"]) == 2 and len(doc["rejected"]) == 3
     for f in doc["facts"]:
-        assert f["status"] in ("auto_accepted", "needs_review", "conflict")
+        assert f["status"] in ("auto_accepted", "conflict")
     for r in doc["rejected"]:
         assert r["problems"]
     present = {f["field"] for f in doc["facts"]}
@@ -388,9 +382,11 @@ def test_build_conflict_marks_both_facts(sources_dir, fields):
     assert [f["status"] for f in doc["facts"]] == ["conflict", "conflict"]
 
 
-def test_build_high_risk_needs_review(sources_dir, fields):
+def test_build_high_risk_is_auto_accepted(sources_dir, fields):
+    """Known-good: a plain iu.de price fact passes every gate, risk high or not."""
     doc = _build([good_raw()], sources_dir, fields)
-    assert doc["facts"][0]["status"] == "needs_review"
+    assert doc["facts"][0]["risk"] == "high"
+    assert doc["facts"][0]["status"] == "auto_accepted"
 
 
 def test_build_empty(sources_dir, fields):
@@ -469,7 +465,7 @@ def _plant_docs():
 def test_merge_carries_over_facts_of_failed_sources():
     """PLANT: a source that failed this run must not wipe its old facts."""
     old = {"facts": [{"id": "f_x", "field": "price", "value": "359 €", "status": "auto_accepted",
-                      "source_id": "src_dead"}]}
+                      "source_id": "src_dead", "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
     new = {"facts": [], "conflicts": [], "gaps": [], "rejected": []}
     merged = merge_with_previous(new, old, failed_sources=["src_dead"])
     assert [f["id"] for f in merged["facts"]] == ["f_x"]
@@ -486,7 +482,8 @@ def test_merge_recomputes_gaps_and_conflicts(fields):
     """A field backed only by a kept, approved fact is no gap after the merge."""
     new = {"facts": [], "conflicts": [], "gaps": gaps([], fields), "rejected": []}
     old = {"facts": [{"id": "f_a", "field": "price", "value": "359 €", "model": "vollzeit",
-                      "status": "approved", "decided_by": "Stefan", "source_id": "src_a"}]}
+                      "status": "approved", "decided_by": "Stefan", "source_id": "src_a",
+                      "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
     merged = merge_with_previous(new, old, fields=fields)
     assert "price" not in {g["field"] for g in merged["gaps"]}
 
@@ -504,7 +501,7 @@ def test_merge_keeps_edited_value():
     """An edited fact keeps its id, so the edit wins over the re-extracted value."""
     new = {"facts": [{"id": "f_a", "field": "price", "value": "359 €", "status": "needs_review"}]}
     old = {"facts": [{"id": "f_a", "field": "price", "value": "359 € pro Monat",
-                      "status": "needs_review", "decided_by": "Stefan"}]}
+                      "status": "needs_review", "decided_by": "Stefan", "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
     assert merge_with_previous(new, old)["facts"][0]["value"] == "359 € pro Monat"
 
 
@@ -533,8 +530,7 @@ def test_rules_come_from_config():
                            .read_text(encoding="utf-8"))["rules"]
     assert F.QUOTE_MIN_WORDS == rules["quote_min_words"]
     assert F.QUOTE_MIN_CHARS == rules["quote_min_chars"]
-    assert F.TIER2_QUESTIONS == set(rules["tier2_questions"])
-    assert F.AUDIT_EVERY == rules["audit_every"]
+    assert not hasattr(F, "TIER2_QUESTIONS") and not hasattr(F, "AUDIT_EVERY")  # rules are gone
 
 
 # ---- round 3 (2026-12-02): scope by page kind, fixed study models, number conflicts ----
@@ -616,24 +612,23 @@ def test_different_numbers_still_conflict():
 
 def test_build_file_has_variants(sources_dir, fields):
     doc = _build([], sources_dir, fields)
-    assert doc["variants"] == []
+    assert doc.get("variants", []) == []
 
 
 # ---- round 4: variants go to review, model=None compared with specific models ----
 
-def test_variant_facts_go_to_review():
-    """PLANT: "ja" vs "nein" (no numbers) must not both be auto-accepted."""
-    assert decide_status({"id": "a", "risk": "low", "tier": 1}, set(), variant_ids={"a"}) \
-        == "needs_review"
+def test_variant_facts_are_simply_accepted():
+    """New rule: same numbers, other wording = a variant, accepted without review."""
+    assert decide_status({"id": "a", "risk": "low", "tier": 1}, set()) == "auto_accepted"
 
 
-def test_build_marks_variants_for_review(sources_dir, fields):
+def test_build_accepts_variants(sources_dir, fields):
     raws = [good_raw(field="trial_month", value="monatlich kündbar", model=None,
                      quote="monatlich 359 €"),
             good_raw(field="trial_month", value="monatlich testen", model=None,
                      quote="Alternativ monatlich 399 €.", source_id=Y_ID)]
     doc = _build(raws, sources_dir, fields)
-    assert doc["variants"] and {f["status"] for f in doc["facts"]} == {"needs_review"}
+    assert len(doc["facts"]) == 2 and {f["status"] for f in doc["facts"]} == {"auto_accepted"}
 
 
 def test_model_none_compared_with_specific_model():

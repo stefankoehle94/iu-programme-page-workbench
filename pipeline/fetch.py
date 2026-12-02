@@ -206,8 +206,13 @@ def _now() -> str:
 
 def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
               out_dir: Path, only: str | None = None, *, user_agent: str = DEFAULT_USER_AGENT,
-              pause_seconds: float = 1.0, transport=None) -> dict:
-    """Fetch hubs, discovered model pages and IU-wide pages; write snapshots + manifest.
+              pause_seconds: float = 1.0, transport=None,
+              independent: list[dict] | None = None) -> dict:
+    """Fetch hubs, discovered model pages, IU-wide pages and independent official pages;
+    write snapshots + manifest.
+
+    Independent pages ({url, programme}: programme None = valid for all) must be on a
+    tier-2 host: IU's own pages are never independent (Stefan, 2026-12-02).
 
     Safety rules: blocked/unknown hosts are never requested; a page is skipped when
     robots.txt cannot be read (except 404 = no rules) or disallows it; a redirect to a
@@ -216,7 +221,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     import httpx
 
     out_dir = Path(out_dir)
-    manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "failures": []}
+    manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "independent": [],
+                "failures": []}
     robots: dict[str, str | None] = {}
     done: dict[str, str | None] = {}
     ids: dict[str, str] = {}
@@ -292,6 +298,18 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             for page in iu_wide:
                 sid = snap(page["url"], {"role": "iu_wide", "question": page.get("question")})
                 manifest["iu_wide"].append({"url": page["url"], "id": sid})
+
+        for page in independent or []:
+            prog = page.get("programme")
+            if only and prog not in (None, only):
+                continue
+            if tier_for(page["url"], sources_cfg) != 2:
+                fail(page["url"], "independent pages must be on a tier-2 host "
+                                  "(config/sources.yaml)")
+                sid = None
+            else:
+                sid = snap(page["url"], {"role": "independent", "for_programme": prog})
+            manifest["independent"].append({"url": page["url"], "id": sid})
 
     out_dir.mkdir(parents=True, exist_ok=True)
     name = "manifest.json" if not only else f"manifest_{only}.json"

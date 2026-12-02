@@ -24,8 +24,10 @@ def cmd_fetch(args) -> int:
         return 2
     iu_wide = _load("iu_wide_pages.yaml").get("pages", [])
     settings = _load("settings.yaml").get("fetch", {})
-    manifest = fetch_all(programmes, iu_wide, _load("sources.yaml"), SOURCES_DIR,
+    sources_cfg = _load("sources.yaml")
+    manifest = fetch_all(programmes, iu_wide, sources_cfg, SOURCES_DIR,
                          only=args.programme,
+                         independent=sources_cfg.get("independent_pages") or [],
                          user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
                          pause_seconds=settings.get("pause_seconds", 1.0))
     for slug, entry in manifest["programmes"].items():
@@ -33,6 +35,8 @@ def cmd_fetch(args) -> int:
               f"models={sorted(entry['models']) or 'none found'}")
     print(f"IU-wide pages: {sum(1 for p in manifest['iu_wide'] if p['id'])}"
           f"/{len(manifest['iu_wide'])}")
+    print(f"Independent pages: {sum(1 for p in manifest['independent'] if p['id'])}"
+          f"/{len(manifest['independent'])}")
     for f in manifest["failures"]:
         print(f"FAILED {f['url']}: {f['reason']}")
     bad = {d.name: verify_snapshot(d) for d in SOURCES_DIR.iterdir() if d.is_dir()}
@@ -43,14 +47,17 @@ def cmd_fetch(args) -> int:
 
 
 def _sources_for(slug: str) -> list[str]:
-    """This programme's own snapshots plus all IU-wide ones (ok snapshots only)."""
+    """This programme's own snapshots, all IU-wide ones and the independent pages for this
+    programme or for all programmes (ok snapshots only)."""
     import json
     out = []
     for d in sorted(SOURCES_DIR.iterdir()):
         meta = d / "meta.json"
         if d.is_dir() and meta.exists() and not verify_snapshot(d):
             m = json.loads(meta.read_text(encoding="utf-8"))
-            if m.get("programme") == slug or m.get("role") == "iu_wide":
+            if (m.get("programme") == slug or m.get("role") == "iu_wide"
+                    or (m.get("role") == "independent"
+                        and m.get("for_programme") in (None, slug))):
                 out.append(d.name)
     return out
 
@@ -59,8 +66,9 @@ def cmd_facts(args) -> int:
     import json
 
     from pipeline.extract import Extractor
-    from pipeline.facts import (build_fact_file, load_fields, merge_with_previous,
-                                visible_text)
+    from pipeline.decisions import DECISIONS_DIR
+    from pipeline.facts import (build_fact_file, load_fields, log_decisions,
+                                merge_with_previous, render_report, visible_text)
     from pipeline.llm import ClaudeUnavailable, claude_code_runner
 
     slugs = {p["slug"] for p in _load("programmes.yaml")["programmes"]}
@@ -96,9 +104,12 @@ def cmd_facts(args) -> int:
     doc["failed_sources"] = failed
     out = ROOT / "data" / "facts" / f"{args.programme}.json"
     previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
-    doc = merge_with_previous(doc, previous, fields, failed)  # keep Stefan's decisions
+    doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    out.with_suffix(".report.md").write_text(render_report(doc), encoding="utf-8")
+    written = log_decisions(doc, DECISIONS_DIR, args.programme, fields)
+    print(f"decision log: {len(written)} new lines in {DECISIONS_DIR / args.programme}.jsonl")
     status = {}
     for f in doc["facts"]:
         status[f["status"]] = status.get(f["status"], 0) + 1

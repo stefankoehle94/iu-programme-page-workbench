@@ -1,17 +1,45 @@
-# Source allowlist and reliability tiers (Handover §3.2).
-# Domains are added only with Stefan's OK. www.iu.de approved for tier 1 on 2026-12-01.
+# Source allowlist and authority (Handover §3.2, reworked by Stefan 2026-12-02).
+# Domains are added only with Stefan's OK. unknown = blocked.
+#
+# Rule: IU's own pages prove ONLY IU's own offer (fields with authority: iu in
+# config/fact_fields.yaml). Claims about the outside world (authority: external) need an
+# independent official source that is listed below for that exact field. No such source =
+# the field is a gap and stays off the page. No sources list on the page: the proof lives in
+# data/facts/<slug>.report.md and the decision log data/decisions/<slug>.jsonl.
 unknown_domain_policy: blocked   # unknown = blocked until a human adds it
 tiers:
   1:
-    label: Official (any programme fact)
+    label: IU's own pages (proof for IU's own offer only)
     domains:
       - www.iu.de   # approved by Stefan 2026-12-01
   2:
-    label: Public statistics (career and market context, always attributed)
-    domains: []   # TODO Phase 2
+    label: Independent official sources (proof for external fields, see independent_fields)
+    domains:        # approved by Stefan 2026-12-02
+      - akkreditierungsrat.de
+      - zfu.de
+      - www.xn--bafg-7qa.de      # bafög.de (punycode host)
+      - web.arbeitsagentur.de    # BERUFENET, Entgeltatlas
+      - www.kmk.org
   3:
-    label: Research (only when a claim needs it)
-    domains: []   # TODO Phase 2
+    label: Research (only when a claim needs it; backs no field yet)
+    domains: []
 blocked:
   label: Blogs, forums, portals, social media, competitors, AI-generated text
   domains: []
+# Which external field each independent domain may prove. A domain proves nothing else.
+independent_fields:
+  akkreditierungsrat.de:   [accreditation]
+  zfu.de:                  []               # ZFU approval is not one of our fields yet
+  www.xn--bafg-7qa.de:     [public_funding]
+  web.arbeitsagentur.de:   [career_fields]
+  www.kmk.org:             [next_degree, state_recognition]
+# Independent pages to snapshot (fetched with the same rules as iu.de: allowlist,
+# robots.txt, hash, date). programme: null = valid for every programme.
+# Checked 2026-12-02 — none of the programme-specific registers can be fetched today:
+#  - antrag.akkreditierungsrat.de (programme database): robots.txt disallows all robots.
+#  - zfu.de/lehrgangssuche: results load by script (Livewire), the page itself has none.
+#  - web.arbeitsagentur.de/berufenet: script-only app, needs a browser (Playwright: not approved).
+#  - www.hochschulkompass.de: answers 503 to the robot, robots.txt unreadable = skipped.
+# So accreditation, career fields, state recognition, public funding stay gaps until a
+# fetchable official page is added here.
+independent_pages: []

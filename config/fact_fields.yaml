@@ -1,19 +1,46 @@
-# Fact fields the extractor looks for, grouped by the 5 deciding questions (Handover §2).
-# Approved by Stefan on 2026-12-01. risk: high = always goes to human review (§3.5).
+# Fact fields the extractor looks for, grouped by the 5 deciding questions (Handover §2)
+# plus "content" (what you learn) and "basics".
+# Approved by Stefan on 2026-12-01; content fields approved 2026-12-02.
+# risk: high = a wrong value hurts the visitor most; it decides which gaps are exceptions.
 # scope: programme = per programme · model = per study model · iu = IU-wide (same for all)
-# Gate rules (§3.2, §3.5). DRAFT values from 2026-12-02, Stefan to confirm.
+#
+# authority (Stefan, 2026-12-02) — who may prove the fact:
+#   iu       = IU's own offer (price, duration, models, admission rules, dates, exams…).
+#              IU's own pages are the authority. Only IU pages (tier 1) may back it.
+#   external = a claim about the outside world (recognition, accreditation, careers,
+#              BAföG, job titles, salaries, legal statements). Needs an INDEPENDENT
+#              official source listed for this field in config/sources.yaml
+#              (independent_fields). An IU page never proves it. No source = gap.
 rules:
   quote_min_words: 2        # shorter quotes ("359 €") match almost anywhere
   quote_min_chars: 8
-  tier2_questions: [career] # tier 2 sources may only back these questions
-  audit_every: 20           # 1 in N low-risk facts still goes to human review
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
   both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
-                    admission_abitur, admission_ohne_abitur, state_recognition]
+                    admission_abitur, admission_ohne_abitur, state_recognition,
+                    learning_method]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
-  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models]
+  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
+                       content_topics, focus_areas, modules_per_semester, learning_method]
+  # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
+  # of these phrases is rejected; the extractor must find a plain quote or leave it out.
+  # Case-insensitive, whole words. "100 %" also matches "100%".
+  marketing_phrases: ["100 %", "maximal flexibel", "volle Flexibilität", "flexibel wie nie",
+                      "einzigartig", "garantiert", "beste", "bestens", "perfekt", "ideal",
+                      "optimal", "Nr. 1", "Nummer 1", "führend", "führende", "größte",
+                      "beliebteste", "Top-Hochschule", "exzellent"]
+  # Outside-world words: an IU-authority fact (e.g. funding, degree) whose VALUE contains one
+  # of these makes an external claim under an internal label, so it is rejected.
+  external_claim_words: ["BAföG", "Studienkredit", "Bildungskredit", "Gehalt", "Einstiegsgehalt",
+                         "Verdienst", "verdienen", "Einkommen", "staatlich anerkannt",
+                         "staatlich anerkannte", "staatlich anerkannter", "akkreditiert",
+                         "Akkreditierung", "gleichwertig", "Arbeitsmarkt", "Jobchancen",
+                         "Berufsaussichten", "Fachkräftemangel"]
+# Conflicts (Stefan, 2026-12-02): when facts of the same field and model contradict, the
+# higher-ranked page wins; equal rank and still different = gap + unresolved_conflict.
+# Rank: independent official source > the programme's own page > IU-wide page.
+# Gaps in risk: high fields are top_fact_gap exceptions for the user.
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 study_models:
@@ -26,24 +53,32 @@ study_models:
   Virtuelles Duales Studium: [Virtuelles Duales Studium]
 fields:
   # 1 Can I get in?
-  - {key: admission_abitur,      question: admission,   risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
-  - {key: admission_ohne_abitur, question: admission,   risk: high, scope: iu,        label: "Zulassung ohne Abitur"}
-  - {key: nc,                    question: admission,   risk: high, scope: programme, label: "Numerus clausus (NC)"}
+  - {key: admission_abitur,      question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
+  - {key: admission_ohne_abitur, question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung ohne Abitur"}
+  - {key: nc,                    question: admission,   authority: iu,       risk: high, scope: programme, label: "Numerus clausus (NC)"}
   # 2 Can I afford it?
-  - {key: price,                 question: cost,        risk: high, scope: model,     label: "Preis je Studien- und Zeitmodell"}
-  - {key: trial_month,           question: cost,        risk: low,  scope: model,     label: "Probemonat"}
-  - {key: funding,               question: cost,        risk: low,  scope: model,     label: "Finanzierung / Kostenübernahme"}
+  - {key: price,                 question: cost,        authority: iu,       risk: high, scope: model,     label: "Preis je Studien- und Zeitmodell"}
+  - {key: trial_month,           question: cost,        authority: iu,       risk: low,  scope: model,     label: "Probemonat"}
+  - {key: funding,               question: cost,        authority: iu,       risk: low,  scope: model,     label: "IU-eigene Finanzierung / Kostenübernahme (z. B. Praxispartner, Förderung der IU)"}
+  - {key: public_funding,        question: cost,        authority: external, risk: high, scope: programme, label: "Staatliche Förderung (BAföG, Studienkredit)"}
   # 3 Can I manage it alongside my life?
-  - {key: duration,              question: time_model,  risk: high, scope: model,     label: "Studiendauer je Zeitmodell"}
-  - {key: study_start,           question: time_model,  risk: low,  scope: model,     label: "Studienstart"}
-  - {key: exam_format,           question: time_model,  risk: low,  scope: iu,        label: "Prüfungsform"}
+  - {key: duration,              question: time_model,  authority: iu,       risk: high, scope: model,     label: "Studiendauer je Zeitmodell"}
+  - {key: study_start,           question: time_model,  authority: iu,       risk: low,  scope: model,     label: "Studienstart"}
+  - {key: exam_format,           question: time_model,  authority: iu,       risk: low,  scope: iu,        label: "Prüfungsform"}
   # 4 Is it recognised?
-  - {key: state_recognition,     question: recognition, risk: high, scope: iu,        label: "Staatliche Anerkennung"}
-  - {key: accreditation,         question: recognition, risk: high, scope: programme, label: "Akkreditierung"}
-  - {key: degree,                question: recognition, risk: high, scope: programme, label: "Abschluss"}
-  - {key: ects,                  question: recognition, risk: high, scope: model,     label: "ECTS-Punkte"}
+  - {key: state_recognition,     question: recognition, authority: external, risk: high, scope: iu,        label: "Staatliche Anerkennung"}
+  - {key: accreditation,         question: recognition, authority: external, risk: high, scope: programme, label: "Akkreditierung"}
+  - {key: degree,                question: recognition, authority: iu,       risk: high, scope: programme, label: "Abschluss (Titel, z. B. B.A.)"}
+  - {key: ects,                  question: recognition, authority: iu,       risk: high, scope: model,     label: "ECTS-Punkte"}
   # 5 Where does it lead?
-  - {key: career_fields,         question: career,      risk: low,  scope: programme, label: "Berufsfelder"}
-  - {key: next_degree,           question: career,      risk: low,  scope: programme, label: "Weiterführender Abschluss"}
+  - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder"}
+  - {key: next_degree,           question: career,      authority: external, risk: low,  scope: programme, label: "Weiterführender Abschluss"}
+  # What will I learn? (Stefan, 2026-12-02)
+  - {key: content_topics,        question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte"}
+  - {key: focus_areas,           question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte"}
+  - {key: modules_per_semester,  question: content,     authority: iu,       risk: low,  scope: model,     label: "Module je Semester"}
+  - {key: practice,              question: content,     authority: iu,       risk: high, scope: model,     label: "Praxis / Praktikum"}
+  - {key: learning_method,       question: content,     authority: iu,       risk: low,  scope: model,     label: "Lernmethode"}
+  - {key: semester_abroad,       question: content,     authority: iu,       risk: high, scope: model,     label: "Auslandssemester"}
   # Basics
-  - {key: study_models,          question: basics,      risk: low,  scope: programme, label: "Angebotene Studienmodelle"}
+  - {key: study_models,          question: basics,      authority: iu,       risk: low,  scope: programme, label: "Angebotene Studienmodelle"}

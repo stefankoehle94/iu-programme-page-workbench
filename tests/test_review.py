@@ -17,25 +17,26 @@ def fact(i, **kw):
 
 # ---- reasons are stored by the pipeline ----
 
-def test_reasons_for_high_risk():
-    assert "high_risk" in review_reasons({"id": "a", "risk": "high", "tier": 1}, set(), set())
+def test_no_reason_for_high_risk_any_more():
+    """No human review queue (2026-12-02): risk alone is no reason to ask a human."""
+    assert review_reasons({"id": "a", "risk": "high", "tier": 1}, set(), set()) == []
 
 
-def test_reasons_for_variant_and_conflict():
+def test_reasons_for_conflict_only():
     r = review_reasons({"id": "a", "risk": "low", "tier": 1}, {"a"}, {"a"})
-    assert {"conflict", "same_meaning"} <= set(r)
+    assert r == ["conflict"]
 
 
 def test_auto_accepted_has_no_reasons():
     f = {"id": "x-not-audited", "risk": "low", "tier": 1}
-    if decide_status(f, set()) == "auto_accepted":
-        assert review_reasons(f, set(), set()) == []
+    assert decide_status(f, set()) == "auto_accepted"
+    assert review_reasons(f, set(), set()) == []
 
 
-def test_build_stores_reasons_on_every_review_fact(sources_dir):  # noqa: F811
+def test_build_stores_no_reasons_on_accepted_fact(sources_dir):  # noqa: F811
     doc = build_fact_file("x", [good_raw()], load_fields(), sources_dir, SOURCES_CFG)
     f = doc["facts"][0]
-    assert f["status"] == "needs_review" and f["review_reasons"] == ["high_risk"]
+    assert f["status"] == "auto_accepted" and f["review_reasons"] == []
 
 
 def test_every_reason_has_plain_text():
@@ -251,7 +252,8 @@ def test_merge_recomputes_reasons_and_status():
     new = {"facts": [{"id": "n", "field": "duration", "model": "M", "value": "48 Monate",
                       "risk": "low", "tier": 1, "status": "auto_accepted", "review_reasons": []}]}
     old = {"facts": [{"id": "o", "field": "duration", "model": "M", "value": "36 Monate",
-                      "risk": "low", "tier": 1, "status": "approved", "decided_by": "Stefan"}]}
+                      "risk": "low", "tier": 1, "status": "approved", "decided_by": "Stefan",
+                      "url": "https://www.iu.de/bachelor/x/", "tier": 1}]}
     by = {f["id"]: f for f in merge_with_previous(new, old)["facts"]}
     assert by["n"]["status"] == "conflict" and "conflict" in by["n"]["review_reasons"]
     assert by["o"]["status"] == "approved"

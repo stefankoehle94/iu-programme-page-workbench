@@ -1,7 +1,13 @@
-"""Fact gates (Handover §3.2–3.5, §8): quote in source, allowed source, conflicts, review rules, gaps.
+"""Fact gates (Handover §3.2–3.5, §8): quote in source, authority, marketing, conflicts, gaps.
 
 Everything here is code, not judgement: an agent proposes facts, these functions decide
 whether a fact may exist. A field without a valid fact becomes a gap, never a guess.
+
+Authority rule (Stefan, 2026-12-02): IU's own pages prove only IU's own offer. Claims about
+the outside world need an independent official source listed for that field in
+config/sources.yaml. Marketing phrases are not facts. The pipeline decides on its own and
+writes every decision with its reason to the decision log (log_decisions); only conflicts
+it cannot settle and gaps in high-risk fields reach the user as exceptions.
 """
 from __future__ import annotations
 
@@ -12,6 +18,9 @@ from pathlib import Path
 
 import yaml
 
+from urllib.parse import urlsplit
+
+from pipeline.decisions import append_decision, latest, load_decisions, open_exceptions
 from pipeline.fetch import tier_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,10 +42,24 @@ def load_rules(path: Path | None = None) -> dict:
 _RULES = load_rules()
 QUOTE_MIN_WORDS = _RULES["quote_min_words"]
 QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
-TIER2_QUESTIONS = set(_RULES["tier2_questions"])   # §3.2: tier 2 = career and market context
-AUDIT_EVERY = _RULES["audit_every"]
-BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])
-OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared  # IU rules: programme or IU-wide pages
+BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])        # IU rules: programme or IU-wide pages
+OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared
+IU_TIER, INDEPENDENT_TIER = 1, 2
+RANK = {"independent": 3, "programme": 2, "iu": 1}      # conflict winner: highest rank
+
+
+def _phrase_pattern(phrases: list[str]) -> re.Pattern | None:
+    """Case-insensitive, whole words; spaces inside a phrase are optional before "%"."""
+    parts = []
+    for ph in phrases:
+        gap = r"\s*" if "%" in ph else r"\s+"           # "100 %" also matches "100%"
+        esc = gap.join(re.escape(w) for w in ph.split())
+        parts.append(rf"(?<!\w){esc}(?!\w)")
+    return re.compile("|".join(parts), re.IGNORECASE) if parts else None
+
+
+MARKETING = _phrase_pattern(_RULES.get("marketing_phrases") or [])
+EXTERNAL_WORDS = _phrase_pattern(_RULES.get("external_claim_words") or [])
 _MODELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))["study_models"]
 MODEL_NAMES = list(_MODELS)
 _ALIASES = {re.sub(r"\s+", " ", a).strip().lower(): name
@@ -52,12 +75,59 @@ def canonical_model(model) -> str | None:
 
 
 def page_kind(meta: dict) -> str:
-    """'programme' (the programme's own pages), 'iu' (IU-wide pages) or 'external'."""
+    """'programme' (the programme's own pages), 'iu' (IU-wide pages), 'independent'
+    (independent official pages) or 'external' (anything else)."""
     if meta.get("programme"):
         return "programme"
     if meta.get("role") == "iu_wide":
         return "iu"
+    if meta.get("role") == "independent":
+        return "independent"
     return "external"
+
+
+def authority_problems(field: dict, url: str, sources_cfg: dict) -> list[str]:
+    """Who may prove this field (Stefan, 2026-12-02). iu fields: only IU's own pages (tier 1).
+    external fields: only a tier-2 host listed for exactly this field. Tier 3 backs nothing."""
+    tier = tier_for(url, sources_cfg)
+    host = urlsplit(url).netloc.lower()
+    key = field["key"]
+    if tier == "blocked":
+        return [f"authority: {host or url!r} is not an allowed source (blocked or unknown host)"]
+    if field.get("authority") == "external":
+        if tier == IU_TIER:
+            return [f"authority: '{key}' is a claim about the outside world; IU's own page "
+                    "cannot prove it, it needs an independent official source"]
+        listed = (sources_cfg.get("independent_fields") or {}).get(host) or []
+        if tier != INDEPENDENT_TIER or key not in listed:
+            return [f"authority: {host} is not listed as an independent source for '{key}'"]
+        return []
+    if tier != IU_TIER:
+        return [f"authority: '{key}' is about IU's own offer; only IU's own pages may back it "
+                f"(not {host})"]
+    return []
+
+
+def marketing_problems(value: str, quote: str) -> list[str]:
+    """Marketing is not a fact: a slogan in the value or the quote rejects the fact."""
+    out = []
+    for what, text in (("value", value), ("quote", quote)):
+        m = MARKETING.search(text or "") if MARKETING else None
+        if m:
+            out.append(f"marketing: the {what} contains the marketing phrase {m.group(0)!r}")
+    return out
+
+
+def external_claim_problems(field: dict, value: str) -> list[str]:
+    """An IU-authority field must not carry an outside-world claim in its value
+    (e.g. funding "BAföG möglich", degree "staatlich anerkannt")."""
+    if field.get("authority") == "external" or not EXTERNAL_WORDS:
+        return []
+    m = EXTERNAL_WORDS.search(value or "")
+    if not m:
+        return []
+    return [f"external claim: {m.group(0)!r} in a '{field['key']}' value is a claim about the "
+            "outside world; it needs an independent official source"]
 
 
 def _norm(text: str) -> str:
@@ -148,12 +218,15 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     missing = numbers_missing(value, quote)
     if value and quote and missing:
         problems.append(f"number(s) in value not in quote: {', '.join(missing)}")
+    problems += marketing_problems(value, quote)
+    if field:
+        problems += external_claim_problems(field, value)
     model = canonical_model(raw.get("model"))
     if model == "":
         problems.append(f"unknown study model: {raw.get('model')!r} (allowed: {MODEL_NAMES})")
     sid = raw.get("source_id")
     d = _source_dir(sid, sources_dir)
-    tier = None
+    tier, meta = None, {}
     if d is None:
         problems.append(f"source not found: {sid!r}")
     else:
@@ -165,18 +238,28 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             model = canonical_model(meta["model"]) or None   # study-model page: its model
         if field:
             problems += scope_problems(field, meta, programme)
-        if tier == "blocked":
+            problems += authority_problems(field, url, sources_cfg)
+        elif tier == "blocked":
             problems.append(f"source not allowed (blocked/unknown host): {url}")
-        elif tier != 1 and field and field["question"] not in TIER2_QUESTIONS:
-            problems.append(f"tier {tier} source may not back a '{field['key']}' fact")
+        if kind == "independent" and programme and meta.get("for_programme") not in (None, programme):
+            problems.append(f"independent page is about programme {meta.get('for_programme')!r}")
         if quote and not quote_in_source(quote, sid, sources_dir):
             problems.append("quote not found word for word in the cited source")
     if problems:
         return None, problems
     fact = {"id": _fact_id(sid, field["key"], model, value),
             "field": field["key"], "value": value, "quote": quote, "source_id": sid,
-            "model": model, "risk": field["risk"], "tier": tier}
+            "model": model, "risk": field["risk"], "tier": tier,
+            "authority": field.get("authority", "iu"), "page_kind": page_kind(meta),
+            "url": meta.get("url"), "fetched_at": meta.get("fetched_at"),
+            "hash": meta.get("hash")}
     return fact, []
+
+
+def raw_id(raw: dict) -> str:
+    """Stable id for a proposed fact (also for rejected ones), for the decision log."""
+    return _fact_id(str(raw.get("source_id") or "none"), str(raw.get("field") or "none"),
+                    raw.get("model"), str(raw.get("value") or ""))
 
 
 def _groups(facts: list[dict]) -> dict[tuple, list[dict]]:
@@ -214,7 +297,8 @@ def detect_conflicts(facts: list[dict]) -> list[dict]:
 
 
 def find_variants(facts: list[dict]) -> list[dict]:
-    """Same field and model, same numbers, different wording: Stefan confirms "same meaning?"."""
+    """Same field and model, same numbers, different wording. Listed for information only:
+    the numbers agree, so every variant is accepted."""
     conflict_ids = {i for c in detect_conflicts(facts) for i in c["fact_ids"]}
     out = []
     for (field, model), group in _groups(facts).items():
@@ -226,37 +310,87 @@ def find_variants(facts: list[dict]) -> list[dict]:
     return out
 
 
+
+def _contradict(a: frozenset, b: frozenset) -> bool:
+    """Two number sets contradict when neither contains the other ("Oktober 2027" vs
+    "1. Oktober 2027" adds detail; "36" vs "48 Monate" contradicts)."""
+    return not (a <= b or b <= a)
+
+
+def resolve_by_rank(facts: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Conflicts are settled by rank: independent > programme page > IU-wide page.
+    When the top-ranked facts of a group agree, lower-ranked facts that contradict them are
+    overruled. Returns (kept facts, overruled entries for doc["rejected"])."""
+    overruled: dict[str, dict] = {}
+    for c in detect_conflicts(facts):
+        group = [f for f in facts if f["id"] in set(c["fact_ids"]) and f["id"] not in overruled]
+        top = max(RANK.get(f.get("page_kind"), 0) for f in group)
+        winners = [f for f in group if RANK.get(f.get("page_kind"), 0) == top]
+        nums = [frozenset(_numbers(f["value"])) for f in winners]
+        if any(_contradict(x, y) for i, x in enumerate(nums) for y in nums[i + 1:]):
+            continue                               # same rank, different numbers: unresolved
+        for f in group:
+            if f in winners:
+                continue
+            if any(_contradict(frozenset(_numbers(f["value"])), n) for n in nums):
+                w = winners[0]
+                overruled[f["id"]] = {"raw": f, "problems": [
+                    f"overruled: {f.get('page_kind')} page says {f['value']!r}, the "
+                    f"higher-ranked {w.get('page_kind')} page says {w['value']!r}"]}
+    return [f for f in facts if f["id"] not in overruled], list(overruled.values())
+
+
 def review_reasons(fact: dict, conflict_ids: set, variant_ids: set | None = None,
-                   audit_every: int = AUDIT_EVERY) -> list[str]:
-    """Why a fact needs Stefan (§3.5), as codes; empty = may be auto-accepted.
-    The workbench turns the codes into plain words (app/review.py)."""
-    out = []
-    if fact["id"] in conflict_ids:
-        out.append("conflict")                 # numbers contradict another fact
-    if fact["id"] in (variant_ids or set()):
-        out.append("same_meaning")             # same field, different wording
-    if fact.get("risk") == "high":
-        out.append("high_risk")
-    if fact.get("tier") != 1:
-        out.append("not_tier1")
-    if not out and int(hashlib.sha1(fact["id"].encode()).hexdigest(), 16) % audit_every == 0:
-        out.append("audit")                    # random-looking but repeatable 1-in-N sample
-    return out
+                   audit_every: int | None = None) -> list[str]:
+    """Why a fact waits for the user. Since 2026-12-02 the pipeline decides everything it can:
+    only an unresolved conflict is left. (variant_ids, audit_every: kept for old callers.)"""
+    return ["conflict"] if fact["id"] in conflict_ids else []
 
 
-def decide_status(fact: dict, conflict_ids: set, audit_every: int = AUDIT_EVERY,
+def decide_status(fact: dict, conflict_ids: set, audit_every: int | None = None,
                   variant_ids: set | None = None) -> str:
-    """§3.5: auto-accept only tier-1, low-risk, conflict-free facts outside the audit sample."""
-    reasons = review_reasons(fact, conflict_ids, variant_ids, audit_every)
-    if "conflict" in reasons:
-        return "conflict"
-    return "needs_review" if reasons else "auto_accepted"
+    """'conflict' (waits for the user) or 'auto_accepted' (the pipeline decided)."""
+    return "conflict" if fact["id"] in conflict_ids else "auto_accepted"
 
 
-def gaps(programme_facts: list[dict], fields: list[dict]) -> list[dict]:
-    present = {f["field"] for f in programme_facts}
+def _gap_reason(field: dict, facts: list[dict], rejected: list[dict]) -> str:
+    key = field["key"]
+    mine = [r for r in rejected if (r.get("raw") or {}).get("field") == key]
+    problems = [p for r in mine for p in r.get("problems", [])]
+    if any(f["field"] == key and f.get("status") == "conflict" for f in facts):
+        return "sources contradict each other and none outranks the other"
+    if field.get("authority") == "external":
+        if any("IU's own page cannot prove" in p for p in problems):
+            return ("only IU's own pages say this; it needs an independent official source, "
+                    "and none was found")
+        return "no independent official source found"
+    if problems:
+        return "proposed, but every proposal failed the checks: " + problems[0]
+    return "not found in sources"
+
+
+def gaps(programme_facts: list[dict], fields: list[dict],
+         rejected: list[dict] | None = None) -> list[dict]:
+    """Every field without a usable fact (conflicts and rejected facts do not count)."""
+    present = {f["field"] for f in programme_facts
+               if f.get("status") not in ("conflict", "rejected")}
     return [{"field": f["key"], "label": f["label"], "question": f["question"],
-             "reason": "not found in sources"} for f in fields if f["key"] not in present]
+             "authority": f.get("authority", "iu"), "risk": f.get("risk"),
+             "reason": _gap_reason(f, programme_facts, rejected or [])}
+            for f in fields if f["key"] not in present]
+
+
+def _settle(facts: list[dict]) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    """Rank conflicts, then mark what is left. Returns facts, overruled, conflicts, variants."""
+    facts, overruled = resolve_by_rank(facts)
+    conflicts = detect_conflicts(facts)
+    conflict_ids = {i for c in conflicts for i in c["fact_ids"]}
+    variants = find_variants(facts)
+    for f in facts:
+        if not (f.get("decided_by") or f.get("status") in HUMAN_STATUSES):
+            f["review_reasons"] = review_reasons(f, conflict_ids)
+            f["status"] = decide_status(f, conflict_ids)
+    return facts, overruled, conflicts, variants
 
 
 def build_fact_file(programme: str, raws: list[dict], fields: list[dict], sources_dir: Path,
@@ -272,58 +406,182 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
         else:
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
-    conflicts = detect_conflicts(facts)
-    conflict_ids = {i for c in conflicts for i in c["fact_ids"]}
-    variants = find_variants(facts)
-    variant_ids = {i for v in variants for i in v["fact_ids"]}
-    for f in facts:
-        f["review_reasons"] = review_reasons(f, conflict_ids, variant_ids)
-        f["status"] = decide_status(f, conflict_ids, variant_ids=variant_ids)
+    facts, overruled, conflicts, variants = _settle(facts)
+    rejected += overruled
     return {"programme": programme, "facts": facts, "conflicts": conflicts,
-            "variants": variants, "gaps": gaps(facts, fields), "rejected": rejected}
+            "variants": variants, "gaps": gaps(facts, fields, rejected), "rejected": rejected}
+
+
+def _regate(fact: dict, by_key: dict, sources_cfg: dict) -> list[str]:
+    """Rules that changed since a fact was saved (authority, marketing): an old fact,
+    even one a human decided, must pass them again."""
+    field = by_key.get(fact.get("field"))
+    if field is None:
+        return [f"unknown field: {fact.get('field')!r}"]
+    out = marketing_problems(fact.get("value", ""), fact.get("quote", ""))
+    out += external_claim_problems(field, fact.get("value", ""))
+    url = fact.get("url")
+    if url:
+        out += authority_problems(field, url, sources_cfg)
+    elif field.get("authority") == "external" and fact.get("tier") != INDEPENDENT_TIER:
+        out.append(f"authority: '{field['key']}' needs an independent official source")
+    elif field.get("authority") != "external" and fact.get("tier") != IU_TIER:
+        out.append(f"authority: '{field['key']}' is about IU's own offer; only IU's own pages")
+    return out
 
 
 def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] | None = None,
-                        failed_sources: list[str] | None = None) -> dict:
+                        failed_sources: list[str] | None = None,
+                        sources_cfg: dict | None = None) -> dict:
     """A rerun must not erase human decisions (approved / rejected / edited in the workbench).
 
     - Decided facts from the old file win over the same id in the new run.
     - Decided facts the new run did not find again are kept and marked not_refound.
     - Facts from sources that failed this run are carried over unchanged.
+    - Old facts (decided or carried) that fail today's authority or marketing rules are
+      dropped and listed in rejected.
     - Everything else: the new run wins. Conflicts and gaps are recomputed on the result
       (rejected facts count for neither).
     """
     if not old_doc:
         return new_doc
+    fields = fields if fields is not None else load_fields()
+    by_key = {f["key"]: f for f in fields}
+    if sources_cfg is None:
+        sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     failed = set(failed_sources or [])
     old_facts = old_doc.get("facts", [])
     decided = {f["id"]: f for f in old_facts
                if f.get("decided_by") or f.get("status") in HUMAN_STATUSES}
+    rejected = list(new_doc.get("rejected", []))
     facts = []
+
+    def keep(f: dict) -> bool:
+        problems = _regate(f, by_key, sources_cfg)
+        if problems:
+            rejected.append({"raw": f, "problems": ["rule changed: " + p for p in problems]})
+        return not problems
+
     for f in new_doc.get("facts", []):
         kept = decided.get(f["id"])
-        facts.append({k: v for k, v in kept.items() if k != "not_refound"} if kept else f)
-    ids = {f["id"] for f in facts}
+        if kept and keep(kept):
+            facts.append({k: v for k, v in kept.items() if k != "not_refound"})
+        elif not kept:
+            facts.append(f)
+    ids = {f["id"] for f in new_doc.get("facts", [])}
     for f in old_facts:
         if f["id"] in ids:
             continue
         if f["id"] in decided:
-            facts.append({**f, "not_refound": True})
+            if keep(f):
+                facts.append({**f, "not_refound": True})
         elif f.get("source_id") in failed:
-            facts.append(f)
+            if keep(f):
+                facts.append(f)
         else:
             continue
         ids.add(f["id"])
-    out = {**new_doc, "facts": facts}
     live = [f for f in facts if f.get("status") != "rejected"]
-    out["conflicts"] = detect_conflicts(live)
-    out["variants"] = find_variants(live)
-    conflict_ids = {i for c in out["conflicts"] for i in c["fact_ids"]}
-    variant_ids = {i for v in out["variants"] for i in v["fact_ids"]}
-    for f in facts:                     # Stefan's decisions stay; everything else is re-judged
-        if not (f.get("decided_by") or f.get("status") in HUMAN_STATUSES) and "risk" in f:
-            f["review_reasons"] = review_reasons(f, conflict_ids, variant_ids)
-            f["status"] = decide_status(f, conflict_ids, variant_ids=variant_ids)
-    if fields is not None:
-        out["gaps"] = gaps(live, fields)
+    dead = [f for f in facts if f.get("status") == "rejected"]
+    live, overruled, conflicts, variants = _settle(live)
+    rejected += overruled
+    out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
+           "rejected": rejected}
+    out["gaps"] = gaps(live, fields, rejected)
     return out
+
+
+# ---------- decision log (docs/decision_log.md) ----------
+
+KIND_TEXT = {"programme": "the programme's own IU page", "iu": "an IU-wide page",
+             "independent": "an independent official source"}
+
+
+def _accept_reason(f: dict) -> str:
+    where = KIND_TEXT.get(f.get("page_kind"), "its source")
+    who = ("IU is the authority for its own offer" if f.get("authority") != "external"
+           else "the source is independent and listed for this field")
+    return f"Quote found word for word on {where}; {who}; no contradicting source."
+
+
+def log_decisions(doc: dict, decisions_dir: Path, slug: str, fields: list[dict]) -> list[dict]:
+    """Write one decision per fact, rejected proposal and gap, plus the exceptions
+    (unresolved conflicts, gaps in high-risk fields). Writes nothing that is already the
+    current decision, so a rerun with the same result adds no lines."""
+    existing = load_decisions(decisions_dir, slug)
+    current = latest(existing)
+    open_exc = {(d["subject"], d.get("exception_kind")) for d in open_exceptions(existing)}
+    by_key = {f["key"]: f for f in fields}
+    written = []
+
+    def write(subject, action, reason, evidence, kind=None):
+        if kind:
+            if (subject, kind) in open_exc:
+                return
+            open_exc.add((subject, kind))
+        else:
+            prev = current.get(subject)
+            if prev and prev["action"] == action and prev["reason"] == reason:
+                return
+        rec = append_decision(decisions_dir, slug, step="facts", subject=subject,
+                              action=action, reason=reason, evidence=evidence,
+                              who="pipeline", exception_kind=kind)
+        current[subject] = rec if not kind else current.get(subject)
+        written.append(rec)
+
+    for f in doc.get("facts", []):
+        if f.get("status") != "auto_accepted":
+            continue
+        write(f["id"], "accept", _accept_reason(f),
+              {k: f.get(k) for k in ("field", "model", "value", "quote", "url", "source_id",
+                                     "tier", "authority", "page_kind", "fetched_at", "hash")})
+    for r in doc.get("rejected", []):
+        raw = r.get("raw") or {}
+        problems = r.get("problems") or ["failed the checks"]
+        write(raw.get("id") or raw_id(raw), "reject", "Rejected: " + "; ".join(problems) + ".",
+              {"problems": problems,
+               **{k: raw.get(k) for k in ("field", "model", "value", "quote", "source_id")}})
+    for c in doc.get("conflicts", []):
+        write(f"conflict:{c['field']}:{c['model']}", "exception",
+              f"Sources contradict each other for '{c['field']}' and none outranks the other: "
+              + " vs. ".join(c["values"]) + ". The field stays off the page until the user decides.",
+              {"values": c["values"], "fact_ids": c["fact_ids"]}, kind="unresolved_conflict")
+    for g in doc.get("gaps", []):
+        field = by_key.get(g["field"], {})
+        write(g["field"], "gap", f"No usable fact: {g['reason']}. The field stays off the page.",
+              {"authority": g.get("authority"), "question": g.get("question"),
+               "risk": field.get("risk")})
+        if field.get("risk") == "high":
+            write(g["field"], "exception",
+                  f"High-risk field '{g['field']}' has no usable fact ({g['reason']}).",
+                  {"authority": g.get("authority"), "rule": "risk: high in config/fact_fields.yaml"},
+                  kind="top_fact_gap")
+    return written
+
+
+def render_report(doc: dict) -> str:
+    """The proof for a programme's facts (no sources list on the page; Stefan 2026-12-02):
+    every accepted fact with its quote, page and date, every gap and rejection with its
+    reason. Written to data/facts/<slug>.report.md."""
+    facts = [f for f in doc.get("facts", []) if f.get("status") == "auto_accepted"]
+    lines = [f"# Fact report: {doc.get('programme')}", "",
+             f"{len(facts)} accepted facts · {len(doc.get('gaps', []))} gaps · "
+             f"{len(doc.get('conflicts', []))} unresolved conflicts · "
+             f"{len(doc.get('rejected', []))} rejected proposals", "",
+             "Rule: IU's own pages prove only IU's own offer; outside-world claims need an "
+             "independent official source; marketing is not a fact.", "", "## Accepted facts", ""]
+    for f in sorted(facts, key=lambda f: (f["field"], f.get("model") or "")):
+        lines.append(f"- **{f['field']}**{' (' + f['model'] + ')' if f.get('model') else ''}: "
+                     f"{f['value']}  \n  „{f['quote']}“ — {f.get('url') or f['source_id']}, "
+                     f"{(f.get('fetched_at') or '')[:10]}, {KIND_TEXT.get(f.get('page_kind'), '?')}")
+    lines += ["", "## Gaps (stay off the page)", ""]
+    lines += [f"- **{g['field']}** ({g.get('authority')}): {g['reason']}" for g in doc.get("gaps", [])]
+    lines += ["", "## Unresolved conflicts", ""]
+    lines += [f"- **{c['field']}** ({c['model']}): {' vs. '.join(c['values'])}"
+              for c in doc.get("conflicts", [])] or ["- none"]
+    lines += ["", "## Rejected proposals", ""]
+    for r in doc.get("rejected", []):
+        raw = r.get("raw") or {}
+        lines.append(f"- {raw.get('field')}: {raw.get('value')!r} ({raw.get('source_id')}) — "
+                     + "; ".join(r.get("problems") or []))
+    return "\n".join(lines) + "\n"
