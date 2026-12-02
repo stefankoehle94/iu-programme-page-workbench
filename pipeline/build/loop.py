@@ -18,7 +18,7 @@ from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, 
                                   visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.guidelines import rules_for
-from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, page_gaps, usable_facts,
+from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
@@ -223,9 +223,17 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
         sections.append(entry)
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
     short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
-    h1 = (build_cfg["h1_with_degree"].format(name=programme["name"],
-                                             degree=short[0] if short else degree[0]["value"])
-          if degree else build_cfg["h1"].format(name=programme["name"]))
+    deg = (short[0] if short else degree[0]["value"]) if degree else None
+    # optional short_name (config/programmes.yaml, the user 2026-12-02: "Short name in
+    # heading"), e.g. when the primary keyword uses an abbreviation of the programme name
+    short_name = str(programme.get("short_name") or "").strip()
+    if short_name:
+        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg)
+              if degree else build_cfg["h1_short_no_degree"].format(short=short_name,
+                                                                   name=programme["name"]))
+    else:
+        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg)
+              if degree else build_cfg["h1"].format(name=programme["name"]))
     return {"programme": programme["slug"], "title": out["title"],
             "meta_description": out["meta_description"], "h1": h1,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
@@ -429,7 +437,12 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     glossary = glossary if glossary is not None else load_glossary()
     allowed = set(build_cfg["allowed_statuses"])
     usable = usable_facts(fact_doc, allowed)
-    gaps = page_gaps(usable, build_cfg["sections"])
+    degree = programme.get("degree")
+    # a fact for a field that doesn't apply to this degree (a Bachelor admission fact on a
+    # Master page) never reaches the writer, the gaps or the gates (code review 2026-12-02)
+    skip = not_for_degree(degree)
+    usable = [f for f in usable if f["field"] not in skip]
+    gaps = page_gaps(usable, build_cfg["sections"], degree)
     pl = build_cfg.get("price_label") or {}
     report = {"programme": programme["slug"], "models": dict(models), "gaps": gaps,
               "usable_facts": len(usable), "rounds": [],
@@ -440,6 +453,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                    if f["field"] in (pl.get("fields") or [])
                                    and not is_regular_price(f)]}
     top = settings.get("top_facts")
+    if top is not None:      # per degree: a Master's admission_first_degree stands in for the
+        # Abitur (config/fact_fields.yaml); an empty filtered list stays not_run, never a pass
+        from pipeline.facts import load_fields, top_facts_for
+        top = top_facts_for(top, degree or "", load_fields())
     all_top_gaps = sorted(set(top or []) - {f["field"] for f in usable})  # independent of sections
     report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps)
     top_gaps = [g for g in all_top_gaps
@@ -453,10 +470,16 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     required = set(build_cfg.get("required_checks") or [])
     note = "" if top else top_check.issues[0]
     decision_not_run: list[str] = []
+    excused_box: list[dict] = []
 
-    def decide(state: str, reason: str, diagnosis: list | None = None) -> None:
+    def decide(state: str, reason: str, diagnosis: list | None = None,
+               blocked_by: str | None = None) -> None:
         report["decision"] = {"status": state, "reason": reason, "top_fact_gaps": top_gaps,
                               "not_run": list(decision_not_run), "note": note}
+        if state == "exception":   # what blocked release: not_run | top_fact_gap | gates
+            report["decision"]["blocked_by"] = blocked_by or "gates"
+        if excused_box:
+            report["decision"]["excused_not_run"] = list(excused_box)
         if state == "exception":     # every exception says what lost points (review 2026-12-02)
             report["decision"]["diagnosis"] = [{"name": i["name"], "cause": i["cause"]}
                                                for i in diagnosis or []]
@@ -507,19 +530,33 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         report["passed_round"] = n
         decision_not_run[:] = r["not_run"]
         report["trace"] = _trace(page, verdict, facts_by_id, source_urls, source_info or {})
-        blocking = [c for c in decision_not_run if c in required]
+        # a required check that could not run only because its input is a top-fact gap (open or
+        # accepted by the user) doesn't block as "not run": the gap decides (the user
+        # 2026-12-02: a missing price is "like a top-fact gap"). It stays listed in not_run.
+        excuse = build_cfg.get("not_run_when_gap") or {}
+        gap_fields = set(all_top_gaps)
+        by_name = {c.name: c for c in checks}
+        # only a check that ran with its config and found nothing (non-empty input) is excused;
+        # "no config" is never excused (code review 2026-12-02)
+        excused = [{"check": c, "fields": list(excuse[c]), "because": "top-fact gap"}
+                   for c in decision_not_run
+                   if c in required and excuse.get(c) and set(excuse[c]) <= gap_fields
+                   and getattr(by_name.get(c), "input", None)]
+        blocking = [c for c in decision_not_run if c in required
+                    and c not in {e["check"] for e in excused}]
+        excused_box[:] = excused
         never = sorted(required - {c.name for c in checks} - set(sc["not_run"]))
         if blocking or never:
             why = "; ".join([f"{c} ({_missing(c, checks, sc)})" for c in blocking]
                             + [f"{c} (required check never ran)" for c in never])
             decide("exception", f"not run: {why}. A required check had no input, so the "
                                 f"page can't be released (score {sc['total']}).",
-                   report["rounds"][n - 1].get("diagnosis"))
+                   report["rounds"][n - 1].get("diagnosis"), "not_run")
             return {"status": "exception", "page": page, "html": html, "report": report}
         if top_gaps:
             decide("exception", f"all checks passed in round {n} (score {sc['total']}), "
                                 f"but top facts are gaps: {', '.join(top_gaps)}",
-                   report["rounds"][n - 1].get("diagnosis"))
+                   report["rounds"][n - 1].get("diagnosis"), "top_fact_gap")
             return {"status": "exception", "page": page, "html": html, "report": report}
         kw = next(c for c in checks if c.name == "keyword_fit")
         kw_note = ("" if status(kw) != "fail" else

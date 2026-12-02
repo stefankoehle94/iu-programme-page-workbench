@@ -427,3 +427,10 @@ def test_real_gap_only_reason_after_a_passing_round_shows_the_gap(tmp_path):
     rep["passed_round"] = 3
     root = fc.make_root(tmp_path, report=rep)
     assert compare_programme("testprogramm", root)["status"] == "exception: state_recognition"
+
+
+def test_kept_round_with_a_not_run_check_is_not_shown_as_gap_only(tmp_path):
+    reason = ("no pass after 3 rounds; kept round 3 (failed gates: top_facts; not run: "
+              "price_label; score 83.6, target 80)")
+    root = fc.make_root(tmp_path, report=fc.exception_report(reason, ["price"]))
+    assert compare_programme("testprogramm", root)["status"] == f"exception: {reason}"

@@ -16,6 +16,7 @@ programmes:
   - slug: betriebswirtschaftslehre
     name: Betriebswirtschaftslehre
     degree: B.A.
+    short_name: BWL       # used in the H1 ("BWL studieren: …"); the user 2026-12-02: "Short name in heading"
     search_names: [BWL]   # what people type (DataForSEO 2026-12-02: "betriebswirtschaftslehre studieren" 170/month); user OK 2026-12-02
     hub_url: https://www.iu.de/bachelor/betriebswirtschaftslehre/
   - slug: gesundheitsmanagement

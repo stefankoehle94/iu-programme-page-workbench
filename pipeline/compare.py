@@ -30,6 +30,7 @@ ONE_PAGE = "one page alone; fact checking across pages and sources is a pipeline
 NO_FACT_DOC = "no fact file for this page"
 NO_MARKUP_NEW = "built page has no claim markup (data-sentence-id): a build bug, not a 0"
 FAILED_GATES = re.compile(r"failed gates: ([^;)]*)")
+NOT_RUN_IN_REASON = re.compile(r"; not run: ([^;)]*)")
 # Site chrome (menus, header, footer) is not the programme's answer. It is removed before
 # coverage and readability on BOTH pages: the old iu.de mega-menu is one 385-word line without a
 # full stop, which would score readability 0 and put "Karriere" in every page's coverage.
@@ -198,10 +199,19 @@ def status_of(report: dict) -> str:
     dec = report.get("decision") or {}
     reason = dec.get("reason") or report.get("reason") or "no reason recorded"
     gaps = dec.get("top_fact_gaps") or []
-    m = FAILED_GATES.search(reason)
+    if dec.get("blocked_by"):          # structured (build since 2026-12-02)
+        return ("exception: " + ", ".join(gaps) if dec["blocked_by"] == "top_fact_gap" and gaps
+                else f"exception: {reason}")
+    m = FAILED_GATES.search(reason)    # older reports: read the reason text
     failed = {g.strip() for g in m.group(1).split(",")} - {"", "none"} if m else None
     # gap-only: a round passed every gate (passed_round), or the only failed gate is top_facts
-    if gaps and not dec.get("not_run") and (report.get("passed_round") or failed == {"top_facts"}):
+    # the build starts the reason with "not run:" when a required check that could not run
+    # blocks; checks excused by a top-fact gap (decision.excused_not_run) don't
+    nr = NOT_RUN_IN_REASON.search(reason)
+    blocked_by_not_run = reason.startswith("not run:") or bool(
+        nr and nr.group(1).strip() not in ("", "none"))
+    if gaps and not blocked_by_not_run and (report.get("passed_round")
+                                            or failed == {"top_facts"}):
         return "exception: " + ", ".join(gaps)
     return f"exception: {reason}"
 

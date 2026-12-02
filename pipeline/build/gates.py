@@ -405,7 +405,10 @@ def check_price_label(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckR
                     issues.append(f"{snt['id']}: cites price {fid}, which is not marked as the "
                                   f"regular price (a promo amount can't be said as the price)")
     if not n:
-        return not_run("price_label", "gate", "the page shows and cites no price")
+        # input says the check had its config and found no price (pipeline/build/loop.py
+        # excuses only this not_run when the price is a top-fact gap, never a missing config)
+        return not_run("price_label", "gate", "the page shows and cites no price",
+                       {"price_fields": len(fields), "price_values": 0})
     return CheckResult("price_label", "gate", not issues, None, issues, input={"prices": n},
                        checked=f"{n} price values and price sentences")
 

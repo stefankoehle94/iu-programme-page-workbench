@@ -9,13 +9,17 @@ allowed_statuses: [approved, auto_accepted]
 # exists (then the H1 cites that fact). Approved blueprint: "{Programme} ({degree}) studieren".
 h1: "{name} studieren"
 h1_with_degree: "{name} ({degree}) studieren"
+# a programme with short_name in config/programmes.yaml (the user, 2026-12-02: "Short name in
+# heading"), e.g. when the primary keyword uses the short name
+h1_short: "{short} studieren: {name} ({degree})"
+h1_short_no_degree: "{short} studieren: {name}"
 
 # Section order = the deciding questions (Handover §2, plus "content" from 2026-12-02). Headings are fixed text.
 # question: true = counts for decision coverage.
 sections:
   - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
   - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
-  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, nc]}
+  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree, nc]}
   - {key: cost,        heading: "Was kostet das Studium?",          heading_template: "Welche Kosten hat das Studium {programme}?",    question: true,  fields: [price, trial_month, funding]}
   - {key: time_model,  heading: "Passt das Studium in mein Leben?", heading_template: "Passt das Studium {programme} in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
   - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, degree, ects]}
@@ -145,3 +149,9 @@ compare:
   # Not bare "Beratung": iu.de menus have topic links like "Angewandte Psychologie und Beratung".
   cta_terms: [bewerben, anmelden, einschreiben, Studienberatung, Beratungstermin,
               Beratung vereinbaren, Infomaterial, Studienplatz sichern, anfordern, buchen]
+
+# A required check that could not run only because its input is a top-fact gap doesn't block as
+# "not run"; the top-fact gap decides and the user can accept it (the user 2026-12-02: a missing
+# price is "like a top-fact gap"). The check stays listed in decision.not_run.
+not_run_when_gap:
+  price_label: [price]
