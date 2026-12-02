@@ -20,3 +20,4 @@ corrected, open issues, time spent.
 | 2026-12-02 | refresh | [2026-12-02_refresh_loop.md](2026-12-02_refresh_loop.md) | freshness loop: off by default, rebuild only what changed, released page kept |
 | 2026-12-02 | 2d | [2026-12-02_phase2d_discovery.md](2026-12-02_phase2d_discovery.md) | rule-based source discovery for any programme; clean-state proof for all 5; price evidence + study models by rule |
 | 2026-12-02 | 2e | [2026-12-02_phase2e_brief_source.md](2026-12-02_phase2e_brief_source.md) | programme brief as an IU source: snapshot, facts by rule, IU fields only |
+| 2026-12-02 | 2f | [2026-12-02_phase2f_master_admission.md](2026-12-02_phase2f_master_admission.md) | fields per degree; admission_first_degree for Master programmes |

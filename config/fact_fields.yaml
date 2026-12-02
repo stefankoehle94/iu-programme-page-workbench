@@ -31,7 +31,8 @@ rules:
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
   both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
-                    admission_abitur, admission_ohne_abitur, state_recognition,
+                    admission_abitur, admission_ohne_abitur, admission_first_degree,
+                    state_recognition,
                     learning_method]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
@@ -67,6 +68,14 @@ institution_names: ["IU", "IUBH", "IU Internationale Hochschule", "IUBH Internat
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 # An IU-wide page under one of these first path segments is about that study model; a fact
 # from it without a model gets that model (fact-auditor, 2026-12-02).
+# Fields per degree (the user, option A, 2026-12-02): a field with `degrees` applies only to
+# programmes of that level; "complete" = every field that applies to the programme's degree is a
+# fact or a listed gap. The level comes from the programme's degree string (prefix match).
+# An unknown degree (MBA, Diplom) gets every field. A top fact that does not apply is replaced
+# by the field that `stands_in_for` it (Master: admission_first_degree for admission_abitur).
+degree_levels:
+  bachelor: ["B."]
+  master: ["M."]
 model_url_segments:
   fernstudium: Fernstudium
   duales-studium: Duales Studium
@@ -81,8 +90,9 @@ study_models:
   Virtuelles Duales Studium: [Virtuelles Duales Studium, Virtuellen Dualen Studium]
 fields:
   # 1 Can I get in?
-  - {key: admission_abitur,      question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur"}
-  - {key: admission_ohne_abitur, question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung ohne Abitur"}
+  - {key: admission_abitur,      question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung mit Abitur / Fachabitur", degrees: [bachelor]}
+  - {key: admission_ohne_abitur, question: admission,   authority: iu,       risk: high, scope: iu,        label: "Zulassung ohne Abitur", degrees: [bachelor]}
+  - {key: admission_first_degree, question: admission,  authority: iu,       risk: high, scope: programme, label: "Zulassung mit erstem Hochschulabschluss", hint: "Zulassung zum Master: erster Hochschulabschluss (Bachelor, Diplom), nötige ECTS, passende Fachrichtung", degrees: [master], stands_in_for: admission_abitur}
   - {key: admission_legal_basis, question: admission,   authority: external, risk: low,  scope: iu,        label: "Rechtsgrundlage Hochschulzugang", hint: "Rechtsgrundlage des Hochschulzugangs (z. B. Meister = Hochschulreife)"}
   - {key: nc,                    question: admission,   authority: iu,       risk: high, scope: programme, label: "Numerus clausus (NC)"}
   # 2 Can I afford it?

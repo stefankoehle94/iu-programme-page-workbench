@@ -57,6 +57,8 @@
 - A request saved as "hold" before its exception kind existed never showed as a card, and "$0.01" hid a $0.0125 estimate. Check a new card against the live data, not only against the contract.
 - Phase 5 comparison first counted every menu link on the old page as a next step but only marked CTAs on the new page (old 9 → new 1). The code review caught it; compare old and new with one rule, never "marker if present, else something else".
 - The first real `create --all` found three things the fake-runner proof could not: a price gate too strict for a sentence with no amount, an H1 template that can't hold an abbreviated keyword ("bwl studieren"), and price facts rejected for 2 of 5 programmes. Run the real pipeline once early, on all programmes.
+- A source that can disappear (a brief someone deletes or breaks) must take its snapshot with it; otherwise facts a person already approved live on, backed by a file nobody stands behind any more.
+- A field list that is "the same for every programme" hid a Bachelor assumption (Abitur) that stopped every Master page; say per field which degrees it applies to, in config, with a safe fallback for unknown degrees.
 
 ## Change for the real run
 - Run the tests on a clean checkout of the commit, not in the shared folder: a test passed there on uncommitted files and failed on the commit (dded0ba).

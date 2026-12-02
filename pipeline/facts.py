@@ -35,6 +35,43 @@ def load_fields(path: Path | None = None) -> list[dict]:
     return yaml.safe_load(Path(path or FIELDS_PATH).read_text(encoding="utf-8"))["fields"]
 
 
+_DEGREE_LEVELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get("degree_levels") or {}
+
+
+def degree_level(degree) -> str | None:
+    """'bachelor' / 'master' from a degree string like "B.Sc." (config degree_levels);
+    None when it matches no level (e.g. MBA, Diplom)."""
+    text = str(degree or "")
+    for level, prefixes in _DEGREE_LEVELS.items():
+        if any(text.startswith(p) for p in prefixes or []):
+            return level
+    return None
+
+
+def fields_for_degree(fields: list[dict], degree) -> list[dict]:
+    """The fields that apply to a programme of this degree; an unknown level gets them all."""
+    level = degree_level(degree)
+    if level is None:
+        return list(fields)
+    return [f for f in fields if not f.get("degrees") or level in f["degrees"]]
+
+
+def top_facts_for(top_facts: list[str], degree, fields: list[dict]) -> list[str]:
+    """The top facts for this degree: one that does not apply is replaced by the field that
+    stands in for it (and applies), otherwise dropped. Order kept."""
+    applies = {f["key"] for f in fields_for_degree(fields, degree)}
+    out = []
+    for key in top_facts or []:
+        if key in applies:
+            out.append(key)
+            continue
+        stand_in = next((f["key"] for f in fields
+                         if f.get("stands_in_for") == key and f["key"] in applies), None)
+        if stand_in and stand_in not in out:
+            out.append(stand_in)
+    return out
+
+
 def load_rules(path: Path | None = None) -> dict:
     return yaml.safe_load(Path(path or FIELDS_PATH).read_text(encoding="utf-8"))["rules"]
 
@@ -992,6 +1029,9 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
     from the url stored on the fact."""
     field = by_key.get(fact.get("field"))
     if field is None:
+        if any(f["key"] == fact.get("field") for f in load_fields()):
+            return [f"field {fact.get('field')!r} does not apply to this programme's degree "
+                    "(config/fact_fields.yaml degrees)"]
         return [f"unknown field: {fact.get('field')!r}"]
     d = _source_dir(fact.get("source_id"), sources_dir)
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8")) if d else {}
@@ -1128,6 +1168,9 @@ def render_summary(slugs: list[str], facts_dir: Path) -> str:
         row = []
         for slug in slugs:
             d = docs[slug]
+            if fld["key"] not in {x["key"] for x in fields_for_degree(fields, d.get("degree"))}:
+                row.append("n/a")                    # field does not apply to this degree
+                continue
             n = sum(1 for f in d.get("facts", []) if f.get("field") == fld["key"]
                     and f.get("status") in ("auto_accepted", "approved"))
             gap = next((g for g in d.get("gaps", []) if g["field"] == fld["key"]), None)

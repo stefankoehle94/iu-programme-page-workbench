@@ -6,6 +6,7 @@ Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, co
 |---|---|---|---|---|---|---|
 | admission_abitur | iu | 1 | 2 | 2 | 2 | 2 |
 | admission_ohne_abitur | iu | 8 | 7 | 7 | 8 | 7 |
+| admission_first_degree | iu | n/a | n/a | n/a | n/a | n/a |
 | admission_legal_basis | external | 2 | 2 | 2 | 2 | 2 |
 | nc | iu | 1 | 1 | 1 | 1 | 1 |
 | price | iu | 3 | 1 | gap: proposed, but every proposal failed the checks: scope: 'price' is a programme fact; IU-wid | 3 | gap: proposed, but every proposal failed the checks: scope: 'price' is a programme fact; IU-wid |
