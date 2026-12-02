@@ -30,6 +30,16 @@ pytest                      # should report all tests passed
 | `tests/` | Tests, incl. `planted_errors/` that prove each check fails when it should |
 | `transcripts/` | Session logs: how this was built |
 
+## Local test pages and tracking (Phase 7)
+
+```bash
+python -m pipeline.serve                                   # http://127.0.0.1:8765/
+python -m pipeline.tracking.simulate --slug soziale-arbeit # simulated visitors, seed 42
+```
+
+Pages get `noindex` and a "Fallstudie" banner; every CTA leads to `/danke`. Events land in
+`data/tracking/events.jsonl` (not in git). Details: `docs/tracking.md`.
+
 ## Add a programme
 
 Add one entry to `config/programmes.yaml` (slug, name, degree, hub URL). No code changes.

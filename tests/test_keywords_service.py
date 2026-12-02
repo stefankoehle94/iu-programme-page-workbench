@@ -1,0 +1,601 @@
+"""pipeline.keywords service: candidates from templates + facts, pick, validate, run.
+
+Fixtures are tiny and fake (programme slug "x", name "X-Kurs"). Planted errors are built inline
+in this file; each is marked PLANTED with what it plants.
+"""
+import copy
+import json
+
+import pytest
+
+from pipeline.decisions import load_decisions
+from pipeline.fetch import write_snapshot
+from pipeline.keywords.candidates import build_candidates
+from pipeline.keywords.pick import backing, pick_keywords
+from pipeline.keywords.service import run_keywords, validate_keyword_file
+from pipeline.keywords.volume import NoVolumeProvider, apply_volumes
+
+ALLOWED = ["approved", "auto_accepted"]
+SECTION_KEYS = {"hero", "admission", "cost", "time_model", "recognition", "career", "next_step"}
+PROG = {"slug": "x", "name": "X-Kurs", "degree": "B.A."}
+NOW = "2026-12-02T10:00:00Z"
+
+TEMPLATES = {
+    "topics": {
+        "admission": {"section": "admission", "hints": ["abitur", "nc", "zulassung"]},
+        "cost": {"section": "cost", "hints": ["kosten", "gebühr"]},
+        "basics": {"section": "hero", "hints": []},
+    },
+    "templates": [
+        {"pattern": "{name} studieren", "topic": "basics", "search_intent": "commercial",
+         "target": "title", "primary_candidate": True, "needs": [{"field": "study_models"}]},
+        {"pattern": "{name} fernstudium", "topic": "basics", "search_intent": "commercial",
+         "target": "heading",
+         "needs": [{"field": "study_models", "value_contains": "Fernstudium"}]},
+        {"pattern": "{name} studieren ohne abitur", "topic": "admission",
+         "search_intent": "transactional", "target": "section",
+         "needs": [{"field": "admission_ohne_abitur"}]},
+        {"pattern": "Kann ich {Name} ohne Abitur studieren?", "topic": "admission",
+         "search_intent": "transactional", "target": "faq",
+         "needs": [{"field": "admission_ohne_abitur"}]},
+        {"pattern": "{name} kosten", "topic": "cost", "search_intent": "commercial",
+         "target": "section", "needs": [{"field": "price"}]},
+        {"pattern": "{name} dual", "topic": "basics", "search_intent": "commercial",
+         "target": "heading",
+         "needs": [{"field": "study_models", "value_contains": "Dual"}]},
+    ],
+    "limits": {"max_secondary": 5, "max_long_tail": 10},
+    "intent_weight": {"transactional": 3, "commercial": 2, "informational": 1, "navigational": 1},
+}
+
+
+def fact(fid, field, value, status="approved"):
+    return {"id": fid, "field": field, "value": value, "quote": f"{field}: {value}",
+            "source_id": "src_x", "model": None, "status": status, "programme": "x"}
+
+
+FACTS = [
+    fact("f_models", "study_models", "Fernstudium, Vollzeit"),
+    fact("f_abi", "admission_ohne_abitur", "ja"),
+    fact("f_price", "price", "100 Euro", status="needs_review"),   # not usable
+    fact("f_trial", "trial_month", "1 Monat"),
+]
+
+
+def faq_html(*questions):
+    items = ",".join('{"@type":"Question","name":"%s","acceptedAnswer":{"text":"Ja."}}' % q
+                     for q in questions)
+    return ('<html><body><h1>Seite</h1><script type="application/ld+json">'
+            '{"@type":"FAQPage","mainEntity":[%s]}</script></body></html>' % items)
+
+
+@pytest.fixture
+def sources(tmp_path):
+    d = tmp_path / "sources"
+    write_snapshot(d, "https://example.test/x", faq_html(
+        "Wie hoch ist die Gebühr im X-Kurs?",
+        "Wie lange dauert der X-Kurs?",                      # no topic hint -> skipped
+        "KANN ich x-kurs ohne Abitur studieren?"),           # duplicate of template (case-insens.)
+        "2026-12-01", 1, extra={"programme": "x"})
+    write_snapshot(d, "https://example.test/other", faq_html("Welche Zulassung hat Y-Kurs?"),
+                   "2026-12-01", 1, extra={"programme": "other"})
+    return d
+
+
+@pytest.fixture
+def facts_path(tmp_path):
+    p = tmp_path / "facts.json"
+    p.write_text(json.dumps({"programme": "x", "facts": FACTS}), encoding="utf-8")
+    return p
+
+
+def run(tmp_path, sources, facts_path, provider=None, templates=None, **kw):
+    return run_keywords(
+        PROG, facts_path=facts_path, sources_dir=sources, templates=templates or TEMPLATES,
+        section_keys=SECTION_KEYS, allowed_statuses=ALLOWED, provider=provider or NoVolumeProvider(),
+        out_dir=tmp_path / "out", decisions_dir=tmp_path / "dec", now=NOW, **kw)
+
+
+# ---------- validate_keyword_file helpers ----------
+
+def kw(keyword="x-kurs studieren", priority="primary", **over):
+    base = {"keyword": keyword, "topic": "basics", "search_intent": "commercial",
+            "volume": None, "volume_source": "none", "target": "title", "section": "head",
+            "priority": priority, "source": "template:{name} studieren", "must_appear": True,
+            "decision_id": "d_" + keyword}
+    base.update(over)
+    return base
+
+
+def decision(keyword, fact_ids=("f_models",), **over):
+    d = {"id": "d_" + keyword, "step": "seo", "action": "pick", "subject": keyword,
+         "evidence": {"fact_ids": list(fact_ids)}}
+    d.update(over)
+    return d
+
+
+def doc(*keywords):
+    return {"programme": "x", "decided_at": NOW, "keywords": list(keywords)}
+
+
+def check(d, decisions=None, facts=None):
+    if decisions is None:
+        decisions = [decision(k["keyword"]) for k in d["keywords"]]
+    return validate_keyword_file(d, SECTION_KEYS, decisions, FACTS if facts is None else facts,
+                                 ALLOWED)
+
+
+def has(problems, *words):
+    return any(all(w.lower() in p.lower() for w in words) for p in problems)
+
+
+# ---------- volume ----------
+
+class Fake:
+    def __init__(self, name, result):
+        self.name, self._r = name, result
+
+    def lookup(self, keywords):
+        return self._r(keywords) if callable(self._r) else self._r
+
+
+def test_no_volume_provider_returns_none_for_all():
+    p = NoVolumeProvider()
+    assert p.name == "none"
+    assert p.lookup(["a", "b"]) == {"a": None, "b": None}
+
+
+def test_apply_volumes_sets_volume_and_source():
+    out = apply_volumes([{"keyword": "a"}, {"keyword": "b"}],
+                        Fake("fake", {"a": 50, "b": None}))
+    assert [(c["volume"], c["volume_source"]) for c in out] == [(50, "fake"), (None, "fake")]
+
+
+def test_apply_volumes_none_provider_gives_none_and_none_source():
+    out = apply_volumes([{"keyword": "a"}], NoVolumeProvider())
+    assert out[0]["volume"] is None and out[0]["volume_source"] == "none"
+
+
+def test_planted_invented_volume_from_none_provider_raises():
+    # PLANTED: provider "none" returns 1200 = an invented number.
+    with pytest.raises(ValueError):
+        apply_volumes([{"keyword": "a"}], Fake("none", {"a": 1200}))
+
+
+@pytest.mark.parametrize("bad", ["viel", -5, 3.5, True])
+def test_planted_bad_volume_types_raise(bad):
+    # PLANTED: volume that is not a non-negative int (str, negative, float, bool).
+    with pytest.raises(ValueError):
+        apply_volumes([{"keyword": "a"}], Fake("fake", {"a": bad}))
+
+
+def test_planted_provider_returns_unasked_keyword():
+    # PLANTED: provider answers for a keyword nobody asked for.
+    with pytest.raises(ValueError):
+        apply_volumes([{"keyword": "a"}], Fake("fake", {"a": 1, "zzz": 2}))
+
+
+def test_planted_provider_misses_keyword():
+    # PLANTED: provider leaves out a requested keyword.
+    with pytest.raises(ValueError):
+        apply_volumes([{"keyword": "a"}, {"keyword": "b"}], Fake("fake", {"a": 1}))
+
+
+# ---------- candidates ----------
+
+def test_build_candidates_from_templates(tmp_path):
+    cands = build_candidates(PROG, TEMPLATES, tmp_path / "none")
+    by = {c["keyword"]: c for c in cands}
+    assert set(by) >= {"x-kurs studieren", "x-kurs fernstudium", "Kann ich X-Kurs ohne Abitur studieren?"}
+    t = by["x-kurs studieren"]
+    assert (t["section"], t["topic"], t["target"], t["primary_candidate"]) == ("head", "basics", "title", True)
+    assert t["source"] == "template:{name} studieren"
+    assert by["x-kurs fernstudium"]["section"] == "hero"
+    assert by["x-kurs fernstudium"]["needs"] == [{"field": "study_models", "value_contains": "Fernstudium"}]
+    assert by["x-kurs fernstudium"]["primary_candidate"] is False
+
+
+def test_build_candidates_faq_from_own_snapshot_only(sources):
+    cands = build_candidates(PROG, TEMPLATES, sources)
+    kws = {c["keyword"].lower() for c in cands}
+    assert "wie hoch ist die gebühr im x-kurs?" in kws
+    assert "welche zulassung hat y-kurs?" not in kws          # other programme ignored
+    assert "wie lange dauert der x-kurs?" not in kws          # no topic matches
+    faq = next(c for c in cands if c["keyword"].startswith("Wie hoch"))
+    assert (faq["target"], faq["search_intent"], faq["topic"], faq["section"]) == (
+        "faq", "informational", "cost", "cost")
+    assert faq["needs_mode"] == "any"
+    assert {n["field"] for n in faq["needs"]} == {"price", "trial_month", "funding"}
+    assert faq["source"].startswith("src_")
+
+
+def test_build_candidates_template_needs_mode_defaults_to_all(tmp_path):
+    c = build_candidates(PROG, TEMPLATES, tmp_path / "none")[0]
+    assert c["needs_mode"] == "all"
+
+
+def test_build_candidates_drops_case_insensitive_duplicates_first_wins(sources):
+    cands = build_candidates(PROG, TEMPLATES, sources)
+    same = [c for c in cands if c["keyword"].lower() == "kann ich x-kurs ohne abitur studieren?"]
+    assert len(same) == 1 and same[0]["source"].startswith("template:")
+
+
+# ---------- backing / pick ----------
+
+def cand(keyword, needs, **over):
+    c = {"keyword": keyword, "topic": "admission", "search_intent": "commercial",
+         "target": "section", "section": "admission", "needs": needs,
+         "primary_candidate": False, "needs_mode": "all", "source": "template:p",
+         "volume": None, "volume_source": "none"}
+    c.update(over)
+    return c
+
+
+def test_backing_returns_fact_ids_of_usable_facts():
+    c = cand("k", [{"field": "study_models"}])
+    assert backing(c, FACTS, ALLOWED) == ["f_models"]
+
+
+def test_planted_needs_review_fact_does_not_back():
+    # PLANTED: only fact for the field is needs_review (also rejected).
+    c = cand("k", [{"field": "price"}])
+    assert backing(c, FACTS, ALLOWED) == []
+    rej = [fact("f_r", "price", "5", status="rejected")]
+    assert backing(c, rej, ALLOWED) == []
+
+
+def test_planted_value_contains_not_matched_is_not_backed():
+    # PLANTED: fact exists but its value lacks the required text.
+    c = cand("k", [{"field": "study_models", "value_contains": "Dual"}])
+    assert backing(c, FACTS, ALLOWED) == []
+
+
+def test_backing_value_contains_is_case_insensitive():
+    c = cand("k", [{"field": "study_models", "value_contains": "fernSTUDIUM"}])
+    assert backing(c, FACTS, ALLOWED) == ["f_models"]
+
+
+def test_backing_all_vs_any_mode():
+    needs = [{"field": "study_models"}, {"field": "price"}]
+    assert backing(cand("k", needs, needs_mode="all"), FACTS, ALLOWED) == []
+    assert backing(cand("k", needs, needs_mode="any"), FACTS, ALLOWED) == ["f_models"]
+
+
+def test_pick_one_primary_only_backed_and_unbacked_go_to_gaps():
+    cands = [
+        cand("p1", [{"field": "price"}], primary_candidate=True, target="title", section="head"),
+        cand("p2", [{"field": "study_models"}], primary_candidate=True, target="title",
+             section="head", search_intent="informational"),
+        cand("p3", [{"field": "study_models"}], primary_candidate=True, target="title",
+             section="head", search_intent="transactional"),
+    ]
+    picked, gaps = pick_keywords(cands, FACTS, TEMPLATES, ALLOWED)
+    prim = [p for p in picked if p["priority"] == "primary"]
+    assert [p["keyword"] for p in prim] == ["p3"]                 # best-scoring backed one
+    assert prim[0]["must_appear"] is True and prim[0]["section"] == "head"
+    assert "p1" in [g["keyword"] for g in gaps]
+    assert next(g for g in gaps if g["keyword"] == "p1")["missing_fields"] == ["price"]
+
+
+def test_no_backed_primary_means_no_primary_no_fallback():
+    cands = [cand("p1", [{"field": "price"}], primary_candidate=True, target="title", section="head"),
+             cand("s1", [{"field": "study_models"}], section="hero", topic="basics")]
+    picked, _ = pick_keywords(cands, FACTS, TEMPLATES, ALLOWED)
+    assert [p["priority"] for p in picked] == ["secondary"]
+
+
+def test_pick_secondary_best_per_section_rest_long_tail_and_limits():
+    t = copy.deepcopy(TEMPLATES)
+    t["limits"] = {"max_secondary": 1, "max_long_tail": 1}
+    cands = [
+        cand("a-admission", [{"field": "study_models"}], search_intent="transactional"),
+        cand("b-admission", [{"field": "study_models"}], search_intent="informational"),
+        cand("c-hero", [{"field": "study_models"}], section="hero", topic="basics"),
+        cand("d-faq", [{"field": "study_models"}], target="faq", section="admission",
+             search_intent="informational"),
+    ]
+    picked, _ = pick_keywords(cands, FACTS, t, ALLOWED)
+    sec = [p["keyword"] for p in picked if p["priority"] == "secondary"]
+    lt = [p for p in picked if p["priority"] == "long_tail"]
+    assert sec == ["a-admission"] and len(lt) == 1 and len(picked) == 2
+    assert all(p["must_appear"] is (p["target"] == "faq") for p in lt)
+
+
+def test_pick_tie_broken_alphabetically_and_deterministic():
+    cands = [cand("zebra", [{"field": "study_models"}]), cand("apfel", [{"field": "study_models"}])]
+    a, _ = pick_keywords(cands, FACTS, TEMPLATES, ALLOWED)
+    b, _ = pick_keywords(list(reversed(cands)), FACTS, TEMPLATES, ALLOWED)
+    assert [p["keyword"] for p in a if p["priority"] == "secondary"] == ["apfel"]
+    assert a == b
+
+
+def test_pick_score_formula():
+    picked, _ = pick_keywords([cand("k", [{"field": "study_models"}], search_intent="transactional")],
+                              FACTS, TEMPLATES, ALLOWED)
+    assert picked[0]["score"] == 31 and picked[0]["fact_ids"] == ["f_models"]
+
+
+# ---------- validate_keyword_file ----------
+
+def test_valid_doc_has_no_problems():
+    d = doc(kw(), kw("x-kurs fernstudium", "secondary", target="heading", section="hero",
+                    source="template:y"))
+    assert check(d) == []
+
+
+def test_valid_doc_real_provider_with_no_data_is_ok():
+    d = doc(kw(volume=None, volume_source="semrush"))
+    assert check(d) == []
+
+
+def test_planted_invented_volume_with_none_source_flagged():
+    # PLANTED: volume 1200 while volume_source is "none".
+    assert has(check(doc(kw(volume=1200, volume_source="none"))), "volume")
+
+
+@pytest.mark.parametrize("bad", ["viel", -5, 3.5, True])
+def test_planted_bad_volume_in_file_flagged(bad):
+    # PLANTED: volume of wrong type/range in the file.
+    assert has(check(doc(kw(volume=bad, volume_source="semrush"))), "volume")
+
+
+def test_planted_keyword_without_facts_in_decision_flagged():
+    # PLANTED: decision evidence has no fact ids (keyword with no fact behind it).
+    d = doc(kw())
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=())]), "fact")
+
+
+def test_planted_keyword_backed_by_needs_review_fact_flagged():
+    # PLANTED: decision cites a fact that is needs_review.
+    d = doc(kw())
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_price",))]), "f_price")
+
+
+def test_planted_keyword_backed_by_unknown_fact_flagged():
+    # PLANTED: decision cites a fact id that does not exist.
+    d = doc(kw())
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_nope",))]), "f_nope")
+
+
+def test_planted_decision_id_missing_flagged():
+    # PLANTED: field decision_id absent.
+    k = kw()
+    del k["decision_id"]
+    assert has(check(doc(k), []), "decision_id")
+
+
+def test_planted_decision_id_unknown_flagged():
+    # PLANTED: decision_id not in the log.
+    assert has(check(doc(kw(decision_id="d_ghost")), [decision("x-kurs studieren")]), "d_ghost")
+
+
+@pytest.mark.parametrize("over", [{"subject": "anderes keyword"}, {"action": "gap"}, {"step": "facts"}])
+def test_planted_decision_subject_action_step_mismatch_flagged(over):
+    # PLANTED: the decision exists but is about another keyword / is a gap / is another step.
+    d = doc(kw())
+    assert check(d, [decision("x-kurs studieren", **over)]) != []
+
+
+def test_planted_two_primaries_flagged():
+    # PLANTED: two keywords with priority primary.
+    d = doc(kw(), kw("zweites", "primary"))
+    assert has(check(d), "primary")
+
+
+def test_planted_section_sidebar_flagged():
+    # PLANTED: section "sidebar" is not a page section.
+    assert has(check(doc(kw(section="sidebar"))), "section")
+
+
+def test_planted_target_footer_flagged():
+    # PLANTED: target "footer" is not an allowed target.
+    assert has(check(doc(kw(target="footer"))), "target")
+
+
+def test_planted_empty_source_flagged():
+    # PLANTED: keyword without a source.
+    assert has(check(doc(kw(source=""))), "source")
+
+
+def test_planted_duplicate_keyword_flagged():
+    # PLANTED: same keyword twice.
+    d = doc(kw(), kw("x-kurs studieren", "secondary"))
+    assert has(check(d), "duplicate")
+
+
+def test_planted_missing_field_and_bad_enums_flagged():
+    # PLANTED: missing must_appear; bad topic; bad search_intent; bad priority.
+    k = kw()
+    del k["must_appear"]
+    assert has(check(doc(k)), "must_appear")
+    assert has(check(doc(kw(topic="wetter"))), "topic")
+    assert has(check(doc(kw(search_intent="lustig"))), "search_intent")
+    assert has(check(doc(kw(priority="tertiary"))), "priority")
+
+
+# ---------- run_keywords end to end ----------
+
+def test_run_writes_valid_file_with_at_most_one_primary(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    f = tmp_path / "out" / "x.json"
+    assert f.exists() and json.loads(f.read_text(encoding="utf-8")) == d
+    assert d["programme"] == "x" and d["decided_at"] == NOW
+    prios = [k["priority"] for k in d["keywords"]]
+    assert prios.count("primary") == 1
+    order = {"primary": 0, "secondary": 1, "long_tail": 2}
+    assert prios == sorted(prios, key=order.get)
+    decs = load_decisions(tmp_path / "dec", "x")
+    assert validate_keyword_file(d, SECTION_KEYS, decs, FACTS, ALLOWED) == []
+
+
+def test_run_decision_ids_exist_in_seo_log(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    by_id = {x["id"]: x for x in load_decisions(tmp_path / "dec", "x")}
+    for k in d["keywords"]:
+        dec = by_id[k["decision_id"]]
+        assert (dec["step"], dec["action"], dec["subject"], dec["who"]) == (
+            "seo", "pick", k["keyword"], "pipeline")
+        assert dec["evidence"]["fact_ids"]
+
+
+def test_run_without_provider_volume_is_none_everywhere_and_gap_logged(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    assert all(k["volume"] is None and k["volume_source"] == "none" for k in d["keywords"])
+    gaps = [x for x in load_decisions(tmp_path / "dec", "x")
+            if x["subject"] == "search_volume"]
+    assert len(gaps) == 1 and gaps[0]["action"] == "gap" and gaps[0]["step"] == "seo"
+    assert gaps[0]["reason"].strip()
+
+
+def test_run_unbacked_template_is_gap_decision_not_in_file(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    assert "x-kurs kosten" not in [k["keyword"] for k in d["keywords"]]
+    gap = next(x for x in load_decisions(tmp_path / "dec", "x") if x["subject"] == "x-kurs kosten")
+    assert gap["action"] == "gap" and gap["evidence"]["missing_fields"] == ["price"]
+
+
+def test_run_faq_from_own_snapshot_picked_other_programme_ignored(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    kws = {k["keyword"].lower(): k for k in d["keywords"]}
+    q = kws["wie hoch ist die gebühr im x-kurs?"]       # backed by trial_month (any-mode)
+    assert q["target"] == "faq" and q["search_intent"] == "informational"
+    assert q["source"].startswith("src_")
+    assert "welche zulassung hat y-kurs?" not in kws
+    assert all("y-kurs" not in x["subject"].lower() for x in load_decisions(tmp_path / "dec", "x"))
+
+
+def test_run_second_run_adds_no_decisions(tmp_path, sources, facts_path):
+    d1 = run(tmp_path, sources, facts_path)
+    p = tmp_path / "dec" / "x.jsonl"
+    before = p.read_text(encoding="utf-8")
+    d2 = run(tmp_path, sources, facts_path)
+    assert p.read_text(encoding="utf-8") == before
+    assert d1 == d2
+
+
+def test_run_no_backed_primary_gives_zero_primaries_and_valid(tmp_path, sources, facts_path):
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"][0]["needs"] = [{"field": "price"}]            # primary now unbacked
+    d = run(tmp_path, sources, facts_path, templates=t)
+    assert [k for k in d["keywords"] if k["priority"] == "primary"] == []
+    decs = load_decisions(tmp_path / "dec", "x")
+    assert validate_keyword_file(d, SECTION_KEYS, decs, FACTS, ALLOWED) == []
+
+
+def test_run_reason_is_nonempty_and_names_a_backing_field(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    by_id = {x["id"]: x for x in load_decisions(tmp_path / "dec", "x")}
+    facts_by_id = {f["id"]: f for f in FACTS}
+    for k in d["keywords"]:
+        dec = by_id[k["decision_id"]]
+        fields = [facts_by_id[i]["field"] for i in dec["evidence"]["fact_ids"]]
+        assert dec["reason"].strip()
+        assert any(f in dec["reason"] for f in fields), dec["reason"]
+
+
+def test_run_invalid_result_raises_and_writes_nothing(tmp_path, sources, facts_path):
+    # PLANTED: provider invents a volume under the name "none" -> run must refuse.
+    bad = Fake("none", lambda ks: {k: 1200 for k in ks})
+    with pytest.raises(ValueError):
+        run(tmp_path, sources, facts_path, provider=bad)
+    assert not (tmp_path / "out" / "x.json").exists()
+
+
+def test_run_with_real_provider_volume_is_carried_into_file(tmp_path, sources, facts_path):
+    prov = Fake("fake", lambda ks: {k: (500 if k == "x-kurs studieren" else None) for k in ks})
+    d = run(tmp_path, sources, facts_path, provider=prov)
+    prim = next(k for k in d["keywords"] if k["priority"] == "primary")
+    assert (prim["volume"], prim["volume_source"]) == (500, "fake")
+    # Some keywords have no volume from the real provider: logged as a gap naming that provider.
+    gap = [x for x in load_decisions(tmp_path / "dec", "x") if x["subject"] == "search_volume"]
+    assert len(gap) == 1 and gap[0]["evidence"]["provider"] == "fake"
+    assert "No keyword data source is connected" not in gap[0]["reason"]
+
+
+def test_planted_template_with_unknown_topic_raises(tmp_path):
+    # PLANTED: template names a topic that has no section.
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"].append({"pattern": "iu {name}", "topic": "wetter", "search_intent": "navigational",
+                           "target": "meta", "needs": [{"field": "degree"}]})
+    with pytest.raises(ValueError, match="wetter"):
+        build_candidates(PROG, t, tmp_path / "none")
+
+
+def test_real_templates_file_builds():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    cands = build_candidates(PROG, t, ROOT / "does-not-exist")
+    assert len(cands) == len(t["templates"])
+
+
+def test_planted_faq_question_needs_a_fact_that_answers_it(tmp_path):
+    # PLANTED: "how long" question while only an exam fact exists -> must not be backed.
+    t = copy.deepcopy(TEMPLATES)
+    t["topics"]["time_model"] = {"section": "time_model",
+                                 "hints": {"lange": ["duration"], "prüfung": ["exam_format"]}}
+    d = tmp_path / "s"
+    write_snapshot(d, "https://example.test/x2", faq_html("Wie lange studiert man X-Kurs?"),
+                   "2026-12-01", 1, extra={"programme": "x"})
+    c = next(c for c in build_candidates(PROG, t, d) if c["keyword"].startswith("Wie lange"))
+    assert c["needs"] == [{"field": "duration"}]
+    facts = [fact("f_exam", "exam_format", "online")]
+    assert backing(c, facts, ALLOWED) == []
+
+
+def test_keyword_no_longer_picked_is_logged_as_drop(tmp_path, sources, facts_path):
+    # PLANTED: a keyword picked in run 1 disappears in run 2; the log must not keep it as "pick".
+    from pipeline.decisions import latest
+    run(tmp_path, sources, facts_path)
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"] = [x for x in t["templates"] if x["pattern"] != "{name} fernstudium"]
+    run(tmp_path, sources, facts_path, templates=t)
+    now = latest(load_decisions(tmp_path / "dec", "x"))
+    assert now["x-kurs fernstudium"]["action"] == "drop"
+
+
+def test_planted_failed_check_writes_no_decisions(tmp_path, sources, facts_path):
+    # PLANTED: page has no "hero" section -> file check fails -> neither log nor file written.
+    with pytest.raises(ValueError, match="section"):
+        run_keywords(PROG, facts_path=facts_path, sources_dir=sources, templates=TEMPLATES,
+                     section_keys=SECTION_KEYS - {"hero"}, allowed_statuses=ALLOWED,
+                     provider=NoVolumeProvider(), out_dir=tmp_path / "out",
+                     decisions_dir=tmp_path / "dec", now=NOW)
+    assert not (tmp_path / "dec" / "x.jsonl").exists()
+    assert not (tmp_path / "out" / "x.json").exists()
+
+
+def test_backed_but_over_limit_is_logged_as_skip(tmp_path, sources, facts_path):
+    from pipeline.decisions import latest
+    t = copy.deepcopy(TEMPLATES)
+    t["limits"] = {"max_secondary": 0, "max_long_tail": 0}
+    run(tmp_path, sources, facts_path, templates=t)
+    now = latest(load_decisions(tmp_path / "dec", "x"))
+    assert now["x-kurs fernstudium"]["action"] == "skip"
+
+
+def test_planted_hint_inside_another_word_does_not_match(tmp_path):
+    # PLANTED: "nc" inside "Chancen" must not make it an admission question.
+    d = tmp_path / "s"
+    write_snapshot(d, "https://example.test/x3", faq_html("Welche Chancen bietet der X-Kurs?"),
+                   "2026-12-01", 1, extra={"programme": "x"})
+    assert not any(c["keyword"].startswith("Welche Chancen")
+                   for c in build_candidates(PROG, TEMPLATES, d))
+
+
+def test_rerun_without_changes_keeps_decided_at(tmp_path, sources, facts_path):
+    kwargs = dict(facts_path=facts_path, sources_dir=sources, templates=TEMPLATES,
+                  section_keys=SECTION_KEYS, allowed_statuses=ALLOWED, provider=NoVolumeProvider(),
+                  out_dir=tmp_path / "out", decisions_dir=tmp_path / "dec")
+    d1 = run_keywords(PROG, **kwargs)
+    d2 = run_keywords(PROG, **kwargs)
+    assert d1 == d2
+
+
+def test_planted_decision_id_not_latest_flagged():
+    # PLANTED: file points at an old pick; a later decision (drop) is the one that counts.
+    d = doc(kw())
+    old = decision("x-kurs studieren")
+    newer = {"id": "d_new", "step": "seo", "action": "drop", "subject": "x-kurs studieren",
+             "evidence": {}}
+    assert has(check(d, [old, newer]), "latest")

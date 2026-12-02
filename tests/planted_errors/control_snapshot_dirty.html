@@ -1,0 +1,12 @@
+<!-- PLANTS: a copied page with a script, a form, an input, an on* attribute, a script-scheme link
+     and two CTA links. control_page() must strip the dirt and rewire only the CTA links. -->
+<html><head><title>Hub</title><script src="https://tracker.example/a.js"></script>
+<script>document.cookie = "x=1";</script></head>
+<body onload="evil()">
+<form action="https://example.com/lead"><input name="email" type="text"><button>Senden</button></form>
+<a href="https://example.com/brochure" onclick="evil()">Studienbroschüre
+   anfordern</a>
+<a href="javascript:evil()">Bewerbung</a>
+<a href="https://example.com/other">Zur Übersicht</a>
+<div data-x="1" onmouseover="evil()">Text</div>
+</body></html>

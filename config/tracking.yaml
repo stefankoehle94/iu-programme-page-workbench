@@ -1,0 +1,57 @@
+# Local serving + own tracker (Handover §6.1, Phase 7).
+# Events land in data/tracking/events.jsonl, one JSON object per line.
+# No cookies, no storage in the browser, no IP, no user agent, no referrer.
+
+events_file: data/tracking/events.jsonl
+
+server:
+  host: 127.0.0.1        # local only
+  port: 8765
+
+# Shown on every served page. Handover §6.1.
+banner: "Fallstudie – nicht die offizielle IU-Seite"
+thanks_title: "Danke – das ist eine Fallstudie"
+thanks_text: "Hier würde es weitergehen. Diese Seite ist eine Fallstudie: Es gibt kein Formular, und wir speichern keine Daten über Dich."
+
+# The only event types the tracker accepts.
+event_types: [page_view, scroll_depth, section_reached, cta_click]
+scroll_depths: [25, 50, 75, 100]
+
+# Fields an event may carry. Any other key = the whole event is rejected.
+# Set by the server, never by the browser: ts, simulated, run_id.
+fields:
+  common: [event, page, variant, intent, view_id]
+  scroll_depth: [depth]
+  section_reached: [section]
+  cta_click: [cta_label]
+
+# Page variants the tracker accepts. Phase 6/8 add their variant ids here.
+variants: [default, control]
+
+# section_reached only accepts the page section keys from config/build.yaml (read at load).
+
+# Entry intent comes from ?intent= on the page URL (Handover §5.2 A).
+# Values not on this list are stored as "other"; no intent = "none".
+# Same entry points as the Phase 6 chips (Handover §5.2 B). Adjust here, not in code.
+intents: [ohne-abitur, berufsbegleitend, quereinstieg, karrierewechsel, budget]
+
+# CTA labels on our own pages. A cta_click is stored with its label only if the label is
+# here or in control_cta_labels; any other label is stored as "other" (no free text).
+page_cta_labels:
+  - "Studienbroschüre anfordern"
+
+# Control page = cleaned copy of today's iu.de hub snapshot (Stefan 2026-12-02).
+# Links whose visible text is on this list count as CTAs: they lead to the thank-you
+# page and send a cta_click with their original label. Labels seen on the hub snapshots.
+control_cta_labels:
+  - "Studienbroschüre anfordern"
+  - "Jetzt Studienbroschüre kostenlos anfordern"
+  - "Infomaterial anfordern"
+  - "Bewerbung"
+  - "Studienberatung"
+
+# Other hosts the control page may load images, styles and fonts from (besides its own).
+# Today's hub loads its photos from res.cloudinary.com (IU's image service). Stefan allowed
+# it on 2026-12-02 so the control page looks like the real one; that service then sees
+# the visitor's image requests. We still store nothing about them.
+control_extra_hosts: [res.cloudinary.com]

@@ -1,3 +1,5 @@
-# Keyword brief per page (programme slug). Filled by Stefan / IU — never invented by the pipeline.
-# Search volume needs a data source (Google Trends / Keyword Planner / paid API): decided later.
+# LEGACY manual keyword brief (read by the Workbench's old keyword score in app/).
+# Since 2026-12-02 the pipeline picks keywords itself, backed by facts, with every decision logged
+# (data/decisions/<slug>.jsonl). Output: data/keywords/<slug>.json, made by pipeline/keywords/
+# (docs/keyword_loop.md). Search volume: no data source connected yet (gap; the user chooses).
 pages: {}

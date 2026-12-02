@@ -12,3 +12,5 @@ corrected, open issues, time spent.
 | 2026-12-01 | UI v1 | [2026-12-01_workbench_v1.md](2026-12-01_workbench_v1.md) | Workbench v1 with full page preview and review; ready for review |
 | 2026-12-01 | UI v2 | [2026-12-01_workbench_v2.md](2026-12-01_workbench_v2.md) | Page journey, checks on the page, editable rules; ready for review |
 | 2026-12-02 | 4 | [2026-12-02_phase4.md](2026-12-02_phase4.md) | page build code + 16 planted errors; real page blocked (CLI too old, 1 usable fact) |
+| 2026-12-02 | 7 | [2026-12-02_phase7.md](2026-12-02_phase7.md) | local server, own tracker, seeded visitor simulator; ready for review |
+| 2026-12-02 | 4 (step 4) | [2026-12-02_step4_keywords.md](2026-12-02_step4_keywords.md) | keyword service + map for Soziale Arbeit; no volume source yet |
