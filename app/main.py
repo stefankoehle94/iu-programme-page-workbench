@@ -112,20 +112,36 @@ def review_form(target_type: str, target_id: str, key: str, source_hash: str | N
 def pages_screen() -> None:
     st.header("Pages")
     steps = workflow.load_steps()
+    progs = programmes()
+    last_checked = refresh_view.refresh_api()[0]
     rows = []
-    for p in programmes():
+    for p in progs:
         prog = workflow.page_progress(p, steps, SOURCES, FACTS, PAGES)
         done = sum(v == "done" for v in prog["steps"].values())
+        log, broken = decisionlog.load_decisions_safe(DECISIONS, p["slug"])
+        if broken:                         # one broken log never takes the screen down
+            st.warning(f"{p['name']}: {broken}. Shown as 'waits for you'.")
+            status = "waits"
+        else:
+            status = workflow.page_status(decisionlog.open_exceptions(log),
+                                          (PAGES / p["slug"] / "default.html").exists())
         rows.append({"page": p["name"], "slug": p["slug"], "degree": p.get("degree", ""),
-                     "progress": f"{done}/{len(steps)}",
+                     "progress": f"{done}/{len(steps)}", "status": status,
+                     "checked": refresh_view.last_checked_short(p["slug"], ROOT, last_checked),
                      **{f"{s['id']} {s['key']}": ICON[prog["steps"][s["key"]]] for s in steps}})
-    st.caption("Click a page name to open it. ✅ done · ⬜ to do · ❌ failed · "
-               "○ not built yet (lights up with its phase)")
-    st.html(pages_table(rows, steps))
+    c1, c2 = st.columns([3, 2])
+    query = c1.text_input("Search pages", placeholder="Name or short name", key="pages_q")
+    status = c2.selectbox("Show", list(workflow.PAGE_STATUSES),
+                          format_func=lambda k: workflow.PAGE_STATUSES[k], key="pages_status")
+    shown = workflow.filter_pages(rows, query, status)
+    st.caption(f"{len(shown)} of {len(rows)} pages · waits for you first · click a page name to "
+               "open it. ✅ done · ⬜ to do · ❌ failed · ○ not built yet")
+    st.html(pages_table(shown, steps) if shown else
+            "<p class='wb-notrun'>No page matches. Clear the search or the filter.</p>")
     st.caption("How the pipeline works, step by step: see **How it works** in the sidebar.")
-    pick = st.selectbox("Create a page end to end", [p["slug"] for p in programmes()],
-                        format_func=lambda s: next(p["name"] for p in programmes()
-                                                   if p["slug"] == s), key="create_pick")
+    names = {p["slug"]: p["name"] for p in progs}
+    pick = st.selectbox("Create a page end to end (type to search)", list(names),
+                        format_func=lambda s: names[s], key="create_pick")
     create_page_button(pick, key="create_pages")
 
     with st.expander("+ New page"):
@@ -229,6 +245,44 @@ def new_page_form() -> None:
                        + ". Open it and click Create page.")
 
 
+REFRESH_CFG = ROOT / "config" / "refresh.yaml"
+
+
+def _log_switch(slug: str, subject: str, mode: str) -> None:
+    decisionlog.append_decision(
+        DECISIONS, slug, step="research", subject=subject, action=f"auto_refresh_{mode}",
+        who="user", evidence={"file": "config/refresh.yaml", "mode": mode},
+        reason=f"The user set the daily source check to '{mode}'.")
+
+
+def _apply_switch(slug: str | None, widget_key: str, to_mode) -> None:
+    """on_change: runs only on a real click, so a hand edit of the file is never overwritten."""
+    mode = to_mode(st.session_state[widget_key])
+    try:
+        refresh_view.set_auto_refresh(REFRESH_CFG, slug, mode)
+        _log_switch(slug or "all-programmes", f"auto_refresh:{slug}" if slug else "auto_refresh",
+                    mode)
+    except ValueError as e:
+        st.session_state["_switch_error"] = str(e)
+
+
+def refresh_switch(slug: str) -> None:
+    """Per page: check its sources daily? use the global setting / on / off (default: global,
+    which is off). A refresh that changes the page makes a new version that waits for publish."""
+    state = refresh_view.auto_refresh_state(REFRESH_CFG, slug)
+    labels = {"global": f"Use the setting for all pages (now {'on' if state['global'] else 'off'})",
+              "on": "On: check this page's sources every day",
+              "off": "Off: never check automatically"}
+    key = f"refresh_{slug}_{state['mode']}_{state['global']}"     # follows the file
+    st.selectbox("Check sources daily", list(labels), format_func=labels.get,
+                 index=list(labels).index(state["mode"]), key=key,
+                 on_change=_apply_switch, args=(slug, key, lambda m: m),
+                 help="A change found by the daily check becomes a new version that waits "
+                      "for you to publish; the live page never changes by itself.")
+    if err := st.session_state.pop("_switch_error", None):
+        st.error(err)
+
+
 def edit_brief_form(prog: dict) -> None:
     """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
     IU page. Logged who=user; Create page uses it on the next run."""
@@ -266,10 +320,13 @@ def pages_table(rows: list[dict], steps: list[dict]) -> str:
     for r in rows:
         link = f"?page={escape(r['slug'])}"
         cells = "".join("<td>" + r[f"{s['id']} {s['key']}"] + "</td>" for s in steps)
+        status = workflow.PAGE_STATUSES.get(r.get("status"), "")
         body += (f"<tr><td><a href='{link}' target='_self'>{escape(r['page'])}</a></td>"
-                 f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>{cells}</tr>")
+                 f"<td>{escape(r['degree'])}</td><td>{r['progress']}</td>"
+                 f"<td class='wb-st-{escape(r.get('status', ''))}'>{escape(status)}</td>{cells}"
+                 f"<td class='wb-checked'>{escape(r.get('checked', ''))}</td></tr>")
     return ("<table class='wb-pages'><thead><tr><th>Page</th><th>Degree</th><th>Done</th>"
-            f"{head}</tr></thead><tbody>{body}</tbody></table>")
+            f"<th>Status</th>{head}<th>Sources</th></tr></thead><tbody>{body}</tbody></table>")
 
 
 # ---------- screen 2: page workspace ----------
@@ -344,6 +401,7 @@ def step_panel(step: dict, prog: dict) -> None:
         st.caption(f"Comes in phase {step['phase']}.")
     if key == "define":
         st.write(f"Hub page: {prog.get('hub_url') or '— (new programme, needs a brief)'}")
+        refresh_switch(prog["slug"])
         edit_brief_form(prog)
     elif key == "research":
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == prog["slug"]]
@@ -807,6 +865,14 @@ def patterns() -> None:
 
 def system_screen() -> None:
     st.header("System")
+    glob = refresh_view.auto_refresh_state(REFRESH_CFG, "")["global"]
+    key = f"refresh_global_{glob}"                               # follows the file
+    st.toggle("Check sources daily (all pages)", value=glob, key=key,
+              on_change=_apply_switch, args=(None, key, lambda on: "on" if on else "off"),
+              help="Off by default. Each page can override this in its step 1. A change found "
+                   "by the check becomes a new version that waits for you to publish.")
+    if err := st.session_state.pop("_switch_error", None):
+        st.error(err)
     st.caption("Developer things: tests and a full data refresh.")
     for kind, label, args in (("pytest", "Run tests", [PY, "-m", "pytest", "-q", "--color=no"]),
                               ("fetch", "Re-fetch all pages", [PY, "-m", "pipeline.run", "fetch"])):

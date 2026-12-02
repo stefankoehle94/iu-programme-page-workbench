@@ -109,6 +109,8 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-pages a{font-weight:700;color:var(--wb-text)}
 .wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}
 .wb-notrun{color:var(--wb-muted)}
+.wb-pages td[class^=wb-st-]{white-space:nowrap}.wb-st-waits{color:var(--wb-error);font-weight:700}.wb-st-ready{font-weight:700}
+.wb-checked{color:var(--wb-muted);font-size:13px}
 .wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
 .wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
 """

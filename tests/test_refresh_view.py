@@ -69,3 +69,21 @@ def test_promote_errors_become_a_plain_message(tmp_path):
         raise OSError("disk full")
     with pytest.raises(RuntimeError, match="disk full"):
         publish_version("x", "v1", tmp_path, boom)
+
+
+def test_short_form_for_the_pages_table():
+    from app.refresh_view import last_checked_short
+    assert last_checked_short("x", ".", lambda s, r: "2026-12-02T08:00:00Z") == "2026-12-02 08:00"
+    assert last_checked_short("x", ".", lambda s, r: None) == "never"
+    assert last_checked_short("x", ".", None) == "not available yet"
+
+
+def test_last_checked_dict_shape_from_the_refresh_module():
+    """pipeline.refresh.last_checked returns {last_checked, last_rebuilt}."""
+    from app.refresh_view import last_checked_short
+    f = lambda s, r: {"last_checked": "2026-12-02T08:00:00Z", "last_rebuilt": None}
+    assert last_checked_text("x", ".", f) == "Last checked 2026-12-02T08:00:00Z"
+    assert last_checked_short("x", ".", f) == "2026-12-02 08:00"
+    g = lambda s, r: {"last_checked": None, "last_rebuilt": None}
+    assert last_checked_text("x", ".", g) == "Never checked"
+    assert last_checked_short("x", ".", g) == "never"
