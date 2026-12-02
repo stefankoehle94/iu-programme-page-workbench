@@ -98,7 +98,6 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-box.wb-user .wb-who{background:var(--wb-accent);color:var(--wb-text);border:2px solid var(--wb-text)}
 .wb-lane{border-radius:16px;padding:16px 20px;margin-top:14px;font:16px/1.5 var(--wb-font);color:var(--wb-text)}
 .wb-lane.wb-exc-lane{border:2px dashed var(--wb-error);background:var(--wb-error-light)}
-.wb-lane.wb-loop{border:2px dashed var(--wb-muted)}
 .wb-legend{display:flex;gap:20px;font-size:14px;margin-top:14px;color:var(--wb-muted)}
 .wb-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;
   border:1px solid var(--wb-muted)}

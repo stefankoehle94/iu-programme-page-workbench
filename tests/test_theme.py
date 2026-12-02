@@ -93,9 +93,9 @@ def test_diagram_has_four_boxes_user_at_start_and_publish():
 
 def test_every_box_names_only_steps_that_exist():
     """Control 2026-12-02: each box names the real strip steps, and only those."""
-    from app.workflow import FLOW, LOOP_STEPS, load_steps
+    from app.workflow import FLOW, load_steps
     keys = {s["key"] for s in load_steps()}
-    used = [k for box in FLOW for k in box["steps"]] + list(LOOP_STEPS)
+    used = [k for box in FLOW for k in box["steps"]]
     assert set(used) <= keys
     assert sorted(used) == sorted(keys)                  # every step appears exactly once
 
@@ -120,8 +120,7 @@ def test_box_one_is_define_or_find_not_one_click():
 def test_numbers_come_from_settings_and_unbuilt_steps_say_so():
     out = how_it_works_html({}, {"target_score": 77, "max_rounds": 5})
     assert "77" in out and "5 rounds" in out
-    lane = out.split("wb-loop")[1]
-    assert "6 Variants · 7 Personalise · 8 Track (not built yet)" in lane
+    assert "not built" not in out                         # steps 6–8 are gone (reset)
 
 
 @pytest.mark.parametrize("pages,shown", [([], False),
@@ -132,10 +131,6 @@ def test_hand_saved_sentence_only_when_pages_need_it(pages, shown):
     assert ("saved by hand" in out) is shown
 
 
-def test_track_lane_says_it_is_not_built():
-    """Tracking and A/B were removed with the scope reduction (2026-12-02): never shown as built."""
-    lane = how_it_works_html({}).split("wb-loop")[1]
-    assert "8 Track" in lane and "simulated visitors" not in lane
 
 
 def test_built_flags_match_the_code():
@@ -144,19 +139,16 @@ def test_built_flags_match_the_code():
     from app.workflow import load_steps
     root = Path(__file__).parent.parent
     code = {"research": "pipeline/fetch.py", "facts": "pipeline/fact_decide.py",
-            "seo": "pipeline/keywords/service.py", "write": "pipeline/build/loop.py",
-            "tracking": "pipeline/experiments/analyse.py"}   # removed 2026-12-02: not built
+            "seo": "pipeline/keywords/service.py", "write": "pipeline/build/loop.py"}
     for s in load_steps():
         if s["key"] in code:
             assert s["built"] == (root / code[s["key"]]).exists(), s["key"]
-    built = {s["key"]: s["built"] for s in load_steps()}
-    assert built["variants"] is False and built["interact"] is False   # section-reorder stand-in only
 
 
-def test_diagram_shows_exceptions_logging_and_the_loop():
+def test_diagram_shows_exceptions_and_logging_without_a_loop():
     out = how_it_works_html({})
     assert "Exceptions go to the user" in out and "logged with its reason" in out
-    assert "overrule" in out and "Learning loop" in out
+    assert "overrule" in out and "Learning loop" not in out   # steps 6–8 removed (reset)
     assert "Stefan" not in out
 
 

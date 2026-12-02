@@ -96,8 +96,8 @@ def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url:
 
 
 # ---------- How it works (Workbench v3, approved 2026-12-02): the automated flow ----------
-# Four big boxes: the user starts, agents decide and log, the user publishes. Exceptions and
-# the learning loop as lanes below. Styles live in app/theme.py (IU tokens).
+# Four big boxes: the user starts, agents decide and log, the user publishes. Exceptions in
+# the exception lane below. Styles live in app/theme.py (IU tokens).
 # Every sentence must be true of the code (Control check 2026-12-02); numbers come from
 # config/settings.yaml, step names from config/workflow.yaml.
 FLOW = [
@@ -122,31 +122,12 @@ FLOW = [
              "iu.de or a CMS.",
      "agents": ()},
 ]
-LOOP_STEPS = ("variants", "interact", "tracking")
 EXCEPTION_LANE = ("<b>Exceptions go to the user</b> · any step can stop here: a top fact is "
                   "missing · a conflict the rules can't settle · a check still fails after "
                   "{max_rounds} rounds · a step failed or isn't built. Everything else is decided "
                   "by the pipeline and <b>logged with its reason</b>; the user can overrule any "
                   "decision.")
-# What each loop step does once built (true of the code on main, 2026-12-02)
-LOOP_TEXT = {"variants": "variants per entry point",
-             "interact": "personalisation for what the visitor tells us",
-             "tracking": "tracking of real visitors (removed with the scope reduction, "
-                         "2026-12-02)"}
 HAND_SAVED = "Some official pages must be saved by hand first. "
-
-
-def _loop_lane(steps: dict) -> str:
-    """Built loop steps say what they do; unbuilt ones are named 'not built yet'."""
-    from html import escape
-    name = lambda k: f"{steps[k]['id']} {steps[k]['short']}"
-    built = [k for k in LOOP_STEPS if steps[k].get("built")]
-    todo = [k for k in LOOP_STEPS if not steps[k].get("built")]
-    parts = [f"<b>{escape(name(k))}</b>: {LOOP_TEXT[k]}" for k in built]
-    if todo:
-        parts.append(f"<b>{escape(' · '.join(name(k) for k in todo))} (not built yet)</b>: "
-                     + " and ".join(LOOP_TEXT[k] for k in todo))
-    return "<b>↻ Learning loop (after publish)</b> · " + " · ".join(parts) + "."
 
 
 def how_it_works_html(models: dict, settings: dict | None = None,
@@ -175,7 +156,6 @@ def how_it_works_html(models: dict, settings: dict | None = None,
             + (f"<div class='wb-models'>{' · '.join(used)}</div>" if used else "") + "</div>")
     return ("<div class='wb-flow'>" + "".join(boxes) + "</div>"
             f"<div class='wb-lane wb-exc-lane'>{EXCEPTION_LANE.format(**nums)}</div>"
-            f"<div class='wb-lane wb-loop'>{_loop_lane(steps)}</div>"
             "<div class='wb-legend'><span><span class='wb-dot wb-dot-user'>"
             "</span>the user</span><span><span class='wb-dot wb-dot-agent'>"
             "</span>agents: decide and log</span><span><span class='wb-dot wb-dot-exc'></span>exception</span></div>")
