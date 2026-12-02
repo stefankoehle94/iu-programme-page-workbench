@@ -1,0 +1,110 @@
+[
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit)",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "price",
+    "value": "0 € mtl.",
+    "quote": "Vollzeit 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner zahlt die Studiengebühren",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Kein Numerus Clausus",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "quote": "Abschluss : B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "IU ist staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Systemakkreditiert; Studiengang als duales Präsenzstudium akkreditiert",
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Mit allgemeiner oder fachgebundener Hochschulreife direkt zugelassen",
+    "quote": "Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mind. zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung im erlernten Beruf, zunächst Probestudium",
+    "quote": "abgeschlossene mindestens zweijährige Berufsausbildung * mindestens drei Jahre Berufserfahrung ** im erlernten Beruf",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Meisterprüfung berechtigt zum Studienstart",
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "model": null
+  },
+  {
+    "field": "public_funding",
+    "value": "Als Studierende:r im Dualen Studium grundsätzlich BAföG-berechtigt",
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche beim Praxispartner",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "specialisations",
+    "value": "Wahlpflichtbereiche: Soziale Arbeit und Pädagogik im Kindesalter; Kinder- und Jugendhilfe; Gesundheits- und Eingliederungshilfe; Soziale Hilfen in besonderen Lebenslagen",
+    "quote": "Soziale Hilfen in besonderen Lebenslagen",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online per Live-Videokonferenz",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium (duales Präsenzstudium), Vollzeit",
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Kindheitspädagogik, Handlungsfeld Schule, Soziale Arbeit mit Erwachsenen",
+    "quote": "Im Bereich Handlungsfeld Schule",
+    "model": null
+  }
+]

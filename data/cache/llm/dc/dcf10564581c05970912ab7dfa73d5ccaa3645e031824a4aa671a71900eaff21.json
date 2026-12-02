@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.",
+    "value": "B.A."
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales Studium",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Kein Numerus Clausus",
+    "value": "Kein Numerus Clausus"
+   },
+   {
+    "field": "price",
+    "model": "Duales Studium",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "value": "0 € mtl."
+   },
+   {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "value": "BAföG-berechtigt"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "value": "Systemakkreditiert; dualer Präsenzstudiengang akkreditiert"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "value": "Zulassung mit allgemeiner oder fachgebundener Hochschulreife direkt möglich"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "value": "Zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung, Probestudium"
+   },
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "value": "Meister:innenprüfung berechtigt zum Studium"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "12 mögliche Spezialisierungen: Accounting & Controlling, Artificial Intelligence, Handelsmanagement, International Management, Logistikmanagement, Sozialmanagement, Steuerberatung, Digital Business, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Unternehmensführung",
+    "value": "12 Spezialisierungen, u. a. Accounting & Controlling, Artificial Intelligence, Digital Business"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "Berufliche Erfahrung sammelst Du 20 Stunden pro Woche bei Deinem Praxispartner-Unternehmen",
+    "value": "20 Stunden pro Woche beim Praxispartner"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "arbeitest Du nach Deinem Abschluss zum Beispiel als Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in, Supply Chain Manager:in oder Sozialmanager:in.",
+    "value": "Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in, Supply Chain Manager:in, Sozialmanager:in"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert",
+    "value": "Duales Studium (Vollzeit, Theorie + Praxis)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

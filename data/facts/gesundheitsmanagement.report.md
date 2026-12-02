@@ -1,77 +1,97 @@
 # Fact report: gesundheitsmanagement
 
-51 accepted facts · 4 gaps · 0 unresolved conflicts · 92 rejected proposals
+66 accepted facts · 3 gaps · 0 unresolved conflicts · 132 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
 ## Accepted facts
 
+- **admission_abitur**: Mit Abitur oder fachgebundenem Abitur direkt zugelassen  
+  „Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **admission_abitur**: kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
+  „kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **admission_abitur**: kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
+  „kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
 - **admission_abitur** (Duales Studium): Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
-  „Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **admission_abitur** (Fernstudium): kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.  
-  „kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+  „kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **admission_legal_basis**: Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
   „Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_legal_basis**: Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
   „Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung  
-  „kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-01, the programme's own IU page
+  „kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
-  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen  
-  „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-01, an IU-wide page
+  „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur**: Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.  
-  „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-01, an IU-wide page
+  „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Duales Studium): abgeschlossene mindestens zweijährige Berufsausbildung*  
-  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Duales Studium): Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.  
-  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
-  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
-  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **career_fields**: Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und  
   „Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.  
   „Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
+- **contents**: Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen  
+  „Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: B.A.  
-  „Gesundheitsmanagement (B.A.)“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „Gesundheitsmanagement (B.A.)“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: B.A.  
-  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Abschluss : B.A.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **degree**: B.A.  
+  „Am Ende Deines Studiums hast Du einen staatlich anerkannten Bachelor of Arts (B.A.)“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **degree**: B.A.  
+  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Duales Studium): 7 Semester  
-  „7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „Dauer : 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium): 36, 48 oder 72 Monate  
-  „Der Gesundheitsmanagement Bachelor im Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.“ — https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-01, the programme's own IU page
+  „Der Gesundheitsmanagement Bachelor im Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.“ — https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Teilzeit I): 48 Monate (Teilzeit I)  
-  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Teilzeit II): 72 Monate (Teilzeit II)  
-  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **duration** (Fernstudium Vollzeit): 36 Monate (Vollzeit)  
-  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
-- **ects** (Duales Studium): 180 oder 210 ECTS-Punkte je nach Studienmodell  
-  „7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **ects** (Duales Studium): 180 ECTS  
+  „Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS  
-  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „B.A., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **exam_format**: Prüfungen nach Kursabschluss am Campus oder 24/7 online  
+  „Schreibe Prüfungen direkt nach Kursabschluss – am Campus oder 24/7 online.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
 - **exam_format** (Duales Studium): Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
-  „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **exam_format** (Duales Studium): Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
-  „Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio“ — https://www.iu.de/duales-studium/studienmodell/, 2026-12-01, an IU-wide page
+  „Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio“ — https://www.iu.de/duales-studium/studienmodell/, 2026-12-02, an IU-wide page
 - **exam_format** (Fernstudium): Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz  
-  „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
-- **funding** (Duales Studium): Praxispartner übernimmt die Studiengebühren (0€)  
-  „An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-02, an IU-wide page
+- **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren (0€)  
+  „An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren  
-  „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren  
+  „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren komplett  
-  „Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett“ — https://www.iu.de/duales-studium/finanzierung/, 2026-12-01, an IU-wide page
+  „Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett“ — https://www.iu.de/duales-studium/finanzierung/, 2026-12-02, an IU-wide page
+- **learning_method** (Duales Studium): Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort  
+  „Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **learning_method** (Duales Studium): Lehrveranstaltungen am Campus mit festem Wochenplan  
-  „Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **learning_method** (Fernstudium): Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht  
-  „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+  „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **learning_method** (Fernstudium): Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.  
-  „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
+  „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-02, an IU-wide page
+- **nc**: Kein Numerus Clausus  
+  „Kein Numerus Clausus“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
 - **nc**: ohne NC  
-  „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **next_degree**: Gesundheitsförderung, -pädagogik  
   „Gesundheitsförderung, -pädagogik (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
 - **next_degree**: Gesundheitsmanagement, -ökonomie  
@@ -82,44 +102,58 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Pflegemanagement (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
 - **next_degree**: Sozialmanagement  
   „Sozialmanagement (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-02, an independent official source
-- **practice** (Duales Studium): 20 h/Woche bei Praxispartner  
-  „Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+- **practice** (Duales Studium): Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.  
+  „Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
 - **practice** (Fernstudium): Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.  
-  „Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit I): 344 € mtl.  
-  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Teilzeit II): 259 € mtl.  
-  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **price** (Fernstudium Vollzeit): 399 € mtl.  
-  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
 - **semester_abroad** (Fernstudium): Optional  
-  „Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 - **specialisations**: In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen  
-  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
+- **specialisations**: Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen  
+  „Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **specialisations**: Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie  
+  „Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
+- **specialisations**: Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie  
+  „Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
 - **specialisations**: Spezialisierungstracks, z. B. Pflegemanagement  
-  „Spezialisierungstracks wie Pflegemanagement führen Dich zu Spezialwissen, das Dich von anderen Gesundheitsmanager:innen abhebt.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Spezialisierungstracks wie Pflegemanagement führen Dich zu Spezialwissen, das Dich von anderen Gesundheitsmanager:innen abhebt.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **study_models**: Virtuelles Duales Studium  
+  „Dein Studienmodell: Virtuelles Duales Studium“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/, 2026-12-02, the programme's own IU page
 - **study_models** (Duales Studium): Duales Studium  
-  „IU Duales Studium | Bachelor Gesundheitsmanagement“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-01, the programme's own IU page
+  „IU Duales Studium | Bachelor Gesundheitsmanagement“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-02, the programme's own IU page
 - **study_models** (Fernstudium): Fernstudium  
-  „IU Fernstudium | Bachelor Gesundheitsmanagement“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „IU Fernstudium | Bachelor Gesundheitsmanagement“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
+- **study_start** (Duales Studium): 2x im Jahr: 1. April, 1. Oktober  
+  „Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober“ — https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/, 2026-12-02, the programme's own IU page
 - **study_start** (Fernstudium): Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
-  „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+  „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **trial_month** (Fernstudium): 1 Monat kostenlos testen  
-  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-01, the programme's own IU page
+  „Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.“ — https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-02, the programme's own IU page
 
 ## Gaps (stay off the page)
 
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **contents** (iu): proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 
 ## Gaps per study model
 
 - **price** (Duales Studium): no accepted fact for this study model
+- **price** (Virtuelles Duales Studium): no accepted fact for this study model
+- **duration** (Virtuelles Duales Studium): no accepted fact for this study model
+- **ects** (Virtuelles Duales Studium): no accepted fact for this study model
+- **practice** (Virtuelles Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
+- **semester_abroad** (Virtuelles Duales Studium): no accepted fact for this study model
 
 ## Open exceptions (wait for the user)
 
@@ -131,9 +165,11 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
-- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).' (src_iu-de_bachelor_gesundheitsmanagement) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
-- admission_abitur: 'Zugangsberechtigung mit Abitur oder Fachabitur' (src_iu-de_bachelor_gesundheitsmanagement) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
-- admission_abitur: 'Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
+- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).' (src_iu-de_bachelor_gesundheitsmanagement) — Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Zugangsberechtigung mit Abitur oder Fachabitur' (src_iu-de_bachelor_gesundheitsmanagement) — Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote).
+- ects: '180 oder 210 ECTS-Punkte je nach Studienmodell' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — Same meaning as '180 ECTS'; kept that version (the user's, or the one closest to its quote).
+- practice: '20 h/Woche bei Praxispartner' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — Same meaning as 'Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote).
 - study_start: 'Ab heute mit Comfort Start oder zum Wunschtermin' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus.' (src_iu-de_duales-studium_faq) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
@@ -144,9 +180,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - study_start: 'Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich' (src_iu-de_fernstudium_faq) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - trial_month: 'Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten' (src_iu-de_fernstudium_finanzielles_probemonat) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
 - study_start: 'Comfort Start oder Classic Start' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
-- admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
-- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
-- nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote).
+- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote).
+- nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote).
 
 ## Rejected proposals (failed the gates)
 
@@ -155,10 +191,50 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - career_fields: 'Verwaltung, Personalwesen oder Ausbildungssektor' (src_iu-de_bachelor_gesundheitsmanagement) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - contents: 'Medizin für Nichtmediziner:innen, Recht im Gesundheitswesen, E-Health, Projektmanagement, Gesundheit und Prävention' (src_iu-de_bachelor_gesundheitsmanagement) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - study_models: 'Fernstudium und Duales Studium' (src_iu-de_bachelor_gesundheitsmanagement) — claim: the fact names the study model 'Duales Studium', but the quote does not; claim: the fact names the study model 'Fernstudium', but the quote does not
-- study_models: 'Duales Studium, Virtuelles Duales Studium, Duales myStudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - study_start: '2x im Jahr: 1. April, 1. Oktober' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — number(s) in value not in quote: 1
-- practice: '20 h/Woche bei Praxispartner' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
-- practice: '20 h/Woche bei Praxispartner' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- study_models: 'Duales Studium, Virtuelles Duales Studium, Duales myStudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- career_fields: 'Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- learning_method: 'Virtuelle Live-Lehrveranstaltungen an zwei Tagen pro Woche' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- learning_method: 'Eigenständig onlinebasiert über myCampus, optionale Begleitveranstaltungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '7 Semester' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '42 Monate (Vollzeit)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- ects: '210 ECTS' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- price: '0 € mtl. (Praxispartner zahlt)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- funding: 'Praxispartner übernimmt Studiengebühren' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- study_start: '1. April 2027' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — number(s) in value not in quote: 2027; claim: the fact names the study model 'Duales myStudium', but the quote does not
+- state_recognition: 'staatlich anerkannt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Systemakkreditierung; Studiengang als duales Fernstudium akkreditiert' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- admission_ohne_abitur: 'Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung; Probestudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — number(s) in value not in quote: 2, 3; lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- admission_legal_basis: 'Meisterprüfung ermöglicht Studienstart' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it; authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- public_funding: 'Grundsätzlich BAföG-berechtigt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- modules_per_semester: '6 Prüfungsleistungen pro Semester (30 ECTS)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- practice: '20 h/Woche beim Praxispartner' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- learning_method: 'Selbststudium online über myCampus, optionale Live-Begleitveranstaltungen, KI-Lernassistent Syntea' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- study_models: 'Duales myStudium; Virtuelles Duales Studium (Start Oktober)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- career_fields: 'Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- duration: '7 Semester (Vollzeit), 42 Monate' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — number(s) in value not in quote: 42; claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not
+- price: '0 € mtl. (Praxispartner zahlt)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — number(s) in value not in quote: 0
+- state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Systemakkreditiert, Siegel des Akkreditierungsrates' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- public_funding: 'BAföG-berechtigt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- admission_ohne_abitur: 'Zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung, Probestudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- admission_legal_basis: 'Meisterprüfung berechtigt zum Studienstart' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it; authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- career_fields: 'Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- study_models: 'Duales Studium (Vollzeit, Theorie + Praxis)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds) — claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not
+- degree: 'B.A. (Bachelor of Arts)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- ects: '180 ECTS' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- duration: '7 Semester (Vollzeit)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- price: 'Vollzeit 42 Monate 0 € mtl.' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — number(s) in value not in quote: 0; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- study_start: '1. Oktober 2027; danach 1. Oktober und 1. April' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — number(s) in value not in quote: 2027; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Systemakkreditiert; Studiengang als duales Fernstudium akkreditiert' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- practice: '20 h/Woche beim Praxispartner' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- funding: 'Praxispartner übernimmt Studiengebühren (0 €)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- public_funding: 'BAföG-berechtigt' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- admission_ohne_abitur: 'Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung, zunächst Probestudium' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — number(s) in value not in quote: 2, 3; lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- admission_legal_basis: 'Meister:innenprüfung ermöglicht Studienstart' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it; authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- learning_method: 'Live virtuell an zwei Tagen pro Woche, feste Termine' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not
+- career_fields: 'Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - accreditation: 'Akkreditiert, AR-Siegel' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - public_funding: 'BAföG, Studienkredit' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source

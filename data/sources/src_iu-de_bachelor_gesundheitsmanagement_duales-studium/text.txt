@@ -540,6 +540,7 @@ add
 subtract
 Modul
 ECTS-Punkte
+Bis 30.09.2027
 Vertiefungsmodul
 5
 Vertiefungsmodul
@@ -547,6 +548,15 @@ Vertiefungsmodul
 Wahlpflichtmodul Fernstudium
 5
 Wahlpflichtmodul Fernstudium
+5
+Bachelorarbeit
+10
+Ab 01.10.2027
+Wahlpflichtmodul Fernstudium
+10
+Spezialisierungsmodul
+5
+Spezialisierungsmodul
 5
 Bachelorarbeit
 10

@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_ds",
+  "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/ds/",
+  "fetched_at": "2026-12-02T14:21:58Z",
+  "hash": "sha256:8532f7b571c60a7cd8751dc34be0c7136fb1159bf362cb2a1b05dbe349166752",
+  "tier": 1,
+  "programme": "soziale-arbeit",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "ds",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

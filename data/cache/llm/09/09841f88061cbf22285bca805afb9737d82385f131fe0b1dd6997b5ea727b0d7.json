@@ -1,0 +1,127 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Industrial and Organizational Psychology (B.Sc.)",
+    "value": "B.Sc."
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "value": "ohne NC"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - EN: AR-Siegel, ZFU: 174318",
+    "value": "Staatlich anerkannt, ZFU: 174318"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - EN: AR-Siegel, ZFU: 174318",
+    "value": "akkreditiert, AR-Siegel"
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate",
+    "value": "36 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate",
+    "value": "48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate",
+    "value": "72 Monate"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder zweijährige Berufsausbildung mit 3 Jahren Berufserfahrung"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "ab heute mit Comfort Start oder zum Wunschtermin"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Entscheide Dich zu Beginn zwischen einem Praktikum bei einem Unternehmen oder Modulen des Wahlpflichtbereichs C.",
+    "value": "Optionales Praktikum (30 ECTS) oder praxisnahe Module"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Optional, ganz wie es in Dein Leben passt.",
+    "value": "Optional"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Nach Deinem Abschluss arbeitest Du zum Beispiel als ...",
+    "value": "Personalberatung, Unternehmensberatung, Coach/Mediator:in"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel sowie Psychologie der Kaufentscheidung.",
+    "value": "Führung und Karriereplanung, Personalauswahl, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

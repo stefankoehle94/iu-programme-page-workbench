@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-fernstudium-de_lp_bachelor_gesundheitsmanagement",
+  "url": "https://www.iu-fernstudium.de/lp/bachelor/gesundheitsmanagement/",
+  "fetched_at": "2026-12-02T14:22:51Z",
+  "hash": "sha256:f563a944fdac2d12c2e81ea36688b6bfda854d5762d077ceb679a8cd7df1a0e0",
+  "tier": "baseline",
+  "baseline_for": "gesundheitsmanagement",
+  "role": "baseline",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

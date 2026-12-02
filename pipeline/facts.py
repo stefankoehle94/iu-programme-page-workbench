@@ -121,6 +121,35 @@ def canonical_model(model) -> str | None:
     return _ALIASES.get(key, "")
 
 
+def page_layer(meta: dict) -> tuple[str, str]:
+    """(layer, scope) of a snapshot: programme / study_model / variant and the slug path under
+    the programme. IU-wide, independent and brief sources are programme layer, scope ""."""
+    if meta.get("role") == "variant":
+        return "variant", f"{meta.get('model')}/{meta.get('variant')}"
+    if meta.get("role") == "model":
+        return "study_model", str(meta.get("model") or "")
+    return "programme", ""
+
+
+def layers_for(programme: str, sources_dir: Path) -> list[dict]:
+    """The page layers found for a programme: [{layer, scope, url, model}], programme first,
+    then study models and their variants by scope. The page builder makes one page per entry."""
+    order = {"programme": 0, "study_model": 1, "variant": 1}
+    out = []
+    base = Path(sources_dir)
+    for d in sorted(base.iterdir()) if base.exists() else []:
+        m = d / "meta.json"
+        if not m.exists():
+            continue
+        meta = json.loads(m.read_text(encoding="utf-8"))
+        if meta.get("programme") != programme or meta.get("role") not in ("hub", "model", "variant"):
+            continue
+        layer, scope = page_layer(meta)
+        out.append({"layer": layer, "scope": scope, "url": meta.get("url"),
+                    "model": canonical_model(meta.get("model")) or None})
+    return sorted(out, key=lambda x: (order[x["layer"]], x["scope"]))
+
+
 def page_kind(meta: dict) -> str:
     """'programme' (the programme's own pages), 'iu' (IU-wide pages), 'independent'
     (independent official pages) or 'external' (anything else)."""
@@ -667,6 +696,11 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             fact["evidence"] = evidence
     if raw.get("proposed_by"):
         fact["proposed_by"] = raw["proposed_by"]
+    # contract with the page builder (2026-12-02): layer = deepest page level the fact is stated
+    # for; scope = slug path under the programme ("", "fernstudium", "fernstudium/180-ects-de")
+    fact["layer"], fact["scope"] = page_layer(meta)
+    if meta.get("variant"):                  # e.g. 180-ects-de: never stands for another variant
+        fact["variant"] = meta["variant"]
     expired = apply_valid_until(fact, today)
     if expired:                                            # fail closed: already over
         return None, expired
@@ -720,12 +754,24 @@ def _groups(facts: list[dict]) -> dict[tuple, list[dict]]:
             by_field.setdefault(f["field"], []).append(f)
     groups: dict[tuple, list[dict]] = {}
     for field, fs in by_field.items():
-        general = [f for f in fs if not f.get("model")]
+        general = [f for f in fs if not f.get("model") and not f.get("variant")]
         models = sorted({f["model"] for f in fs if f.get("model")})
-        if not models:
-            groups[(field, None)] = general
+        # a variant-page fact without a model is compared only within its own variant
+        for v in sorted({f["variant"] for f in fs if not f.get("model") and f.get("variant")}):
+            groups[(field, None, v)] = [f for f in fs if not f.get("model")
+                                        and f.get("variant") == v] + general
+        if not models and not any(k[0] == field for k in groups):
+            groups[(field, None, None)] = general
         for m in models:
-            groups[(field, m)] = [f for f in fs if f.get("model") == m] + general
+            # page layers (the user, 2026-12-02): a variant (e.g. 180 ECTS) is compared only
+            # with itself, its model page and all-model facts, never with another variant
+            model_level = [f for f in fs if f.get("model") == m and not f.get("variant")]
+            variants = sorted({f["variant"] for f in fs if f.get("model") == m and f.get("variant")})
+            if not variants:
+                groups[(field, m, None)] = model_level + general
+            for v in variants:
+                groups[(field, m, v)] = ([f for f in fs if f.get("model") == m
+                                          and f.get("variant") == v] + model_level + general)
     return groups
 
 
@@ -758,11 +804,11 @@ def detect_conflicts(facts: list[dict]) -> list[dict]:
     different months (Oktober vs April) or yes vs no (mit NC vs ohne NC). Extra detail is no
     contradiction ("Oktober 2027" vs "1. Oktober 2027"); wording alone is a variant."""
     out = []
-    for (field, model), group in _groups(facts).items():
+    for (field, model, variant), group in _groups(facts).items():
         sets = [_markers(f["value"], field) for f in group]
         # contradiction = two values where neither one's markers contain the other's
         if any(not (x <= y or y <= x) for i, x in enumerate(sets) for y in sets[i + 1:]):
-            out.append({"field": field, "model": model,
+            out.append({"field": field, "model": model, "variant": variant,
                         "values": sorted({_norm(f["value"]) for f in group}),
                         "fact_ids": [f["id"] for f in group]})
     return out
@@ -773,11 +819,11 @@ def find_variants(facts: list[dict]) -> list[dict]:
     the numbers agree, so every variant is accepted."""
     conflict_ids = {i for c in detect_conflicts(facts) for i in c["fact_ids"]}
     out = []
-    for (field, model), group in _groups(facts).items():
+    for (field, model, variant), group in _groups(facts).items():
         group = [f for f in group if f["id"] not in conflict_ids]
         values = sorted({_norm(f["value"]).lower() for f in group})
         if len(values) > 1:
-            out.append({"field": field, "model": model, "values": values,
+            out.append({"field": field, "model": model, "variant": variant, "values": values,
                         "fact_ids": [f["id"] for f in group]})
     return out
 
@@ -850,7 +896,7 @@ def gaps(programme_facts: list[dict], fields: list[dict], rejected: list[dict] |
 def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list[dict]:
     """The fields an extractor should look for on this page: an independent page only the
     external fields its host is listed for; every other page all fields."""
-    if meta.get("role") == "brief":          # brief sentences become facts by rule, no LLM
+    if meta.get("role") in ("brief", "baseline"):   # brief: by rule; baseline: never a source
         return []
     if page_kind(meta) != "independent":
         return fields
@@ -962,7 +1008,8 @@ def independent_unfetched(programme: str, sources_dir: Path, sources_cfg: dict) 
             .netloc.lower()
             for d in (Path(sources_dir).iterdir() if Path(sources_dir).exists() else [])
             if (d / "meta.json").exists()
-            and json.loads((d / "meta.json").read_text(encoding="utf-8")).get("role") != "search"}
+            and json.loads((d / "meta.json").read_text(encoding="utf-8")).get("role")
+            not in ("search", "baseline")}
     out: dict[str, list[str]] = {}
     for host, keys in (sources_cfg.get("independent_fields") or {}).items():
         if host not in have:

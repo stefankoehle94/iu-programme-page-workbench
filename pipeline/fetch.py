@@ -70,6 +70,8 @@ def tier_for(url: str, sources_cfg: dict):
     if brief and urlsplit(url).scheme == brief.get("scheme"):
         return int(brief["tier"])
     host = urlsplit(url).netloc.lower()
+    if host in [h.lower() for h in sources_cfg.get("baseline_only_hosts") or []]:
+        return "baseline"                    # SEA pages: saved for comparison, never proof
     if host in (sources_cfg.get("blocked", {}).get("domains") or []):
         return "blocked"
     for tier, entry in (sources_cfg.get("tiers") or {}).items():
@@ -252,7 +254,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     out_dir = Path(out_dir)
     hand_only = {h.lower() for h in sources_cfg.get("hand_saved_only_hosts") or []}
     manifest = {"run_at": _now(), "programmes": {}, "iu_wide": [], "independent": [],
-                "failures": [], "reused": [], "changed": []}
+                "failures": [], "reused": [], "changed": [], "baseline_missing": []}
+    max_depth = int((sources_cfg.get("layers") or {}).get("max_depth", 2))
     robots: dict[str, str | None] = {}
     done: dict[str, str | None] = {}
     ids: dict[str, str] = {}
@@ -415,7 +418,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                 continue
             hub_id = snap(hub, {"programme": slug, "role": "hub"})
             entry = {"hub": hub_id, "models": {}, "dropped_links": {}}
-            if hub_id:
+            if hub_id and max_depth >= 2:
                 html = (out_dir / hub_id / "snapshot.html").read_text(encoding="utf-8")
                 kept, dropped = discover_model_urls(hub, html)
                 for reason in sorted({r for _, r in dropped}):
@@ -424,6 +427,25 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                     model = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
                     entry["models"][model] = snap(url, {"programme": slug, "role": "model",
                                                         "model": model})
+                    if entry["models"][model] and max_depth >= 3:   # variant layer, same rules
+                        mhtml = (out_dir / entry["models"][model] / "snapshot.html").read_text(
+                            encoding="utf-8")
+                        vkept, _vdropped = discover_model_urls(url, mhtml)
+                        for vurl in vkept:
+                            variant = urlsplit(vurl).path.rstrip("/").rsplit("/", 1)[-1]
+                            entry.setdefault("variants", {}).setdefault(model, {})[variant] = \
+                                snap(vurl, {"programme": slug, "role": "variant",
+                                            "model": model, "variant": variant})
+            for tpl in sources_cfg.get("baseline_pages") or []:    # SEA pages: baseline only
+                burl = tpl["url_template"].replace("{slug}", slug)
+                before = len(manifest["failures"])
+                # baseline_for, not programme: readers that look for the programme's own pages
+                # (refresh, keywords) must never see SEA text
+                if not snap(burl, {"baseline_for": slug, "role": "baseline"}):
+                    new = manifest["failures"][before:]
+                    missing = [f for f in new if f["reason"] == "HTTP 404"]   # only "not there"
+                    manifest["failures"][before:] = [f for f in new if f not in missing]
+                    manifest["baseline_missing"] += missing
             manifest["programmes"][slug] = entry
 
         if not only:

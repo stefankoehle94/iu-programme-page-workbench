@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-kinder-und-jugendpsychologie",
+  "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-kinder-und-jugendpsychologie/",
+  "fetched_at": "2026-12-02T14:22:09Z",
+  "hash": "sha256:aa5771ff022d6782429fd0b39d69c28d82121076bbf20fcd5d13ea0771abd946",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "psychologie-kinder-und-jugendpsychologie",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

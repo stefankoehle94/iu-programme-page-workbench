@@ -1,0 +1,91 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.",
+    "value": "B.A."
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Im Dualen Studium oder im Dualen myStudium",
+    "value": "Duales Studium und Duales myStudium"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "value": "systemakkreditiert, Siegel des Akkreditierungsrates"
+   },
+   {
+    "field": "funding",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, Vertiefung mit Lernmaterialien"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Du lernst die Theorie eigenständig und onlinebasiert über die digitale Lernplattfom myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Online-Selbststudium über myCampus mit KI-Lernassistent Syntea, optionale Begleitveranstaltungen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Nach Abschluss Deines Dualen Studiums BWL mit dem Schwerpunkt Accounting & Controlling arbeitest Du zum Beispiel als...",
+    "value": "Accountant/Buchhalter:in, Businesscontroller:in, Produktionscontroller:in"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

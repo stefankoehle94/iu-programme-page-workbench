@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.",
+    "value": "B.A. (Bachelor of Arts)"
+   },
+   {
+    "field": "ects",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Virtuelles Duales Studium",
+    "quote": "7 Semester・180 ECTS",
+    "value": "7 Semester (Vollzeit)"
+   },
+   {
+    "field": "price",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
+    "value": "Vollzeit 42 Monate 0 € mtl."
+   },
+   {
+    "field": "study_start",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Danach Studienbeginn 2x im Jahr möglich: 1. Oktober 1. April",
+    "value": "1. Oktober 2027; danach 1. Oktober und 1. April"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "Staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang wird im Studienmodell Virtuelles Duales Studium als duales Fernstudium akkreditiert.",
+    "value": "Systemakkreditiert; Studiengang als duales Fernstudium akkreditiert"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie",
+    "value": "Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie"
+   },
+   {
+    "field": "practice",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner in Deiner Nähe.",
+    "value": "20 h/Woche beim Praxispartner"
+   },
+   {
+    "field": "funding",
+    "model": "Virtuelles Duales Studium",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren (0 €)"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "Als Studierende:r der IU bist Du grundsätzlich BAföG-berechtigt.",
+    "value": "BAföG-berechtigt"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "value": "Mit Abitur oder fachgebundenem Abitur direkt zugelassen"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "value": "Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung, zunächst Probestudium"
+   },
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "value": "Meister:innenprüfung ermöglicht Studienstart"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Dein Studienmodell: Virtuelles Duales Studium",
+    "value": "Virtuelles Duales Studium"
+   },
+   {
+    "field": "learning_method",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Virtuelle Live-Lehrveranstaltungen zu festen Terminen an zwei Tagen pro Woche.",
+    "value": "Live virtuell an zwei Tagen pro Woche, feste Termine"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "qualifiziert Dich als Fachkraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben oder bei Krankenversicherungen.",
+    "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

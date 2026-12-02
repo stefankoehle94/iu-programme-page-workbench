@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-positive-psychologie",
+  "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-positive-psychologie/",
+  "fetched_at": "2026-12-02T14:22:13Z",
+  "hash": "sha256:a80c4a414e3623ce7ef59de3ca676cbf7c794b83d574c06297dc5f8946b141b7",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "psychologie-positive-psychologie",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

@@ -1,8 +1,8 @@
 {
   "id": "src_web-arbeitsagentur-de_berufenet_ergebnisseite",
   "url": "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter=Wirtschaftspsychologie&berufsgruppen=301&page=0",
-  "fetched_at": "2026-12-02T13:59:01Z",
-  "hash": "sha256:58fc0371b9610b041ebeab403873d6622a4ef60b79fcfe1aed55a3464a1cae13",
+  "fetched_at": "2026-12-02T14:21:13Z",
+  "hash": "sha256:f5afb35ac241c46c1328bc7973f5b13dece49788d903d9dacd87367c2e400a56",
   "tier": 2,
   "role": "search",
   "for_programme": "wirtschaftspsychologie",

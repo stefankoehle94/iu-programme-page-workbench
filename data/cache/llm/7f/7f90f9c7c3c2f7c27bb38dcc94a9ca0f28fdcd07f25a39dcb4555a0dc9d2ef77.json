@@ -1,0 +1,139 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate",
+    "value": "36 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate",
+    "value": "48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate",
+    "value": "72 Monate"
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "B.Sc."
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Das Fernstudium Psychologie der IU ist staatlich anerkannt und akkreditiert.",
+    "value": "Staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1106420",
+    "value": "Akkreditiert, ZFU: 1106420"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "Ab heute mit Comfort Start oder zum Wunschtermin"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Um den Abschluss Bachelor of Science im Studiengang Psychologie zu erhalten, musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren.",
+    "value": "Pflichtpraktikum im 5. Semester; Praxisprojekt 300 h"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "value": "Optional"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Je nach Zeitmodell dauert Dein Psychologie-Bachelor 36, 48 oder 72 Monate.",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Deinen Prüfungstermin wählst Du selbst: Entweder vor Ort am Prüfungszentrum oder 24/7 als Online-Klausur.",
+    "value": "Online-Klausur 24/7 oder am Prüfungszentrum"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "BAföG, Studienkredit und mehr",
+    "value": "BAföG, Studienkredit"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Arbeite später als Berater:in , Kinder- und Jugendschutzbeauftragte:r oder als Expert:in in Bildungseinrichtungen und Jugendämtern .",
+    "value": "Berater:in, Kinder- und Jugendschutzbeauftragte:r, Expert:in in Bildungseinrichtungen und Jugendämtern"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Fernstudium Psychologie mit Spezialisierung in Kinder- und Jugendlichenpsychologie",
+    "value": "Kinder- und Jugendlichenpsychologie"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -29,6 +29,15 @@ tiers:
 blocked:
   label: Blogs, forums, portals, social media, competitors, AI-generated text
   domains: []
+# Page layers (the user, 2026-12-02): follow every layer below the programme overview by rule.
+# 1 = hub only, 2 = + study models (/fernstudium/), 3 = + variants (/fernstudium/180-ects-de/,
+# specialisations). Facts keep model AND variant; a variant is compared only with itself.
+layers: {max_depth: 3}
+# SEA landing pages: saved per programme as a baseline for comparison, NEVER a fact source
+# (the user, 2026-12-02: "Yes, baseline only"). robots.txt still applies.
+baseline_only_hosts: [iu-fernstudium.de, www.iu-fernstudium.de]   # iu-fernstudium.de redirects to www.
+baseline_pages:
+  - url_template: "https://www.iu-fernstudium.de/lp/bachelor/{slug}/"
 # Programme briefs (data/briefs/<slug>.yaml, snapshot brief://brief-<slug>) are IU's own
 # statements: tier 1, so they prove only fields with authority iu (the user, 2026-12-02).
 brief_sources: {scheme: brief, tier: 1}

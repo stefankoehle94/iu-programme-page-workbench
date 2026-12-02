@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-01T20:17:00Z",
+  "run_at": "2026-12-02T14:21:50Z",
   "programmes": {
     "soziale-arbeit": {
       "hub": "src_iu-de_bachelor_soziale-arbeit",
@@ -11,6 +11,12 @@
         "hub_itself": 1,
         "not_child_of_hub": 362,
         "other_host": 15
+      },
+      "variants": {
+        "duales-studium": {
+          "dms": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+          "ds": "src_iu-de_bachelor_soziale-arbeit_duales-studium_ds"
+        }
       }
     },
     "psychologie": {
@@ -22,6 +28,18 @@
         "hub_itself": 1,
         "not_child_of_hub": 363,
         "other_host": 15
+      },
+      "variants": {
+        "fernstudium": {
+          "180-ects-de": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+          "psychologie-kinder-und-jugendpsychologie": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-kinder-und-jugendpsychologie",
+          "psychologie-kriminal-forensische-und-verkehrspsychologie": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-kriminal-forensische-und-verkehrspsychologie",
+          "psychologie-personalentwicklung-und-ki": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-personalentwicklung-und-ki",
+          "psychologie-positive-psychologie": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-positive-psychologie",
+          "psychologie-sportpsychologie-und-psychische-gesundheit": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-sportpsychologie-und-psychische-gesundheit",
+          "psychologie-stoerungslehre-und-psychopathologie": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-stoerungslehre-und-psychopathologie",
+          "psychologie-wirtschaftspsychologie": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-wirtschaftspsychologie"
+        }
       }
     },
     "betriebswirtschaftslehre": {
@@ -34,6 +52,21 @@
         "hub_itself": 1,
         "not_child_of_hub": 362,
         "other_host": 15
+      },
+      "variants": {
+        "duales-studium": {
+          "accounting-controlling": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+          "dms": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_dms",
+          "ds": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_ds",
+          "handelsmanagement": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_handelsmanagement",
+          "logistikmanagement": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_logistikmanagement"
+        },
+        "fernstudium": {
+          "180-ects-de": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+          "betriebswirtschaftslehre-und-customer-experience-management": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-customer-experience-management",
+          "betriebswirtschaftslehre-und-fuhrung": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-fuhrung",
+          "digitale-betriebswirtschaftslehre": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_digitale-betriebswirtschaftslehre"
+        }
       }
     },
     "gesundheitsmanagement": {
@@ -46,6 +79,13 @@
         "hub_itself": 1,
         "not_child_of_hub": 362,
         "other_host": 15
+      },
+      "variants": {
+        "duales-studium": {
+          "dms": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+          "ds": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+          "virtuell": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+        }
       }
     },
     "wirtschaftspsychologie": {
@@ -58,6 +98,15 @@
         "hub_itself": 1,
         "not_child_of_hub": 362,
         "other_host": 15
+      },
+      "variants": {
+        "duales-studium": {
+          "dms": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+        },
+        "fernstudium": {
+          "180-ects-de": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+          "180-ects-en": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+        }
       }
     }
   },
@@ -119,5 +168,23 @@
       "id": "src_iu-de_duales-studium_faq"
     }
   ],
-  "failures": []
+  "independent": [],
+  "failures": [],
+  "reused": [],
+  "changed": [
+    "src_iu-de_bachelor_soziale-arbeit_duales-studium_ds",
+    "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+    "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+    "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+    "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+    "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+    "src_iu-de_zulassung_studieren-ohne-abitur",
+    "src_iu-de_duales-studium_faq"
+  ],
+  "baseline_missing": [
+    {
+      "url": "https://www.iu-fernstudium.de/lp/bachelor/betriebswirtschaftslehre/",
+      "reason": "HTTP 404"
+    }
+  ]
 }

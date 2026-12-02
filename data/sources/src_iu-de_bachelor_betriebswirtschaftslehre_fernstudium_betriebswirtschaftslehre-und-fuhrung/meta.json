@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_betriebswirtschaftslehre-und-fuhrung",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/",
+  "fetched_at": "2026-12-02T14:22:35Z",
+  "hash": "sha256:6ea26e524838fd9d892950afddac90ccc27158744a00a85379e4ffd264d3cfdd",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "betriebswirtschaftslehre-und-fuhrung",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

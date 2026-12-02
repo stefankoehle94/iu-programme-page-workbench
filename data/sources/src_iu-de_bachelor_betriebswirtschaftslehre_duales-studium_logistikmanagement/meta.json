@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_logistikmanagement",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/logistikmanagement/",
+  "fetched_at": "2026-12-02T14:22:30Z",
+  "hash": "sha256:179650fb02bb4d8705fddeb1c7d945b183ad2f67b8480379138218eda8794dba",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "logistikmanagement",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

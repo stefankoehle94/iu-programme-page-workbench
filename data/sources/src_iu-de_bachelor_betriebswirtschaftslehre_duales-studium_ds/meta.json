@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_ds",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/",
+  "fetched_at": "2026-12-02T14:22:28Z",
+  "hash": "sha256:85d039d1ed0427c16355f300a05f299efce4329ab22b78fc76831f7971bc1aad",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "ds",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

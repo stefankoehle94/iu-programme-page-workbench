@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "7 Semester (Vollzeit), 42 Monate"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "price",
+    "model": "Duales Studium",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.",
+    "value": "0 € mtl. (Praxispartner zahlt)"
+   },
+   {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales Studium",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Am Ende Deines Studiums hast Du einen staatlich anerkannten Bachelor of Arts (B.A.)",
+    "value": "B.A."
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Kein Numerus Clausus",
+    "value": "Kein Numerus Clausus"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "Staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "value": "Systemakkreditiert, Siegel des Akkreditierungsrates"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie",
+    "value": "Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche beim Praxispartner"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "value": "BAföG-berechtigt"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "value": "Abitur oder fachgebundenes Abitur: direkte Zulassung"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "value": "Zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung, Probestudium"
+   },
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast,",
+    "value": "Meisterprüfung berechtigt zum Studienstart"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+    "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert",
+    "value": "Duales Studium (Vollzeit, Theorie + Praxis)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}
