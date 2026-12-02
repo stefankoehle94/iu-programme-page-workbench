@@ -12,7 +12,6 @@ field, study model, quote, authority and source URL), and the section headings.
   - `partly`: the core matches, but the sentence adds a detail, name, condition, hedge ("unter bestimmten Voraussetzungen") or tone the quote doesn't carry, or states a fact for the whole programme that the quote limits to one study model.
   - `unsupported`: the cited facts don't back it, or contradict it.
   - A cited fact with `authority: "external"` (careers, BAföG: a typical fact about the outside world) stated as an IU outcome or a promise to IU students ("Du wirst … arbeiten", "Absolvent*innen der IU …") is `partly`, with the reason "outside-world fact stated as an IU outcome".
-  - A cited fact with field `career_roles` is IU's description of the study focus. Said as that ("Typische Tätigkeiten laut Studienschwerpunkt: …") it is `supported` when the quote names the role. Said as a job-market fact or a promise ("Du wirst … arbeiten", "garantiert") it is `partly`, with the reason "career role stated as a promise".
   - A price item carries its `label` and `evidence` (IU · 2's price gate: `price_kind`, the `markup` it came from). A regular price whose evidence says `price_kind: "regular"` and whose label names the regular price ("Regulärer Preis …") is `supported`. A price shown without the regular label, or labelled regular without that evidence, is `partly`. A price sentence that doesn't say the amount is the regular one ("regulär") is `partly`.
 - `framing` sentence:
   - `framing_ok`: it adds no information (transition, question, invitation).

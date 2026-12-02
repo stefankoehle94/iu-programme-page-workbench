@@ -35,6 +35,16 @@ def test_no_programme_names_in_code():
     assert find_programme_mentions(folders, programme_terms()) == []
 
 
+def test_no_programme_names_in_config():
+    """config/ holds rules for any programme; only config/programmes.yaml names programmes
+    (Control, 2026-12-02: the guard covers config too)."""
+    files = [f for f in sorted((ROOT / "config").rglob("*.yaml")) if f.name != "programmes.yaml"]
+    hits = []
+    for f in files:
+        hits += find_programme_mentions([f], programme_terms(), "*.yaml")
+    assert hits == []
+
+
 def test_no_programme_names_in_prompts():
     """prompts/ .md files contain no programme slug or name."""
     assert (ROOT / "prompts").is_dir(), "prompts/ folder is missing"

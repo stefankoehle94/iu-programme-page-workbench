@@ -39,7 +39,6 @@ BRIEF_FIELDS = {
     "study_start": [{"model": None, "text": demo.SENTENCES["study_start"]}],
     "price": [{"model": "Fernstudium Vollzeit", "text": demo.SENTENCES["price_vollzeit"]}],
     "duration": [{"model": "Fernstudium Vollzeit", "text": demo.SENTENCES["duration_vollzeit"]}],
-    "career_roles": [{"model": None, "text": demo.SENTENCES["career_roles"]}],
 }
 
 

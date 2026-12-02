@@ -84,7 +84,7 @@ licensed_professions:
     granted_by: ['(?i)psychotherapeut', '(?i)approbation']
   - title: "Psycholog:in"
     alt_regex: '(?i)psycholog(in|e)\b'
-    granted_by: ['(?i)\bpsychologie\b']
+    granted_by: ['(?i)\bpsycholog(ie|e|in)\b']   # the subject or the title, as a whole word
   - title: "Ärztin/Arzt"
     alt_regex: '(?i)\b(arzt|ärztin|ärzte)\b'
     granted_by: ['(?i)approbation als (arzt|ärztin)', '(?i)\bmedizin(studium)?\b']

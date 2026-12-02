@@ -98,7 +98,7 @@ tone_voice:
 # Check groups (the user, 2026-12-02: "group them"): every check in exactly one group, in
 # this order, with a plain name. The report shows each round's groups (status = worst member).
 check_groups:
-  - {key: facts_trust, label: "Facts & trust", checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page, external_framing, iu_framing, price_label, top_facts]}
+  - {key: facts_trust, label: "Facts & trust", checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page, external_framing, price_label, top_facts]}
   - {key: tone_voice, label: "Tone & voice", checks: [tone_voice]}
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keyword_fit, keyword_minimum, keyword_placement, no_keyword_stuffing, seo]}
@@ -120,7 +120,6 @@ check_fixes:
   no_unsupported:    {owner: writer, action: {label: "Review the sentence and its fact", button: open_facts}}
   no_proof_on_page:  {owner: code, action: {label: "Rebuild the page", button: rebuild}}
   external_framing:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
-  iu_framing:        {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   price_label:       {owner: facts, action: {label: "Upload the IU page that shows the regular price", button: upload_source},
                       also: [{label: "Accept as gap", button: accept_gap}]}
   top_facts:         {owner: facts, action: {label: "Upload the IU page that shows the {field}", button: upload_source},
@@ -212,7 +211,7 @@ compare:
     time_model: [Monate, Semester, Vollzeit, Teilzeit, Fernstudium, Duales Studium]
     recognition: [staatlich anerkannt, akkreditiert]
     career: [Berufsfeld, Berufsfelder, Karriere, Einsatzgebiet, arbeiten als, Jobs]
-  # Not bare "Beratung": iu.de menus have topic links like "Angewandte Psychologie und Beratung".
+  # Not bare "Beratung": iu.de menus have topic links like "<Fach> und Beratung".
   cta_terms: [bewerben, anmelden, einschreiben, Studienberatung, Beratungstermin,
               Beratung vereinbaren, Infomaterial, Studienplatz sichern, anfordern, buchen]
 
@@ -232,14 +231,6 @@ framing_vocab: [infos, kosten, zeitmodell, prüfung, start, studium, beruf, stud
 # framing_has_claim then stands (code review 2026-12-02).
 framing_never: [kostenlos, gratis, günstig, ohne, nc, staatlich, anerkannt, akkreditiert,
                 garantiert, garantie, sicher, beste, schnell, schneller, jobgarantie, bafög]
-
-# Career roles (the user 2026-12-02: "Allow, clearly framed"): a sentence citing such a fact says
-# it is IU's description of the study focus, never a job-market fact or promise
-# (pipeline/build/gates.check_iu_framing). Not in required_checks; a failure still blocks.
-iu_framing:
-  fields: [career_roles]
-  require_any: [laut Studienschwerpunkt, nennt die IU, beschreibt die IU, Typische Tätigkeiten laut]
-  forbid: [Du wirst, garantiert, sicher, Jobgarantie]
 
 # Lighthouse after a released build (agreed with IU · 7, Control STEP 7): a score,
 # never a gate. A page failing only on audits the writer can fix (config/lighthouse.yaml

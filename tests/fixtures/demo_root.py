@@ -41,8 +41,6 @@ SENTENCES = {
     "contents_1": "Grundlagen der Akustik",
     "contents_2": "Klanglandschaften erfassen",
     "contents_3": "Wahlpflichtmodul Stadtgeräusche",
-    "career_roles": "Typische Tätigkeiten laut Studienschwerpunkt: Lärm in Städten messen und "
-                    "ruhigere Orte planen.",
 }
 # what the brief does not say: a gap, never invented
 GAPS = [{"field": "trial_month", "label": "Probemonat", "question": "cost", "authority": "iu",
@@ -84,7 +82,6 @@ def facts() -> list[dict]:
               scope="fernstudium/vollzeit", item={"group": "2. Semester", "ects": 5, "elective": False}),
         _fact("f_c3", "contents", "contents_3", "Stadtgeräusche", scope="fernstudium/vollzeit",
               item={"group": "Wahlpflichtmodule", "ects": 5, "elective": True}),
-        _fact("f_roles", "career_roles", "career_roles", "Fachkraft für Lärmschutz"),
     ]
 
 

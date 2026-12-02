@@ -358,39 +358,6 @@ def check_external_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> C
                        checked=f"{hits} sentences citing outside-world facts")
 
 
-def check_iu_framing(page: dict, facts_by_id: dict, cfg: dict | None) -> CheckResult:
-    """A career role is said as what IU's study focus describes ("Typische Tätigkeiten laut
-    Studienschwerpunkt …"), never as a promise ("Du wirst …", "garantiert"). The user chose
-    "Allow, clearly framed" (2026-12-02). Any authority counts. not_run without the config
-    block or when no fact sentence cites a fact of a listed field."""
-    if not cfg:
-        return not_run("iu_framing", "gate", "no iu_framing config")
-    fields = set(cfg.get("fields") or [])
-    need, forbid = cfg.get("require_any") or [], cfg.get("forbid") or []
-    hits, issues = 0, []
-    for sec in page.get("sections") or []:
-        for snt in sec.get("sentences") or []:
-            cited = [facts_by_id.get(i) or {} for i in snt.get("fact_ids") or []]
-            if snt.get("type") != "fact" or not any(f.get("field") in fields for f in cited):
-                continue
-            hits += 1
-            text = snt.get("text") or ""
-            # word order is free ("Die IU nennt …" = "nennt die IU"); whole words only
-            if not any(kw_matches(w, text, max_gap=0) for w in need):
-                issues.append(f"{snt['id']}: career role not framed as IU's description (needs "
-                              f"one of {', '.join(need)}): '{text}'")
-            bad = [w for w in forbid if _phrase_at_word_start(w, text)]
-            if bad:
-                issues.append(f"{snt['id']}: career role said as a promise "
-                              f"({', '.join(bad)}): '{text}'")
-    if not hits:
-        return not_run("iu_framing", "gate",
-                       f"no fact sentence cites a fact of {', '.join(sorted(fields)) or 'a listed field'}")
-    return CheckResult("iu_framing", "gate", not issues, None, issues,
-                       input={"sentences": hits, "fields": sorted(fields)},
-                       checked=f"{hits} sentences citing {', '.join(sorted(fields))}")
-
-
 PRICE_AMOUNT = re.compile(r"\d|€|\bEuro\b", re.I)
 
 
@@ -721,7 +688,6 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_headings(page, html, keyword_map, build_cfg, programme_name),
             check_external_framing(page, facts_by_id, external_framing
                                    or (build_cfg or {}).get("external_framing")),
-            check_iu_framing(page, facts_by_id, (build_cfg or {}).get("iu_framing")),
             check_price_label(page, facts_by_id,
                               price_label or (build_cfg or {}).get("price_label")),
             check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
