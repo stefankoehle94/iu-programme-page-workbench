@@ -49,7 +49,8 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     from pipeline.decisions import DECISIONS_DIR
     from pipeline.keywords import spend
     from pipeline.keywords.dataforseo import (Budget, DataForSEOProvider, VolumeCache,
-                                              default_env_files, load_credentials, main_checkout)
+                                              default_env_files, load_credentials, main_checkout,
+                                              norm)
     decisions_dir = DECISIONS_DIR if root == ROOT else root / "data" / "decisions"
     shared = main_checkout(root)          # one ledger and cache for all worktrees (one account)
     creds = load_credentials(default_env_files(root))
@@ -64,7 +65,12 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     facts = json.loads(facts_path.read_text(encoding="utf-8"))["facts"]
     cands = build_candidates(prog, templates, root / "data" / "sources", sections)
     kws = volume_shortlist(cands, facts, templates, build["allowed_statuses"], max_kw)
-    plan = provider(dry_run=True).plan(kws)          # what a paid call would cost now
+    quiet = vcfg.get("decline_quiet_days", spend.DEFAULT_QUIET_DAYS)
+    if not isinstance(quiet, int) or isinstance(quiet, bool) or quiet < 1:
+        raise ValueError("config/keyword_volume.yaml decline_quiet_days must be a whole number >= 1")
+    declined = spend.declined_keywords(decisions_dir, slug, quiet)
+    payable = [k for k in kws if norm(k) not in declined]      # never ask or pay for skipped ones
+    plan = provider(dry_run=True).plan(payable)      # what a paid call would cost now
     if volume == "dry-run":
         return {"dry_run": plan, "keywords": kws}
     caps = {"total_cap_usd": vcfg["total_cap_usd"], "per_run_cap_usd": vcfg["per_run_cap_usd"]}
@@ -79,15 +85,15 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     else:
         prov = provider(approved_usd=approval["evidence"]["amount_usd"] if approval
                         else approve_usd)
-        if approval:
-            prov.allowed_keywords = set(approval["evidence"]["keywords"])
+        prov.allowed_keywords = ((set(approval["evidence"]["keywords"]) if approval
+                                  else {norm(k) for k in kws}) - declined)
     spent_before = prov.budget.spent() if not prov.cache_only else None
     try:
         doc = run_keywords(prog, facts_path=facts_path, sources_dir=root / "data" / "sources",
                            templates=templates, section_keys=set(sections),
                            allowed_statuses=build["allowed_statuses"], provider=prov,
                            out_dir=root / "data" / "keywords", decisions_dir=decisions_dir,
-                           sections=sections, max_keywords=max_kw)
+                           sections=sections, max_keywords=max_kw, declined=declined)
     finally:                     # money spent counts against the approval, even if the run fails
         if approval is not None:
             cost = round(prov.budget.spent() - spent_before, 6)
@@ -95,5 +101,5 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
                 spend.mark_used(decisions_dir, slug, approval, cost)
     if (approval is None and approve_usd is None and creds is not None and askable
             and volume in ("none", "live")):
-        spend.request_approval(decisions_dir, slug, plan)   # the user decides in the Workbench
+        spend.request_approval(decisions_dir, slug, plan, quiet_days=quiet)   # user decides
     return doc

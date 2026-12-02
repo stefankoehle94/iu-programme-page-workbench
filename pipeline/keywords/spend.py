@@ -14,6 +14,8 @@ from pipeline.keywords.dataforseo import norm
 
 SUBJECT = "search_volume_spend"
 MAX_AGE_DAYS = 7                          # an approval older than this is void (Control rule)
+DEFAULT_QUIET_DAYS = 30                   # fallback; config/keyword_volume.yaml decline_quiet_days
+ANSWERS = ("approve_spend", "decline_spend")
 CAP_KEYS = ("total_cap_usd", "per_run_cap_usd")
 
 
@@ -26,10 +28,47 @@ def _answered(lines: list[dict]) -> set[str]:
     return {d["overrules"] for d in lines if d.get("overrules")}
 
 
-def request_approval(decisions_dir: Path, slug: str, plan: dict) -> dict | None:
-    """Ask the user to approve the paid call in `plan` (DataForSEOProvider.plan output)."""
+def _kw_list(d: dict) -> list[str] | None:
+    kws = (d.get("evidence") or {}).get("keywords")
+    return kws if isinstance(kws, list) and all(isinstance(k, str) for k in kws) else None
+
+
+def declined_keywords(decisions_dir: Path, slug: str, quiet_days: int = DEFAULT_QUIET_DAYS,
+                      now: datetime | None = None) -> set[str]:
+    """Keywords whose newest user answer is a decline from the last quiet_days.
+    A newer approval of a keyword wins over an older decline."""
+    now = now or datetime.now(timezone.utc)
+    last: dict[str, tuple[str, str]] = {}
+    for d in _lines(decisions_dir, slug):
+        if d.get("who") != "user" or d.get("action") not in ANSWERS:
+            continue
+        kws = _kw_list(d)
+        if kws is None:
+            continue                                  # malformed line: ignored
+        for k in kws:
+            last[k] = (d["action"], d.get("at", ""))
+    out = set()
+    for k, (action, at) in last.items():
+        try:
+            if action == "decline_spend" and _age_days(at, now) <= quiet_days:
+                out.add(k)
+        except ValueError:
+            continue
+    return out
+
+
+def request_approval(decisions_dir: Path, slug: str, plan: dict,
+                     quiet_days: int = DEFAULT_QUIET_DAYS,
+                     now: datetime | None = None) -> dict | None:
+    """Ask the user to approve the paid call in `plan` (DataForSEOProvider.plan output).
+
+    Not asked again for quiet_days if the user declined exactly this keyword set.
+    """
     keywords = list(dict.fromkeys(norm(k) for k in plan.get("to_fetch") or []))
     if not keywords:
+        return None
+    declined = declined_keywords(decisions_dir, slug, quiet_days, now)
+    if set(keywords) <= declined:                 # the user skipped exactly these lately
         return None
     evidence = {"keywords": keywords, "estimate_usd": plan["estimate_usd"],
                 "spent_usd": plan["spent_usd"], "total_cap_usd": plan["total_cap_usd"],
@@ -52,11 +91,18 @@ def request_approval(decisions_dir: Path, slug: str, plan: dict) -> dict | None:
               f"${plan['estimate_usd']:.4f} (spent ${plan['spent_usd']:.4f} of the "
               f"${plan['total_cap_usd']:.2f} cap). Approve to run the paid call.")
     if "spend_approval" in EXCEPTION_KINDS:
-        return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
-                               action="exception", exception_kind="spend_approval",
-                               reason=reason, evidence=evidence, who="pipeline")
-    return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT, action="hold",
-                           reason=reason, evidence=evidence, who="pipeline")
+        new = append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
+                              action="exception", exception_kind="spend_approval",
+                              reason=reason, evidence=evidence, who="pipeline")
+    else:
+        new = append_decision(decisions_dir, slug, step="seo", subject=SUBJECT, action="hold",
+                              reason=reason, evidence=evidence, who="pipeline")
+    for old in open_reqs:                          # one open request at a time in the inbox
+        append_decision(decisions_dir, slug, step="seo", subject=SUBJECT, action="resolve",
+                        who="pipeline", overrules=old["id"],
+                        reason=f"Replaced by a newer spend request ({new['id']}).",
+                        evidence={"replaced_by": new["id"]})
+    return new
 
 
 def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[str],
@@ -72,8 +118,8 @@ def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[st
         evidence |= {k: caps.get(k) for k in CAP_KEYS}
     if request_id:
         lines = _lines(decisions_dir, slug)
-        if any(d.get("overrules") == request_id and d["action"] == "approve_spend" for d in lines):
-            raise ValueError(f"request {request_id} is already approved")   # double click guard
+        if request_id in _answered(lines):
+            raise ValueError(f"request {request_id} is already answered or replaced")
         req = next((d for d in lines if d["id"] == request_id), None)
         if req:                                   # remember the caps the user saw
             evidence |= {k: req["evidence"].get(k) for k in CAP_KEYS}
@@ -81,6 +127,25 @@ def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[st
                            action="approve_spend", who="user", overrules=request_id,
                            reason=f"The user approved up to ${amount_usd:.4f} for "
                                   f"{len(kws)} keyword volume(s).", evidence=evidence)
+
+
+def decline(decisions_dir: Path, slug: str, request_id: str, reason: str | None = None) -> dict:
+    """The user declines the paid call (the Workbench "Skip" button). Closes the request; the
+    same keyword set is not asked again for decline_quiet_days. Raises if already answered."""
+    lines = _lines(decisions_dir, slug)
+    req = next((d for d in lines if d["id"] == request_id and d["who"] == "pipeline"
+                and d["action"] in ("exception", "hold")), None)
+    if req is None:
+        raise ValueError(f"no spend request {request_id!r} for {slug!r}")
+    if request_id in _answered(lines):
+        raise ValueError(f"request {request_id} is already answered or replaced")
+    ev = req.get("evidence") or {}
+    return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
+                           action="decline_spend", who="user", overrules=request_id,
+                           reason=(reason or "The user skipped the paid volume check; "
+                                   "these keywords stay without volume for now."),
+                           evidence={"keywords": ev.get("keywords") or [],
+                                     "estimate_usd": ev.get("estimate_usd")})
 
 
 def _age_days(at: str, today: datetime) -> float:

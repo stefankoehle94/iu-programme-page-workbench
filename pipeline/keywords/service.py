@@ -15,6 +15,7 @@ from pipeline.keywords.candidates import (build_candidates, placeable_target, pr
                                           section_heading_words)
 from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, missing_fields,
                                     pick_keywords, pick_score)
+from pipeline.keywords.dataforseo import norm
 from pipeline.keywords.volume import _valid_volume, apply_volumes
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
@@ -59,7 +60,7 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
         if "volume" in k:
             if not _valid_volume(k["volume"]):
                 problems.append(f"{name!r}: volume {k['volume']!r} is not a whole number >= 0")
-            elif k["volume"] is not None and k.get("volume_source") in ("none", None, ""):
+            elif k["volume"] is not None and k.get("volume_source") in ("none", "declined", None, ""):
                 problems.append(f"{name!r}: volume {k['volume']} without a data source (invented)")
         if "fact_ids" in k:
             fids = k["fact_ids"] if isinstance(k["fact_ids"], list) else []
@@ -265,7 +266,8 @@ def _same(prev: dict, action: str, reason: str, evidence: dict) -> bool:
 
 def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, section_keys,
                  allowed_statuses, provider, out_dir, decisions_dir, now: str | None = None,
-                 sections: dict | None = None, max_keywords: int = 20) -> dict:
+                 sections: dict | None = None, max_keywords: int = 20,
+                 declined: set[str] | None = None) -> dict:
     """One run. Plans every decision, checks the file against them, and only then writes the
     log and the file. A failed check writes nothing (log and file stay in step)."""
     slug = programme["slug"]
@@ -342,8 +344,11 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     plan += _volume_decisions(provider, picked, cands)
 
     def row(p, decision_id):
+        src = p["volume_source"]
+        if p["volume"] is None and declined and norm(p["keyword"]) in declined:
+            src = "declined"              # the user skipped the paid check: not checked, not 0
         return {"keyword": p["keyword"], "topic": p["topic"], "search_intent": p["search_intent"],
-                "volume": p["volume"], "volume_source": p["volume_source"], "target": p["target"],
+                "volume": p["volume"], "volume_source": src, "target": p["target"],
                 "section": p["section"], "priority": p["priority"], "source": p["source"],
                 "must_appear": p["must_appear"], "decision_id": decision_id,
                 "fact_ids": list(p["fact_ids"])}
