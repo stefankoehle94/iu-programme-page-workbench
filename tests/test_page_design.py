@@ -15,7 +15,7 @@ from tests.planted_errors.build import fixtures as fx
 
 REPO = Path(__file__).resolve().parents[1]
 PLANTED = REPO / "tests" / "planted_errors" / "design"
-REAL_PAGE = REPO / "data" / "pages" / "soziale-arbeit" / "page.json"
+REAL_PAGE = REPO / "tests/fixtures/real/data/pages/soziale-arbeit/page.json"   # frozen copy
 
 
 def real_html() -> str:
@@ -67,7 +67,6 @@ def test_local_refs_are_not_external():
 
 # ---------- the real rendered page ----------
 
-@pytest.mark.skipif(not REAL_PAGE.exists(), reason="no built page")
 def test_real_page_one_primary_cta_and_nothing_external():
     html = real_html()
     assert check_one_primary_cta(html, load_rules()).passed
@@ -76,9 +75,11 @@ def test_real_page_one_primary_cta_and_nothing_external():
     assert reuse.external_refs(html) == []
 
 
-@pytest.mark.skipif(not REAL_PAGE.exists(), reason="no built page")
 def test_real_page_images_have_alt_and_hero_photo():
-    soup = BeautifulSoup(real_html(), "html.parser")
+    # the frozen page as it was built with its reused IU pictures (programme images were wiped
+    # with the reset of 2026-12-02; a fresh render has the frame-and-icon hero instead)
+    soup = BeautifulSoup((REAL_PAGE.parent / "default.html").read_text(encoding="utf-8"),
+                         "html.parser")
     imgs = soup.find_all("img")
     assert imgs, "expected reused IU pictures on the page"
     for img in imgs:
@@ -151,10 +152,17 @@ def test_planted_font_hash_mismatch(tmp_path):
     assert any("hash" in p for p in reuse.image_problems(m, tmp_path))
 
 
-def test_committed_manifests_are_clean():
-    for path in sorted((REPO / "data" / "images").glob("*/manifest.json")):
+def test_committed_manifests_are_clean(tmp_path):
+    """The committed image manifests (today the shared logo + fonts) against the frozen
+    snapshots they name (data/sources was wiped on 2026-12-02)."""
+    import shutil
+    shutil.copytree(REPO / "data" / "images", tmp_path / "data" / "images")
+    shutil.copytree(REPO / "tests/fixtures/real/data/sources", tmp_path / "data" / "sources")
+    paths = sorted((tmp_path / "data" / "images").glob("*/manifest.json"))
+    assert paths, "no committed manifest to check (never a vacuous pass)"
+    for path in paths:
         m = json.loads(path.read_text(encoding="utf-8"))
-        assert reuse.image_problems(m, REPO) == [], path
+        assert reuse.image_problems(m, tmp_path) == [], path
 
 
 def test_generated_assets_are_in_sync():
@@ -176,7 +184,6 @@ def test_planted_brand_and_header_errors(name, expect):
     assert any(expect in p for p in problems), problems
 
 
-@pytest.mark.skipif(not REAL_PAGE.exists(), reason="no built page")
 def test_real_page_logo_has_banner_and_header_button_follows_the_rules():
     html = real_html()
     assert reuse.page_design_problems(html) == []
@@ -187,11 +194,3 @@ def test_real_page_logo_has_banner_and_header_button_follows_the_rules():
     assert len(header_ctas) == 1 and header_ctas[0]["data-cta"] == "secondary"
 
 
-def test_served_page_has_exactly_one_banner():
-    from pipeline.serve.pages import inject
-    from pipeline.tracking.events import load_tracking_config
-    if not REAL_PAGE.exists():
-        pytest.skip("no built page")
-    served = BeautifulSoup(inject(real_html(), cfg=load_tracking_config(), slug="soziale-arbeit",
-                                  variant="default"), "html.parser")
-    assert len(served.find_all(attrs={"data-case-banner": True})) == 1

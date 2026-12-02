@@ -35,15 +35,12 @@ without new model calls. What still needs a person, and why the runs are reprodu
 | `tests/` | Tests, incl. `planted_errors/` that prove each check fails when it should |
 | `transcripts/` | Session logs: how this was built |
 
-## Local test pages and tracking (Phase 7)
+## Scope (reduced 2026-12-02)
 
-```bash
-python -m pipeline.serve                                   # http://127.0.0.1:8765/
-python -m pipeline.tracking.simulate --slug soziale-arbeit # simulated visitors, seed 42
-```
-
-Pages get `noindex` and a "Fallstudie" banner; every CTA leads to `/danke`. Events land in
-`data/tracking/events.jsonl` (not in git). Details: `docs/tracking.md`.
+One page per programme: the overview (Übersicht). Pages are made only by a pipeline run
+(`python -m pipeline.run create --programme <slug>`, or Create page in the Workbench), never by
+hand. Study-model, variant and SEA pages, the local server, tracking, simulated visitors and
+A/B tests were removed; tag `before-reset-2026-12-02` has them.
 
 ## Add a programme
 

@@ -64,12 +64,8 @@ audit_words:
 measurement:
   kind: "lab estimate, local"
   fair: "SEO, accessibility, best practices, page weight (KB) and number of requests depend only on the page itself; they compare fairly."
-  skewed: "Performance score, LCP and TBT are lab estimates on this computer: our page is served locally with everything in one file, and the iu.de copy has its scripts (tracking, chat, consent) removed. Both look faster than they would live."
+  skewed: "Performance score, LCP and TBT are lab estimates on this computer: our page is served locally with everything in one file, so it looks faster than it would live."
   real: "In a real setup the page is hosted and these become actual readings: Lighthouse on the live URL plus field data from real visitors (Core Web Vitals, e.g. Chrome UX Report or own real-user monitoring)."
-
-# Where the "Before" results for today's iu.de pages go (saved snapshot, scripts removed).
-baseline_dir: data/baseline/lighthouse
-before_label: "snapshot, scripts removed"
 
 # Overall time budget for one run (all pages); later pages get "not audited" instead of
 # waiting. 15 pages x 2 form factors usually take ~10 minutes.

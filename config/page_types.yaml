@@ -1,22 +1,11 @@
-# Page types and the page request (docs/HANDOVER_UPDATE_01.md §2, §4; the user 2026-12-02:
-# one page per layer, plus `shape: layered | dynamic` to experiment). Code: pipeline/build/request.py.
-# Same gates for every page type and shape; only blueprint, goal and next step change.
-
-# layered = one page per layer (overview, study_model, variant, sea_landing)
-# dynamic = one page per programme that adapts its content to the inputs
-shapes: [layered, dynamic]
-
-# Page types that get one page per layer of the page tree (the user 2026-12-02: "its a page
-# tree": one generated page per existing iu.de page at any depth; this replaced "study models
-# only"). Remove "variant" to show variants on their study-model page instead.
-layer_pages: [study_model, variant]
-# Pages added once per programme besides the tree. sea_landing is deferred (the user,
-# 2026-12-02: "Yes, defer both"); add it here to build one.
-extra_pages: []
+# The page type and the page request (docs/HANDOVER_UPDATE_01.md §2.1). Code:
+# pipeline/build/request.py. Scope reduced 2026-12-02 (the user): ONE page per programme, the
+# overview (Übersicht). Study model / variant / SEA pages and the dynamic shape were removed
+# (tag before-reset-2026-12-02 has them).
 
 # Allowed values per input of a page request.
 inputs:
-  page_type: [overview, study_model, variant, sea_landing]
+  page_type: [overview]
   goal: [help_decide, capture_lead, start_application]
   market: [DE, AT, CH, INT]
   language: [de, en]
@@ -29,7 +18,6 @@ inputs:
 
 # Every input not given in a request gets this. goal comes from the page type.
 request_defaults:
-  shape: layered
   study_models: auto                 # auto = discovered from sources
   market: DE
   language: de
@@ -51,42 +39,7 @@ next_steps:
   apply:    {label: "Jetzt bewerben", href: "#"}
 
 page_types:
-  overview:            # today's page, unchanged
+  overview:
     goal: help_decide
-    scope_level: programme
     sections: [hero, content, admission, cost, time_model, recognition, career, faq, next_step]
     next_step: {exploring: brochure, comparing: advisor, deciding: apply}
-  study_model:         # e.g. /<programme>/fernstudium/: all facts of one study model
-    goal: start_application
-    scope_level: study_model
-    sections: [hero, cost, time_model, admission, recognition, content, next_step]
-    # keeps "<name> studieren" (the primary keyword) in the H1; {model} = the layer's model
-    h1: "{name} studieren – {model}"
-    h1_with_degree: "{name} ({degree}) studieren – {model}"
-    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
-  variant:             # e.g. /<programme>/fernstudium/180-ects-de/
-    goal: start_application
-    scope_level: variant
-    # content + career: what makes this variant its own page (8 near-identical variants in
-    # the real tree run 2026-12-02); {label} = the layers entry's label, else the scope slug
-    sections: [hero, content, cost, time_model, recognition, career, next_step]
-    h1: "{name} studieren – {label}"
-    h1_with_degree: "{name} ({degree}) studieren – {label}"
-    h1_short: "{short} studieren: {name} ({degree}) – {label}"
-    h1_short_no_degree: "{short} studieren: {name} – {label}"
-    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
-  sea_landing:         # paid search: message match, short proof, key facts, form
-    goal: capture_lead
-    scope_level: programme
-    sections: [message_match, proof, form]
-    next_step: {exploring: brochure, comparing: brochure, deciding: brochure}
-    form:
-      mockup: true     # the user 2026-12-02: "Form mock-up" — visible, sends nothing
-      note: "Demo: Dieses Formular sendet nichts. Diese Seite ist eine Fallstudie."
-
-# Sections used by a page type that config/build.yaml `sections` doesn't define.
-extra_sections:
-  message_match: {heading: null, question: false, fields: [degree, study_models]}
-  proof:         {heading: "Das Wichtigste in Kürze", question: false,
-                  fields: [state_recognition, accreditation, duration, price, trial_month]}
-  form:          {heading: "Infomaterial anfordern", question: false, fields: []}

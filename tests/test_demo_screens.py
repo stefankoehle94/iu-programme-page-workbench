@@ -59,36 +59,9 @@ def test_overview_lists_its_blocked_pages(demo, monkeypatch):
     assert "Klang" in t and "held back" in t
 
 
-def test_tree_shows_the_programme_aggregate(demo, monkeypatch):
-    t = _texts(_run(demo, monkeypatch, screen="workspace", page=_slug(demo)))
-    assert "pages blocked" in t
 
 
-@pytest.mark.parametrize("pid,expect", [
-    ("__overview", "held back"),
-    ("__study_model__fernstudium", "held back"),
-    ("__study_model__duales-studium", "released"),
-    ("__variant__fernstudium--teilzeit", "removed"),
-    ("__variant__fernstudium--kompakt", "waits for your decision"),
-])
-def test_each_page_state_reads_as_it_is(demo, monkeypatch, pid, expect):
-    slug = _slug(demo)
-    at = _run(demo, monkeypatch, screen="workspace", page=slug, pid=slug + pid)
-    caption = next(c.proto.body for c in at.caption if " · " in c.proto.body and "checks" not in c.proto.body)
-    assert expect in caption
 
 
-def test_plant_blocked_page_shows_its_failing_check_first(demo, monkeypatch):
-    """PLANT: the overview is blocked by iu_framing; its first check row must be a failure."""
-    slug = _slug(demo)
-    at = _run(demo, monkeypatch, screen="workspace", page=slug, pid=slug + "__overview")
-    rows = [e.proto.label for e in at.expander if e.proto.label[:1] in "✕○!✓"]
-    assert rows[0].startswith("✕")
 
 
-def test_plant_unbuilt_pages_never_show_passed_checks(demo, monkeypatch):
-    slug = _slug(demo)
-    for pid in ("__variant__fernstudium--teilzeit", "__variant__fernstudium--kompakt"):
-        at = _run(demo, monkeypatch, screen="workspace", page=slug, pid=slug + pid)
-        summary = _texts(at).split("wb-checksum")[1].split("</div>")[0]
-        assert "not run" in summary and "✓" not in summary

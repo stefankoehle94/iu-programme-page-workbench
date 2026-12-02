@@ -270,21 +270,22 @@ def cmd_build(args) -> int:
 
     try:
         if not getattr(args, "page", None) and not args.programme:
-            print("FAILED: give --programme (with or without --tree) or --page <id>")
+            print("FAILED: give --programme <slug> or --page <slug>__overview")
             return 2
-        if getattr(args, "page", None):         # ONE page of the registry, by its id
-            code, summary = command.rebuild_page(args.page, cached_runner(claude_code_runner))
-            print(summary)
-            return code
-        if getattr(args, "tree", False):        # the whole page tree, one page per page
-            rows = command.build_tree(args.programme, cached_runner(claude_code_runner),
-                                      lighthouse=not getattr(args, "no_lighthouse", False))
-            for r in rows:
-                print(r["summary"] + (f" · ERROR {r['error']}" if r.get("error") else "")
-                      + (f" · broken links {r['broken_links']}" if r.get("broken_links") else ""))
-            # exceptions are the process working; a crashed or unbuildable page is not
-            return 1 if any(r.get("error") or r.get("broken_links") for r in rows) else 0
-        code, summary = command.build(args.programme, cached_runner(claude_code_runner))
+        runner = cached_runner(claude_code_runner)
+        if getattr(args, "page", None):         # the overview page, by its id
+            code, summary = command.rebuild_page(args.page, runner)
+            slug = args.page.split("__", 1)[0]
+        else:
+            code, summary = command.build(args.programme, runner)
+            slug = args.programme
+        if code == 0 and not getattr(args, "no_lighthouse", False):
+            # Lighthouse on the released page (a score); fixable audits get one reviser round
+            try:
+                lh = command.lighthouse_fix(f"{slug}__overview", runner)
+                summary += f" · lighthouse {lh['status']}"
+            except Exception as e:     # noqa: BLE001 - a score, never a gate: the build stands
+                summary += f" · lighthouse not run: {type(e).__name__}: {e}"
     except ClaudeUnavailable as e:
         print(f"STOPPED: {e}")
         return 3
@@ -346,16 +347,6 @@ def cmd_create(a) -> int:
     return 0
 
 
-def cmd_compare(args) -> int:
-    """Phase 5: old iu.de page vs new page, offline (no fetch, no model)."""
-    from pipeline import compare
-    results = compare.write_comparison(ROOT)
-    for r in results or []:
-        print(f"{r['slug']}: {r['status']}")
-    print("wrote docs/phase5_comparison.md and data/compare/summary.json")
-    return 0
-
-
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -399,20 +390,15 @@ def main(argv=None) -> int:
     c.set_defaults(func=cmd_create)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme")
-    b.add_argument("--tree", action="store_true",
-                   help="build the whole page tree (overview, study models, variants), linked")
     b.add_argument("--page", help="rebuild ONE page by its registry id (request_id)")
     b.add_argument("--no-lighthouse", action="store_true",
-                   help="tree run without the Lighthouse audit and its fix round")
+                   help="build without the Lighthouse audit and its fix round")
     b.set_defaults(func=cmd_build)
     rc = sub.add_parser("recheck", help="re-run every check on ONE built page without "
                         "rewriting it (no model call); Lighthouse unless --no-lighthouse")
     rc.add_argument("--page", required=True, help="the page's registry id (request_id)")
     rc.add_argument("--no-lighthouse", action="store_true")
     rc.set_defaults(func=cmd_recheck)
-    cp = sub.add_parser("compare", help="Phase 5: score the old iu.de pages and the new pages "
-                        "the same way (offline)")
-    cp.set_defaults(func=cmd_compare)
     args = parser.parse_args(argv)
     if args.command == "facts" and not (args.all or args.programme):
         parser.error("facts needs --programme <slug> or --all")

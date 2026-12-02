@@ -337,7 +337,7 @@ Task from Control (Stefan's words: "scrape the page, understand the design langu
 
 ### 4.4b Round 2–3 decisions (2026-12-02)
 - **Primary CTA in the hero**, above the fold (Stefan via Control). The same next step is repeated as IU's outline button in the header and in "Dein nächster Schritt" (`data-cta="secondary"`, same `href`), so exactly one primary CTA remains.
-- **Logo only with the banner** (Stefan: "Yes, both"): the template renders the case-study banner (text from `config/tracking.yaml`, the server swaps in its own, so it shows once). `pipeline/images/reuse.py: page_design_problems` fails a logo without banner, a header button with another target, primary styling or a primary mark (planted tests).
+- **Logo only with the banner** (Stefan: "Yes, both"): the template renders the case-study banner (text from `config/images.yaml` `case_banner`). `pipeline/images/reuse.py: page_design_problems` fails a logo without banner, a header button with another target, primary styling or a primary mark (planted tests).
 - **Hero picture at 36 %** from 64rem (IU about 34 %). The cyan H1 boxes may overlap its edge, as on IU; body text and the button stop at 34 %, so no reading text sits on the photo. 44 % below 64rem.
 - **"Kurz und knapp"** copies IU's `#zusammenfassung`: icon, 24 px bold title, values; no cards.
 - **Paragraphs** hold at most 2 sentences; reading text 18 px / 1.6.

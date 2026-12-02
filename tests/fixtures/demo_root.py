@@ -1,22 +1,14 @@
-"""A made-up 6th programme that builds end to end offline (Control STEP 3, 2026-12-02).
+"""A made-up programme that builds end to end offline (Control STEP 3; scope reduced to the
+overview page on 2026-12-02).
 
-    build_demo_root(dest) -> Path        a self-contained root folder (config/ + data/)
+    build_demo_root(dest, runner=None, build=True) -> Path   a self-contained root (config/,
+                                                              docs/, data/), overview built
     python -m tests.fixtures.demo_root <dest>
 
-"Klangökologie (B.Sc.)" is invented: no iu.de pages, so its page tree comes from the
-programme brief (`pages:`) and one more page is added by request (registry.add_page). Every
-fact is a sentence of its brief (source brief://brief-<slug>); what the brief doesn't say is a
-gap, never filled in. config/programmes.yaml holds ONLY this programme, so a Workbench pointed
-at the folder shows nothing real. Model calls are faked (EchoRunner); nothing leaves the
-machine. IU · 1–3 renders every screen with it; tests/test_demo_programme.py pins it.
-
-The tree it gives (switch → status):
-  overview                                       on, built
-  study_model fernstudium                        on, built
-  variant fernstudium/vollzeit  ("Vollzeit")     on, built
-  variant fernstudium/teilzeit  ("Teilzeit")     switched off by the user, not built
-  study_model duales-studium                     added by request (intake), built
-  variant fernstudium/kompakt                    in the brief only after the first sync: waits
+"Klangökologie (B.Sc.)" is invented: no iu.de page. Every fact is a sentence of its brief
+(source brief://brief-<slug>); what the brief doesn't say is a gap, never filled in.
+config/programmes.yaml holds ONLY this programme. Model calls are faked (EchoRunner).
+The overview is released (auto_released); tests plant their own errors on top.
 """
 from __future__ import annotations
 
@@ -49,16 +41,9 @@ SENTENCES = {
     "contents_1": "Grundlagen der Akustik",
     "contents_2": "Klanglandschaften erfassen",
     "contents_3": "Wahlpflichtmodul Stadtgeräusche",
-    "career_roles": "Du misst und bewertest Lärm in Städten und planst ruhigere Orte.",
+    "career_roles": "Typische Tätigkeiten laut Studienschwerpunkt: Lärm in Städten messen und "
+                    "ruhigere Orte planen.",
 }
-PAGES = [
-    {"layer": "programme", "scope": "", "model": None},
-    {"layer": "study_model", "scope": "fernstudium", "model": "Fernstudium"},
-    {"layer": "variant", "scope": "fernstudium/vollzeit", "model": "Fernstudium", "label": "Vollzeit"},
-    {"layer": "variant", "scope": "fernstudium/teilzeit", "model": "Fernstudium", "label": "Teilzeit"},
-]
-LATE_PAGE = {"layer": "variant", "scope": "fernstudium/kompakt", "model": "Fernstudium",
-             "label": "Kompakt"}
 # what the brief does not say: a gap, never invented
 GAPS = [{"field": "trial_month", "label": "Probemonat", "question": "cost", "authority": "iu",
          "risk": "high", "reason": "the brief does not say"},
@@ -120,10 +105,8 @@ def _write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def build_demo_root(dest, runner=None) -> Path:
+def build_demo_root(dest, runner=None, build: bool = True) -> Path:
     """Write the demo root into `dest` (created; must be empty or missing) and build it."""
-    from pipeline import registry
-    from pipeline.build.command import build_tree
     root = Path(dest)
     if root.exists() and any(root.iterdir()):
         raise ValueError(f"{root} is not empty")
@@ -136,7 +119,7 @@ def build_demo_root(dest, runner=None) -> Path:
         {"programmes": [{"slug": SLUG, "name": NAME, "degree": DEGREE, "hub_url": None}]},
         allow_unicode=True), encoding="utf-8")
     brief = {"programme": SLUG, "name": NAME, "degree": DEGREE, "provided_by": "Studiengangsleitung",
-             "provided_at": "2026-12-02", "pages": PAGES,
+             "provided_at": "2026-12-02",
              "fields": {"note": [{"model": None, "text": t} for t in SENTENCES.values()]},
              "images": {"mode": "none"}}
     (root / "data/briefs").mkdir(parents=True)
@@ -154,19 +137,13 @@ def build_demo_root(dest, runner=None) -> Path:
     (root / "data/decisions").mkdir(parents=True)
     (root / f"data/decisions/{SLUG}.jsonl").write_text("", encoding="utf-8")
 
-    if runner is None:
-        sys.path.insert(0, str(REPO))
-        from tests.test_phase5_offline import EchoRunner
-        runner = EchoRunner()
-    registry.sync(SLUG, root)                                   # brief pages: today's are "on"
-    registry.add_page(f"{SLUG}__overview", "study_model", "duales-studium",
-                      model="Duales Studium", reason="demo: added by request", root=root)
-    registry.set_switch(f"{SLUG}__variant__fernstudium--teilzeit", False,
-                        "demo: switched off by the user", root=root)
-    brief["pages"] = PAGES + [LATE_PAGE]                       # discovered later: waits
-    (root / f"data/briefs/{SLUG}.yaml").write_text(yaml.safe_dump(brief, allow_unicode=True,
-                                                                  sort_keys=False), encoding="utf-8")
-    build_tree(SLUG, runner, root=root)
+    if build:
+        from pipeline.build.command import build as build_page
+        if runner is None:
+            sys.path.insert(0, str(REPO))
+            from tests.test_phase5_offline import EchoRunner
+            runner = EchoRunner()
+        build_page(SLUG, runner, root=root)
     return root
 
 
@@ -175,7 +152,5 @@ if __name__ == "__main__":
         print("usage: python -m tests.fixtures.demo_root <empty folder>")
         raise SystemExit(2)
     out = build_demo_root(sys.argv[1])
-    print(f"demo root built: {out}")
-    for e in json.loads((out / f"data/registry/{SLUG}.json").read_text(encoding="utf-8"))["pages"]:
-        print(f"  {e['id']}: switch {e['switch']['build']} · "
-              f"{(e['build'] or {}).get('status', 'not built')}")
+    rep = json.loads((out / f"data/pages/{SLUG}/report.json").read_text(encoding="utf-8"))
+    print(f"demo root built: {out} · {SLUG}__overview: {rep['status']}")

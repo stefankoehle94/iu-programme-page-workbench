@@ -30,7 +30,7 @@ from pipeline.fetch import write_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors" / "page_sections"
-REAL_SOURCES = ROOT / "data" / "sources"
+REAL_SOURCES = ROOT / "tests/fixtures/real/data/sources"   # frozen copies
 SOURCES_CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
 FIELDS = load_fields()
 
@@ -509,8 +509,8 @@ REAL_PSY_MODEL = "src_iu-de_bachelor_psychologie_fernstudium"
 
 
 def _need(*sids):
-    if not all((REAL_SOURCES / s / "text.txt").exists() for s in sids):
-        pytest.skip("real snapshots are not saved here")
+    missing = [s for s in sids if not (REAL_SOURCES / s / "text.txt").exists()]
+    assert not missing, f"fixture snapshots missing (never skipped): {missing}"
 
 
 def test_real_variant_page_modules_and_roles(rules):

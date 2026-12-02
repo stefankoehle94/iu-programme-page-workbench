@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 def result(tmp_path):
-    html = (ROOT / "data/pages/soziale-arbeit/default.html").read_text(encoding="utf-8")
-    page = json.loads((ROOT / "data/pages/soziale-arbeit/page.json").read_text(encoding="utf-8"))
+    html = (ROOT / "tests/fixtures/real/data/pages/soziale-arbeit/default.html").read_text(encoding="utf-8")
+    page = json.loads((ROOT / "tests/fixtures/real/data/pages/soziale-arbeit/page.json").read_text(encoding="utf-8"))
     entry = {"topic": "t", "search_intent": "x", "volume": None, "volume_source": None, "priority": "secondary",
              "source": "test", "must_appear": True, "decision_id": "d_test", "target": "section"}
     km = {"programme": "soziale-arbeit", "keywords": [

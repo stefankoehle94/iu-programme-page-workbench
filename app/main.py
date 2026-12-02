@@ -231,12 +231,9 @@ def request_chat_panel(progs: list[dict]) -> None:
             elif st.button("Save this new page", type="primary", key="ask-save-new",
                            help="Adds it to the page tree under the chosen page; the agents "
                                 "build it on the next rebuild. Logged as your decision."):
-                from pipeline import registry
                 try:
-                    if registry.get(chat.state["parent"], root=ROOT) is None:
-                        raise ValueError("the parent page isn't in the page list yet; it appears "
-                                         "after the programme's next sync")
-                    entry = request_agent.save_new(chat.state, pt, registry.add_page, ROOT)
+                    raise ValueError("only the overview page exists now (scope reduced "
+                                     "2026-12-02): a new page under a page can't be added")
                 except (ValueError, OSError) as err:
                     st.error(f"Not saved: {err}.")
                 else:
@@ -710,11 +707,7 @@ def page_preview(prog: dict, row: dict) -> None:
     """The only dropdown left: which view of this page (ours, today's iu.de, side by side)."""
     slug = prog["slug"]
     own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug and s["status"] == "ok"]
-    try:
-        from pipeline.build.request import load_layers
-        layers = load_layers(slug, ROOT)
-    except (OSError, ValueError):
-        layers = None
+    layers = None                     # one overview per programme (scope reduced 2026-12-02)
     pages = {p["key"]: p for p in page_picker.our_pages(slug, ROOT, layers, own, None)}
     page = pages.get(row["key"]) or {}
     before = next((s for s in own if s["id"] == page.get("before")), None)
@@ -748,13 +741,9 @@ def page_preview(prog: dict, row: dict) -> None:
 
 
 def _set_page_switch(slug: str, r: dict, build: bool) -> None:
-    from pipeline import page_selection
-    try:
-        page_selection.set_switch(slug, r["page_type"], r["scope"], build, "", ROOT, DECISIONS)
-    except (OSError, ValueError) as err:
-        st.error(f"Not saved: {err}")
-        return
-    st.rerun()
+    # page switches were removed with the scope reduction (2026-12-02): the overview is the
+    # only page and is always built
+    st.info("Only the overview page exists now; it is always built.")
 
 
 RATIONALE_LABEL = {"keywords": "Keywords", "sections": "Sections", "facts": "Facts",
@@ -840,11 +829,7 @@ def _labels(slug: str | None) -> dict:
     """Short page names per scope from the layers file ('Duales myStudium'); {} when none."""
     if not slug:
         return {}
-    try:
-        from pipeline.build.request import load_layers
-        return review.layer_labels(load_layers(slug, ROOT))
-    except (OSError, ValueError, ImportError):   # a broken layers file never breaks the page
-        return {}
+    return {}                          # no layer pages since the scope reduction (2026-12-02)
 
 
 def _facts_doc(slug: str) -> dict:
@@ -867,8 +852,7 @@ def step_lines(prog: dict, open_exc: list[dict]) -> dict:
             f" · {n_exc} exception(s)" if n_exc else "")
     kws = kwdb.page_keywords(slug)          # keyword research's picks minus user drops
     out["seo"] = f"{len(kws)} keywords" if kws else "No keyword research yet"
-    out["tracking"] = workflow.track_line(slug, load_yaml("config/experiments.yaml"),
-                                          ROOT / "data" / "experiments")
+    out["tracking"] = "Not built (removed with the scope reduction, 2026-12-02)"
     out["write"] = "Page built" if (PAGES / slug / "default.html").exists() else "Not built yet"
     return out
 
@@ -1215,20 +1199,11 @@ def keyword_panel(prog: dict) -> None:
 def preview_panel(prog: dict) -> None:
     """'Our page': every page of the tree with its own status and score (the user, 2026-12-02);
     'Before': the iu.de page, preset to the one paired with the page picked in 'Our page'."""
-    from pipeline.build.request import load_layers, load_page_types
+    from pipeline.build.request import load_page_types
     slug = prog["slug"]
     own_sources = [s for s in data.list_sources(SOURCES)
                    if s["programme"] == slug and s["status"] == "ok"]
-    try:
-        layers = load_layers(slug, ROOT)
-    except (OSError, ValueError):            # a broken layers file: overview only
-        layers = None
-    from pipeline import page_selection
-    if isinstance(layers, list):
-        try:
-            page_selection.seed(slug, layers, ROOT)  # first view: today's pages start "on"
-        except OSError as err:                       # a read-only folder never breaks the panel
-            st.warning(f"Page switches could not be set up: {err.strerror or err}")
+    layers = None                     # one overview per programme (scope reduced 2026-12-02)
     pages = page_picker.our_pages(slug, ROOT, layers, own_sources, load_page_types(ROOT))
     names = review.layer_labels(layers)
     tab_ours, tab_before = st.tabs(["Our page", "Before: today's iu.de page"])

@@ -460,3 +460,45 @@ def test_find_chrome_prefers_newest_revision(tmp_path, cfg):
         p.write_text("x")
     got = find_chrome({"chrome_globs": [str(tmp_path / "chromium-*" / "chrome")]}, env={})
     assert "chromium-1255" in got
+
+
+# ---------- the audit server (RESET 2026-12-02: the old test server was removed) ----------
+
+def _get(url):
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=5) as r:
+            return r.status, r.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+
+
+def test_the_audit_server_serves_the_built_overview_as_built(tmp_path):
+    from pipeline.lighthouse import _LocalServer
+    page = tmp_path / "data/pages/abc"
+    page.mkdir(parents=True)
+    (page / "default.html").write_text("<html>built page</html>", encoding="utf-8")
+    with _LocalServer(tmp_path) as base:
+        assert base.startswith("http://127.0.0.1:")
+        assert _get(f"{base}/audit/abc/") == (200, "<html>built page</html>")
+
+
+@pytest.mark.parametrize("path", ["/audit/nope/", "/audit/../config/", "/audit/abc/..%2F..%2F",
+                                  "/audit/abc/versions/", "/", "/audit/"])
+def test_plant_the_audit_server_serves_nothing_else(tmp_path, path):
+    from pipeline.lighthouse import _LocalServer
+    (tmp_path / "data/pages/abc").mkdir(parents=True)
+    (tmp_path / "data/pages/abc/default.html").write_text("x", encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/default.html").write_text("secret", encoding="utf-8")
+    with _LocalServer(tmp_path) as base:
+        assert _get(base + path)[0] == 404
+
+
+def test_the_audit_server_answers_the_favicon_empty(tmp_path):
+    """No 404 in the browser console (Lighthouse best-practices), as a real host has an icon."""
+    from pipeline.lighthouse import _LocalServer
+    (tmp_path / "data/pages").mkdir(parents=True)
+    with _LocalServer(tmp_path) as base:
+        assert _get(f"{base}/favicon.ico") == (204, "")

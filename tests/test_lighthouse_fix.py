@@ -13,7 +13,7 @@ from pipeline.decisions import load_decisions
 from tests.fixtures import demo_root as demo
 from tests.test_phase5_offline import EchoRunner
 
-DUAL = f"{demo.SLUG}__study_model__duales-studium"
+DUAL = f"{demo.SLUG}__overview"   # the released overview
 GOOD = {"performance": 0.99, "accessibility": 1.0, "best-practices": 1.0, "seo": 1.0}
 FAST = {"lcp_ms": 900, "cls": 0.0, "tbt_ms": 10}
 
@@ -129,17 +129,6 @@ def test_it_is_logged_with_the_request_id(droot):
     assert rows and rows[-1]["evidence"]["request_id"] == DUAL
 
 
-def test_build_tree_runs_it_once_per_built_page_only_when_asked(tmp_path):
-    root = demo.build_demo_root(tmp_path / "root")             # build_demo_root: no Lighthouse
-    assert not list((root / "data/pages").rglob("lighthouse.json"))
-    audit = fake_audit([[]])
-    rows = command.build_tree(demo.SLUG, EchoRunner(), root=root, lighthouse=True, audit=audit)
-    released = [r for r in rows if r.get("code") == 0]
-    assert len(audit.calls) == len(released) == 1          # exception pages are not audited
-    assert released[0]["lighthouse"] == "pass"
-    assert all("lighthouse" not in r for r in rows if r.get("code") != 0)
-
-
 def test_the_reviser_prompt_explains_lighthouse_failures():
     from pathlib import Path
     text = (Path(__file__).resolve().parents[1] / "prompts/reviser.md").read_text(encoding="utf-8")
@@ -167,3 +156,17 @@ def test_plant_an_old_result_never_stands_in_when_the_audit_fails(droot):
         raise RuntimeError("Chrome not found")
     out = command.lighthouse_fix(DUAL, Recorder(), root=droot, audit=no_chrome)
     assert out["status"] == "not_run"
+
+
+@pytest.mark.parametrize("error", [RuntimeError("chrome crashed"), OSError("disk"),
+                                   KeyError("rounds")])
+def test_plant_a_lighthouse_crash_never_fails_a_released_build(monkeypatch, capsys, error):
+    """Lighthouse is a score, never a gate: `build` keeps the build's exit code."""
+    from pipeline import run
+
+    def boom(*a, **k):
+        raise error
+    monkeypatch.setattr(command, "build", lambda *a, **k: (0, "built"))
+    monkeypatch.setattr(command, "lighthouse_fix", boom)
+    assert run.main(["build", "--programme", "x"]) == 0
+    assert "lighthouse not run" in capsys.readouterr().out
