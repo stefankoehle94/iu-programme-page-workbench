@@ -51,4 +51,9 @@ Today's state before the reset is tagged `before-reset-2026-12-02`.
 - Tests green.
 
 ### From the Workbench session (user feedback given there directly)
-- (to be filled by IU · Workbench UI)
+- **Exception cards explain themselves and offer real options** (the user, on a gap card in the page workspace: "the issues surfaced are not fully clear need a bit more context and ideally some options to decide besides accepting the gap"):
+  - each card says what is missing, where the agents looked and why it didn't work;
+  - it offers every way out that exists (add a proof link, upload the IU page, wait for the source, accept as gap), not only "Accept gap".
+  Test: a gap card renders its context lines and at least two actions.
+- **A built page never shows "Create page"** (the user: "When the page is already created why is the create page button here, should it be a rerun?"). Once the page exists the button reads "Rebuild this page" and its tooltip says what is reused. Test: the button label for a built vs. an empty programme.
+- **Finished work shows up on 8501 promptly** (the user: "the feedback I gave is not in progress yet?" / "no changes on 8501"). Each session merges current main into its branch, runs the full suite there, and reports one commit that main can fast-forward to; Control merges and restarts 8501 at once. Visible result: the change is on 8501 within one merge.
