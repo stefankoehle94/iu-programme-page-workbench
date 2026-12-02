@@ -454,3 +454,18 @@ def test_planted_older_approval_does_not_revive_after_newer_one_is_used(tmp_path
     b = spend().approve(tmp_path, "x", 0.05, ["a b"])             # B (newest)
     spend().mark_used(tmp_path, "x", b, 0.0131)
     assert spend().usable_approval(tmp_path, "x", ["a b"], 0.0131) is None
+
+
+def test_planted_second_approval_for_same_request_is_refused(tmp_path):
+    # PLANTED: double click from two tabs -> the second approve() must not write a line.
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=req["id"])
+    before = load_decisions(tmp_path, "x")
+    with pytest.raises(ValueError, match="already"):
+        spend().approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=req["id"])
+    assert load_decisions(tmp_path, "x") == before
+
+
+def test_planted_approval_for_unknown_request_is_refused(tmp_path):
+    with pytest.raises(ValueError):
+        spend().approve(tmp_path, "x", 0.05, ["a b"], request_id="d_doesnotexist")

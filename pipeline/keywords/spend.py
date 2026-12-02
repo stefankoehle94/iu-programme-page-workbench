@@ -64,7 +64,10 @@ def approve(decisions_dir: Path, slug: str, amount_usd: float, keywords: list[st
     if caps:
         evidence |= {k: caps.get(k) for k in CAP_KEYS}
     if request_id:
-        req = next((d for d in _lines(decisions_dir, slug) if d["id"] == request_id), None)
+        lines = _lines(decisions_dir, slug)
+        if any(d.get("overrules") == request_id and d["action"] == "approve_spend" for d in lines):
+            raise ValueError(f"request {request_id} is already approved")   # double click guard
+        req = next((d for d in lines if d["id"] == request_id), None)
         if req:                                   # remember the caps the user saw
             evidence |= {k: req["evidence"].get(k) for k in CAP_KEYS}
     return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
