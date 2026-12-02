@@ -1,0 +1,29 @@
+"""keyword_placement on a layer page (offline tree run 2026-12-02): "Soziale Arbeit (B.A.)
+studieren – Duales Studium" holds the word "Studium" from the study model's own name, so the
+H1 looked like it held both the primary "… studieren" and variant 1 "… studium"."""
+from pipeline.build.gates import check_keyword_placement
+from pipeline.checks.text import status
+
+KMAP = {"keywords": [{"keyword": "testfach studieren", "priority": "primary", "target": "title"},
+                     {"keyword": "testfach studium", "priority": "primary_variant", "target": "h1"}]}
+
+
+def html(h1):
+    return f"<html><head><title>Testfach studieren</title></head><body><h1>{h1}</h1></body></html>"
+
+
+def test_model_name_words_dont_make_a_both_failure():
+    page = {"meta": {"model": "Duales Studium"}}
+    r = check_keyword_placement(page, html("Testfach (B.A.) studieren – Duales Studium"), KMAP)
+    assert status(r) == "pass", r.issues
+
+
+def test_planted_both_keywords_still_fail_without_a_model_name():
+    r = check_keyword_placement({}, html("Testfach studieren und Testfach Studium"), KMAP)
+    assert status(r) == "fail" and "both" in r.issues[0]
+
+
+def test_planted_both_keywords_still_fail_when_the_model_name_doesnt_explain_them():
+    page = {"meta": {"model": "Fernstudium"}}
+    r = check_keyword_placement(page, html("Testfach studieren: Testfach Studium – Fernstudium"), KMAP)
+    assert status(r) == "fail" and "both" in r.issues[0]

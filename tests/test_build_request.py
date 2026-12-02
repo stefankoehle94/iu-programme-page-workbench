@@ -146,11 +146,18 @@ def test_adapt_filters_facts_to_the_layer_scope(cfg0, pt0):
     p = plant("adapt_leaks_sibling_scope")
     doc = {"programme": SLUG, "facts": copy.deepcopy(p.FACTS), "gaps": ["kept"]}
     req = study_model_request()
-    _, new_doc, _ = adapt(req, cfg0, doc, pt0)
+    # with variant pages switched ON, a variant's fact lives on its own page, not here
+    pt_variants = {**copy.deepcopy(pt0), "layer_pages": ["study_model", "variant"]}
+    _, new_doc, _ = adapt(req, cfg0, doc, pt_variants)
     ids = [f["id"] for f in new_doc["facts"]]
     assert ids == [f["id"] for f in facts_for_scope(p.FACTS, "fernstudium", FERN)]
     assert p.DUAL not in ids and p.VARIANT not in ids and {"f_general", p.FERN} <= set(ids)
     assert new_doc["gaps"] == ["kept"]                   # other keys kept
+    # with variant pages switched OFF ("study models only"), variants show on this page
+    pt_sm = {**copy.deepcopy(pt0), "layer_pages": ["study_model"]}
+    _, real_doc, _ = adapt(req, cfg0, doc, pt_sm)
+    real_ids = [f["id"] for f in real_doc["facts"]]
+    assert p.VARIANT in real_ids and p.DUAL not in real_ids
 
 
 def test_adapt_never_mutates_its_inputs(cfg0, pt0):

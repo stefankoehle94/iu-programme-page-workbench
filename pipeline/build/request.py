@@ -12,6 +12,7 @@ one page per layer, `shape: layered | dynamic`). Rules live in config/page_types
 from __future__ import annotations
 
 import copy
+import re
 from pathlib import Path
 
 import yaml
@@ -22,6 +23,7 @@ REQUEST_INPUTS = ("programme", "page_type", "shape", "scope", "goal", "study_mod
                   "deciding_questions", "sections", "length", "personalisation", "images",
                   "seo_target_queries")
 SEGMENTS = {"programme": 0, "study_model": 1, "variant": 2}
+SEGMENT = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def _yaml(path: Path) -> dict:
@@ -54,6 +56,8 @@ def validate(req: dict, page_types: dict, programmes: list[dict],
              build_cfg: dict | None = None) -> list[str]:
     build_cfg = build_cfg if build_cfg is not None else _build_cfg()
     errors = [f"{k}: missing" for k in REQUEST_INPUTS if k not in req]
+    errors += [f"{k}: unknown input (allowed: {', '.join(REQUEST_INPUTS)}, model)"
+               for k in req if k not in REQUEST_INPUTS and k != "model"]
     slugs = {p.get("slug") for p in programmes or []}
     if "programme" in req and req["programme"] not in slugs:
         errors.append(f"programme: '{req['programme']}' is not in config/programmes.yaml")
@@ -64,6 +68,16 @@ def validate(req: dict, page_types: dict, programmes: list[dict],
         if key in req and req[key] not in allowed:
             errors.append(f"{key}: '{req[key]}' is not one of {allowed}")
     ptype = (page_types.get("page_types") or {}).get(req.get("page_type"))
+    if ptype and ptype.get("scope_level") in ("study_model", "variant"):
+        m = req.get("model")
+        if not isinstance(m, str) or not m.strip():
+            errors.append(f"model: a {req.get('page_type')} page needs its study model's name")
+    raw_scope = str(req.get("scope") or "")
+    if raw_scope and not all(SEGMENT.fullmatch(seg) for seg in raw_scope.split("/")):
+        errors.append(f"scope: '{raw_scope}' must be lowercase URL slugs (a-z, 0-9, single "
+                      "hyphens) joined by '/'")
+    if req.get("shape") == "dynamic" and (req.get("page_type") != "overview" or raw_scope):
+        errors.append("shape: a dynamic page is one overview page per programme (scope '')")
     if ptype and "scope" in req:
         want = SEGMENTS.get(ptype.get("scope_level"), 0)
         got = _segments(req["scope"])
@@ -111,7 +125,10 @@ def load_request(path, page_types: dict | None = None,
     pt = page_types or load_page_types()
     progs = programmes if programmes is not None else \
         _yaml(ROOT / "config/programmes.yaml").get("programmes") or []
-    raw = _yaml(Path(path))
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: a page request must be a mapping of inputs, "
+                         f"got {type(raw).__name__}")
     given = {k: v for k, v in raw.items() if k not in ("programme", "page_type", "scope")}
     req = make_request(raw.get("programme"), raw.get("page_type"), scope=raw.get("scope") or "",
                        page_types=pt, **given)
@@ -147,6 +164,7 @@ def output_dir(req: dict, root: Path = ROOT) -> Path:
 # ---------- layers (steps 2–3): one request per layer, facts per scope ----------
 # Field names agreed with Fact checking live here only, so a rename is one line.
 LAYERS_FILE = "data/sources/layers_{slug}.json"
+BRIEF_FILE = "data/briefs/{slug}.yaml"         # `pages:` = the tree for a programme without iu.de pages
 FACT_SCOPE = "scope"      # slash path of URL slugs: "" | "fernstudium" | "fernstudium/180-ects-de"
 FACT_MODEL = "model"      # display name of the study model, e.g. "Fernstudium" (may be None)
 LAYER_PAGE_TYPES = ("study_model", "variant")
@@ -157,9 +175,18 @@ def load_layers(slug: str, root: Path = ROOT) -> list[dict] | None:
     empty list that looks like "no layers")."""
     import json
     path = Path(root) / LAYERS_FILE.format(slug=slug)
-    if not path.is_file():
+    if path.is_file():                      # iu.de pages exist: the discovered tree wins
+        return json.loads(path.read_text(encoding="utf-8"))
+    brief = Path(root) / BRIEF_FILE.format(slug=slug)
+    if not brief.is_file():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    pages = (_yaml(brief) or {}).get("pages")
+    if pages is None:                       # no tree in the intake: not run, never guessed
+        return None
+    if not isinstance(pages, list) or not all(isinstance(p, dict) for p in pages):
+        raise ValueError(f"{brief}: `pages` must be a list of {{layer, scope, model}} entries "
+                         "(docs/intake_pages_contract.md)")
+    return pages
 
 
 def requests_for(slug: str, layers: list[dict] | None, page_types: dict | None = None, *,
@@ -170,17 +197,74 @@ def requests_for(slug: str, layers: list[dict] | None, page_types: dict | None =
     if shape == "dynamic":
         return [make_request(slug, "overview", page_types=pt, shape="dynamic")]
     out = [make_request(slug, "overview", page_types=pt)]
+    # a variant without a model takes its parent study model's (same first scope segment)
+    parent_model = {_segments(e.get("scope"))[0]: e.get("model") for e in layers or []
+                    if e.get("layer") == "study_model" and _segments(e.get("scope"))}
     seen = set()
     for entry in layers or []:
         layer, scope = entry.get("layer"), "/".join(_segments(entry.get("scope")))
-        if layer not in LAYER_PAGE_TYPES or scope in seen:
+        if layer not in _layer_pages(pt) or scope in seen:
             continue
         seen.add(scope)
         req = make_request(slug, layer, scope=scope, page_types=pt)
-        req["model"] = entry.get("model")
+        req["model"] = entry.get("model") or (parent_model.get(_segments(scope)[0])
+                                               if layer == "variant" and scope else None)
         out.append(req)
-    out.append(make_request(slug, "sea_landing", page_types=pt))
+    for extra in pt.get("extra_pages") or []:       # e.g. sea_landing (deferred)
+        out.append(make_request(slug, extra, page_types=pt))
     return out
+
+
+def links_for(requests: list[dict], programme_name: str) -> dict[str, list[dict]]:
+    """Links between the pages of one tree: overview → study models; study model → overview,
+    its variants, its sibling study models; variant → its study model, the overview. href is
+    the relative path between the pages' folders."""
+    import os
+    by_type: dict[str, list[dict]] = {}
+    for r in requests:
+        by_type.setdefault(r["page_type"], []).append(r)
+    overview = next(iter(by_type.get("overview") or []), None)
+    models = by_type.get("study_model") or []
+    variants = by_type.get("variant") or []
+
+    def label(r):
+        if r["page_type"] == "overview":
+            return programme_name
+        if r["page_type"] == "study_model":
+            return r.get("model") or r["scope"]
+        return f"{r.get('model')}: " + _segments(r["scope"])[-1].replace("-", " ")
+
+    def first(r):
+        return (_segments(r.get("scope")) or [""])[0]
+
+    out = {}
+    for r in requests:
+        if r["page_type"] == "overview":
+            targets = list(models)
+        elif r["page_type"] == "study_model":
+            targets = ([overview] if overview else []) \
+                + [v for v in variants if first(v) == first(r)] \
+                + [m for m in models if m is not r]
+        elif r["page_type"] == "variant":
+            targets = [m for m in models if first(m) == first(r)] + ([overview] if overview else [])
+        else:
+            targets = [overview] if overview else []
+        src = output_dir(r, Path("/"))
+        links = []
+        for t in targets:
+            if t is r or request_id(t) == request_id(r):
+                continue
+            href = os.path.relpath(output_dir(t, Path("/")) / "default.html", src)
+            links.append({"target": request_id(t), "label": label(t),
+                          "href": Path(href).as_posix()})
+        out[request_id(r)] = links
+    return out
+
+
+def _layer_pages(page_types: dict) -> list[str]:
+    """Page types that get one page per layer; a missing key = study models only (the user's
+    decision 2026-12-02)."""
+    return [t for t in page_types.get("layer_pages", ["study_model"]) if t in LAYER_PAGE_TYPES]
 
 
 def _is_parent_or_same(parent, child) -> bool:
@@ -188,14 +272,18 @@ def _is_parent_or_same(parent, child) -> bool:
     return c[:len(p)] == p
 
 
-def facts_for_scope(facts: list[dict], scope: str, model: str | None = None) -> list[dict]:
+def facts_for_scope(facts: list[dict], scope: str, model: str | None = None, *,
+                    children: bool = False) -> list[dict]:
     """Facts at this scope or a parent scope (whole slug segments), and of this study model
     (a fact or page without a model matches any). Never adds or alters a fact. The overview
     (scope "", no model) keeps every fact: it shows the facts of every study model, as today."""
     if not _segments(scope) and model is None:
         return list(facts)
+    if model is None:     # only the overview may take every model's facts
+        raise ValueError(f"facts_for_scope: a layer page (scope '{scope}') needs its model")
     return [f for f in facts
-            if _is_parent_or_same(f.get(FACT_SCOPE) or "", scope)
+            if (_is_parent_or_same(f.get(FACT_SCOPE) or "", scope)
+                or (children and _is_parent_or_same(scope, f.get(FACT_SCOPE) or "")))
             and (f.get(FACT_MODEL) is None or model is None or f.get(FACT_MODEL) == model)]
 
 
@@ -216,8 +304,13 @@ def adapt(req: dict, build_cfg: dict, fact_doc: dict, page_types: dict) -> tuple
         if ptype.get(key):
             cfg[key] = ptype[key]
     doc = copy.deepcopy(fact_doc)
+    # variants without their own page show on their study-model page (the user 2026-12-02)
+    children = req["page_type"] == "study_model" and "variant" not in _layer_pages(page_types)
     doc["facts"] = facts_for_scope(fact_doc.get("facts") or [], req.get("scope") or "",
-                                   req.get("model"))
+                                   req.get("model"), children=children)
+    if req.get("model") and doc.get("model_gaps"):      # this page's model only
+        doc["model_gaps"] = [g for g in doc["model_gaps"]
+                             if not g.get("model") or g.get("model") == req["model"]]
     meta = {"page_type": req["page_type"], "shape": req.get("shape", "layered"),
             "scope": req.get("scope") or "", "model": req.get("model"),
             "request_id": request_id(req), "next_step": step["key"]}

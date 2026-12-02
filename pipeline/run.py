@@ -260,11 +260,18 @@ def cmd_import_source(args) -> int:
 
 
 def cmd_build(args) -> int:
-    from pipeline.build.command import build
+    from pipeline.build import command
     from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
 
     try:
-        code, summary = build(args.programme, cached_runner(claude_code_runner))
+        if getattr(args, "tree", False):        # the whole page tree, one page per page
+            rows = command.build_tree(args.programme, cached_runner(claude_code_runner))
+            for r in rows:
+                print(r["summary"] + (f" · ERROR {r['error']}" if r.get("error") else "")
+                      + (f" · broken links {r['broken_links']}" if r.get("broken_links") else ""))
+            # exceptions are the process working; a crashed or unbuildable page is not
+            return 1 if any(r.get("error") or r.get("broken_links") for r in rows) else 0
+        code, summary = command.build(args.programme, cached_runner(claude_code_runner))
     except ClaudeUnavailable as e:
         print(f"STOPPED: {e}")
         return 3
@@ -367,6 +374,8 @@ def main(argv=None) -> int:
     c.set_defaults(func=cmd_create)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme", required=True)
+    b.add_argument("--tree", action="store_true",
+                   help="build the whole page tree (overview, study models, variants), linked")
     b.set_defaults(func=cmd_build)
     cp = sub.add_parser("compare", help="Phase 5: score the old iu.de pages and the new pages "
                         "the same way (offline)")

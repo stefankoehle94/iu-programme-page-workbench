@@ -48,12 +48,14 @@ def _plain(o):
     return asdict(o) if is_dataclass(o) else str(o)
 
 
-def _log_diagnoses(slug: str, report: dict, root: Path) -> None:
+def _log_diagnoses(slug: str, report: dict, root: Path, request_id: str = "") -> None:
     """One decision per round with a diagnosis (step write, action diagnose, who pipeline):
-    what lost points and the targeted fix the reviser got (diagnose loop, 2026-12-02)."""
+    what lost points and the targeted fix the reviser got (diagnose loop, 2026-12-02).
+    evidence.request_id names the page; the same diagnosis is logged once per page."""
     base = root / "data" / "decisions"
     last = {d["subject"]: d["reason"] for d in load_decisions(base, slug)
-            if d.get("action") == "diagnose"}          # later lines win
+            if d.get("action") == "diagnose"
+            and (d.get("evidence") or {}).get("request_id", "") == request_id}   # later win
     for rnd in report.get("rounds") or []:
         items = rnd.get("diagnosis") or []
         if not items:
@@ -63,7 +65,7 @@ def _log_diagnoses(slug: str, report: dict, root: Path) -> None:
             continue                     # same diagnosis as the last build logged: no new line
         append_decision(root / "data" / "decisions", slug, step="write",
                         subject=f"round {rnd['round']}", action="diagnose",
-                        reason=reason, evidence={"items": items},
+                        reason=reason, evidence={"items": items, "request_id": request_id},
                         who="pipeline")
 
 
@@ -88,7 +90,9 @@ def _page_types(root: Path) -> dict:
     return load_page_types(root if (root / "config/page_types.yaml").is_file() else ROOT)
 
 
-def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None) -> tuple[int, str]:
+def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None,
+          links: list[dict] | None = None, link_targets: list[str] | None = None
+          ) -> tuple[int, str]:
     """Returns (exit code, one-line summary). 0 = auto_released, 1 = exception, 2 = bad input.
     request None = today's overview page in data/pages/<slug>/; a page request (pipeline/build/
     request.py) builds that page type from the facts of its scope, with the same gates."""
@@ -114,6 +118,10 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None) 
     if request is not None:
         build_cfg, build_doc, meta = adapt(request, build_cfg, fact_doc, page_types)
         build_cfg["page_meta"] = meta
+    if links:
+        build_cfg["page_links"] = links
+    if link_targets is not None:
+        build_cfg["page_link_targets"] = list(link_targets)
     req = request if request is not None else make_request(slug, "overview",
                                                            page_types=page_types)
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
@@ -140,15 +148,72 @@ def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None) 
     # Plain data, exactly as written to report.json (nothing reads result["report"] after this).
     # A failing rationale check flags the explanation, it doesn't block the page (spec).
     report = json.loads(json.dumps(report, default=_plain))
-    _log_diagnoses(slug, report, root)          # before the rationale, so it lists them
-    _rationale(slug, report, result["page"], fact_doc, keyword_map, root, settings, out)
+    from pipeline.build.request import request_id as _request_id
+    _log_diagnoses(slug, report, root, _request_id(req))   # before the rationale (it lists them)
+    # the rationale explains the page from the facts the page was built from (its scope)
+    _rationale(slug, report, result["page"], build_doc, keyword_map, root, settings, out)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2,
                                                 default=_plain), encoding="utf-8")
     rounds = report["rounds"]
-    last = rounds[-1] if rounds else None
-    summary = (f"{slug}: {result['status']} · rounds {len(rounds)} · "
+    # the round that decided: the released one, else the kept one, else the last
+    n = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    last = rounds[n - 1] if rounds else None
+    summary = (f"{slug}: {result['status']} · round {n} of {len(rounds)} · "
                + (f"score {last['score']['total']} · failed gates {last['failed'] or 'none'} · "
                   if last else "")
                + f"usable facts {report['usable_facts']} · gaps {len(report['gaps'])}"
                + (f" · {report['reason']}" if report.get("reason") else ""))
     return (0 if result["status"] == "auto_released" else 1), summary
+
+
+NO_TREE = "layer pages not run: no page tree (no layers file and no pages in the brief)"
+
+
+def build_tree(slug: str, runner, *, root: Path = ROOT) -> list[dict]:
+    """The whole page tree of a programme (the user 2026-12-02): one page per page of the tree
+    (data/sources/layers_<slug>.json, else the brief's `pages:`), cross-linked, each built with
+    the same gates. The overview goes to data/pages/<slug>/. No tree → the overview only, and
+    the result says the layer pages were not run. An invalid entry or a crash on one page is an
+    error row; the other pages are still built. Afterwards every page's links are checked
+    against the pages that exist (row "broken_links")."""
+    from pipeline.build.request import (links_for, load_layers, output_dir, request_id,
+                                        requests_for, validate)
+    programmes = _yaml(root / "config/programmes.yaml")["programmes"]
+    name = next((p.get("name", slug) for p in programmes if p["slug"] == slug), slug)
+    page_types = _page_types(root)
+    layers = load_layers(slug, root)
+    reqs = requests_for(slug, layers, page_types)
+    links = links_for(reqs, name)
+    targets = [request_id(r) for r in reqs]
+    out = []
+    for req in reqs:
+        rid = request_id(req)
+        row = {"request_id": rid, "page_type": req["page_type"], "scope": req["scope"],
+               "code": None, "summary": ""}
+        errors = validate(req, page_types, programmes)
+        if errors:
+            row.update(summary=f"{rid}: not built (invalid page request)", error="; ".join(errors))
+            out.append(row)
+            continue
+        overview = req["page_type"] == "overview" and req.get("shape", "layered") == "layered"
+        try:
+            code, summary = build(slug, runner, root=root, request=None if overview else req,
+                                  links=links.get(rid), link_targets=targets)
+            row.update(code=code, summary=summary)
+        except Exception as e:     # noqa: BLE001 - one page must not stop the others
+            row.update(summary=f"{rid}: crashed", error=f"{type(e).__name__}: {e}"[:300])
+        out.append(row)
+    by_id = {request_id(r): r for r in reqs}
+    for row in out:                # a link to a page that wasn't written is reported
+        req = by_id.get(row["request_id"])
+        if req is None or row.get("error"):
+            continue
+        base = output_dir(req, root)
+        dead = [l["href"] for l in links.get(row["request_id"]) or []
+                if not (base / l["href"]).resolve().is_file()]
+        if dead:
+            row["broken_links"] = dead
+    if layers is None:
+        out.append({"request_id": None, "page_type": None, "scope": None, "code": None,
+                    "summary": NO_TREE})
+    return out

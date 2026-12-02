@@ -45,6 +45,8 @@ def build_cfg():
 
 def mk(pt, page_type="overview", **kw):
     kw.setdefault("scope", SCOPE_FOR[page_type])
+    if page_type in ("study_model", "variant"):   # a layer page needs its model (review fix)
+        kw.setdefault("model", "Fernstudium")
     return R.make_request("testprogramm", page_type, page_types=pt, **kw)
 
 

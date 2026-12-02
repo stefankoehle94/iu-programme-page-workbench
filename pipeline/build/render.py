@@ -3,6 +3,8 @@ data attributes only: no quotes, sources or footnotes on the page (Stefan 2026-1
 proof trail lives in report.json (`trace`) for the workbench."""
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -84,21 +86,51 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
     css = (TEMPLATES / "page.css").read_text(encoding="utf-8")
     html = env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
                                                         cta_section=CTA_SECTION)
+    if page.get("links"):
+        html = _links_section(html, page["links"])
     return _tracking_ids(html, page.get("meta")) if page.get("meta") else html
+
+
+def _links_section(html: str, links: list[dict]) -> str:
+    """'Mehr zu diesem Studiengang': the links to the other pages of the tree, above the
+    footer, with the page's existing section markup (engineering call 2026-12-02, Control:
+    option A; the user can change it)."""
+    from html import escape
+    items = "".join(f'<li><a data-link="{escape(l["target"])}" href="{escape(l["href"])}">'
+                    f'{escape(l["label"])}</a></li>' for l in links)
+    block = ('<section id="more" class="more" data-section="more" data-theme="white">'
+             '<div class="container"><div><div><span class="label">Mehr</span>'
+             '<h2>Mehr zu diesem Studiengang</h2><div class="measure"><ul>'
+             f"{items}</ul></div></div></div></div></section>\n")
+    i = html.rfind("</main>")
+    return html[:i] + block + html[i:] if i >= 0 else html + block
+
+
+PROTECTED = re.compile(r"(<!--.*?-->|<style\b.*?</style>|<script\b.*?</script>)",
+                       re.S | re.I)
 
 
 def _tracking_ids(html: str, meta: dict) -> str:
     """Tracking IDs for a page built from a request (HANDOVER_UPDATE_01 §3.2), the same on every
     page type and shape so they can be A/B tested: data-page-type / data-shape /
     data-request-id on <main> (else <body>), data-block-id per section, data-cta-id on the
-    primary CTA. Text insertion, so the rest of the html stays byte-identical."""
-    import re
+    primary CTA. Text insertion into real tags only (comments, <style>, <script> untouched),
+    so the rest of the html stays byte-identical."""
     from html import escape
     attrs = (f' data-page-type="{escape(meta.get("page_type") or "")}"'
              f' data-shape="{escape(meta.get("shape") or "layered")}"'
              f' data-request-id="{escape(meta.get("request_id") or "")}"')
-    tag = "main" if re.search(r"<main[\s>]", html) else "body"
-    html = re.sub(rf"<{tag}(?=[\s>])", f"<{tag}{attrs}", html, count=1)
-    html = re.sub(r'data-section="([^"]*)"', r'data-section="\1" data-block-id="\1"', html)
-    return html.replace('data-cta="primary"',
-                        f'data-cta="primary" data-cta-id="{escape(meta.get("next_step") or "")}"')
+    cta = f' data-cta-id="{escape(meta.get("next_step") or "")}"'
+    parts = PROTECTED.split(html)              # odd indexes = protected chunks
+    open_parts = [p for i, p in enumerate(parts) if i % 2 == 0]
+    tag = "main" if any(re.search(r"<main[\s>]", p) for p in open_parts) else "body"
+    placed = False
+    for i in range(0, len(parts), 2):
+        p = parts[i]
+        if not placed and re.search(rf"<{tag}(?=[\s>])", p):
+            p = re.sub(rf"<{tag}(?=[\s>])", f"<{tag}{attrs}", p, count=1)
+            placed = True
+        p = re.sub(r'(<[a-zA-Z][^<>]*?\sdata-section="([^"]*)")', r'\1 data-block-id="\2"', p)
+        p = re.sub(r'(<[a-zA-Z][^<>]*?\sdata-cta="primary")', rf"\1{cta}", p)
+        parts[i] = p
+    return "".join(parts)

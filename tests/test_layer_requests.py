@@ -16,6 +16,11 @@ PLANT_DIR = ROOT / "tests" / "planted_errors" / "layer_requests"
 SLUG = "testprogramm"
 PROGRAMMES = [{"slug": SLUG, "name": "Testprogramm", "degree": "B.A."}]
 PT = R.load_page_types()
+# changed 2026-12-02 (page tree): the real config now has layer_pages [study_model, variant] and
+# extra_pages []. These tests pin the old shapes, so they use copies: PT_S = study models only +
+# sea_landing, PT_V = study models + variants + sea_landing.
+PT_S = {**PT, "layer_pages": ["study_model"], "extra_pages": ["sea_landing"]}
+PT_V = {**PT_S, "layer_pages": ["study_model", "variant"]}
 
 
 def _plant(name):
@@ -69,21 +74,21 @@ def _ids(reqs):
 
 
 def test_layered_order_overview_layers_sea():
-    reqs = R.requests_for(SLUG, [PROG, FERN, DUAL, VAR], PT)
+    reqs = R.requests_for(SLUG, [PROG, FERN, DUAL, VAR], PT_V)
     assert [(r["page_type"], r["scope"]) for r in reqs] == [
         ("overview", ""), ("study_model", "fernstudium"), ("study_model", "duales-studium"),
         ("variant", "fernstudium/180-ects-de"), ("sea_landing", "")]
 
 
 def test_layers_follow_the_files_order_not_sorted():
-    reqs = R.requests_for(SLUG, [VAR, DUAL, FERN], PT)
+    reqs = R.requests_for(SLUG, [VAR, DUAL, FERN], PT_V)
     assert [r["scope"] for r in reqs][1:-1] == [VAR["scope"], DUAL["scope"], FERN["scope"]]
 
 
 @pytest.mark.parametrize("name", ["programme_layer_adds_page", "duplicate_scope"])
 def test_plants_layer_list(name):
     layers = _plant(name)["LAYERS"]
-    reqs = R.requests_for(SLUG, layers, PT)
+    reqs = R.requests_for(SLUG, layers, PT_S)
     scopes = [(r["page_type"], r["scope"]) for r in reqs]
     assert len(scopes) == len(set(scopes))
     if name == "programme_layer_adds_page":
@@ -93,18 +98,18 @@ def test_plants_layer_list(name):
 
 
 def test_layers_none_gives_overview_and_sea_only():
-    reqs = R.requests_for(SLUG, None, PT)
+    reqs = R.requests_for(SLUG, None, PT_S)
     assert [r["page_type"] for r in reqs] == ["overview", "sea_landing"]
     assert all(r["scope"] == "" for r in reqs)
 
 
 def test_empty_layers_list_also_overview_and_sea():
-    reqs = R.requests_for(SLUG, [], PT)
+    reqs = R.requests_for(SLUG, [], PT_S)
     assert [r["page_type"] for r in reqs] == ["overview", "sea_landing"]
 
 
 def test_dynamic_is_one_overview_request():
-    reqs = R.requests_for(SLUG, [PROG, FERN, VAR], PT, shape="dynamic")
+    reqs = R.requests_for(SLUG, [PROG, FERN, VAR], PT_S, shape="dynamic")
     assert len(reqs) == 1
     assert (reqs[0]["page_type"], reqs[0]["shape"], reqs[0]["scope"]) == ("overview", "dynamic", "")
 
@@ -112,7 +117,10 @@ def test_dynamic_is_one_overview_request():
 @pytest.mark.parametrize("layers,shape", [([PROG, FERN, DUAL, VAR], "layered"), (None, "layered"),
                                           ([FERN], "dynamic")])
 def test_every_request_validates_and_ids_unique(layers, shape):
-    reqs = R.requests_for(SLUG, layers, PT, shape=shape)
+    # a variant layer needs a model now (code review 2026-12-02): give VAR the study model's
+    layers = [dict(l, model="Fernstudium") if l["layer"] == "variant" else l for l in layers or []] \
+        if layers is not None else None
+    reqs = R.requests_for(SLUG, layers, PT_S, shape=shape)
     for r in reqs:
         assert R.validate(r, PT, PROGRAMMES) == [], r
         assert r["programme"] == SLUG
@@ -121,18 +129,19 @@ def test_every_request_validates_and_ids_unique(layers, shape):
 
 
 def test_layer_request_carries_model_as_extra_key():
-    reqs = R.requests_for(SLUG, [FERN, VAR], PT)
+    reqs = R.requests_for(SLUG, [FERN, VAR], PT_V)
     by_scope = {r["scope"]: r for r in reqs}
     assert by_scope["fernstudium"]["model"] == "Fernstudium"
     assert "model" in by_scope["fernstudium/180-ects-de"]
-    assert by_scope["fernstudium/180-ects-de"]["model"] is None
+    # changed 2026-12-02: a variant entry without a model inherits its study model's
+    assert by_scope["fernstudium/180-ects-de"]["model"] == "Fernstudium"
     assert "model" not in R.REQUEST_INPUTS
 
 
 def test_requests_for_does_not_mutate_layers():
     layers = [dict(PROG), dict(FERN)]
     before = json.dumps(layers)
-    R.requests_for(SLUG, layers, PT)
+    R.requests_for(SLUG, layers, PT_S)
     assert json.dumps(layers) == before
 
 
@@ -152,21 +161,25 @@ def test_missing_scope_counts_as_programme_wide():
 def test_parent_scopes_are_inherited_in_order():
     facts = [{"id": "v", "scope": "fernstudium/180-ects-de"}, {"id": "p", "scope": ""},
              {"id": "m", "scope": "fernstudium"}, {"id": "s", "scope": "duales-studium"}]
-    out = R.facts_for_scope(facts, "fernstudium/180-ects-de", None)
+    out = R.facts_for_scope(facts, "fernstudium/180-ects-de", "Fernstudium")   # model now required
     assert [f["id"] for f in out] == ["v", "p", "m"]
 
 
-def test_model_none_on_fact_or_page_is_wildcard():
+def test_model_none_on_a_fact_is_wildcard_and_a_layer_page_needs_a_model():
+    # Changed 2026-12-02 (code review): a page model None is a wildcard only for the overview
+    # (scope ""); for a layer scope facts_for_scope raises. A fact with model None stays a wildcard.
     facts = [{"id": "a", "model": None}, {"id": "b", "model": "Fernstudium"}]
     assert len(R.facts_for_scope(facts, "fernstudium", "Fernstudium")) == 2
-    assert len(R.facts_for_scope(facts, "fernstudium", None)) == 2
+    with pytest.raises(ValueError):
+        R.facts_for_scope(facts, "fernstudium", None)
+    assert len(R.facts_for_scope(facts, "", None)) == 2
 
 
 @pytest.mark.parametrize("name", ["sibling_model_scope", "model_mismatch_no_scope",
                                   "child_scope_on_parent", "prefix_not_segment"])
 def test_plants_facts_dropped(name):
     p = _plant(name)
-    out = R.facts_for_scope(p["FACTS"], p["SCOPE"], p["MODEL"])
+    out = R.facts_for_scope(p["FACTS"], p["SCOPE"], p["MODEL"] or "Fernstudium")  # model required
     ids = {f["id"] for f in out}
     assert not (ids & p["FORBIDDEN"])
     assert "ok" in ids                                   # the known-good fact stays

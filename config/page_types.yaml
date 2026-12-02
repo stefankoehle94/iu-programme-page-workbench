@@ -6,6 +6,14 @@
 # dynamic = one page per programme that adapts its content to the inputs
 shapes: [layered, dynamic]
 
+# Page types that get one page per layer of the page tree (the user 2026-12-02: "its a page
+# tree": one generated page per existing iu.de page at any depth; this replaced "study models
+# only"). Remove "variant" to show variants on their study-model page instead.
+layer_pages: [study_model, variant]
+# Pages added once per programme besides the tree. sea_landing is deferred (the user,
+# 2026-12-02: "Yes, defer both"); add it here to build one.
+extra_pages: []
+
 # Allowed values per input of a page request.
 inputs:
   page_type: [overview, study_model, variant, sea_landing]

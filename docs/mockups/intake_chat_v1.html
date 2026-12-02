@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Mockup only (2026-12-02), for the user's OK before building the chat intake. Replaces the
+     brief form in step 1 "Define" for a NEW programme. Same IU tokens as workbench_v3.html.
+     Not wired to anything. Example data is made up for the mockup (programme "Pflegemanagement"). -->
+<html lang="en"><head><meta charset="utf-8"><title>Chat intake mockup</title>
+<style>
+  :root{--ink:#1d1d1f;--accent:#00f9ff;--accent-l:#d2fafb;--g50:#f3f3f5;--g100:#e7e7ea;
+        --g300:#cacacf;--g500:#a5a5ab;--g700:#75757b;--ok:#1c9b1a;--ok-l:#edf8ed;
+        --err:#ff4757;--err-l:#fff0f2;--warn-l:#fff8e1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff}
+  .label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px}
+  .screen{display:flex;min-height:900px}
+  .side{width:220px;background:var(--g50);padding:24px 16px;flex:none}
+  .brand{font-weight:700;font-size:18px;margin-bottom:24px}
+  .brand span{background:var(--accent);padding:0 6px;border-radius:4px}
+  .nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+  .nav a.on{background:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+  main{flex:1;padding:32px 40px;max-width:1280px}
+  h1{font-size:32px;margin:0 0 4px}
+  .muted{color:var(--g700);font-size:14px}
+  .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:20px 0 16px}
+  .chip{border-radius:12px;padding:10px 12px;background:var(--g50);border:2px solid transparent;font-size:13px}
+  .chip b{display:block;font-size:14px} .chip.open{border-color:var(--ink)} .chip.nb{color:var(--g500)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  .chat{border-radius:16px;background:var(--g50);padding:20px 24px}
+  .msg{max-width:80%;padding:12px 16px;border-radius:16px;margin:10px 0;font-size:15px;line-height:1.45}
+  .bot{background:#fff;border:1px solid var(--g100);border-top-left-radius:4px}
+  .me{background:var(--accent-l);margin-left:auto;border-top-right-radius:4px}
+  .who{font-size:12px;color:var(--g700);margin:14px 0 -6px}
+  .who.r{text-align:right}
+  .check{background:var(--warn-l);border:1px solid #f0d58a}
+  .choices{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+  .pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:2px solid var(--ink);
+        border-radius:999px;font-size:13px;font-weight:700;background:#fff}
+  .pill.on{background:var(--accent)}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:2px solid var(--ink);
+       border-radius:999px;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.02em;background:#fff}
+  .btn.primary{background:var(--accent)}
+  .input{display:flex;gap:8px;margin-top:16px}
+  .input div{flex:1;height:48px;border:1px solid var(--g300);border-radius:12px;background:#fff;
+             padding:0 14px;display:flex;align-items:center;color:var(--g500)}
+  .card{border-radius:16px;background:var(--g50);padding:16px 20px;margin-bottom:16px;font-size:14px}
+  .todo li{margin:4px 0;list-style:none;padding-left:0}
+  .todo{padding:0;margin:8px 0 0}
+  .done{color:var(--ok)} .todo .open{color:var(--err)}
+  .summary{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 20px;margin:10px 0}
+  .summary table{border-collapse:collapse;width:100%;font-size:14px}
+  .summary td{padding:5px 8px;border-bottom:1px solid var(--g100);vertical-align:top}
+  .summary td:first-child{color:var(--g700);width:34%}
+  .tree{font:14px/1.7 ui-monospace,monospace;margin:4px 0 0}
+  .note{background:#fffe00;font-size:12px;padding:4px 8px;border-radius:4px;display:inline-block;margin:6px 0}
+</style></head><body>
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav"><a href="#">Pages</a><a href="#" class="on">Page workspace</a><a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
+  </nav>
+  <main>
+    <p class="label">New page · Pflegemanagement</p>
+    <h1>Pflegemanagement (B.A.)</h1>
+    <p class="muted">No iu.de page yet. Tell the intake what IU offers; it writes the brief.</p>
+
+    <div class="strip">
+      <div class="chip open"><b>1 Define</b>Intake running</div>
+      <div class="chip nb"><b>2 Research</b>Waits for the brief</div>
+      <div class="chip nb"><b>3 Facts</b>—</div><div class="chip nb"><b>4 SEO</b>—</div>
+      <div class="chip nb"><b>5 Write</b>—</div><div class="chip nb"><b>6 Variants</b>Not built yet</div>
+      <div class="chip nb"><b>7 Personalise</b>Not built yet</div><div class="chip nb"><b>8 Track</b>—</div>
+    </div>
+
+    <div class="grid">
+      <div class="chat">
+        <p class="label">Step 1 · Intake (replaces the brief form)</p>
+
+        <p class="who">Intake</p>
+        <div class="msg bot">Who provides this information? I save a role, never a name.</div>
+        <div class="choices"><span class="pill">IU Produktmanagement</span><span class="pill on">IU Studiengangsleitung</span>
+          <span class="pill">IU Marketing</span><span class="pill">IU Studienberatung</span></div>
+
+        <p class="who">Intake</p>
+        <div class="msg bot">Which study models does Pflegemanagement have? Pick all that apply.</div>
+        <div class="choices"><span class="pill">Fernstudium</span><span class="pill on">Duales Studium</span>
+          <span class="pill on">Fernstudium Vollzeit</span><span class="pill">Fernstudium Teilzeit I</span><span class="pill">…</span></div>
+
+        <p class="who r">You</p>
+        <div class="msg me">Fernstudium dauert 6 Semester in Vollzeit, dual sind es 7. Kosten ungefähr 300 Euro im Monat.</div>
+
+        <p class="who">Intake · checking back</p>
+        <div class="msg bot check">I took <b>6 Semester</b> (Fernstudium Vollzeit) and <b>7 Semester</b> (Duales Studium).<br>
+          “Ungefähr 300 Euro” is not exact enough for the page. <b>What is the exact monthly price, and for which study model?</b></div>
+
+        <p class="who r">You</p>
+        <div class="msg me">Fernstudium Vollzeit 319 € pro Monat. Dual zahlt der Praxispartner.</div>
+
+        <p class="who">Intake</p>
+        <div class="msg bot">Noted: 319 € per month (Fernstudium Vollzeit); dual: the practice partner pays.<br>
+          Is Pflegemanagement <b>state-recognised</b>? I can't take that from the chat: it needs an
+          official source (e.g. Akkreditierungsrat). It stays a gap until one is found.</div>
+
+        <p class="who">Intake · here is what I understood</p>
+        <div class="summary">
+          <table>
+            <tr><td>Programme</td><td>Pflegemanagement · B.A.</td></tr>
+            <tr><td>Provided by</td><td>IU Studiengangsleitung</td></tr>
+            <tr><td>Duration</td><td>Fernstudium Vollzeit: 6 Semester · Duales Studium: 7 Semester</td></tr>
+            <tr><td>Price</td><td>Fernstudium Vollzeit: 319 € pro Monat · Duales Studium: Praxispartner zahlt</td></tr>
+            <tr><td>Page tree</td><td><div class="tree">Pflegemanagement (overview)<br>├─ Fernstudium Vollzeit<br>└─ Duales Studium</div></td></tr>
+            <tr><td>Gaps (need a source)</td><td>Staatliche Anerkennung · Akkreditierung</td></tr>
+            <tr><td>Images</td><td>None for now</td></tr>
+          </table>
+          <div style="display:flex;gap:12px;margin-top:14px"><span class="btn primary">Save brief</span><span class="btn">Change something</span></div>
+        </div>
+        <span class="note">Each value links back to the chat line it came from (hover). Nothing is saved before “Save brief”.</span>
+
+        <div class="input"><div>Answer, or ask what a question means…</div><span class="btn">Send</span></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <p class="label">Still open</p>
+          <ul class="todo">
+            <li class="done">✓ Name, degree</li>
+            <li class="done">✓ Provided by (role)</li>
+            <li class="done">✓ Study models → page tree</li>
+            <li class="done">✓ Duration per model</li>
+            <li class="done">✓ Price per model</li>
+            <li class="open">○ Admission (with / without Abitur)</li>
+            <li class="open">○ Study start</li>
+            <li class="open">○ Exam format</li>
+            <li class="open">○ Images</li>
+          </ul>
+          <p class="muted" style="margin:10px 0 0">The list comes from config (fields per degree), not from the chat model.</p>
+        </div>
+        <div class="card">
+          <p class="label">Never from the chat</p>
+          State recognition, accreditation, careers, BAföG: these need an official source and stay gaps until one is found.
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+</body></html>

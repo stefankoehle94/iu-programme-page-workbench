@@ -129,9 +129,11 @@ def _consistency(soup: BeautifulSoup, fact_doc: dict | None, option_fields: set,
     values: dict[tuple, set] = {}
     for f in fact_doc.get("facts") or []:
         if f.get("id") in shown_ids and f.get("field") not in option_fields:
-            values.setdefault((f.get("field"), f.get("model")), set()).add(str(f.get("value")))
-    shown_twice = sorted(f"{field} ({model or 'all models'})"
-                         for (field, model), v in values.items() if len(v) > 1)
+            # per variant (or scope): a 180-ECTS and a 240-ECTS price are not a contradiction
+            key = (f.get("field"), f.get("model"), f.get("variant") or f.get("scope") or "")
+            values.setdefault(key, set()).add(str(f.get("value")))
+    shown_twice = sorted(f"{field} ({model or 'all models'}{', ' + var if var else ''})"
+                         for (field, model, var), v in values.items() if len(v) > 1)
     return {"value": len(conflicts) + len(shown_twice),
             "detail": {"open_conflicts": len(conflicts), "shown_with_two_values": shown_twice}}
 

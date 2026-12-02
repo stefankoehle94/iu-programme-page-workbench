@@ -110,8 +110,22 @@ def fact_box(usable: list[dict], build_cfg: dict, labels: dict) -> list[dict]:
     """"Kurz und knapp": one entry per (field, study model) from usable facts, built by code.
     Order: config fields, then model name (no model first). A field without a fact is left out."""
     fields = (build_cfg.get("fact_box") or {}).get("fields") or []
+    # per (field, model) the fact closest to the page's own level wins: a variant page shows its
+    # own price, not its study model's; the overview prefers study-model values over variants
+    page_scope = "/".join(x for x in str((build_cfg.get("page_meta") or {}).get("scope") or "")
+                          .split("/") if x)
+    depth = len([x for x in page_scope.split("/") if x])
+
+    def _depth(f):
+        return len([x for x in str(f.get("scope") or "").split("/") if x])
+
+    def closeness(f):
+        same = "/".join(x for x in str(f.get("scope") or "").split("/") if x) == page_scope
+        return (not same, abs(_depth(f) - depth), f["id"])
     seen, out = set(), []
-    for f in sorted(usable, key=lambda f: f["id"]):
+    for f in sorted(usable, key=closeness):
+        if _depth(f) > max(depth, 1):   # a variant's value never stands in for its study model's
+            continue
         show, label = _price_rule(build_cfg, f)
         if show and f["field"] in fields and (f["field"], f.get("model")) not in seen:
             seen.add((f["field"], f.get("model")))
@@ -241,7 +255,9 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
             "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
-            **({"meta": dict(build_cfg["page_meta"])} if build_cfg.get("page_meta") else {})}
+            **({"meta": dict(build_cfg["page_meta"])} if build_cfg.get("page_meta") else {}),
+            **({"links": [dict(l) for l in build_cfg["page_links"]]}
+               if build_cfg.get("page_links") else {})}
 
 
 def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
@@ -410,7 +426,8 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
     return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1]}
 
 
-def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str]) -> list[dict]:
+def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
+                  model: str | None = None) -> list[dict]:
     """Top-fact gaps the user accepted in the Workbench ("Accept as gap"; Stefan: "Publish
     without it"): a who=user resolve that overrules a top_fact_gap exception of that field and
     programme. A pipeline resolve, another field, programme or exception kind doesn't count."""
@@ -422,6 +439,9 @@ def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str]) -> l
             continue
         e = by_id.get(d.get("overrules")) or {}
         if e.get("action") != "exception" or e.get("exception_kind") != "top_fact_gap":
+            continue
+        ev_model = (e.get("evidence") or {}).get("model")
+        if model and ev_model and ev_model != model:     # a layer page: its own model only
             continue
         field = (e.get("evidence") or {}).get("field") or \
             str(e.get("subject") or "").removeprefix("field:")
@@ -461,7 +481,8 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         from pipeline.facts import load_fields, top_facts_for
         top = top_facts_for(top, degree or "", load_fields())
     all_top_gaps = sorted(set(top or []) - {f["field"] for f in usable})  # independent of sections
-    report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps)
+    report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps,
+                                            (build_cfg.get("page_meta") or {}).get("model"))
     top_gaps = [g for g in all_top_gaps
                 if g not in {a["field"] for a in report["accepted_gaps"]}]
     if not top:
