@@ -38,8 +38,7 @@ def warning_codes(fact: dict, degree: str, context: str | None = None) -> list[t
     context = page text around the quote. It counts only for low-risk fields; high-risk
     values must be covered by the quote itself."""
     out = []
-    # a fact read from a page section: its heading is page text too (career_roles title)
-    quote = f"{fact.get('heading') or ''} {fact.get('quote') or ''}".strip()
+    quote = fact.get("quote") or ""
     # high-risk values and outside-world claims must be covered by the quote itself
     strict = fact.get("risk") == "high" or fact.get("authority") == "external"
     known = quote if strict else f"{quote} {context or ''}"
@@ -185,8 +184,7 @@ def closeness(f: dict) -> float:
     tokens = [t for t in tokens if len(t) > 1 or t.isdigit()]
     if not tokens:
         return 0.0
-    quote = set(re.findall(r"[\wÄÖÜäöüß]+",
-                           f"{f.get('heading') or ''} {f.get('quote') or ''}".lower()))
+    quote = set(re.findall(r"[\wÄÖÜäöüß]+", (f.get("quote") or "").lower()))
     return round(sum(t in quote for t in tokens) / len(tokens), 3)
 
 
@@ -350,6 +348,28 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         decisions[fid].update(action="merge", reason=f"Same meaning as {best['value']!r}; kept "
                               "that version (the user's, or the one closest to its quote).")
         decisions[fid]["evidence"]["merged_into"] = best["id"]
+
+    # 3b. overview limit (reset 2026-12-02): a field keeps at most overview_max live facts per
+    # study model; the user's facts first, then the stronger source, then page order
+    limits = {f["key"]: f["overview_max"] for f in fields if isinstance(f.get("overview_max"), int)}
+    order = {f["id"]: i for i, f in enumerate(facts)}
+    groups: dict[tuple, list] = {}
+    for f in facts:
+        if f.get("status") in ACCEPTED and f["field"] in limits:
+            groups.setdefault((f["field"], f.get("model") or None), []).append(f)
+    for (key, model), group in groups.items():
+        if len(group) <= limits[key]:
+            continue
+        group.sort(key=lambda f: (not _user_fact(f), KIND_RANK.get(_kind(f, sources_dir), 9),
+                                  order[f["id"]]))
+        for f in group[limits[key]:]:
+            if f["id"] not in mine or _user_fact(f):
+                continue
+            f["status"] = "rejected"
+            decisions[f["id"]].update(
+                action="limit", reason=f"The overview shows at most {limits[key]} "
+                f"{key} facts{' for ' + model if model else ''}; kept the stronger or earlier ones "
+                "(config/fact_fields.yaml overview_max).")
 
     # 4. gaps
     accepted = {f["field"] for f in facts if f.get("status") in ACCEPTED}

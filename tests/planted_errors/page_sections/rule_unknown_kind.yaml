@@ -1,3 +1,0 @@
-# PLANT: a page_sections rule with a kind that does not exist. load_section_rules must raise ValueError.
-page_sections:
-  - {field: contents, section_id: inhalte, kind: pyramid}

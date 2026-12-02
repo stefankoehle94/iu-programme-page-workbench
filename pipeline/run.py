@@ -201,8 +201,6 @@ def _facts_one(slug: str, args) -> int:
         raws += brief_raws(slug, BRIEFS_DIR, brief_id)
     from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
     raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources))
-    from pipeline.page_sections import section_coverage, section_raws   # page markup, by rule
-    raws = section_raws(slug, SOURCES_DIR, source_ids=set(sources)) + raws   # rule rows win ids
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
@@ -231,8 +229,6 @@ def _facts_one(slug: str, args) -> int:
         if f["id"] in reasons:
             f["decision"], f["decision_reason"] = (reasons[f["id"]]["action"],
                                                    reasons[f["id"]]["reason"])
-    # after merge and decisions: did each page section become facts? (never a silent pass)
-    doc["section_coverage"] = section_coverage(slug, raws, doc, SOURCES_DIR, source_ids=set(sources))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     from pipeline.decisions import load_decisions, open_exceptions
