@@ -128,6 +128,7 @@ def build_demo_root(dest, runner=None) -> Path:
     if root.exists() and any(root.iterdir()):
         raise ValueError(f"{root} is not empty")
     shutil.copytree(REPO / "config", root / "config")
+    shutil.copytree(REPO / "docs", root / "docs")      # the rule docs (Workbench Rules screen)
     models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
     models["agents"].update(FAKE_MODELS)
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
