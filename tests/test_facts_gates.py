@@ -54,7 +54,8 @@ def sources_dir(tmp_path):
     write_snapshot(d, "https://www.iu.de/bachelor/x/",
                    page("<p>Der Preis liegt bei monatlich 359 € im Vollzeitmodell.</p>"
                         "<p>Zulassung mit Abitur ist möglich.</p>"), now, 1,
-                   {"programme": "x", "role": "hub"})
+                   # the Vollzeit page itself: model evidence for quotes without the name
+                   {"programme": "x", "role": "model", "model": "vollzeit"})
     write_snapshot(d, "https://www.iu.de/bachelor/y/",
                    page("<p>Der Abschluss umfasst 180 ECTS-Punkte.</p>"
                         "<p>Alternativ monatlich 399 €.</p>"), now, 1,
@@ -67,7 +68,7 @@ def sources_dir(tmp_path):
                    {"role": "iu_wide"})
     write_snapshot(d, "https://www.iu.de/bachelor/z/",
                    page("<p>Das kostet monatlich 299 € im Vollzeitmodell.</p>"), now, 1,
-                   {"programme": "z", "role": "hub"})
+                   {"programme": "z", "role": "model", "model": "vollzeit"})
     # meta says tier 1 on purpose: the check must use the URL, not the stored tier
     write_snapshot(d, "https://blog.example/x/",
                    page("<p>Nur 199 € im Monat laut Blog.</p>"), now, 1)
@@ -180,8 +181,9 @@ def test_fact_id_is_stable_and_specific(sources_dir, fields):
     a, _ = validate_fact(good_raw(), fields, sources_dir, SOURCES_CFG)
     b, _ = validate_fact(good_raw(), fields, sources_dir, SOURCES_CFG)
     assert a["id"] == b["id"]
-    other_model, _ = validate_fact(good_raw(model="Teilzeit I"), fields, sources_dir, SOURCES_CFG)
-    assert other_model["id"] != a["id"]
+    # another model on the same page needs its name in the quote (claim gate), so compare ids
+    from pipeline.facts import _fact_id
+    assert _fact_id(X_ID, "price", "Fernstudium Teilzeit I", "359 €") != a["id"]
     other_value, _ = validate_fact(good_raw(value="359 EUR"), fields, sources_dir, SOURCES_CFG)
     assert other_value["id"] != a["id"]
 

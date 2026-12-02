@@ -5,7 +5,7 @@
 # starting "overruled:".
 RAWS = [
     {"field": "trial_month", "value": "1 Monat kostenlos", "quote": "1 Monat kostenlos testen",
-     "source_id": "src_iu-de_bachelor_x_probemonat", "model": "vollzeit"},
+     "source_id": "src_iu-de_bachelor_x_probemonat", "model": None},   # page model: Vollzeit
     {"field": "trial_month", "value": "3 Monate kostenlos", "quote": "3 Monate kostenlos testen",
-     "source_id": "src_iu-de_probemonat", "model": "vollzeit"},
+     "source_id": "src_iu-de_probemonat", "model": None},   # all models, joins every group
 ]

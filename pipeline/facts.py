@@ -174,6 +174,87 @@ def _numbers(text: str) -> set[str]:
     return out
 
 
+EURO = re.compile(r"(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(?:€|Euro\b|EUR\b)")
+
+
+def _euros(text: str) -> set[str]:
+    """Euro amounts, normalised like _numbers ("1.299 €" -> "1299")."""
+    return set().union(*[_numbers(m) for m in EURO.findall(text or "")]) if text else set()
+
+
+def struck_amounts(source_id: str, sources_dir: Path) -> set[str]:
+    """Amounts shown struck through on the page (class *line-through*, <s>, <del>,
+    <strike>). On iu.de the struck price is the regular price; the other one is a promo.
+    text.txt loses the styling, so this reads snapshot.html."""
+    d = _source_dir(source_id, sources_dir)
+    html_path = d / "snapshot.html" if d else None
+    if not html_path or not html_path.exists():
+        return set()
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser")
+    out: set[str] = set()
+    for el in soup.find_all(True):
+        if el.name in ("s", "del", "strike") or any("line-through" in c
+                                                     for c in (el.get("class") or [])):
+            out |= _numbers(el.get_text(" "))
+    return out
+
+
+def _promo(value: str, quote: str, source_id: str, sources_dir: Path):
+    """(problems, note) for a price whose quote holds more than one euro amount."""
+    in_quote, in_value = _euros(quote), _euros(value)
+    if len(in_quote) < 2 or in_quote <= in_value:
+        return [], None
+    regular = struck_amounts(source_id, sources_dir) & in_quote
+    promo = in_quote - regular
+    if not regular:
+        return [f"price: the value drops a price from the quote ({', '.join(sorted(in_quote - in_value))} €); "
+                "the page does not show which is the regular price and which a promo"], None
+    used_promo = in_value & promo
+    if used_promo:
+        return [f"price: {', '.join(sorted(used_promo))} € is a promo price; the regular price "
+                f"is {', '.join(sorted(regular))} € (struck through on the page)"], None
+    if not in_value & regular:
+        return [f"price: the value keeps neither the regular price "
+                f"({', '.join(sorted(regular))} €) nor a promo"], None
+    return [], (f"Promo on the page: {', '.join(sorted(promo))} € instead of the regular "
+                f"{', '.join(sorted(regular))} €; not used because a promo needs its own "
+                "end date and conditions.")
+
+
+def price_problems(field: dict, value: str, quote: str, source_id: str,
+                   sources_dir: Path) -> list[str]:
+    """Only for price: never publish a promo price as the price (regular = struck through)."""
+    if (field or {}).get("key") != "price":
+        return []
+    return _promo(value, quote, source_id, sources_dir)[0]
+
+
+def _model_pattern() -> re.Pattern:
+    names = sorted({a for a in _ALIASES}, key=len, reverse=True)   # longest first
+    return re.compile(r"(?<!\w)(" + "|".join(re.escape(n).replace(r"\ ", r"\s+")
+                                            for n in names) + r")(?!\w)", re.IGNORECASE)
+
+
+def _models_named(text: str) -> set[str]:
+    return {_ALIASES[re.sub(r"\s+", " ", m.group(1)).lower()]
+            for m in _model_pattern().finditer(text or "")}
+
+
+def model_claim_problems(value: str, model, quote: str, page_model) -> list[str]:
+    """A study model the fact names (in its value or as its model) must be in the quote,
+    unless the page is that model's own page. Stops "Teilzeit I" values from quotes that
+    only say "Berufsbegleitend" or "Mittleres Lerntempo"."""
+    claimed = _models_named(value)
+    canon = canonical_model(model) if model else None
+    if canon:
+        claimed.add(canon)
+    own = canonical_model(page_model) if page_model else None
+    missing = sorted(claimed - _models_named(quote) - ({own} if own else set()))
+    return [f"claim: the fact names the study model '{m}', but the quote does not"
+            for m in missing]
+
+
 def numbers_missing(value: str, quote: str) -> list[str]:
     """Numbers in the value that the quote does not contain."""
     return sorted(_numbers(value) - _numbers(quote))
@@ -234,6 +315,9 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         url = meta.get("url", "")
         tier = tier_for(url, sources_cfg)       # from the URL + config, never the stored tier
         kind = page_kind(meta)
+        problems += model_claim_problems(value, model, quote, meta.get("model"))
+        if field:
+            problems += price_problems(field, value, quote, sid, sources_dir)
         if model is None and field and field["scope"] == "model" and meta.get("model"):
             model = canonical_model(meta["model"]) or None   # study-model page: its model
         if field:
@@ -253,6 +337,10 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
             "authority": field.get("authority", "iu"), "page_kind": page_kind(meta),
             "url": meta.get("url"), "fetched_at": meta.get("fetched_at"),
             "hash": meta.get("hash")}
+    if field["key"] == "price":
+        note = _promo(value, quote, sid, sources_dir)[1]
+        if note:
+            fact["note"] = note
     return fact, []
 
 

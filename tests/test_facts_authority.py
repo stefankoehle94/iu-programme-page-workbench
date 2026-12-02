@@ -65,7 +65,7 @@ def fields():
 @pytest.fixture
 def sources_dir(tmp_path):
     d = tmp_path / "sources"
-    prog = {"programme": "x", "role": "hub"}
+    prog = {"programme": "x", "role": "model", "model": "vollzeit"}  # Vollzeit page = model evidence
     wide = {"role": "iu_wide"}
 
     def iu(path, body, extra=prog):
