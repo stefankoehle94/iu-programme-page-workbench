@@ -486,3 +486,150 @@ def test_planted_old_hold_is_upgraded_once_to_exception(tmp_path, monkeypatch):
     assert sp.request_approval(tmp_path, "x", plan_of())["id"] == exc["id"]
     assert len(load_decisions(tmp_path, "x")) == n
     assert exc["id"] in {e["id"] for e in open_exceptions(load_decisions(tmp_path, "x"))}
+
+
+# ---------- decline (user: "Skip, ask again in 30 days") ----------
+
+def test_decline_closes_the_request_and_logs_user_decision(tmp_path):
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    rec = spend().decline(tmp_path, "x", req["id"])
+    assert (rec["who"], rec["action"], rec["overrules"]) == ("user", "decline_spend", req["id"])
+    assert rec["evidence"]["keywords"] == req["evidence"]["keywords"]
+    assert req["id"] not in {e["id"] for e in open_exceptions(load_decisions(tmp_path, "x"))}
+
+
+def test_planted_same_keywords_not_asked_again_within_quiet_days(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().decline(tmp_path, "x", req["id"])
+    assert spend().request_approval(tmp_path, "x", plan_of(), quiet_days=30) is None
+    later = datetime.now(timezone.utc) + timedelta(days=31)
+    again = spend().request_approval(tmp_path, "x", plan_of(), quiet_days=30, now=later)
+    assert again is not None and again["id"] != req["id"]
+
+
+def test_changed_keyword_set_asks_at_once_after_decline(tmp_path):
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().decline(tmp_path, "x", req["id"])
+    new = spend().request_approval(tmp_path, "x", plan_of(keywords=("a b", "c d", "e f")),
+                                   quiet_days=30)
+    assert new is not None
+
+
+@pytest.mark.parametrize("first", ["approve", "decline"])
+@pytest.mark.parametrize("second", ["approve", "decline"])
+def test_planted_second_answer_on_closed_request_raises(tmp_path, first, second):
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    answer = {"approve": lambda: spend().approve(tmp_path, "x", 0.05, ["a b", "c d"],
+                                                 request_id=req["id"]),
+              "decline": lambda: spend().decline(tmp_path, "x", req["id"])}
+    answer[first]()
+    before = load_decisions(tmp_path, "x")
+    with pytest.raises(ValueError, match="already"):
+        answer[second]()
+    assert load_decisions(tmp_path, "x") == before
+
+
+def test_planted_decline_unknown_request_raises(tmp_path):
+    with pytest.raises(ValueError):
+        spend().decline(tmp_path, "x", "d_doesnotexist")
+
+
+def test_planted_declined_keywords_never_get_a_number_and_are_marked(root, monkeypatch):
+    # PLANTED: after a decline, a free run writes volume None + volume_source "declined"
+    # for those keywords (never 0, never a guess) and asks nothing.
+    use_spy(monkeypatch, SpyAll())
+    run_for_programme("x", volume="none", root=root)
+    req = requests_in(dec_dir(root))[-1]
+    spend().decline(dec_dir(root), "x", req["id"])
+    run_for_programme("x", volume="none", root=root)
+    rows = {norm(k["keyword"]): k for k in keyword_file(root)["keywords"]}
+    marked = [rows[k] for k in req["evidence"]["keywords"] if k in rows]
+    assert marked and all(k["volume"] is None and k["volume_source"] == "declined" for k in marked)
+    assert len([r for r in requests_in(dec_dir(root)) if r["id"] != req["id"]
+                and r["action"] in ("exception", "hold")
+                and r["id"] not in {d.get("overrules") for d in load_decisions(dec_dir(root), "x")}]) == 0
+
+
+def test_planted_declined_live_run_sends_nothing(root, monkeypatch):
+    spy = use_spy(monkeypatch, SpyAll())
+    run_for_programme("x", volume="none", root=root)
+    spend().decline(dec_dir(root), "x", requests_in(dec_dir(root))[-1]["id"])
+    run_for_programme("x", volume="live", root=root)
+    assert spy.calls == []
+
+
+def test_volume_number_with_declined_source_is_flagged():
+    from pipeline.keywords.service import validate_keyword_file
+    from tests.test_keywords_service import FACTS as F, ALLOWED as A, SECTION_KEYS as S, kw, doc, decision
+    d = doc(kw(volume=500, volume_source="declined"))
+    probs = validate_keyword_file(d, S, [decision(k["keyword"]) for k in d["keywords"]], F, A)
+    assert any("volume" in p for p in probs)
+
+
+# ---------- decline, after code review ----------
+
+def test_planted_newer_approval_wins_over_older_decline(tmp_path):
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().decline(tmp_path, "x", req["id"])
+    assert "a b" in spend().declined_keywords(tmp_path, "x")
+    req2 = spend().request_approval(tmp_path, "x", plan_of(keywords=("a b", "e f")))
+    spend().approve(tmp_path, "x", 0.05, ["a b", "e f"], request_id=req2["id"])
+    assert "a b" not in spend().declined_keywords(tmp_path, "x")
+
+
+def test_planted_answer_on_replaced_hold_id_raises(tmp_path, monkeypatch):
+    import pipeline.keywords.spend as sp
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap",))
+    hold = sp.request_approval(tmp_path, "x", plan_of())
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap", "spend_approval"))
+    exc = sp.request_approval(tmp_path, "x", plan_of())
+    with pytest.raises(ValueError):
+        sp.decline(tmp_path, "x", hold["id"])
+    with pytest.raises(ValueError):
+        sp.approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=hold["id"])
+    sp.decline(tmp_path, "x", exc["id"])                          # the open one works
+
+
+def test_planted_new_request_closes_the_older_open_one(tmp_path):
+    old = spend().request_approval(tmp_path, "x", plan_of())
+    new = spend().request_approval(tmp_path, "x", plan_of(keywords=("a b", "z z")))
+    open_ids = {e["id"] for e in open_exceptions(load_decisions(tmp_path, "x"))}
+    open_holds = [d for d in requests_in(tmp_path) if d["action"] == "hold" and d["id"] not in
+                  {x.get("overrules") for x in load_decisions(tmp_path, "x")}]
+    assert old["id"] not in open_ids | {d["id"] for d in open_holds}
+    assert new["id"] in open_ids | {d["id"] for d in open_holds}
+
+
+def test_planted_request_after_decline_covers_only_new_keywords(root, monkeypatch):
+    use_spy(monkeypatch, SpyAll())
+    run_for_programme("x", volume="none", root=root)
+    req = requests_in(dec_dir(root))[-1]
+    spend().decline(dec_dir(root), "x", req["id"])
+    plan = run_for_programme("x", volume="dry-run", root=root)["dry_run"]
+    assert not set(norm(k) for k in plan["to_fetch"]) & set(req["evidence"]["keywords"])
+
+
+def test_planted_terminal_approve_usd_never_pays_for_declined(root, monkeypatch):
+    spy = use_spy(monkeypatch, SpyAll())
+    run_for_programme("x", volume="none", root=root)
+    req = requests_in(dec_dir(root))[-1]
+    spend().decline(dec_dir(root), "x", req["id"])
+    run_for_programme("x", volume="live", root=root, approve_usd=0.05)
+    sent = {k for c in spy.calls for k in c["payload"][0]["keywords"]}
+    assert not sent & set(req["evidence"]["keywords"])
+
+
+def test_decline_older_than_quiet_days_no_longer_counts(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().decline(tmp_path, "x", req["id"])
+    later = datetime.now(timezone.utc) + timedelta(days=31)
+    assert spend().declined_keywords(tmp_path, "x", 30, now=later) == set()
+
+
+def test_malformed_decline_line_is_ignored(tmp_path):
+    from pipeline.decisions import append_decision
+    append_decision(tmp_path, "x", step="seo", subject=SUBJECT, action="decline_spend",
+                    who="user", reason="odd", evidence={"keywords": "not a list"})
+    assert spend().declined_keywords(tmp_path, "x") == set()

@@ -20,3 +20,4 @@ cache_days: 30             # volumes are monthly; a re-run within 30 days costs 
 # spend record for the one account. Both are git-ignored.
 cache_dir: data/keywords/volume_cache
 ledger: data/keywords/volume_spend.jsonl
+decline_quiet_days: 30     # user declined a paid check: the same keyword set is not asked again for 30 days
