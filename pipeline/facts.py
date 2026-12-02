@@ -131,6 +131,24 @@ def page_layer(meta: dict) -> tuple[str, str]:
     return "programme", ""
 
 
+_DEGREE_IN_BRACKETS = re.compile(r"\s*\((?:B|M)\.[^)]*\)?\s*$")
+
+
+def page_label(snapshot_dir: Path, meta: dict) -> str:
+    """A readable name for a page layer, read from the page itself (the user, 2026-12-02):
+    its H1 without the degree in brackets, else its <title>, else the URL's last segment."""
+    from bs4 import BeautifulSoup
+    html_path = Path(snapshot_dir) / "snapshot.html"
+    soup = BeautifulSoup(html_path.read_text(encoding="utf-8"), "html.parser") \
+        if html_path.exists() else None
+    for tag in (soup.find("h1"), soup.title) if soup else ():
+        text = " ".join(tag.get_text(" ", strip=True).split()) if tag else ""
+        text = _DEGREE_IN_BRACKETS.sub("", text).strip()
+        if text:
+            return text
+    return urlsplit(meta.get("url", "")).path.rstrip("/").rsplit("/", 1)[-1]
+
+
 def layers_for(programme: str, sources_dir: Path) -> list[dict]:
     """The page layers found for a programme: [{layer, scope, url, model}], programme first,
     then study models and their variants by scope. The page builder makes one page per entry."""
@@ -146,7 +164,8 @@ def layers_for(programme: str, sources_dir: Path) -> list[dict]:
             continue
         layer, scope = page_layer(meta)
         out.append({"layer": layer, "scope": scope, "url": meta.get("url"),
-                    "model": canonical_model(meta.get("model")) or None})
+                    "model": canonical_model(meta.get("model")) or None,
+                    "label": page_label(d, meta)})
     return sorted(out, key=lambda x: (order[x["layer"]], x["scope"]))
 
 
