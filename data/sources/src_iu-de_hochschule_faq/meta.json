@@ -1,8 +1,8 @@
 {
   "id": "src_iu-de_hochschule_faq",
   "url": "https://www.iu.de/hochschule/faq/",
-  "fetched_at": "2026-12-01T20:17:38Z",
-  "hash": "sha256:3c44ddccb34f324cab306588f086bb04b88a7428f14a5b7689c6e6287b0373ba",
+  "fetched_at": "2026-12-02T14:23:19Z",
+  "hash": "sha256:fb8af644d72c823fda8aaf3ff23c0a82f998d85faf3851a527b2608c7fb80a9d",
   "tier": 1,
   "role": "iu_wide",
   "question": "general",

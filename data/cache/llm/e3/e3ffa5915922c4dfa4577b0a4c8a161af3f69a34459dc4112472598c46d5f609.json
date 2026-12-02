@@ -1,0 +1,127 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit time-clock-circle 42 Monate",
+    "value": "42 Monate (Vollzeit)"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "price",
+    "model": "Duales myStudium",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "value": "0 € mtl. (Praxispartner zahlt)"
+   },
+   {
+    "field": "funding",
+    "model": "Duales myStudium",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales myStudium",
+    "quote": "Studienbeginn möglich: 1. April",
+    "value": "1. April 2027"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.",
+    "value": "B.A."
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+    "value": "Systemakkreditierung; Studiengang als duales Fernstudium akkreditiert"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "value": "Mit Abitur oder fachgebundenem Abitur direkt zugelassen"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "value": "Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung; Probestudium"
+   },
+   {
+    "field": "admission_legal_basis",
+    "model": null,
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "value": "Meisterprüfung ermöglicht Studienstart"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "value": "Grundsätzlich BAföG-berechtigt"
+   },
+   {
+    "field": "modules_per_semester",
+    "model": "Duales myStudium",
+    "quote": "30 ECTS-Punkte bzw. 6 Prüfungsleistungen pro Semester werden erwartet, damit Du innerhalb der Regelstudienzeit bleibst.",
+    "value": "6 Prüfungsleistungen pro Semester (30 ECTS)"
+   },
+   {
+    "field": "practice",
+    "model": "Duales myStudium",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche beim Praxispartner"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen",
+    "value": "Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Du lernst die Theorie eigenständig über die digitale Lernplattform myCampus und entscheidest selbst wann und wo Du lernst.",
+    "value": "Selbststudium online über myCampus, optionale Live-Begleitveranstaltungen, KI-Lernassistent Syntea"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Dann studiere im Studienmodell Virtuelles Duales Studium",
+    "value": "Duales myStudium; Virtuelles Duales Studium (Start Oktober)"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "qualifiziert Dich unter anderem als Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+    "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Schreibe Prüfungen direkt nach Kursabschluss – am Campus oder 24/7 online.",
+    "value": "Prüfungen nach Kursabschluss am Campus oder 24/7 online"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

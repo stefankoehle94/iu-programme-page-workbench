@@ -1,0 +1,116 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "quote": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Dein Studium dauert",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "42 Monate (Vollzeit)",
+    "quote": "Vollzeit time-clock-circle 42 Monate",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "price",
+    "value": "0 € mtl.",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt Studiengebühren",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "specialisations",
+    "value": "Beratung und Coaching, Kindheitspädagogik, Kinder- und Jugendhilfe und HzE, u. a.",
+    "quote": "Kindeswohlgefährdung und Traumapädagogik",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche beim Praxispartner",
+    "quote": "Berufliche Erfahrung sammelst Du 20 Stunden pro Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "modules_per_semester",
+    "value": "6 Prüfungsleistungen pro Semester (30 ECTS)",
+    "quote": "30 ECTS-Punkte bzw. 6 Prüfungsleistungen pro Semester werden erwartet, damit Du innerhalb der Regelstudienzeit bleibst.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "IU staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Systemakkreditiert; als duales Fernstudium akkreditiert",
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Mit Abitur oder fachgebundenem Abitur direkt zugelassen",
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Berufsausbildung (mind. 2 Jahre) + mind. 3 Jahre Berufserfahrung, Probestudium",
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Meisterprüfung berechtigt zum Studium",
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "model": null
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG-berechtigt",
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbststudium online über myCampus, optionale Live-Begleitveranstaltungen",
+    "quote": "Du lernst die Theorie eigenständig über die digitale Lernplattform myCampus und entscheidest selbst wann und wo Du lernst.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_models",
+    "value": "Duales myStudium (Vollzeit, Theorie + Praxis)",
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Prüfungen am Campus oder 24/7 online",
+    "quote": "Schreibe Prüfungen direkt nach Kursabschluss – am Campus oder 24/7 online.",
+    "model": null
+  }
+]

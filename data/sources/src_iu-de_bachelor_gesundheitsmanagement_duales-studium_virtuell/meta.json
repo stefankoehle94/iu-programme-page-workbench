@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell",
+  "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/",
+  "fetched_at": "2026-12-02T14:22:47Z",
+  "hash": "sha256:e2232c0f97814b46bffef93ba21e50247c3b1637f24db9805b40155a46e1699a",
+  "tier": 1,
+  "programme": "gesundheitsmanagement",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "virtuell",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

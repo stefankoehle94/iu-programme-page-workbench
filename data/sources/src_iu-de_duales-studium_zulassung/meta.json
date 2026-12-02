@@ -1,8 +1,8 @@
 {
   "id": "src_iu-de_duales-studium_zulassung",
   "url": "https://www.iu.de/duales-studium/zulassung/",
-  "fetched_at": "2026-12-01T20:17:28Z",
-  "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+  "fetched_at": "2026-12-02T14:23:09Z",
+  "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
   "tier": 1,
   "role": "iu_wide",
   "question": "admission",

@@ -1,33 +1,41 @@
 # Fact report: wirtschaftspsychologie
 
-41 accepted facts · 8 gaps · 0 unresolved conflicts · 98 rejected proposals
+69 accepted facts · 4 gaps · 2 unresolved conflicts · 120 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
 ## Accepted facts
 
+- **admission_abitur**: Abitur oder Fachabitur  
+  „Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **admission_abitur**: Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
+  „Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
 - **admission_abitur** (Duales Studium): Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.  
-  „Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **admission_abitur** (Fernstudium): kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.  
-  „kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+  „kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **admission_legal_basis**: Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.  
   „Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Technikerinnen oder Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meisterinnen oder Meister, Fachwirtinnen oder Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_legal_basis**: Personen, die über einen Berufsabschluss einer dualen Berufsausbildung oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.  
   „Personen, die über einen Berufsabschluss einer dualen Berufsausbildung (d.h. nach Berufsbildungsgesetz bzw. Handwerksordnung) oder einer nach Bundes- oder Landesrecht geregelten Ausbildung von mindestens zweijähriger Dauer verfügen, werden unter bestimmten Bedingungen zu einem fachgebundenen Studium an einer Hochschule zugelassen.“ — https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html, 2026-12-02, an independent official source
 - **admission_ohne_abitur**: Wirtschaftspsychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.  
   „Wirtschaftspsychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **admission_ohne_abitur**: Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
+  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **admission_ohne_abitur**: Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
+  „Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **admission_ohne_abitur**: haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen  
-  „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-01, an IU-wide page
+  „haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen“ — https://www.iu.de/hochschule/faq/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur**: Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.  
-  „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-01, an IU-wide page
+  „Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.“ — https://www.iu.de/zulassung/studieren-ohne-abitur/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Duales Studium): abgeschlossene mindestens zweijährige Berufsausbildung*  
-  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+  „abgeschlossene mindestens zweijährige Berufsausbildung*“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Duales Studium): Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.  
-  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-01, an IU-wide page
+  „Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.“ — https://www.iu.de/duales-studium/zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*  
-  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
+  „Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 - **admission_ohne_abitur** (Fernstudium): Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.  
-  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+  „Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **career_fields**: Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.  
   „Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.  
@@ -36,30 +44,58 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **career_fields**: In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an  
   „In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **contents**: Psychologische Konzepte in der unternehmerischen Praxis mit Managementfähigkeiten  
+  „Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-02, the programme's own IU page
+- **contents**: Psychologie und Wirtschaft, Personalwesen, psychologische Diagnostik, Konfliktmanagement, KI und Psychologie, quantitative Daten  
+  „Hierzu gehören unter anderem Themen wie Personalwesen, psychologische Diagnostik und Konfliktmanagement“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
 - **degree**: B.Sc.  
   „Wirtschaftspsychologie (B.Sc.)“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-02, the programme's own IU page
 - **degree**: B.Sc.  
+  „Abschluss : B.Sc.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
+- **degree**: B.Sc.  
   „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-02, the programme's own IU page
-- **ects** (Fernstudium): 180 ECTS-Punkte  
-  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-02, the programme's own IU page
+- **degree**: B.Sc.  
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **degree**: B.Sc.  
+  „Industrial and Organizational Psychology (B.Sc.)“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Teilzeit I): 48 Monate  
+  „Teilzeit I 48 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Teilzeit I): 48 Monate  
+  „Teilzeit I 48 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Teilzeit II): 72 Monate  
+  „Teilzeit II 72 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Teilzeit II): 72 Monate  
+  „Teilzeit II 72 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Vollzeit): 36 Monate  
+  „Vollzeit 36 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **duration** (Fernstudium Vollzeit): 36 Monate  
+  „Vollzeit 36 Monate“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **ects** (Fernstudium): 180 ECTS  
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **ects** (Fernstudium): 180 ECTS  
+  „B.Sc., 180 ECTS-Punkte“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **exam_format** (Duales Studium): Online rund um die Uhr oder vor Ort am Campus/Prüfungszentrum  
-  „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „kannst Du Deine Prüfungen entweder“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **exam_format** (Duales Studium): Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio  
-  „Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio“ — https://www.iu.de/duales-studium/studienmodell/, 2026-12-01, an IU-wide page
+  „Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio“ — https://www.iu.de/duales-studium/studienmodell/, 2026-12-02, an IU-wide page
 - **exam_format** (Fernstudium): Präsenzklausuren einmal pro Monat samstags an Prüfungsstandorten in Deutschland, Österreich und der Schweiz  
-  „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
+  „Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-02, an IU-wide page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren  
-  „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **funding** (Duales Studium): Praxispartner übernimmt Studiengebühren komplett  
-  „Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett“ — https://www.iu.de/duales-studium/finanzierung/, 2026-12-01, an IU-wide page
+  „Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett“ — https://www.iu.de/duales-studium/finanzierung/, 2026-12-02, an IU-wide page
 - **learning_method** (Duales Studium): Lehrveranstaltungen am Campus mit festem Wochenplan  
-  „Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.“ — https://www.iu.de/duales-studium/faq/, 2026-12-01, an IU-wide page
+  „Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt.“ — https://www.iu.de/duales-studium/faq/, 2026-12-02, an IU-wide page
 - **learning_method** (Fernstudium): Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht  
-  „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-01, an IU-wide page
+  „Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht“ — https://www.iu.de/fernstudium/faq/, 2026-12-02, an IU-wide page
 - **learning_method** (Fernstudium): Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.  
-  „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-01, an IU-wide page
+  „Lerne mit interaktiven Skripten, Lernvideos und KI-Assistent Syntea.“ — https://www.iu.de/fernstudium/lerntools-und-pruefungen/, 2026-12-02, an IU-wide page
 - **nc**: Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).  
   „Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).“ — https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-02, the programme's own IU page
+- **nc**: ohne NC  
+  „ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **nc**: ohne NC  
+  „ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **next_degree**: Coaching, Beratung, Supervision  
   „Coaching, Beratung, Supervision (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **next_degree**: Kommunikationspsychologie  
@@ -72,12 +108,34 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Wirtschaftspsychologie (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
 - **next_degree**: Wirtschaftswissenschaften  
   „Wirtschaftswissenschaften (weiterführend)“ — https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-02, an independent official source
+- **practice** (Fernstudium): Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.  
+  „Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Teilzeit I): 344 € mtl.  
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Teilzeit I): 344 € mtl.  
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Teilzeit II): 259 € mtl.  
+  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Teilzeit II): 259 € mtl.  
+  „Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Vollzeit): 399 € mtl.  
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **price** (Fernstudium Vollzeit): 399 € mtl.  
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **public_funding**: Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.  
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-02, an independent official source
+- **semester_abroad** (Fernstudium): Optional  
+  „Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-02, the programme's own IU page
+- **semester_abroad** (Fernstudium): Optional  
+  „Optional, ganz wie es in Dein Leben passt.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **specialisations**: In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen  
   „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-02, the programme's own IU page
+- **specialisations**: Psychologie der Personalauswahl und -analyse; Organisationsentwicklung und digitaler Wandel; Marktforschung und Konsumentenpsychologie  
+  „Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-02, the programme's own IU page
 - **specialisations**: Wahlpflichtmodule z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung  
   „Außerdem kannst Du Dich auf ausgewählte Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-02, the programme's own IU page
+- **specialisations**: Führung und Karriereplanung, Personalauswahl, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung  
+  „Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel sowie Psychologie der Kaufentscheidung.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/, 2026-12-02, the programme's own IU page
 - **study_models**: Duales myStudium  
   „Deinen Bachelor Wirtschaftspsychologie studierst Du im Studienmodell Duales myStudium.“ — https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-02, the programme's own IU page
 - **study_models** (Duales myStudium): Duales myStudium  
@@ -85,64 +143,55 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - **study_models** (Fernstudium): Fernstudium  
   „IU Fernstudium | Bachelor Wirtschaftspsychologie“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-02, the programme's own IU page
 - **study_start** (Fernstudium): Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.  
-  „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-01, an IU-wide page
-- **trial_month** (Fernstudium): 1 Monat kostenlos testen  
-  „Du kannst uns dann 1 Monat kostenlos testen“ — https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-02, the programme's own IU page
+  „Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.“ — https://www.iu.de/fernstudium/einschreibung-und-zulassung/, 2026-12-02, an IU-wide page
 
 ## Gaps (stay off the page)
 
-- **price** (iu): proposed, but every proposal failed the checks: scope: 'price' is a programme fact; IU-wide pages may not back it
-- **duration** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not
+- **trial_month** (iu): conflict unresolved
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; no source by rule: hochschulkompass_institution: www.hochschulkompass.de answers 503 to robots; no verifiable search address; only IU's own pages say it
 - **accreditation** (external): no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it
-- **contents** (iu): proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
-- **practice** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
-- **semester_abroad** (iu): not found in sources
 
 ## Gaps per study model
 
-- **price** (Fernstudium): no accepted fact for this study model
 - **price** (Duales Studium): no accepted fact for this study model
 - **price** (Duales myStudium): no accepted fact for this study model
-- **duration** (Fernstudium): no accepted fact for this study model
 - **duration** (Duales Studium): no accepted fact for this study model
 - **duration** (Duales myStudium): no accepted fact for this study model
 - **ects** (Duales Studium): no accepted fact for this study model
 - **ects** (Duales myStudium): no accepted fact for this study model
-- **practice** (Fernstudium): no accepted fact for this study model
 - **practice** (Duales Studium): no accepted fact for this study model
 - **practice** (Duales myStudium): no accepted fact for this study model
-- **semester_abroad** (Fernstudium): no accepted fact for this study model
 - **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales myStudium): no accepted fact for this study model
 
 ## Open exceptions (wait for the user)
 
-- top_fact_gap: field:price — Top fact missing: Preis je Studien- und Zeitmodell. The page can't answer its deciding question without it.
-- top_fact_gap: field:duration — Top fact missing: Studiendauer je Zeitmodell. The page can't answer its deciding question without it.
+- unresolved_conflict: conflict:trial_month:Fernstudium — trial_month (Fernstudium): sources of the same strength contradict each other.
 - top_fact_gap: field:state_recognition — Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.
 
 ## Unresolved conflicts
 
-- none
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
+- **trial_month** (Fernstudium): 1 Monat kostenlos testen vs. Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten vs. Einen Monat kostenlos testen vs. Vier Wochen kostenlos und unverbindlich testen
 
 ## Rejected by the decision step
 
-- admission_abitur: 'Abitur oder Fachabitur' (src_iu-de_bachelor_wirtschaftspsychologie) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
+- ects: '180 ECTS-Punkte' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — Same meaning as '180 ECTS'; kept that version (the user's, or the one closest to its quote).
 - study_start: 'ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote).
+- study_start: 'ab heute mit dem Comfort Start oder zum Wunschtermin' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote).
+- study_start: 'ab heute mit Comfort Start oder zum Wunschtermin' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus.' (src_iu-de_duales-studium_faq) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
 - admission_abitur: 'kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - nc: 'Wir verzichten ganz bewusst auf einen Numerus Clausus' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
-- trial_month: 'Einen Monat kostenlos testen' (src_iu-de_fernstudium_einschreibung-und-zulassung) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
-- trial_month: 'Vier Wochen kostenlos und unverbindlich testen' (src_iu-de_fernstudium_faq) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
 - study_start: 'Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich' (src_iu-de_fernstudium_faq) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
-- trial_month: 'Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten' (src_iu-de_fernstudium_finanzielles_probemonat) — Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page).
 - study_start: 'Comfort Start oder Classic Start' (src_iu-de_fernstudium_finanzielles_probemonat) — Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote).
-- admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
-- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
-- nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote).
+- admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote).
+- nc: 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)' (src_iu-de_hochschule_wer-kann-an-der-iu-studieren) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
+- nc: 'Kein NC' (src_iu-de_zulassung_studieren-ohne-abitur) — Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote).
 
 ## Rejected proposals (failed the gates)
 
@@ -155,17 +204,39 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - duration: '7 Semester' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - ects: '210 ECTS' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - study_start: '2x im Jahr: 1. April, 1. Oktober' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
-- practice: '20 h/Woche beim Praxispartner-Unternehmen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
-- learning_method: 'Selbststudium über Lernplattform myCampus mit KI-Lernassistent Syntea, optionale Live-Begleitveranstaltungen online' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- practice: '20 h/Woche bei Praxispartner-Unternehmen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - state_recognition: 'staatlich anerkannt' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- accreditation: 'Akkreditiert als duales Fernstudium; IU systemakkreditiert' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Als duales Fernstudium akkreditiert; IU systemakkreditiert' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- learning_method: 'Selbststudium über myCampus mit KI-Lernassistent Syntea, optionale wöchentliche Online-Live-Begleitveranstaltungen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - funding: 'Praxispartner übernimmt die Studiengebühren (0€)' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - career_fields: 'HR-Abteilungen, Unternehmensberatungen, Marketingagenturen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- ects: '210 ECTS' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '7 Semester' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- study_start: '2x im Jahr: 1. April, 1. Oktober' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- price: '0 € mtl.' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- funding: 'Praxispartner zahlt die Studiengebühren' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- state_recognition: 'staatlich anerkannt' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'Systemakkreditiert; als duales Fernstudium akkreditiert' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- practice: '20 Stunden pro Woche beim Praxispartner' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- modules_per_semester: '6 Prüfungsleistungen pro Semester (30 ECTS)' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- admission_ohne_abitur: 'Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf, zunächst Probestudium' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- public_funding: 'Dual Studierende grundsätzlich BAföG-berechtigt' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- learning_method: 'Selbststudium online über myCampus mit KI-Lernassistent Syntea; optionale Live-Begleitveranstaltungen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- career_fields: 'HR-Abteilungen, Unternehmensberatungen, Marketingagenturen; Personal- & Organisationsentwicklung, Change Management Consulting, Recruiting' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - duration: '36, 48 oder 72 Monate je nach Zeitmodell' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — number(s) in value not in quote: 36, 48, 72
 - state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'Personalwesen, Marketing, Marktforschung, Organisationsentwicklung, Beratung, Change Management' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in; authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - contents: 'Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
 - study_models: 'Vollzeit oder Berufsbegleitend' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — marketing: the quote contains the marketing phrase '100%'
+- state_recognition: 'Staatlich anerkannt' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'akkreditiert, AR-Siegel, ZFU: 174318' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- study_models: 'Vollzeit, Teilzeit I, Teilzeit II' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — marketing: the quote contains the marketing phrase '100%'; claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not; claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not
+- career_fields: 'Personalberater:in, Junior Consultant Organisationsentwicklung, People & Culture Manager:in' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- state_recognition: 'Staatlich anerkannt, ZFU: 174318' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- accreditation: 'akkreditiert, AR-Siegel' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- practice: 'Optionales Praktikum (30 ECTS) oder praxisnahe Module' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — number(s) in value not in quote: 30
+- study_models: 'Vollzeit, Teilzeit I, Teilzeit II' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — marketing: the quote contains the marketing phrase '100%'; claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not; claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not
+- career_fields: 'Personalberatung, Unternehmensberatung, Coach/Mediator:in' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en) — lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in; authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - admission_ohne_abitur: 'Berufsausbildung (mind. 2 Jahre) plus 3 Jahre Berufserfahrung, Meisterbrief oder Techniker/Betriebswirt' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 2, 3
 - price: '0 €' (src_iu-de_duales-studium_faq) — scope: 'price' is a programme fact; IU-wide pages may not back it
 - price: 'komplett kostenfrei' (src_iu-de_duales-studium_faq) — claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; scope: 'price' is a programme fact; IU-wide pages may not back it

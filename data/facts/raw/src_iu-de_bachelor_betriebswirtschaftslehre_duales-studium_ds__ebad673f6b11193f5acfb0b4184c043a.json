@@ -1,0 +1,104 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Abschluss : B.A.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Kein Numerus Clausus",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "0 € mtl.",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt Studiengebühren",
+    "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG-berechtigt",
+    "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Systemakkreditiert; dualer Präsenzstudiengang akkreditiert",
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zulassung mit allgemeiner oder fachgebundener Hochschulreife direkt möglich",
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung, Probestudium",
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Meister:innenprüfung berechtigt zum Studium",
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "12 Spezialisierungen, u. a. Accounting & Controlling, Artificial Intelligence, Digital Business",
+    "quote": "12 mögliche Spezialisierungen: Accounting & Controlling, Artificial Intelligence, Handelsmanagement, International Management, Logistikmanagement, Sozialmanagement, Steuerberatung, Digital Business, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Unternehmensführung",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche beim Praxispartner",
+    "quote": "Berufliche Erfahrung sammelst Du 20 Stunden pro Woche bei Deinem Praxispartner-Unternehmen",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "career_fields",
+    "value": "Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in, Supply Chain Manager:in, Sozialmanager:in",
+    "quote": "arbeitest Du nach Deinem Abschluss zum Beispiel als Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in, Supply Chain Manager:in oder Sozialmanager:in.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium (Vollzeit, Theorie + Praxis)",
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert",
+    "model": null
+  }
+]

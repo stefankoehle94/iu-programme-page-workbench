@@ -13,8 +13,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/",
-      "fetched_at": "2026-12-02T00:52:38Z",
-      "hash": "sha256:2d2aedf7729532b28424eff99200f7738c6a6bdbb2559ea51b96e52c0c658f2e",
+      "fetched_at": "2026-12-02T14:09:33Z",
+      "hash": "sha256:41d8442d2ccf9e97cfc44c3164eb9b9626a2795f8a2aa50267f8c2426197c5f9",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -32,8 +34,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/",
-      "fetched_at": "2026-12-02T00:52:38Z",
-      "hash": "sha256:2d2aedf7729532b28424eff99200f7738c6a6bdbb2559ea51b96e52c0c658f2e",
+      "fetched_at": "2026-12-02T14:09:33Z",
+      "hash": "sha256:41d8442d2ccf9e97cfc44c3164eb9b9626a2795f8a2aa50267f8c2426197c5f9",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -51,12 +55,14 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/",
-      "fetched_at": "2026-12-02T00:52:38Z",
-      "hash": "sha256:2d2aedf7729532b28424eff99200f7738c6a6bdbb2559ea51b96e52c0c658f2e",
+      "fetched_at": "2026-12-02T14:09:33Z",
+      "hash": "sha256:41d8442d2ccf9e97cfc44c3164eb9b9626a2795f8a2aa50267f8c2426197c5f9",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_degree_all_7cc5db",
@@ -70,8 +76,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
-      "fetched_at": "2026-12-02T00:52:41Z",
-      "hash": "sha256:d0874f9b0ea64c8e784a40db5a3854ff2fca6f726b0bda53949fda5aa3a36c40",
+      "fetched_at": "2026-12-02T14:09:35Z",
+      "hash": "sha256:d1a0506fd1446ab913f5936d918023675982845c6a618e8fe89f8ece9a771685",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -89,8 +97,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
-      "fetched_at": "2026-12-02T00:52:41Z",
-      "hash": "sha256:d0874f9b0ea64c8e784a40db5a3854ff2fca6f726b0bda53949fda5aa3a36c40",
+      "fetched_at": "2026-12-02T14:09:35Z",
+      "hash": "sha256:d1a0506fd1446ab913f5936d918023675982845c6a618e8fe89f8ece9a771685",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -108,12 +118,101 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
-      "fetched_at": "2026-12-02T00:52:41Z",
-      "hash": "sha256:d0874f9b0ea64c8e784a40db5a3854ff2fca6f726b0bda53949fda5aa3a36c40",
+      "fetched_at": "2026-12-02T14:09:35Z",
+      "hash": "sha256:d1a0506fd1446ab913f5936d918023675982845c6a618e8fe89f8ece9a771685",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
       "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_contents_all_eaa585",
+      "field": "contents",
+      "value": "Psychologische Konzepte in der unternehmerischen Praxis mit Managementfähigkeiten",
+      "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:35Z",
+      "hash": "sha256:d1a0506fd1446ab913f5936d918023675982845c6a618e8fe89f8ece9a771685",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_degree_all_7cc5db",
+      "field": "degree",
+      "value": "B.Sc.",
+      "quote": "Abschluss : B.Sc.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:37Z",
+      "hash": "sha256:b2c5ff6b16274ee6c4e5c6d1cd6ec2b156c62c9a1e28816a47345fab13bf69c3",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_specialisations_all_50810a",
+      "field": "specialisations",
+      "value": "Psychologie der Personalauswahl und -analyse; Organisationsentwicklung und digitaler Wandel; Marktforschung und Konsumentenpsychologie",
+      "quote": "Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:37Z",
+      "hash": "sha256:b2c5ff6b16274ee6c4e5c6d1cd6ec2b156c62c9a1e28816a47345fab13bf69c3",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_admission_abitur_all_149959",
+      "field": "admission_abitur",
+      "value": "Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "quote": "Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:37Z",
+      "hash": "sha256:b2c5ff6b16274ee6c4e5c6d1cd6ec2b156c62c9a1e28816a47345fab13bf69c3",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Zulassung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
       "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_degree_all_7cc5db",
@@ -127,8 +226,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -146,12 +247,14 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "wirtschaftspsychologie",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as '180 ECTS'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_trial_month_Fernstudium_1fa9de",
@@ -165,12 +268,17 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "wirtschaftspsychologie",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
     },
     {
       "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_5b332c",
@@ -184,8 +292,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -203,8 +313,734 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "B.Sc., 180 ECTS-Punkte",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_degree_all_7cc5db",
+      "field": "degree",
+      "value": "B.Sc.",
+      "quote": "B.Sc., 180 ECTS-Punkte",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+      "field": "price",
+      "value": "399 € mtl.",
+      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "note": "The value is the regular price (399 €, struck through on the page). The page also shows a promo price (379 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "379 € 399 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">379 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">399 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+      "field": "price",
+      "value": "344 € mtl.",
+      "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "note": "The value is the regular price (344 €, struck through on the page). The page also shows a promo price (329 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "329 € 344 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">329 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">344 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+      "field": "price",
+      "value": "259 € mtl.",
+      "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "note": "The value is the regular price (259 €, struck through on the page). The page also shows a promo price (249 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "249 € 259 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">249 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">259 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+      "field": "duration",
+      "value": "36 Monate",
+      "quote": "Vollzeit 36 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+      "field": "duration",
+      "value": "48 Monate",
+      "quote": "Teilzeit I 48 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+      "field": "duration",
+      "value": "72 Monate",
+      "quote": "Teilzeit II 72 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_nc_all_4fc3fd",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_1fa9de",
+      "field": "trial_month",
+      "value": "1 Monat kostenlos testen",
+      "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_admission_abitur_all_60bca4",
+      "field": "admission_abitur",
+      "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife",
+      "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_admission_ohne_abitur_all_fe06eb",
+      "field": "admission_ohne_abitur",
+      "value": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+      "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_study_start_Fernstudium_e1dd08",
+      "field": "study_start",
+      "value": "ab heute mit dem Comfort Start oder zum Wunschtermin",
+      "quote": "mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_semester_abroad_Fernstudium_48a7b8",
+      "field": "semester_abroad",
+      "value": "Optional",
+      "quote": "Optional, ganz wie es in Dein Leben passt.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_practice_Fernstudium_d86e56",
+      "field": "practice",
+      "value": "Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+      "quote": "Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Optionales, praxisnahe, Module. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_contents_all_cea598",
+      "field": "contents",
+      "value": "Psychologie und Wirtschaft, Personalwesen, psychologische Diagnostik, Konfliktmanagement, KI und Psychologie, quantitative Daten",
+      "quote": "Hierzu gehören unter anderem Themen wie Personalwesen, psychologische Diagnostik und Konfliktmanagement",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-02T14:09:42Z",
+      "hash": "sha256:7c819e28b505ffb4f5661f773ba7e83ae2c864ad74a77295112744bca4b421c2",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_degree_all_7cc5db",
+      "field": "degree",
+      "value": "B.Sc.",
+      "quote": "Industrial and Organizational Psychology (B.Sc.)",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_ects_Fernstudium_04bb7e",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "B.Sc., 180 ECTS-Punkte",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_nc_all_4fc3fd",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_price_Fernstudium-Vollzeit_719a78",
+      "field": "price",
+      "value": "399 € mtl.",
+      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "note": "The value is the regular price (399 €, struck through on the page). The page also shows a promo price (379 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "379 € 399 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">379 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">399 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_price_Fernstudium-Teilzeit-I_0be523",
+      "field": "price",
+      "value": "344 € mtl.",
+      "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "note": "The value is the regular price (344 €, struck through on the page). The page also shows a promo price (329 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "329 € 344 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">329 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">344 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_price_Fernstudium-Teilzeit-II_9a2d63",
+      "field": "price",
+      "value": "259 € mtl.",
+      "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "note": "The value is the regular price (259 €, struck through on the page). The page also shows a promo price (249 €); the promo is left off because it needs its own end date and conditions.",
+      "value_as_proposed": "249 € 259 € mtl.",
+      "evidence": {
+        "price_kind": "regular",
+        "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">249 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">259 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
+      },
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_duration_Fernstudium-Vollzeit_85a2e3",
+      "field": "duration",
+      "value": "36 Monate",
+      "quote": "Vollzeit 36 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Vollzeit",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_duration_Fernstudium-Teilzeit-I_a41b65",
+      "field": "duration",
+      "value": "48 Monate",
+      "quote": "Teilzeit I 48 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Teilzeit I",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_duration_Fernstudium-Teilzeit-II_1ca797",
+      "field": "duration",
+      "value": "72 Monate",
+      "quote": "Teilzeit II 72 Monate",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium Teilzeit II",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_trial_month_Fernstudium_1fa9de",
+      "field": "trial_month",
+      "value": "1 Monat kostenlos testen",
+      "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_admission_abitur_all_60bca4",
+      "field": "admission_abitur",
+      "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife",
+      "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_admission_ohne_abitur_all_fa5096",
+      "field": "admission_ohne_abitur",
+      "value": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+      "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Meisterbrief, Aufstiegsfortbildung. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_study_start_Fernstudium_6aa82a",
+      "field": "study_start",
+      "value": "ab heute mit Comfort Start oder zum Wunschtermin",
+      "quote": "mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_semester_abroad_Fernstudium_48a7b8",
+      "field": "semester_abroad",
+      "value": "Optional",
+      "quote": "Optional, ganz wie es in Dein Leben passt.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_specialisations_all_89f203",
+      "field": "specialisations",
+      "value": "Führung und Karriereplanung, Personalauswahl, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung",
+      "quote": "Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel sowie Psychologie der Kaufentscheidung.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+      "fetched_at": "2026-12-02T14:09:45Z",
+      "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-en",
+      "variant": "180-ects-en",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -222,8 +1058,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -241,8 +1079,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -260,8 +1100,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -279,8 +1121,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -298,8 +1142,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -317,8 +1163,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/finanzierung/",
-      "fetched_at": "2026-12-01T20:17:33Z",
-      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "fetched_at": "2026-12-02T14:09:55Z",
+      "hash": "sha256:f41fd2ec3bb958cd22bf4692bfebe43e88d232033dee88698c6806d28ea12807",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -336,8 +1184,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/finanzierung/",
-      "fetched_at": "2026-12-01T20:17:33Z",
-      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "fetched_at": "2026-12-02T14:09:55Z",
+      "hash": "sha256:f41fd2ec3bb958cd22bf4692bfebe43e88d232033dee88698c6806d28ea12807",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -355,8 +1205,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/studienmodell/",
-      "fetched_at": "2026-12-01T20:17:35Z",
-      "hash": "sha256:51763e0fb72bde134d482390e9b8539fa0228a1d32f35cfadfb04f6d3f48ecec",
+      "fetched_at": "2026-12-02T14:09:57Z",
+      "hash": "sha256:89663456d01b6fc316468deaad6d6c28b0dea36d36ee9a552f4a5f9447b99eeb",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -374,8 +1226,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -393,8 +1247,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -412,8 +1268,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -431,8 +1289,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -450,8 +1310,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -469,8 +1331,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -488,12 +1352,17 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
-      "status": "rejected",
-      "decision": "reject",
-      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
     },
     {
       "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
@@ -507,8 +1376,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -526,8 +1397,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -545,12 +1418,17 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
-      "status": "rejected",
-      "decision": "reject",
-      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
     },
     {
       "id": "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
@@ -564,8 +1442,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -583,8 +1463,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -602,12 +1484,17 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
-      "fetched_at": "2026-12-01T20:17:32Z",
-      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "fetched_at": "2026-12-02T14:09:54Z",
+      "hash": "sha256:08df3c2ad797dd4ecf028a5b9676db49b6e8a4f6ee97c1ec0ed9066b98806594",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
-      "status": "rejected",
-      "decision": "reject",
-      "decision_reason": "Lost a conflict: '1 Monat kostenlos testen' comes from a stronger source (programme page beats iu page)."
+      "review_reasons": [
+        "conflict"
+      ],
+      "status": "conflict",
+      "decision": "hold",
+      "decision_reason": "Conflict with equally strong sources; no guess, waits for the user."
     },
     {
       "id": "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515",
@@ -621,8 +1508,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
-      "fetched_at": "2026-12-01T20:17:32Z",
-      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "fetched_at": "2026-12-02T14:09:54Z",
+      "hash": "sha256:08df3c2ad797dd4ecf028a5b9676db49b6e8a4f6ee97c1ec0ed9066b98806594",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
@@ -640,8 +1529,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
-      "fetched_at": "2026-12-01T20:17:34Z",
-      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "fetched_at": "2026-12-02T14:09:56Z",
+      "hash": "sha256:e78d5f27eaec7f858d3561ef1e8658ca718e2b3eda01eb715399d0ae0bf2fcfc",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -659,8 +1550,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
-      "fetched_at": "2026-12-01T20:17:34Z",
-      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "fetched_at": "2026-12-02T14:09:56Z",
+      "hash": "sha256:e78d5f27eaec7f858d3561ef1e8658ca718e2b3eda01eb715399d0ae0bf2fcfc",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -678,8 +1571,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/faq/",
-      "fetched_at": "2026-12-01T20:17:38Z",
-      "hash": "sha256:3c44ddccb34f324cab306588f086bb04b88a7428f14a5b7689c6e6287b0373ba",
+      "fetched_at": "2026-12-02T14:09:59Z",
+      "hash": "sha256:fb8af644d72c823fda8aaf3ff23c0a82f998d85faf3851a527b2608c7fb80a9d",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -697,12 +1592,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/faq/",
-      "fetched_at": "2026-12-01T20:17:38Z",
-      "hash": "sha256:3c44ddccb34f324cab306588f086bb04b88a7428f14a5b7689c6e6287b0373ba",
+      "fetched_at": "2026-12-02T14:09:59Z",
+      "hash": "sha256:fb8af644d72c823fda8aaf3ff23c0a82f998d85faf3851a527b2608c7fb80a9d",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Abitur oder Fachabitur'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
@@ -716,12 +1613,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/wer-kann-an-der-iu-studieren/",
-      "fetched_at": "2026-12-01T20:17:25Z",
-      "hash": "sha256:9f6400cbd177b1f90df331b620fbc732109eef9393408969b766c56cfad3e08e",
+      "fetched_at": "2026-12-02T14:09:46Z",
+      "hash": "sha256:92934a690e1d149e5094005036fd1378d2f38e877836e3ba12bf748221ed3e3c",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
@@ -735,8 +1634,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
-      "fetched_at": "2026-12-01T20:17:26Z",
-      "hash": "sha256:367e27577ffccd22e3d00d69b37eaf870f02e101fe51b1d61afebb3733bc8d28",
+      "fetched_at": "2026-12-02T14:09:48Z",
+      "hash": "sha256:6ab1629caaf1cbf8c080aca995b4128f2f885e7dc8a0c17b67ee4839bd802b7c",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -754,12 +1655,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
-      "fetched_at": "2026-12-01T20:17:26Z",
-      "hash": "sha256:367e27577ffccd22e3d00d69b37eaf870f02e101fe51b1d61afebb3733bc8d28",
+      "fetched_at": "2026-12-02T14:09:48Z",
+      "hash": "sha256:6ab1629caaf1cbf8c080aca995b4128f2f885e7dc8a0c17b67ee4839bd802b7c",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_853cba",
@@ -773,8 +1676,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T13:59:09Z",
-      "hash": "sha256:1b2dd701309e6ee68e7d5a989eedafbb46fbc997caa4bd009c3510558d2c9f6f",
+      "fetched_at": "2026-12-02T14:21:21Z",
+      "hash": "sha256:243f9973e6fa961cd2fc0114d0f8999c85d286740195507bff6ba25ddf9ad69d",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -792,8 +1697,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T13:59:09Z",
-      "hash": "sha256:1b2dd701309e6ee68e7d5a989eedafbb46fbc997caa4bd009c3510558d2c9f6f",
+      "fetched_at": "2026-12-02T14:21:21Z",
+      "hash": "sha256:243f9973e6fa961cd2fc0114d0f8999c85d286740195507bff6ba25ddf9ad69d",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -811,8 +1718,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -830,8 +1739,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -849,8 +1760,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -868,8 +1781,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "trim",
@@ -887,8 +1802,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-02T13:59:10Z",
-      "hash": "sha256:9a52e804ef46277105d49fe72c3dfcf99f0fcb7ae2e8b2ab08abe7292012f800",
+      "fetched_at": "2026-12-02T14:21:22Z",
+      "hash": "sha256:fafcc2dae308b23b24b7d0aa49c532e3a41b52016a73e912b2acdcff75c9d5a0",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -906,9 +1823,11 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
-      "fetched_at": "2026-12-02T00:52:41Z",
-      "hash": "sha256:d0874f9b0ea64c8e784a40db5a3854ff2fca6f726b0bda53949fda5aa3a36c40",
+      "fetched_at": "2026-12-02T14:09:35Z",
+      "hash": "sha256:d1a0506fd1446ab913f5936d918023675982845c6a618e8fe89f8ece9a771685",
       "proposed_by": "rule:model_page",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -926,9 +1845,11 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
-      "fetched_at": "2026-12-02T00:52:46Z",
-      "hash": "sha256:2c8b54eb7fb1a5d2fcc065f62e02a42525712c1e2b2d5cccaa45a613365a500f",
+      "fetched_at": "2026-12-02T14:09:39Z",
+      "hash": "sha256:dea968f8c91f086e76bddba393dc90b2b17733c0429d89038e25e93f11ad1a52",
       "proposed_by": "rule:model_page",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -946,9 +1867,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -966,9 +1889,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -986,9 +1911,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1006,9 +1933,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1026,9 +1955,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1046,20 +1977,92 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-02T13:59:07Z",
-      "hash": "sha256:b6b8849a57ea68e6fee598aadaff215a69c56fec7984142703a3eebf02e603fc",
+      "fetched_at": "2026-12-02T14:21:20Z",
+      "hash": "sha256:29b9bd742566507b4c8167fc388e649f446b1890cdddfcfd4cd73e16e0be00c3",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "field": "trial_month",
+      "model": "Fernstudium",
+      "variant": "180-ects-de",
+      "values": [
+        "1 Monat kostenlos testen",
+        "Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten",
+        "Einen Monat kostenlos testen",
+        "Vier Wochen kostenlos und unverbindlich testen"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_1fa9de",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_trial_month_Fernstudium_1fa9de",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_10a169",
+        "f_src_iu-de_fernstudium_faq_trial_month_Fernstudium_5d3a15",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_7fd55b"
+      ]
+    },
+    {
+      "field": "trial_month",
+      "model": "Fernstudium",
+      "variant": "180-ects-en",
+      "values": [
+        "1 Monat kostenlos testen",
+        "Einen Monat Probemonat, in dieser Zeit kostenlos zurücktreten",
+        "Einen Monat kostenlos testen",
+        "Vier Wochen kostenlos und unverbindlich testen"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_trial_month_Fernstudium_1fa9de",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_trial_month_Fernstudium_1fa9de",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_trial_month_Fernstudium_10a169",
+        "f_src_iu-de_fernstudium_faq_trial_month_Fernstudium_5d3a15",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_trial_month_Fernstudium_7fd55b"
+      ]
+    }
+  ],
   "variants": [
     {
       "field": "nc",
+      "model": null,
+      "variant": "180-ects-de",
+      "values": [
+        "kein nc",
+        "ohne nc",
+        "ohne nc (iu verzichtet auf numerus clausus)"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_nc_all_4fc3fd",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd",
+        "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
+      ]
+    },
+    {
+      "field": "nc",
+      "model": null,
+      "variant": "180-ects-en",
+      "values": [
+        "kein nc",
+        "ohne nc",
+        "ohne nc (iu verzichtet auf numerus clausus)"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_nc_all_4fc3fd",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd",
+        "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
+      ]
+    },
+    {
+      "field": "nc",
       "model": "Duales Studium",
+      "variant": null,
       "values": [
         "kein nc",
         "kein numerus clausus",
@@ -1077,7 +2080,53 @@
     },
     {
       "field": "admission_abitur",
+      "model": null,
+      "variant": "180-ects-de",
+      "values": [
+        "abitur oder fachabitur",
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_admission_abitur_all_60bca4",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_admission_abitur_all_1e44d2",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
+      "model": null,
+      "variant": "180-ects-en",
+      "values": [
+        "abitur oder fachabitur",
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_admission_abitur_all_60bca4",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_admission_abitur_all_1e44d2",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
+      "model": null,
+      "variant": "dms",
+      "values": [
+        "abitur oder fachabitur",
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "zulassung mit allgemeiner oder fachgebundener hochschulreife direkt möglich"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_admission_abitur_all_149959",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_admission_abitur_all_1e44d2",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
       "model": "Duales Studium",
+      "variant": null,
       "values": [
         "abitur oder fachabitur",
         "abitur oder fachabitur als klassische zugangsberechtigung",
@@ -1094,6 +2143,7 @@
     {
       "field": "admission_abitur",
       "model": "Fernstudium",
+      "variant": null,
       "values": [
         "abitur oder fachabitur",
         "abitur oder fachabitur als klassische zugangsberechtigung",
@@ -1106,15 +2156,63 @@
       ]
     },
     {
+      "field": "ects",
+      "model": "Fernstudium",
+      "variant": "180-ects-de",
+      "values": [
+        "180 ects",
+        "180 ects-punkte"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_ects_Fernstudium_396c7b"
+      ]
+    },
+    {
+      "field": "ects",
+      "model": "Fernstudium",
+      "variant": "180-ects-en",
+      "values": [
+        "180 ects",
+        "180 ects-punkte"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_ects_Fernstudium_04bb7e",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_ects_Fernstudium_396c7b"
+      ]
+    },
+    {
       "field": "study_start",
       "model": "Fernstudium",
+      "variant": "180-ects-de",
       "values": [
+        "ab heute mit dem comfort start oder jederzeit zum wunschtermin",
+        "ab heute mit dem comfort start oder zum wunschtermin",
+        "comfort start oder classic start",
+        "comfort start: sofort als gasthörer:in oder zum wunschtermin; classic start: frühestens in 10 tagen",
+        "jederzeit, keine festen einschreibetermine (comfort start oder classic start)"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_study_start_Fernstudium_e1dd08",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_5b332c",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
+        "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
+        "f_src_iu-de_fernstudium_finanzielles_probemonat_study_start_Fernstudium_b1e515"
+      ]
+    },
+    {
+      "field": "study_start",
+      "model": "Fernstudium",
+      "variant": "180-ects-en",
+      "values": [
+        "ab heute mit comfort start oder zum wunschtermin",
         "ab heute mit dem comfort start oder jederzeit zum wunschtermin",
         "comfort start oder classic start",
         "comfort start: sofort als gasthörer:in oder zum wunschtermin; classic start: frühestens in 10 tagen",
         "jederzeit, keine festen einschreibetermine (comfort start oder classic start)"
       ],
       "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en_study_start_Fernstudium_6aa82a",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_5b332c",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_e8c900",
         "f_src_iu-de_fernstudium_faq_study_start_Fernstudium_10e0e4",
@@ -1124,20 +2222,12 @@
   ],
   "gaps": [
     {
-      "field": "price",
-      "label": "Preis je Studien- und Zeitmodell",
+      "field": "trial_month",
+      "label": "Probemonat",
       "question": "cost",
       "authority": "iu",
-      "risk": "high",
-      "reason": "proposed, but every proposal failed the checks: scope: 'price' is a programme fact; IU-wide pages may not back it"
-    },
-    {
-      "field": "duration",
-      "label": "Studiendauer je Zeitmodell",
-      "question": "time_model",
-      "authority": "iu",
-      "risk": "high",
-      "reason": "proposed, but every proposal failed the checks: claim: the fact names the study model 'Fernstudium', but the quote does not"
+      "risk": "low",
+      "reason": "conflict unresolved"
     },
     {
       "field": "state_recognition",
@@ -1156,36 +2246,12 @@
       "reason": "no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it"
     },
     {
-      "field": "contents",
-      "label": "Inhalte",
-      "question": "content",
-      "authority": "iu",
-      "risk": "low",
-      "reason": "proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
-    },
-    {
       "field": "modules_per_semester",
       "label": "Module je Semester",
       "question": "content",
       "authority": "iu",
       "risk": "low",
       "reason": "proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not"
-    },
-    {
-      "field": "practice",
-      "label": "Praxis / Praktikum",
-      "question": "content",
-      "authority": "iu",
-      "risk": "high",
-      "reason": "proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not"
-    },
-    {
-      "field": "semester_abroad",
-      "label": "Auslandssemester",
-      "question": "content",
-      "authority": "iu",
-      "risk": "high",
-      "reason": "not found in sources"
     }
   ],
   "rejected": [
@@ -1301,20 +2367,8 @@
     {
       "raw": {
         "field": "practice",
-        "value": "20 h/Woche beim Praxispartner-Unternehmen",
+        "value": "20 h/Woche bei Praxispartner-Unternehmen",
         "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
-        "model": "Duales myStudium",
-        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
-        "field": "learning_method",
-        "value": "Selbststudium über Lernplattform myCampus mit KI-Lernassistent Syntea, optionale Live-Begleitveranstaltungen online",
-        "quote": "Selbstständige Aneignung der Theorie über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
       },
@@ -1338,7 +2392,7 @@
     {
       "raw": {
         "field": "accreditation",
-        "value": "Akkreditiert als duales Fernstudium; IU systemakkreditiert",
+        "value": "Als duales Fernstudium akkreditiert; IU systemakkreditiert",
         "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
         "model": null,
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
@@ -1346,6 +2400,18 @@
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Selbststudium über myCampus mit KI-Lernassistent Syntea, optionale wöchentliche Online-Live-Begleitveranstaltungen",
+        "quote": "Optionale Begleitveranstaltungen unterstützen Dich bei der Wissensvertiefung – wöchentlich online per Live-Videokonferenz.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
       ]
     },
     {
@@ -1364,9 +2430,168 @@
       "raw": {
         "field": "career_fields",
         "value": "HR-Abteilungen, Unternehmensberatungen, Marketingagenturen",
-        "quote": "Karrieremöglichkeiten offen, z. B. in HR-Abteilungen, Unternehmensberatungen oder Marketingagenturen.",
+        "quote": "stehen dir viele Karrieremöglichkeiten offen, z. B. in HR-Abteilungen, Unternehmensberatungen oder Marketingagenturen.",
         "model": null,
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "210 ECTS",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_start",
+        "value": "2x im Jahr: 1. April, 1. Oktober",
+        "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "0 € mtl.",
+        "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "funding",
+        "value": "Praxispartner zahlt die Studiengebühren",
+        "quote": "Dein Praxispartner zahlt Deine Studiengebühren.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "staatlich anerkannt",
+        "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "Systemakkreditiert; als duales Fernstudium akkreditiert",
+        "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 Stunden pro Woche beim Praxispartner",
+        "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "modules_per_semester",
+        "value": "6 Prüfungsleistungen pro Semester (30 ECTS)",
+        "quote": "30 ECTS-Punkte bzw. 6 Prüfungsleistungen pro Semester werden erwartet",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf, zunächst Probestudium",
+        "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "public_funding",
+        "value": "Dual Studierende grundsätzlich BAföG-berechtigt",
+        "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Selbststudium online über myCampus mit KI-Lernassistent Syntea; optionale Live-Begleitveranstaltungen",
+        "quote": "Du lernst die Theorie eigenständig über die digitale Lernplattform myCampus und entscheidest selbst wann und wo Du lernst.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "HR-Abteilungen, Unternehmensberatungen, Marketingagenturen; Personal- & Organisationsentwicklung, Change Management Consulting, Recruiting",
+        "quote": "Du könntest zum Beispiel in HR-Abteilungen von Unternehmen, in Unternehmensberatungen oder Marketingagenturen arbeiten.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
       },
       "problems": [
         "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
@@ -1433,6 +2658,127 @@
       },
       "problems": [
         "marketing: the quote contains the marketing phrase '100%'"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "Staatlich anerkannt",
+        "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 174318",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "akkreditiert, AR-Siegel, ZFU: 174318",
+        "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 174318",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_models",
+        "value": "Vollzeit, Teilzeit I, Teilzeit II",
+        "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de"
+      },
+      "problems": [
+        "marketing: the quote contains the marketing phrase '100%'",
+        "claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not",
+        "claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Personalberater:in, Junior Consultant Organisationsentwicklung, People & Culture Manager:in",
+        "quote": "Als Personalberater:in unterstützt Du Unternehmen bei der Suche und Auswahl neuer Mitarbeitender.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "Staatlich anerkannt, ZFU: 174318",
+        "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - EN: AR-Siegel, ZFU: 174318",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "akkreditiert, AR-Siegel",
+        "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - EN: AR-Siegel, ZFU: 174318",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "Optionales Praktikum (30 ECTS) oder praxisnahe Module",
+        "quote": "Entscheide Dich zu Beginn zwischen einem Praktikum bei einem Unternehmen oder Modulen des Wahlpflichtbereichs C.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+      },
+      "problems": [
+        "number(s) in value not in quote: 30"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_models",
+        "value": "Vollzeit, Teilzeit I, Teilzeit II",
+        "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+      },
+      "problems": [
+        "marketing: the quote contains the marketing phrase '100%'",
+        "claim: the fact names the study model 'Fernstudium Teilzeit I', but the quote does not",
+        "claim: the fact names the study model 'Fernstudium Teilzeit II', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Personalberatung, Unternehmensberatung, Coach/Mediator:in",
+        "quote": "Nach Deinem Abschluss arbeitest Du zum Beispiel als ...",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in",
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
     {
@@ -2459,12 +3805,6 @@
   "model_gaps": [
     {
       "field": "price",
-      "model": "Fernstudium",
-      "label": "Preis je Studien- und Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "price",
       "model": "Duales Studium",
       "label": "Preis je Studien- und Zeitmodell",
       "reason": "no accepted fact for this study model"
@@ -2473,12 +3813,6 @@
       "field": "price",
       "model": "Duales myStudium",
       "label": "Preis je Studien- und Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "duration",
-      "model": "Fernstudium",
-      "label": "Studiendauer je Zeitmodell",
       "reason": "no accepted fact for this study model"
     },
     {
@@ -2507,12 +3841,6 @@
     },
     {
       "field": "practice",
-      "model": "Fernstudium",
-      "label": "Praxis / Praktikum",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "practice",
       "model": "Duales Studium",
       "label": "Praxis / Praktikum",
       "reason": "no accepted fact for this study model"
@@ -2521,12 +3849,6 @@
       "field": "practice",
       "model": "Duales myStudium",
       "label": "Praxis / Praktikum",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "semester_abroad",
-      "model": "Fernstudium",
-      "label": "Auslandssemester",
       "reason": "no accepted fact for this study model"
     },
     {
@@ -2616,5 +3938,5 @@
       "akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
     ]
   },
-  "open_exceptions": 3
+  "open_exceptions": 2
 }

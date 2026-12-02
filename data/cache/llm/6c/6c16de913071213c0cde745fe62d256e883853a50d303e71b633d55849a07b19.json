@@ -1,0 +1,133 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "B.Sc."
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "value": "ohne NC"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1106420",
+    "value": "Staatlich anerkannt, ZFU: 1106420"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1106420",
+    "value": "akkreditiert, AR-Siegel"
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate",
+    "value": "36 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate",
+    "value": "48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate",
+    "value": "72 Monate"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung plus 3 Jahre Berufserfahrung"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "ab heute mit Comfort Start oder zum Wunschtermin"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "value": "Auslandssemester optional"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren",
+    "value": "Praxisprojekt 300 h verpflichtend"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Fernstudium Psychologie mit Spezialisierung in Positiver Psychologie",
+    "value": "Positive Psychologie"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   },
+   {
+    "field": "next_degree",
+    "model": null,
+    "quote": "Bisher bieten wir noch keinen solchen Master an der IU an.",
+    "value": "Psychologischer Master nötig für Berufsbezeichnung Psycholog:in; IU bietet noch keinen an"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Mitarbeiter:in Prävention und Gesundheitsförderung in Kliniken",
+    "value": "Junior Organisationsentwickler:in Positive Psychologie, Coach:in für Gesundheitsförderung und Wohlbefinden, Prävention in Kliniken"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

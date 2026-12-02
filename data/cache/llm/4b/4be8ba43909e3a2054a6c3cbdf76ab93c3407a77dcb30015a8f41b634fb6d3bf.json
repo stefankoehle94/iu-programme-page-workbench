@@ -1,0 +1,85 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Wirtschaftspsychologie (B.Sc.)",
+    "value": "B.Sc."
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales myStudium",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "practice",
+    "model": "Duales myStudium",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Deinen Bachelor Wirtschaftspsychologie studierst Du im Studienmodell Duales myStudium.",
+    "value": "Duales myStudium"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+    "value": "Als duales Fernstudium akkreditiert; IU systemakkreditiert"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Optionale Begleitveranstaltungen unterstützen Dich bei der Wissensvertiefung – wöchentlich online per Live-Videokonferenz.",
+    "value": "Selbststudium über myCampus mit KI-Lernassistent Syntea, optionale wöchentliche Online-Live-Begleitveranstaltungen"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+   },
+   {
+    "field": "funding",
+    "model": "Duales myStudium",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt die Studiengebühren (0€)"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "stehen dir viele Karrieremöglichkeiten offen, z. B. in HR-Abteilungen, Unternehmensberatungen oder Marketingagenturen.",
+    "value": "HR-Abteilungen, Unternehmensberatungen, Marketingagenturen"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+    "value": "Psychologische Konzepte in der unternehmerischen Praxis mit Managementfähigkeiten"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

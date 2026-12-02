@@ -1,8 +1,8 @@
 {
   "id": "src_iu-de_zulassung_studieren-ohne-abitur",
   "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
-  "fetched_at": "2026-12-01T20:17:26Z",
-  "hash": "sha256:367e27577ffccd22e3d00d69b37eaf870f02e101fe51b1d61afebb3733bc8d28",
+  "fetched_at": "2026-12-02T14:23:07Z",
+  "hash": "sha256:b8d5cca8a184b39f542dc3ef448cf9e9517f6736a6a2618f8a9f955839447d5d",
   "tier": 1,
   "role": "iu_wide",
   "question": "admission",

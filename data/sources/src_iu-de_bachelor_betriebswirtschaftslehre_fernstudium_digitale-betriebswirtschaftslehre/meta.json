@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_digitale-betriebswirtschaftslehre",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/",
+  "fetched_at": "2026-12-02T14:22:36Z",
+  "hash": "sha256:083bbbbac2551b2c7d4be62929806f45407adae54dac84d7d899837b79b647f4",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "digitale-betriebswirtschaftslehre",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "B.Sc. Psychologie",
+    "quote": "Deine Abschlussbezeichnung lautet",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "379 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "329 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "249 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Vollzeit 36 Monate",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "Teilzeit I 48 Monate",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Teilzeit II 72 Monate",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt, ZFU: 1106420",
+    "quote": "Staatlich anerkannt ZFU: 1106420",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "AR-Siegel",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1106420",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Praxisprojekt 300 h verpflichtend",
+    "quote": "musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren",
+    "model": null
+  },
+  {
+    "field": "semester_abroad",
+    "value": "Optional",
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "ab heute mit Comfort Start oder zum Wunschtermin",
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Beratung, Diagnostik, Prävention, Forschung, Schnittstellen zu Justiz und Verkehr",
+    "quote": "Je nach weiterem Bildungsweg und Berufserfahrung kommen Tätigkeiten in Beratung, Diagnostik, Prävention, Forschung oder an Schnittstellen zu Justiz und Verkehr infrage",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Kriminal-, Forensische und Verkehrspsychologie",
+    "quote": "setzt innerhalb des Studiums Schwerpunkte in Kriminal-, Forensischer und Verkehrspsychologie",
+    "model": null
+  }
+]

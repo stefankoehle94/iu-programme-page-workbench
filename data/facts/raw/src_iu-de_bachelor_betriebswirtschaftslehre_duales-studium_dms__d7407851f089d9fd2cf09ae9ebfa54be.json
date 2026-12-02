@@ -1,0 +1,98 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Abschluss : B.A.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (42 Monate, Vollzeit)",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "price",
+    "value": "0 € mtl. (Praxispartner zahlt)",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner zahlt die Studiengebühren",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Als duales Fernstudium im Studienmodell Duales myStudium akkreditiert; systemakkreditiert",
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 Stunden pro Woche beim Praxispartner",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "modules_per_semester",
+    "value": "6 Prüfungsleistungen pro Semester (30 ECTS)",
+    "quote": "30 ECTS-Punkte bzw. 6 Prüfungsleistungen pro Semester werden erwartet",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "specialisations",
+    "value": "Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung",
+    "quote": "Accounting & Controlling Artificial Intelligence Digital Business Handelsmanagement International Management Logistikmanagement Nachhaltigkeitsmanagement Pflegemanagement Projektmanagement Sozialmanagement Steuerberatung Unternehmensführung",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zulassung mit allgemeiner oder fachgebundener Hochschulreife direkt möglich",
+    "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung, Probestudium",
+    "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Meisterprüfung berechtigt zum Studienstart",
+    "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Theorie eigenständig online über myCampus, optionale Live-Begleitveranstaltungen",
+    "quote": "Du lernst die Theorie eigenständig über die digitale Lernplattform myCampus und entscheidest selbst wann und wo Du lernst.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_models",
+    "value": "Duales myStudium (duales Fernstudium)",
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert",
+    "model": null
+  }
+]

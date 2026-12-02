@@ -1,0 +1,92 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Abschluss : B.A.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "2x im Jahr: 1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt Studiengebühren (0€)",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Systemakkreditiert; Duales Studium als duales Präsenzstudium, Duales myStudium als duales Fernstudium akkreditiert",
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium und Duales myStudium",
+    "quote": "Im Dualen Studium oder im Dualen myStudium",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online per Live-Videokonferenz",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbstständiges Online-Lernen über myCampus mit KI-Lernassistent Syntea, optionale Begleitveranstaltungen",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "career_fields",
+    "value": "Industrie- und Handelsunternehmen, Logistikdienstleister, Unternehmensberatungen",
+    "quote": "in national als auch international agierenden Industrie- und Handelsunternehmen, in Logistikdienstleistungsunternehmen sowie bei Unternehmensberatungen",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "BWL/VWL, Logistikmanagement, internationale Logistik und Supply Chain Management, Operations-Research und IT-Anwendungen in der Logistik, Nachhaltigkeit",
+    "quote": "inklusive internationaler Logistik und Supply Chain Management",
+    "model": null
+  }
+]

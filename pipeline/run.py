@@ -70,7 +70,7 @@ def _sources_for(slug: str, selected: set[str] | None = None) -> list[str]:
         meta = d / "meta.json"
         if d.is_dir() and meta.exists() and not verify_snapshot(d):
             m = json.loads(meta.read_text(encoding="utf-8"))
-            if m.get("role") == "search":          # search result lists are never extracted
+            if m.get("role") in ("search", "baseline"):   # never extracted, never proof
                 continue
             if (m.get("role") == "independent" and selected is not None
                     and m.get("fetch_method") != "hand-saved" and m.get("url") not in selected):
@@ -154,6 +154,9 @@ def _facts_one(slug: str, args) -> int:
     for w in hand["waiting"]:
         print(f"WAITING for hand-saved page: save {w['url']} as {w['file']} ({', '.join(w['fields'])})")
     sources = _sources_for(slug, selected)
+    from pipeline.facts import layers_for          # page layers for the page builder
+    (SOURCES_DIR / f"layers_{slug}.json").write_text(
+        json.dumps(layers_for(slug, SOURCES_DIR), ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(sources)} sources for {slug}")
     if args.dry_run:
         print("\n".join(sources))

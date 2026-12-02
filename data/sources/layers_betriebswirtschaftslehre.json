@@ -1,0 +1,74 @@
+[
+  {
+    "layer": "programme",
+    "scope": "",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/",
+    "model": null
+  },
+  {
+    "layer": "study_model",
+    "scope": "duales-studium",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/accounting-controlling",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/dms",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/dms/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/ds",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/ds/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/handelsmanagement",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/handelsmanagement/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/logistikmanagement",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/logistikmanagement/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "study_model",
+    "scope": "fernstudium",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/180-ects-de",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/betriebswirtschaftslehre-und-customer-experience-management",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-customer-experience-management/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/betriebswirtschaftslehre-und-fuhrung",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/betriebswirtschaftslehre-und-fuhrung/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/digitale-betriebswirtschaftslehre",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/digitale-betriebswirtschaftslehre/",
+    "model": "Fernstudium"
+  }
+]

@@ -1,0 +1,133 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "B.Sc. (Psychologie)"
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "6 Semester・180 ECTS",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Dann starte Dein Fernstudium Psychologie –",
+    "value": "ohne NC"
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate",
+    "value": "36 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate",
+    "value": "48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate",
+    "value": "72 Monate"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Das Fernstudium Bachelor Psychologie der IU ist staatlich anerkannt und akkreditiert.",
+    "value": "Staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1106420",
+    "value": "akkreditiert, AR-Siegel, ZFU: 1106420"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder 2-jährige Berufsausbildung plus mind. 3 Jahre Berufserfahrung"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Es beinhaltet ein Pflichtpraktikum (5. Semester) sowie zahlreiche praxisnahe Vertiefungen",
+    "value": "Pflichtpraktikum (5. Semester), Praxisprojekt 300 h"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Optional, ganz wie es in Dein Leben passt.",
+    "value": "Auslandssemester optional"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "ab heute (Comfort Start) oder Wunschtermin"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Mögliche Tätigkeitsfelder liegen unter anderem in Organisationsberatung, Personalentwicklung, psychosozialer Beratung, Diagnostik oder Forschung.",
+    "value": "Organisationsberatung, Personalentwicklung, psychosoziale Beratung, Diagnostik, Forschung"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "vielseitige Spezialisierungen individuell zu schärfen, zum Beispiel in Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie oder Sportpsychologie",
+    "value": "u.a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie"
+   },
+   {
+    "field": "next_degree",
+    "model": null,
+    "quote": "ist anschließend ein entsprechend ausgerichteter, konsekutiver Master notwendig.",
+    "value": "Konsekutiver psychologischer Master nötig für Berufsbezeichnung Psycholog:in"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

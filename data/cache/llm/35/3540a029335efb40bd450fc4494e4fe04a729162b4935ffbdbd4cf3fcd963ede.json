@@ -1,0 +1,103 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.",
+    "value": "B.A."
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Im Dualen Studium oder im Dualen myStudium",
+    "value": "Duales Studium, Duales myStudium"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche bei Praxispartner-Unternehmen"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
+    "value": "Duales Studium: duales Präsenzstudium akkreditiert; Duales myStudium: duales Fernstudium; IU systemakkreditiert"
+   },
+   {
+    "field": "funding",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt die Studiengebühren (0€)"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, teils online per Live-Videokonferenz"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Selbstständiges Lernen online über myCampus mit KI-Lernassistent Syntea, optionale Begleitveranstaltungen"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "betriebswirtschaftlichen Grundlagen, Marktforschung, und (Online-)Marketing",
+    "value": "Betriebswirtschaftliche Grundlagen, Marktforschung, (Online-)Marketing, internationales Handelsrecht, Optimierung von Wertschöpfungsketten"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Du kannst als Fachkraft im mittleren Management von Groß- und Einzelhandelsunternehmen sowie Handelskonzernen durchstarten",
+    "value": "Fachkraft im mittleren Management von Groß- und Einzelhandelsunternehmen sowie Handelskonzernen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

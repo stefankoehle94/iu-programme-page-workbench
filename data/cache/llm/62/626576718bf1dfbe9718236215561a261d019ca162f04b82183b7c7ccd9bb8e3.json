@@ -1,0 +1,85 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Gesundheitsmanagement (B.A.)",
+    "value": "B.A."
+   },
+   {
+    "field": "duration",
+    "model": null,
+    "quote": "Dauer : 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "Dauer : 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "value": "180 oder 210 ECTS-Punkte je nach Studienmodell"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienstart 2x im Jahr möglich:",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Virtuelles Duales Studium: Gemeinsam lernen in virtuellen Live-Lehrveranstaltungen – ortsunabhängig",
+    "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche bei Praxispartner"
+   },
+   {
+    "field": "funding",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren (0€)"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+    "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen",
+    "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort",
+    "value": "Lehrveranstaltungen am Campus in kleinen Gruppen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Du lernst die Theorie in strukturierten, interaktiven Live-Lehrveranstaltungen: virtuell, zu festen Terminen an zwei Tagen pro Woche.",
+    "value": "Virtuelle Live-Lehrveranstaltungen an zwei Tagen pro Woche"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Du lernst die Theorie eigenständig und onlinebasiert über die digitale Lernplattfom myCampus",
+    "value": "Eigenständig onlinebasiert über myCampus, optionale Begleitveranstaltungen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

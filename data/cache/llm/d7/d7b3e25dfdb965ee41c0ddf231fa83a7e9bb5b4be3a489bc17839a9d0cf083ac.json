@@ -1,0 +1,121 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Betriebswirtschaftslehre und Customer Experience Management (B.A.)",
+    "value": "B.A."
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "6 Semester・180 ECTS",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "36 Monate (Vollzeit)"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "48 Monate (Teilzeit I)"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "72 Monate (Teilzeit II)"
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "An der IU Internationalen Hochschule kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "value": "ohne NC"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 1147022c",
+    "value": "Staatlich anerkannt, ZFU: 1147022c, AR-Siegel"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "Ab heute mit Comfort Start oder jederzeit zum Wunschtermin"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "value": "Allgemeine oder fachgebundene Hochschulreife bzw. Fachhochschulreife berechtigt zum direkten Einstieg"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit 3 Jahren Berufserfahrung"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "BAföG, Studienkredit und mehr",
+    "value": "BAföG, Studienkredit"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "value": "Optional"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Ab dem fünften Semester schärfst Du Dein Profil dann mit Wahlpflichtmodulen wie",
+    "value": "Wahlpflichtmodule ab dem fünften Semester, z. B. Corporate Communication, Social Selling, UX-Prototyping"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Customer Journey Manager:in",
+    "value": "Customer Experience Manager:in, Consultant Service Management & Customer Experience, Customer Journey Manager:in"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Vollzeit oder Berufsbegleitend, 100% flexibel",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Betriebswirtschaftslehre (B.A.)",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "6 Semester・180 ECTS",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannt, ZFU: 147011c",
+    "quote": "Staatlich anerkannt ZFU: 147011c",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "AR-Siegel",
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 147011c",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "379 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "329 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "249 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "Teilzeit I 48 Monate Beliebt",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen*.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder zweijährige Berufsausbildung plus mind. 3 Jahre Berufserfahrung",
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "10 Spezialisierungen",
+    "quote": "Der umfangreiche Wahlpflichtbereich hält insgesamt 10 Spezialisierungen für Dich bereit",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Optionales Praktikum (30 ECTS) oder praxisnahe Module",
+    "quote": "Bei uns hast Du die Möglichkeit, Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "model": null
+  },
+  {
+    "field": "semester_abroad",
+    "value": "Optional",
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Prüfungen",
+    "quote": "zeit- und ortsunabhängig mit 24/7 Online-Prüfungen in Voll- oder Teilzeit.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Vollzeit oder Berufsbegleitend",
+    "model": null
+  }
+]

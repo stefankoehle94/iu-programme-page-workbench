@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-en",
+  "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+  "fetched_at": "2026-12-02T14:23:02Z",
+  "hash": "sha256:00c263ebe1439ab361b2ba218f586ba0ada30f010b4178fd869dba6644da342c",
+  "tier": 1,
+  "programme": "wirtschaftspsychologie",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "180-ects-en",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

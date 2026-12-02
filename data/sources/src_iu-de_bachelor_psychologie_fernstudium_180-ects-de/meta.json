@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+  "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+  "fetched_at": "2026-12-02T14:22:08Z",
+  "hash": "sha256:cb726f00823b51ec55450ce7f963dbd416ed7d3d1dcf9819f6f707c19d72e80e",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "180-ects-de",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

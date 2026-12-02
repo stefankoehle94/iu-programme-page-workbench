@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_psychologie_fernstudium_psychologie-sportpsychologie-und-psychische-gesundheit",
+  "url": "https://www.iu.de/bachelor/psychologie/fernstudium/psychologie-sportpsychologie-und-psychische-gesundheit/",
+  "fetched_at": "2026-12-02T14:22:14Z",
+  "hash": "sha256:908f1d4781099e426a121f22a3c77557dae914bec96b9377a9bcfb9cb11d0a7f",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "variant",
+  "model": "fernstudium",
+  "variant": "psychologie-sportpsychologie-und-psychische-gesundheit",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

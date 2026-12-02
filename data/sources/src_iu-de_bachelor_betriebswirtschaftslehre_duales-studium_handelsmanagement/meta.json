@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_handelsmanagement",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/handelsmanagement/",
+  "fetched_at": "2026-12-02T14:22:29Z",
+  "hash": "sha256:3d7145830434927418aeb3bdc6d759ba5e27d1d5529214b574ff9756d9b155c8",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "handelsmanagement",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

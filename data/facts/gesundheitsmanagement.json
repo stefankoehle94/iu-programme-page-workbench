@@ -13,12 +13,14 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
-      "fetched_at": "2026-12-01T20:17:17Z",
-      "hash": "sha256:212f08d420ee991f226d1c3f1ceaa08d781e68049c8730248d1a220670ba81c3",
+      "fetched_at": "2026-12-02T14:09:18Z",
+      "hash": "sha256:1276e42e513eedd2b7efc7ade9949be57192f5f4f2491c9030f549c8d0932ec4",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_admission_ohne_abitur_all_255790",
@@ -32,8 +34,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
-      "fetched_at": "2026-12-01T20:17:17Z",
-      "hash": "sha256:212f08d420ee991f226d1c3f1ceaa08d781e68049c8730248d1a220670ba81c3",
+      "fetched_at": "2026-12-02T14:09:18Z",
+      "hash": "sha256:1276e42e513eedd2b7efc7ade9949be57192f5f4f2491c9030f549c8d0932ec4",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -51,12 +55,14 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
-      "fetched_at": "2026-12-01T20:17:17Z",
-      "hash": "sha256:212f08d420ee991f226d1c3f1ceaa08d781e68049c8730248d1a220670ba81c3",
+      "fetched_at": "2026-12-02T14:09:18Z",
+      "hash": "sha256:1276e42e513eedd2b7efc7ade9949be57192f5f4f2491c9030f549c8d0932ec4",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duration_Fernstudium_d27f51",
@@ -70,65 +76,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
-      "fetched_at": "2026-12-01T20:17:17Z",
-      "hash": "sha256:212f08d420ee991f226d1c3f1ceaa08d781e68049c8730248d1a220670ba81c3",
-      "programme": "gesundheitsmanagement",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_duration_Duales-Studium_599ae3",
-      "field": "duration",
-      "value": "7 Semester",
-      "quote": "7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
-      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
-      "model": "Duales Studium",
-      "risk": "high",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
-      "programme": "gesundheitsmanagement",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
-      "field": "ects",
-      "value": "180 oder 210 ECTS-Punkte je nach Studienmodell",
-      "quote": "7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
-      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
-      "model": "Duales Studium",
-      "risk": "high",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
-      "programme": "gesundheitsmanagement",
-      "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_practice_Duales-Studium_50bd86",
-      "field": "practice",
-      "value": "20 h/Woche bei Praxispartner",
-      "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
-      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
-      "model": "Duales Studium",
-      "risk": "high",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+      "fetched_at": "2026-12-02T14:09:18Z",
+      "hash": "sha256:1276e42e513eedd2b7efc7ade9949be57192f5f4f2491c9030f549c8d0932ec4",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -146,17 +97,82 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_ef3ee7",
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_duration_Duales-Studium_599ae3",
+      "field": "duration",
+      "value": "7 Semester",
+      "quote": "Dauer : 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
+      "field": "ects",
+      "value": "180 oder 210 ECTS-Punkte je nach Studienmodell",
+      "quote": "Dauer : 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as '180 ECTS'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_practice_Duales-Studium_50bd86",
+      "field": "practice",
+      "value": "20 h/Woche bei Praxispartner",
+      "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "merge",
+      "decision_reason": "Same meaning as 'Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.'; kept that version (the user's, or the one closest to its quote)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_252d5e",
       "field": "funding",
-      "value": "Praxispartner übernimmt die Studiengebühren (0€)",
+      "value": "Praxispartner übernimmt Studiengebühren (0€)",
       "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
       "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
       "model": "Duales Studium",
@@ -165,8 +181,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -184,12 +202,386 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
       "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_0321ff",
+      "field": "contents",
+      "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
+      "quote": "Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_10acf0",
+      "field": "learning_method",
+      "value": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort",
+      "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Campus. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_degree_all_f4282f",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Abschluss : B.A.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:22Z",
+      "hash": "sha256:72515a972af32768c23c801916131a8230bf75ff4f518fe83e91f81275c4c8ae",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_admission_abitur_all_8f6ce2",
+      "field": "admission_abitur",
+      "value": "Mit Abitur oder fachgebundenem Abitur direkt zugelassen",
+      "quote": "Als Bewerber:in mit einer allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:22Z",
+      "hash": "sha256:72515a972af32768c23c801916131a8230bf75ff4f518fe83e91f81275c4c8ae",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_specialisations_all_ac0eec",
+      "field": "specialisations",
+      "value": "Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen",
+      "quote": "Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:22Z",
+      "hash": "sha256:72515a972af32768c23c801916131a8230bf75ff4f518fe83e91f81275c4c8ae",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_exam_format_all_8e7b06",
+      "field": "exam_format",
+      "value": "Prüfungen nach Kursabschluss am Campus oder 24/7 online",
+      "quote": "Schreibe Prüfungen direkt nach Kursabschluss – am Campus oder 24/7 online.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-02T14:09:22Z",
+      "hash": "sha256:72515a972af32768c23c801916131a8230bf75ff4f518fe83e91f81275c4c8ae",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_ects_Duales-Studium_04bb7e",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_funding_Duales-Studium_9ccf48",
+      "field": "funding",
+      "value": "Praxispartner übernimmt Studiengebühren",
+      "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_study_start_Duales-Studium_28fbd5",
+      "field": "study_start",
+      "value": "2x im Jahr: 1. April, 1. Oktober",
+      "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": "Duales Studium",
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_degree_all_f4282f",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Am Ende Deines Studiums hast Du einen staatlich anerkannten Bachelor of Arts (B.A.)",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_nc_all_b20d21",
+      "field": "nc",
+      "value": "Kein Numerus Clausus",
+      "quote": "Kein Numerus Clausus",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_specialisations_all_45f00c",
+      "field": "specialisations",
+      "value": "Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie",
+      "quote": "Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_practice_Duales-Studium_f58d09",
+      "field": "practice",
+      "value": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+      "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: beim. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_admission_abitur_all_2affe3",
+      "field": "admission_abitur",
+      "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/ds/",
+      "fetched_at": "2026-12-02T14:09:26Z",
+      "hash": "sha256:aa8617c55149f4ded41dc94f982049f98ef9be7101a745af24709f89adf5c263",
+      "layer": "variant",
+      "scope": "duales-studium/ds",
+      "variant": "ds",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Abitur, fachgebundenes, Zulassung. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell_specialisations_all_45f00c",
+      "field": "specialisations",
+      "value": "Krankenhausmanagement, Pflegemanagement, Praxismanagement, Gesundheitsökonomie",
+      "quote": "Krankenhausmanagement Pflegemanagement Praxismanagement Gesundheitsökonomie",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/",
+      "fetched_at": "2026-12-02T14:09:31Z",
+      "hash": "sha256:e2232c0f97814b46bffef93ba21e50247c3b1637f24db9805b40155a46e1699a",
+      "layer": "variant",
+      "scope": "duales-studium/virtuell",
+      "variant": "virtuell",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell_admission_abitur_all_8f6ce2",
+      "field": "admission_abitur",
+      "value": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "quote": "kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/",
+      "fetched_at": "2026-12-02T14:09:31Z",
+      "hash": "sha256:e2232c0f97814b46bffef93ba21e50247c3b1637f24db9805b40155a46e1699a",
+      "layer": "variant",
+      "scope": "duales-studium/virtuell",
+      "variant": "virtuell",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Abitur, fachgebundenem. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell_study_models_all_60b017",
+      "field": "study_models",
+      "value": "Virtuelles Duales Studium",
+      "quote": "Dein Studienmodell: Virtuelles Duales Studium",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/virtuell/",
+      "fetched_at": "2026-12-02T14:09:31Z",
+      "hash": "sha256:e2232c0f97814b46bffef93ba21e50247c3b1637f24db9805b40155a46e1699a",
+      "layer": "variant",
+      "scope": "duales-studium/virtuell",
+      "variant": "virtuell",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_degree_all_f4282f",
@@ -203,8 +595,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -222,8 +616,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -241,8 +637,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -260,8 +658,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -279,8 +679,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -298,14 +700,16 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
       "note": "The value is the regular price (399 €, struck through on the page). The page also shows a promo price (351 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "351 € 399 € mtl.",
       "evidence": {
         "price_kind": "regular",
         "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">351 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">399 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
       },
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -323,14 +727,16 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
       "note": "The value is the regular price (344 €, struck through on the page). The page also shows a promo price (308 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "308 € 344 € mtl.",
       "evidence": {
         "price_kind": "regular",
         "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">308 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">344 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
       },
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -348,14 +754,16 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
       "note": "The value is the regular price (259 €, struck through on the page). The page also shows a promo price (235 €); the promo is left off because it needs its own end date and conditions.",
       "value_as_proposed": "235 € 259 € mtl.",
       "evidence": {
         "price_kind": "regular",
         "markup": "<span class=\"inline-flex items-baseline gap-2\"><span class=\"text-3xl font-bold tracking-tight lining-nums lg:text-4xl\">235 €</span><span class=\"text-base font-bold text-foreground-placeholder lining-nums line-through\">259 €</span><span class=\"text-base font-bold text-foreground-placeholder\">mtl.</span><!-- --></span>"
       },
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -373,8 +781,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -392,12 +802,14 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_ohne_abitur_all_5a32b6",
@@ -411,8 +823,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -430,8 +844,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -449,8 +865,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -468,8 +886,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -487,8 +907,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -506,8 +928,10 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -525,8 +949,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -544,8 +970,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -563,8 +991,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -582,8 +1012,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -601,8 +1033,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/faq/",
-      "fetched_at": "2026-12-01T20:17:41Z",
-      "hash": "sha256:636b171b1a5262570f0a57d70acd74eb4c013dedd3c9e20cc0defdf12998f131",
+      "fetched_at": "2026-12-02T14:10:03Z",
+      "hash": "sha256:6927136e70a4775cba92e52a6192356b63240aa7a5650a78e9bffa4c7a63eac3",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -620,8 +1054,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/finanzierung/",
-      "fetched_at": "2026-12-01T20:17:33Z",
-      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "fetched_at": "2026-12-02T14:09:55Z",
+      "hash": "sha256:f41fd2ec3bb958cd22bf4692bfebe43e88d232033dee88698c6806d28ea12807",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -639,8 +1075,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/finanzierung/",
-      "fetched_at": "2026-12-01T20:17:33Z",
-      "hash": "sha256:90e9014ea68d4ee8602f586dc344cb39a44c0d1cd25f2f430d794017568eadf9",
+      "fetched_at": "2026-12-02T14:09:55Z",
+      "hash": "sha256:f41fd2ec3bb958cd22bf4692bfebe43e88d232033dee88698c6806d28ea12807",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -658,8 +1096,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/studienmodell/",
-      "fetched_at": "2026-12-01T20:17:35Z",
-      "hash": "sha256:51763e0fb72bde134d482390e9b8539fa0228a1d32f35cfadfb04f6d3f48ecec",
+      "fetched_at": "2026-12-02T14:09:57Z",
+      "hash": "sha256:89663456d01b6fc316468deaad6d6c28b0dea36d36ee9a552f4a5f9447b99eeb",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -677,8 +1117,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -696,8 +1138,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -715,8 +1159,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -734,8 +1180,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/duales-studium/zulassung/",
-      "fetched_at": "2026-12-01T20:17:28Z",
-      "hash": "sha256:cec68936caa63a2d406c5dc89324815132f5939f8927b856d0809fb2bfd1048f",
+      "fetched_at": "2026-12-02T14:09:50Z",
+      "hash": "sha256:e92b84d51ed080d1a21942d37effda32432e6075e16af4d8415d9c7b7d496bc7",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -753,8 +1201,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -772,8 +1222,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -791,8 +1243,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "reject",
@@ -810,8 +1264,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
-      "fetched_at": "2026-12-01T20:17:27Z",
-      "hash": "sha256:0dc3179d2a4bac0435582536a917656e7e72f30376c1a6419ae90a1883f7a4e7",
+      "fetched_at": "2026-12-02T14:09:49Z",
+      "hash": "sha256:670ffd8d42063118588705a8cab2b69ee9f0b1f1793cc3dae3a685aafce72022",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -829,8 +1285,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -848,8 +1306,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "reject",
@@ -867,8 +1327,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -886,8 +1348,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/faq/",
-      "fetched_at": "2026-12-01T20:17:40Z",
-      "hash": "sha256:13d50f6cfdfe38b94f4bdba76c67ffb96d61cd1966396eddbb5e32398d9f0a9d",
+      "fetched_at": "2026-12-02T14:10:01Z",
+      "hash": "sha256:8d1f3f5b4f17f3e21ac83adb13dc2bb808d14475137657ef0a4291e24b122605",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -905,8 +1369,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
-      "fetched_at": "2026-12-01T20:17:32Z",
-      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "fetched_at": "2026-12-02T14:09:54Z",
+      "hash": "sha256:08df3c2ad797dd4ecf028a5b9676db49b6e8a4f6ee97c1ec0ed9066b98806594",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "reject",
@@ -924,8 +1390,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
-      "fetched_at": "2026-12-01T20:17:32Z",
-      "hash": "sha256:6fa538ae1d2b4b16d3b17d004c4af4c9f6bad2e1a14c777af4b0ba37ab7e958d",
+      "fetched_at": "2026-12-02T14:09:54Z",
+      "hash": "sha256:08df3c2ad797dd4ecf028a5b9676db49b6e8a4f6ee97c1ec0ed9066b98806594",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
@@ -943,8 +1411,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
-      "fetched_at": "2026-12-01T20:17:34Z",
-      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "fetched_at": "2026-12-02T14:09:56Z",
+      "hash": "sha256:e78d5f27eaec7f858d3561ef1e8658ca718e2b3eda01eb715399d0ae0bf2fcfc",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -962,8 +1432,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
-      "fetched_at": "2026-12-01T20:17:34Z",
-      "hash": "sha256:0f76e0452a5e61141fc545bc6a2ee46be71c3890cbb05046c1bac12f37d3519a",
+      "fetched_at": "2026-12-02T14:09:56Z",
+      "hash": "sha256:e78d5f27eaec7f858d3561ef1e8658ca718e2b3eda01eb715399d0ae0bf2fcfc",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -981,8 +1453,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/faq/",
-      "fetched_at": "2026-12-01T20:17:38Z",
-      "hash": "sha256:3c44ddccb34f324cab306588f086bb04b88a7428f14a5b7689c6e6287b0373ba",
+      "fetched_at": "2026-12-02T14:09:59Z",
+      "hash": "sha256:fb8af644d72c823fda8aaf3ff23c0a82f998d85faf3851a527b2608c7fb80a9d",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -1000,12 +1474,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/faq/",
-      "fetched_at": "2026-12-01T20:17:38Z",
-      "hash": "sha256:3c44ddccb34f324cab306588f086bb04b88a7428f14a5b7689c6e6287b0373ba",
+      "fetched_at": "2026-12-02T14:09:59Z",
+      "hash": "sha256:fb8af644d72c823fda8aaf3ff23c0a82f998d85faf3851a527b2608c7fb80a9d",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Mit Abitur oder fachgebundenem Abitur direkt zugelassen'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
@@ -1019,12 +1495,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/hochschule/wer-kann-an-der-iu-studieren/",
-      "fetched_at": "2026-12-01T20:17:25Z",
-      "hash": "sha256:9f6400cbd177b1f90df331b620fbc732109eef9393408969b766c56cfad3e08e",
+      "fetched_at": "2026-12-02T14:09:46Z",
+      "hash": "sha256:92934a690e1d149e5094005036fd1378d2f38e877836e3ba12bf748221ed3e3c",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
@@ -1038,8 +1516,10 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
-      "fetched_at": "2026-12-01T20:17:26Z",
-      "hash": "sha256:367e27577ffccd22e3d00d69b37eaf870f02e101fe51b1d61afebb3733bc8d28",
+      "fetched_at": "2026-12-02T14:09:48Z",
+      "hash": "sha256:6ab1629caaf1cbf8c080aca995b4128f2f885e7dc8a0c17b67ee4839bd802b7c",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -1057,12 +1537,14 @@
       "authority": "iu",
       "page_kind": "iu",
       "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
-      "fetched_at": "2026-12-01T20:17:26Z",
-      "hash": "sha256:367e27577ffccd22e3d00d69b37eaf870f02e101fe51b1d61afebb3733bc8d28",
+      "fetched_at": "2026-12-02T14:09:48Z",
+      "hash": "sha256:6ab1629caaf1cbf8c080aca995b4128f2f885e7dc8a0c17b67ee4839bd802b7c",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "rejected",
       "decision": "merge",
-      "decision_reason": "Same meaning as 'ohne NC'; kept that version (the user's, or the one closest to its quote)."
+      "decision_reason": "Same meaning as 'Kein Numerus Clausus'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_853cba",
@@ -1076,8 +1558,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T13:58:51Z",
-      "hash": "sha256:71dfcbd4b9a33285ff8b71523d4a609edca3ff7f930fa7619ff0c63bf48c357e",
+      "fetched_at": "2026-12-02T14:21:02Z",
+      "hash": "sha256:e053e6999a619e21834e76375a373e48d264945b16d50f9e7815d678ef6b606b",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1095,8 +1579,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T13:58:51Z",
-      "hash": "sha256:71dfcbd4b9a33285ff8b71523d4a609edca3ff7f930fa7619ff0c63bf48c357e",
+      "fetched_at": "2026-12-02T14:21:02Z",
+      "hash": "sha256:e053e6999a619e21834e76375a373e48d264945b16d50f9e7815d678ef6b606b",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1114,8 +1600,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "trim",
@@ -1133,8 +1621,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1152,8 +1642,10 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-02T13:58:53Z",
-      "hash": "sha256:c3a4b135ade40a3b43b033c99563e0bccdb405dbe61e436ead6186f5a7cf8699",
+      "fetched_at": "2026-12-02T14:21:04Z",
+      "hash": "sha256:e790c355e69c5e232104348d6935a3e911bafe5926d2bd08f13569136ba216c9",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1171,9 +1663,11 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
-      "fetched_at": "2026-12-01T20:17:18Z",
-      "hash": "sha256:35df6358a5957b15129bffc4476ab68d79ee45c587d5562df11f0c182775f0e1",
+      "fetched_at": "2026-12-02T14:09:19Z",
+      "hash": "sha256:9da41b83e168959eb1fcdd352f1e7443b70de536c6ed56a15f30253214a5a1af",
       "proposed_by": "rule:model_page",
+      "layer": "study_model",
+      "scope": "duales-studium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1191,9 +1685,11 @@
       "authority": "iu",
       "page_kind": "programme",
       "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
-      "fetched_at": "2026-12-01T20:17:19Z",
-      "hash": "sha256:28144bdab100180edce37d9a1fbdd87ad45fd674ed7b9a43864ac912ad2a3f77",
+      "fetched_at": "2026-12-02T14:09:32Z",
+      "hash": "sha256:7c98f04c5c5c9346f50ade0b2d2d4495bf07ab5790424ae36af6036fff4b7e37",
       "proposed_by": "rule:model_page",
+      "layer": "study_model",
+      "scope": "fernstudium",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1211,9 +1707,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1231,9 +1729,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1251,9 +1751,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1271,9 +1773,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1291,9 +1795,11 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-02T13:58:50Z",
-      "hash": "sha256:727b5be192a756594e096582235bc17fe68f01bee14985eeafa0cbd7bd445666",
+      "fetched_at": "2026-12-02T14:21:01Z",
+      "hash": "sha256:0c5682eb31101abe9e02b9626879f47f7a5383bb893087936cc21c96dce65116",
       "proposed_by": "rule:berufenet_study_subject",
+      "layer": "programme",
+      "scope": "",
       "programme": "gesundheitsmanagement",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1304,7 +1810,26 @@
   "variants": [
     {
       "field": "nc",
+      "model": null,
+      "variant": "ds",
+      "values": [
+        "kein nc",
+        "kein numerus clausus",
+        "ohne nc",
+        "ohne nc (iu verzichtet auf numerus clausus)"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_nc_all_b20d21",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_nc_all_4fc3fd",
+        "f_src_iu-de_hochschule_wer-kann-an-der-iu-studieren_nc_all_6c26b3",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_nc_all_ece96f"
+      ]
+    },
+    {
+      "field": "nc",
       "model": "Duales Studium",
+      "variant": null,
       "values": [
         "kein nc",
         "kein numerus clausus",
@@ -1323,7 +1848,59 @@
     },
     {
       "field": "admission_abitur",
+      "model": null,
+      "variant": "dms",
+      "values": [
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
+        "mit abitur oder fachgebundenem abitur direkt zugelassen",
+        "zugangsberechtigung mit abitur oder fachabitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_admission_abitur_all_8f6ce2",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_admission_abitur_all_705e77",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_abitur_all_60bca4",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
+      "model": null,
+      "variant": "ds",
+      "values": [
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "abitur oder fachgebundenes abitur: direkte zulassung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
+        "zugangsberechtigung mit abitur oder fachabitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_admission_abitur_all_2affe3",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_admission_abitur_all_705e77",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_abitur_all_60bca4",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
+      "model": null,
+      "variant": "virtuell",
+      "values": [
+        "abitur oder fachabitur als klassische zugangsberechtigung",
+        "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
+        "mit abitur oder fachgebundenem abitur direkt zugelassen",
+        "zugangsberechtigung mit abitur oder fachabitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell_admission_abitur_all_8f6ce2",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_admission_abitur_all_705e77",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_admission_abitur_all_60bca4",
+        "f_src_iu-de_hochschule_faq_admission_abitur_all_9ea843"
+      ]
+    },
+    {
+      "field": "admission_abitur",
       "model": "Duales Studium",
+      "variant": null,
       "values": [
         "abitur oder fachabitur als klassische zugangsberechtigung",
         "allgemeine hochschulreife oder fachhochschulreife: direkte zulassung",
@@ -1342,6 +1919,7 @@
     {
       "field": "admission_abitur",
       "model": "Fernstudium",
+      "variant": null,
       "values": [
         "abitur oder fachabitur als klassische zugangsberechtigung",
         "allgemeine oder fachgebundene hochschulreife bzw. fachhochschulreife",
@@ -1356,8 +1934,35 @@
       ]
     },
     {
+      "field": "ects",
+      "model": "Duales Studium",
+      "variant": "ds",
+      "values": [
+        "180 ects",
+        "180 oder 210 ects-punkte je nach studienmodell"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_ects_Duales-Studium_04bb7e",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367"
+      ]
+    },
+    {
+      "field": "practice",
+      "model": "Duales Studium",
+      "variant": "ds",
+      "values": [
+        "20 h/woche bei praxispartner",
+        "20 h/woche beim praxispartner"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds_practice_Duales-Studium_f58d09",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_practice_Duales-Studium_50bd86"
+      ]
+    },
+    {
       "field": "study_start",
       "model": "Fernstudium",
+      "variant": null,
       "values": [
         "ab heute mit comfort start oder zum wunschtermin",
         "comfort start oder classic start",
@@ -1388,14 +1993,6 @@
       "authority": "external",
       "risk": "high",
       "reason": "no independent official source checked; no source by rule: akkreditierungsrat_programme: the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it; only IU's own pages say it"
-    },
-    {
-      "field": "contents",
-      "label": "Inhalte",
-      "question": "content",
-      "authority": "iu",
-      "risk": "low",
-      "reason": "proposed, but every proposal failed the checks: lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
     },
     {
       "field": "modules_per_semester",
@@ -1470,18 +2067,6 @@
     },
     {
       "raw": {
-        "field": "study_models",
-        "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
-        "quote": "Virtuelles Duales Studium: Gemeinsam lernen in virtuellen Live-Lehrveranstaltungen – ortsunabhängig",
-        "model": null,
-        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
-      },
-      "problems": [
-        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
-      ]
-    },
-    {
-      "raw": {
         "field": "study_start",
         "value": "2x im Jahr: 1. April, 1. Oktober",
         "quote": "Studienstart 2x im Jahr möglich:",
@@ -1494,9 +2079,33 @@
     },
     {
       "raw": {
-        "field": "practice",
-        "value": "20 h/Woche bei Praxispartner",
-        "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+        "field": "study_models",
+        "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+        "quote": "Virtuelles Duales Studium: Gemeinsam lernen in virtuellen Live-Lehrveranstaltungen – ortsunabhängig",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen",
+        "quote": "Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Virtuelle Live-Lehrveranstaltungen an zwei Tagen pro Woche",
+        "quote": "Du lernst die Theorie in strukturierten, interaktiven Live-Lehrveranstaltungen: virtuell, zu festen Terminen an zwei Tagen pro Woche.",
         "model": "Virtuelles Duales Studium",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
       },
@@ -1506,14 +2115,501 @@
     },
     {
       "raw": {
-        "field": "practice",
-        "value": "20 h/Woche bei Praxispartner",
-        "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+        "field": "learning_method",
+        "value": "Eigenständig onlinebasiert über myCampus, optionale Begleitveranstaltungen",
+        "quote": "Du lernst die Theorie eigenständig und onlinebasiert über die digitale Lernplattfom myCampus",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
       },
       "problems": [
         "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "42 Monate (Vollzeit)",
+        "quote": "Vollzeit time-clock-circle 42 Monate",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "210 ECTS",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "0 € mtl. (Praxispartner zahlt)",
+        "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "funding",
+        "value": "Praxispartner übernimmt Studiengebühren",
+        "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_start",
+        "value": "1. April 2027",
+        "quote": "Studienbeginn möglich: 1. April",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "number(s) in value not in quote: 2027",
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "staatlich anerkannt",
+        "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "Systemakkreditierung; Studiengang als duales Fernstudium akkreditiert",
+        "quote": "Der Studiengang ist im Studienmodell Duales myStudium als duales Fernstudium akkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung; Probestudium",
+        "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "number(s) in value not in quote: 2, 3",
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_legal_basis",
+        "value": "Meisterprüfung ermöglicht Studienstart",
+        "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it",
+        "authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "public_funding",
+        "value": "Grundsätzlich BAföG-berechtigt",
+        "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "modules_per_semester",
+        "value": "6 Prüfungsleistungen pro Semester (30 ECTS)",
+        "quote": "30 ECTS-Punkte bzw. 6 Prüfungsleistungen pro Semester werden erwartet, damit Du innerhalb der Regelstudienzeit bleibst.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 h/Woche beim Praxispartner",
+        "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Selbststudium online über myCampus, optionale Live-Begleitveranstaltungen, KI-Lernassistent Syntea",
+        "quote": "Du lernst die Theorie eigenständig über die digitale Lernplattform myCampus und entscheidest selbst wann und wo Du lernst.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_models",
+        "value": "Duales myStudium; Virtuelles Duales Studium (Start Oktober)",
+        "quote": "Dann studiere im Studienmodell Virtuelles Duales Studium",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen",
+        "quote": "qualifiziert Dich unter anderem als Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester (Vollzeit), 42 Monate",
+        "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "number(s) in value not in quote: 42",
+        "claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "0 € mtl. (Praxispartner zahlt)",
+        "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.",
+        "model": "Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "number(s) in value not in quote: 0"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "Staatlich anerkannt",
+        "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "Systemakkreditiert, Siegel des Akkreditierungsrates",
+        "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "public_funding",
+        "value": "BAföG-berechtigt",
+        "quote": "Als Studierende:r der IU Duales Studium in Deutschland bist Du grundsätzlich BAföG-berechtigt.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung, Probestudium",
+        "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_legal_basis",
+        "value": "Meisterprüfung berechtigt zum Studienstart",
+        "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast,",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it",
+        "authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen",
+        "quote": "in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_models",
+        "value": "Duales Studium (Vollzeit, Theorie + Praxis)",
+        "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ds"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "degree",
+        "value": "B.A. (Bachelor of Arts)",
+        "quote": "Abschluss : B.A.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "ects",
+        "value": "180 ECTS",
+        "quote": "Dein Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester (Vollzeit)",
+        "quote": "7 Semester・180 ECTS",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not",
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "price",
+        "value": "Vollzeit 42 Monate 0 € mtl.",
+        "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "number(s) in value not in quote: 0",
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "study_start",
+        "value": "1. Oktober 2027; danach 1. Oktober und 1. April",
+        "quote": "Danach Studienbeginn 2x im Jahr möglich: 1. Oktober 1. April",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "number(s) in value not in quote: 2027",
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "state_recognition",
+        "value": "Staatlich anerkannt",
+        "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "accreditation",
+        "value": "Systemakkreditiert; Studiengang als duales Fernstudium akkreditiert",
+        "quote": "Der Studiengang wird im Studienmodell Virtuelles Duales Studium als duales Fernstudium akkreditiert.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
+        "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "practice",
+        "value": "20 h/Woche beim Praxispartner",
+        "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner in Deiner Nähe.",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "funding",
+        "value": "Praxispartner übernimmt Studiengebühren (0 €)",
+        "quote": "An der IU zahlst Du 0 € – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "public_funding",
+        "value": "BAföG-berechtigt",
+        "quote": "Als Studierende:r der IU bist Du grundsätzlich BAföG-berechtigt.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "authority: 'public_funding' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_ohne_abitur",
+        "value": "Berufsausbildung (mind. 2 Jahre) und mind. 3 Jahre Berufserfahrung, zunächst Probestudium",
+        "quote": "Ein Einstieg ohne (Fach-)Abitur ist dann möglich, wenn Du folgende Erfahrung mitbringst:",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "number(s) in value not in quote: 2, 3",
+        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+      ]
+    },
+    {
+      "raw": {
+        "field": "admission_legal_basis",
+        "value": "Meister:innenprüfung ermöglicht Studienstart",
+        "quote": "Wenn Du erfolgreich eine Meister:innenprüfung abgeschlossen hast, kannst Du ins duale Studium starten.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "scope: 'admission_legal_basis' is an IU-wide fact; only IU-wide pages may back it",
+        "authority: 'admission_legal_basis' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "learning_method",
+        "value": "Live virtuell an zwei Tagen pro Woche, feste Termine",
+        "quote": "Virtuelle Live-Lehrveranstaltungen zu festen Terminen an zwei Tagen pro Woche.",
+        "model": "Virtuelles Duales Studium",
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "career_fields",
+        "value": "Krankenhäuser, Pflegeheime, Gesundheitsbehörden, Kur- und Fitnessbetriebe, Krankenversicherungen",
+        "quote": "qualifiziert Dich als Fachkraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben oder bei Krankenversicherungen.",
+        "model": null,
+        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_virtuell"
+      },
+      "problems": [
+        "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
     {
@@ -2611,8 +3707,38 @@
       "reason": "no accepted fact for this study model"
     },
     {
+      "field": "price",
+      "model": "Virtuelles Duales Studium",
+      "label": "Preis je Studien- und Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "duration",
+      "model": "Virtuelles Duales Studium",
+      "label": "Studiendauer je Zeitmodell",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "ects",
+      "model": "Virtuelles Duales Studium",
+      "label": "ECTS-Punkte",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "practice",
+      "model": "Virtuelles Duales Studium",
+      "label": "Praxis / Praktikum",
+      "reason": "no accepted fact for this study model"
+    },
+    {
       "field": "semester_abroad",
       "model": "Duales Studium",
+      "label": "Auslandssemester",
+      "reason": "no accepted fact for this study model"
+    },
+    {
+      "field": "semester_abroad",
+      "model": "Virtuelles Duales Studium",
       "label": "Auslandssemester",
       "reason": "no accepted fact for this study model"
     }

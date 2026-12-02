@@ -1,0 +1,38 @@
+[
+  {
+    "layer": "programme",
+    "scope": "",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/",
+    "model": null
+  },
+  {
+    "layer": "study_model",
+    "scope": "duales-studium",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/dms",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+    "model": "Duales Studium"
+  },
+  {
+    "layer": "study_model",
+    "scope": "fernstudium",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/180-ects-de",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+    "model": "Fernstudium"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/180-ects-en",
+    "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-en/",
+    "model": "Fernstudium"
+  }
+]
