@@ -46,24 +46,54 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     max_kw = vcfg["max_keywords_per_run"]
 
     # One provider for every mode; the mode limits what it may do.
+    from pipeline.decisions import DECISIONS_DIR
+    from pipeline.keywords import spend
     from pipeline.keywords.dataforseo import (Budget, DataForSEOProvider, VolumeCache,
                                               default_env_files, load_credentials, main_checkout)
-    shared = main_checkout(root)          # one ledger and cache for all worktrees (one account)
-    provider = DataForSEOProvider(
-        vcfg, load_credentials(default_env_files(root)),
-        Budget(shared / vcfg["ledger"], vcfg["total_cap_usd"], vcfg["per_run_cap_usd"]),
-        VolumeCache(shared / vcfg["cache_dir"], vcfg["cache_days"], vcfg["location_code"],
-                    vcfg["language_code"]),
-        dry_run=(volume == "dry-run"), approved_usd=approve_usd, cache_only=(volume == "none"))
-    if volume == "dry-run":
-        facts = json.loads(facts_path.read_text(encoding="utf-8"))["facts"]
-        cands = build_candidates(prog, templates, root / "data" / "sources", sections)
-        kws = volume_shortlist(cands, facts, templates, build["allowed_statuses"], max_kw)
-        return {"dry_run": provider.plan(kws), "keywords": kws}
-    from pipeline.decisions import DECISIONS_DIR
     decisions_dir = DECISIONS_DIR if root == ROOT else root / "data" / "decisions"
-    return run_keywords(prog, facts_path=facts_path, sources_dir=root / "data" / "sources",
-                        templates=templates, section_keys=set(sections),
-                        allowed_statuses=build["allowed_statuses"], provider=provider,
-                        out_dir=root / "data" / "keywords", decisions_dir=decisions_dir,
-                        sections=sections, max_keywords=max_kw)
+    shared = main_checkout(root)          # one ledger and cache for all worktrees (one account)
+    creds = load_credentials(default_env_files(root))
+
+    def provider(**mode):
+        return DataForSEOProvider(
+            vcfg, creds,
+            Budget(shared / vcfg["ledger"], vcfg["total_cap_usd"], vcfg["per_run_cap_usd"]),
+            VolumeCache(shared / vcfg["cache_dir"], vcfg["cache_days"], vcfg["location_code"],
+                        vcfg["language_code"]), **mode)
+
+    facts = json.loads(facts_path.read_text(encoding="utf-8"))["facts"]
+    cands = build_candidates(prog, templates, root / "data" / "sources", sections)
+    kws = volume_shortlist(cands, facts, templates, build["allowed_statuses"], max_kw)
+    plan = provider(dry_run=True).plan(kws)          # what a paid call would cost now
+    if volume == "dry-run":
+        return {"dry_run": plan, "keywords": kws}
+    caps = {"total_cap_usd": vcfg["total_cap_usd"], "per_run_cap_usd": vcfg["per_run_cap_usd"]}
+    askable = bool(plan["to_fetch"]) and plan["block_reason"] in (None, "dry run")
+
+    approval = None
+    if volume == "live" and approve_usd is None:     # the Workbench path: approval from the log
+        approval = spend.usable_approval(decisions_dir, slug, plan["to_fetch"],
+                                         plan["estimate_usd"], caps=caps)
+    if volume == "none" or (volume == "live" and approve_usd is None and approval is None):
+        prov = provider(cache_only=True)              # free: saved volumes only
+    else:
+        prov = provider(approved_usd=approval["evidence"]["amount_usd"] if approval
+                        else approve_usd)
+        if approval:
+            prov.allowed_keywords = set(approval["evidence"]["keywords"])
+    spent_before = prov.budget.spent() if not prov.cache_only else None
+    try:
+        doc = run_keywords(prog, facts_path=facts_path, sources_dir=root / "data" / "sources",
+                           templates=templates, section_keys=set(sections),
+                           allowed_statuses=build["allowed_statuses"], provider=prov,
+                           out_dir=root / "data" / "keywords", decisions_dir=decisions_dir,
+                           sections=sections, max_keywords=max_kw)
+    finally:                     # money spent counts against the approval, even if the run fails
+        if approval is not None:
+            cost = round(prov.budget.spent() - spent_before, 6)
+            if cost > 0:
+                spend.mark_used(decisions_dir, slug, approval, cost)
+    if (approval is None and approve_usd is None and creds is not None and askable
+            and volume in ("none", "live")):
+        spend.request_approval(decisions_dir, slug, plan)   # the user decides in the Workbench
+    return doc

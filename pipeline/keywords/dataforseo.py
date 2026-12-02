@@ -158,6 +158,7 @@ class DataForSEOProvider:
         self.dry_run = dry_run
         self.approved_usd = approved_usd      # the user's OK'd amount for this call, if given
         self.cache_only = cache_only          # free mode: saved volumes only, never a call
+        self.allowed_keywords: set[str] | None = None   # if set: only these may be paid for
         self.answered: set[str] = set()
         self.events: list[dict] = []
 
@@ -174,6 +175,8 @@ class DataForSEOProvider:
                   and self.cache.get(k, self.today, any_age=self.cache_only)]
         to_fetch, seen = [], set()
         for k in keywords:                    # one entry per normalised keyword
+            if (self.allowed_keywords is not None and norm(k) not in self.allowed_keywords):
+                continue                      # not approved by the user: never paid for
             if k not in too_long and k not in cached and norm(k) not in seen:
                 seen.add(norm(k))
                 to_fetch.append(k)
