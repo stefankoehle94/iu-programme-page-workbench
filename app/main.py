@@ -21,8 +21,9 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
-                 exception_view, page_picker, refresh_view, review, spend_view,
+from app import (briefs, monitor, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+                 exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
+                 spend_view,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -109,43 +110,62 @@ def review_form(target_type: str, target_id: str, key: str, source_hash: str | N
 
 # ---------- screen 1: pages ----------
 
-def pages_screen() -> None:
-    st.header("Pages")
-    steps = workflow.load_steps()
+def overview_screen() -> None:
+    """Overview across all programmes (v3, approved 2026-12-02): what the agents did, what waits
+    for the user, patterns, budget, activity. Replaces the Pages list."""
     progs = programmes()
-    last_checked = refresh_view.refresh_api()[0]
-    rows = []
+    summaries = []
     for p in progs:
-        prog = workflow.page_progress(p, steps, SOURCES, FACTS, PAGES)
-        done = sum(v == "done" for v in prog["steps"].values())
-        log, broken = decisionlog.load_decisions_safe(DECISIONS, p["slug"])
-        if broken:                         # one broken log never takes the screen down
-            st.warning(f"{p['name']}: {broken}. Shown as 'waits for you'.")
-            status = "waits"
-        else:
-            status = workflow.page_status(decisionlog.open_exceptions(log),
-                                          (PAGES / p["slug"] / "default.html").exists())
-        rows.append({"page": p["name"], "slug": p["slug"], "degree": p.get("degree", ""),
-                     "progress": f"{done}/{len(steps)}", "status": status,
-                     "checked": refresh_view.last_checked_short(p["slug"], ROOT, last_checked),
-                     **{f"{s['id']} {s['key']}": ICON[prog["steps"][s["key"]]] for s in steps}})
-    c1, c2 = st.columns([3, 2])
-    query = c1.text_input("Search pages", placeholder="Name or short name", key="pages_q")
-    status = c2.selectbox("Show", list(workflow.PAGE_STATUSES),
-                          format_func=lambda k: workflow.PAGE_STATUSES[k], key="pages_status")
-    shown = workflow.filter_pages(rows, query, status)
-    st.caption(f"{len(shown)} of {len(rows)} pages · waits for you first · click a page name to "
-               "open it. ✅ done · ⬜ to do · ❌ failed · ○ not built yet")
-    st.html(pages_table(shown, steps) if shown else
-            "<p class='wb-notrun'>No page matches. Clear the search or the filter.</p>")
-    st.caption("How the pipeline works, step by step: see **How it works** in the sidebar.")
-    names = {p["slug"]: p["name"] for p in progs}
-    pick = st.selectbox("Create a page end to end (type to search)", list(names),
-                        format_func=lambda s: names[s], key="create_pick")
-    create_page_button(pick, key="create_pages")
+        try:
+            summaries.append(overview.programme_summary(p, ROOT))
+        except (OSError, ValueError, TypeError, KeyError) as err:  # one broken programme never hides the rest
+            st.warning(f"{p.get('name', p.get('slug'))}: could not be read ({err}).")
+    t = overview.totals(summaries)
+    last = max((s["last_run"] for s in summaries if s["last_run"]), default=None)
+    st.html("<p class='wb-eyebrow'>Overview · all programmes</p>")
+    st.title("All programmes")
+    st.caption(f"Agents: last activity {exception_view.when(last) if last else 'none yet'} · "
+               f"{t['programmes']} programmes · {t['built']} pages built")
+    budget = overview.budget(ROOT)
+    st.html(overview.kpis_html(t, budget))
 
-    with st.expander("+ New page"):
-        new_page_form()
+    with st.container(key="wb-ask"):
+        st.markdown("**Add or improve a page**")
+        st.caption("Pick a programme to improve, or add a new one. The agents build and check "
+                   "the pages; you only answer what they can't decide.")
+        st.html(" · ".join(f"<a href='?screen=workspace&amp;page={escape(s['slug'])}' "
+                           f"target='_self'>Improve: {escape(s['name'])}</a>"
+                           for s in summaries))
+        with st.expander("+ New programme"):
+            new_page_form()
+
+    left, right = st.columns([3, 2], gap="large")
+    with left:
+        st.subheader("Waits for you")
+        cards = overview.waits_across(summaries)
+        if not cards:
+            st.write("Nothing waits for you: the agents decided everything so far.")
+        for i, c in enumerate(cards):
+            with st.container(key=f"wb-exc-ov-{i}"):
+                st.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>")
+                st.write(c["title"])
+                st.html(" · ".join(f"<a href='?screen=workspace&amp;page={escape(sl)}' "
+                                   f"target='_self'>Open {escape(n)}</a>"
+                                   for sl, n in zip(c["slugs"], c["programmes"])))
+        st.subheader("Programmes")
+        st.html(overview.programmes_html(summaries))
+    with right:
+        st.subheader("Patterns across programmes")
+        st.html(overview.patterns_html(patterndb.diagnosis_patterns(
+            ROOT, slugs=[s["slug"] for s in summaries])))
+        st.subheader("Budget")
+        st.write("Keyword volumes (paid): " + overview.money_line(budget))
+        st.caption(f"Model calls run on the Claude Code login: no API bill. "
+                   f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
+        st.subheader("Recent agent activity")
+        readable = {s["slug"] for s in summaries}
+        st.html(overview.activity_html(overview.activity(
+            [p for p in progs if p["slug"] in readable], ROOT)))
 
 
 def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
@@ -340,11 +360,22 @@ def workspace_screen() -> None:
         return
     current = st.session_state.get("page") if st.session_state.get("page") in progs \
         else next(iter(progs))
-    slug = st.selectbox("Page", list(progs), index=list(progs).index(current),
-                        format_func=lambda s: progs[s]["name"])
+    st.html("<p class='wb-eyebrow'>Programme monitor</p>")
+    slug = st.selectbox("Programme", list(progs), index=list(progs).index(current),
+                        format_func=lambda s: f"{progs[s]['name']} ({progs[s].get('degree', '')})")
     st.session_state["page"] = slug
     prog = progs[slug]
+    summaries = []
+    for p in progs.values():
+        try:
+            summaries.append(overview.programme_summary(p, ROOT))
+        except (OSError, ValueError, TypeError, KeyError):
+            summaries.append({"slug": p["slug"], "name": p.get("name") or p["slug"],
+                              "state": "can't be read", "waits": 0})
+    st.html(monitor.chips_html(summaries, slug))
     st.header(f"{prog['name']} ({prog.get('degree', '')})")
+    rows = monitor.agent_rows(slug, ROOT)
+    st.caption(monitor.run_line(rows))
     create_page_button(slug)               # first, so everything below shows the run's outcome
     steps = workflow.load_steps()
     status = workflow.page_progress(prog, steps, SOURCES, FACTS, PAGES)["steps"]
@@ -354,13 +385,18 @@ def workspace_screen() -> None:
     st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
     cards = exception_view.merge_causes(open_exc)
     held = sum(bool(exception_view.waiting(c, log)) for c in cards)
-    st.caption((f"{len(cards) - held} exception(s) wait for you"
-                + (f" · {held} waiting for a source" if held else "")) if cards
-               else "Nothing waits for you: the pipeline decided everything so far.")
+    mine = next((x for x in summaries if x["slug"] == slug), {})
+    extra = monitor.waits_caption(mine) if "held_pages" in mine else ""
+    st.caption(((f"{len(cards) - held} exception(s) wait for you"
+                 + (f" · {held} waiting for a source" if held else "")) if cards
+                else "" if extra else
+                "Nothing waits for you: the pipeline decided everything so far.")
+               + (" · " if cards and extra else "") + extra)
     open_step = st.session_state.get("open_step")
     st.html(workflow.progress_strip_html(slug, steps, status, lines,
                                          {e["step"] for e in open_exc}, open_step))
     exception_inbox(prog, open_exc)
+    agents_did(slug, rows)
     step = next((x for x in steps if x["key"] == open_step), None)
     if step:                       # the clicked chip's details, directly under the strip
         with st.container(key=f"wb-card-step-{step['key']}"):
@@ -370,6 +406,41 @@ def workspace_screen() -> None:
     why_this_page(prog["slug"])
     st.subheader("Page with checks")
     preview_panel(prog)
+
+
+def agents_did(slug: str, rows: list[dict]) -> None:
+    """v3 monitor table: what the agents did per page and why. Overrides sit behind '⋯'."""
+    st.subheader("What the agents did")
+    if not rows:
+        st.html("<p class='wb-notrun'>No page tree yet: the agents haven't built this programme.</p>")
+        return
+    widths = [3, 2, 2, 6, 1]
+    for col, head in zip(st.columns(widths), ["Page", "Last action", "Result", "Why (from the report)", ""]):
+        col.markdown(f"**{head}**")
+    for i, r in enumerate(rows):
+        c = st.columns(widths, vertical_alignment="top")
+        c[0].write(r["label"])
+        c[1].write(r["action"])
+        c[2].write(r["result"] + (f" · {r['score']:.1f}" if isinstance(r["score"], (int, float)) else ""))
+        c[3].html(f"<span class='wb-row-why'>{escape(r['why'])}</span>")
+        if r["page_type"] in ("study_model", "variant"):
+            with c[4].popover("⋯", help="Overrides"):
+                st.caption("Overrides: the agents decide by default.")
+                if r["switch"] in ("off", "waits"):
+                    if st.button("Add back", key=f"wb-add-{i}"):
+                        _set_page_switch(slug, r, True)
+                elif st.button("Remove", key=f"wb-rm-{i}"):
+                    _set_page_switch(slug, r, False)
+
+
+def _set_page_switch(slug: str, r: dict, build: bool) -> None:
+    from pipeline import page_selection
+    try:
+        page_selection.set_switch(slug, r["page_type"], r["scope"], build, "", ROOT, DECISIONS)
+    except (OSError, ValueError) as err:
+        st.error(f"Not saved: {err}")
+        return
+    st.rerun()
 
 
 RATIONALE_LABEL = {"keywords": "Keywords", "sections": "Sections", "facts": "Facts",
@@ -838,16 +909,25 @@ def preview_panel(prog: dict) -> None:
         layers = load_layers(slug, ROOT)
     except (OSError, ValueError):            # a broken layers file: overview only
         layers = None
+    from pipeline import page_selection
+    if isinstance(layers, list):
+        try:
+            page_selection.seed(slug, layers, ROOT)  # first view: today's pages start "on"
+        except OSError as err:                       # a read-only folder never breaks the panel
+            st.warning(f"Page switches could not be set up: {err.strerror or err}")
     pages = page_picker.our_pages(slug, ROOT, layers, own_sources, load_page_types(ROOT))
     names = review.layer_labels(layers)
     tab_ours, tab_before = st.tabs(["Our page", "Before: today's iu.de page"])
     with tab_ours:
         keys = [p["key"] for p in pages]
         by_key = {p["key"]: p for p in pages}
-        pick = st.selectbox("Which page", keys, key=f"ours_{slug}", format_func=lambda k: (
-            by_key[k]["label"] + ("" if by_key[k]["built"] else " (not built yet)")))
+        pick = st.selectbox("Which page", keys, key=f"ours_{slug}",
+                            format_func=lambda k: page_picker.option_label(by_key[k]))
         page = by_key[pick]
-        st.caption(page_picker.status_line(page))
+        if page["switch"] == "waits":       # said once, in the error colour
+            st.html(f"<p class='wb-st-waits'>{escape(page_picker.status_line(page))}</p>")
+        else:
+            st.caption(page_picker.status_line(page))
         if page["built"]:
             show_annotated(page["path"].read_text(encoding="utf-8"), "", slug,
                            f"page:{slug}:{pick}", None)
@@ -1105,7 +1185,7 @@ def system_screen() -> None:
         st.info("None yet.")
 
 
-SCREENS = {"pages": ("Pages", pages_screen), "workspace": ("Page workspace", workspace_screen),
+SCREENS = {"pages": ("Overview", overview_screen), "workspace": ("Page workspace", workspace_screen),
            "how": ("How it works", how_it_works_screen),
            "rules": ("Rules & knowledge", rules_screen), "system": ("System", system_screen)}
 

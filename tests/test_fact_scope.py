@@ -90,3 +90,33 @@ def test_scope_label_prefers_the_layer_label_and_falls_back():
     assert scope_label({"scope": "fernstudium"}, SEG, labels) == "Fernstudium"           # fallback
     assert value_with_scope({"value": "7 Semester", "scope": "duales-studium/dms"}, SEG,
                             labels) == "7 Semester (Duales myStudium)"
+
+
+def test_plant_programme_name_in_the_middle_is_dropped_too():
+    """PLANT: 'Fernstudium Bachelor X - Kinder- und Jugendpsychologie' stayed long."""
+    layers = [{"layer": "programme", "scope": "", "label": "Bachelor X"},
+              {"layer": "variant", "scope": "fernstudium/kjp",
+               "label": "Fernstudium Bachelor X - Kinder- und Jugendpsychologie"}]
+    assert layer_labels(layers)["fernstudium/kjp"] == "Fernstudium - Kinder- und Jugendpsychologie"
+
+
+def test_duplicate_label_code_is_tidied():
+    layers = [{"layer": "programme", "scope": "", "label": "Bachelor X"},
+              {"layer": "study_model", "scope": "fernstudium", "label": "Fernstudium Bachelor X"},
+              {"layer": "variant", "scope": "fernstudium/180-ects-de", "label": "Fernstudium Bachelor X"}]
+    assert layer_labels(layers)["fernstudium/180-ects-de"] == "Fernstudium · 180 ECTS de"
+
+
+def test_plant_programme_name_inside_a_word_is_kept():
+    """PLANT: 'Recht' cut 'Wirtschaftsrecht' to 'Wirtschafts'."""
+    layers = [{"layer": "programme", "scope": "", "label": "Recht"},
+              {"layer": "variant", "scope": "fernstudium/w", "label": "Fernstudium Wirtschaftsrecht"}]
+    assert layer_labels(layers)["fernstudium/w"] == "Fernstudium Wirtschaftsrecht"
+
+
+def test_two_top_level_pages_reading_alike_keep_their_codes():
+    layers = [{"layer": "programme", "scope": "", "label": "Bachelor X"},
+              {"layer": "study_model", "scope": "a", "label": "Studium Bachelor X"},
+              {"layer": "study_model", "scope": "b", "label": "Studium - Bachelor X"}]
+    labels = layer_labels(layers)
+    assert labels["a"] != labels["b"]

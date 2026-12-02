@@ -19,9 +19,11 @@ Read by the Page builder's requests_for: build overview + pages whose state is "
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import tempfile
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -64,17 +66,36 @@ def state(sel: dict, page_type: str, scope: str) -> str:
     return "on" if entry["build"] else "off"
 
 
-def _write(slug: str, root, sel: dict) -> None:
-    p = _path(slug, root)
+def _tmp_file(p: Path, sel: dict) -> str:
+    """The new content in a temp file next to the target; removed again if writing fails."""
     p.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=p.parent, suffix=".tmp")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(sel, f, ensure_ascii=False, indent=2, sort_keys=True)
-    os.replace(tmp, p)                                 # never a half-written file
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(sel, f, ensure_ascii=False, indent=2, sort_keys=True)
+    except BaseException:
+        os.unlink(tmp)
+        raise
+    return tmp
+
+
+@contextmanager
+def _locked(p: Path):
+    """One writer at a time for read-change-write (Workbench tabs, the Page builder)."""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def seed(slug: str, layers, root=ROOT) -> None:
-    if _path(slug, root).exists():
+    """Create the file only if it is missing, atomically (a file written meanwhile wins), and
+    only when at least one switchable page exists, so an early empty seed can't freeze it."""
+    p = _path(slug, root)
+    if p.exists():
         return
     pages = {}
     for x in layers if isinstance(layers, list) else []:
@@ -85,22 +106,51 @@ def seed(slug: str, layers, root=ROOT) -> None:
         pages[key(x["layer"], x["scope"])] = {
             "build": True, "who": "pipeline", "at": _now(),
             "reason": "existed when the page switches came in (on by default)"}
-    _write(slug, root, {"pages": pages})
+    if not pages:
+        return
+    tmp = _tmp_file(p, {"pages": pages})
+    try:
+        os.link(tmp, p)                                # fails if the file appeared meanwhile
+    except FileExistsError:
+        pass
+    finally:
+        os.unlink(tmp)
 
 
 def set_switch(slug: str, page_type: str, scope: str, build: bool, reason: str | None,
                root, decisions_dir) -> dict:
+    """Write the switch, then log it (who=user). Refuses to overwrite an unreadable file, so a
+    broken file never silently erases earlier choices; a failed write logs nothing."""
     if page_type not in SWITCHABLE:
         raise ValueError(f"{page_type} has no switch: only {', '.join(SWITCHABLE)} pages do")
     from pipeline.decisions import append_decision
     text = (reason or "").strip() or (
         f"switched {'on' if build else 'off'} by the user in the page picker")
     k = key(page_type, scope)
-    rec = append_decision(Path(decisions_dir), slug, step="define", subject=f"page:{k}",
-                          action="build" if build else "skip", reason=text, who="user",
-                          evidence={"page_type": page_type, "scope": k.split(":", 1)[1]})
-    sel = load(slug, root)
-    sel["pages"][k] = {"build": bool(build), "who": "user", "at": rec["at"], "reason": text,
-                       "decision_id": rec["id"]}
-    _write(slug, root, sel)
+    p = _path(slug, root)
+    with _locked(p):
+        old = p.read_bytes() if p.exists() else None
+        if old is not None:
+            try:
+                data = json.loads(old.decode("utf-8"))
+                ok = isinstance(data, dict) and isinstance(data.get("pages"), dict)
+            except (ValueError, UnicodeDecodeError):
+                ok = False
+            if not ok:
+                raise ValueError(f"{p.name} is unreadable: fix or delete it before switching "
+                                 "(nothing was changed)")
+        sel = load(slug, root)
+        sel["pages"][k] = {"build": bool(build), "who": "user", "at": _now(), "reason": text}
+        tmp = _tmp_file(p, sel)
+        os.replace(tmp, p)
+        try:
+            append_decision(Path(decisions_dir), slug, step="define", subject=f"page:{k}",
+                            action="build" if build else "skip", reason=text, who="user",
+                            evidence={"page_type": page_type, "scope": k.split(":", 1)[1]})
+        except BaseException:                          # keep file and log in step
+            if old is None:
+                p.unlink(missing_ok=True)
+            else:
+                p.write_bytes(old)
+            raise
     return sel

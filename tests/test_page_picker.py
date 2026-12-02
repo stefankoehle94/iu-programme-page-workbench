@@ -181,3 +181,113 @@ def test_odd_report_rounds_give_no_score(tmp_path, rounds):
     rep["rounds"] = rounds
     p.write_text(json.dumps(rep))
     assert our_pages("x", tmp_path, None, SOURCES, PT)[0]["score"] is None
+
+
+# ---- page switches (pipeline/page_selection.py) ----
+
+def test_each_page_carries_its_switch_state(root):
+    from pipeline.page_selection import seed, set_switch
+    seed("x", LAYERS, root)
+    set_switch("x", "variant", "duales-studium/dms", False, "", root, root / "dec")
+    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
+    assert pages[""]["switch"] is None                               # overview: no switch
+    assert pages["duales-studium"]["switch"] == "on"
+    assert pages["duales-studium/dms"]["switch"] == "off"
+
+
+def test_plant_page_found_after_the_seed_shows_waits(root):
+    from pipeline.page_selection import seed
+    seed("x", LAYERS[:2], root)                                       # dms found later
+    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
+    assert pages["duales-studium/dms"]["switch"] == "waits"
+
+
+@pytest.mark.parametrize("page,shown", [
+    ({"built": False, "switch": "off"}, "Removed by you: not built"),
+    ({"built": False, "switch": "waits"},
+     "Waits for your decision: found on iu.de later; not built until you add it")])
+def test_status_line_for_switched_pages(page, shown):
+    assert status_line(page) == shown
+
+
+from app.page_picker import option_label  # noqa: E402
+
+
+@pytest.mark.parametrize("page,shown", [
+    ({"label": "Overview", "switch": None, "built": True}, "Overview"),
+    ({"label": "Overview", "switch": None, "built": False}, "Overview (not built yet)"),
+    ({"label": "Duales Studium", "switch": "on", "built": True}, "Duales Studium"),
+    ({"label": "Duales Studium", "switch": "on", "built": False},
+     "Duales Studium (not built yet)"),
+    ({"label": "Duales myStudium", "switch": "off", "built": False}, "Duales myStudium · removed"),
+    ({"label": "Fernstudium", "switch": "waits", "built": False},
+     "Fernstudium · waits for your decision")])
+def test_option_label_shows_the_switch_state(page, shown):
+    assert option_label(page) == shown
+
+
+# ---- tree.json from the Page builder (main 15057f5) ----
+
+def _tree(root, pages):
+    d = root / "data" / "pages" / "x"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "tree.json").write_text(json.dumps({"programme": "x", "pages": pages}))
+
+
+TREE = [
+    {"request_id": "x__overview", "page_type": "overview", "scope": "", "label": "Bachelor X",
+     "path": "data/pages/x/default.html", "built": True, "status": "auto_released", "score": 91.0},
+    {"request_id": "x__variant__duales-studium--dms", "page_type": "variant",
+     "scope": "duales-studium/dms", "label": "Duales myStudium Bachelor X",
+     "path": "data/pages/x/variant/duales-studium--dms/default.html", "built": True,
+     "status": "exception", "score": 66.0},
+    {"request_id": "x__study_model__fernstudium", "page_type": "study_model",
+     "scope": "fernstudium", "label": "Fernstudium Bachelor X",
+     "path": "data/pages/x/study_model/fernstudium/default.html", "built": False,
+     "status": None, "score": None}]
+
+
+def test_tree_index_is_used_for_order_status_score_and_path(root):
+    _tree(root, TREE)
+    pages = our_pages("x", root, LAYERS, SOURCES, PT)
+    assert [p["label"] for p in pages] == ["Overview", "Duales myStudium", "Fernstudium"]
+    dms = pages[1]
+    assert dms["score"] == 66.0 and dms["status"] == "exception"
+    assert dms["path"] == root / "data/pages/x/variant/duales-studium--dms/default.html"
+    assert pages[2]["built"] is False and pages[0]["before"] == "src_hub"
+
+
+def test_plant_tree_says_built_but_the_file_is_gone(root):
+    """PLANT: an index that claims a page exists must not open a missing file."""
+    _tree(root, TREE)
+    assert our_pages("x", root, LAYERS, SOURCES, PT)[1]["built"] is False
+
+
+def test_tree_labels_are_shortened_without_a_layers_file(root):
+    _tree(root, TREE)
+    assert [p["label"] for p in our_pages("x", root, None, SOURCES, PT)][1] == "Duales myStudium"
+
+
+@pytest.mark.parametrize("bad", ["{", "[]", '{"pages": 3}', '{"pages": [5, {"scope": 1}]}'])
+def test_broken_tree_index_falls_back_to_our_own_list(root, bad):
+    d = root / "data" / "pages" / "x"
+    (d / "tree.json").write_text(bad)
+    assert our_pages("x", root, LAYERS, SOURCES, PT)[0]["label"] == "Overview"
+
+
+def test_tree_path_outside_the_pages_folder_is_ignored(root):
+    _tree(root, [{**TREE[0], "path": "../../etc/passwd"}])
+    assert our_pages("x", root, LAYERS, SOURCES, PT)[0]["built"] is False
+
+
+@pytest.mark.parametrize("path", ["data/pages/x/\x00bad", "a" * 5000])
+def test_odd_tree_path_never_crashes(root, path):
+    _tree(root, [{**TREE[0], "path": path}])
+    assert our_pages("x", root, LAYERS, SOURCES, PT)[0]["built"] is False
+
+
+def test_nan_score_in_the_index_is_ignored(root):
+    d = root / "data" / "pages" / "x"
+    (d / "tree.json").write_text('{"pages": [{"page_type": "overview", "scope": "", '
+                                 '"path": "data/pages/x/default.html", "score": NaN}]}')
+    assert our_pages("x", root, LAYERS, SOURCES, PT)[0]["score"] == 87.9   # from the report

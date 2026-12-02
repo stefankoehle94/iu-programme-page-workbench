@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- Mockup only (2026-12-02, v3), for the user's OK before building. Three screens:
+       1) Overview across ALL programmes (replaces the Pages list) with the request chat as the main entry
+       2) Programme monitor with a programme dropdown and "Improve" (opens the chat with that context)
+       3) One page, with the chat open in the side panel ("Improve" on this page)
+     Agents build, improve and maintain pages; the user answers exceptions, publishes (local) and
+     makes requests in the chat. All numbers are real data of 2026-12-02 ~18:00 (tree.json,
+     reports, decision logs, volume_spend.jsonl, LLM cache); items marked "example" are made up. -->
+<html lang="en"><head><meta charset="utf-8"><title>Workbench monitor v3</title>
+<style>
+  :root{--ink:#1d1d1f;--accent:#00f9ff;--accent-l:#d2fafb;--g50:#f3f3f5;--g100:#e7e7ea;
+        --g300:#cacacf;--g500:#a5a5ab;--g700:#75757b;--ok:#1c9b1a;--ok-l:#edf8ed;
+        --err:#ff4757;--err-l:#fff0f2;--warn-l:#fff8e1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff}
+  .label{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--g700);margin:0 0 8px}
+  .screen{display:flex;min-height:900px;border-bottom:8px solid var(--g100)}
+  .side{width:210px;background:var(--g50);padding:24px 16px;flex:none}
+  .brand{font-weight:700;font-size:18px;margin-bottom:24px}
+  .brand span{background:var(--accent);padding:0 6px;border-radius:4px}
+  .nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+  .nav a.on{background:#fff;font-weight:700;box-shadow:inset 4px 0 0 var(--accent)}
+  main{flex:1;padding:28px 36px;min-width:0}
+  .crumb{font-size:14px;color:var(--g700);margin-bottom:10px} .crumb a{color:var(--ink);font-weight:700}
+  h1{font-size:30px;margin:0 0 4px} h2{font-size:19px;margin:24px 0 8px}
+  .muted{color:var(--g700);font-size:14px}
+  .agentbar{display:flex;gap:16px;align-items:center;background:var(--g50);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14px;flex-wrap:wrap}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .kpi{background:var(--g50);border-radius:12px;padding:10px 14px;font-size:13px;min-width:110px}
+  .kpi b{display:block;font-size:22px}
+  .ask{border:2px solid var(--ink);border-radius:16px;padding:16px 18px;background:var(--accent-l);margin:12px 0}
+  .ask h3{margin:0 0 6px;font-size:18px}
+  .askrow{display:flex;gap:8px;margin-top:10px}
+  .askrow div{flex:1;height:46px;border:1px solid var(--g300);border-radius:12px;background:#fff;padding:0 14px;display:flex;align-items:center;color:var(--g500)}
+  .pill{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;font-size:12px;font-weight:700;background:#fff;margin:6px 6px 0 0}
+  .act{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:2px solid var(--ink);
+       border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase;margin:2px;background:#fff;white-space:nowrap}
+  .act.primary{background:var(--accent)}
+  .card{border-radius:14px;padding:12px 16px;margin:8px 0;font-size:14px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+  .card.exc{background:var(--err-l)} .card.pub{background:var(--accent-l)}
+  .card .prog{font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--g700);display:block;margin-bottom:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--g100);text-align:left;vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g700)}
+  td.name{font-weight:700;white-space:nowrap} td.name a{color:var(--ink)}
+  .bad{color:var(--err);font-weight:700} .ok{color:var(--ok);font-weight:700}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+  .pattern{border:2px dashed var(--g500);border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:10px}
+  .feed{font-size:13px;line-height:1.7;margin:0;padding:0;list-style:none}
+  .feed li span{color:var(--g700);font-family:ui-monospace,monospace;margin-right:8px}
+  .budget{background:var(--g50);border-radius:14px;padding:12px 16px;font-size:14px}
+  .bar{height:8px;background:var(--g100);border-radius:4px;margin:6px 0 10px}
+  .bar i{display:block;height:8px;border-radius:4px;background:var(--ink)}
+  .ddown{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-size:16px;font-weight:700;margin-left:10px;vertical-align:middle;background:#fff}
+  .menu{position:absolute;margin-top:6px;background:#fff;border:1px solid var(--g300);border-radius:10px;padding:6px 0;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);width:280px;z-index:2}
+  .menu div{padding:6px 14px} .menu div.on{font-weight:700;background:var(--g50)}
+  .menu small{color:var(--g700)}
+  .why small{color:var(--g700)}
+  .more{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--g300);align-items:center;justify-content:center;color:var(--g700);font-weight:700}
+  .ex{font-size:10px;font-weight:700;color:var(--g700);border:1px dashed var(--g500);border-radius:4px;padding:0 4px;margin-left:6px}
+  .chip{display:inline-block;border-radius:10px;padding:6px 10px;background:var(--ok-l);font-size:12px;margin:2px}
+  .chip.fail{background:var(--err-l);border:2px solid var(--err)}
+  .preview{border:2px solid var(--g100);border-radius:16px;height:200px;display:flex;align-items:center;justify-content:center;color:var(--g500);margin-top:10px}
+  .drawer{width:360px;flex:none;border-left:2px solid var(--g100);background:var(--g50);padding:22px 18px}
+  .msg{padding:10px 14px;border-radius:14px;margin:8px 0;font-size:14px;line-height:1.45}
+  .bot{background:#fff;border:1px solid var(--g100)} .me{background:var(--accent-l);margin-left:30px}
+  .tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--ok-l);color:var(--ok)}
+  .tag.w{background:var(--accent-l);color:var(--ink)}
+  .note{background:#fffe00;font-size:12px;padding:4px 8px;border-radius:4px;display:inline-block;margin:10px 0}
+</style></head><body>
+
+<!-- ============ SCREEN 1: Overview across all programmes ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav"><a href="#" class="on">Overview</a><a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
+  </nav>
+  <main>
+    <p class="label">Overview · all programmes · 1 of 3</p>
+    <h1>All programmes</h1>
+    <div class="agentbar"><span><span class="dot"></span><b>Agents idle</b></span>
+      <span>Last activity today 17:46 · 5 programmes · 18 pages</span><span class="muted">Daily source check: off</span></div>
+    <div class="kpis">
+      <div class="kpi"><b>18</b>pages built</div><div class="kpi"><b>11</b>released</div>
+      <div class="kpi"><b>7</b>held back</div><div class="kpi"><b>4</b>exceptions open</div>
+      <div class="kpi"><b>$0.09</b>of $0.50 keyword budget</div>
+    </div>
+
+    <div class="ask">
+      <h3>Add or improve a page</h3>
+      <div class="muted">Tell the agent what you need: a new programme, a change to a page, a missing fact. It asks back when something is unclear and never invents facts.</div>
+      <div class="askrow"><div>e.g. “Add the price for Psychologie 180 ECTS” or “New programme: Pflegemanagement”</div><span class="act primary">Send</span></div>
+      <span class="pill">New programme</span><span class="pill">Improve: Psychologie</span><span class="pill">Improve: Soziale Arbeit</span><span class="pill">…</span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <h2>Waits for you <span class="muted" style="font-size:14px;font-weight:400">· across all programmes</span></h2>
+        <div class="card exc"><div><span class="prog">Betriebswirtschaftslehre</span><b>Not released.</b> No pass after 3 rounds (keyword placement).</div><div><span class="act">Open</span></div></div>
+        <div class="card exc"><div><span class="prog">Betriebswirtschaftslehre · Wirtschaftspsychologie</span><b>Top fact missing in 2 programmes: Staatliche Anerkennung.</b> Same cause: the official register blocks downloads.</div><div><span class="act">Add proof once</span></div></div>
+        <div class="card exc"><div><span class="prog">Wirtschaftspsychologie</span><b>Not released.</b> The page shows no price, so the price check couldn't run.</div><div><span class="act">Open</span></div></div>
+        <div class="card exc"><div><span class="prog">Psychologie · Fernstudium</span><b>Held back.</b> Keywords 66.7 % &lt; 75 % after 3 rounds.</div><div><span class="act">Open</span></div></div>
+        <div class="card pub"><div><b>10 pages ready to publish (local)</b> in 3 programmes (one released page was removed by you).</div><div><span class="act primary">Review &amp; publish</span></div></div>
+
+        <h2>Programmes</h2>
+        <table>
+          <tr><th>Programme</th><th>Pages</th><th>Released</th><th>Held back</th><th>Waits for you</th><th>Last agent run</th></tr>
+          <tr><td class="name"><a href="#">Psychologie</a> <span class="muted">B.Sc.</span></td><td>10</td><td class="ok">9</td><td>1</td><td>1</td><td>17:17</td></tr>
+          <tr><td class="name"><a href="#">Soziale Arbeit</a> <span class="muted">B.A.</span></td><td>5</td><td class="ok">1</td><td class="bad">4</td><td>—</td><td>17:31</td></tr>
+          <tr><td class="name"><a href="#">Betriebswirtschaftslehre</a> <span class="muted">B.A.</span></td><td>1</td><td>0</td><td class="bad">1</td><td class="bad">2</td><td>16:18</td></tr>
+          <tr><td class="name"><a href="#">Wirtschaftspsychologie</a> <span class="muted">B.Sc.</span></td><td>1</td><td>0</td><td class="bad">1</td><td class="bad">2</td><td>16:19</td></tr>
+          <tr><td class="name"><a href="#">Gesundheitsmanagement</a> <span class="muted">B.A.</span></td><td>1</td><td class="ok">1</td><td>0</td><td>—</td><td>16:24</td></tr>
+        </table>
+        <span class="note">The last three have only their overview page so far: their page tree hasn't been run yet.</span>
+      </div>
+      <div>
+        <h2>Patterns across programmes</h2>
+        <div class="pattern"><b>Keyword minimum missed on 9 of 18 pages</b> in all 5 programmes.<br><span class="muted">Proposal: lower-volume pages get fewer required keywords; or the writer gets the keyword list per section.</span>
+          <div><span class="act">Look at it</span></div></div>
+        <div class="pattern"><b>Price sentence without “regulär” on 8 pages</b> (Psychologie, Gesundheitsmanagement), fixed by the reviser each time.<br><span class="muted">Proposal: a writer rule + a test from a real sentence.</span>
+          <div><span class="act">Approve rule</span><span class="act">Dismiss</span></div></div>
+        <h2>Budget</h2>
+        <div class="budget">Keyword volumes (paid): <b>$0.0906</b> of $0.50<div class="bar"><i style="width:18%"></i></div>
+          Model calls: run on the Claude Code login, <b>no API bill</b>; 183 answers cached (repeat runs are free).</div>
+        <h2>Recent agent activity</h2>
+        <ul class="feed">
+          <li><span>17:46</span>You removed a Psychologie variant</li>
+          <li><span>17:31</span>Soziale Arbeit: 5 pages built, 1 released</li>
+          <li><span>17:17</span>Psychologie: 10 pages built, 9 released</li>
+          <li><span>16:24</span>Gesundheitsmanagement released</li>
+          <li><span>16:19</span>Wirtschaftspsychologie held back (price check not run)</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============ SCREEN 2: Programme monitor with dropdown ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav"><a href="#" class="on">Overview</a><a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
+  </nav>
+  <main>
+    <div class="crumb"><a href="#">Overview</a> › Psychologie</div>
+    <p class="label">Programme monitor · 2 of 3</p>
+    <h1 style="position:relative">Programme <span class="ddown">Psychologie (B.Sc.) ▾</span>
+      <span class="act" style="vertical-align:middle;margin-left:12px">Improve (chat)</span>
+      <div class="menu" style="left:150px;top:44px">
+        <div class="on">Psychologie <small>· 1 waits</small></div><div>Soziale Arbeit <small>· 4 held back</small></div>
+        <div>Betriebswirtschaftslehre <small>· 2 wait</small></div><div>Wirtschaftspsychologie <small>· 2 wait</small></div>
+        <div>Gesundheitsmanagement <small>· all released</small></div></div></h1>
+    <div class="agentbar" style="margin-top:70px"><span><span class="dot"></span><b>Agents idle</b></span>
+      <span>Last run 16:56–17:17: 10 pages, 30 writer/reviser rounds, 9 released (1 since removed by you), 1 held back</span></div>
+
+    <h2>Waits for you</h2>
+    <div class="card exc"><div><b>Fernstudium page not released.</b> Keywords below minimum (66.7 % &lt; 75 %) after 3 rounds.</div>
+      <div><span class="act">Accept as is</span><span class="act">Improve (chat)</span></div></div>
+    <div class="card pub"><div><b>8 pages ready to publish (local).</b> Scores 81.0–88.1.</div><div><span class="act primary">Publish all 8</span></div></div>
+
+    <h2>What the agents did</h2>
+    <table>
+      <tr><th>Page</th><th>Last action</th><th>Result</th><th>Why (from the log)</th><th></th></tr>
+      <tr><td class="name">Overview</td><td>Built 16:56 · 3 rounds</td><td class="ok">Released 83.1</td><td class="why">Round 2: job-field claim not framed as typical → reviser reframed it.</td><td><span class="more">⋯</span></td></tr>
+      <tr><td class="name" style="padding-left:26px">Fernstudium</td><td>Built 16:59 · 3 rounds</td><td class="bad">Held back 84.9</td><td class="why">Keyword minimum failed in rounds 1 and 3; price label fixed in round 2.</td><td><span class="more">⋯</span></td></tr>
+      <tr><td class="name" style="padding-left:44px">Kinder- und Jugendlichenpsychologie</td><td>Built 17:03 · 3 rounds</td><td class="ok">Released 88.1</td><td class="why">Round 1: quote didn't cover the sentence → narrowed.</td><td><span class="more">⋯</span></td></tr>
+      <tr><td class="name muted" colspan="5" style="padding-left:44px">… 7 more pages, same row shape (overrides behind “⋯”: Rebuild · Remove · Add back)</td></tr>
+    </table>
+  </main>
+</section>
+
+<!-- ============ SCREEN 3: One page, chat open ============ -->
+<section class="screen">
+  <nav class="side">
+    <div class="brand"><span>IU</span> Workbench</div>
+    <div class="nav"><a href="#" class="on">Overview</a><a href="#">How it works</a>
+      <a href="#">Rules &amp; knowledge</a><a href="#">System</a></div>
+  </nav>
+  <main>
+    <div class="crumb"><a href="#">Overview</a> › <a href="#">Psychologie</a> › Fernstudium</div>
+    <p class="label">Page · 3 of 3</p>
+    <h1>Fernstudium · Psychologie</h1>
+    <p class="muted">Held back · score 84.9 (target 80) · built today 16:59 by the agents · 3 rounds</p>
+    <div class="card exc"><div><b>Waits for you:</b> keywords below minimum (66.7 % &lt; 75 %) after 3 rounds.</div>
+      <div><span class="act">Accept as is</span><span class="act primary">Improve (chat)</span></div></div>
+    <p class="label" style="margin-top:14px">Checks on this page</p>
+    <span class="chip">Du, never Sie</span><span class="chip">One clear next step</span><span class="chip">Claims cited</span>
+    <span class="chip">Numbers in facts</span><span class="chip">Price label</span><span class="chip fail">Keywords used 66.7 %</span>
+    <div class="preview">Our page · Before (iu.de /psychologie/fernstudium/) · Side by side</div>
+    <p class="label" style="margin-top:14px">What the agents did on this page</p>
+    <p class="muted" style="margin:0">Round 1 writer: keyword minimum failed · Round 2 reviser: price label fixed · Round 3 reviser: keywords still 66.7 % → exception</p>
+  </main>
+  <aside class="drawer">
+    <p class="label">Request agent · this page</p>
+    <div class="msg bot">You're on <b>Psychologie · Fernstudium</b> (held back: keywords 66.7 %). What should change?</div>
+    <div class="msg me">Die Seite soll stärker auf „Psychologie Fernstudium berufsbegleitend“ eingehen.<span class="ex">example</span></div>
+    <div class="msg bot"><b>Here is what I understood</b><br>
+      • Use the keyword “psychologie fernstudium berufsbegleitend” more <span class="tag w">instruction to the writer</span><br>
+      • No new fact: “berufsbegleitend” must be backed by an accepted fact, else it isn't used <span class="tag">checked by the gates</span>
+      <div style="margin-top:8px"><span class="act primary">Save and rebuild this page</span></div></div>
+    <div class="askrow"><div>Ask or change something…</div></div>
+    <p class="muted" style="font-size:12px;margin-top:12px">Same agent as “Add or improve a page” on the overview; it opens with the context of where you clicked.</p>
+  </aside>
+</section>
+</body></html>

@@ -41,8 +41,9 @@ def layer_labels(layers) -> dict:
         if not scope:
             continue
         text = x["label"].strip()
-        if prog and text.endswith(" " + prog):
-            text = text[: -len(prog) - 1].strip()
+        if prog and text != prog:                     # the programme's name, as whole words
+            text = " ".join(re.sub(rf"(?<!\w){re.escape(prog)}(?!\w)", " ", text).split())
+            text = re.sub(r"\s+([-–])\s*", r" \1 ", text).strip(" -–")
         short[scope] = text or scope
     seen: dict[str, list[str]] = {}
     for scope, text in short.items():
@@ -50,8 +51,10 @@ def layer_labels(layers) -> dict:
     for text, scopes in seen.items():
         if len(scopes) > 1:
             for scope in scopes:
-                if "/" in scope:                      # the deeper one carries its code
-                    short[scope] = f"{text} · {scope.rsplit('/', 1)[1]}"
+                if "/" in scope or not any("/" in x for x in scopes):   # deeper one, or all
+                    code = scope.rsplit("/", 1)[-1]
+                    code = " ".join(w.upper() if w in UPPER else w for w in code.split("-"))
+                    short[scope] = f"{text} · {code}"
     return short
 
 
