@@ -20,7 +20,7 @@
   - the live page lived only in memory during the rebuild, and the build deletes it first → on-disk backup plus restore in `finally`; `report.json` is kept with it;
   - a change was forgotten if the rebuild failed or the programme was off → `pending` per programme until a rebuild succeeds;
   - a fetch crash stamped every source as checked → now stamps only if the fetch ran through; a one-off check stamps only its own sources;
-  - the spend cap is per programme, not per run → named so in config and docs (open for the user to confirm);
+  - the spend cap is per programme, not per run → named so in config and docs; Stefan confirmed "per programme";
   - a failed paid attempt would repeat daily → 7-day wait; the volume exception is logged once while open;
   - `promote_version` now archives the old page and validates names.
 - **Real run:** `make refresh` with the default (off) fetched and rebuilt nothing and logged "skip: auto_refresh off" for all 5 programmes; the demo log lines were removed again.
@@ -31,7 +31,6 @@
 ## Open issues
 - `stale_data` exception kind (IU · 1–3). Until then a fallback logs `stale_data_pending`.
 - `valid_until` on time-limited facts (IU · 2).
-- Spend cap per programme vs. per run: the user to confirm.
 - Scheduler install needs the user's OK (Control asks).
 - With auto_refresh off, each scheduled run still logs one "skip" per programme per day.
 

@@ -21,6 +21,7 @@ volumes_max_age_days: 30
 volume_refresh:
   approved: false
   approve_usd: null      # the user's cap PER PROGRAMME for one refresh run, e.g. 0.10
+                         # (Stefan 2026-12-02: per programme, not one cap per run)
                          # (5 programmes due = up to 5 x this amount in one run)
 volume_retry_days: 7     # after a paid attempt, wait this long before trying again
 
