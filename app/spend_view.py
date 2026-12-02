@@ -113,7 +113,7 @@ def already_handled(req: dict, log: list[dict]) -> bool:
 
 
 def approve_request(req: dict, decisions_dir, slug: str, approve,
-                    log: list[dict] | None = None) -> None:
+                    log: list[dict] | None = None, reason: str | None = None) -> None:
     """Call the pipeline's approve() with exactly this request's amount and keywords. The
     decision log is read again first: a request already approved or closed is refused."""
     if log is None:
@@ -127,7 +127,8 @@ def approve_request(req: dict, decisions_dir, slug: str, approve,
     ev = req.get("evidence") or {}
     try:
         approve(decisions_dir, slug, amount_usd=ev.get("estimate_usd"),
-                keywords=ev.get("keywords"), request_id=req["id"])
+                keywords=ev.get("keywords"), request_id=req["id"],
+                reason=(reason or "").strip() or None)
     except ValueError as e:          # approve() refuses an answered or replaced request
         if _answered(e):
             raise RuntimeError(ANSWERED) from e

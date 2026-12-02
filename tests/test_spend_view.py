@@ -39,7 +39,7 @@ def test_approve_calls_the_pipeline_with_the_request():
     calls = []
     approve_request(REQ, "dec", "x", lambda d, s, **kw: calls.append((d, s, kw)), log=[REQ])
     assert calls == [("dec", "x", {"amount_usd": 0.06, "keywords": ["a", "b", "c"],
-                                    "request_id": "d_req1"})]
+                                    "request_id": "d_req1", "reason": None})]
 
 
 def test_plant_approve_without_the_pipeline_function_refuses():
@@ -283,3 +283,18 @@ def test_plant_unrelated_error_mentioning_already_is_not_answered(tmp_path):
         raise ValueError("no spend request d_req1 for slug 'already-done'")
     with pytest.raises(RuntimeError, match="not saved"):
         decline_request(REQ, tmp_path, "x", decline, log=[])
+
+
+# ---- approve(reason=None) on main a683b73 ----
+
+def test_approve_passes_the_typed_reason(tmp_path):
+    seen = {}
+    approve_request(REQ, tmp_path, "x", lambda *a, **k: seen.update(k), log=[],
+                    reason="  worth it  ")
+    assert seen["reason"] == "worth it" and seen["request_id"] == REQ["id"]
+
+
+def test_approve_without_reason_sends_none(tmp_path):
+    seen = {}
+    approve_request(REQ, tmp_path, "x", lambda *a, **k: seen.update(k), log=[])
+    assert seen["reason"] is None

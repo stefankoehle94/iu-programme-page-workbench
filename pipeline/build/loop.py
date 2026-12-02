@@ -223,22 +223,25 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
         sections.append(entry)
     degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
     short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
+    model = (build_cfg.get("page_meta") or {}).get("model") or ""   # layer pages
     deg = (short[0] if short else degree[0]["value"]) if degree else None
     # optional short_name (config/programmes.yaml, the user 2026-12-02: "Short name in
     # heading"), e.g. when the primary keyword uses an abbreviation of the programme name
     short_name = str(programme.get("short_name") or "").strip()
     if short_name:
-        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg)
+        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg, model=model)
               if degree else build_cfg["h1_short_no_degree"].format(short=short_name,
-                                                                   name=programme["name"]))
+                                                                   name=programme["name"],
+                                                                   model=model))
     else:
-        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg)
-              if degree else build_cfg["h1"].format(name=programme["name"]))
+        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg, model=model)
+              if degree else build_cfg["h1"].format(name=programme["name"], model=model))
     return {"programme": programme["slug"], "title": out["title"],
             "meta_description": out["meta_description"], "h1": h1,
             "h1_fact_ids": [degree[0]["id"]] if degree else [],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
-            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped}
+            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
+            **({"meta": dict(build_cfg["page_meta"])} if build_cfg.get("page_meta") else {})}
 
 
 def _copied_values(page: dict) -> list[tuple[str, str, dict]]:

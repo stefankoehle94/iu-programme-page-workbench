@@ -82,5 +82,23 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
     for i, s in enumerate(sections):                       # IU section themes: hero gray, alternate
         s["theme"] = "gray" if i % 2 == 0 else "white"
     css = (TEMPLATES / "page.css").read_text(encoding="utf-8")
-    return env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
+    html = env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
                                                         cta_section=CTA_SECTION)
+    return _tracking_ids(html, page.get("meta")) if page.get("meta") else html
+
+
+def _tracking_ids(html: str, meta: dict) -> str:
+    """Tracking IDs for a page built from a request (HANDOVER_UPDATE_01 §3.2), the same on every
+    page type and shape so they can be A/B tested: data-page-type / data-shape /
+    data-request-id on <main> (else <body>), data-block-id per section, data-cta-id on the
+    primary CTA. Text insertion, so the rest of the html stays byte-identical."""
+    import re
+    from html import escape
+    attrs = (f' data-page-type="{escape(meta.get("page_type") or "")}"'
+             f' data-shape="{escape(meta.get("shape") or "layered")}"'
+             f' data-request-id="{escape(meta.get("request_id") or "")}"')
+    tag = "main" if re.search(r"<main[\s>]", html) else "body"
+    html = re.sub(rf"<{tag}(?=[\s>])", f"<{tag}{attrs}", html, count=1)
+    html = re.sub(r'data-section="([^"]*)"', r'data-section="\1" data-block-id="\1"', html)
+    return html.replace('data-cta="primary"',
+                        f'data-cta="primary" data-cta-id="{escape(meta.get("next_step") or "")}"')

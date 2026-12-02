@@ -666,7 +666,8 @@ def spend_card(slug: str, req: dict, where: str, note: str | None = None) -> Non
                  disabled=done or c["expired"] or not c["valid"] or not c["within_cap"]):
         st.session_state[key] = True                    # one click = one approval
         try:
-            spend_view.approve_request(req, DECISIONS, slug, spend_view.spend_api())
+            spend_view.approve_request(req, DECISIONS, slug, spend_view.spend_api(),
+                                       reason=note)
         except RuntimeError as err:
             st.session_state[key] = False
             st.error(str(err))

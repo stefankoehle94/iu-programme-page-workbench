@@ -1,0 +1,80 @@
+# Page types and the page request (docs/HANDOVER_UPDATE_01.md §2, §4; the user 2026-12-02:
+# one page per layer, plus `shape: layered | dynamic` to experiment). Code: pipeline/build/request.py.
+# Same gates for every page type and shape; only blueprint, goal and next step change.
+
+# layered = one page per layer (overview, study_model, variant, sea_landing)
+# dynamic = one page per programme that adapts its content to the inputs
+shapes: [layered, dynamic]
+
+# Allowed values per input of a page request.
+inputs:
+  page_type: [overview, study_model, variant, sea_landing]
+  goal: [help_decide, capture_lead, start_application]
+  market: [DE, AT, CH, INT]
+  language: [de, en]
+  audience_intent: [default, working_professional, no_abitur, career_changer, first_degree]
+  journey_stage: [exploring, comparing, deciding]
+  entry_channel: [seo, sea, social, ai_assistant, email, direct]
+  length: [short, standard, detailed]
+  personalisation: ["off", variants, visitor_choice, decision_helper, qa]
+  images: [reuse, generate, none]
+
+# Every input not given in a request gets this. goal comes from the page type.
+request_defaults:
+  shape: layered
+  study_models: auto                 # auto = discovered from sources
+  market: DE
+  language: de
+  audience_intent: default
+  journey_stage: exploring
+  entry_channel: seo
+  deciding_questions: [admission, cost, time_model, recognition, career]
+  sections: {include: [], exclude: []}
+  length: standard
+  personalisation: "off"
+  images: reuse
+  seo_target_queries: auto           # auto = from the keyword map
+
+# The one next step a page offers (one primary CTA). href "#" until the thank-you page.
+# brochure = today's CTA (config/build.yaml cta.label).
+next_steps:
+  brochure: {label: "Studienbroschüre anfordern", href: "#"}
+  advisor:  {label: "Studienberatung vereinbaren", href: "#"}
+  apply:    {label: "Jetzt bewerben", href: "#"}
+
+page_types:
+  overview:            # today's page, unchanged
+    goal: help_decide
+    scope_level: programme
+    sections: [hero, content, admission, cost, time_model, recognition, career, faq, next_step]
+    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
+  study_model:         # e.g. /<programme>/fernstudium/: all facts of one study model
+    goal: start_application
+    scope_level: study_model
+    sections: [hero, cost, time_model, admission, recognition, content, next_step]
+    # keeps "<name> studieren" (the primary keyword) in the H1; {model} = the layer's model
+    h1: "{name} studieren – {model}"
+    h1_with_degree: "{name} ({degree}) studieren – {model}"
+    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
+  variant:             # e.g. /<programme>/fernstudium/180-ects-de/
+    goal: start_application
+    scope_level: variant
+    sections: [hero, cost, time_model, recognition, next_step]
+    h1: "{name} studieren – {model}"
+    h1_with_degree: "{name} ({degree}) studieren – {model}"
+    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
+  sea_landing:         # paid search: message match, short proof, key facts, form
+    goal: capture_lead
+    scope_level: programme
+    sections: [message_match, proof, form]
+    next_step: {exploring: brochure, comparing: brochure, deciding: brochure}
+    form:
+      mockup: true     # the user 2026-12-02: "Form mock-up" — visible, sends nothing
+      note: "Demo: Dieses Formular sendet nichts. Diese Seite ist eine Fallstudie."
+
+# Sections used by a page type that config/build.yaml `sections` doesn't define.
+extra_sections:
+  message_match: {heading: null, question: false, fields: [degree, study_models]}
+  proof:         {heading: "Das Wichtigste in Kürze", question: false,
+                  fields: [state_recognition, accreditation, duration, price, trial_month]}
+  form:          {heading: "Infomaterial anfordern", question: false, fields: []}

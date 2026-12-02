@@ -152,7 +152,7 @@ def master_facts() -> dict:
         f("f_m_recog", "state_recognition", "staatlich anerkannt",
           "Der Abschluss ist staatlich anerkannt."),
         f("f_m_adm", "admission_first_degree", "erster Hochschulabschluss",
-          "Du brauchst einen ersten Hochschulabschluss mit 180 ECTS-Punkten.", scope="programme"),
+          "Du brauchst einen ersten Hochschulabschluss mit 180 ECTS-Punkten."),
     ], "gaps": [], "rejected": []}
 
 

@@ -83,8 +83,16 @@ def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out) -
     report["rationale_check"] = to_report(check)
 
 
-def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
-    """Returns (exit code, one-line summary). 0 = auto_released, 1 = exception, 2 = bad input."""
+def _page_types(root: Path) -> dict:
+    from pipeline.build.request import load_page_types
+    return load_page_types(root if (root / "config/page_types.yaml").is_file() else ROOT)
+
+
+def build(slug: str, runner, *, root: Path = ROOT, request: dict | None = None) -> tuple[int, str]:
+    """Returns (exit code, one-line summary). 0 = auto_released, 1 = exception, 2 = bad input.
+    request None = today's overview page in data/pages/<slug>/; a page request (pipeline/build/
+    request.py) builds that page type from the facts of its scope, with the same gates."""
+    from pipeline.build.request import adapt, make_request, output_dir
     programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
     if slug not in programmes:
         return 2, f"Unknown programme: {slug}"
@@ -100,9 +108,17 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
     if not isinstance(keyword_map, dict):        # other files in data/keywords are lists
         keyword_map = None
     decisions = load_decisions(root / "data" / "decisions", slug)
-    result = build_page(programmes[slug], fact_doc, runner, settings=settings,
+    build_cfg = load_build_config(root / "config/build.yaml")
+    page_types = _page_types(root)
+    meta, build_doc = None, fact_doc
+    if request is not None:
+        build_cfg, build_doc, meta = adapt(request, build_cfg, fact_doc, page_types)
+        build_cfg["page_meta"] = meta
+    req = request if request is not None else make_request(slug, "overview",
+                                                           page_types=page_types)
+    result = build_page(programmes[slug], build_doc, runner, settings=settings,
                         decisions=decisions,
-                        build_cfg=load_build_config(root / "config/build.yaml"), models=models,
+                        build_cfg=build_cfg, models=models,
                         source_urls=source_urls(root / "data" / "sources"),
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
@@ -111,8 +127,9 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
               "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "inputs": {"facts": {"path": str(facts_path.relative_to(root)),
                                    "sha256": _sha(facts_path)},
-                         **{p: _sha(root / p) for p in INPUT_FILES}}}
-    out = root / "data" / "pages" / slug
+                         **{p: _sha(root / p) for p in INPUT_FILES}},
+              "request": req, **({"meta": meta} if meta else {})}
+    out = output_dir(request, root) if request is not None else root / "data" / "pages" / slug
     out.mkdir(parents=True, exist_ok=True)
     for name in ("default.html", "page.json"):
         (out / name).unlink(missing_ok=True)      # never leave an older page next to a new report
