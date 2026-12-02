@@ -265,10 +265,17 @@ def price_problems(field: dict, value: str, quote: str, source_id: str,
 
 _NUM_WORDS = {"ein": 1, "eins": 1, "einen": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5,
               "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12}
-_FOR_YEARS = re.compile(r"\bfür\s+(?:die\s+Dauer\s+von\s+)?(\d+|" + "|".join(_NUM_WORDS) +
-                        r")\s+Jahre?n?\b", re.IGNORECASE)
-_UNTIL_DATE = re.compile(r"\bbis\s+(?:zum\s+)?(\d{1,2})\.(\d{1,2})\.(\d{4})", re.IGNORECASE)
-_UNTIL_YEAR = re.compile(r"\bbis\s+(?:zum\s+|Ende\s+)?(\d{4})\b", re.IGNORECASE)
+_FOR_YEARS = re.compile(r"\b(?:für|auf)\s+(?:die\s+Dauer\s+von\s+|einen\s+Zeitraum\s+von\s+|"
+                        r"weitere\s+)?(\d+|" + "|".join(_NUM_WORDS) + r")\s+Jahre?n?\b",
+                        re.IGNORECASE)
+_MONTHS = {m: i for i, m in enumerate(("januar", "februar", "märz", "april", "mai", "juni",
+                                        "juli", "august", "september", "oktober", "november",
+                                        "dezember"), 1)}
+_BIS = r"\bbis\s+(?:zum\s+|einschließlich\s+|Ende\s+)?"
+_UNTIL_DATE = re.compile(_BIS + r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4}|\d{2})\b", re.IGNORECASE)
+_UNTIL_MONTH = re.compile(_BIS + r"(?:(\d{1,2})\.\s*)?(" + "|".join(_MONTHS) + r")\s+(\d{4})\b",
+                          re.IGNORECASE)
+_UNTIL_YEAR = re.compile(_BIS + r"((?:19|20)\d{2})\b(?!\s*(?:€|Euro|EUR|%))", re.IGNORECASE)
 _YEAR = re.compile(r"\b(19\d{2}|20\d{2})\b")
 
 
@@ -288,26 +295,42 @@ def time_limit_problems(value: str, quote: str, today: str | None = None) -> lis
         if not years:
             out.append(f"time: time-limited statement without a start year in the quote "
                        f"({m.group(0)!r}); it may have expired")
-        elif max(years) + n < t.year:
+        elif max(years) + n <= t.year:                   # fail closed in the last year
             out.append(f"time: {m.group(0)!r} from {max(years)} ended in {max(years) + n}")
     for d in _UNTIL_DATE.finditer(text):
-        end = date(int(d.group(3)), int(d.group(2)), int(d.group(1)))
+        year = int(d.group(3)) + (2000 if len(d.group(3)) == 2 else 0)
+        try:
+            end = date(year, int(d.group(2)), int(d.group(1)))
+        except ValueError:
+            out.append(f"time: {d.group(0)!r} is not a valid date")
+            continue
         if end < t:
             out.append(f"time: valid until {end.isoformat()}, which has passed")
+    for d in _UNTIL_MONTH.finditer(text):
+        y, mth = int(d.group(3)), _MONTHS[d.group(2).lower()]
+        if (y, mth) < (t.year, t.month):
+            out.append(f"time: valid until {d.group(2)} {y}, which has passed")
+    covered = {m.start() for m in _UNTIL_DATE.finditer(text)} | \
+        {m.start() for m in _UNTIL_MONTH.finditer(text)}
     for y in _UNTIL_YEAR.finditer(text):
-        if int(y.group(1)) < t.year:
+        if y.start() not in covered and int(y.group(1)) < t.year:
             out.append(f"time: valid until {y.group(1)}, which has passed")
     return out
 
 
-def institution_problems(field: dict, quote: str) -> list[str]:
-    """A fact about the institution (accreditation, recognition) must name it in the quote."""
+def institution_problems(field: dict, quote: str, value: str | None = None) -> list[str]:
+    """A fact about the institution (accreditation, recognition) must name it in the quote
+    and, when given, in the value (a quote naming several universities is not enough)."""
     if (field or {}).get("about") != "institution" or INSTITUTION is None:
         return []
-    if INSTITUTION.search(quote or ""):
-        return []
-    return [f"institution: the quote does not name the university ({', '.join(_INST)}); "
-            "the page may be about another institution"]
+    out = []
+    if not INSTITUTION.search(quote or ""):
+        out.append(f"institution: the quote does not name the university ({', '.join(_INST)}); "
+                   "the page may be about another institution")
+    if value is not None and not INSTITUTION.search(value or ""):
+        out.append("institution: the value does not name the university; the claim may be "
+                   "about another institution")
+    return out
 
 
 def value_problems(field: dict, value: str, quote: str, model, source_id: str,
@@ -316,10 +339,11 @@ def value_problems(field: dict, value: str, quote: str, model, source_id: str,
     re-check and after auto_decide trims a value): marketing, outside-world words in an IU
     field, study model evidence, promo price, price without a model."""
     out = marketing_problems(value, quote)
-    out += time_limit_problems(value, quote, today)
+    if field and field.get("authority") == "external":   # validity of outside-world claims
+        out += time_limit_problems(value, quote, today)
     if field:
         out += external_claim_problems(field, value)
-        out += institution_problems(field, quote)
+        out += institution_problems(field, quote, value)
     out += model_claim_problems(value, model, quote, page_model)
     if field and field.get("key") == "price":
         out += price_problems(field, value, quote, source_id, sources_dir)
@@ -528,7 +552,8 @@ def decide_status(fact: dict, conflict_ids: set, audit_every: int | None = None,
 
 
 def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
-                checked: dict | None = None, waiting: dict | None = None) -> str:
+                checked: dict | None = None, waiting: dict | None = None,
+                unfetched: dict | None = None) -> str:
     key = field["key"]
     mine = [r for r in rejected if (r.get("raw") or {}).get("field") == key]
     problems = [p for r in mine for p in r.get("problems", [])]
@@ -536,30 +561,42 @@ def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
         return "sources contradict each other and none outranks the other"
     if field.get("authority") == "external":
         iu_only = any("IU's own page cannot prove" in p for p in problems)
+        extra = []
+        ind_rejected = [p for r in mine for p in r.get("problems", [])
+                        if not str((r.get("raw") or {}).get("source_id", "")).startswith("src_iu-de")]
+        if ind_rejected:
+            extra.append("independent proposals rejected: " + ind_rejected[0])
+        if (unfetched or {}).get(key):
+            extra.append("listed but not fetched yet: " + ", ".join(unfetched[key]))
+        if iu_only:
+            extra.append("only IU's own pages say it")
+        tail = ("; " + "; ".join(extra)) if extra else ""
         if (waiting or {}).get(key):
             w = waiting[key][0]
             return (f"waiting for hand-saved source: open {w['url']} in a browser, save the page "
-                    f"as {w['file']} and run the facts step again")
+                    f"as {w['file']} and run the facts step again{tail}")
         if (checked or {}).get(key):
             return (f"independent source checked ({', '.join(checked[key])}), no matching "
-                    "statement" + ("; only IU's own pages say it" if iu_only else ""))
-        if iu_only:
+                    f"statement{tail}")
+        if iu_only and not (unfetched or {}).get(key):
             return ("only IU's own pages say this; it needs an independent official source, "
                     "and none was found")
-        return "no independent official source found"
+        return "no independent official source checked" + tail
     if problems:
         return "proposed, but every proposal failed the checks: " + problems[0]
     return "not found in sources"
 
 
 def gaps(programme_facts: list[dict], fields: list[dict], rejected: list[dict] | None = None,
-         checked: dict | None = None, waiting: dict | None = None) -> list[dict]:
+         checked: dict | None = None, waiting: dict | None = None,
+         unfetched: dict | None = None) -> list[dict]:
     """Every field without a usable fact (conflicts and rejected facts do not count)."""
     present = {f["field"] for f in programme_facts
                if f.get("status") not in ("conflict", "rejected")}
     return [{"field": f["key"], "label": f["label"], "question": f["question"],
              "authority": f.get("authority", "iu"), "risk": f.get("risk"),
-             "reason": _gap_reason(f, programme_facts, rejected or [], checked, waiting)}
+             "reason": _gap_reason(f, programme_facts, rejected or [], checked, waiting,
+                                   unfetched)}
             for f in fields if f["key"] not in present]
 
 
@@ -587,6 +624,21 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict) ->
             continue
         for key in listed.get(urlsplit(meta.get("url", "")).netloc.lower()) or []:
             out.setdefault(key, []).append(d.name)
+    return out
+
+
+def independent_unfetched(programme: str, sources_dir: Path, sources_cfg: dict) -> dict:
+    """{field: [hosts]} listed for the field in independent_fields with no snapshot at all for
+    this programme: the gap is "not checked yet", never "nothing found"."""
+    have = {urlsplit(json.loads((d / "meta.json").read_text(encoding="utf-8")).get("url", ""))
+            .netloc.lower()
+            for d in (Path(sources_dir).iterdir() if Path(sources_dir).exists() else [])
+            if (d / "meta.json").exists()}
+    out: dict[str, list[str]] = {}
+    for host, keys in (sources_cfg.get("independent_fields") or {}).items():
+        if host not in have:
+            for key in keys or []:
+                out.setdefault(key, []).append(host)
     return out
 
 
@@ -633,10 +685,12 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
     facts, conflicts, variants = _settle(facts)
     checked = independent_checked(programme, sources_dir, sources_cfg)
     waiting = waiting_for_hand_saved(programme, sources_dir, sources_cfg)
+    unfetched = independent_unfetched(programme, sources_dir, sources_cfg)
     return {"programme": programme, "facts": facts, "conflicts": conflicts,
-            "variants": variants, "gaps": gaps(facts, fields, rejected, checked, waiting),
+            "variants": variants,
+            "gaps": gaps(facts, fields, rejected, checked, waiting, unfetched),
             "rejected": rejected, "independent_checked": checked,
-            "waiting_for_hand_saved": waiting}
+            "waiting_for_hand_saved": waiting, "independent_unfetched": unfetched}
 
 
 def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> list[str]:
@@ -715,7 +769,7 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
            "rejected": rejected}
     out["gaps"] = gaps(live, fields, rejected, new_doc.get("independent_checked"),
-                       new_doc.get("waiting_for_hand_saved"))
+                       new_doc.get("waiting_for_hand_saved"), new_doc.get("independent_unfetched"))
     return out
 
 

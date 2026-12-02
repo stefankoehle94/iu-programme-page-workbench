@@ -1074,7 +1074,7 @@
     {
       "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_ebf6de",
       "field": "admission_legal_basis",
-      "value": "Inhaber eines landesrechtlich geregelten Abschlusses der Fachschule (z. B. Techniker) sowie Absolventen einer Fortbildungsprüfung nach Berufsbildungsgesetz oder Handwerksordnung (z. B. Meister, Fachwirte) erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
+      "value": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
       "quote": "erhalten eine allgemeine Hochschulzugangsberechtigung, die den Zugang zu allen Studiengängen ermöglicht.",
       "source_id": "src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html",
       "model": null,
@@ -1083,12 +1083,12 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T01:46:17Z",
-      "hash": "sha256:4027304de84ccd0780e059b4ce61bd1b724a1bbf640491ee1cd405244759c9fd",
+      "fetched_at": "2026-12-02T02:11:37Z",
+      "hash": "sha256:06b40bf256a6f47f2c674faf6f67ed99dd1c2ce5e9d0da3affa8f2e8478dc880",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
-      "decision": "accept",
-      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Inhaber, eines, landesrechtlich, geregelten, Abschlusses, Fachschule, Techniker, Absolventen, einer, Fortbildungsprüfung, Berufsbildungsgesetz, Handwerksordnung, Meister, Fachwirte. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
       "id": "f_src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html_admission_legal_basis_all_40aa32",
@@ -1102,12 +1102,12 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/berufliche-bildung/hochschulreife-ueber-berufliche-bildungsgaenge.html",
-      "fetched_at": "2026-12-02T01:46:17Z",
-      "hash": "sha256:4027304de84ccd0780e059b4ce61bd1b724a1bbf640491ee1cd405244759c9fd",
+      "fetched_at": "2026-12-02T02:11:37Z",
+      "hash": "sha256:06b40bf256a6f47f2c674faf6f67ed99dd1c2ce5e9d0da3affa8f2e8478dc880",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "trim",
-      "decision_reason": "The value says more than the quote: BBiG, Jahren. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision_reason": "The value says more than the quote: Personen, dualem, Berufsabschluss, BBiG, Landesrecht, geregelten, Ausbildung, mindestens, zwei, Jahren. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
       "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
@@ -1121,8 +1121,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T01:46:14Z",
-      "hash": "sha256:058622f600d2e25dbaeca228e118d11c11ae955501beac06bc3acfda018cf8ad",
+      "fetched_at": "2026-12-02T02:11:33Z",
+      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1140,8 +1140,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T01:46:14Z",
-      "hash": "sha256:058622f600d2e25dbaeca228e118d11c11ae955501beac06bc3acfda018cf8ad",
+      "fetched_at": "2026-12-02T02:11:33Z",
+      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1159,8 +1159,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/58775",
-      "fetched_at": "2026-12-02T01:46:14Z",
-      "hash": "sha256:058622f600d2e25dbaeca228e118d11c11ae955501beac06bc3acfda018cf8ad",
+      "fetched_at": "2026-12-02T02:11:33Z",
+      "hash": "sha256:bfa42ca6c8a8071de7d84ed89b3f314a9f5e65a5ff6878ffd83563a6d40ec45b",
       "programme": "soziale-arbeit",
       "status": "auto_accepted",
       "decision": "accept",
@@ -1232,7 +1232,7 @@
       "question": "cost",
       "authority": "external",
       "risk": "high",
-      "reason": "only IU's own pages say this; it needs an independent official source, and none was found"
+      "reason": "no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it"
     },
     {
       "field": "state_recognition",
@@ -1240,7 +1240,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; only IU's own pages say it"
+      "reason": "independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it"
     },
     {
       "field": "accreditation",
@@ -1248,7 +1248,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again"
+      "reason": "waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
     },
     {
       "field": "next_degree",
@@ -1375,6 +1375,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -1424,6 +1425,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -1437,6 +1439,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -1588,6 +1591,7 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -1600,6 +1604,7 @@
         "source_id": "src_iu-de_duales-studium_faq"
       },
       "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -1841,6 +1846,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -1868,6 +1874,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -1881,6 +1888,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -2228,6 +2236,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -2240,6 +2249,7 @@
         "source_id": "src_iu-de_hochschule_faq"
       },
       "problems": [
+        "time: 'für 5 Jahre' from 2021 ended in 2026",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -2279,6 +2289,7 @@
         "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
       },
       "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -2291,6 +2302,7 @@
         "source_id": "src_iu-de_hochschule_qualitaet_akkreditierung"
       },
       "problems": [
+        "institution: the value does not name the university; the claim may be about another institution",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -2481,6 +2493,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
     },
@@ -2494,6 +2507,7 @@
       },
       "problems": [
         "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution",
         "scope: 'accreditation' is a programme fact; IU-wide pages may not back it",
         "authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
       ]
@@ -2548,7 +2562,8 @@
       "problems": [
         "number(s) in value not in quote: 2021",
         "time: time-limited statement without a start year in the quote ('für fünf Jahre'); it may have expired",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution"
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution"
       ]
     },
     {
@@ -2561,7 +2576,9 @@
       },
       "problems": [
         "number(s) in value not in quote: 2021",
-        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution"
+        "time: time-limited statement without a start year in the quote ('auf zehn Jahre'); it may have expired",
+        "institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution",
+        "institution: the value does not name the university; the claim may be about another institution"
       ]
     }
   ],
@@ -2588,6 +2605,18 @@
         "url": "https://antrag.akkreditierungsrat.de/",
         "file": "data/hand_saved/akkreditierungsrat_soziale-arbeit.html"
       }
+    ]
+  },
+  "independent_unfetched": {
+    "accreditation": [
+      "akkreditierungsrat.de",
+      "antrag.akkreditierungsrat.de"
+    ],
+    "public_funding": [
+      "www.xn--bafg-7qa.de"
+    ],
+    "state_recognition": [
+      "www.hochschulkompass.de"
     ]
   },
   "failed_sources": []

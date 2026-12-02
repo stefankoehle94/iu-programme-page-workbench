@@ -55,7 +55,7 @@ def test_plant_other_institution_is_rejected(sources_dir, fields):
 
 
 def test_known_good_iubh_quote_passes(sources_dir, fields):
-    raw = {"field": "accreditation", "value": "reakkreditiert 2024", "quote": GOOD_QUOTE,
+    raw = {"field": "accreditation", "value": "IUBH reakkreditiert 2024", "quote": GOOD_QUOTE,
            "source_id": PLANT["RAW"]["source_id"], "model": None}
     fact, problems = validate_fact(raw, fields, sources_dir, CFG, today=TODAY)
     assert problems == [] and fact is not None

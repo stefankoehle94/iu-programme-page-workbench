@@ -139,8 +139,10 @@ def test_gap_without_any_independent_source_keeps_old_reason(tmp_path, fields):
     (tmp_path / "s").mkdir()
     doc = build_fact_file("x", [], fields, tmp_path / "s", CFG)
     assert doc["independent_checked"].get("accreditation", []) == []
-    assert "checked" not in _gap(doc, "accreditation")["reason"]
-    assert "no independent official source" in _gap(doc, "accreditation")["reason"]
+    reason = _gap(doc, "accreditation")["reason"]
+    assert "checked" not in reason.replace("no independent official source checked", "")
+    assert "no independent official source checked" in reason
+    assert "listed but not fetched yet" in reason      # CFG lists akkreditierungsrat.de for it
 
 
 def test_known_good_accepted_accreditation_is_not_a_gap(tmp_path, fields):
@@ -148,7 +150,7 @@ def test_known_good_accepted_accreditation_is_not_a_gap(tmp_path, fields):
     write_snapshot(d, "https://akkreditierungsrat.de/register/x/",
                    page("<p>Der Studiengang der IU ist akkreditiert bis 2030.</p>"), NOW, 2,
                    {"role": "independent", "for_programme": "x"})
-    raw = {"field": "accreditation", "value": "akkreditiert bis 2030",
+    raw = {"field": "accreditation", "value": "IU akkreditiert bis 2030",
            "quote": "der IU ist akkreditiert bis 2030",
            "source_id": "src_akkreditierungsrat-de_register_x", "model": None}
     doc = build_fact_file("x", [raw], fields, d, CFG)

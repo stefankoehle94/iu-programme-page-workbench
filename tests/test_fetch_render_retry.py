@@ -24,9 +24,9 @@ class Renderer:
     def __init__(self, final_url=None, html=HTML):
         self.calls, self.final_url, self.html = [], final_url, html
 
-    def __call__(self, url, user_agent):
+    def __call__(self, url, user_agent, allow_host):
         self.calls.append((url, user_agent))
-        return (self.final_url or url, self.html)
+        return (self.final_url or url, self.html, 200)
 
 
 def robots_ok(request):

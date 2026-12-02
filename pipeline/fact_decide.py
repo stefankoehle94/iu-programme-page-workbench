@@ -38,7 +38,9 @@ def warning_codes(fact: dict, degree: str, context: str | None = None) -> list[t
     values must be covered by the quote itself."""
     out = []
     quote = fact.get("quote") or ""
-    known = quote if fact.get("risk") == "high" else f"{quote} {context or ''}"
+    # high-risk values and outside-world claims must be covered by the quote itself
+    strict = fact.get("risk") == "high" or fact.get("authority") == "external"
+    known = quote if strict else f"{quote} {context or ''}"
     extra = [w for w in _words(fact.get("value")) if w.lower()[:5] not in known.lower()]
     if extra:
         out.append(("extra", "The value says more than the quote: "
@@ -94,7 +96,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     import yaml
     from pipeline.facts import (ROOT, authority_problems, external_claim_problems,
                                 marketing_problems, model_claim_problems, price_problems,
-                                time_limit_problems)
+                                institution_problems, time_limit_problems)
     sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     authority_bad = (authority_problems(field, url, sources_cfg) if url != "?" else
                      ["source page not found"]) if field else []
@@ -106,7 +108,10 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
                                fact.get("source_id"), sources_dir) if field else []
     if field and field["key"] == "price" and not model:
         promo_bad.append("price: a price needs its study model")
-    time_bad = time_limit_problems(fact.get("value", ""), fact.get("quote", ""))
+    time_bad = time_limit_problems(fact.get("value", ""), fact.get("quote", "")) \
+        if field and field.get("authority") == "external" else []
+    inst_bad = institution_problems(field, fact.get("quote", ""), fact.get("value", "")) \
+        if field else []
     return [
         {"check": "quote on page", "passed": found,
          "detail": f"found word for word on {url}" if found else f"not found on {url} any more"},
@@ -116,6 +121,8 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
          if not authority_bad else authority_bad[0]},
         {"check": "no marketing", "passed": not marketing_bad,
          "detail": "plain wording" if not marketing_bad else marketing_bad[0]},
+        {"check": "names the university", "passed": not inst_bad,
+         "detail": "names IU, or not about the institution" if not inst_bad else inst_bad[0]},
         {"check": "still valid", "passed": not time_bad,
          "detail": "no time limit, or still running" if not time_bad else time_bad[0]},
         {"check": "no promo price", "passed": not promo_bad,
@@ -340,7 +347,7 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
         why = "conflict unresolved" if fld["key"] in conflicted else \
             _gap_reason(fld, [f for f in facts if f.get("status") in ACCEPTED],
                         doc.get("rejected", []), doc.get("independent_checked"),
-                        doc.get("waiting_for_hand_saved"))
+                        doc.get("waiting_for_hand_saved"), doc.get("independent_unfetched"))
         gaps.append({"field": fld["key"], "label": fld["label"], "question": fld["question"],
                      "authority": fld.get("authority", "iu"), "risk": fld.get("risk"),
                      "reason": why})

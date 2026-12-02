@@ -20,6 +20,8 @@
 - Phase 2b: switching each gate off and re-running its tests (mutation check) proved every planted error in minutes; do it for every new check.
 - Phase 2b: the real re-run found 3 bugs the plants missed (prices quoted without amounts, "im Dualen Studium" inflection, "staatliche Anerkennung" in a practice fact). Run real data before calling a gate done.
 
+- Phase 2c: the real run caught two traps no plan listed: an official page about three universities, and a "für fünf Jahre" accreditation from 2021. Run real sources before trusting a new source type.
+
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.

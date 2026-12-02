@@ -198,6 +198,19 @@ def robots_allows(robots_txt: str, url: str, user_agent: str = "*") -> bool:
 # ---------- network ----------
 
 RETRY_STATUSES = (429, 503)
+MAX_HOPS = 5
+
+
+class _Refused(Exception):
+    """A redirect hop that the safety rules do not allow."""
+
+
+def same_site(page_host: str, other_host: str) -> bool:
+    """Same registrable domain (last two labels): web.arbeitsagentur.de and
+    rest.arbeitsagentur.de yes; evil-arbeitsagentur.de no. Good enough for .de/.org hosts."""
+    def site(h: str) -> str:
+        return ".".join(h.lower().split(":")[0].split(".")[-2:])
+    return site(page_host) == site(other_host)
 DEFAULT_USER_AGENT = "IU-Case-Workbench/0.1 (case study; polite snapshot bot)"
 
 
@@ -238,7 +251,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
         manifest["failures"].append({"url": url, "reason": reason})
         done[url] = None
 
-    with httpx.Client(headers={"User-Agent": user_agent}, follow_redirects=True,
+    with httpx.Client(headers={"User-Agent": user_agent}, follow_redirects=False,
                       timeout=30, transport=transport) as client:
 
         def get(url: str):
@@ -260,46 +273,85 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                     robots[host] = None
             return robots[host]
 
+        def refused(url: str, tier) -> str | None:
+            """Why this address may not be requested (checked for the page AND every
+            redirect hop, before any request to it); None = allowed."""
+            t = tier_for(url, sources_cfg)
+            if t == "blocked":
+                return "host not allowed in config/sources.yaml"
+            if tier is not None and t != tier:
+                return f"different tier ({t} instead of {tier})"
+            if urlsplit(url).netloc.lower() in hand_only:
+                return ("hand-saved only: the pipeline never requests this host; "
+                        "the user saves the page (import-source)")
+            p = urlsplit(url)
+            rules = robots_txt(f"{p.scheme}://{p.netloc}")
+            if rules is None:
+                return "robots.txt could not be read"
+            if not robots_allows(rules, url, user_agent):
+                return "robots.txt disallows"
+            return None
+
+        def fetch_httpx(url: str, tier):
+            """(final_url, response) following at most MAX_HOPS redirects, each hop checked."""
+            cur = url
+            for _hop in range(MAX_HOPS + 1):
+                r = get(cur)
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
+                    nxt = urljoin(cur, r.headers["location"])
+                    why = refused(nxt, tier)
+                    if why:
+                        raise _Refused(f"redirected to {nxt}: {why}")
+                    cur = nxt
+                    continue
+                return cur, r
+            raise _Refused(f"more than {MAX_HOPS} redirects")
+
         def snap(url: str, extra: dict) -> str | None:
             if url in done:
                 return done[url]
             tier = tier_for(url, sources_cfg)
-            if tier == "blocked":
-                return fail(url, "host not allowed in config/sources.yaml")
-            if urlsplit(url).netloc.lower() in hand_only:
-                return fail(url, "hand-saved only: the pipeline never requests this host; "
-                                 "the user saves the page (import-source)")
             sid = source_id(url)
-            if sid in ids and ids[sid] != url:
+            if tier != "blocked" and sid in ids and ids[sid] != url:
                 return fail(url, f"source id {sid} already used by {ids[sid]}")
-            p = urlsplit(url)
-            rules = robots_txt(f"{p.scheme}://{p.netloc}")
-            if rules is None:
-                return fail(url, "robots.txt could not be read")
-            if not robots_allows(rules, url, user_agent):
-                return fail(url, "robots.txt disallows")
+            why = refused(url, None)
+            if why:
+                return fail(url, why)
             time.sleep(pause_seconds)
             render = extra.pop("render", False)
+            host = urlsplit(url).netloc.lower()
             if render:
                 if renderer is None:
                     return fail(url, "needs a browser renderer (pip install playwright)")
-                try:
-                    final, html = renderer(url, user_agent)
-                except Exception as e:  # noqa: BLE001 - browser errors are many kinds
-                    return fail(url, f"browser error: {e}")
+
+                def allow_host(h: str) -> bool:
+                    return same_site(host, h) and h.lower() not in hand_only
+
+                for attempt in range(retries + 1):
+                    try:
+                        out = renderer(url, user_agent, allow_host)
+                    except Exception as e:  # noqa: BLE001 - browser errors are many kinds
+                        return fail(url, f"browser error: {e}")
+                    final, html, status = (*out, 200) if len(out) == 2 else out
+                    if status not in RETRY_STATUSES or attempt == retries:
+                        break
+                    time.sleep(backoff_seconds * 2 ** attempt)
+                if status != 200:
+                    return fail(url, f"HTTP {status}")
+                if urlsplit(final).netloc.lower() != host:
+                    return fail(url, f"redirected to {final} (different host)")
                 info = {**extra, "fetch_method": "browser"}
             else:
                 try:
-                    r = get(url)
+                    final, r = fetch_httpx(url, tier)
+                except _Refused as e:
+                    return fail(url, str(e))
                 except httpx.HTTPError as e:
                     return fail(url, f"network error: {e}")
                 if r.status_code != 200:
                     return fail(url, f"HTTP {r.status_code}")
-                final, html = str(r.url), r.text
+                html = r.text
                 info = {**extra, "http_status": r.status_code, "fetch_method": "httpx"}
-            if tier_for(final, sources_cfg) != tier or \
-                    urlsplit(final).netloc.lower() != urlsplit(url).netloc.lower() and render:
-                return fail(url, f"redirected to {final} (different host or tier)")
             if _clean(final) != _clean(url):
                 info["redirected_to"] = final
             d = write_snapshot(out_dir, url, html, _now(), tier, info)
@@ -372,14 +424,26 @@ def import_source(url: str, html_path, sources_cfg: dict, out_dir: Path,
 
 
 def import_hand_saved(pages: list[dict], sources_cfg: dict, out_dir: Path, root: Path) -> dict:
-    """Import every hand-saved page whose file exists; list the missing ones as waiting."""
-    out = {"imported": [], "waiting": []}
+    """Import every hand-saved page whose file exists; list the missing ones as waiting and the
+    broken ones as errors (never stops the run). An unchanged file keeps its first save date."""
+    out = {"imported": [], "waiting": [], "errors": []}
     for page in pages or []:
         f = Path(root) / page["file"]
-        if f.exists():
-            d = import_source(page["url"], f, sources_cfg, out_dir, page.get("programme"))
-            out["imported"].append(d.name)
-        else:
+        if not f.exists():
             out["waiting"].append({"url": page["url"], "file": page["file"],
                                    "fields": page.get("fields") or []})
+            continue
+        saved_at = None
+        meta_path = Path(out_dir) / source_id(page["url"]) / "meta.json"
+        if meta_path.exists():
+            old = json.loads(meta_path.read_text(encoding="utf-8"))
+            text = f.read_text(encoding="utf-8", errors="replace")
+            if old.get("hash") == _hash(text):
+                saved_at = old.get("fetched_at")          # same file: same save date
+        try:
+            d = import_source(page["url"], f, sources_cfg, out_dir, page.get("programme"),
+                              saved_at=saved_at)
+            out["imported"].append(d.name)
+        except ValueError as e:
+            out["errors"].append({"url": page["url"], "file": page["file"], "error": str(e)})
     return out
