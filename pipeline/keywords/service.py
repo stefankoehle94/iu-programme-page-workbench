@@ -143,6 +143,20 @@ def _volume_decisions(provider, picked: list[dict], cands: list[dict]) -> list[d
 USER_ACTIONS = ("drop", "keep_as_primary", "keep_as_secondary")
 
 
+def _need_text(c: dict) -> str:
+    """Which facts are missing, incl. what they would have to say ("study_models stating
+    'Fernstudium'")."""
+    parts = []
+    for n in c["needs"]:
+        if n["field"] not in c["missing_fields"]:
+            continue
+        words = ([n["value_contains"]] if n.get("value_contains") else []) + \
+            list(n.get("value_contains_any") or [])
+        parts.append(n["field"] + (f" stating {' / '.join(repr(w) for w in words)}"
+                                   if words else ""))
+    return ", ".join(dict.fromkeys(parts)) or ", ".join(c["missing_fields"])
+
+
 def _missing_fields(kw, cands, facts, allowed_statuses):
     c = next(c for c in cands if c["keyword"] == kw)
     return missing_fields(c, facts, allowed_statuses)
@@ -282,7 +296,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
                                                                         allowed_statuses)}})
     for g in gaps:
         plan.append({"subject": g["keyword"], "action": "gap",
-                     "reason": (f"Not used: no usable fact for {', '.join(g['missing_fields'])}. "
+                     "reason": (f"Not used: no usable fact for {_need_text(g)}. "
                                 "A keyword never adds a fact."),
                      "evidence": {"missing_fields": g["missing_fields"], "topic": g["topic"],
                                   "search_intent": g["search_intent"], "source": g["source"],

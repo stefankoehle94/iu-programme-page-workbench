@@ -615,3 +615,46 @@ def test_stale_gap_of_removed_candidate_is_dropped(tmp_path, sources, facts_path
     t["templates"] = [x for x in t["templates"] if x["pattern"] != "{name} kosten"]
     run(tmp_path, sources, facts_path, templates=t)
     assert latest(load_decisions(tmp_path / "dec", "x"))["x-kurs kosten"]["action"] == "drop"
+
+
+# ---------- backing must state the promise (state recognition) ----------
+
+def test_planted_institution_fact_does_not_back_degree_promise():
+    # PLANTED: "IU ist staatlich anerkannt" is about the university, not the degree.
+    c = cand("x-kurs staatlich anerkannt",
+             [{"field": "state_recognition",
+               "value_contains_any": ["Abschluss", "Abschlüsse", "Bachelor", "Studiengang"]}])
+    assert backing(c, [fact("f_iu", "state_recognition", "IU ist staatlich anerkannt")], ALLOWED) == []
+    ok = fact("f_deg", "state_recognition", "Staatlich anerkannter Bachelor-Abschluss")
+    assert backing(c, [ok], ALLOWED) == ["f_deg"]
+
+
+def test_real_templates_state_recognition_needs_degree_wording():
+    import yaml
+    from pipeline.keywords.candidates import ROOT
+    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    for tpl in t["templates"]:
+        for n in tpl["needs"]:
+            if n["field"] == "state_recognition":
+                assert n.get("value_contains_any") or n.get("value_contains"), tpl["pattern"]
+
+
+def test_value_contains_and_any_must_both_hold():
+    c = cand("k", [{"field": "state_recognition", "value_contains": "staatlich",
+                    "value_contains_any": ["Bachelor"]}])
+    assert backing(c, [fact("a", "state_recognition", "Bachelor akkreditiert")], ALLOWED) == []
+    assert backing(c, [fact("b", "state_recognition", "staatlich anerkannter Bachelor")], ALLOWED) == ["b"]
+
+
+def test_planted_value_contains_any_as_plain_string_is_not_letterwise():
+    # PLANTED: "Abschluss" written as a string must not match any value containing an "a".
+    c = cand("k", [{"field": "state_recognition", "value_contains_any": "Abschluss"}])
+    assert backing(c, [fact("a", "state_recognition", "IU ist staatlich anerkannt")], ALLOWED) == []
+
+
+def test_gap_reason_names_missing_wording(tmp_path, sources, facts_path):
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"][5]["needs"] = [{"field": "study_models", "value_contains": "Dual"}]
+    run(tmp_path, sources, facts_path, templates=t)
+    gap = next(x for x in load_decisions(tmp_path / "dec", "x") if x["subject"] == "x-kurs dual")
+    assert "study_models stating 'Dual'" in gap["reason"]
