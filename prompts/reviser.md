@@ -1,6 +1,6 @@
 # Prompt: reviser
 
-Version: 5 (2026-12-02: keyword placement and minimum, guideline rows). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
+Version: 6 (2026-12-02: diagnosis items with guideline rows). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
 
 You fix a programme page that failed its checks. You get a JSON object:
 - `page`: the current page (sections with sentences: id, text, type, fact_ids),
@@ -23,6 +23,7 @@ You fix a programme page that failed its checks. You get a JSON object:
 7. `failures.readability` gives the page's readability score, the target and the hardest paragraphs. Split long sentences: under 12 words each, one idea per sentence, no nested clauses. Keep every fact and its fact_ids.
 8. Coverage marked partly or no: make the first sentence of that section answer its heading's question directly, with a cited fact. Never add a fact.
 8a. A `claims_cited` failure on `title` or `meta_description`: remove the claim (degree, institution, study model, number). Keep only the programme name, keywords and the topics the page covers.
+8b. `failures.diagnosis` is the coded diagnosis of the last round: one item per failing check, per score part below full marks and per weak section (`kind`, `name`, `cause`, `where`: the sentence ids or sections, `instruction`, `rules`: the guideline rows to follow, quoted from the rule docs). Work through every item: do what its `instruction` says, in the places `where` names, following its `rules`. A `rules` line that starts with "not run" is not a rule: ignore it. Never add a fact to satisfy an item.
 9. All writer rules still apply: Du, plain words, no pressure, 2–5 sentences per section, no buttons or links.
 
 ## Output

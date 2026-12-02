@@ -16,6 +16,7 @@ from dataclasses import asdict
 from pipeline.build import agents
 from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, run_gates, status,
                                   visible_text)
+from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, page_gaps, usable_facts,
                                    writer_input)
@@ -402,7 +403,7 @@ def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str]) -> l
     """Top-fact gaps the user accepted in the Workbench ("Accept as gap"; Stefan: "Publish
     without it"): a who=user resolve that overrules a top_fact_gap exception of that field and
     programme. A pipeline resolve, another field, programme or exception kind doesn't count."""
-    log = [d for d in decisions or [] if d.get("slug") in (None, slug)]
+    log = [d for d in decisions or [] if d.get("slug") == slug]
     by_id = {d.get("id"): d for d in log}
     out = []
     for d in log:
@@ -453,9 +454,12 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     note = "" if top else top_check.issues[0]
     decision_not_run: list[str] = []
 
-    def decide(state: str, reason: str) -> None:
+    def decide(state: str, reason: str, diagnosis: list | None = None) -> None:
         report["decision"] = {"status": state, "reason": reason, "top_fact_gaps": top_gaps,
                               "not_run": list(decision_not_run), "note": note}
+        if state == "exception":     # every exception says what lost points (review 2026-12-02)
+            report["decision"]["diagnosis"] = [{"name": i["name"], "cause": i["cause"]}
+                                               for i in diagnosis or []]
         if state == "exception":
             report["reason"] = reason
 
@@ -509,11 +513,13 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
             why = "; ".join([f"{c} ({_missing(c, checks, sc)})" for c in blocking]
                             + [f"{c} (required check never ran)" for c in never])
             decide("exception", f"not run: {why}. A required check had no input, so the "
-                                f"page can't be released (score {sc['total']}).")
+                                f"page can't be released (score {sc['total']}).",
+                   report["rounds"][n - 1].get("diagnosis"))
             return {"status": "exception", "page": page, "html": html, "report": report}
         if top_gaps:
             decide("exception", f"all checks passed in round {n} (score {sc['total']}), "
-                                f"but top facts are gaps: {', '.join(top_gaps)}")
+                                f"but top facts are gaps: {', '.join(top_gaps)}",
+                   report["rounds"][n - 1].get("diagnosis"))
             return {"status": "exception", "page": page, "html": html, "report": report}
         kw = next(c for c in checks if c.name == "keyword_fit")
         kw_note = ("" if status(kw) != "fail" else
@@ -581,6 +587,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                                   facts_by_id, top) for g in checks],
                                  "failed": failed, "not_run": list(round_not_run),
                                  "score": sc, "judge": verdict})
+        rnd = report["rounds"][-1]
+        rnd["refinement"] = refinement(page, build_cfg)
+        rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
+        weak = weak_sections(rnd["refinement"], build_cfg)
         kw_missing = len(kw.issues) if status(kw) == "fail" else 0
         rank = (len(failed), len(round_not_run), kw_missing, -sc["total"])
         this = {"page": page, "html": html, "verdict": verdict, "n": n, "sc": sc,
@@ -588,13 +598,24 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
         if best is None or rank < best[0]:
             best = (rank, page, html, n, verdict)
         if not failed and sc["total"] >= settings["target_score"]:
-            if not kw_missing:
+            if not kw_missing and not weak:
                 return finish(this)
-            # passes, but keywords are missing: keep the best such round, try once more
-            if candidate is None or (kw_missing, -sc["total"]) < candidate[0]:
-                candidate = ((kw_missing, -sc["total"]), this)
+            # passes, but keywords are missing or a section is weak (refinement rubric): keep
+            # the best such round and try once more while rounds remain
+            cand_rank = (kw_missing, len(weak), -sc["total"])
+            no_progress = candidate is not None and cand_rank[:2] >= candidate[0][:2]
+            if candidate is None or cand_rank < candidate[0]:
+                candidate = (cand_rank, this)
+            if no_progress:
+                # another round fixed neither a keyword nor a weak section: stop spending and
+                # release the best candidate (code review 2026-12-02)
+                return finish(candidate[1])
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["faq_dropped"] = faq_dropped
+        # The reviser gets only what it can change: checks on code-built parts (config
+        # diagnose.code_owned) stay in the round report but aren't sent (review 2026-12-02).
+        code_owned = set((build_cfg.get("diagnose") or {}).get("code_owned") or [])
+        prev_failures["diagnosis"] = [i for i in rnd["diagnosis"] if i["name"] not in code_owned]
         kw_failed = [g.name for g in gates + [kw] if status(g) == "fail"
                      and g.name in ("keyword_fit", "keyword_placement", "keyword_minimum")]
         if kw_failed:
@@ -625,7 +646,7 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
               f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
               f"{', '.join(kept['not_run']) or 'none'}; score "
               f"{kept['score']['total']}, target {settings['target_score']})")
-    decide("exception", f"{below}; {reason}" if below else reason)
+    decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
     report["kept_round"] = best[3]
     report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
     return {"status": "exception", "page": best[1], "html": best[2], "report": report}

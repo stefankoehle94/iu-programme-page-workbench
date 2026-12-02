@@ -321,3 +321,11 @@ A top-fact gap that the user accepted in the Workbench ("Accept as gap") no long
 - Void when the field has a usable fact again: then it's not a gap, so nothing is accepted.
 - build_page(decisions=…): the `top_facts` check fails only for gaps that aren't accepted. report.json `accepted_gaps: [{field, who, when, reason, decision_id}]`; the release reason names them ("top-fact gap accepted by the user: state_recognition").
 - Rationale: one decisions row per accepted gap (action "gap accepted", the user's reason); the gap's fact row says "gap accepted by the user".
+
+### Decisions after code review (diagnose loop, 2026-12-02)
+- Stop spending: a passing round that fixes neither a missing keyword nor a weak section compared with the best candidate so far ends the loop, and the best candidate is released.
+- Checks on code-built parts (config `diagnose.code_owned`: headings, page_design, one_primary_cta) stay in the round's diagnosis and the log, but aren't sent to the reviser.
+- Every exception (not run, top-fact gap, no pass) carries `decision.diagnosis` from its round.
+- A diagnose decision identical to the last one logged for that round isn't logged again (no log growth on rebuilds).
+- Accepted gaps: the decision's slug must equal the programme (no slug doesn't count).
+- The refinement page score is null when no section is scored.

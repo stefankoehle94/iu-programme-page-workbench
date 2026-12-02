@@ -17,7 +17,7 @@ from pipeline.build.inputs import load_build_config
 from pipeline.build.loop import build_page
 from pipeline.build.rationale import build_rationale, check_rationale, write_rationale
 from pipeline.checks.text import status, to_report
-from pipeline.decisions import load_decisions
+from pipeline.decisions import append_decision, load_decisions
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml",
@@ -46,6 +46,25 @@ def source_urls(sources_dir: Path) -> dict:
 
 def _plain(o):
     return asdict(o) if is_dataclass(o) else str(o)
+
+
+def _log_diagnoses(slug: str, report: dict, root: Path) -> None:
+    """One decision per round with a diagnosis (step write, action diagnose, who pipeline):
+    what lost points and the targeted fix the reviser got (diagnose loop, 2026-12-02)."""
+    base = root / "data" / "decisions"
+    last = {d["subject"]: d["reason"] for d in load_decisions(base, slug)
+            if d.get("action") == "diagnose"}          # later lines win
+    for rnd in report.get("rounds") or []:
+        items = rnd.get("diagnosis") or []
+        if not items:
+            continue
+        reason = " ".join(" | ".join(f"{i['name']}: {i['cause']}" for i in items).split())
+        if last.get(f"round {rnd['round']}") == reason:
+            continue                     # same diagnosis as the last build logged: no new line
+        append_decision(root / "data" / "decisions", slug, step="write",
+                        subject=f"round {rnd['round']}", action="diagnose",
+                        reason=reason, evidence={"items": items},
+                        who="pipeline")
 
 
 def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out) -> None:
@@ -104,6 +123,7 @@ def build(slug: str, runner, *, root: Path = ROOT) -> tuple[int, str]:
     # Plain data, exactly as written to report.json (nothing reads result["report"] after this).
     # A failing rationale check flags the explanation, it doesn't block the page (spec).
     report = json.loads(json.dumps(report, default=_plain))
+    _log_diagnoses(slug, report, root)          # before the rationale, so it lists them
     _rationale(slug, report, result["page"], fact_doc, keyword_map, root, settings, out)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2,
                                                 default=_plain), encoding="utf-8")

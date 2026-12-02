@@ -94,6 +94,36 @@ guidelines:
     - {doc: docs/seo_rules.md, contains: "Long-tail keywords only where they help a visitor decide"}
   keyword_placement:
     - {doc: docs/seo_rules.md, contains: "Entity clarity: title and H1 name the programme"}
+  # Diagnose loop (2026-12-02): score parts and rubric checks. Only rows that exist in the docs.
+  readability:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  short_sentences:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  scannable:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  coverage:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  answer_first:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  concrete_fact:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  cta_clarity:
+    - {doc: docs/style_guide.md, contains: "Exactly one primary CTA per page, marked"}
+  headings:
+    - {doc: docs/seo_rules.md, contains: "Visitor-question headings"}
+
+# Diagnose loop: checks on parts built by code, not by the reviser (headings from templates,
+# the page layout, the CTA). They stay in the round report but aren't sent to the reviser.
+diagnose:
+  code_owned: [headings, page_design, one_primary_cta]
+
+# Refinement rubric (diagnose loop, 2026-12-02; DRAFT numbers from the writer rules): a question
+# section below min_section is "weak" and goes back to the reviser. Doesn't change the score.
+rubric:
+  max_words: 12
+  min_sentences: 2
+  max_sentences: 5
+  min_section: 75
 
 # Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
 quality_weights:

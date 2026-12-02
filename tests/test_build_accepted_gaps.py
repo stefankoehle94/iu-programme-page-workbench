@@ -109,3 +109,16 @@ def test_rationale_shows_the_accepted_gap(tmp_path):
     gap_rows = [x for x in rat["facts"] if isinstance(x, dict) and x.get("value") == "gap"
                 and x.get("field") == "state_recognition"]
     assert gap_rows and "gap accepted by the user" in gap_rows[0]["note"]
+
+
+
+def test_planted_resolve_without_a_slug_does_not_count(tmp_path):
+    # PLANTS: exception and resolve without "slug". Must stay an exception (review 2026-12-02).
+    e, r = exc(), resolve()
+    e.pop("slug"); r.pop("slug")
+    assert run_ok(tmp_path, [e, r])["status"] == "exception"
+
+
+def test_every_exception_carries_a_diagnosis_key(tmp_path):
+    r = run_ok(tmp_path, [exc()])                       # top-fact gap exception from finish()
+    assert r["status"] == "exception" and "diagnosis" in r["report"]["decision"]
