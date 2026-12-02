@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import math
+import re
+
+SUFFIXES = ("ieren", "ungen", "ium", "ien", "ung", "en", "er", "es", "e", "s", "n")
 
 
 def is_usable_fact(fact: dict, allowed_statuses) -> bool:
@@ -88,3 +91,36 @@ def pick_keywords(candidates, facts, templates, allowed_statuses):
     for c in rest[:limits["max_long_tail"]]:
         take(c, "long_tail", c["target"] == "faq")
     return picked, gaps
+
+
+def stem_list(keyword: str) -> list[str]:
+    """Word stems in order: lowercase, letters only, the longest listed suffix removed when at
+    least 3 letters remain ("studieren" and "studium" -> "stud")."""
+    out = []
+    for w in re.findall(r"[^\W\d_]+", keyword.lower()):
+        for suf in SUFFIXES:
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                w = w[:-len(suf)]
+                break
+        out.append(w)
+    return out
+
+
+def stems(keyword: str) -> frozenset[str]:
+    return frozenset(stem_list(keyword))
+
+
+def is_close_variant(candidate: dict, primary: dict) -> str | None:
+    """Reason text when the candidate is a close variant of the primary (same meaning, other
+    word form): other keyword, same topic, same search intent, same word stems. Else None."""
+    if candidate["keyword"].lower() == primary["keyword"].lower():
+        return None
+    if (candidate["topic"], candidate["search_intent"]) != (primary["topic"],
+                                                             primary["search_intent"]):
+        return None
+    a, b = stem_list(candidate["keyword"]), stem_list(primary["keyword"])
+    if not a or a != b:                 # same stems, same order, same number of words
+        return None
+    return (f"Close variant of the primary {primary['keyword']!r}: same topic "
+            f"({primary['topic']}), same search intent ({primary['search_intent']}), same word "
+            f"stems ({', '.join(a)}).")
