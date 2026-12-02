@@ -35,6 +35,9 @@ rules:
       prefer: "\\b(1|ein|einen)\\s+Monat"
       decided: "the user decided on 2026-12-02: use '1 Monat' (not 'vier Wochen') for every Fernstudium variant"
   yes_no_fields: [nc, trial_month, semester_abroad, state_recognition]
+  # IU's role descriptions must not slip in job-market claims (Gehalt, Jobchancen…): for these
+  # fields the external_claim_words gate checks the quote too, not only the value (2026-12-02).
+  external_words_in_quote_fields: [career_roles]
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
   both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
@@ -43,7 +46,7 @@ rules:
                     learning_method]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
-  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, next_degree, study_models,
+  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, next_degree, study_models, career_roles,
                        contents, specialisations, modules_per_semester, learning_method,
                        admission_legal_basis, public_funding]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
@@ -70,6 +73,15 @@ rules:
                          "Fachkräftemangel"]
 # Facts about the institution itself (fields with about: institution) must name it in the
 # quote: an official page often reports on several universities (2026-12-02).
+# Page sections read by rule from IU's own page markup (pipeline/page_sections.py, 2026-12-02).
+# Same structure on every iu.de programme page; no programme names here. section_id = the
+# element id on the page. course_table: one `contents` fact per module row of each accordion
+# item whose heading matches item_heading. accordion: one fact per item (heading + its text).
+# llm: false = read by rule only, the LLM extractor is not asked for this field.
+page_sections:
+  - {field: contents,     section_id: inhalte,  kind: course_table, item_heading: '^(\d+\. Semester|Wahlpflichtmodule)$'}
+  - {field: career_roles, section_id: karriere, kind: accordion, llm: false}
+
 institution_names: ["IU", "IUBH", "IU Internationale Hochschule", "IUBH Internationale Hochschule"]
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
@@ -119,6 +131,10 @@ fields:
   # 5 Where does it lead?
   - {key: career_fields,         question: career,      authority: external, risk: low,  scope: programme, label: "Berufsfelder", about: subject}
   - {key: next_degree,           question: career,      authority: external, risk: low,  scope: programme, label: "Weiterführender Abschluss", about: subject}
+  # The user, 2026-12-02 ("Allow, clearly framed"): IU's own description of typical roles for a
+  # specialisation. An IU-own claim, never a job-market fact, never counted as career_fields
+  # (BERUFENET alone proves those). Read by rule only (page_sections); the page builder must frame it.
+  - {key: career_roles,          question: career,      authority: iu,       risk: high, scope: programme, label: "Typische Tätigkeiten laut Studienschwerpunkt", framing: iu_description}
   # What will I learn? (Stefan, 2026-12-02)
   - {key: contents,              question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte"}
   - {key: specialisations,       question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte"}

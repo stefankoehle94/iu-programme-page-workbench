@@ -1,0 +1,3 @@
+# PLANT: a page_sections rule for a field that is not in config/fact_fields.yaml. load_section_rules must raise ValueError.
+page_sections:
+  - {field: no_such_field, section_id: karriere, kind: accordion, llm: false}

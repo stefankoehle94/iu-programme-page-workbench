@@ -1,0 +1,3 @@
+# PLANT: a page_sections rule without section_id. load_section_rules must raise ValueError.
+page_sections:
+  - {field: career_roles, kind: accordion, llm: false}
