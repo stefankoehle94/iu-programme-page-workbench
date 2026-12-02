@@ -26,9 +26,41 @@ def section_headings(path: Path = ROOT / "config" / "build.yaml") -> dict[str, b
     return {s["key"]: bool(s.get("heading") or s.get("heading_template")) for s in data["sections"]}
 
 
-def placeable_target(target: str, section: str, headings: dict[str, bool]) -> str:
-    """A heading keyword in a section without a heading goes into that section's text."""
-    if target == "heading" and section in headings and not headings[section]:
+def section_heading_words(path: Path = ROOT / "config" / "build.yaml") -> dict[str, set | None]:
+    """Section key -> the words its heading may use (heading, heading_template without
+    {programme}, global and per-section heading_words); None if it has no heading."""
+    from pipeline.build.inputs import heading_word_set
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    common = set(data.get("heading_words") or [])
+    out: dict[str, set | None] = {}
+    for s in data["sections"]:
+        head, tpl = s.get("heading"), (s.get("heading_template") or "").replace("{programme}", " ")
+        if not head and not tpl.strip():
+            out[s["key"]] = None
+        else:
+            out[s["key"]] = (heading_word_set(head) | heading_word_set(tpl) | common
+                             | set(s.get("heading_words") or []))
+    return out
+
+
+def programme_words(programme: dict) -> set[str]:
+    """Words of the programme's name and search names (they may always stand in a heading)."""
+    from pipeline.build.inputs import heading_word_set
+    words = heading_word_set(programme.get("name"))
+    for n in programme.get("search_names") or []:
+        words |= heading_word_set(n)
+    return words
+
+
+def placeable_target(target: str, section: str, keyword: str, prog_words: set[str],
+                     words: dict[str, set | None]) -> str:
+    """Page builder rule: a keyword may target a heading only if its words, minus the
+    programme's, all fit that section's heading words; otherwise it goes into the text."""
+    from pipeline.build.inputs import heading_word_set
+    if target != "heading" or section not in words:
+        return target
+    allowed = words[section]
+    if allowed is None or not (heading_word_set(keyword) - prog_words) <= allowed:
         return "section"
     return target
 
@@ -76,7 +108,8 @@ def _match_topic(question: str, topics: dict, sections: dict):
 def build_candidates(programme: dict, templates: dict, sources_dir: Path,
                      sections: dict[str, list[str]] | None = None) -> list[dict]:
     sections = build_sections() if sections is None else sections
-    headings = section_headings()
+    words = section_heading_words()
+    prog_words = programme_words(programme)
     topics = templates["topics"]
     name = programme["name"]
     out, seen = [], set()
@@ -101,7 +134,8 @@ def build_candidates(programme: dict, templates: dict, sources_dir: Path,
         section = _section(topics[t["topic"]], t["target"])
         add({"keyword": t["pattern"].replace("{name}", spelled).replace("{Name}", name),
              "topic": t["topic"], "search_intent": t["search_intent"],
-             "target": placeable_target(t["target"], section, headings),
+             "target": placeable_target(t["target"], section,
+                                        t["pattern"].replace("{name}", spelled), prog_words, words),
              "section": section,
              "needs": [dict(n) for n in t["needs"]], "needs_mode": t.get("needs_mode", "all"),
              "primary_candidate": bool(t.get("primary_candidate", False)),

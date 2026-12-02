@@ -1,6 +1,6 @@
 {
   "programme": "wirtschaftspsychologie",
-  "decided_at": "2026-12-02T12:13:31Z",
+  "decided_at": "2026-12-02T12:29:30Z",
   "keywords": [
     {
       "keyword": "wirtschaftspsychologie studieren",
@@ -116,12 +116,12 @@
       "search_intent": "informational",
       "volume": null,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_8ef8c233cf8a",
+      "decision_id": "d_2a90a53eb171",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_13dd0d",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_f7573f",
@@ -255,12 +255,12 @@
       "search_intent": "informational",
       "volume": 20,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:{name} studium voraussetzungen",
       "must_appear": false,
-      "decision_id": "d_68127e5ccae5",
+      "decision_id": "d_c2da9011d34b",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4"

@@ -1,6 +1,6 @@
 {
   "programme": "betriebswirtschaftslehre",
-  "decided_at": "2026-12-02T12:18:47Z",
+  "decided_at": "2026-12-02T12:29:29Z",
   "keywords": [
     {
       "keyword": "bwl studieren",
@@ -118,12 +118,12 @@
       "search_intent": "informational",
       "volume": null,
       "volume_source": "none",
-      "target": "heading",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_048c5e9ff574",
+      "decision_id": "d_848f759aa6bb",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_d32b51"
       ]

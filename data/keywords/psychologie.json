@@ -1,6 +1,6 @@
 {
   "programme": "psychologie",
-  "decided_at": "2026-12-02T12:13:29Z",
+  "decided_at": "2026-12-02T12:29:29Z",
   "keywords": [
     {
       "keyword": "psychologie studieren",
@@ -113,12 +113,12 @@
       "search_intent": "informational",
       "volume": 140,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_7d3bb78db755",
+      "decision_id": "d_29efe04accd8",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bb2059",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_6bd435",
@@ -252,12 +252,12 @@
       "search_intent": "informational",
       "volume": 590,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "admission",
       "priority": "long_tail",
       "source": "template:{name} studium voraussetzungen",
       "must_appear": false,
-      "decision_id": "d_e59118331a58",
+      "decision_id": "d_acb5505f0cf0",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_0d5762",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_9582a4"

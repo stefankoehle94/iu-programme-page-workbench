@@ -11,7 +11,8 @@ from pathlib import Path
 
 from pipeline.decisions import (EXCEPTION_KINDS, append_decision, latest, load_decisions,
                                 open_exceptions)
-from pipeline.keywords.candidates import build_candidates, placeable_target, section_headings
+from pipeline.keywords.candidates import (build_candidates, placeable_target, programme_words,
+                                          section_heading_words)
 from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, missing_fields,
                                     pick_keywords, pick_score)
 from pipeline.keywords.volume import _valid_volume, apply_volumes
@@ -28,7 +29,8 @@ EXTRA_SECTIONS = {"head", "faq"}
 
 
 def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts: list[dict],
-                          allowed_statuses) -> list[str]:
+                          allowed_statuses, heading_words: dict | None = None,
+                          programme_words: set | None = None) -> list[str]:
     """Problems with a keyword file; [] means it is fine."""
     problems = []
     for f in ("programme", "decided_at", "keywords"):
@@ -70,6 +72,11 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
             if dec is not None and sorted(fids) != sorted((dec.get("evidence") or {})
                                                           .get("fact_ids") or []):
                 problems.append(f"{name!r}: fact_ids differ from its decision's fact_ids")
+        if (heading_words is not None and k.get("target") == "heading"
+                and placeable_target("heading", k.get("section"), name, programme_words or set(),
+                                     heading_words) != "heading"):
+            problems.append(f"{name!r}: target heading, but its words don't fit the heading "
+                            f"words of section {k.get('section')!r}")
         if "source" in k and not str(k["source"] or "").strip():
             problems.append(f"{name!r}: source is empty")
         if "decision_id" in k:
@@ -217,7 +224,8 @@ def _apply_overrules(cands, picked, facts, templates, allowed_statuses, overrule
     return sorted(picked, key=lambda p: PRIORITIES.index(p["priority"])), conflicts
 
 
-def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules):
+def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules,
+                  prog_words: set[str] = frozenset()):
     """Up to max_variants close variants of the final primary become "primary_variant"."""
     primary = next((p for p in picked if p["priority"] == "primary"), None)
     limit = min(templates["limits"].get("max_variants", MAX_VARIANTS), MAX_VARIANTS)  # user: max 2
@@ -241,7 +249,8 @@ def _add_variants(picked, cands, facts, templates, allowed_statuses, overrules):
     for i, (c, ids, why) in enumerate(chosen):
         sec = templates["topics"][c["topic"]]["section"]
         place = ({"target": "h1", "section": "head"} if i == 0 else
-                 {"target": placeable_target("heading", sec, section_headings()), "section": sec})
+                 {"target": placeable_target("heading", sec, c["keyword"], prog_words,
+                                             section_heading_words()), "section": sec})
         fields = list(dict.fromkeys(field_of[x] for x in ids))
         picked.append({**c, **place, "fact_ids": ids, "priority": "primary_variant",
                        "must_appear": True, "variant_of": primary["keyword"],
@@ -278,7 +287,10 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     picked, gaps = pick_keywords(cands, facts, templates, allowed_statuses)
     picked, conflicts = _apply_overrules(cands, picked, facts, templates, allowed_statuses,
                                          {k: o for k, o in overrules.items() if k not in dropped})
-    picked = _add_variants(picked, cands, facts, templates, allowed_statuses, overrules)
+    prog_words = programme_words(programme)
+    head_words = section_heading_words()
+    picked = _add_variants(picked, cands, facts, templates, allowed_statuses, overrules,
+                           prog_words)
     conflict_kw = {kw for kw, _ in conflicts}
     gaps = [g for g in gaps if g["keyword"] not in conflict_kw]
     picked_kw, gap_kw = {p["keyword"] for p in picked}, {g["keyword"] for g in gaps}
@@ -341,7 +353,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     draft = {"programme": slug, "decided_at": now or "planned",
              "keywords": [row(p, f"planned:{p['keyword']}") for p in picked]}
     problems = validate_keyword_file(draft, section_keys, existing + planned, facts,
-                                     allowed_statuses)
+                                     allowed_statuses, head_words, prog_words)
     if problems:
         raise ValueError("keyword file not written: " + "; ".join(problems))
 
@@ -359,7 +371,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
         now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     doc = {"programme": slug, "decided_at": stamp, "keywords": rows}
     problems = validate_keyword_file(doc, section_keys, load_decisions(decisions_dir, slug),
-                                     facts, allowed_statuses)
+                                     facts, allowed_statuses, head_words, prog_words)
     if problems:                                  # should not happen after step 1
         raise ValueError("keyword file not written: " + "; ".join(problems))
     out.parent.mkdir(parents=True, exist_ok=True)

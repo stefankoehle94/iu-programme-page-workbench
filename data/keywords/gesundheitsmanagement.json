@@ -1,6 +1,6 @@
 {
   "programme": "gesundheitsmanagement",
-  "decided_at": "2026-12-02T12:13:30Z",
+  "decided_at": "2026-12-02T12:29:29Z",
   "keywords": [
     {
       "keyword": "gesundheitsmanagement studieren",
@@ -115,12 +115,12 @@
       "search_intent": "informational",
       "volume": null,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "career",
       "priority": "secondary",
       "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_ade3fdba25c1",
+      "decision_id": "d_42451af1b2bc",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_38674e",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_225992"

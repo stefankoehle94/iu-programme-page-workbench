@@ -744,3 +744,31 @@ def test_real_programmes_search_names_are_lists_of_strings():
     for p in progs["programmes"]:
         names = p.get("search_names", [])
         assert isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names)
+
+
+# ---------- heading targets must fit the section's heading words (page builder rule) ----------
+
+def test_heading_words_rule_unit():
+    from pipeline.keywords.candidates import placeable_target
+    words = {"career": {"was", "kann", "ich", "danach", "machen", "mit"}, "hero": None}
+    prog = {"x", "kurs"}
+    # "berufsfelder" is not a heading word of career -> section text
+    assert placeable_target("heading", "career", "x-kurs berufsfelder", prog, words) == "section"
+    # all words (minus the programme's) fit -> heading stays
+    assert placeable_target("heading", "career", "x-kurs danach", prog, words) == "heading"
+    # section without a heading -> section text
+    assert placeable_target("heading", "hero", "x-kurs danach", prog, words) == "section"
+    assert placeable_target("section", "career", "x-kurs berufsfelder", prog, words) == "section"
+
+
+def test_planted_heading_target_with_foreign_words_flagged():
+    # PLANTED: a heading keyword whose words are not in the section's heading words.
+    words = {"admission": {"kann", "ich", "das", "studieren"}, "head": None}
+    d = doc(kw(), kw("x-kurs berufsfelder", "secondary", target="heading", section="admission"))
+    probs = validate_keyword_file(d, SECTION_KEYS, [decision(k["keyword"]) for k in d["keywords"]],
+                                  FACTS, ALLOWED, heading_words=words, programme_words={"x", "kurs"})
+    assert has(probs, "heading")
+    ok = doc(kw(), kw("x-kurs studieren!", "secondary", target="heading", section="admission"))
+    probs = validate_keyword_file(ok, SECTION_KEYS, [decision(k["keyword"]) for k in ok["keywords"]],
+                                  FACTS, ALLOWED, heading_words=words, programme_words={"x", "kurs"})
+    assert not has(probs, "heading words")
