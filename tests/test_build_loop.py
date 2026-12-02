@@ -247,7 +247,7 @@ def test_result_shape_and_page_built_by_code(tmp_path):
     page, cfg = result["page"], fx.build_cfg()
     assert set(result) >= {"status", "page", "html", "report"}
     assert page["programme"] == "testprogramm"
-    assert page["h1"] == "Testprogramm (B.A.) studieren"
+    assert page["h1"] == "Testprogramm studieren"     # the primary keyword, exact (2026-12-02)
     assert page["cta"] == cfg["cta"]
     ids = [s["id"] for sec in page["sections"] for s in sec["sentences"]]
     assert ids == [f"s{i}" for i in range(1, len(ids) + 1)]
@@ -503,11 +503,12 @@ def test_coverage_of_an_empty_section_is_no_whatever_the_judge_says(tmp_path):
     assert full - empty == pytest.approx(1 / 5, abs=0.01)
 
 
-def test_h1_carries_the_degree_from_a_usable_degree_fact(tmp_path):
+def test_the_subline_carries_the_degree_from_a_usable_degree_fact(tmp_path):
     result = run(FakeRunner(), tmp_path=tmp_path)
-    assert result["page"]["h1"] == "Testprogramm (B.A.) studieren"
+    assert result["page"]["h1"] == "Testprogramm studieren"
+    assert result["page"]["h1_subline"] == "Bachelor · B.A."
     assert result["page"]["h1_fact_ids"] == ["f_deg"]
-    assert '<h1 data-fact-ids="f_deg"' in result["html"]
+    assert '<div class="h1-subline" data-fact-ids="f_deg"' in result["html"]
 
 
 def test_h1_without_a_usable_degree_fact_has_no_degree(tmp_path):
@@ -607,11 +608,11 @@ def test_a_value_the_judge_skips_is_dropped(tmp_path):
     assert "699 €" not in result["html"]
 
 
-def test_h1_uses_the_short_degree_in_brackets_from_a_long_degree_value(tmp_path):
+def test_the_subline_uses_the_short_degree_in_brackets_from_a_long_degree_value(tmp_path):
     doc = fx.fact_doc()
     for f in doc["facts"]:
         if f["id"] == "f_deg":
             f["value"] = "Bachelor of Arts (B.A.) Testprogramm"
             f["quote"] = "Du schließt mit dem Bachelor of Arts (B.A.) Testprogramm ab."
     result = run(FakeRunner(), doc=doc, tmp_path=tmp_path)
-    assert result["page"]["h1"] == "Testprogramm (B.A.) studieren"
+    assert result["page"]["h1_subline"] == "Bachelor · B.A."

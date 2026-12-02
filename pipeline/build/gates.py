@@ -496,7 +496,17 @@ def check_headings(page: dict, html: str, keyword_map: dict | None, build_cfg: d
                        checked=f"{checked} question headings")
 
 
-H1_NOTE = "; the H1 is built from the h1 template in config/build.yaml, not by the writer"
+H1_NOTE = "; the H1 is built by code from the primary keyword (config/build.yaml h1), not by the writer"
+
+
+def _phrase_norm(text: str) -> str:
+    return " " + " ".join(re.findall(r"\w+", str(text or "").lower())) + " "
+
+
+def phrase_in(keyword: str, text: str) -> bool:
+    """The keyword's words in this order, next to each other (case and punctuation ignored)."""
+    k = _phrase_norm(keyword)
+    return k.strip() != "" and k in _phrase_norm(text)
 
 
 def check_keyword_placement(page: dict, html: str, keyword_map: dict | None) -> CheckResult:
@@ -535,6 +545,17 @@ def check_keyword_placement(page: dict, html: str, keyword_map: dict | None) -> 
         elif in_h1 and v_in_h1:
             issues.append(f"H1 holds both the primary '{p}' and variant 1 '{v}' (never both)"
                           + H1_NOTE)
+    # the keyword counted in the H1 must stand there as an exact phrase, never split up by
+    # e.g. the degree ("X (B.A.) studieren"; the user, 2026-12-02)
+    if not issues:
+        v = variant["keyword"].strip() if variant else None
+        counted = [p] if in_h1 else [v] if v else []
+        if v and (set(kw_stems(p)) <= set(kw_stems(v)) or set(kw_stems(v)) <= set(kw_stems(p))):
+            counted = [p, v]               # same words: either one, as a phrase, is fine
+        if counted and not any(phrase_in(k, t["h1"]) for k in counted):
+            counted = counted[0]
+            issues.append(f"H1 holds the words of '{counted}' but not the exact phrase: "
+                          f"'{t['h1'].strip()}'" + H1_NOTE)
     return CheckResult("keyword_placement", "gate", not issues, None, issues,
                        input={"primary": p, "variant_1": variant["keyword"] if variant else None},
                        checked=f"title and H1 for primary '{p}'"

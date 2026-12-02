@@ -1,5 +1,6 @@
 """Decision (b), 2026-12-02: optional `short_name` per programme in config/programmes.yaml, used
-by the H1: "{short} studieren: {name} ({degree})". Offline, FakeRunner. Tests first.
+by the H1: "{short} studieren: {name}" (since 2026-12-02 the degree sits in the subline,
+never in the H1; tests/test_h1_keyword.py). Offline, FakeRunner. Tests first.
 
 Contracts pinned (from the brief):
   config/build.yaml: h1_short "{short} studieren: {name} ({degree})",
@@ -50,15 +51,14 @@ def h1_of(programme, **kw):
 
 def test_real_build_yaml_has_the_short_templates():
     cfg = fx.real_build_cfg()
-    assert cfg["h1_short"] == "{short} studieren: {name} ({degree})"
-    assert cfg["h1_short_no_degree"] == "{short} studieren: {name}"
-    assert cfg["h1"] == "{name} studieren" and cfg["h1_with_degree"] == "{name} ({degree}) studieren"
+    assert cfg["h1_short"] == "{short} studieren: {name}"
+    assert cfg["h1"] == "{name} studieren" and cfg["h1_subline"] == "{level} · {degree}"
 
 
 def test_short_name_h1_with_degree():
     page = h1_of(prog(short_name="TW"))
-    assert page["h1"] == "TW studieren: Testwissenschaft (B.A.)"
-    assert page["h1_fact_ids"] == ["f_deg"]
+    assert page["h1"] == "TW studieren: Testwissenschaft"
+    assert page["h1_subline"] == "Bachelor · B.A." and page["h1_fact_ids"] == ["f_deg"]
 
 
 def test_short_name_h1_without_degree_fact():
@@ -69,7 +69,7 @@ def test_short_name_h1_without_degree_fact():
 @pytest.mark.parametrize("short", [None, "", "   ", "\t"])
 def test_blank_or_missing_short_name_keeps_todays_h1(short):
     p = prog() if short is None else prog(short_name=short)
-    assert h1_of(p)["h1"] == "Testwissenschaft (B.A.) studieren"
+    assert h1_of(p)["h1"] == "Testwissenschaft studieren"
     assert h1_of(p, with_degree=False)["h1"] == "Testwissenschaft studieren"
     assert h1_of(prog())["h1"] == h1_of(p)["h1"]
 

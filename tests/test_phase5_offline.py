@@ -172,7 +172,7 @@ def test_a_sixth_programme_builds_from_programmes_yaml_alone(master_built):
     page = json.loads((root / "data/pages" / MASTER["slug"] / "page.json").read_text(
         encoding="utf-8"))
     assert page["h1"].startswith("Angewandte Testwissenschaft")
-    assert "M.Sc." in page["h1"]                       # degree from its own fact, not from code
+    assert "M.Sc." in page["h1_subline"]               # degree from its own fact, not from code
     assert report["programme"] == MASTER["slug"]
 
 

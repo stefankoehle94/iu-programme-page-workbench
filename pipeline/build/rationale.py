@@ -116,6 +116,10 @@ def _sections(report, page, build_cfg, derived) -> list:
     cfg = {s["key"]: s for s in build_cfg.get("sections") or []}
     order = [s["key"] for s in build_cfg.get("sections") or [] if s.get("question")]
     rows = []
+    head = report.get("h1") or {}
+    rows.append({"section": "h1", "heading": page.get("h1"),
+                 "why": head.get("why") or "not run: the report has no H1 decision",
+                 "question": None, "fact_ids": list(page.get("h1_fact_ids") or [])})
     for sec in page.get("sections") or []:
         key = sec["key"]
         ids = []

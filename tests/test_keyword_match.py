@@ -188,10 +188,12 @@ def real():
     return page, html, km
 
 
-def test_real_page_h1_with_degree_in_brackets_passes_placement():
+def test_plant_real_page_h1_with_degree_in_brackets_fails_placement():
+    """The frozen real page (built before 2026-12-02) put "(B.A.)" between the keyword's words:
+    the user's feedback case. The H1 must hold the primary as an exact phrase."""
     page, html, km = real()
     r = check_keyword_placement(page, html, km)
-    assert status(r) == "pass" and r.issues == [], r.issues
+    assert status(r) == "fail" and any("exact phrase" in i for i in r.issues), r.issues
 
 
 def test_real_page_hero_holds_duales_studium_despite_inflection_and_filler():
@@ -268,9 +270,9 @@ def placement(h1, title, primary, variant, page=None):
     return check_keyword_placement(page or fx.good_page(), html, km)
 
 
-def test_h1_with_degree_in_brackets_holds_the_primary():
+def test_plant_h1_with_degree_in_brackets_splits_the_primary():
     r = placement("Testfach (B.A.) studieren", "Testfach studieren: Infos", "testfach studieren", "testfach studium")
-    assert status(r) == "pass", r.issues
+    assert status(r) == "fail" and "exact phrase" in r.issues[0], r.issues
 
 
 def test_same_stem_primary_and_variant_in_the_h1_are_not_both():

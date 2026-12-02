@@ -1,5 +1,5 @@
-"""keyword_placement on a layer page (offline tree run 2026-12-02): "Soziale Arbeit (B.A.)
-studieren – Duales Studium" holds the word "Studium" from the study model's own name, so the
+"""keyword_placement (offline tree run 2026-12-02; since the scope reduction the degree is no
+longer in the H1): "Testfach studieren – Duales Studium" holds the word "Studium" from the study model's own name, so the
 H1 looked like it held both the primary "… studieren" and variant 1 "… studium"."""
 from pipeline.build.gates import check_keyword_placement
 from pipeline.checks.text import status
@@ -14,7 +14,7 @@ def html(h1):
 
 def test_model_name_words_dont_make_a_both_failure():
     page = {"meta": {"model": "Duales Studium"}}
-    r = check_keyword_placement(page, html("Testfach (B.A.) studieren – Duales Studium"), KMAP)
+    r = check_keyword_placement(page, html("Testfach studieren – Duales Studium"), KMAP)
     assert status(r) == "pass", r.issues
 
 

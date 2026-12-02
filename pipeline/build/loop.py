@@ -201,6 +201,54 @@ def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[di
     return kept, dropped
 
 
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", str(text or ""))
+
+
+def h1_heading(programme: dict, keyword_map: dict | None, build_cfg: dict,
+               degree_facts: list[dict]) -> dict:
+    """The H1 and its subline (the user, 2026-12-02): the H1 is the primary keyword as an exact
+    phrase, in display case (programme-name words keep the name's casing, config h1_nouns are
+    capitalised, the rest lower case); the degree sits in the subline ("Bachelor · B.A."),
+    never between the keyword's words. Without a usable primary that names the programme:
+    the h1 template. Returns {h1, subline, fact_ids, keyword, why}."""
+    from pipeline.build.gates import _primary_and_variant
+    from pipeline.facts import degree_level
+    name, short = programme["name"], str(programme.get("short_name") or "").strip()
+    primary = (_primary_and_variant(keyword_map)[0] or {}).get("keyword", "").strip()
+    known = {w.lower(): w for w in _words(name) + _words(short)}
+    nouns = {n.lower(): n for n in build_cfg.get("h1_nouns") or []}
+    kw_words = [w.lower() for w in _words(primary)]
+    names_programme = bool(kw_words) and (
+        {w.lower() for w in _words(name)} <= set(kw_words)
+        or (short and {w.lower() for w in _words(short)} <= set(kw_words)))
+    if names_programme:
+        words = [known.get(w) or nouns.get(w) or w for w in kw_words]
+        h1 = " ".join(words)
+        h1 = h1[:1].upper() + h1[1:]
+        if short and not {w.lower() for w in _words(name)} <= set(kw_words):
+            h1 += f": {name}"                  # the short name alone: say the full name too
+        why = (f"H1 = primary keyword '{primary}' as an exact phrase (config h1_nouns for "
+               "capitals)")
+    else:
+        h1 = (build_cfg["h1_short"].format(short=short, name=name) if short
+              else build_cfg["h1"].format(name=name))
+        why = ("H1 from the h1 template: " + (f"the primary keyword '{primary}' does not name "
+               "the programme" if primary else "no primary keyword in the keyword map"))
+    degree = sorted(degree_facts, key=lambda f: f["id"])[:1]
+    subline, ids = None, []
+    if degree:
+        short_deg = re.findall(r"\(([^()]+)\)", degree[0]["value"])
+        deg = short_deg[0] if short_deg else degree[0]["value"]
+        level = degree_level(deg)
+        subline = (build_cfg.get("h1_subline", "{level} · {degree}")
+                   .format(level=level.capitalize(), degree=deg) if level else deg)
+        ids = [degree[0]["id"]]
+        why += f"; the degree '{deg}' sits in the subline, never between the keyword's words"
+    return {"h1": h1, "subline": subline, "fact_ids": ids, "keyword": primary or None,
+            "why": why}
+
+
 def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
              keyword_map: dict | None = None) -> dict:
     """Writer output → page.json: fixed headings, sentence ids s1…sN, code-built tables, CTA,
@@ -233,24 +281,11 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             entry["sentences"] = numbered((by_key.get(sec["key"]) or {}).get("sentences") or [])
             entry["table"] = _tables(sec, usable, labels, build_cfg)
         sections.append(entry)
-    degree = sorted((f for f in usable if f["field"] == "degree"), key=lambda f: f["id"])
-    short = re.findall(r"\(([^()]+)\)", degree[0]["value"]) if degree else []
-    model = label = ""                # the overview names no single study model
-    deg = (short[0] if short else degree[0]["value"]) if degree else None
-    # optional short_name (config/programmes.yaml, the user 2026-12-02: "Short name in
-    # heading"), e.g. when the primary keyword uses an abbreviation of the programme name
-    short_name = str(programme.get("short_name") or "").strip()
-    if short_name:
-        h1 = (build_cfg["h1_short"].format(short=short_name, name=programme["name"], degree=deg, model=model, label=label)
-              if degree else build_cfg["h1_short_no_degree"].format(short=short_name,
-                                                                   name=programme["name"],
-                                                                   model=model, label=label))
-    else:
-        h1 = (build_cfg["h1_with_degree"].format(name=programme["name"], degree=deg, model=model, label=label)
-              if degree else build_cfg["h1"].format(name=programme["name"], model=model, label=label))
+    head = h1_heading(programme, keyword_map, build_cfg,
+                      [f for f in usable if f["field"] == "degree"])
     return {"programme": programme["slug"], "title": out["title"],
-            "meta_description": out["meta_description"], "h1": h1,
-            "h1_fact_ids": [degree[0]["id"]] if degree else [],
+            "meta_description": out["meta_description"], "h1": head["h1"],
+            "h1_subline": head["subline"], "h1_fact_ids": head["fact_ids"],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
             "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped}
 
@@ -605,6 +640,8 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     build_cfg = {**build_cfg, "sections": shown}
     skipped = {k["keyword"] for k in (plan or {}).get("skipped", [])}
     report["keywords_skipped"] = list((plan or {}).get("skipped", []))
+    report["h1"] = h1_heading(programme, keyword_map, build_cfg,
+                              [f for f in usable if f["field"] == "degree"])
     report["faq_dropped"] = []
     # The writer and reviser never see a price fact that isn't the regular price (review
     # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
@@ -616,12 +653,24 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                          for s in build_cfg["sections"] if s.get("question")]
     read_target = (rules.get("readability") or {}).get("target_min")
     best, candidate, prev_page, prev_failures = None, None, None, None
+    read_tried: list[dict] = []
     kw_cfg = build_cfg.get("keywords") or {}
+
+    def note_readability(sc: dict) -> None:
+        """The kept round still reads too hard after every round: say what was tried."""
+        score = round(100 * sc["parts"]["readability"], 1)
+        if read_target is None or "readability" in sc["not_run"] or score >= read_target:
+            return
+        report["readability_unmet"] = {
+            "score": score, "target": read_target, "tried": list(read_tried),
+            "why": f"{len(read_tried)} round(s) of rewriting (docs/style_guide.md: short "
+                   "sentences, plain words) did not reach the target"}
 
     def finish(r: dict) -> dict:
         """Release decision for a round that passed every gate and the score."""
         page, html, verdict, n, sc, checks = (r[k] for k in ("page", "html", "verdict", "n",
                                                                "sc", "checks"))
+        note_readability(sc)
         report["passed_round"] = n
         decision_not_run[:] = r["not_run"]
         report["trace"] = _trace(page, verdict, facts_by_id, source_urls, source_info or {})
@@ -737,18 +786,25 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                 "checks": checks, "not_run": round_not_run, "faq_dropped": faq_dropped}
         if best is None or rank < best[0]:
             best = (rank, page, html, n, verdict)
+        read_score = round(100 * sc["parts"]["readability"], 1)
+        # readability is a score, not a gate, but below target it still gets reviser rounds
+        # until it is met or the rounds run out (the user, 2026-12-02)
+        read_gap = round(max(0.0, read_target - read_score), 1) \
+            if read_target is not None and "readability" not in sc["not_run"] else 0.0
+        read_tried.append({"round": n, "score": read_score})
         if not failed and sc["total"] >= settings["target_score"]:
-            if not kw_missing and not weak:
+            if not kw_missing and not weak and not read_gap:
                 return finish(this)
-            # passes, but keywords are missing or a section is weak (refinement rubric): keep
-            # the best such round and try once more while rounds remain
-            cand_rank = (kw_missing, len(weak), -sc["total"])
+            # passes, but keywords are missing, a section is weak (refinement rubric) or the
+            # page reads too hard: keep the best such round and try again while rounds remain
+            cand_rank = (kw_missing, len(weak), read_gap, -sc["total"])
             no_progress = candidate is not None and cand_rank[:2] >= candidate[0][:2]
             if candidate is None or cand_rank < candidate[0]:
                 candidate = (cand_rank, this)
-            if no_progress:
+            if no_progress and not read_gap:
                 # another round fixed neither a keyword nor a weak section: stop spending and
-                # release the best candidate (code review 2026-12-02)
+                # release the best candidate (code review 2026-12-02). Not while readability
+                # is below target: that runs until the rounds run out.
                 return finish(candidate[1])
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["faq_dropped"] = faq_dropped
@@ -766,7 +822,6 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                 "placement": next((g.issues for g in gates if g.name == "keyword_placement"
                                    and status(g) == "fail"), []),
                 "rules": rules_for(["keywords", *kw_failed], build_cfg)}
-        read_score = round(100 * sc["parts"]["readability"], 1)
         if read_target is not None:
             hard = sorted((p for p in paragraph_readability(prose_html(page), rules)
                            if p["score"] is not None),
@@ -779,6 +834,7 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     if candidate is not None:
         return finish(candidate[1])
     kept = report["rounds"][best[3] - 1]
+    note_readability(kept["score"])
     decision_not_run[:] = kept["not_run"]
     below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
                   and g["status"] == "fail" and g.get("issues")), None)

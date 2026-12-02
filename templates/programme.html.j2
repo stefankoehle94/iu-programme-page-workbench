@@ -46,7 +46,9 @@
 <div class="container">
 {% if s.key == "hero" %}
 <div class="hero-text">
-<h1{% if page.h1_fact_ids %} data-fact-ids="{{ page.h1_fact_ids | join(' ') }}"{% endif %}><span class="hl">{{ page.h1 }}</span></h1>
+<h1><span class="hl">{{ page.h1 }}</span></h1>
+{# The degree sits in the subline, never inside the keyword H1 (the user, 2026-12-02). #}
+{% if page.h1_subline %}<div class="h1-subline"{% if page.h1_fact_ids %} data-fact-ids="{{ page.h1_fact_ids | join(' ') }}"{% endif %}>{{ page.h1_subline }}</div>{% endif %}
 {% for c in s.sentences %}<p><span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}"{% endif %}>{{ c.text }}</span></p>
 {% endfor %}
 {# The one primary CTA sits in the hero, above the fold (Stefan via Control, 2026-12-02). #}

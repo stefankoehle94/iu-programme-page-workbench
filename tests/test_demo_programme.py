@@ -42,9 +42,10 @@ def test_the_overview_is_brief_only(droot):
     assert registry.programmes(droot)[0]["origin"] == "request"
 
 
-def test_the_h1_names_the_programme_and_its_degree(droot):
+def test_the_h1_is_the_primary_keyword_and_the_subline_the_degree(droot):
     page = json.loads((droot / f"data/pages/{demo.SLUG}/page.json").read_text(encoding="utf-8"))
-    assert demo.NAME in page["h1"] and "B.Sc." in page["h1"]
+    assert page["h1"].lower() == "klangökologie studieren"          # the primary, exact
+    assert page["h1_subline"] == "Bachelor · B.Sc."
 
 
 # ---------- facts come only from the brief; the rest is a gap ----------

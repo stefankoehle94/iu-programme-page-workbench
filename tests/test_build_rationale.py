@@ -185,7 +185,8 @@ def test_on_page_missing_and_skipped_come_from_the_report(ctx):
 # ---------- sections ----------
 
 def test_sections_follow_page_order_with_why_question_and_fact_ids(ctx, good):
-    rows = [r for r in good["sections"] if r.get("section") != "fact_box"]
+    rows = [r for r in good["sections"] if r.get("section") not in ("fact_box", "h1")]
+    assert good["sections"][0]["section"] == "h1"          # the H1 decision comes first
     assert [r["section"] for r in rows] == [s["key"] for s in ctx["page"]["sections"]]
     for row, sec in zip(rows, ctx["page"]["sections"]):
         assert set(row) >= {"section", "heading", "why", "question", "fact_ids"}

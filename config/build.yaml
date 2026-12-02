@@ -5,14 +5,15 @@
 # Only facts with these statuses may appear on a page (Stefan, 2026-12-02).
 allowed_statuses: [approved, auto_accepted]
 
-# H1: programme name from config/programmes.yaml; the degree only when a usable degree fact
-# exists (then the H1 cites that fact). Approved blueprint: "{Programme} ({degree}) studieren".
+# H1 (the user, 2026-12-02): the primary keyword as an exact phrase ("<Programme>
+# studieren"), built by code (pipeline/build/loop.h1_heading). Words of the programme name keep
+# its casing; h1_nouns are capitalised; the rest is lower case. The degree goes into the
+# subline ("Bachelor · B.A."), never between the keyword's words. Without a primary keyword
+# that names the programme: the h1 template (h1_short with a short_name in programmes.yaml).
 h1: "{name} studieren"
-h1_with_degree: "{name} ({degree}) studieren"
-# a programme with short_name in config/programmes.yaml (the user, 2026-12-02: "Short name in
-# heading"), e.g. when the primary keyword uses the short name
-h1_short: "{short} studieren: {name} ({degree})"
-h1_short_no_degree: "{short} studieren: {name}"
+h1_short: "{short} studieren: {name}"
+h1_subline: "{level} · {degree}"
+h1_nouns: [Studium, Fernstudium, Bachelor, Master, Abitur, Vollzeit, Teilzeit, Duales]
 
 # Section order = the deciding questions (Handover §2, plus "content" from 2026-12-02). Headings are fixed text.
 # question: true = counts for decision coverage.
