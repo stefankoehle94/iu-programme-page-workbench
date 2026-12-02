@@ -223,3 +223,83 @@ def test_plant_tried_line_claims_nothing_the_report_does_not_show():
     assert "not recorded" in none and "automatic fix" not in none
     assert "round 1" in one and "further round" not in one
     assert "2 rounds" in many and "worked on it" not in many and "failed in each" in many
+
+
+# ---- open_checks from the build report (Build pages items 6–12, 2026-12-03) ----
+
+def _open(name="tone_voice", button="edit_rule", owner="writer", **kw):
+    return {"name": name, "group": "Tone & voice", "status": "fail", "owner": owner,
+            "tried": [{"round": 1, "agent": "writer", "status": "fail", "issues": 3},
+                      {"round": 2, "agent": "reviser", "status": "fail", "issues": 1}],
+            "changed": "3 → 1 issue(s) over 2 round(s)",
+            "why_not_fixed": "2 round(s) of writing and revising did not fix it; still: too formal",
+            "user_action": {"label": "Edit the style rule", "button": button}, "also": [], **kw}
+
+
+def test_open_check_gives_the_three_lines_and_its_own_button():
+    from app.page_checks import explain_open
+    x = explain_open(_open())
+    assert "round 1 (writer): fail, 3 issue(s)" in x["tried"] and "3 → 1" in x["tried"]
+    assert "too formal" in x["why"] and x["do"] == "Edit the style rule"
+    assert x["button"] == "edit_rule" and x["label"] == "Edit the style rule"
+
+
+def test_every_report_button_is_known():
+    from app.page_checks import ACTIONS
+    for b in ("upload_source", "accept_gap", "accept_keyword_skip", "accept_readability",
+              "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts"):
+        assert b in ACTIONS
+
+
+def test_plant_unknown_button_falls_back_to_rebuild_never_nothing():
+    """PLANT: a button the app doesn't know must still give one working action."""
+    from app.page_checks import explain_open
+    x = explain_open(_open(button="teleport"))
+    assert x["button"] == "rebuild" and x["label"]
+
+
+def test_plant_pipeline_error_is_never_handed_to_the_user_as_theirs():
+    from app.page_checks import explain_open
+    x = explain_open(_open(owner="pipeline_error", button="edit_rule"))
+    assert x["button"] == "rebuild" and "pipeline" in x["do"].lower()
+
+
+def test_open_check_without_tries_says_so():
+    from app.page_checks import explain_open
+    assert "No round tried it" in explain_open(_open(tried=[], changed="not tried"))["tried"]
+
+
+def test_merge_open_attaches_items_and_adds_missing_rows():
+    """An open check the rows don't list (e.g. readability_unmet) still gets its row."""
+    from app.page_checks import merge_open
+    rows = [{"name": "tone_voice", "label": "Tone", "status": "fail", "why": "x", "history": [],
+             "checked": "", "evidence": [], "next": ""}]
+    out = merge_open(rows, [_open(), _open(name="readability", button="accept_readability")])
+    by = {r["name"]: r for r in out}
+    assert by["tone_voice"]["open"]["name"] == "tone_voice"
+    assert by["readability"]["status"] == "fail" and by["readability"]["open"]
+
+
+def test_plant_broken_open_checks_never_crash_or_hide_rows():
+    from app.page_checks import merge_open
+    rows = [{"name": "a", "label": "A", "status": "fail", "why": "", "history": [],
+             "checked": "", "evidence": [], "next": ""}]
+    assert merge_open(rows, "junk") == rows and merge_open(rows, [None, 3, {}]) == rows
+
+
+def test_iu_framing_is_not_a_facts_check_any_more():
+    from app.page_checks import GROUP_OF
+    assert GROUP_OF.get("iu_framing") != "Facts & trust"
+
+
+def test_heading_line_shows_h1_and_subline():
+    from app.page_checks import heading_line
+    assert heading_line({"h1": {"h1": "Psych", "subline": "Bachelor · B.Sc."}}) == "Psych · Bachelor · B.Sc."
+    assert heading_line({"h1": {"h1": "Psych", "subline": None}}) == "Psych"
+    assert heading_line({}) is None and heading_line(None) is None
+
+
+def test_plant_same_check_twice_in_the_report_gets_one_row():
+    from app.page_checks import merge_open
+    out = merge_open([], [_open(name="x"), _open(name="x")])
+    assert [r["name"] for r in out] == ["x"]

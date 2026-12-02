@@ -157,8 +157,7 @@ GROUP_ORDER = ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
                "Structure & next step", "Performance"]
 GROUP_OF = {
     **dict.fromkeys(["claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-                     "no_proof_on_page", "top_facts", "price_label", "external_framing",
-                     "iu_framing", "support"], "Facts & trust"),
+                     "no_proof_on_page", "top_facts", "price_label", "external_framing", "support"], "Facts & trust"),
     **dict.fromkeys(["du", "no_pressure", "glossary", "tone_voice", "style_guide_fit"],
                     "Tone & voice"),
     **dict.fromkeys(["readability", "refinement"], "Readability"),
@@ -228,3 +227,73 @@ def explain_failure(r: dict, open_items: bool) -> dict:
                       "the gap)."}
     do, button = _DO[group]
     return {"tried": tried, "why": why, "do": do, "button": button}
+
+
+# ---------- open checks from the build report (Build pages, 2026-12-03) ----------
+# The report's open_checks name the action per check (config/build.yaml check_fixes); the app
+# only renders it. Every button here has a handler in app/main.py (_open_action).
+ACTIONS = {"upload_source", "accept_gap", "accept_keyword_skip", "accept_readability",
+           "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts"}
+
+
+def explain_open(item: dict) -> dict:
+    """The three lines + the one button for an open check, from the report alone."""
+    tries = [t for t in item.get("tried") or [] if isinstance(t, dict)]
+    parts = []
+    for t in tries:
+        who = f" ({t['agent']})" if t.get("agent") else ""
+        what = (f"{t.get('status')}, {t.get('issues')} issue(s)" if "issues" in t
+                else f"score {t.get('score')}")
+        parts.append(f"round {t.get('round')}{who}: {what}")
+    tried = ("; ".join(parts) + (f". Change: {item['changed']}." if item.get("changed") else ".")
+             if parts else "No round tried it.")
+    why = str(item.get("why_not_fixed") or "No reason was recorded.")
+    why = why[:1].upper() + why[1:]
+    act = item.get("user_action") if isinstance(item.get("user_action"), dict) else {}
+    button, label = act.get("button"), act.get("label")
+    if item.get("owner") == "pipeline_error":
+        return {"tried": tried, "why": why, "button": "rebuild", "label": "Rebuild this page",
+                "do": "This is a pipeline error, not yours: the agents should have fixed it. "
+                      "Rebuild the page.", "also": []}
+    if button not in ACTIONS:
+        button, label = "rebuild", "Rebuild this page"
+    also = [a for a in item.get("also") or []
+            if isinstance(a, dict) and a.get("button") in ACTIONS and a.get("button") != button]
+    return {"tried": tried, "why": why, "do": label or BUTTON_TEXT["rebuild"],
+            "button": button, "label": label or BUTTON_TEXT["rebuild"], "also": also}
+
+
+def merge_open(rows: list[dict], items) -> list[dict]:
+    """Attach each open check to its row ('open'); an open check without a row gets one, so
+    nothing the build left open is hidden. Junk in the report changes nothing."""
+    items = [i for i in items if isinstance(i, dict) and i.get("name")] \
+        if isinstance(items, list) else []
+    if not items:
+        return rows
+    out = [dict(r) for r in rows]
+    by = {r["name"]: r for r in out}
+    seen = set()
+    for i in items:
+        if i["name"] in seen:                # the same check twice: the first one counts
+            continue
+        seen.add(i["name"])
+        if i["name"] in by:
+            by[i["name"]]["open"] = i
+            if by[i["name"]]["status"] not in ("fail", "not_run"):
+                by[i["name"]]["status"] = i.get("status") if i.get("status") in ("fail", "not_run") else "fail"
+        else:
+            r = _row(i["name"], i.get("status") if i.get("status") in ("fail", "not_run") else "fail",
+                     why=str(i.get("why_not_fixed") or ""))
+            r["open"] = i
+            out.append(r)
+            by[i["name"]] = r
+    return out
+
+
+def heading_line(report) -> str | None:
+    """The page's H1 and its subline (level · degree) from the report."""
+    h = (report or {}).get("h1") if isinstance(report, dict) else None
+    if not isinstance(h, dict) or not h.get("h1"):
+        return None
+    sub = h.get("subline") or (report or {}).get("h1_subline")
+    return f"{h['h1']} · {sub}" if sub else str(h["h1"])

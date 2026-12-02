@@ -549,8 +549,12 @@ def page_detail(prog: dict, row: dict) -> None:
     except (OSError, ValueError):
         recheck = None
     checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
+    checks = page_checks.merge_open(checks, (rep or {}).get("open_checks") if isinstance(rep, dict) else None)
     score = f" · score {row['score']:.1f}" if isinstance(row.get("score"), (int, float)) else ""
     built = rep.get("built_at") if isinstance(rep, dict) else None
+    head = page_checks.heading_line(rep)
+    if head:
+        st.html(f"<p class='wb-small'>Page heading: {escape(head)}</p>")
     st.caption(f"{row['status']}{score}"
                + (f" · built {exception_view.when(built)} by the agents" if built else ""))
     if isinstance(recheck, dict):
@@ -601,14 +605,27 @@ def page_detail(prog: dict, row: dict) -> None:
 
 def _failed_check(c: dict, row: dict, pid: str) -> None:
     """Reset checklist item 12: what the agents tried, why it still fails, what you can do now
-    and the one button that does it."""
-    x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
+    and the button that does it. The build report's open_checks decide the action; a check
+    the report doesn't explain falls back to the round history."""
+    if isinstance(c.get("open"), dict):
+        x = page_checks.explain_open(c["open"])
+    else:
+        x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
     st.html(f"<div class='wb-fail-row'><b>{ICON[c['status']]} {escape(c['label'])}</b>"
             f"<dl class='wb-check'><dt>What the agents tried</dt><dd>{escape(x['tried'])}</dd>"
             f"<dt>Why it still fails</dt><dd>{escape(x['why'])}</dd>"
             f"<dt>What you can do</dt><dd>{escape(x['do'])}</dd></dl></div>")
-    label = page_checks.BUTTON_TEXT[x["button"]]
+    kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
+    if kws:
+        st.html("<p class='wb-small'>Missing keywords: " + escape(" · ".join(
+            f"{k.get('keyword')} ({k.get('why')})" for k in kws if isinstance(k, dict))) + "</p>")
     key = f"fc-{c['name']}"
+    if "label" in x:                                   # an open check from the report
+        _open_action(x["button"], x["label"], c, row, pid, key)
+        for i, a in enumerate(x.get("also") or []):
+            _open_action(a["button"], a.get("label") or a["button"], c, row, pid, f"{key}-also{i}")
+        return
+    label = page_checks.BUTTON_TEXT[x["button"]]
     if x["button"] == "improve":
         st.link_button(label, f"?screen=pages&page={quote(row['programme'], safe='')}&ask=improve",
                        help="Opens the chat about this page.", key=key)
@@ -621,6 +638,81 @@ def _failed_check(c: dict, row: dict, pid: str) -> None:
     else:
         st.link_button(label, f"?screen=workspace&page={quote(row['programme'], safe='')}",
                        help="The open decision is at the top of this page.", key=key)
+
+
+def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str) -> None:
+    """One handler per report button (config/build.yaml check_fixes). Each does what its label
+    says; nothing here is a link to nowhere."""
+    slug = row["programme"]
+    if button == "rebuild":
+        if st.button(label, key=key, help="Writer + reviser run again on this page. Saved "
+                                          "sources, facts and keywords are reused."):
+            start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
+    elif button == "run_lighthouse":
+        if st.button(label, key=key, help="Runs every check again on the page as it is, "
+                                          "Lighthouse included (about 40 s). No new text."):
+            start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
+    elif button == "run_keywords":
+        if st.button(label, key=key, help="Runs the whole process again, keyword step "
+                                          "included; saved sources and answers are reused. Paid "
+                                          "volumes still need your approval."):
+            start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    elif button == "edit_rule":
+        st.link_button(label, "?screen=rules", key=key,
+                       help="Opens Rules & knowledge, where the style and template rules live.")
+    elif button == "open_facts":
+        with st.popover(label, key=key):
+            doc = _facts_doc(slug) or {}
+            facts = [f for f in doc.get("facts") or [] if isinstance(f, dict)]
+            if not facts:
+                st.caption("No facts saved for this programme yet.")
+            else:
+                st.dataframe(pd.DataFrame([{"Fact": f.get("field"), "Value": f.get("value"),
+                                            "Status": f.get("status"), "Id": f.get("id")}
+                                           for f in facts]), **WIDE)
+                st.caption("To change one, use the Facts tab below.")
+    elif button == "upload_source":
+        hosts = list(((load_yaml("config/sources.yaml").get("tiers") or {}).get(1) or {})
+                     .get("domains") or [])
+        with st.popover(label, key=key):
+            st.caption("Open the iu.de page that states it, save it as HTML (browser: File → "
+                       "Save page as) and upload it here. The page then runs again with it.")
+            url = st.text_input("The page's address", key=f"{key}-url",
+                                placeholder=f"https://{hosts[0]}/…" if hosts else "https://…")
+            up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-file")
+            if st.button("Save source and run again", key=f"{key}-go", disabled=not (url and up)):
+                gap = next((e for e in row["open_items"]
+                            if e.get("exception_kind") == "top_fact_gap"), None)
+                _save_proof(slug, gap or {"step": "facts", "subject": f"check:{c['name']}",
+                                          "id": None}, url, up, "", hosts)
+    elif button == "accept_gap":
+        gaps = [e for e in row["open_items"] if e.get("exception_kind") == "top_fact_gap"]
+        if not gaps:
+            st.button(label, key=key, disabled=True,
+                      help="No open gap to accept: the decision log has none for this page.")
+        for i, e in enumerate(gaps):
+            field = (e.get("evidence") or {}).get("field") or str(e.get("subject", "")).removeprefix("field:")
+            if st.button(f"{label}: {field}" if len(gaps) > 1 else label, key=f"{key}-{i}",
+                         help="The page says nothing about it. It is checked again when a "
+                              "source appears."):
+                _user_resolves(slug, e, "gap accepted by the user",
+                               also_closes=e.get("_also_closes") or [])
+    elif button in ("accept_keyword_skip", "accept_readability"):
+        st.caption("Recorded in the decision log only: the build does not read it yet, so the "
+                   "check stays open.")
+        done = any(d.get("action") == "accept" and d.get("who") == "user"
+                   and d.get("subject") == f"check:{c['name']}"
+                   and (d.get("evidence") or {}).get("page") == pid
+                   for d in decisionlog.load_decisions_safe(DECISIONS, slug)[0] or [])
+        if st.button(label, key=key, disabled=done,
+                     help="Already recorded." if done else "Saves your decision in the decision log."):
+            decisionlog.append_decision(
+                DECISIONS, slug, step="seo" if button == "accept_keyword_skip" else "write",
+                subject=f"check:{c['name']}", action="accept", who="user",
+                reason=f"{label} (the user, page view)", evidence={"check": c["name"], "page": pid})
+            st.rerun()
+    else:                                     # explain_open never lets one through
+        st.caption("No action is known for this check.")
 
 
 def page_preview(prog: dict, row: dict) -> None:

@@ -115,3 +115,59 @@ def test_other_screens_render(root, screen):
     _run(screen=screen)
 
 
+
+
+def _with_open_checks(root, items, h1=None):
+    p = root / "data/pages" / SLUG / "report.json"
+    rep = json.loads(p.read_text())
+    rep["open_checks"] = items
+    if h1:
+        rep["h1"] = h1
+    p.write_text(json.dumps(rep))
+
+
+def test_open_checks_from_the_report_drive_the_buttons(root):
+    """Control 2026-12-03: each failed-check row shows the report's own action as a button."""
+    _with_open_checks(root, [
+        {"name": "keyword_minimum", "group": "SEO & keywords", "status": "fail", "owner": "keywords",
+         "tried": [{"round": 1, "agent": "writer", "status": "fail", "issues": 2}], "changed": "2 issue(s) over 1 round(s)",
+         "why_not_fixed": "some keywords could not be placed: 60 % < 75 %",
+         "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"},
+         "also": [], "keywords": [{"keyword": "musterfach fernstudium", "why": "not at its target"}]},
+        {"name": "readability", "group": "Readability", "status": "fail", "owner": "writer", "tried": [],
+         "changed": "40 → 45 (target 50)", "why_not_fixed": "the rounds ran out",
+         "user_action": {"label": "Accept this readability", "button": "accept_readability"}, "also": []}],
+        h1={"h1": "Musterfach studieren", "subline": "Bachelor · B.A."})
+    at = _run(screen="workspace", page=SLUG)
+    labels = [b.proto.label for b in at.button]
+    assert "Accept the missing keywords as skipped" in labels and "Accept this readability" in labels
+    t = _text(at)
+    assert "Page heading: Musterfach studieren · Bachelor · B.A." in t
+    assert "musterfach fernstudium" in t                   # the missing keyword, with its reason
+
+
+def test_accept_keyword_skip_writes_a_user_decision(root):
+    _with_open_checks(root, [
+        {"name": "keyword_minimum", "status": "fail", "owner": "keywords", "tried": [],
+         "why_not_fixed": "x", "also": [],
+         "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"}}])
+    at = _run(screen="workspace", page=SLUG)
+    next(b for b in at.button if b.proto.label == "Accept the missing keywords as skipped").click().run()
+    from pipeline.decisions import load_decisions
+    d = [x for x in load_decisions(root / "data/decisions", SLUG) if x.get("action") == "accept"]
+    assert d and d[-1]["who"] == "user" and d[-1]["subject"] == "check:keyword_minimum"
+
+
+def test_plant_accept_without_a_reader_says_so_before_the_click_and_logs_once(root):
+    """PLANT (review 2026-12-03): no button may promise more than it does."""
+    _with_open_checks(root, [
+        {"name": "keyword_minimum", "status": "fail", "owner": "keywords", "tried": [],
+         "why_not_fixed": "x", "also": [],
+         "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"}}])
+    at = _run(screen="workspace", page=SLUG)
+    assert "the build does not read it yet" in _text(at)
+    btn = lambda: next(b for b in at.button if b.proto.label == "Accept the missing keywords as skipped")
+    btn().click().run()
+    assert btn().disabled                                   # a second click can't log it twice
+    from pipeline.decisions import load_decisions
+    assert len([x for x in load_decisions(root / "data/decisions", SLUG) if x.get("action") == "accept"]) == 1
