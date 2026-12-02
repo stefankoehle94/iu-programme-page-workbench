@@ -236,3 +236,14 @@ def test_general_fact_decided_once_across_model_groups(sources_dir):  # noqa: F8
     doc, dec = run([g, m1, m2], sources_dir)
     subj = [d for d in dec if d["subject"] == "gen"]
     assert len(subj) == 1
+
+
+def test_changed_gap_reason_is_logged_again(tmp_path):
+    """A gap whose reason changed (e.g. no longer waiting for a hand-saved page) gets a new line;
+    the same reason again writes nothing."""
+    d1 = {"step": "facts", "subject": "field:accreditation", "action": "gap",
+          "reason": "No accepted fact (waiting for hand-saved source).", "evidence": {"field": "accreditation"}}
+    d2 = {**d1, "reason": "No accepted fact (independent source checked, no matching statement)."}
+    assert log_new_decisions(tmp_path, "x", [d1]) == 1
+    assert log_new_decisions(tmp_path, "x", [d1]) == 0
+    assert log_new_decisions(tmp_path, "x", [d2]) == 1

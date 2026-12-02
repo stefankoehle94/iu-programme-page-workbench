@@ -403,8 +403,9 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
             if prev and prev["who"] == "user":
                 continue                          # the user's overrule stands
             if prev and prev["action"] == d["action"] and \
-                    prev["evidence"].get("value") == d["evidence"].get("value"):
-                continue
+                    prev["evidence"].get("value") == d["evidence"].get("value") and \
+                    (d["action"] != "gap" or prev["reason"] == d["reason"]):
+                continue                          # a gap whose reason changed is logged again
         append_decision(base_dir, slug, **d)
         n += 1
     for e in open_exceptions(old):

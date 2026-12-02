@@ -59,8 +59,7 @@ independent_pages:
     programme: null                                              # Hochschulzugang über berufliche Bildung
 # Pages only a person can save (open the url in a browser, "Save as… > Web page, HTML only",
 # store it under `file`). Until the file exists, its fields are gaps "waiting for hand-saved source".
-hand_saved_pages:
-  - url: https://antrag.akkreditierungsrat.de/   # TODO: the Soziale Arbeit B.A. entry; the user picks the exact page
-    programme: soziale-arbeit
-    file: data/hand_saved/akkreditierungsrat_soziale-arbeit.html
-    fields: [accreditation]
+# Accreditation stays a gap for now (the user, 2026-12-02: "Leave it as a gap"). To fill it
+# later, add an entry: {url: <exact register page>, programme: <slug>, file: data/hand_saved/<name>.html,
+# fields: [accreditation]}.
+hand_saved_pages: []

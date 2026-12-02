@@ -1248,7 +1248,7 @@
       "question": "recognition",
       "authority": "external",
       "risk": "high",
-      "reason": "waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
+      "reason": "independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it"
     },
     {
       "field": "next_degree",
@@ -2599,14 +2599,7 @@
       "src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html"
     ]
   },
-  "waiting_for_hand_saved": {
-    "accreditation": [
-      {
-        "url": "https://antrag.akkreditierungsrat.de/",
-        "file": "data/hand_saved/akkreditierungsrat_soziale-arbeit.html"
-      }
-    ]
-  },
+  "waiting_for_hand_saved": {},
   "independent_unfetched": {
     "accreditation": [
       "akkreditierungsrat.de",

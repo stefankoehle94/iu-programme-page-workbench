@@ -101,7 +101,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 - **public_funding** (external): no independent official source checked; listed but not fetched yet: www.xn--bafg-7qa.de; only IU's own pages say it
 - **state_recognition** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement; listed but not fetched yet: www.hochschulkompass.de; only IU's own pages say it
-- **accreditation** (external): waiting for hand-saved source: open https://antrag.akkreditierungsrat.de/ in a browser, save the page as data/hand_saved/akkreditierungsrat_soziale-arbeit.html and run the facts step again; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it
+- **accreditation** (external): independent source checked (src_wissenschaftsrat-de_shareddocs_pressemitteilungen_de_pm-2021_pm-0421-html), no matching statement; independent proposals rejected: number(s) in value not in quote: 2021; listed but not fetched yet: akkreditierungsrat.de, antrag.akkreditierungsrat.de; only IU's own pages say it
 - **next_degree** (external): independent source checked (src_kmk-org_bildungsministerkonferenz_vertiefende-bildungsinhalte_berufliche-bildung_hochschulreife-ueber-berufliche-bildungsgaenge-html), no matching statement
 - **modules_per_semester** (iu): proposed, but every proposal failed the checks: claim: the fact names the study model 'Duales myStudium', but the quote does not
 
