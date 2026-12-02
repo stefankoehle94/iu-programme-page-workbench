@@ -38,3 +38,17 @@ builder reads. Start with Soziale Arbeit.
 
 **Tests:** 735 passed (64 in `tests/test_keywords_service.py`, most planted errors).
 **Time:** about 2.5 hours.
+
+## Later the same day: DataForSEO volumes and user overrules
+
+- Facts re-run on main's auto-decided facts: 16 keywords, keyword gaps 24 → 2 (berufsbegleitend, BAföG eligibility).
+- DataForSEO provider (Stefan chose it; $1 on the account): one call per run, only fact-backed
+  keywords, caps $0.50 total / $0.05 per call, cost counted before the call, cache 30 days,
+  dry run first, live needs --approve-usd. First live call approved by Stefan in this window:
+  real cost $0.0132 (estimate $0.0144); "soziale arbeit studieren" 18,100/month.
+- Free default run now uses saved volumes (cache only); it had overwritten paid volumes with null.
+- User overrules (drop / keep_as_primary / keep_as_secondary) from the step 4 screen are binding
+  on every re-run; a kept keyword without a fact becomes an unresolved_conflict exception.
+- Corrected by code review: paying twice on a bad API value, per-worktree spend record, two
+  "keep as primary" overrules crashing every run, false drop lines, free run crashing on a broken ledger.
+- Tests: 1015 passed. Time: about 3 more hours.
