@@ -25,3 +25,4 @@ data/tracking/
 # Keyword volume (DataForSEO): spend ledger + cache, kept in the main checkout only
 data/keywords/volume_spend.jsonl
 data/keywords/volume_cache/
+data/refresh/

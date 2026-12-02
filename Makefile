@@ -2,7 +2,7 @@
 # Needs Python 3.11+ and Claude Code logged in (model calls use the login, no API key).
 PY := .venv/bin/python
 
-.PHONY: setup test create-all reproduce workbench
+.PHONY: setup test create-all reproduce workbench refresh
 
 setup:            ## venv, packages, the browser for script-built official pages
 	python3 -m venv .venv
@@ -20,3 +20,6 @@ reproduce:        ## run create-all twice in a temporary copy; only run times ma
 
 workbench:        ## the local Workbench (localhost only)
 	.venv/bin/streamlit run app/main.py
+
+refresh:          ## freshness loop: only programmes with auto_refresh on (config/refresh.yaml)
+	$(PY) -m pipeline.refresh
