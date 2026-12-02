@@ -238,7 +238,7 @@ Different prices per person · fake urgency or scarcity · claims about the pers
 1. **Test 1:** new default page vs. current page, 50/50. Primary metric: qualified sign-up rate (lead → enrolment once known). Guardrails: bounce, advisor load, unsubscribe/complaint rate.
 2. **Test 2+:** each intent variant vs. the default **within its own traffic** (e.g. only "ohne Abitur" ad traffic), never 5-way splits across all traffic.
 3. Decide metric, guardrails, minimum detectable effect and duration **before** starting; duration comes from the baseline traffic and conversion IU provides.
-4. No automatic bandit: a fixed rule decides, and a clear winner auto-promotes to live, logged; the user can overrule (decided 2026-12-01; auto-promote 2026-12-02).
+4. No automatic bandit: a fixed rule decides, and a clear winner auto-promotes to live, logged; the user can overrule (decided 2026-12-01; auto-promote 2026-12-02). Only winners from **real** visitors auto-promote; a winner from simulated visitors is logged as would_promote and waits for the user's Publish (local only).
 
 Write this as `docs/experiment_plan.md`; fill in real numbers from our own tracking as they come in.
 
