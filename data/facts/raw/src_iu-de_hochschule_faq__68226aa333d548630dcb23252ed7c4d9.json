@@ -1,0 +1,74 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Abitur oder Fachabitur als klassische Zugangsberechtigung",
+    "quote": "Neben der „klassischen“ Zugangsberechtigung zu einem Hochschulstudium in Form eines Abiturs oder Fachabiturs haben auch viele Interessent*innen ohne Abitur",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Möglich aufgrund beruflicher Qualifikation im Bachelorprogramm",
+    "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos und unverbindlich testen",
+    "quote": "kannst Du unser Fernstudium einen Monat lang kostenlos und unverbindlich testen",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Vollzeit, Bachelor)",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate (Bachelor)",
+    "quote": "die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate (Bachelor)",
+    "quote": "die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "42 Monate (Bachelor)",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt in der Regel die Studiengebühren",
+    "quote": "Lediglich im dualen Studienmodell der IU werden diese Gebühren in der Regel vom Praxisunternehmen übernommen",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannte Bachelor- oder Masterabschlüsse",
+    "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert; 2021 für 5 Jahre reakkreditiert",
+    "quote": "Ja. Die IU wurde 2021 für einen Zeitraum von 5 Jahren reakkreditiert.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium und duales Studium",
+    "quote": "Im Fernstudium kannst Du unabhängig von Ort und Zeit zu 100% online und ohne jegliche Präsenzpflicht studieren.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "30 ECTS pro Semester im Vollzeitstudium",
+    "quote": "Bei einem Vollzeitstudium belegst Du dabei pro Semester Module im Umfang von 30 ECTS Punkten",
+    "model": "Fernstudium Vollzeit"
+  }
+]

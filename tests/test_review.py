@@ -291,3 +291,10 @@ def test_high_risk_value_checked_against_quote_only():
     """High-risk: words from the surrounding text don't count, only the quote."""
     f = fact("a", value="359 € Vollzeit", quote="monatlich 359 €")
     assert value_warnings(f, "B.A.", context="Preis im Vollzeit-Modell: monatlich 359 €")
+
+
+def test_verzichtet_counts_as_negation_on_the_page():
+    """PLANT (false reject): 'verzichtet auf einen NC' means 'ohne NC'."""
+    f = fact("a", field="nc", value="ohne NC",
+             quote="Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)")
+    assert not [w for w in value_warnings(f, "B.A.") if "no/not" in w]

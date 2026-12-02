@@ -1,0 +1,92 @@
+[
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung (Vollzeit); alternativ Meisterbrief oder Aufstiegsfortbildung",
+    "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "(Fach-)Abitur, Aufstiegsfortbildung, Ausbildungsurkunde, Bachelor- oder Diplomurkunde als Hochschulzugangsberechtigung",
+    "quote": "z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "4 Wochen kostenlos und unverbindlich testen",
+    "quote": "Nach Deiner Immatrikulation kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Bachelor Regelstudienzeit)",
+    "quote": "Die Regelstudienzeit für den Bachelor beträgt 36 Monate.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 oder 72 Monate (Bachelor, verlängerte Studienzeiten)",
+    "quote": "hast Du im Vorfeld die Möglichkeit, zwischen den verlängerten Studienzeiten von 48 oder 72 Monaten zu wählen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "24 Monate (Master Regelstudienzeit); Teilzeit 36 bzw. 48 Monate",
+    "quote": "Auch hier bieten wir Teilzeitvarianten an, die 36 bzw. 48 Monate laufen.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit, keine festen Einschreibetermine (Comfort Start oder Classic Start)",
+    "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "Online-Klausuren oder Präsenzklausuren an Prüfungszentren",
+    "quote": "Du kannst alle Deine Prüfungen zu 100% online bei uns ablegen",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Alle Studienprogramme staatlich anerkannt",
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Alle Studienprogramme akkreditiert",
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Daher kannst Du zwischen drei Zeitmodellen wechseln und Dir Deine Lerninhalte so individuell einteilen.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Online-Lernplattform myCampus mit Skripten, Lernvideos und optionalen virtuellen Live-Formaten",
+    "quote": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "60 ECTS-Punkte pro Studienjahr",
+    "quote": "Für ein Studienjahr erhältst Du 60 ECTS-Punkte.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Pflichtpraktikum bei einigen Studiengängen, z.B. Bachelor Psychologie",
+    "quote": "mit Ausnahme des Pflichtpraktikums bei einigen Studiengängen wie z.B. dem Bachelor in Psychologie",
+    "model": null
+  },
+  {
+    "field": "next_degree",
+    "value": "Nach dem Bachelor kann ein Masterprogramm folgen",
+    "quote": "Als Folgestudium kannst Du ein Masterprogramm beginnen.",
+    "model": null
+  }
+]

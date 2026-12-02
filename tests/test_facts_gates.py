@@ -89,9 +89,14 @@ def good_raw(**kw):
 
 def test_load_fields_real_file():
     fields = load_fields()
-    assert len(fields) == 16
+    assert len(fields) == 22        # 16 approved 2026-12-01 + 6 content fields 2026-12-02
     keys = {f["key"] for f in fields}
     assert {"price", "admission_ohne_abitur", "ects"} <= keys
+    assert {"contents", "specialisations", "modules_per_semester", "practice",
+            "learning_method", "semester_abroad"} <= keys
+    assert {f["key"] for f in fields if f["question"] == "content"} == {
+        "contents", "specialisations", "modules_per_semester", "practice", "learning_method",
+        "semester_abroad"}
     for f in fields:
         assert f["risk"] in ("high", "low")
         assert f["scope"] in ("programme", "model", "iu")
@@ -749,3 +754,11 @@ def test_option_list_field_no_conflict_no_variant():
 def test_single_value_field_still_conflicts():
     facts = [F("a", field="price", value="359 €"), F("b", field="price", value="399 €")]
     assert len(detect_conflicts(facts)) == 1
+
+
+def test_polarity_only_for_yes_no_fields():
+    """'ohne Prüfung' in an admission text is no 'no' answer; only yes/no fields compare it."""
+    mk = lambda i, f, v: {"id": i, "field": f, "model": None, "value": v}  # noqa: E731
+    assert detect_conflicts([mk("a", "admission_abitur", "Abitur oder Fachabitur"),
+                             mk("b", "admission_abitur", "mit Abitur ohne Prüfung")]) == []
+    assert len(detect_conflicts([mk("a", "nc", "mit NC"), mk("b", "nc", "ohne NC")])) == 1

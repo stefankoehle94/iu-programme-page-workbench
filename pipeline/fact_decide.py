@@ -1,0 +1,352 @@
+"""Facts decide themselves (Stefan, 2026-12-02): the pipeline accepts, trims, rejects or
+records a gap for every fact, with a plain-words reason and its evidence in the decision log
+(docs/decision_log.md). Only top-fact gaps and unresolved conflicts go to the user.
+
+The checks here are the same ones the workbench shows as proof (app/review.py imports them).
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from pipeline.facts import _match_norm, visible_text
+
+STOP = {"und", "oder", "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "mit",
+        "für", "von", "bei", "nach", "auch", "nur", "ist", "sind", "wird", "werden", "als",
+        "auf", "aus", "zum", "zur", "im", "in", "an", "am", "je", "pro", "bis", "ab", "mind",
+        # common paraphrase words that add no information
+        "möglich", "plus", "alternativ", "zusätzlich", "jeweils", "sowie", "bzw"}
+
+
+def _words(text: str) -> list[str]:
+    return [w for w in re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", text or "") if w.lower() not in STOP]
+
+
+# "Deinen Master", "zum Masterstudium": the fact is about a Master programme. "Bachelor oder
+# Master", "Mastercard", "nach dem Bachelor den Master" are not.
+MASTER = re.compile(r"\b(Deinen|Dein|einen|zum|ins|im|für den)\s+Master(studium|studiengang|"
+                    r"programm)?\b")
+NEGATION = re.compile(r"\b(kein|keine|keinen|keiner|nicht|ohne)\b", re.I)
+# on the page, "no" is also said as "verzichtet auf", "entfällt", "frei von"
+PAGE_NEGATION = re.compile(r"\b(kein\w*|nicht|ohne|verzicht\w*|entf[äa]llt|frei von)\b", re.I)
+
+
+def warning_codes(fact: dict, degree: str, context: str | None = None) -> list[tuple]:
+    """(code, message) pairs: 'extra' (value says more than the quote), 'negation', 'master'.
+    context = page text around the quote. It counts only for low-risk fields; high-risk
+    values must be covered by the quote itself."""
+    out = []
+    quote = fact.get("quote") or ""
+    known = quote if fact.get("risk") == "high" else f"{quote} {context or ''}"
+    extra = [w for w in _words(fact.get("value")) if w.lower()[:5] not in known.lower()]
+    if extra:
+        out.append(("extra", "The value says more than the quote: "
+                    + ", ".join(dict.fromkeys(extra))))
+    if NEGATION.search(fact.get("value") or "") and not PAGE_NEGATION.search(known):
+        out.append(("negation", "The value says no/not, but the page text does not."))
+    is_bachelor = (degree or "").upper().startswith("B")
+    if is_bachelor and MASTER.search(f"{fact.get('value', '')} {quote}"):
+        out.append(("master", "Mentions a Master programme, but this page is a Bachelor."))
+    return out
+
+
+def value_warnings(fact: dict, degree: str, context: str | None = None) -> list[str]:
+    """The warning messages only (shown on cards and in proof)."""
+    return [msg for _code, msg in warning_codes(fact, degree, context)]
+
+
+def quote_context(quote: str, source_id: str, sources_dir: Path, width: int = 160):
+    """(before, quote, after) from the page's visible text, or None if not found."""
+    text = visible_text(source_id, sources_dir)
+    if not text:
+        return None
+    page, q = _match_norm(text), _match_norm(quote)
+    m = re.search(rf"(?<!\w){re.escape(q)}(?!\w)", page)
+    if not m:
+        return None
+    return page[max(0, m.start() - width):m.start()], m.group(0), page[m.end():m.end() + width]
+
+
+# ---------- proof + recommendation (Stefan, 2026-12-02: trust through proof, minimum review) --
+
+def _meta(source_id: str, sources_dir: Path) -> dict:
+    p = Path(sources_dir) / str(source_id) / "meta.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def proof(fact: dict, sources_dir: Path) -> list[dict]:
+    """The coded checks behind a fact, re-run now against the saved page: check, passed, detail."""
+    from pipeline.facts import MODEL_NAMES, numbers_missing
+    meta = _meta(fact.get("source_id"), sources_dir)
+    url = meta.get("url", "?")
+    found = quote_context(fact.get("quote", ""), fact.get("source_id"), sources_dir) is not None
+    missing = numbers_missing(fact.get("value", ""), fact.get("quote", ""))
+    model = fact.get("model")
+    from pipeline.facts import load_fields, scope_problems
+    field = next((f for f in load_fields() if f["key"] == fact.get("field")), None)
+    scope_bad = scope_problems(field, meta, fact.get("programme")) if field else \
+        [f"unknown field {fact.get('field')!r}"]
+    kind = "the programme's own page" if meta.get("programme") else (
+        "an IU-wide page" if meta.get("role") == "iu_wide" else "an outside page")
+    return [
+        {"check": "quote on page", "passed": found,
+         "detail": f"found word for word on {url}" if found else f"not found on {url} any more"},
+        {"check": "official source", "passed": fact.get("tier") == 1,
+         "detail": "tier 1 (official IU page)" if fact.get("tier") == 1
+         else f"tier {fact.get('tier')}"},
+        {"check": "right page kind", "passed": not scope_bad,
+         "detail": f"from {kind}: " + ("allowed for this field" if not scope_bad
+                                       else scope_bad[0])},
+        {"check": "numbers match", "passed": not missing,
+         "detail": "every number in the value is in the quote" if not missing
+         else "missing in quote: " + ", ".join(missing)},
+        {"check": "study model", "passed": model is None or model in MODEL_NAMES,
+         "detail": f"'{model}' is on the fixed list" if model else "applies to all study models"},
+    ]
+
+
+def _context(f: dict, sources_dir: Path) -> str:
+    ctx = quote_context(f.get("quote", ""), f.get("source_id"), sources_dir, width=300)
+    return " ".join(ctx) if ctx else ""
+
+
+
+# ---------- the decision step ----------
+
+def _rules() -> dict:
+    import yaml
+    path = Path(__file__).resolve().parent.parent / "config" / "fact_fields.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8"))["rules"]
+
+
+KIND_RANK = {k: i for i, k in enumerate(_rules().get("conflict_page_order",
+                                                    ["programme", "iu", "external"]))}
+ACCEPTED = {"auto_accepted", "approved"}
+HARD = {"master", "negation"}
+
+
+def _kind(f: dict, sources_dir: Path) -> str:
+    from pipeline.facts import page_kind
+    return page_kind(_meta(f.get("source_id"), sources_dir))
+
+
+def _evidence(f: dict, checks: list[dict], sources_dir: Path) -> dict:
+    by = {c["check"]: c for c in checks}
+    return {"field": f.get("field"), "model": f.get("model"), "value": f.get("value"),
+            "quote": f.get("quote"), "source_id": f.get("source_id"), "tier": f.get("tier"),
+            "page_kind": _kind(f, sources_dir),
+            "quote_found": by["quote on page"]["passed"],
+            "numbers_match": by["numbers match"]["passed"],
+            "scope_ok": by["right page kind"]["passed"]}
+
+
+def closeness(f: dict) -> float:
+    """Share of the value's words and numbers that stand in its quote (1.0 = all)."""
+    tokens = re.findall(r"[\wÄÖÜäöüß]+", (f.get("value") or "").lower())
+    tokens = [t for t in tokens if len(t) > 1 or t.isdigit()]
+    if not tokens:
+        return 0.0
+    quote = set(re.findall(r"[\wÄÖÜäöüß]+", (f.get("quote") or "").lower()))
+    return round(sum(t in quote for t in tokens) / len(tokens), 3)
+
+
+def _dec(subject, action, reason, evidence, kind=None) -> dict:
+    d = {"step": "facts", "subject": subject, "action": action, "reason": reason,
+         "evidence": evidence}
+    if kind:
+        d["exception_kind"] = kind
+    return d
+
+
+def _user_fact(f: dict) -> bool:
+    return bool(f.get("decided_by")) and f.get("status") in ACCEPTED
+
+
+def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
+                top_facts: list[str]) -> tuple[dict, list[dict]]:
+    """Decide every undecided fact. Returns (doc with new statuses, decisions to log).
+
+    1. Each fact: a failing check or a Master/negation warning -> reject; a value that says
+       more than its quote -> trimmed to the quote; otherwise accepted.
+    2. Conflicts (recomputed after step 1, incl. the user's own facts): a fact the user
+       approved always wins; else higher tier, then the page-kind order in config; no single
+       winner -> held as 'conflict', exception 'unresolved_conflict'. Each fact gets ONE
+       outcome across all its groups: held beats lost beats won.
+    3. Same meaning (same numbers, months and yes/no): keep the user's fact or the version
+       closest to its quote; the others are merged into it.
+    4. Fields without an accepted fact are gaps; a top-fact gap is an exception (unless an
+       unresolved conflict already asks the user about it).
+    The user's own decisions (decided_by) are never changed.
+    """
+    from pipeline.facts import detect_conflicts, find_variants
+    facts = doc.get("facts", [])
+    decisions: dict[str, dict] = {}
+    mine = {f["id"]: f for f in facts if not f.get("decided_by")}
+    for f in mine.values():
+        ctx = _context(f, sources_dir)
+        checks = proof(f, sources_dir)
+        ev = _evidence(f, checks, sources_dir)
+        failed = [c["detail"] for c in checks if not c["passed"]]
+        warns = warning_codes(f, degree, ctx)
+        hard = [msg for code, msg in warns if code in HARD]
+        if failed or hard:
+            f["status"] = "rejected"
+            decisions[f["id"]] = _dec(f["id"], "reject", "Rejected: " + "; ".join(failed + hard),
+                                      ev)
+        elif warns:
+            original = f["value"]
+            f["value"], f["status"] = f["quote"], "auto_accepted"
+            ev.update(original_value=original, value=f["value"])
+            decisions[f["id"]] = _dec(f["id"], "trim", warns[0][1] + ". Value set to the exact "
+                                      "quote, so it says nothing the page doesn't.", ev)
+        else:
+            f["status"] = "auto_accepted"
+            decisions[f["id"]] = _dec(f["id"], "accept", "All checks pass: quote word for word "
+                                      "on an allowed page, numbers match, known study model.", ev)
+
+    # 2. conflicts, recomputed on what is live now (trimmed values, the user's facts)
+    live = [f for f in facts if f.get("status") in ACCEPTED]
+    outcome: dict[str, set] = {}
+    note: dict[str, str] = {}
+    held_groups = []
+    for c in detect_conflicts(live):
+        group = [f for f in live if f["id"] in c["fact_ids"]]
+        users = [f for f in group if _user_fact(f)]
+        if users:
+            for f in group:
+                if f["id"] in mine:
+                    outcome.setdefault(f["id"], set()).add("lost")
+                    note[f["id"]] = (f"Contradicts {users[0]['value']!r}, which the user "
+                                     "approved.")
+            continue
+        rank = {f["id"]: (f.get("tier") or 9, KIND_RANK.get(_kind(f, sources_dir), 9))
+                for f in group}
+        best = min(rank.values())
+        winners = [f for f in group if rank[f["id"]] == best]
+        if len(winners) == 1:
+            w = winners[0]
+            for f in group:
+                if f is w:
+                    outcome.setdefault(f["id"], set()).add("won")
+                else:
+                    outcome.setdefault(f["id"], set()).add("lost")
+                    note[f["id"]] = (f"Lost a conflict: {w['value']!r} comes from a stronger "
+                                     f"source (tier {w.get('tier')}, {_kind(w, sources_dir)} "
+                                     "page).")
+        else:
+            for f in group:
+                outcome.setdefault(f["id"], set()).add("held")
+            held_groups.append(c)
+    unresolved = set()
+    for fid, outs in outcome.items():
+        f = mine[fid]
+        if "held" in outs:
+            f["status"] = "conflict"
+            unresolved.add(fid)
+            decisions[fid].update(action="hold", reason="Conflict with equally strong sources; "
+                                  "no guess, waits for the user.")
+        elif "lost" in outs:
+            f["status"] = "rejected"
+            decisions[fid].update(action="reject", reason=note[fid])
+    for c in held_groups:
+        ids = [i for i in c["fact_ids"] if i in unresolved]
+        if len(ids) < 2:
+            continue
+        decisions[f"conflict:{c['field']}:{c.get('model')}"] = _dec(
+            f"conflict:{c['field']}:{c.get('model')}", "exception",
+            f"{c['field']} ({c.get('model') or 'all models'}): sources of the same strength "
+            "contradict each other.",
+            {"values": sorted({mine[i]["value"] for i in ids}), "fact_ids": ids},
+            "unresolved_conflict")
+
+    # 3. same meaning: keep the user's fact or the closest version
+    live = [f for f in facts if f.get("status") in ACCEPTED]
+    keep, drop = set(), {}
+    for v in find_variants(live):
+        group = [f for f in live if f["id"] in v["fact_ids"]]
+        if len(group) < 2:
+            continue
+        users = [f for f in group if _user_fact(f)]
+        best = users[0] if users else sorted(group, key=lambda f: (
+            -closeness(f), f.get("tier") or 9, KIND_RANK.get(_kind(f, sources_dir), 9),
+            f["id"]))[0]
+        keep.add(best["id"])
+        for f in group:
+            if f is not best and f["id"] in mine:
+                drop.setdefault(f["id"], best)
+    for fid, best in drop.items():
+        if fid in keep:
+            continue
+        mine[fid]["status"] = "rejected"
+        decisions[fid].update(action="merge", reason=f"Same meaning as {best['value']!r}; kept "
+                              "that version (the user's, or the one closest to its quote).")
+        decisions[fid]["evidence"]["merged_into"] = best["id"]
+
+    # 4. gaps
+    accepted = {f["field"] for f in facts if f.get("status") in ACCEPTED}
+    conflicted = {mine[i]["field"] for i in unresolved}
+    gaps = []
+    for fld in fields:
+        subject = f"field:{fld['key']}"
+        if fld["key"] in accepted:
+            decisions[subject] = _dec(subject, "filled", f"{fld['label']} has an accepted fact "
+                                      "now.", {"field": fld["key"]})
+            continue
+        why = "conflict unresolved" if fld["key"] in conflicted else "not found in sources"
+        gaps.append({"field": fld["key"], "label": fld["label"], "question": fld["question"],
+                     "reason": why})
+        evidence = {"field": fld["key"], "facts_checked": len(facts), "why": why}
+        decisions[subject] = _dec(subject, "gap", f"No accepted fact for {fld['label']} ({why}); "
+                                  "the page shows it as a gap, never a guess.", evidence)
+        if fld["key"] in top_facts and why != "conflict unresolved":
+            decisions[subject + ":exception"] = _dec(
+                subject, "exception", f"Top fact missing: {fld['label']}. The page can't "
+                "answer its deciding question without it.", evidence, "top_fact_gap")
+    doc["gaps"] = gaps
+    for f in facts:                 # reasons for the old manual queue no longer apply
+        if f.get("status") in ACCEPTED | {"rejected"}:
+            f.pop("review_reasons", None)
+    return doc, list(decisions.values())
+
+
+def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
+    """Append only what changed since the last run. A 'filled' line is written only when a
+    gap closes. An exception the user already resolved stays closed unless its evidence
+    changed. Only open FACTS exceptions that no longer apply are closed by the pipeline.
+    Returns the number of lines written."""
+    from pipeline.decisions import append_decision, latest, load_decisions, open_exceptions
+    old = load_decisions(base_dir, slug)
+    now = latest([d for d in old if d["step"] == "facts"])
+    seen_exc = {(d["subject"], d.get("exception_kind"),
+                 json.dumps(d["evidence"], sort_keys=True, ensure_ascii=False))
+                for d in old if d["action"] == "exception"}
+    still = {(d["subject"], d.get("exception_kind")) for d in decisions
+             if d["action"] == "exception"}
+    n = 0
+    for d in decisions:
+        prev = now.get(d["subject"])
+        if d["action"] == "exception":
+            key = (d["subject"], d["exception_kind"],
+                   json.dumps(d["evidence"], sort_keys=True, ensure_ascii=False))
+            if key in seen_exc:
+                continue
+        elif d["action"] == "filled":
+            if not (prev and prev["action"] == "gap"):
+                continue
+        else:
+            if prev and prev["who"] == "user":
+                continue                          # the user's overrule stands
+            if prev and prev["action"] == d["action"] and \
+                    prev["evidence"].get("value") == d["evidence"].get("value"):
+                continue
+        append_decision(base_dir, slug, **d)
+        n += 1
+    for e in open_exceptions(old):
+        if e["step"] == "facts" and e["who"] == "pipeline" and \
+                (e["subject"], e.get("exception_kind")) not in still:
+            append_decision(base_dir, slug, step="facts", subject=e["subject"],
+                            action="resolve", reason="No longer applies after the latest run.",
+                            evidence={}, overrules=e["id"])
+            n += 1
+    return n

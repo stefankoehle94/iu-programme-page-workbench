@@ -19,7 +19,7 @@ FIELDS_PATH = ROOT / "config" / "fact_fields.yaml"
 SOURCE_ID = re.compile(r"^src_[a-z0-9_-]+$")
 FAQ_MARKER = "=== FAQ"
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
-HUMAN_STATUSES = {"approved", "rejected"}
+HUMAN_STATUSES = {"approved"}   # only a person approves; "rejected" is also set by the pipeline (2026-12-02)
 
 
 def load_fields(path: Path | None = None) -> list[dict]:
@@ -36,7 +36,8 @@ QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
 TIER2_QUESTIONS = set(_RULES["tier2_questions"])   # §3.2: tier 2 = career and market context
 AUDIT_EVERY = _RULES["audit_every"]
 BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])
-OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared  # IU rules: programme or IU-wide pages
+OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])
+YES_NO_FIELDS = set(_RULES.get("yes_no_fields", []))  # options side by side, never compared  # IU rules: programme or IU-wide pages
 _MODELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))["study_models"]
 MODEL_NAMES = list(_MODELS)
 _ALIASES = {re.sub(r"\s+", " ", a).strip().lower(): name
@@ -197,19 +198,33 @@ def _groups(facts: list[dict]) -> dict[tuple, list[dict]]:
     return groups
 
 
+MONTHS = ("januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september",
+          "oktober", "november", "dezember")
+_NEG = re.compile(r"\b(kein\w*|nicht|ohne|verzicht\w*|entf[äa]llt)\b", re.I)
+
+
+def _markers(value: str, field: str = "") -> frozenset:
+    """What can contradict: numbers, month names, and for yes/no fields the polarity."""
+    low = (value or "").lower()
+    months = {m for m in MONTHS if re.search(rf"\b{m}\b", low)}
+    pol = set()
+    if field in YES_NO_FIELDS:
+        pol = {"pol:neg" if _NEG.search(low) else "pol:pos"}
+    return frozenset(_numbers(value) | months | pol)
+
+
 def detect_conflicts(facts: list[dict]) -> list[dict]:
-    """Same field and model, different NUMBERS (e.g. 36 vs 48 Monate). Wording alone is
-    not a conflict: that is a variant (see find_variants)."""
+    """Same field and model, values that contradict: different numbers (36 vs 48 Monate),
+    different months (Oktober vs April) or yes vs no (mit NC vs ohne NC). Extra detail is no
+    contradiction ("Oktober 2027" vs "1. Oktober 2027"); wording alone is a variant."""
     out = []
     for (field, model), group in _groups(facts).items():
-        with_numbers = [f for f in group if _numbers(f["value"])]
-        sets = [frozenset(_numbers(f["value"])) for f in with_numbers]
-        # a contradiction = two values where neither one's numbers contain the other's
-        # ("Oktober 2027" vs "1. Oktober 2027" adds detail; "36" vs "48 Monate" contradicts)
+        sets = [_markers(f["value"], field) for f in group]
+        # contradiction = two values where neither one's markers contain the other's
         if any(not (x <= y or y <= x) for i, x in enumerate(sets) for y in sets[i + 1:]):
             out.append({"field": field, "model": model,
-                        "values": sorted({_norm(f["value"]) for f in with_numbers}),
-                        "fact_ids": [f["id"] for f in with_numbers]})
+                        "values": sorted({_norm(f["value"]) for f in group}),
+                        "fact_ids": [f["id"] for f in group]})
     return out
 
 

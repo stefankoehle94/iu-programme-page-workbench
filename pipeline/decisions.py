@@ -71,10 +71,14 @@ def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, actio
 
 
 def latest(decisions: list[dict]) -> dict[str, dict]:
-    """The decision that counts now, per subject (later lines win; a user overrule is later)."""
+    """The decision that counts now, per subject (later lines win; a user overrule is later).
+    Exceptions and their 'resolve' lines are about the exception, not the subject: skipped."""
     out: dict[str, dict] = {}
+    exc_ids = {d["id"] for d in decisions if d["action"] == "exception"}
     for d in decisions:
-        if d["action"] != "exception":
+        about_exception = d["action"] == "exception" or (
+            d["action"] == "resolve" and d.get("overrules") in exc_ids)
+        if not about_exception:
             out[d["subject"]] = d
     return out
 

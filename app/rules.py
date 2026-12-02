@@ -59,12 +59,11 @@ def _validate(key: str, text: str) -> None:
 
 
 def save_rule_file(root: Path, key: str, new_text: str, reason: str, log_path: Path,
-                   who: str = "Stefan") -> dict:
-    """Validate, write, and log one rule-file change (who, why, diff)."""
+                   who: str = "user") -> dict:
+    """Validate, write, and log one rule-file change (who, diff; a reason is optional since
+    2026-12-02: the user edits in place, without a "why" field)."""
     if key not in EDITABLE:
         raise ValueError(f"not an editable rule file: {key!r}")
-    if not (reason or "").strip():
-        raise ValueError("say why you change this (reason is empty)")
     path = Path(root) / EDITABLE[key]
     old = path.read_text(encoding="utf-8") if path.exists() else ""
     if new_text == old:
@@ -73,7 +72,7 @@ def save_rule_file(root: Path, key: str, new_text: str, reason: str, log_path: P
     diff = "".join(difflib.unified_diff(old.splitlines(True), new_text.splitlines(True),
                                         fromfile=EDITABLE[key], tofile=EDITABLE[key]))
     rec = {"at": _now(), "who": who, "key": key, "path": EDITABLE[key],
-           "reason": reason.strip(), "diff": diff}
+           "reason": (reason or "").strip(), "diff": diff}
     path.write_text(new_text, encoding="utf-8")
     log_path = Path(log_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -89,8 +88,6 @@ def _check_example_input(check: str, text: str, expect: str, reason: str) -> Non
         raise ValueError(f"expect must be one of {EXAMPLE_EXPECT}")
     if not (text or "").strip():
         raise ValueError("example text is empty")
-    if not (reason or "").strip():
-        raise ValueError("reason is empty")
 
 
 def example_outcome(check: str, text: str, rules: dict) -> str:
@@ -104,12 +101,12 @@ def example_outcome(check: str, text: str, rules: dict) -> str:
 
 
 def add_rule_example(examples_path: Path, check: str, text: str, expect: str, reason: str,
-                     who: str = "Stefan") -> dict:
+                     who: str = "user") -> dict:
     """Add a real sentence + expected outcome; tests/test_rule_examples.py runs them all."""
     _check_example_input(check, text, expect, reason)
     path = Path(examples_path)
     rows = (yaml.safe_load(path.read_text(encoding="utf-8")) or []) if path.exists() else []
-    rec = {"check": check, "text": text.strip(), "expect": expect, "reason": reason.strip(),
+    rec = {"check": check, "text": text.strip(), "expect": expect, "reason": (reason or "").strip(),
            "who": who, "at": _now()}
     rows.append(rec)
     path.write_text(yaml.safe_dump(rows, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -118,7 +115,7 @@ def add_rule_example(examples_path: Path, check: str, text: str, expect: str, re
 
 def update_word_list(root: Path, log_path: Path, examples_path: Path, list_name: str,
                      action: str, phrase: str, example: str, expect: str, reason: str,
-                     who: str = "Stefan") -> dict:
+                     who: str = "user") -> dict:
     """Add/remove one phrase in text_rules.yaml as text (comments survive).
 
     Checked before anything is written: the phrase, the example, and that the example

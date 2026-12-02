@@ -1,7 +1,7 @@
 """Continuous keyword research per page (Handover §10 Workbench v2, step 4).
 
 Suggestions come only from saved public pages (IU's own FAQ questions, headings, and
-programme x study model), each with its source. Stefan approves before anything enters
+programme x study model), each with its source. The pipeline picks with a logged reason before anything enters
 config/keywords.yaml. Conversion per keyword is filled from tracking (Phases 7-8).
 """
 from __future__ import annotations
@@ -75,7 +75,7 @@ def suggest_keywords(slug: str, name: str, sources_dir: Path, out_dir: Path,
 
 
 def approve_keywords(keywords_path: Path, log_path: Path, slug: str, keywords: list[str],
-                     reason: str, who: str = "Stefan") -> dict:
+                     reason: str, who: str = "user") -> dict:
     """Add approved keywords to the page's brief; header comments survive; logged."""
     keywords = [_clean(k) for k in keywords if _clean(k)]
     if not keywords:

@@ -7,13 +7,18 @@ rules:
   quote_min_chars: 8
   tier2_questions: [career] # tier 2 sources may only back these questions
   audit_every: 20           # 1 in N low-risk facts still goes to human review
+  # Conflict between equally reliable tiers: this page kind wins first (2026-12-02).
+  conflict_page_order: [programme, iu, external]
+  # Yes/no fields: here 'ohne/kein' vs a plain value is a contradiction (2026-12-02).
+  yes_no_fields: [nc, trial_month, semester_abroad, state_recognition]
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
   both_page_kinds: [nc, trial_month, funding, study_start, exam_format,
                     admission_abitur, admission_ohne_abitur, state_recognition]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
-  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models]
+  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, study_models,
+                       contents, specialisations, modules_per_semester, learning_method]
 # Fixed study model names (DRAFT 2026-12-02, Stefan to confirm). The extractor must use a
 # name from this list; aliases map other spellings onto it. Unknown names are rejected.
 study_models:
@@ -47,3 +52,10 @@ fields:
   - {key: next_degree,           question: career,      risk: low,  scope: programme, label: "Weiterführender Abschluss"}
   # Basics
   - {key: study_models,          question: basics,      risk: low,  scope: programme, label: "Angebotene Studienmodelle"}
+  # 6 What will I learn? (new deciding question "content", approved by Stefan 2026-12-02)
+  - {key: contents,              question: content,     risk: low,  scope: programme, label: "Inhalte"}
+  - {key: specialisations,       question: content,     risk: low,  scope: programme, label: "Schwerpunkte"}
+  - {key: modules_per_semester,  question: content,     risk: low,  scope: model,     label: "Module je Semester"}
+  - {key: practice,              question: content,     risk: high, scope: model,     label: "Praxis / Praktikum"}
+  - {key: learning_method,       question: content,     risk: low,  scope: model,     label: "Lernmethode"}
+  - {key: semester_abroad,       question: content,     risk: high, scope: model,     label: "Auslandssemester"}
