@@ -23,7 +23,7 @@ TARGETS = {"title", "h1", "meta", "heading", "section", "faq", "cta"}
 PRIORITIES = ["primary", "primary_variant", "secondary", "long_tail"]
 MAX_VARIANTS = 2
 FIELDS = ["keyword", "topic", "search_intent", "volume", "volume_source", "target", "section",
-          "priority", "source", "must_appear", "decision_id"]
+          "priority", "source", "must_appear", "decision_id", "fact_ids"]
 EXTRA_SECTIONS = {"head", "faq"}
 
 
@@ -59,6 +59,17 @@ def validate_keyword_file(doc: dict, section_keys, decisions: list[dict], facts:
                 problems.append(f"{name!r}: volume {k['volume']!r} is not a whole number >= 0")
             elif k["volume"] is not None and k.get("volume_source") in ("none", None, ""):
                 problems.append(f"{name!r}: volume {k['volume']} without a data source (invented)")
+        if "fact_ids" in k:
+            fids = k["fact_ids"] if isinstance(k["fact_ids"], list) else []
+            if not fids:
+                problems.append(f"{name!r}: fact_ids empty: no fact behind this keyword")
+            for i in fids:
+                if i not in usable:
+                    problems.append(f"{name!r}: fact_ids cites {i}, unknown or not usable")
+            dec = by_id.get(k.get("decision_id"))
+            if dec is not None and sorted(fids) != sorted((dec.get("evidence") or {})
+                                                          .get("fact_ids") or []):
+                problems.append(f"{name!r}: fact_ids differ from its decision's fact_ids")
         if "source" in k and not str(k["source"] or "").strip():
             problems.append(f"{name!r}: source is empty")
         if "decision_id" in k:
@@ -321,7 +332,8 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
         return {"keyword": p["keyword"], "topic": p["topic"], "search_intent": p["search_intent"],
                 "volume": p["volume"], "volume_source": p["volume_source"], "target": p["target"],
                 "section": p["section"], "priority": p["priority"], "source": p["source"],
-                "must_appear": p["must_appear"], "decision_id": decision_id}
+                "must_appear": p["must_appear"], "decision_id": decision_id,
+                "fact_ids": list(p["fact_ids"])}
 
     # 1. Check with planned decisions before anything is written.
     planned = [{"id": f"planned:{d['subject']}", "step": "seo", **d} for d in plan]

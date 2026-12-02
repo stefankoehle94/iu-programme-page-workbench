@@ -102,7 +102,7 @@ def kw(keyword="x-kurs studieren", priority="primary", **over):
     base = {"keyword": keyword, "topic": "basics", "search_intent": "commercial",
             "volume": None, "volume_source": "none", "target": "title", "section": "head",
             "priority": priority, "source": "template:{name} studieren", "must_appear": True,
-            "decision_id": "d_" + keyword}
+            "decision_id": "d_" + keyword, "fact_ids": ["f_models"]}
     base.update(over)
     return base
 
@@ -658,3 +658,38 @@ def test_gap_reason_names_missing_wording(tmp_path, sources, facts_path):
     run(tmp_path, sources, facts_path, templates=t)
     gap = next(x for x in load_decisions(tmp_path / "dec", "x") if x["subject"] == "x-kurs dual")
     assert "study_models stating 'Dual'" in gap["reason"]
+
+
+# ---------- fact_ids in the file (page builder reads them) ----------
+
+def test_planted_must_appear_without_fact_ids_flagged():
+    # PLANTED: a must_appear keyword in the file with no backing fact ids.
+    assert has(check(doc(kw(fact_ids=[]))), "fact_ids")
+    k = kw()
+    del k["fact_ids"]
+    assert has(check(doc(k)), "fact_ids")
+
+
+def test_planted_file_fact_ids_differ_from_decision_flagged():
+    # PLANTED: file says f_abi, the decision says f_models.
+    assert has(check(doc(kw(fact_ids=["f_abi"]))), "fact_ids")
+
+
+def test_planted_file_fact_id_not_usable_flagged():
+    # PLANTED: file cites a needs_review fact.
+    d = doc(kw(fact_ids=["f_price"]))
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_price",))]), "f_price")
+
+
+def test_run_writes_fact_ids_for_every_keyword(tmp_path, sources, facts_path):
+    d = run(tmp_path, sources, facts_path)
+    usable = {f["id"] for f in FACTS if f["status"] in ALLOWED}
+    assert d["keywords"] and all(k["fact_ids"] and set(k["fact_ids"]) <= usable for k in d["keywords"])
+
+
+def test_keyword_config_names_no_programme():
+    # Guard: keyword templates and volume config must stay generic (no programme names).
+    from pipeline.keywords.candidates import ROOT
+    from tests.test_programme_agnostic import find_programme_mentions, programme_terms
+    files = [ROOT / "config" / "keyword_templates.yaml", ROOT / "config" / "keyword_volume.yaml"]
+    assert find_programme_mentions(files, programme_terms()) == []
