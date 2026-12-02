@@ -24,6 +24,8 @@
 - Phase 4: the build was done before a real page could run: 1 usable fact, and the Claude Code CLI was too old for the configured model. Check the real inputs and the tools before planning a "Done when".
 
 ## Change for the real run
+- Run one Control session plus executor sessions that report back. Give each executor its own files, and its own worktree for new stages. Five sessions in one folder mixed uncommitted work.
+- 2026-12-02: phases now run in parallel (Phase 7 and keyword research next to Phase 2/4b). This replaces "one phase at a time". Decide it at the start, not mid-run.
 - Finish setup (plugins, flags, global CLAUDE.md), then start a new session before Phase 0.
 - Freeze the handover before Phase 0 starts.
 - Decide field types up front: single value (price, ECTS) vs option list (admission routes, funding). Conflict logic differs per type.

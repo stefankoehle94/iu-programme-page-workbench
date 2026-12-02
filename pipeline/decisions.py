@@ -1,0 +1,85 @@
+"""Shared decision log (2026-12-02): data/decisions/<slug>.jsonl, one JSON object per line.
+
+Every agent decision (who="pipeline") carries a plain-words reason and its evidence as data.
+The user overrules afterwards (who="user", overrules=<decision id>). Exceptions are the only
+things that wait for the user. Format: docs/decision_log.md. Used by facts, keywords, page
+build/release and tracking.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+STEPS = ("define", "research", "facts", "seo", "write", "variants", "interact", "tracking")
+WHO = ("pipeline", "user")
+EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish")
+DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
+
+
+def _path(base_dir: Path, slug: str) -> Path:
+    return Path(base_dir) / f"{slug}.jsonl"
+
+
+def load_decisions(base_dir: Path, slug: str) -> list[dict]:
+    p = _path(base_dir, slug)
+    if not p.exists():
+        return []
+    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
+
+
+def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, action: str,
+                    reason: str, evidence: dict, who: str = "pipeline",
+                    overrules: str | None = None, exception_kind: str | None = None,
+                    at: str | None = None) -> dict:
+    """Validate and append one decision. Raises ValueError and writes nothing if invalid."""
+    problems = []
+    if step not in STEPS:
+        problems.append(f"step must be one of {STEPS}")
+    if who not in WHO:
+        problems.append(f"who must be one of {WHO}")
+    if not str(subject or "").strip():
+        problems.append("subject is empty")
+    if not str(action or "").strip():
+        problems.append("action is empty")
+    if not str(reason or "").strip():
+        problems.append("reason is empty: every decision needs a reason")
+    if not isinstance(evidence, dict):
+        problems.append("evidence must be a dict of data")
+    if action == "exception" and exception_kind not in EXCEPTION_KINDS:
+        problems.append(f"exception needs exception_kind in {EXCEPTION_KINDS}")
+    existing = load_decisions(base_dir, slug)
+    if overrules and overrules not in {d["id"] for d in existing}:
+        problems.append(f"overrules unknown decision {overrules!r}")
+    if problems:
+        raise ValueError("; ".join(problems))
+    at = at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rec = {"at": at, "slug": slug, "step": step, "subject": str(subject), "action": action,
+           "reason": reason.strip(), "evidence": evidence, "who": who}
+    if overrules:
+        rec["overrules"] = overrules
+    if exception_kind:
+        rec["exception_kind"] = exception_kind
+    blob = json.dumps([rec, len(existing)], ensure_ascii=False, sort_keys=True)
+    rec["id"] = "d_" + hashlib.sha1(blob.encode()).hexdigest()[:12]
+    p = _path(base_dir, slug)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
+
+
+def latest(decisions: list[dict]) -> dict[str, dict]:
+    """The decision that counts now, per subject (later lines win; a user overrule is later)."""
+    out: dict[str, dict] = {}
+    for d in decisions:
+        if d["action"] != "exception":
+            out[d["subject"]] = d
+    return out
+
+
+def open_exceptions(decisions: list[dict]) -> list[dict]:
+    """Exceptions no later decision has overruled (resolved)."""
+    closed = {d["overrules"] for d in decisions if d.get("overrules")}
+    return [d for d in decisions if d["action"] == "exception" and d["id"] not in closed]
