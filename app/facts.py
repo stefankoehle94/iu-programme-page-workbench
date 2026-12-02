@@ -60,3 +60,13 @@ def update_fact(facts_dir: Path, sources_dir: Path, fact_id: str, changes: dict,
                 lf.write(json.dumps(rec, ensure_ascii=False) + "\n")
             return new
     raise ValueError(f"unknown fact id: {fact_id}")
+
+
+def keep_one(facts_dir: Path, sources_dir: Path, keep_id: str, group_ids: list[str],
+             reason: str, log_path: Path, who: str = "Stefan") -> None:
+    """Resolve a conflict: approve the chosen fact, reject the others of the group (logged)."""
+    update_fact(facts_dir, sources_dir, keep_id, {"status": "approved"}, reason, log_path, who)
+    for other in group_ids:
+        if other != keep_id:
+            update_fact(facts_dir, sources_dir, other, {"status": "rejected"},
+                        f"conflict resolved, kept {keep_id}: {reason}", log_path, who)

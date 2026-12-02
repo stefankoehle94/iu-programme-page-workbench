@@ -5,6 +5,7 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
 import yaml  # noqa: E402
 
-from app import data, facts as factsdb, keywords as kwdb, rules as rulesdb, workflow  # noqa: E402
+from app import data, facts as factsdb, keywords as kwdb, review, rules as rulesdb, workflow  # noqa: E402
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, check_keywords, load_glossary,  # noqa: E402
                                   load_rules, run_text_checks)
@@ -194,10 +195,128 @@ def step_panel(step: dict, prog: dict) -> None:
         if prog.get("hub_url") and st.button("Run research for this page", key="run_research"):
             run_live("fetch", [PY, "-m", "pipeline.run", "fetch", "--programme", prog["slug"]])
     elif key == "facts":
-        rows = [f for f in factsdb.load_facts(FACTS) if f.get("programme") == prog["slug"]]
-        st.write(f"{len(rows)} facts" if rows else "No facts yet.")
+        fact_review_panel(prog)
     elif key == "seo":
         keyword_panel(prog)
+
+
+ACTION_LABEL = {"approve": "✅ Recommend: approve", "reject": "⛔ Recommend: reject",
+                "edit": "✏️ Recommend: edit the value", "choose": "⚖️ Recommend: choose one",
+                "mixed": "🔀 Recommend: per version"}
+FACT_REC = {"approve": "✅ approve", "reject": "⛔ reject", "edit": "✏️ edit"}
+
+
+def _decide(fid: str, changes: dict, note: str, who: str = "Stefan") -> bool:
+    """Write one decision; an error is kept for the next run instead of being wiped."""
+    try:
+        factsdb.update_fact(FACTS, SOURCES, fid, changes,
+                            note or f"{changes.get('status', 'edited')} in review queue",
+                            FACT_LOG, who)
+        return True
+    except ValueError as e:
+        st.session_state["fact_error"] = f"{fid}: {e}"
+        return False
+
+
+def fact_review_panel(prog: dict) -> None:
+    """Step 3: proof for every fact, a coded recommendation, Stefan decides the exceptions."""
+    path = FACTS / f"{prog['slug']}.json"
+    if not path.exists():
+        st.write("No facts yet. Run: `python -m pipeline.run facts --programme "
+                 f"{prog['slug']}`")
+        return
+    if st.session_state.get("fact_error"):
+        st.error(st.session_state.pop("fact_error"))
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    labels = {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]}
+    degree = prog.get("degree", "")
+    queue = review.review_queue(doc)
+    recs = [(it, review.recommend(it, degree, SOURCES)) for it in queue]
+    facts = doc.get("facts", [])
+    auto = [f for f in facts if f.get("status") == "auto_accepted"]
+    decided = [f for f in facts if f.get("decided_by")]
+    n_open = sum(len(it["facts"]) for it in queue)
+    st.write(f"**{n_open} open** · {len(auto)} auto-accepted · {len(decided)} decided by you · "
+             f"{len(doc.get('rejected', []))} rejected by the gates · "
+             f"gaps: {', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
+    approvable = review.bulk_approvable(recs)
+    if approvable and st.button(f"Apply all 'approve' recommendations ({len(approvable)} facts)",
+                                key="apply_recs", type="primary",
+                                help="Each passed every check and is no conflict. Logged as "
+                                     "your decision, marked 'bulk'. The cards below stay for "
+                                     "the exceptions."):
+        for f in approvable:
+            if not _decide(f["id"], {"status": "approved"},
+                           "bulk: recommendation accepted, all checks passed",
+                           who="Stefan (bulk)"):
+                break
+        st.rerun()
+
+    for it, rec in recs:
+        with st.container(border=True):
+            kind = {"conflict": "Conflict", "same_meaning": "Same meaning?"}.get(it["kind"], "")
+            st.markdown(f"**{escape(labels.get(it['field'], it['field']))}** · "
+                        f"{escape(it.get('model') or 'all study models')}"
+                        + (f" · _{kind}_" if kind else ""))
+            st.markdown(f"**{ACTION_LABEL[rec['action']]}** — {escape(rec['because'])}")
+            st.caption("Why you see this: " + " ".join(it["why"]))
+            group = [f["id"] for f in it["facts"]]
+            for f in it["facts"]:
+                fact_card(f, degree, rec, group if it["kind"] == "conflict" else None)
+    if doc.get("rejected"):
+        st.markdown("**Rejected by the gates** (never used on a page)")
+        rejected_panel(doc)
+
+
+def fact_card(f: dict, degree: str, rec: dict, conflict_group: list[str] | None) -> None:
+    mine = rec["per_fact"].get(f["id"], "")
+    tag = "← keep this one" if rec.get("pick") == f["id"] else FACT_REC.get(mine, "")
+    st.markdown(f"**{escape(f['value'])}**  ·  {tag}")
+    ctx = review.quote_context(f["quote"], f["source_id"], SOURCES)
+    if ctx:
+        before, q, after = (escape(x) for x in ctx)
+        st.markdown(f"<div style='font-size:13px;opacity:.85'>…{before}"
+                    f"<mark>{q}</mark>{after}…</div>", unsafe_allow_html=True)
+    checks = review.proof(f, SOURCES)
+    st.caption("Proof: " + " · ".join(("✅ " if c["passed"] else "❌ ") + c["check"]
+                                      for c in checks)
+               + "  \n" + escape("; ".join(c["detail"] for c in checks if not c["passed"])
+                                 or checks[0]["detail"]))
+    for w in review.value_warnings(f, degree, " ".join(ctx) if ctx else None):
+        st.warning(escape(w))
+    fid = f["id"]
+    if mine == "edit":
+        new_value = st.text_input("Corrected value", value=f["value"], key=f"val_{fid}")
+    c1, c2, c3 = st.columns([1, 1, 2])
+    note = c3.text_input("Note (optional)", key=f"note_{fid}", label_visibility="collapsed",
+                         placeholder="Note (optional)")
+    if conflict_group:
+        if c1.button("Keep this one", key=f"keep_{fid}"):
+            try:
+                factsdb.keep_one(FACTS, SOURCES, fid, conflict_group,
+                                 note or "kept in review queue", FACT_LOG)
+            except ValueError as e:
+                st.session_state["fact_error"] = f"{fid}: {e}"
+            st.rerun()
+    elif mine == "edit":
+        if c1.button("Save value", key=f"save_{fid}"):
+            _decide(fid, {"value": new_value, "status": "approved"}, note or "value corrected")
+            st.rerun()
+    elif c1.button("Approve", key=f"ok_{fid}"):
+        _decide(fid, {"status": "approved"}, note)
+        st.rerun()
+    if c2.button("Reject", key=f"no_{fid}"):
+        _decide(fid, {"status": "rejected"}, note)
+        st.rerun()
+
+
+def rejected_panel(doc: dict) -> None:
+    summary = review.rejected_summary(doc)
+    for g in summary:
+        st.write(f"{g['count']} × {g['why']}")
+    rows = [{"why": g["why"], "field": e.get("field"), "value": e.get("value"),
+             "detail": e.get("problem")} for g in summary for e in g["examples"]]
+    st.dataframe(pd.DataFrame(rows), height=220, **WIDE)
 
 
 KW_LOG = ROOT / "data" / "reviews" / "rule_changes.jsonl"
@@ -291,7 +410,8 @@ def rules_screen() -> None:
     st.caption("Every change needs a reason and is logged (who, what, when, why). "
                "Word-list changes take an example sentence that becomes a test.")
     tabs = st.tabs(["Checks", "Style guide", "Glossary", "Word lists", "Keywords",
-                    "Page blueprint", "SEO rules", "Facts DB", "Patterns", "Change log"])
+                    "Page blueprint", "SEO rules", "Design system", "Facts DB", "Patterns",
+                    "Change log"])
     with tabs[0]:
         st.write("**Gate** = must pass, or the page fails. **Score** = 0–100.")
         st.dataframe(pd.DataFrame(CHECKS, columns=["check", "type", "what it checks",
@@ -311,10 +431,12 @@ def rules_screen() -> None:
     with tabs[6]:
         text_editor("seo_rules", markdown=True)
     with tabs[7]:
-        facts_editor()
+        text_editor("design_system", markdown=True)
     with tabs[8]:
-        patterns()
+        facts_editor()
     with tabs[9]:
+        patterns()
+    with tabs[10]:
         logs = data.load_decisions(RULE_LOG) + data.load_decisions(FACT_LOG)
         if logs:
             st.dataframe(pd.DataFrame(logs), **WIDE)

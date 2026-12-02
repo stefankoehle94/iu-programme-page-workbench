@@ -3,7 +3,7 @@
 steps:
   - {id: 1, key: define,   name: "Find a page or define a new one",                phase: "1",   built: true, short: Define, hint: "Pick an existing IU programme page or add a new one to work on."}
   - {id: 2, key: research, name: "Research: existing page + facts out there",      phase: "1",   built: true, short: Research, hint: "Save the current iu.de pages and IU-wide pages as dated snapshots (allowed sources only)."}
-  - {id: 3, key: facts,    name: "Collect, rank and analyse facts (agents)",       phase: "2",   built: false, short: Facts, hint: "Extractor agent proposes facts with quotes; coded gates check them; you review high-risk facts and conflicts."}
+  - {id: 3, key: facts,    name: "Collect, rank and analyse facts (agents)",       phase: "2",   built: true, short: Facts, hint: "Extractor agent proposes facts with quotes; coded gates check them; you review high-risk facts and conflicts."}
   - {id: 4, key: seo,      name: "SEO, keywords, search volume",                   phase: "3",   built: false, short: SEO, hint: "Keyword ideas, search volume and SEO basics: what makes the page easier to find."}
   - {id: 5, key: write,    name: "Write and design the page with facts embedded",  phase: "4-5", built: false, short: Write, hint: "Writer agent builds the page from approved facts only; checks and the judge agent verify every claim; you approve."}
   - {id: 6, key: variants, name: "Variants per entry point",                       phase: "6",   built: false, short: Variants, hint: "Versions of the page per entry point (e.g. search ad, social), same facts, same checks."}

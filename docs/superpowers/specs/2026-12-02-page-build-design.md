@@ -57,3 +57,11 @@ Round 1 writer, later rounds reviser (gets page + failure report; may only cite 
 
 ## Output
 `data/pages/<slug>/default.html`, `page.json`, `report.json` (status, rounds with gates/scores/verdicts, gaps, input hashes of facts file/prompts/config/template, model names).
+
+## Phase 4b step 1: references on the page (Stefan approved 2026-12-02: short quote + link + date)
+- `render(page, facts_by_id, source_urls, source_info=None)`; `source_info`: source_id → meta.json dict (`url`, `fetched_at`).
+- Footnotes: every fact cited on the page (H1, sentences in order, then table rows) gets a number N by first appearance. A fact sentence ends with `<sup class="ref">` holding `<a href="#q-N">N</a>` per cited fact; a table cell likewise.
+- After the next-step section: `<section class="sources" data-section="sources"><h2>Quellen</h2><ol>`, one `<li id="q-N" data-fact-id="…">„short quote“ — <a href="URL">host/path</a>, abgerufen am DD.MM.YYYY</li>` per cited fact. Plain links, no CTA.
+- `short_quote(text, max_words)` = the first `max_words` words of the quote word for word, plus " …" if cut. `config/build.yaml`: `sources: {heading: Quellen, quote_max_words: 25}`.
+- New gate `sources_listed`: each cited fact has exactly one list entry; every footnote link points to an entry; each entry's quote (without " …") is word for word in its fact's quote; no entry for an uncited fact.
+- Text gates (du, no_pressure, glossary) and readability run on the HTML **without** the Quellen section: quotes are IU's words, not ours (they may hold "100% flexibel" or a formal "Sie").

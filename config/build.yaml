@@ -26,6 +26,11 @@ cta:
   label: "Studienbroschüre anfordern"
   href: "#"
 
+# References on the page (Phase 4b, Stefan 2026-12-02): short quote + link + fetch date.
+sources:
+  heading: "Quellen"
+  quote_max_words: 25
+
 # Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
 quality_weights:
   support: 0.4

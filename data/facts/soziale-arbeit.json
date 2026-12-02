@@ -11,6 +11,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -23,6 +27,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -35,6 +43,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -47,6 +58,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -59,6 +73,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -71,6 +89,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -83,6 +104,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -95,6 +120,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -107,6 +133,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -119,6 +149,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -131,6 +162,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -143,6 +178,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -155,6 +194,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -167,6 +209,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -179,6 +224,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -191,6 +239,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -203,6 +254,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -215,6 +267,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -227,6 +283,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -239,6 +299,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -251,6 +314,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -263,6 +327,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -275,6 +340,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -287,6 +353,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -299,6 +366,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -311,6 +382,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -323,6 +397,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -335,6 +412,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -347,6 +427,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -359,6 +442,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -371,6 +457,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -383,6 +472,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -395,6 +488,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -407,6 +504,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -419,6 +519,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -431,6 +535,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -443,6 +551,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -455,6 +564,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -467,6 +577,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -479,6 +590,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -491,6 +603,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -503,6 +619,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -515,6 +634,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -527,6 +650,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -539,6 +663,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -551,6 +678,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -563,6 +691,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -575,6 +707,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -587,6 +723,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -599,6 +738,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -611,6 +751,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -623,6 +767,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -635,6 +782,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -647,6 +797,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -659,6 +812,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -671,6 +828,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -683,6 +844,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -695,6 +859,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -707,6 +874,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -719,6 +889,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -731,6 +904,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -743,6 +919,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -755,6 +934,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -767,6 +950,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -779,6 +966,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -791,6 +981,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -803,6 +996,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -815,6 +1009,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -827,6 +1024,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -839,6 +1037,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "audit"
+      ],
       "status": "needs_review"
     },
     {
@@ -851,6 +1052,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -863,6 +1068,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -875,6 +1083,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -887,6 +1099,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -899,6 +1112,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -911,6 +1128,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -923,6 +1144,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -935,6 +1159,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -947,6 +1174,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     },
     {
@@ -959,6 +1189,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -971,6 +1202,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -983,6 +1218,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -995,6 +1234,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1007,6 +1249,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -1019,6 +1262,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -1031,6 +1275,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1043,6 +1290,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1055,6 +1305,9 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1067,6 +1320,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1079,6 +1336,10 @@
       "risk": "high",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning",
+        "high_risk"
+      ],
       "status": "needs_review"
     },
     {
@@ -1091,6 +1352,7 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [],
       "status": "auto_accepted"
     },
     {
@@ -1103,6 +1365,9 @@
       "risk": "low",
       "tier": 1,
       "programme": "soziale-arbeit",
+      "review_reasons": [
+        "same_meaning"
+      ],
       "status": "needs_review"
     }
   ],

@@ -115,6 +115,20 @@ def _fact_id(source_id: str, field: str, model, value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "-", raw)
 
 
+def scope_problems(field: dict, meta: dict, programme: str | None = None) -> list[str]:
+    """Page-kind rule (§3.2): which kind of page may back which field. Used by the gate and
+    by the workbench proof, so both always agree."""
+    out, kind = [], page_kind(meta)
+    both = field["key"] in BOTH_PAGE_KINDS
+    if not both and kind == "iu" and field["scope"] in ("programme", "model"):
+        out.append(f"scope: '{field['key']}' is a programme fact; IU-wide pages may not back it")
+    if not both and kind == "programme" and field["scope"] == "iu":
+        out.append(f"scope: '{field['key']}' is an IU-wide fact; only IU-wide pages may back it")
+    if programme and kind == "programme" and meta.get("programme") != programme:
+        out.append(f"page belongs to programme {meta.get('programme')!r}, not {programme!r}")
+    return out
+
+
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
                   sources_cfg: dict, programme: str | None = None) -> tuple[dict | None, list[str]]:
     """Gate one proposed fact. Returns (fact, []) or (None, problems)."""
@@ -149,16 +163,8 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         kind = page_kind(meta)
         if model is None and field and field["scope"] == "model" and meta.get("model"):
             model = canonical_model(meta["model"]) or None   # study-model page: its model
-        both = bool(field) and field["key"] in BOTH_PAGE_KINDS
-        if field and not both and kind == "iu" and field["scope"] in ("programme", "model"):
-            problems.append(f"scope: '{field['key']}' is a programme fact; IU-wide pages "
-                            f"may not back it")
-        if field and not both and kind == "programme" and field["scope"] == "iu":
-            problems.append(f"scope: '{field['key']}' is an IU-wide fact; only IU-wide "
-                            f"pages may back it")
-        if programme and kind == "programme" and meta.get("programme") != programme:
-            problems.append(f"page belongs to programme {meta.get('programme')!r}, "
-                            f"not {programme!r}")
+        if field:
+            problems += scope_problems(field, meta, programme)
         if tier == "blocked":
             problems.append(f"source not allowed (blocked/unknown host): {url}")
         elif tier != 1 and field and field["question"] not in TIER2_QUESTIONS:
@@ -220,18 +226,31 @@ def find_variants(facts: list[dict]) -> list[dict]:
     return out
 
 
+def review_reasons(fact: dict, conflict_ids: set, variant_ids: set | None = None,
+                   audit_every: int = AUDIT_EVERY) -> list[str]:
+    """Why a fact needs Stefan (§3.5), as codes; empty = may be auto-accepted.
+    The workbench turns the codes into plain words (app/review.py)."""
+    out = []
+    if fact["id"] in conflict_ids:
+        out.append("conflict")                 # numbers contradict another fact
+    if fact["id"] in (variant_ids or set()):
+        out.append("same_meaning")             # same field, different wording
+    if fact.get("risk") == "high":
+        out.append("high_risk")
+    if fact.get("tier") != 1:
+        out.append("not_tier1")
+    if not out and int(hashlib.sha1(fact["id"].encode()).hexdigest(), 16) % audit_every == 0:
+        out.append("audit")                    # random-looking but repeatable 1-in-N sample
+    return out
+
+
 def decide_status(fact: dict, conflict_ids: set, audit_every: int = AUDIT_EVERY,
                   variant_ids: set | None = None) -> str:
     """§3.5: auto-accept only tier-1, low-risk, conflict-free facts outside the audit sample."""
-    if fact["id"] in conflict_ids:
+    reasons = review_reasons(fact, conflict_ids, variant_ids, audit_every)
+    if "conflict" in reasons:
         return "conflict"
-    if fact["id"] in (variant_ids or set()):
-        return "needs_review"            # same field, different wording: Stefan checks meaning
-    if fact.get("risk") == "high" or fact.get("tier") != 1:
-        return "needs_review"
-    if int(hashlib.sha1(fact["id"].encode()).hexdigest(), 16) % audit_every == 0:
-        return "needs_review"            # random-looking but repeatable 1-in-N audit
-    return "auto_accepted"
+    return "needs_review" if reasons else "auto_accepted"
 
 
 def gaps(programme_facts: list[dict], fields: list[dict]) -> list[dict]:
@@ -258,6 +277,7 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
     variants = find_variants(facts)
     variant_ids = {i for v in variants for i in v["fact_ids"]}
     for f in facts:
+        f["review_reasons"] = review_reasons(f, conflict_ids, variant_ids)
         f["status"] = decide_status(f, conflict_ids, variant_ids=variant_ids)
     return {"programme": programme, "facts": facts, "conflicts": conflicts,
             "variants": variants, "gaps": gaps(facts, fields), "rejected": rejected}
@@ -298,6 +318,12 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     live = [f for f in facts if f.get("status") != "rejected"]
     out["conflicts"] = detect_conflicts(live)
     out["variants"] = find_variants(live)
+    conflict_ids = {i for c in out["conflicts"] for i in c["fact_ids"]}
+    variant_ids = {i for v in out["variants"] for i in v["fact_ids"]}
+    for f in facts:                     # Stefan's decisions stay; everything else is re-judged
+        if not (f.get("decided_by") or f.get("status") in HUMAN_STATUSES) and "risk" in f:
+            f["review_reasons"] = review_reasons(f, conflict_ids, variant_ids)
+            f["status"] = decide_status(f, conflict_ids, variant_ids=variant_ids)
     if fields is not None:
         out["gaps"] = gaps(live, fields)
     return out

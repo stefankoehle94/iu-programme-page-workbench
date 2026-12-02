@@ -17,6 +17,7 @@ EDITABLE = {
     "keywords": "config/keywords.yaml",
     "page_blueprint": "docs/page_blueprint.md",
     "seo_rules": "docs/seo_rules.md",
+    "design_system": "docs/design_system.md",
 }
 TEXT_RULES_REQUIRED = ("formal_address", "pressure_phrases", "banned_phrases", "cta",
                        "readability", "seo")
