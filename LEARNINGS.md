@@ -31,6 +31,8 @@
 
 - Variant content: reading IU's own page markup by rule (section ids, accordion items) beat the LLM extractor for lists. It ran unchanged on 5 programmes and gave every specialisation its own modules and roles.
 
+- Reset (2026-12-02): 600 correct module facts per programme were still wrong for the goal. Before reading more of a page, ask which section of the target page uses the fact; set a per-field limit (overview_max) from that.
+
 ## What went wrong
 - Part 1 (2026-12-02): the Workbench kept growing screens while the pages stayed poor; the user stopped it ("back to the drawing board"). Check each new screen against the goal (agents build and maintain pages) before drawing it.
 - A browser check after each step found what tests missed: the chat asked for a new-page goal on an improve request, and the tree listed an add link under every page.
