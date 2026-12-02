@@ -27,6 +27,8 @@
 - Auto-promote: code review found that a missing `simulated` flag counted as real visitors. A guard that lets something go live must accept only an explicit "yes, real", never a missing value.
 - Phase 5: one comparison module scores the old iu.de snapshot and the new page with the same code; a measure the old page can't support shows "not measurable", never 0.
 
+- Variant content: reading IU's own page markup by rule (section ids, accordion items) beat the LLM extractor for lists. It ran unchanged on 5 programmes and gave every specialisation its own modules and roles.
+
 ## What went wrong
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.
 - Workbench v1 was organised around files, not the user's job; Stefan had to redirect. Saving YAML via a dump silently deleted comments; edit config as text when humans also edit it.
@@ -61,6 +63,9 @@
 - A field list that is "the same for every programme" hid a Bachelor assumption (Abitur) that stopped every Master page; say per field which degrees it applies to, in config, with a safe fallback for unknown degrees.
 - A "missing" fact can be a page the crawl never reached: BWL and Wirtschaftspsychologie prices sat one layer deeper. Before calling a fact missing, check which page layers were fetched.
 - A new source kind must not reuse the key other readers rely on (`programme`): SEA baselines would have fed refresh and keywords. Give it its own key (`baseline_for`).
+
+- A price check that reads only one page passed a promo amount ("Ab 249 Euro" on the model page while every variant strikes 259 €). Facts that repeat across layers need a cross-page check.
+- The decision step's trim compared value vs quote only and turned role titles into their descriptions. A new evidence key (heading) must reach every step that reads the quote.
 
 ## Change for the real run
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.

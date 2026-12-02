@@ -22,3 +22,4 @@ corrected, open issues, time spent.
 | 2026-12-02 | 2e | [2026-12-02_phase2e_brief_source.md](2026-12-02_phase2e_brief_source.md) | programme brief as an IU source: snapshot, facts by rule, IU fields only |
 | 2026-12-02 | 2f | [2026-12-02_phase2f_master_admission.md](2026-12-02_phase2f_master_admission.md) | fields per degree; admission_first_degree for Master programmes |
 | 2026-12-02 | 2g | [2026-12-02_phase2g_page_layers.md](2026-12-02_phase2g_page_layers.md) | hub → study model → variant; facts keep layer/scope/variant; SEA baseline only; prices per variant |
+| 2026-12-02 | 2h | [2026-12-02_phase2h_variant_sections.md](2026-12-02_phase2h_variant_sections.md) | course-plan modules and career roles per variant by rule; coverage per page; promo-elsewhere price fix |

@@ -38,7 +38,8 @@ def warning_codes(fact: dict, degree: str, context: str | None = None) -> list[t
     context = page text around the quote. It counts only for low-risk fields; high-risk
     values must be covered by the quote itself."""
     out = []
-    quote = fact.get("quote") or ""
+    # a fact read from a page section: its heading is page text too (career_roles title)
+    quote = f"{fact.get('heading') or ''} {fact.get('quote') or ''}".strip()
     # high-risk values and outside-world claims must be covered by the quote itself
     strict = fact.get("risk") == "high" or fact.get("authority") == "external"
     known = quote if strict else f"{quote} {context or ''}"
@@ -184,7 +185,8 @@ def closeness(f: dict) -> float:
     tokens = [t for t in tokens if len(t) > 1 or t.isdigit()]
     if not tokens:
         return 0.0
-    quote = set(re.findall(r"[\wÄÖÜäöüß]+", (f.get("quote") or "").lower()))
+    quote = set(re.findall(r"[\wÄÖÜäöüß]+",
+                           f"{f.get('heading') or ''} {f.get('quote') or ''}".lower()))
     return round(sum(t in quote for t in tokens) / len(tokens), 3)
 
 

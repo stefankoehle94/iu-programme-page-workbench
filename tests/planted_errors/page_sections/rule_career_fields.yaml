@@ -1,0 +1,4 @@
+# PLANT: a page_sections rule that maps the karriere section to career_fields, an authority: external field.
+# IU's own page can't prove it, so load_section_rules must raise ValueError.
+page_sections:
+  - {field: career_fields, section_id: karriere, kind: accordion, llm: false}
