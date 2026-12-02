@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BRIEFS_DIR = ROOT / "data" / "briefs"
 IMAGE_MODES = ("none", "upload", "pool", "generate")
 SLOTS = ("hero", "content", "time_model", "career")
+PHOTO_TYPES = ("jpg", "jpeg", "png", "webp")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -103,8 +104,11 @@ def validate_brief(brief: dict, fact_fields: dict, roles: list[str] | None = Non
                 if not str(f.get(key) or "").strip():
                     problems.append(f"images: photo {i} needs {what} ({key})")
             file = str(f.get("file") or "")
-            if file and (not file.startswith(folder) or ".." in file):
-                problems.append(f"images: photo {i} must be in {folder}")
+            base = file[len(folder):] if file.startswith(folder) else ""
+            if file and (not base or "/" in base or "\\" in base or base.startswith(".")):
+                problems.append(f"images: photo {i} must be directly in {folder}")
+            elif file and base.rsplit(".", 1)[-1].lower() not in PHOTO_TYPES:
+                problems.append(f"images: photo {i} must be a {', '.join(PHOTO_TYPES)} file")
         names = [f.get("file") for f in files]
         if len(names) != len(set(names)):
             problems.append("images: two photos use the same file")
@@ -113,29 +117,226 @@ def validate_brief(brief: dict, fact_fields: dict, roles: list[str] | None = Non
     return problems
 
 
-def save_brief(briefs_dir: Path, brief: dict, fact_fields: dict,
-               roles: list[str] | None = None) -> Path:
-    """Validate and write data/briefs/<slug>.yaml. Raises ValueError and writes nothing if
-    invalid. Empty rows are dropped."""
-    problems = validate_brief(brief, fact_fields, roles)
-    if problems:
-        raise ValueError("; ".join(problems))
+def _saved_shape(brief: dict) -> dict:
     img = brief.get("images") or {"mode": "none"}
-    images = {"mode": img["mode"]}
-    if img["mode"] == "pool" and img.get("topics"):
+    images = {"mode": img.get("mode", "none")}
+    if images["mode"] == "pool" and img.get("topics"):
         images["topics"] = list(img["topics"])
-    if img["mode"] == "upload":
+    if images["mode"] == "upload":
         images["files"] = [{"slot": f["slot"], "file": f["file"], "source": f["source"],
                             "alt": f["alt"], "rights": f["rights"],
                             "ai_generated": bool(f.get("ai_generated", False))}
-                           for f in img["files"]]
-    out = {"programme": brief["programme"], "name": brief["name"].strip(),
-           "degree": brief["degree"].strip(), "provided_by": brief["provided_by"].strip(),
-           "provided_at": str(brief["provided_at"]).strip(),
-           "fields": _clean_fields(brief.get("fields")), "images": images}
+                           for f in img.get("files") or []]
+    return {"programme": brief["programme"], "name": str(brief.get("name", "")).strip(),
+            "degree": str(brief.get("degree", "")).strip(),
+            "provided_by": str(brief.get("provided_by", "")).strip(),
+            "provided_at": str(brief.get("provided_at", "")).strip(),
+            "fields": _clean_fields(brief.get("fields")), "images": images}
+
+
+def _write_brief(briefs_dir: Path, brief: dict) -> Path:
     path = Path(briefs_dir) / f"{brief['programme']}.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_text(yaml.safe_dump(out, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    tmp.write_text(yaml.safe_dump(_saved_shape(brief), allow_unicode=True, sort_keys=False),
+                   encoding="utf-8")
     tmp.replace(path)
     return path
+
+
+def save_brief(briefs_dir: Path, brief: dict, fact_fields: dict,
+               roles: list[str] | None = None) -> Path:
+    """Validate and write data/briefs/<slug>.yaml atomically. Raises ValueError and writes
+    nothing if invalid. Empty rows are dropped."""
+    problems = validate_brief(brief, fact_fields, roles)
+    if problems:
+        raise ValueError("; ".join(problems))
+    return _write_brief(briefs_dir, brief)
+
+
+def add_programme_with_brief(root: Path, *, slug: str, name: str, degree: str, hub: str,
+                             brief: dict | None, photos: dict[str, bytes], fact_fields: dict,
+                             sources_cfg: dict, roles: list[str] | None = None,
+                             who: str = "user") -> dict:
+    """Add a programme (Workbench form and CLI share this): an existing iu.de page, a
+    programme brief, or both. Everything or nothing: brief and photos are written first, the
+    programmes.yaml entry last; on any error the written files are removed. Logged in the
+    decision log (step define). Raises ValueError with the reason."""
+    from app.workflow import add_programme
+    from pipeline.decisions import append_decision
+    root = Path(root)
+    config = root / "config" / "programmes.yaml"
+    if not hub and not brief:
+        raise ValueError("Give the existing iu.de page or a programme brief.")
+    existing = {p["slug"] for p in (yaml.safe_load(config.read_text(encoding="utf-8")) or {})
+                .get("programmes", [])}
+    if slug in existing:
+        raise ValueError(f"slug '{slug}' already exists")
+    briefs_dir = root / "data" / "briefs"
+    if (briefs_dir / f"{slug}.yaml").exists() or (briefs_dir / slug).exists():
+        raise ValueError(f"data/briefs/{slug} already exists without a programme entry; "
+                         "remove it or pick another slug")
+    if brief:
+        if brief.get("programme") != slug:
+            raise ValueError("the brief's programme must be the same slug")
+        problems = validate_brief(brief, fact_fields, roles)
+        if problems:
+            raise ValueError("Brief not saved: " + "; ".join(problems))
+        if (brief.get("images") or {}).get("mode") == "upload":
+            missing = [f["file"].rsplit("/", 1)[-1] for f in brief["images"]["files"]
+                       if f["file"].rsplit("/", 1)[-1] not in photos]
+            if missing:
+                raise ValueError(f"photo listed but not uploaded: {', '.join(missing)}")
+    folder = briefs_dir / slug
+    try:
+        if brief:
+            for f in (brief.get("images") or {}).get("files") or []:
+                fname = f["file"].rsplit("/", 1)[-1]
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / fname).write_bytes(photos[fname])
+            save_brief(briefs_dir, brief, fact_fields, roles)
+        rec = add_programme(config, slug, name, degree, hub, sources_cfg)
+    except Exception:
+        # nothing of this new programme stays behind (nothing older existed: checked above)
+        import shutil
+        shutil.rmtree(folder, ignore_errors=True)
+        (briefs_dir / f"{slug}.yaml").unlink(missing_ok=True)
+        (briefs_dir / f".{slug}.yaml.tmp").unlink(missing_ok=True)
+        raise
+    append_decision(root / "data" / "decisions", slug, step="define", subject="programme",
+                    action="add", who=who,
+                    reason=f"The user added {name} ({'IU page' if hub else 'no IU page'}"
+                           f"{', with a programme brief' if brief else ''}).",
+                    evidence={"hub_url": hub or None,
+                              "brief": f"data/briefs/{slug}.yaml" if brief else None})
+    return rec
+
+
+def load_brief(root: Path, slug: str) -> dict | None:
+    path = Path(root) / "data" / "briefs" / f"{slug}.yaml"
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def edit_brief(root: Path, brief: dict, *, photos: dict[str, bytes], fact_fields: dict,
+               roles: list[str] | None = None, who: str = "user") -> Path:
+    """Add or edit the brief of an existing programme (supplements its IU page). The old file
+    stays if the new one is invalid. Logged with the fields added, changed and removed."""
+    from pipeline.decisions import append_decision
+    root, slug = Path(root), brief.get("programme")
+    config = yaml.safe_load((root / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    if slug not in {p["slug"] for p in (config or {}).get("programmes", [])}:
+        raise ValueError(f"unknown programme '{slug}'")
+    previous = load_brief(root, slug) or {}
+    old = previous.get("fields") or {}
+    offered = {f["key"] for f in brief_fields(fact_fields)}
+    # fields the form doesn't offer (e.g. no longer in fact_fields) are kept as they were
+    kept = {k: v for k, v in old.items() if k not in offered}
+    brief = {**brief, "fields": {**kept, **_clean_fields(brief.get("fields"))}}
+    problems = validate_brief({**brief, "fields": {k: v for k, v in brief["fields"].items()
+                                                   if k in offered} or brief["fields"]},
+                              fact_fields, roles)
+    if problems:
+        raise ValueError("Brief not saved: " + "; ".join(problems))
+    folder = root / "data" / "briefs" / slug
+    staged: list[tuple[Path, Path]] = []
+    for f in (brief.get("images") or {}).get("files") or []:
+        fname = f["file"].rsplit("/", 1)[-1]
+        if fname in photos:
+            folder.mkdir(parents=True, exist_ok=True)
+            tmp = folder / f".{fname}.new"
+            tmp.write_bytes(photos[fname])
+            staged.append((tmp, folder / fname))
+        elif not (folder / fname).exists():
+            for tmp, _ in staged:
+                tmp.unlink(missing_ok=True)
+            raise ValueError(f"photo listed but not uploaded: {fname}")
+    new = brief["fields"]
+    other = sorted(k for k in ("provided_by", "provided_at", "images", "name", "degree")
+                   if str(previous.get(k)) != str(_saved_shape(brief).get(k)))
+    evidence = {"added": sorted(set(new) - set(old)),
+                "changed": sorted(k for k in set(new) & set(old) if new[k] != old[k]),
+                "removed": sorted(set(old) - set(new)), "other_changes": other,
+                "brief": f"data/briefs/{slug}.yaml"}
+    try:
+        path = _write_brief(root / "data" / "briefs", brief)
+    except Exception:
+        for tmp, _ in staged:
+            tmp.unlink(missing_ok=True)
+        raise
+    for tmp, target in staged:
+        tmp.replace(target)
+    if previous and not (evidence["added"] or evidence["changed"] or evidence["removed"]
+                         or other or staged):
+        return path                                   # saved unchanged: nothing to log
+    append_decision(root / "data" / "decisions", slug, step="define", subject="brief",
+                    action="edit_brief", who=who, evidence=evidence,
+                    reason="The user " + ("edited" if old else "added") + " the programme brief. "
+                           "Run Create page to use it.")
+    return path
+
+
+def _cell(v) -> str:
+    """A data-editor cell as text: blank (None, NaN) is "", never the word 'nan'."""
+    if v is None:
+        return ""
+    try:
+        if v != v:                    # NaN
+            return ""
+    except TypeError:
+        pass
+    return str(v).strip()
+
+
+def safe_name(filename: str) -> str:
+    """An uploaded file's name, reduced to letters, digits, '-', '_' and '.' (no folders)."""
+    base = re.sub(r"[^A-Za-z0-9._-]", "_", Path(filename).name).lstrip(".")
+    return base or "photo"
+
+
+def collect_brief(slug: str, name: str, degree: str, raw: dict,
+                  existing_files: set = frozenset()):
+    """(brief or None, photos {file name: bytes}, error or None) from the form's inputs.
+    raw["photos"]: {file name: bytes} (already safe names). existing_files: photos already
+    stored next to the brief (when editing)."""
+    model_set = {m.strip() for m in (raw.get("models") or "").split(",") if m.strip()}
+    fields: dict[str, list] = {}
+    bad = set()
+    for r in raw["rows"].to_dict("records"):
+        text, field = _cell(r.get("statement")), _cell(r.get("field"))
+        if not text or not field or field not in raw["label_to_key"]:
+            continue
+        model = _cell(r.get("study model")) or None
+        if model and model not in model_set:
+            bad.add(model)
+        fields.setdefault(raw["label_to_key"][field], []).append({"model": model, "text": text})
+    if bad:
+        return None, {}, f"Study model not in the list: {', '.join(sorted(bad))}"
+    if not fields:
+        return None, {}, None
+    uploaded = dict(raw.get("photos") or {})
+    files = []
+    for r in raw["photo_rows"].to_dict("records"):
+        if not _cell(r.get("file name")):
+            continue
+        fname = safe_name(_cell(r["file name"]))
+        if fname not in uploaded and fname not in existing_files:
+            return None, {}, f"Photo row '{_cell(r['file name'])}': no uploaded file with that name"
+        files.append({"slot": _cell(r.get("slot")), "file": f"data/briefs/{slug}/{fname}",
+                      "source": _cell(r.get("source")), "alt": _cell(r.get("alt")),
+                      "rights": _cell(r.get("rights")), "ai_generated": False})
+    if raw["mode"] == "upload" and set(uploaded) - {f["file"].rsplit("/", 1)[1] for f in files}:
+        return None, {}, "Every uploaded photo needs a row (slot, source, alt, rights)."
+    topics = [t.strip() for t in (raw.get("topics") or "").split(",") if t.strip()]
+    at = raw.get("provided_at")
+    brief = {"programme": slug, "name": name, "degree": degree,
+             "provided_by": raw.get("provided_by") or "",
+             "provided_at": at.isoformat() if hasattr(at, "isoformat") else str(at or ""),
+             "fields": fields,
+             "images": {"mode": raw["mode"],
+                        **({"files": files} if raw["mode"] == "upload" else {}),
+                        **({"topics": topics} if raw["mode"] == "pool" and topics else {})}}
+    return brief, uploaded, None

@@ -6,6 +6,7 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 from __future__ import annotations
 
 import json
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -20,7 +21,8 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale, review,  # noqa: E402
+from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+                 refresh_view, review,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -130,13 +132,76 @@ def pages_screen() -> None:
         new_page_form()
 
 
+def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
+    """The programme-brief inputs (inside a form), prefilled from an existing brief."""
+    pre = prefill or {}
+    label_of = {f["key"]: f["label"] for f in fields}
+    roles = [""] + briefs.load_roles()
+    b1, b2 = st.columns(2)
+    provided_by = b1.selectbox("Provided by (role)", roles,
+                               index=roles.index(pre["provided_by"])
+                               if pre.get("provided_by") in roles else 0, key=f"{key}_by",
+                               help="A role or team at IU, never a person's name. "
+                                    "Roles: config/briefs.yaml")
+    try:
+        at = date.fromisoformat(str(pre.get("provided_at"))) if pre.get("provided_at") else None
+    except ValueError:
+        at = None
+    provided_at = b2.date_input("Provided on", value=at, format="YYYY-MM-DD", key=f"{key}_at")
+    pre_rows = [{"field": label_of.get(k, k), "study model": r.get("model") or "",
+                 "statement": r.get("text", "")}
+                for k, rows in (pre.get("fields") or {}).items() for r in rows
+                if k in label_of]
+    models = sorted({r["study model"] for r in pre_rows if r["study model"]})
+    model_text = st.text_input("Study models (comma separated)", value=", ".join(models),
+                               placeholder="e.g. fernstudium, duales-studium", key=f"{key}_models")
+    st.caption("One row per statement, written as IU states it (the pipeline quotes it word "
+               "for word). Leave the study model empty when it holds for all. Fields: "
+               + " · ".join(f["label"] + (f" ({f['hint']})" if f["hint"] else "") for f in fields))
+    cols = ["field", "study model", "statement"]
+    rows = st.data_editor(
+        pd.DataFrame(pre_rows, columns=cols) if pre_rows
+        else pd.DataFrame({c: pd.Series(dtype="str") for c in cols}),
+        num_rows="dynamic", key=f"{key}_rows", **WIDE,
+        column_config={"field": st.column_config.SelectboxColumn(
+            "field", options=list(label_of.values()), required=True)})
+    img = pre.get("images") or {}
+    mode = st.selectbox("Pictures", briefs.IMAGE_MODES,
+                        index=briefs.IMAGE_MODES.index(img.get("mode", "none"))
+                        if img.get("mode") in briefs.IMAGE_MODES else 0, key=f"{key}_mode",
+                        format_func=lambda m: {
+                            "none": "none: IU design without photos (cyan hero, icons)",
+                            "upload": "upload: IU's own photos attached to this brief",
+                            "pool": "pool: photos from other IU pages, picked by rule",
+                            "generate": "generate: AI pictures (not available yet)"}[m])
+    topics = st.text_input("Picture topics (only for pool, comma separated)",
+                           value=", ".join(img.get("topics") or []), key=f"{key}_topics",
+                           placeholder="e.g. campus, studierende, beratung")
+    photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
+                              accept_multiple_files=True, key=f"{key}_photos")
+    st.caption("One row per photo: its file name, the place on the page, who took it and when, "
+               "a German alt text that only describes the picture, and the rights.")
+    pcols = ["file name", "slot", "source", "alt", "rights"]
+    pre_photos = [{"file name": f.get("file", "").rsplit("/", 1)[-1], "slot": f.get("slot", ""),
+                   "source": f.get("source", ""), "alt": f.get("alt", ""),
+                   "rights": f.get("rights", "")} for f in img.get("files") or []]
+    photo_rows = st.data_editor(
+        pd.DataFrame(pre_photos, columns=pcols) if pre_photos
+        else pd.DataFrame({c: pd.Series(dtype="str") for c in pcols}),
+        num_rows="dynamic", key=f"{key}_photo_rows", **WIDE,
+        column_config={"slot": st.column_config.SelectboxColumn(
+            "slot", options=list(briefs.SLOTS), required=True)})
+    return {"provided_by": provided_by, "provided_at": provided_at, "models": model_text,
+            "rows": rows, "mode": mode, "topics": topics,
+            "photos": {briefs.safe_name(p.name): p.getvalue() for p in photos or []},
+            "photo_rows": photo_rows, "label_to_key": {v: k for k, v in label_of.items()}}
+
+
 def new_page_form() -> None:
-    """Step 1 'Define a new page' (2026-12-02): an existing iu.de page, or a programme brief
-    (data/briefs/<slug>.yaml, format agreed with Control and IU · 2) that the pipeline quotes
-    like a page. Only IU-authority fields; outside-world claims need official sources."""
+    """Step 1 'Define a new page' (2026-12-02): an existing iu.de page and/or a programme brief
+    (data/briefs/<slug>.yaml) that the pipeline quotes like a page."""
     fact_fields = load_yaml("config/fact_fields.yaml")
     fields = briefs.brief_fields(fact_fields)
-    label_to_key = {f"{f['label']}": f["key"] for f in fields}
     with st.form("new_page"):
         c1, c2 = st.columns(2)
         new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
@@ -146,128 +211,50 @@ def new_page_form() -> None:
                             help="Leave empty for a new programme without a public page; "
                                  "then fill in the programme brief below.")
         st.html("<p class='wb-eyebrow'>Programme brief (needed without an iu.de page)</p>")
-        b1, b2 = st.columns(2)
-        provided_by = b1.selectbox("Provided by (role)", [""] + briefs.load_roles(),
-                                   help="A role or team at IU, never a person's name. "
-                                        "Roles: config/briefs.yaml")
-        provided_at = b2.date_input("Provided on", value=None, format="YYYY-MM-DD")
-        models = st.text_input("Study models (comma separated)",
-                               placeholder="e.g. fernstudium, duales-studium")
-        st.caption("One row per statement, written as IU states it (the pipeline quotes it "
-                   "word for word). Leave the study model empty when it holds for all. "
-                   "Fields: " + " · ".join(f["label"] + (f" ({f['hint']})" if f["hint"] else "")
-                                           for f in fields))
-        rows = st.data_editor(
-            pd.DataFrame({"field": pd.Series(dtype="str"), "study model": pd.Series(dtype="str"),
-                          "statement": pd.Series(dtype="str")}),
-            num_rows="dynamic", key="brief_rows", **WIDE,
-            column_config={"field": st.column_config.SelectboxColumn(
-                "field", options=list(label_to_key), required=True)})
-        mode = st.selectbox("Pictures", briefs.IMAGE_MODES, index=0,
-                            format_func=lambda m: {
-                                "none": "none: IU design without photos (cyan hero, icons)",
-                                "upload": "upload: IU's own photos attached to this brief",
-                                "pool": "pool: photos from other IU pages, picked by rule",
-                                "generate": "generate: AI pictures (not available yet)"}[m])
-        topics = st.text_input("Picture topics (only for pool, comma separated)",
-                               placeholder="e.g. campus, studierende, beratung")
-        photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
-                                  accept_multiple_files=True)
-        st.caption("One row per uploaded photo: its file name exactly as uploaded, the place on "
-                   "the page, who took it and when, a German alt text that only describes the "
-                   "picture, and the rights.")
-        photo_rows = st.data_editor(
-            pd.DataFrame({c: pd.Series(dtype="str") for c in
-                          ("file name", "slot", "source", "alt", "rights")}),
-            num_rows="dynamic", key="brief_photos", **WIDE,
-            column_config={"slot": st.column_config.SelectboxColumn(
-                "slot", options=list(briefs.SLOTS), required=True)})
+        raw = _brief_inputs("new", None, fields)
         if st.form_submit_button("Add page"):
-            add_new_page(new_slug, name, degree, hub, provided_by, provided_at, models, rows,
-                         label_to_key, mode, topics, photos, photo_rows, fact_fields)
-
-
-def safe_name(filename: str) -> str:
-    """An uploaded file's name, reduced to letters, digits, '-', '_' and '.' (no folders)."""
-    import re
-    base = re.sub(r"[^A-Za-z0-9._-]", "_", Path(filename).name).lstrip(".")
-    return base or "photo"
-
-
-def add_new_page(slug, name, degree, hub, provided_by, provided_at, models, rows, label_to_key,
-                 mode, topics, photos, photo_rows, fact_fields) -> None:
-    model_set = {m.strip() for m in (models or "").split(",") if m.strip()}
-    fields: dict[str, list] = {}
-    bad_models = set()
-    for r in rows.to_dict("records"):
-        text = str(r.get("statement") or "").strip()
-        if not text or not r.get("field"):
-            continue
-        model = str(r.get("study model") or "").strip() or None
-        if model and model not in model_set:
-            bad_models.add(model)
-        fields.setdefault(label_to_key[r["field"]], []).append({"model": model, "text": text})
-    if bad_models:
-        st.error(f"Study model not in the list above: {', '.join(sorted(bad_models))}")
-        return
-    if not hub and not fields:
-        st.error("Give the existing iu.de page, or fill in the programme brief.")
-        return
-    brief = None
-    if fields:
-        uploaded = {safe_name(p.name): p for p in photos or []}
-        files = []
-        for r in photo_rows.to_dict("records"):
-            if not str(r.get("file name") or "").strip():
-                continue
-            fname = safe_name(str(r["file name"]))
-            if fname not in uploaded:
-                st.error(f"Photo row '{r['file name']}': no uploaded file with that name")
+            brief, photos, err = briefs.collect_brief(new_slug, name, degree, raw)
+            if err:
+                st.error(err)
                 return
-            files.append({"slot": r.get("slot") or "", "file": f"data/briefs/{slug}/{fname}",
-                          "source": str(r.get("source") or "").strip(),
-                          "alt": str(r.get("alt") or "").strip(),
-                          "rights": str(r.get("rights") or "").strip(), "ai_generated": False})
-        if mode == "upload" and set(uploaded) - {f["file"].rsplit("/", 1)[1] for f in files}:
-            st.error("Every uploaded photo needs a row (slot, source, alt, rights).")
-            return
-        brief = {"programme": slug, "name": name, "degree": degree, "provided_by": provided_by,
-                 "provided_at": provided_at.isoformat() if provided_at else "",
-                 "fields": fields,
-                 "images": {"mode": mode,
-                            **({"files": files} if mode == "upload" else {}),
-                            **({"topics": [t.strip() for t in topics.split(",") if t.strip()]}
-                               if mode == "pool" and topics.strip() else {})}}
-        problems = briefs.validate_brief(brief, fact_fields)
-        if problems:
-            st.error("Brief not saved: " + "; ".join(problems))
-            return
-    if slug in {p["slug"] for p in load_yaml("config/programmes.yaml").get("programmes", [])}:
-        st.error(f"slug '{slug}' already exists")
-        return
-    written: list[Path] = []              # brief + photos first, the programme entry last
-    try:
-        if brief:
-            if mode == "upload":
-                folder = ROOT / "data" / "briefs" / slug
-                folder.mkdir(parents=True, exist_ok=True)
-                for ph in photos or []:
-                    target = folder / safe_name(ph.name)
-                    target.write_bytes(ph.getvalue())
-                    written.append(target)
-            written.append(briefs.save_brief(ROOT / "data" / "briefs", brief, fact_fields))
-        workflow.add_programme(PROGRAMMES, slug, name, degree, hub,
-                               load_yaml("config/sources.yaml"))
-    except (ValueError, OSError) as e:
-        for f in written:                 # nothing half-saved stays behind
-            f.unlink(missing_ok=True)
-        st.error(str(e))
-        return
-    if brief:
-        st.success(f"Added {name} with its brief (data/briefs/{slug}.yaml). "
-                   "Open it and click Create page.")
-    else:
-        st.success(f"Added {name}. Open it and click Create page.")
+            try:
+                briefs.add_programme_with_brief(
+                    ROOT, slug=new_slug, name=name, degree=degree, hub=hub, brief=brief,
+                    photos=photos, fact_fields=fact_fields,
+                    sources_cfg=load_yaml("config/sources.yaml"))
+            except ValueError as e:
+                st.error(str(e))
+                return
+            st.success(f"Added {name}" + (" with its brief" if brief else "")
+                       + ". Open it and click Create page.")
+
+
+def edit_brief_form(prog: dict) -> None:
+    """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
+    IU page. Logged who=user; Create page uses it on the next run."""
+    slug = prog["slug"]
+    fact_fields = load_yaml("config/fact_fields.yaml")
+    fields = briefs.brief_fields(fact_fields)
+    current = briefs.load_brief(ROOT, slug)
+    folder = ROOT / "data" / "briefs" / slug
+    stored = {p.name for p in folder.glob("*") if p.is_file()} if folder.is_dir() else set()
+    with st.expander("Edit programme brief" if current else "Add a programme brief"):
+        st.caption("IU-internal facts the IU page lacks, and the picture choice. Only fields IU "
+                   "itself can prove; outside-world claims need an official source.")
+        with st.form(f"brief_{slug}"):
+            raw = _brief_inputs(f"edit_{slug}", current, fields)
+            if st.form_submit_button("Save brief"):
+                brief, photos, err = briefs.collect_brief(slug, prog["name"],
+                                                          prog.get("degree", ""), raw, stored)
+                if err or not brief:
+                    st.error(err or "Fill in at least one statement.")
+                    return
+                try:
+                    briefs.edit_brief(ROOT, brief, photos=photos, fact_fields=fact_fields)
+                except ValueError as e:
+                    st.error(str(e))
+                    return
+                st.success("Brief saved and logged. Click Create page to use it.")
 
 
 def pages_table(rows: list[dict], steps: list[dict]) -> str:
@@ -305,6 +292,7 @@ def workspace_screen() -> None:
     log = decisionlog.load_decisions(DECISIONS, slug)
     open_exc = decisionlog.open_exceptions(log)
     lines = step_lines(prog, open_exc)
+    st.caption(refresh_view.last_checked_text(slug, ROOT, refresh_view.refresh_api()[0]))
     st.caption(f"{len(open_exc)} exception(s) wait for you" if open_exc
                else "Nothing waits for you: the pipeline decided everything so far.")
     open_step = st.session_state.get("open_step")
@@ -356,6 +344,7 @@ def step_panel(step: dict, prog: dict) -> None:
         st.caption(f"Comes in phase {step['phase']}.")
     if key == "define":
         st.write(f"Hub page: {prog.get('hub_url') or '— (new programme, needs a brief)'}")
+        edit_brief_form(prog)
     elif key == "research":
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == prog["slug"]]
         st.write(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
@@ -425,7 +414,9 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
     for e in open_exc:
         with st.container(key=f"wb-exc-{e['id']}"):
             st.html(f"<p class='wb-eyebrow'>Exception · {escape(e['step'])}</p>")
-            st.markdown(f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
+            is_version = bool(refresh_view.refreshed_versions([e]))
+            st.markdown("**New version ready**" if is_version else
+                        f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
             st.write(e["reason"])
             note = st.text_input("Your reason", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
@@ -446,6 +437,23 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                            "or accept the gap: the page then says it openly.")
                 if st.button("Accept as gap", key=f"gap_{e['id']}"):
                     _user_resolves(slug, e, note or "gap accepted by the user")
+            elif is_version:
+                version = (e.get("evidence") or {}).get("version", "")
+                st.caption(f"The daily source check found changes and built a new version "
+                           f"(data/pages/{slug}/versions/{version}/). The live page stays as it "
+                           "is until you publish.")
+                busy = st.session_state.get(f"_publishing_{e['id']}", False)
+                if st.button("Publish this version", key=f"pub_{e['id']}", type="primary",
+                             disabled=busy):
+                    st.session_state[f"_publishing_{e['id']}"] = True   # no double publish
+                    try:
+                        refresh_view.publish_version(slug, version, ROOT,
+                                                     refresh_view.refresh_api()[1])
+                    except RuntimeError as err:
+                        st.session_state[f"_publishing_{e['id']}"] = False
+                        st.error(str(err))
+                    else:
+                        st.rerun()
             else:
                 if st.button("Resolve", key=f"res_{e['id']}"):
                     _user_resolves(slug, e, note or "resolved by the user")

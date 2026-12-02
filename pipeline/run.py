@@ -188,6 +188,34 @@ def cmd_build(args) -> int:
     return code
 
 
+def cmd_add(a) -> int:
+    """Add a programme: an existing iu.de page and/or a programme brief (yaml file)."""
+    from app.briefs import add_programme_with_brief
+    brief, photos = None, {}
+    try:
+        if a.brief:
+            path = Path(a.brief)
+            brief = yaml.safe_load(path.read_text(encoding="utf-8"))
+            if not isinstance(brief, dict):
+                raise ValueError(f"{path} is not a brief (expected a yaml mapping)")
+            files = (brief.get("images") or {}).get("files") or []
+            if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
+                raise ValueError("images.files must be a list of entries")
+            for f in files:
+                name = Path(str(f.get("file", ""))).name
+                if name and (path.parent / name).is_file():
+                    photos[name] = (path.parent / name).read_bytes()
+        add_programme_with_brief(ROOT, slug=a.slug, name=a.name, degree=a.degree,
+                                 hub=a.hub_url or "", brief=brief, photos=photos,
+                                 fact_fields=_load("fact_fields.yaml"),
+                                 sources_cfg=_load("sources.yaml"))
+    except (ValueError, OSError, yaml.YAMLError, AttributeError, TypeError, KeyError) as e:
+        print(f"Not added: {e}")
+        return 2
+    print(f"Added {a.slug}. Next: python -m pipeline.run create --programme {a.slug}")
+    return 0
+
+
 def cmd_create(a) -> int:
     from pipeline import create
     if a.all:
@@ -218,6 +246,13 @@ def main(argv=None) -> int:
     i.add_argument("--file", required=True, help="the saved .html file")
     i.add_argument("--programme", help="programme slug, or leave out for all programmes")
     i.set_defaults(func=cmd_import_source)
+    ad = sub.add_parser("add", help="add a programme: an iu.de page and/or a programme brief")
+    ad.add_argument("--slug", required=True)
+    ad.add_argument("--name", required=True)
+    ad.add_argument("--degree", required=True)
+    ad.add_argument("--hub-url", help="the programme's existing iu.de page")
+    ad.add_argument("--brief", help="a brief yaml (format: app/briefs.py); photos next to it")
+    ad.set_defaults(func=cmd_add)
     c = sub.add_parser("create", help="the whole process for one page: research, facts, "
                        "keywords, write + checks, release decision (stops only for exceptions)")
     target = c.add_mutually_exclusive_group(required=True)
