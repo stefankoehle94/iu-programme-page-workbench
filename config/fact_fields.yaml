@@ -27,6 +27,13 @@ rules:
   # independent = independent official source (only ever backs external fields).
   conflict_page_order: [independent, programme, iu, external]
   # Yes/no fields: here 'ohne/kein' vs a plain value is a contradiction (2026-12-02).
+  # A conflict the user decided once, as a rule (never per-page clicks): in a conflict on this
+  # field, facts whose value matches `prefer` win; the others are rejected with `decided` as
+  # the reason. No fact matches -> the conflict stays open (nothing is made up).
+  conflict_preferences:
+    trial_month:
+      prefer: "\\b(1|ein|einen)\\s+Monat"
+      decided: "the user decided on 2026-12-02: use '1 Monat' (not 'vier Wochen') for every Fernstudium variant"
   yes_no_fields: [nc, trial_month, semester_abroad, state_recognition]
   # IU-wide rules that may come from the programme's own pages AND from IU-wide pages
   # (Stefan, 2026-12-02). All other fields keep their strict scope.
