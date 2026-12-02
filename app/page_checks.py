@@ -200,6 +200,14 @@ _DO = {"Facts & trust": ("Give the agents a source for it (paste the IU page tha
        "Other checks": ("Tell the agent what should change.", "improve")}
 
 
+FACT_KINDS = {"top_fact_gap", "unresolved_conflict", "release_blocked"}
+
+
+def fact_items(open_items: list[dict]) -> bool:
+    """Is one of the open items about facts? Only then does a fact check point to it."""
+    return any(e.get("exception_kind") in FACT_KINDS for e in open_items or [])
+
+
 def explain_failure(r: dict, open_items: bool) -> dict:
     """What the agents tried · why it still fails · what the user can do now + the one button.
     Only from the report: tries from the round history, the reason from the check's issues."""
@@ -209,12 +217,10 @@ def explain_failure(r: dict, open_items: bool) -> dict:
         return {"tried": "The check couldn't run.",
                 "why": r.get("why") or "Its input is missing.",
                 "do": "Run the checks again once the input exists.", "button": "recheck"}
-    tried = (f"The writer and reviser worked on it for {len(rounds)} rounds "
-             f"({'; '.join(rounds)})." if len(rounds) > 1 else
-             f"Checked in {rounds[0]}; no further round fixed it." if rounds else
-             "Checked once; this check has no automatic fix.")
-    why = (r.get("why") or "No reason was recorded.") + (
-        f" Still failing after {len(rounds)} rounds." if len(rounds) > 1 else "")
+    tried = (f"Checked in {len(rounds)} rounds ({'; '.join(rounds)}); it failed in each."
+             if len(rounds) > 1 else f"Checked in {rounds[0]}; it failed." if rounds else
+             "The round history is not recorded for this check.")
+    why = r.get("why") or "No reason was recorded."
     if group == "Facts & trust" and open_items:
         return {"tried": tried, "why": why, "button": "decide",
                 "do": "Decide on the open item at the top of this page (add proof or accept "

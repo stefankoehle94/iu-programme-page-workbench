@@ -37,7 +37,8 @@ def _report(page_dir: Path) -> dict:
 
 
 def _score(rep: dict):
-    rounds = [r for r in rep.get("rounds") or [] if isinstance(r, dict)]         if isinstance(rep.get("rounds"), list) else []
+    rounds = ([r for r in rep["rounds"] if isinstance(r, dict)]
+              if isinstance(rep.get("rounds"), list) else [])
     kept = rep.get("passed_round") or rep.get("kept_round") or len(rounds)
     if not rounds or not isinstance(kept, int) or not 0 < kept <= len(rounds):
         return None

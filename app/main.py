@@ -63,7 +63,7 @@ def programmes() -> list[dict]:
     return load_yaml("config/programmes.yaml").get("programmes", [])
 
 
-def start_run(kind: str, args: list[str]) -> None:
+def start_run(kind: str, args: list[str]) -> bool:
     """Start a pipeline command in the background (bug fix 2026-12-02: the app never waits on
     a run). One run per kind at a time; run_panel shows its live log."""
     if data.start_run(RUNS, kind, args) is None:
@@ -71,8 +71,9 @@ def start_run(kind: str, args: list[str]) -> None:
             st.warning(f"A {kind} run is already going. Its log is below.")
         else:
             st.error(f"Could not start {kind}: the command didn't launch. Nothing was changed.")
-            return
+            return False
     st.session_state[f"_watch_{kind}"] = True
+    return True
 
 
 @st.fragment(run_every=2)
@@ -179,11 +180,12 @@ def request_chat_panel(progs: list[dict]) -> None:
                    "is missing and never adds facts: those come only from sources.")
         for who, text in chat.history:
             st.chat_message("user" if who == "user" else "assistant").write(text)
-        if request_agent.ready(chat.draft):
+        if request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"):
             _chat_confirm(chat, progs)
-        text = st.chat_input("e.g. “New page about Informatik” or “Make the Psychologie page "
+        text = st.chat_input("e.g. “New page about <subject>” or “Make the <programme> page "
                              "clearer about part-time study”", key="ask-input")
         if text:
+            st.session_state["ask-hold"] = False
             with st.spinner("The agent is reading…"):
                 chat.say(text)
             st.rerun()
@@ -192,8 +194,9 @@ def request_chat_panel(progs: list[dict]) -> None:
 def _chat_confirm(chat, progs: list[dict]) -> None:
     """The one confirmation, as buttons under the last message."""
     d = chat.draft
-    role = st.selectbox("Asked by (a role, never a name)", briefs.load_roles(ROOT / "config" / "briefs.yaml"),
-                        key="ask-role")
+    role = (st.selectbox("Asked by (a role, never a name)",
+                         briefs.load_roles(ROOT / "config" / "briefs.yaml"), key="ask-role")
+            if d["kind"] == "improve" else None)
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -213,6 +216,7 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     if bar.button("Change something", key="ask-change",
                   help="Keeps the conversation; tell the agent what to change."):
         chat.history.append(("agent", "What should I change?"))
+        st.session_state["ask-hold"] = True          # no confirmation until the next message
         st.rerun()
     if not go:
         return
@@ -234,7 +238,11 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
         chat.history.append(("agent", f"Not saved: {err}."))
         st.rerun()
         return
-    start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    chat.draft = {}                       # saved: a second click can't save it twice
+    if not start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug]):
+        chat.history.append(("agent", "Saved, but the run didn't start. Open the page and use "
+                                      "“Rebuild this page”."))
+        return
     del st.session_state["chat"]
     st.session_state.update(page=slug, pid=f"{slug}__overview", screen="workspace")
     st.rerun()
@@ -391,7 +399,7 @@ def new_page_form() -> None:
     with st.form("new_page"):
         c1, c2 = st.columns(2)
         new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
-        name = c2.text_input("Name", placeholder="e.g. Informatik")
+        name = c2.text_input("Name", placeholder="the programme name as on iu.de")
         degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
         hub = c2.text_input("Existing iu.de page (optional)",
                             help="Leave empty for a new programme without a public page; "
@@ -569,7 +577,7 @@ def page_detail(prog: dict, row: dict) -> None:
             text, act = st.columns([3, 2], vertical_alignment="center")
             text.html(f"<p class='wb-small'><b>Waits for you:</b> {escape(e.get('reason', ''))}</p>")
             _decision_buttons(act, [(slug, e)], f"pd-{e['id']}")
-    for kind in (f"rebuild-{pid}", f"recheck-{pid}"):
+    for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
     st.subheader("Checks on this page")
@@ -594,7 +602,7 @@ def page_detail(prog: dict, row: dict) -> None:
 def _failed_check(c: dict, row: dict, pid: str) -> None:
     """Reset checklist item 12: what the agents tried, why it still fails, what you can do now
     and the one button that does it."""
-    x = page_checks.explain_failure(c, open_items=bool(row["open_items"]))
+    x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
     st.html(f"<div class='wb-fail-row'><b>{ICON[c['status']]} {escape(c['label'])}</b>"
             f"<dl class='wb-check'><dt>What the agents tried</dt><dd>{escape(x['tried'])}</dd>"
             f"<dt>Why it still fails</dt><dd>{escape(x['why'])}</dd>"
@@ -603,7 +611,7 @@ def _failed_check(c: dict, row: dict, pid: str) -> None:
     key = f"fc-{c['name']}"
     if x["button"] == "improve":
         st.link_button(label, f"?screen=pages&page={quote(row['programme'], safe='')}&ask=improve",
-                       help="Opens the chat about this page.")
+                       help="Opens the chat about this page.", key=key)
     elif x["button"] == "rebuild":
         if st.button(label, key=key, help="Writer + reviser run again on this page."):
             start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
@@ -611,7 +619,8 @@ def _failed_check(c: dict, row: dict, pid: str) -> None:
         if st.button(label, key=key, help="Runs every check again, no new text."):
             start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     else:
-        st.caption("The decision is at the top of this page.")
+        st.link_button(label, f"?screen=workspace&page={quote(row['programme'], safe='')}",
+                       help="The open decision is at the top of this page.", key=key)
 
 
 def page_preview(prog: dict, row: dict) -> None:
@@ -620,7 +629,7 @@ def page_preview(prog: dict, row: dict) -> None:
     slug = prog["slug"]
     own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug and s["status"] == "ok"]
     hub = page_picker._norm(prog.get("hub_url"))
-    before = next((s for s in own if page_picker._norm(s.get("url")) == hub), None)
+    before = next((s for s in own if page_picker._norm(s.get("url")) == hub), None) if hub else None
     view = st.selectbox("View", ["Our page", "Before: today's iu.de page", "Side by side"],
                         key=f"view-{row['page_id']}", label_visibility="collapsed")
 

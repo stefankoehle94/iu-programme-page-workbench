@@ -198,3 +198,28 @@ def test_unknown_check_lands_in_other_never_dropped():
     rows = [{"name": "brand_new_check", "label": "New", "status": "fail", "why": "x", "history": [],
              "checked": "", "evidence": [], "next": ""}]
     assert grouped(rows)[0]["group"] == "Other checks"
+
+
+def test_plant_unrelated_open_item_does_not_turn_fact_checks_into_decide():
+    """PLANT (review 2026-12-02): a stale-data or spend item says nothing about facts."""
+    from app.page_checks import fact_items
+    assert not fact_items([{"exception_kind": "stale_data"}, {"exception_kind": "spend_approval"}])
+    assert fact_items([{"exception_kind": "top_fact_gap"}])
+    assert fact_items([{"exception_kind": "unresolved_conflict"}])
+    assert not fact_items([])
+
+
+def _fail(history):
+    return {"name": "keyword_minimum", "label": "K", "status": "fail", "why": "x",
+            "history": history, "checked": "", "evidence": [], "next": ""}
+
+
+def test_plant_tried_line_claims_nothing_the_report_does_not_show():
+    """PLANT (review): no 'writer worked on it', no 'no automatic fix' without proof."""
+    from app.page_checks import explain_failure
+    none = explain_failure(_fail([]), open_items=False)["tried"]
+    one = explain_failure(_fail(["round 1: fail"]), open_items=False)["tried"]
+    many = explain_failure(_fail(["round 1: fail", "round 2: fail"]), open_items=False)["tried"]
+    assert "not recorded" in none and "automatic fix" not in none
+    assert "round 1" in one and "further round" not in one
+    assert "2 rounds" in many and "worked on it" not in many and "failed in each" in many
