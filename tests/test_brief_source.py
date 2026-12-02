@@ -289,3 +289,40 @@ def test_plant_brief_url_is_never_fetched(tmp_path):
                   pause_seconds=0)
     assert calls == []
     assert any("never fetched" in f["reason"] for f in m["failures"])
+
+
+# ---------------- instructions only = no brief (Control, 2026-12-02) ----------------
+# An improve wish for an iu.de programme (app/briefs.add_instruction) writes a brief file with
+# only `instructions:` (and maybe `pages:`). It carries no fact, so it is not a brief source:
+# no snapshot, no problems, no "BRIEF REFUSED … provided_by missing".
+
+WISH = {"text": "Mehr Beispiele aus dem Alltag", "provided_by": "IU Studiengangsleitung",
+        "provided_at": "2026-12-02"}
+
+
+@pytest.mark.parametrize("brief", [
+    {"programme": "x", "instructions": [WISH]},
+    {"programme": "x", "instructions": [WISH], "fields": {}},
+    {"programme": "x", "pages": [{"scope": "fernstudium"}], "instructions": [WISH]},
+])
+def test_instructions_only_is_no_brief(tmp_path, brief):
+    b, s = put(tmp_path, brief)
+    assert bs().snapshot_brief("x", b, s, ROLES) == (None, [])
+    assert list(s.iterdir()) == []
+    assert bs().brief_raws("x", b, SID) == []
+
+
+def test_instructions_only_removes_an_old_brief_snapshot(tmp_path):
+    b, s = put(tmp_path, GOOD)
+    assert bs().snapshot_brief("x", b, s, ROLES)[0] == SID
+    put(tmp_path, {"programme": "x", "instructions": [WISH]})
+    assert bs().snapshot_brief("x", b, s, ROLES) == (None, [])
+    assert not (s / SID).exists()            # the old facts lose their proof
+
+
+def test_planted_fields_without_provider_are_still_refused(tmp_path):
+    """planted: a brief that does give a fact must still name its provider."""
+    brief = {k: v for k, v in GOOD.items() if k != "provided_by"}
+    b, s = put(tmp_path, {**brief, "instructions": [WISH]})
+    sid, problems = bs().snapshot_brief("x", b, s, ROLES)
+    assert sid is None and any("provided_by is missing" in p for p in problems)
