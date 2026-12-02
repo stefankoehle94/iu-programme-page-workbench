@@ -40,7 +40,14 @@ def request_approval(decisions_dir: Path, slug: str, plan: dict) -> dict | None:
                  and d["id"] not in answered]
     if open_reqs and all(open_reqs[-1]["evidence"].get(k) == evidence[k]
                          for k in ("keywords", "estimate_usd")):
-        return open_reqs[-1]                                     # already asked, nothing new
+        last = open_reqs[-1]
+        if last["action"] == "hold" and "spend_approval" in EXCEPTION_KINDS:
+            # Written before the exception kind existed: re-ask once as an inbox exception.
+            return append_decision(decisions_dir, slug, step="seo", subject=SUBJECT,
+                                   action="exception", exception_kind="spend_approval",
+                                   reason=last["reason"], evidence=last["evidence"],
+                                   who="pipeline", overrules=last["id"])
+        return last                                              # already asked, nothing new
     reason = (f"Search volumes for {len(keywords)} keyword(s) would cost about "
               f"${plan['estimate_usd']:.4f} (spent ${plan['spent_usd']:.4f} of the "
               f"${plan['total_cap_usd']:.2f} cap). Approve to run the paid call.")

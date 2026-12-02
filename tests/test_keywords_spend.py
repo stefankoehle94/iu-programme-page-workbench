@@ -469,3 +469,20 @@ def test_planted_second_approval_for_same_request_is_refused(tmp_path):
 def test_planted_approval_for_unknown_request_is_refused(tmp_path):
     with pytest.raises(ValueError):
         spend().approve(tmp_path, "x", 0.05, ["a b"], request_id="d_doesnotexist")
+
+
+def test_planted_old_hold_is_upgraded_once_to_exception(tmp_path, monkeypatch):
+    # PLANTED: a request written as "hold" before spend_approval existed must become an inbox
+    # exception (once) when the kind exists; re-runs must not keep returning the old hold.
+    import pipeline.keywords.spend as sp
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap",))
+    hold = sp.request_approval(tmp_path, "x", plan_of())
+    assert hold["action"] == "hold"
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap", "spend_approval"))
+    exc = sp.request_approval(tmp_path, "x", plan_of())
+    assert exc["action"] == "exception" and exc["exception_kind"] == "spend_approval"
+    assert exc["overrules"] == hold["id"] and exc["evidence"] == hold["evidence"]
+    n = len(load_decisions(tmp_path, "x"))
+    assert sp.request_approval(tmp_path, "x", plan_of())["id"] == exc["id"]
+    assert len(load_decisions(tmp_path, "x")) == n
+    assert exc["id"] in {e["id"] for e in open_exceptions(load_decisions(tmp_path, "x"))}
