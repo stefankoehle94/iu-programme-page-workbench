@@ -454,3 +454,35 @@ def test_planted_older_approval_does_not_revive_after_newer_one_is_used(tmp_path
     b = spend().approve(tmp_path, "x", 0.05, ["a b"])             # B (newest)
     spend().mark_used(tmp_path, "x", b, 0.0131)
     assert spend().usable_approval(tmp_path, "x", ["a b"], 0.0131) is None
+
+
+def test_planted_second_approval_for_same_request_is_refused(tmp_path):
+    # PLANTED: double click from two tabs -> the second approve() must not write a line.
+    req = spend().request_approval(tmp_path, "x", plan_of())
+    spend().approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=req["id"])
+    before = load_decisions(tmp_path, "x")
+    with pytest.raises(ValueError, match="already"):
+        spend().approve(tmp_path, "x", 0.05, ["a b", "c d"], request_id=req["id"])
+    assert load_decisions(tmp_path, "x") == before
+
+
+def test_planted_approval_for_unknown_request_is_refused(tmp_path):
+    with pytest.raises(ValueError):
+        spend().approve(tmp_path, "x", 0.05, ["a b"], request_id="d_doesnotexist")
+
+
+def test_planted_old_hold_is_upgraded_once_to_exception(tmp_path, monkeypatch):
+    # PLANTED: a request written as "hold" before spend_approval existed must become an inbox
+    # exception (once) when the kind exists; re-runs must not keep returning the old hold.
+    import pipeline.keywords.spend as sp
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap",))
+    hold = sp.request_approval(tmp_path, "x", plan_of())
+    assert hold["action"] == "hold"
+    monkeypatch.setattr(sp, "EXCEPTION_KINDS", ("budget_cap", "spend_approval"))
+    exc = sp.request_approval(tmp_path, "x", plan_of())
+    assert exc["action"] == "exception" and exc["exception_kind"] == "spend_approval"
+    assert exc["overrules"] == hold["id"] and exc["evidence"] == hold["evidence"]
+    n = len(load_decisions(tmp_path, "x"))
+    assert sp.request_approval(tmp_path, "x", plan_of())["id"] == exc["id"]
+    assert len(load_decisions(tmp_path, "x")) == n
+    assert exc["id"] in {e["id"] for e in open_exceptions(load_decisions(tmp_path, "x"))}
