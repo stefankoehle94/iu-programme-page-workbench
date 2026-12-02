@@ -394,7 +394,8 @@ def test_empty_fact_file_is_handled_the_same(tmp_path):
 def test_gaps_are_in_the_report_but_not_on_the_page(tmp_path):
     result = run(FakeRunner(), tmp_path=tmp_path)
     cfg = fx.build_cfg()               # the config the run used (fixture: no content section)
-    expected = page_gaps(usable_facts(fx.fact_doc(), fx.ALLOWED), cfg["sections"])
+    expected = page_gaps(usable_facts(fx.fact_doc(), fx.ALLOWED), cfg["sections"],
+                         fx.PROGRAMME["degree"])
     got = result["report"]["gaps"]
     assert {(g["section"], g["field"]) for g in got} == {(g["section"], g["field"]) for g in expected}
     assert ("cost", "funding") in {(g["section"], g["field"]) for g in got}

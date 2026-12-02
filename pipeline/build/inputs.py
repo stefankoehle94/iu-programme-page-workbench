@@ -25,12 +25,26 @@ def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:
     return [f for f in fact_doc.get("facts") or [] if f.get("status") in allowed]
 
 
-def page_gaps(usable: list[dict], sections: list[dict]) -> list[dict]:
-    """One entry per section field that has no usable fact."""
+def not_for_degree(degree) -> set:
+    """Fields config/fact_fields.yaml says do NOT apply to this degree (e.g. the Abitur
+    admission for a Master). A field unknown to that file is never in this set (never dropped
+    silently); degree None or an unknown level → empty set."""
+    if degree is None:
+        return set()
+    from pipeline.facts import fields_for_degree, load_fields
+    fields = load_fields()
+    return {f["key"] for f in fields} - {f["key"] for f in fields_for_degree(fields, degree)}
+
+
+def page_gaps(usable: list[dict], sections: list[dict], degree=None) -> list[dict]:
+    """One entry per section field that has no usable fact, except fields that don't apply to
+    the degree."""
     present = {f["field"] for f in usable}
+    skip = not_for_degree(degree)
     return [{"field": field, "section": s["key"],
              "reason": "no fact with an allowed status"}
-            for s in sections for field in s.get("fields") or [] if field not in present]
+            for s in sections for field in s.get("fields") or []
+            if field not in present and field not in skip]
 
 
 def _brief(f: dict) -> dict:

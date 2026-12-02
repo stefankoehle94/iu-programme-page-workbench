@@ -151,6 +151,8 @@ def master_facts() -> dict:
         f("f_m_dur", "duration", "24 Monate", "Das Studium dauert 24 Monate.", "Fernstudium"),
         f("f_m_recog", "state_recognition", "staatlich anerkannt",
           "Der Abschluss ist staatlich anerkannt."),
+        f("f_m_adm", "admission_first_degree", "erster Hochschulabschluss",
+          "Du brauchst einen ersten Hochschulabschluss mit 180 ECTS-Punkten.", scope="programme"),
     ], "gaps": [], "rejected": []}
 
 
@@ -179,16 +181,15 @@ def test_a_sixth_programme_builds_from_programmes_yaml_alone(master_built):
     assert report["programme"] == MASTER["slug"]
 
 
-def test_the_master_shows_the_admission_field_gap_honestly(master_built):
-    """Finding for Stefan: config/fact_fields.yaml has no Master admission field (first degree).
-    admission_abitur is a top fact, so a Master is held back by that gap: an exception that
-    names it, never a release that hides it."""
-    root, (code, _) = master_built
+def test_the_master_is_not_held_back_by_bachelor_admission(master_built):
+    """The finding from step 2 is fixed (the user, option A, 2026-12-02): a Master's
+    admission_first_degree stands in for the Abitur, so neither is a gap here."""
+    root, _ = master_built
     report = json.loads((root / "data/pages" / MASTER["slug"] / "report.json").read_text(
         encoding="utf-8"))
-    # offline there's no keyword map either (that step isn't run), so not_run is named first;
-    # the gap is recorded either way and blocks release on its own
-    assert code == 1 and "admission_abitur" in report["decision"]["top_fact_gaps"]
+    gaps = report["decision"]["top_fact_gaps"]
+    assert "admission_abitur" not in gaps and "admission_first_degree" not in gaps
+    assert "admission_abitur" not in {g["field"] for g in report["gaps"]}
 
 
 def test_the_sixth_programme_needed_no_other_file(master_built):
