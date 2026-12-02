@@ -97,9 +97,10 @@ def test_config_has_the_price_label_and_requires_the_gate():
 
 
 @pytest.mark.parametrize("name", ["writer.md", "judge.md"])
-def test_prompts_are_version_6_and_name_the_regular_price(name):
+def test_prompts_are_version_6_or_later_and_name_the_regular_price(name):
     text = (ROOT / "prompts" / name).read_text(encoding="utf-8")
-    assert re.search(r"^Version:\s*6\b", text, re.M), "needs 'Version: 6'"
+    m = re.search(r"^Version:\s*(\d+)\b", text, re.M)
+    assert m and int(m.group(1)) >= 6, "needs 'Version: 6' or later"
     assert "regulär" in text.lower() or "regular price" in text.lower()
     assert "regulär" in text.lower(), "the German word the page must use"
 

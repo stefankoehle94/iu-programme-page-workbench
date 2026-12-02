@@ -54,7 +54,7 @@ class FakeRunner:
                 if item["id"].startswith(("box:", "table:")):
                     sents.append({"id": item["id"], "verdict": over.get(item["id"], "supported"),
                                   "reason": "ok"})
-            return {"sentences": sents,
+            return {"tone": [], "sentences": sents,
                     "coverage": [{"section": k, "answer": self.coverage, "reason": "ok"}
                                  for k in fx.QUESTION_SECTIONS]}
         pool = self.writer_outputs if role == "writer" else self.reviser_outputs

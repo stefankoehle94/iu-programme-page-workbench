@@ -78,9 +78,71 @@ fact_box:
 # Checks that must actually run before a page can be auto-released (Stefan 2026-12-02:
 # no check passes without its input). A required check that is "not run" → exception.
 required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
-                  du, one_primary_cta, no_pressure, glossary, top_facts, keyword_fit,
+                  tone_voice, one_primary_cta, top_facts, keyword_fit,
                   no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings,
                   price_label]
+
+# Tone & voice (the user, 2026-12-02): ONE check for the style guide (docs/style_guide.md).
+# Du/Sie, no pressure and plain words (glossary) run inside it as code rules (still a gate);
+# the judge adds a rubric finding per sentence, each with evidence quoted from the page.
+# judge_rules: the rubric's rule names the judge may use; anything else is dropped.
+tone_voice:
+  judge_rules: [du, no_pressure, plain_words, jargon, style]
+  rubric:
+    du: "Du/Dein, never Sie/Ihr (also not in a quote the page repeats)."
+    no_pressure: "No urgency, scarcity or promises a source can't back (Jetzt!, nur heute, garantiert)."
+    plain_words: "Everyday German words; a term the reader may not know is explained once."
+    jargon: "No insider or marketing jargon (Kompetenzen, ganzheitlich, innovativ, Synergien)."
+    style: "Short, concrete sentences that say what the reader can do; no empty filler."
+
+# Check groups (the user, 2026-12-02: "group them"): every check in exactly one group, in
+# this order, with a plain name. The report shows each round's groups (status = worst member).
+check_groups:
+  - {key: facts_trust, label: "Facts & trust", checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page, external_framing, iu_framing, price_label, top_facts]}
+  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice]}
+  - {key: readability, label: "Readability", checks: [readability]}
+  - {key: seo_keywords, label: "SEO & keywords", checks: [keyword_fit, keyword_minimum, keyword_placement, no_keyword_stuffing, seo]}
+  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design]}
+  - {key: performance, label: "Performance", checks: [lighthouse]}
+
+# What happens to a check that is still open after the build (the user, 2026-12-02): who can fix
+# it (owner) and the ONE thing the user can do, with its Workbench button.
+#   writer   the writer/reviser rounds fix it; open only after every round was spent
+#   code     built by code from config (templates, layout, CTA); the reviser can't change it
+#   facts    needs a fact the sources don't give
+#   keywords some keywords can't be placed (reasons per keyword)
+#   measure  measured after the build (Lighthouse), fixed by its own round
+# {field} in a label is filled with the missing top-fact field(s).
+check_fixes:
+  claims_cited:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  facts_allowed:     {owner: writer, action: {label: "Review the facts it cites", button: open_facts}}
+  numbers_in_facts:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_unsupported:    {owner: writer, action: {label: "Review the sentence and its fact", button: open_facts}}
+  no_proof_on_page:  {owner: code, action: {label: "Rebuild the page", button: rebuild}}
+  external_framing:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  iu_framing:        {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  price_label:       {owner: facts, action: {label: "Upload the IU page that shows the regular price", button: upload_source},
+                      also: [{label: "Accept as gap", button: accept_gap}]}
+  top_facts:         {owner: facts, action: {label: "Upload the IU page that shows the {field}", button: upload_source},
+                      also: [{label: "Accept as gap", button: accept_gap}]}
+  tone_voice:        {owner: writer, action: {label: "Edit the style rule", button: edit_rule}}
+  readability:       {owner: writer, action: {label: "Accept this readability", button: accept_readability}}
+  keyword_fit:       {owner: keywords, action: {label: "Run the keyword step", button: run_keywords}}
+  keyword_minimum:   {owner: keywords, action: {label: "Accept the missing keywords as skipped", button: accept_keyword_skip}}
+  keyword_placement: {owner: writer, action: {label: "Pick another primary keyword", button: run_keywords}}
+  no_keyword_stuffing: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  seo:               {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  one_primary_cta:   {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
+  headings:          {owner: code, action: {label: "Edit the heading template", button: edit_rule}}
+  page_design:       {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
+  lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
+
+# Rationale: the guideline rows (config guidelines above) that shaped each kind of section.
+rationale_guidelines:
+  question: [answer_first, short_sentences]
+  hero: [keyword_placement]
+  faq: [keywords]
+  next_step: [cta_clarity]
 
 # Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
 # section (DRAFT, docs/seo_rules.md). FAQ questions don't count.

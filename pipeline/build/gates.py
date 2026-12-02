@@ -4,7 +4,8 @@ claims_cited     every fact sentence cites ≥ 1 fact id (and the judge saw no h
 facts_allowed    every cited id exists, has an allowed status, and its source host isn't blocked
 numbers_in_facts every number in a sentence appears in the quote of a fact it cites
 no_unsupported   the judge found no unsupported sentence (Stefan 2026-12-02: always blocks)
-plus the text gates on the rendered HTML: du, one_primary_cta, no_pressure, glossary.
+plus the text gates on the rendered HTML: tone_voice (Du, no pressure, plain words + the judge's
+style rubric), one_primary_cta.
 
 No check passes without its input (Stefan 2026-12-02): an empty input gives "not run", which
 is passed=False with the first issue "not run: <what is missing>" (see status()).
@@ -17,6 +18,7 @@ from bs4 import BeautifulSoup
 
 from pipeline.checks.text import (CheckResult, check_du, check_glossary, check_one_primary_cta,
                                   check_pressure, load_glossary, load_rules, status)
+from pipeline.checks.text import _page_texts
 from pipeline.checks.text import not_run as _shared_not_run
 from pipeline.fetch import tier_for
 
@@ -605,6 +607,90 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
     return CheckResult("no_keyword_stuffing", "gate", not issues, None, issues)
 
 
+# ---------- Tone & voice (the user, 2026-12-02: one check, not Du / pressure / glossary apart) ----------
+
+TONE_LABELS = {"du": "Du, never Sie", "no_pressure": "No pressure", "plain_words": "Plain words",
+               "jargon": "No jargon", "style": "Style guide", "style_fit": "Style-guide fit (judge)"}
+TONE_JUDGE_RULES = ("du", "no_pressure", "plain_words", "jargon", "style")
+
+
+QUOTES = str.maketrans({"„": '"', "“": '"', "”": '"', "‚": "'", "‘": "'", "’": "'",
+                        "«": '"', "»": '"', "…": "..."})
+MIN_EVIDENCE = 4      # shorter evidence ("Sie", "du") must stand as a whole word
+
+
+def _squash(text: str) -> str:
+    import html as _html
+    return " ".join(_html.unescape(str(text or "")).translate(QUOTES).split()).lower()
+
+
+def _evidence_on_page(evidence: str, page_text: str) -> bool:
+    ev = _squash(evidence)
+    if not ev:
+        return False
+    if len(ev) < MIN_EVIDENCE or re.match(r"^\w+$", ev):
+        return re.search(rf"(?<!\w){re.escape(ev)}(?!\w)", page_text) is not None
+    return ev in page_text
+
+
+def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
+                     judge_rules=TONE_JUDGE_RULES) -> CheckResult:
+    """One gate for tone and voice (docs/style_guide.md). Code rules run as before and stay
+    enforceable: du (formal address), no_pressure (phrase lists), plain_words (glossary). The
+    judge's rubric findings (judge["tone"]) count only with evidence that is on the page and a
+    rule from `judge_rules`; others are dropped and listed. No judge answer: style_fit not_run."""
+    texts = [t for t in _page_texts(html) if t]
+    if not texts:
+        return not_run("tone_voice", "gate", "the page has no visible text")
+    page_text = _squash(" ".join(texts))
+    subs, findings, issues, warnings, hits, dropped = [], [], [], [], [], []
+    for name, result in (("du", check_du(html, rules)), ("no_pressure", check_pressure(html, rules)),
+                         ("plain_words", check_glossary(html, glossary))):
+        st = status(result)
+        subs.append({"rule": name, "label": TONE_LABELS[name], "status": st, "source": "code",
+                     "checked": result.checked or "; ".join(result.issues)})
+        warnings += result.warnings
+        hits += [h for h in result.hits if h not in hits]
+        if st == "fail":
+            for issue in result.issues:
+                # the hit this issue names (one issue may name a phrase in another case)
+                evidence = next((h for h in result.hits if h.lower() in issue.lower()), issue)
+                findings.append({"rule": name, "source": "code", "evidence": evidence,
+                                 "issue": issue, "fix": None})
+                issues.append(f"{TONE_LABELS[name]}: {issue}")
+    if not isinstance(judge, dict) or not isinstance(judge.get("tone"), list):
+        subs.append({"rule": "style_fit", "label": TONE_LABELS["style_fit"], "status": "not_run",
+                     "source": "judge", "checked": "the judge gave no tone answer"})
+    else:
+        kept = 0
+        for f in judge["tone"]:
+            ev = str((f or {}).get("evidence") or "").strip()
+            if (f or {}).get("rule") not in set(judge_rules):
+                dropped.append({**f, "why": f"unknown rule {f.get('rule')!r}"})
+            elif not _evidence_on_page(ev, page_text):
+                dropped.append({**f, "why": "evidence is not on the page"})
+            else:
+                kept += 1
+                findings.append({"rule": f["rule"], "source": "judge", "evidence": ev,
+                                 "issue": f"'{ev}'", "fix": f.get("fix"), "id": f.get("id")})
+                issues.append(f"{TONE_LABELS.get(f['rule'], f['rule'])} (judge): '{ev}'"
+                              + (f" – {f['fix']}" if f.get("fix") else ""))
+                hits.append(ev)
+        warnings += [f"judge finding dropped ({d['why']}): '{d.get('evidence', '')}'"
+                     for d in dropped]
+        subs.append({"rule": "style_fit", "label": TONE_LABELS["style_fit"],
+                     "status": "fail" if kept else "pass", "source": "judge",
+                     "checked": f"{len(judge['tone'])} judge finding(s), {kept} with evidence "
+                                "on the page"})
+    st = "fail" if issues else "not_run" if any(x["status"] == "not_run" for x in subs) else "pass"
+    if st == "not_run":                 # never a silent pass: say which rule could not run
+        issues = [f"not run: {x['label']}: {x['checked']}" for x in subs if x["status"] == "not_run"]
+    return CheckResult("tone_voice", "gate", st == "pass", None, issues, warnings, hits,
+                       status=st,
+                       input={"rules": subs, "findings": findings, "dropped": dropped},
+                       checked="; ".join(f"{x['label']}: {x['status']}" for x in subs))
+
+
 def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
               sources_cfg: dict, judge: dict | None = None, rules: dict | None = None,
               glossary: dict | None = None, keyword_map: dict | None = None,
@@ -625,10 +711,10 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_numbers(page, facts_by_id),
             check_no_unsupported(judge),
             check_no_proof_on_page(html),
-            needs_text("du", check_du(html, rules)), check_one_primary_cta(html, rules),
-            needs_text("no_pressure", check_pressure(html, rules)),
-            needs_text("glossary", check_glossary(html, glossary)) if glossary.get("forbidden")
-            else not_run("glossary", "gate", "the glossary has no forbidden terms"),
+            check_tone_voice(html, rules, glossary, judge,
+                             ((build_cfg or {}).get("tone_voice") or {}).get("judge_rules")
+                             or TONE_JUDGE_RULES),
+            check_one_primary_cta(html, rules),
             check_no_keyword_stuffing(page, html, keyword_map, stuffing_max),
             check_keyword_placement(page, html, keyword_map),
             check_page_design(html),

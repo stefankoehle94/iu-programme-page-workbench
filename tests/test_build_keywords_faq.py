@@ -581,7 +581,7 @@ class FaqRunner(FakeRunner):
                 bad = any(t in text for t in self.claim)
                 sents.append({"id": item["id"], "verdict": "framing_has_claim" if bad else "framing_ok",
                               "reason": "ok"})
-        return {"sentences": sents,
+        return {"tone": [], "sentences": sents,
                 "coverage": [{"section": k, "answer": "yes", "reason": "ok"} for k in fx.QUESTION_SECTIONS]}
 
 

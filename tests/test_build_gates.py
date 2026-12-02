@@ -19,7 +19,7 @@ from tests.planted_errors.build import fixtures as fx
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build"
 PLANT_FILES = sorted(p for p in PLANT_DIR.glob("*.py") if not p.name.startswith("fixtures"))
 GATE_NAMES = {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-              "du", "one_primary_cta", "no_pressure", "glossary"}
+              "tone_voice", "one_primary_cta"}
 
 
 @pytest.fixture
@@ -245,7 +245,7 @@ def test_run_gates_catches_two_errors_at_once(env):
     page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
     page = fx.edit_sentence(page, "s2", text="Du kannst starten, wenn Sie Abitur haben.")
     failed = {n for n, g in gates(page, env).items() if fx.counts(g)}
-    assert failed == {"numbers_in_facts", "du"}
+    assert failed == {"numbers_in_facts", "tone_voice"}
 
 
 def test_run_gates_does_not_change_its_inputs(env):

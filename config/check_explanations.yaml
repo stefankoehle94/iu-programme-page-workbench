@@ -1,21 +1,26 @@
 # What every check means, in plain words (Stefan, 2026-12-02: "what are we checking?").
 # Shown on hover/click in the check bar and in "What the checks mean". A check without an
 # entry here fails tests/test_checks_not_run.py. Thresholds are read from the files named.
+tone_voice:
+  label: "Tone & voice"
+  what: "The page sounds like IU's style guide: Du (never Sie), no pressure, plain words, no jargon (IU principles 2 and 4; docs/style_guide.md)."
+  how: "Code rules on the visible text, title and meta: formal words mid-sentence, pressure and banned phrases, forbidden glossary terms. Plus the judge's rubric: each finding names its rule and quotes the words from the page; a finding whose quote is not on the page is thrown away."
+  threshold: "Gate: 0 findings. Lists: config/text_rules.yaml (formal_address, pressure_phrases, banned_phrases), docs/glossary.yaml (forbidden); rubric: config/build.yaml tone_voice"
 du:
-  label: "Du, never Sie"
-  what: "The page talks to the reader with 'Du', never with 'Sie' (IU principle 2)."
+  label: "Du, never Sie (rule in Tone & voice)"
+  what: "The page talks to the reader with 'Du', never with 'Sie' (IU principle 2). A rule inside the Tone & voice check."
   how: "Looks for the formal words (Sie, Ihr, Ihnen…) in the visible text, title and meta description. Mid-sentence = fail; at a sentence start = warning (could be 'sie' = they)."
-  threshold: "Gate: 0 formal words mid-sentence. Word list: config/text_rules.yaml: formal_address"
+  threshold: "0 formal words mid-sentence. Word list: config/text_rules.yaml: formal_address"
+no_pressure:
+  label: "No pressure (rule in Tone & voice)"
+  what: "No pushy or misleading phrases such as fake scarcity or deadlines (IU principle 4). A rule inside the Tone & voice check."
+  how: "Finds the listed phrases as whole words in the visible text, title and meta description. Warning phrases only flag for a closer look."
+  threshold: "0 pressure or banned phrases. Lists: config/text_rules.yaml: pressure_phrases, banned_phrases, warning_phrases"
 one_primary_cta:
   label: "One clear next step"
   what: "The page has exactly one main call to action (IU principle 3)."
   how: "Counts links and buttons marked as the primary CTA."
   threshold: "Gate: exactly 1. Marker: config/text_rules.yaml: cta.attribute / cta.primary_value"
-no_pressure:
-  label: "No pressure or false urgency"
-  what: "No pushy or misleading phrases such as fake scarcity or deadlines (IU principle 4)."
-  how: "Finds the listed phrases as whole words in the visible text, title and meta description. Warning phrases only flag for a closer look."
-  threshold: "Gate: 0 pressure or banned phrases. Lists: config/text_rules.yaml: pressure_phrases, banned_phrases, warning_phrases"
 readability:
   label: "Readability (Flesch-Amstad)"
   what: "How easy the German text is to read. This is a text formula, not Lighthouse and not a speed or accessibility test."

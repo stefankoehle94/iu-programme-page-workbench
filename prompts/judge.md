@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 6 (2026-12-02: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 7 (2026-12-02: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -34,5 +34,17 @@ from the page config, so it can grow):
 does it answer its heading's question for a prospective student? `yes`, `partly` or `no`, with a one-line reason.
 A section that is missing from the page is `no`.
 
+## Tone & voice (`tone`)
+Check every sentence, the title and the meta description against `tone_rubric` (from
+`config/build.yaml` tone_voice, based on `docs/style_guide.md`). Each key is a rule; its text says
+what fits. List only what does NOT fit, one finding per problem:
+- `rule`: the rubric key it breaks (only keys from `tone_rubric`).
+- `id`: the sentence id (`title`, `meta_description`, `s3`, …).
+- `evidence`: the exact words from that sentence that break the rule, copied character for
+  character. A finding without evidence that is on the page is thrown away.
+- `fix`: one line telling the writer what to write instead, in plain German.
+An empty list means the page fits the style guide. Don't list a fact problem here: that belongs
+in the sentence verdicts.
+
 ## Output
-JSON matching the schema: `sentences` (every sentence id exactly once) and `coverage`.
+JSON matching the schema: `sentences` (every sentence id exactly once), `coverage` and `tone`.

@@ -138,7 +138,7 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
         _exception(decisions_dir, slug, "write", "ready_to_publish",
                    f"The page passed every check and was released ({reason}). Publish it?",
                    {"report": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
-                    else str(path)})
+                    else str(path), "open_checks": rep.get("open_checks") or []})
         return {"status": "ready_to_publish", "stopped_at": None, "outputs": outputs}
     rounds = rep.get("rounds") or []
     kept = next((r for r in rounds if r.get("round") == rep.get("kept_round")),
@@ -148,7 +148,9 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
     _exception(decisions_dir, slug, "write", kind,
                f"Not released: {reason or 'the build reported an exception'}",
                {"report_status": status, "not_run": decision.get("not_run", []),
-                "top_fact_gaps": decision.get("top_fact_gaps", [])})
+                "top_fact_gaps": decision.get("top_fact_gaps", []),
+                # per open check: what was tried, why not fixed, the user's one action
+                "open_checks": rep.get("open_checks") or []})
     return {"status": "exception", "stopped_at": "write", "outputs": outputs}
 
 

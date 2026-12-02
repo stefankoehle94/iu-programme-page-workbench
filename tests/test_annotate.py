@@ -48,7 +48,8 @@ def test_checkbar_lists_all_results(rules):
     bar = run(page("<p>Hi</p>"), res, rules).find("div", id="wb-checkbar")
     text = bar.get_text(" ")
     # plain names since 2026-12-02 (config/check_explanations.yaml)
-    assert all(n in text for n in ("Du, never Sie", "SEO basics", "Glossary terms"))
+    assert all(n in text for n in ("Du, never Sie (rule in Tone & voice)", "SEO basics",
+                                   "Glossary terms"))
     assert "FAIL" in text and "pass" in text and "60" in text
     assert bar.find_parent("body") is not None
 

@@ -42,7 +42,7 @@ class EchoRunner:
             sents = [{"id": s["id"], "reason": "ok",
                       "verdict": "supported" if s["type"] == "fact" else "framing_ok"}
                      for s in data["sentences"]]
-            return {"sentences": sents,
+            return {"tone": [], "sentences": sents,
                     "coverage": [{"section": q["key"], "answer": "yes", "reason": "ok"}
                                  for q in data.get("question_sections") or []]}
         if role == "reviser":

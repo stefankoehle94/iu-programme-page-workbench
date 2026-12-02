@@ -110,7 +110,28 @@ def _keywords(report, keyword_map, decisions, rnd) -> list:
     return rows
 
 
-def _sections(report, page, build_cfg, derived) -> list:
+def _chosen(key, sec, ids, question, report, fact_doc, keyword_map, build_cfg) -> dict:
+    """What was chosen for one section and why: the facts it says (with their quotes), the
+    keywords that ended up in it, the guideline rows that shaped it, and why its heading."""
+    from pipeline.build.guidelines import rules_for
+    from pipeline.build.keyword_match import matches
+    facts = {f.get("id"): f for f in (fact_doc or {}).get("facts") or []}
+    text = " ".join([sec.get("heading") or ""]
+                    + [s.get("text") or "" for s in sec.get("sentences") or []])
+    kws = [k.get("keyword") for k in (keyword_map or {}).get("keywords") or []
+           if k.get("keyword") and (k.get("section") == key or k.get("target") == key)
+           and matches(k["keyword"], text)]
+    kind = "question" if question else key
+    keys = (build_cfg.get("rationale_guidelines") or {}).get(kind) or []
+    heading = next((h for h in report.get("headings") or [] if h.get("section") == key), {})
+    return {"facts": [{"id": i, "field": facts[i].get("field"), "quote": facts[i].get("quote")}
+                      for i in ids if i in facts],
+            "keywords": kws,
+            "guidelines": rules_for(keys, build_cfg),
+            "heading_why": heading.get("why")}
+
+
+def _sections(report, page, build_cfg, derived, fact_doc=None, keyword_map=None) -> list:
     if not page:
         return [f"not run: no page was built ({report.get('reason') or 'no page.json'})"]
     cfg = {s["key"]: s for s in build_cfg.get("sections") or []}
@@ -144,7 +165,9 @@ def _sections(report, page, build_cfg, derived) -> list:
         else:
             why = "section listed in config/build.yaml"
         rows.append({"section": key, "heading": sec.get("heading"), "why": why,
-                     "question": question, "fact_ids": ids})
+                     "question": question, "fact_ids": ids,
+                     "chosen": _chosen(key, sec, ids, question, report, fact_doc, keyword_map,
+                                       build_cfg)})
         if key == "hero" and page.get("fact_box"):
             rows.append({"section": "fact_box", "heading": build_cfg.get("fact_box", {}).get(
                 "heading"), "why": "built by code from verified facts, no model",
@@ -289,7 +312,7 @@ def build_rationale(slug, report, page, fact_doc, keyword_map, decisions, build_
     tldr = _tldr(report, page, keyword_map, decisions, build_cfg, settings, rnd, derived)
     return {"slug": slug, "tldr": tldr,
             "keywords": _keywords(report, keyword_map, decisions, rnd),
-            "sections": _sections(report, page, build_cfg, derived),
+            "sections": _sections(report, page, build_cfg, derived, fact_doc, keyword_map),
             "facts": _facts(report, fact_doc, decisions, build_cfg),
             "decisions": _decisions(slug, report, decisions, derived),
             "checks": _checks(report, rnd, build_cfg, settings, derived),

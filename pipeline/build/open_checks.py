@@ -1,0 +1,120 @@
+"""Open checks: every check still failing (or not run) after the build, explained for the user
+(the user, 2026-12-02: "you are here to make conscious content decisions").
+
+    open_checks(report, build_cfg, max_rounds) -> [item, …]
+
+Each item: name, group, status, owner, tried (per round: agent, status, issue count), changed
+("3 → 2 → 1 issues"), why_not_fixed, user_action {label, button}, also [...], and for
+keyword_minimum the reason per missing keyword. Owners and actions: config/build.yaml
+check_fixes. A writer-owned check open while rounds remained is owner "pipeline_error": the
+pipeline could have fixed it, so it is never handed to the user as theirs.
+Template text only, no model: everything comes from the report and config.
+"""
+from __future__ import annotations
+
+UNGROUPED = "Not in a group"
+
+
+def _final_round(report: dict) -> dict | None:
+    rounds = report.get("rounds") or []
+    n = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    return rounds[n - 1] if rounds and 0 < n <= len(rounds) else (rounds[-1] if rounds else None)
+
+
+def _group_of(name: str, cfg: dict) -> str:
+    return next((g["label"] for g in cfg.get("check_groups") or [] if name in g.get("checks", [])),
+                UNGROUPED)
+
+
+def _fmt(x) -> str:
+    x = round(float(x), 1)
+    return str(int(x)) if x.is_integer() else str(x)
+
+
+def _tried(report: dict, name: str, upto: int) -> list[dict]:
+    out = []
+    for r in (report.get("rounds") or [])[:upto]:
+        g = next((g for g in r.get("gates") or [] if g.get("name") == name), None)
+        if g is not None:
+            out.append({"round": r.get("round"), "agent": r.get("agent"), "status": g.get("status"),
+                        "issues": len(g.get("issues") or [])})
+    return out
+
+
+def _action(fix: dict, fields: list[str]) -> tuple[dict, list]:
+    act = dict(fix.get("action") or {})
+    if "{field}" in act.get("label", ""):
+        act["label"] = act["label"].replace("{field}", " and ".join(fields) or "missing fact")
+    return act, [dict(a) for a in fix.get("also") or []]
+
+
+def _keywords(report: dict) -> list[dict]:
+    rows = [{"keyword": k.get("keyword"), "why": k.get("reason") or "skipped by the keyword plan"}
+            if isinstance(k, dict) else {"keyword": str(k), "why": "skipped by the keyword plan"}
+            for k in report.get("keywords_skipped") or []]
+    rows += [{"keyword": k, "why": "not at its target on the page after the reviser rounds"}
+             for k in report.get("keywords_missing") or []
+             if k not in {r["keyword"] for r in rows}]
+    return rows
+
+
+def open_checks(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
+    fixes = build_cfg.get("check_fixes") or {}
+    final = _final_round(report)
+    items = []
+    n_rounds = len(report.get("rounds") or [])
+    gates = [g for g in (final or {}).get("gates") or [] if g.get("status") in ("fail", "not_run")]
+    page_status = report.get("status") or (report.get("decision") or {}).get("status")
+    for g in gates:
+        name, st = g["name"], g["status"]
+        fix = fixes.get(name) or {"owner": "writer",
+                                  "action": {"label": "Rebuild the page", "button": "rebuild"}}
+        owner = fix.get("owner", "writer")
+        upto = (final or {}).get("round") or n_rounds
+        tried = _tried(report, name, upto)
+        counts = [t["issues"] for t in tried]
+        changed = (" → ".join(str(c) for c in counts) + " issue(s) over "
+                   f"{len(counts)} round(s)") if counts else "not tried"
+        last = (g.get("issues") or ["no detail"])[-1]
+        gaps = list((report.get("decision") or {}).get("top_fact_gaps") or [])
+        if st == "not_run":
+            why = f"it could not run: {last.removeprefix('not run: ')}"
+        elif page_status == "auto_released":
+            why = (f"the page was released after {n_rounds} round(s); this check doesn't block "
+                   f"the release, so no more rounds were spent on it; still: {last}")
+        elif owner == "writer" and n_rounds < max_rounds:
+            owner = "pipeline_error"
+            why = (f"the pipeline stopped after {n_rounds} of {max_rounds} rounds although the "
+                   f"reviser could fix it: {last}")
+        elif owner == "writer":
+            why = f"{len(counts)} round(s) of writing and revising did not fix it; still: {last}"
+        elif owner == "code":
+            why = f"this part is built by code from config, the reviser can't change it: {last}"
+        elif owner == "facts":
+            why = (f"the sources give no usable fact for: {', '.join(gaps)}" if gaps
+                   else f"a needed fact is missing: {last}")
+        elif owner == "keywords":
+            why = f"some keywords could not be placed: {last}"
+        else:
+            why = last
+        act, also = _action(fix, gaps)
+        item = {"name": name, "group": _group_of(name, build_cfg), "status": st, "owner": owner,
+                "tried": tried, "changed": changed, "why_not_fixed": why,
+                "user_action": act, "also": also}
+        if name == "keyword_minimum":
+            item["keywords"] = _keywords(report)
+        items.append(item)
+    unmet = report.get("readability_unmet")
+    if unmet:
+        fix = fixes.get("readability") or {}
+        act, also = _action(fix, [])
+        scores = [t["score"] for t in unmet.get("tried") or []]
+        items.append({"name": "readability", "group": _group_of("readability", build_cfg),
+                      "status": "fail", "owner": fix.get("owner", "writer"),
+                      "tried": [{"round": t["round"], "score": t["score"]}
+                                for t in unmet.get("tried") or []],
+                      "changed": " → ".join(_fmt(s) for s in scores)
+                                 + f" (target {_fmt(unmet['target'])})",
+                      "why_not_fixed": unmet.get("why") or "the rounds ran out",
+                      "user_action": act, "also": also})
+    return items

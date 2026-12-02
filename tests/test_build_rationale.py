@@ -266,12 +266,12 @@ def test_checks_use_the_released_round_not_a_later_one(ctx):
     report = copy.deepcopy(ctx["report"])
     later = copy.deepcopy(final_round(report))
     later["round"] = 2
-    next(g for g in later["gates"] if g["name"] == "du").update(status="fail", passed=False,
+    next(g for g in later["gates"] if g["name"] == "tone_voice").update(status="fail", passed=False,
                                                                 issues=["s1: Sie"])
     report["rounds"].append(later)                              # passed_round stays 1
     rows = {r["name"]: r for r in fx.rationale_for({**ctx, "report": report})["checks"]
             if isinstance(r, dict)}
-    assert rows["du"]["status"] == "pass"
+    assert rows["tone_voice"]["status"] == "pass"
 
 
 def test_checks_use_the_kept_round_for_an_exception(ctx):
@@ -279,13 +279,13 @@ def test_checks_use_the_kept_round_for_an_exception(ctx):
     report.pop("passed_round")
     kept = copy.deepcopy(final_round(report))
     kept["round"] = 2
-    next(g for g in kept["gates"] if g["name"] == "du").update(status="fail", passed=False,
+    next(g for g in kept["gates"] if g["name"] == "tone_voice").update(status="fail", passed=False,
                                                                issues=["s1: Sie statt Du"])
     report["rounds"].append(kept)
     report["kept_round"] = 2
     rows = {r["name"]: r for r in fx.rationale_for({**ctx, "report": report})["checks"]
             if isinstance(r, dict)}
-    assert rows["du"]["status"] == "fail" and "s1: Sie statt Du" in rows["du"]["why"]
+    assert rows["tone_voice"]["status"] == "fail" and "s1: Sie statt Du" in rows["tone_voice"]["why"]
 
 
 def test_score_rows_show_value_weight_points_and_loss(ctx, good):

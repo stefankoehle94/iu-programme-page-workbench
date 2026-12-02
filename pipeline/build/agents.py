@@ -35,8 +35,14 @@ WRITER_SCHEMA = {
 
 JUDGE_SCHEMA = {
     "type": "object", "additionalProperties": False,
-    "required": ["sentences", "coverage"],
+    "required": ["sentences", "coverage", "tone"],
     "properties": {
+        "tone": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "required": ["rule", "id", "evidence", "fix"],
+            "properties": {"rule": {"type": "string"}, "id": {"type": "string"},
+                           "evidence": {"type": "string", "minLength": 1},
+                           "fix": {"type": "string"}}}},
         "sentences": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
             "required": ["id", "verdict", "reason"],

@@ -201,6 +201,26 @@ def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[di
     return kept, dropped
 
 
+def group_checks(rows: list[dict], groups: list[dict]) -> list[dict]:
+    """Check rows ({name, status, …}) into config check_groups, in config order. A group's status
+    is its worst member (fail > not_run > pass); a group with no member here is not_run. A row
+    no group lists goes into a last group "ungrouped" (never silently dropped)."""
+    rank = {"fail": 2, "not_run": 1, "pass": 0}
+    out, seen = [], set()
+    for g in groups or []:
+        members = [r for r in rows if r.get("name") in set(g.get("checks") or [])]
+        seen |= {r.get("name") for r in members}
+        worst = max((r.get("status") or "not_run" for r in members),
+                    key=lambda x: rank.get(x, 1), default="not_run")
+        out.append({"key": g["key"], "label": g["label"], "status": worst, "checks": members})
+    rest = [r for r in rows if r.get("name") not in seen]
+    if rest:
+        worst = max((r.get("status") or "not_run" for r in rest), key=lambda x: rank.get(x, 1))
+        out.append({"key": "ungrouped", "label": "Not in a group", "status": worst,
+                    "checks": rest})
+    return out
+
+
 def _words(text: str) -> list[str]:
     return re.findall(r"\w+", str(text or ""))
 
@@ -330,7 +350,7 @@ def _regular_label() -> str | None:
 
 def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                    question_sections: list[dict] | None = None,
-                   regular_label: str | None = None) -> dict:
+                   regular_label: str | None = None, tone_rubric: dict | None = None) -> dict:
     """What the judge sees. Each sentence also carries "facts": the facts it cites with id,
     quote and, for a price, IU · 2's price_kind and the regular label (check-quality
     audit 2026-12-02: the judge rejected "regulär" when only box items had that evidence)."""
@@ -369,6 +389,7 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
               for vid, where, e in _copied_values(page)]
     return {"sections": [{"key": sec["key"], "heading": sec["heading"]} for sec in page["sections"]],
             "question_sections": list(question_sections or []),
+            "tone_rubric": dict(tone_rubric or {}),
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
                                   "type": s["type"], "cited_facts": cited(s["fact_ids"]),
                                   "facts": facts(s["fact_ids"]),
@@ -444,7 +465,8 @@ def _complete_judge(judge: dict, page: dict) -> dict:
                         "reason": f"judge verdict '{v['verdict']}' doesn't fit a {kind} sentence"})
         else:
             out.append(copy.deepcopy(v))
-    return {"sentences": out, "coverage": copy.deepcopy(judge["coverage"])}
+    return {"sentences": out, "coverage": copy.deepcopy(judge["coverage"]),
+            **({"tone": copy.deepcopy(judge["tone"])} if "tone" in judge else {})}
 
 
 def _failures(gates: list, judge: dict) -> dict:
@@ -519,10 +541,9 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
                              f"{len(page.get('fact_box') or [])} fact-box values", "fact quotes"),
         "no_unsupported": (f"{len(fact_verdicts)} judge verdicts on facts", "judge answer"),
         "no_proof_on_page": ("rendered HTML", "rendered HTML"),
-        "du": ("visible text, title, meta", "config/text_rules.yaml formal_address"),
+        "tone_voice": ("visible text, title, meta + the judge's tone findings",
+                       "config/text_rules.yaml, docs/glossary.yaml, config/build.yaml tone_voice"),
         "one_primary_cta": ("primary CTAs in the HTML", "config/text_rules.yaml cta"),
-        "no_pressure": ("visible text, title, meta", "config/text_rules.yaml phrase lists"),
-        "glossary": (f"{len(glossary.get('forbidden') or [])} forbidden terms", "docs/glossary.yaml"),
         "top_facts": (f"{len(top or [])} top facts against {len(facts_by_id)} facts",
                       "config/settings.yaml top_facts"),
         "keyword_fit": (f"{len(wanted)} must_appear keywords", "data/keywords/<slug>.json"),
@@ -556,10 +577,26 @@ def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
 
 
 def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
-               models: dict, source_urls: dict, sources_cfg: dict,
-               source_info: dict | None = None, keyword_map: dict | None = None,
-               rules: dict | None = None, glossary: dict | None = None,
-               decisions: list[dict] | None = None, revise_from: dict | None = None) -> dict:
+               **kw) -> dict:
+    """The build loop (_build_page), then the open checks: every check still failing or not
+    run, with what was tried, why it wasn't fixed and the user's one action
+    (pipeline/build/open_checks.py; the user, 2026-12-02)."""
+    from pipeline.build.open_checks import open_checks
+    result = _build_page(programme, fact_doc, runner, settings=settings, build_cfg=build_cfg, **kw)
+    report = result["report"]
+    rounds = report.get("rounds") or []
+    n = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    if rounds and 0 < n <= len(rounds):
+        report["keywords_missing"] = list(rounds[n - 1].get("keywords_missing") or [])
+    report["open_checks"] = open_checks(report, build_cfg, settings["max_rounds"])
+    return result
+
+
+def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
+                models: dict, source_urls: dict, sources_cfg: dict,
+                source_info: dict | None = None, keyword_map: dict | None = None,
+                rules: dict | None = None, glossary: dict | None = None,
+                decisions: list[dict] | None = None, revise_from: dict | None = None) -> dict:
     """revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
     loop, gates and max_rounds as any build."""
@@ -733,7 +770,9 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                                _judge_payload(page, facts_by_id, source_urls,
                                                               question_sections,
                                                               (build_cfg.get("price_label") or {})
-                                                              .get("regular"))), page)
+                                                              .get("regular"),
+                                                              (build_cfg.get("tone_voice") or {})
+                                                              .get("rubric"))), page)
         verdict, overruled = _overrule_framing(verdict, page, programme, keyword_map, usable,
                                                build_cfg)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
@@ -777,6 +816,19 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
                                  "failed": failed, "not_run": list(round_not_run),
                                  "score": sc, "judge": verdict, "judge_overruled": overruled})
         rnd = report["rounds"][-1]
+        if keyword_map:
+            rnd["keywords_missing"] = [m["keyword"] if isinstance(m, dict) else m
+                                       for m in missing_keywords(html, keyword_map, skipped)]
+        prose_now = readability_block["prose_score"]
+        score_rows = [
+            {"name": "readability", "kind": "score", "score": prose_now, "target": read_target,
+             "status": "not_run" if prose_now is None or read_target is None
+             else "pass" if prose_now >= read_target else "fail"}]
+        # the SEO score has no target, so it gets no pass/fail row here (no vacuous pass)
+        rnd["groups"] = group_checks(
+            [{"name": g["name"], "status": g["status"]} for g in rnd["gates"]]
+            + [{k: v for k, v in r.items()} for r in score_rows],
+            build_cfg.get("check_groups") or [])
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
         weak = weak_sections(rnd["refinement"], build_cfg)

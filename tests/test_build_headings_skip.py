@@ -617,7 +617,7 @@ def test_config_heading_words_and_question_words_are_lists_of_lowercase_words():
 
 def test_config_requires_the_headings_gate_and_keeps_the_others():
     req = fx.real_build_cfg()["required_checks"]
-    assert "headings" in req and {"keyword_fit", "no_keyword_stuffing", "du"} <= set(req)
+    assert "headings" in req and {"keyword_fit", "no_keyword_stuffing", "tone_voice"} <= set(req)
 
 
 def test_config_non_question_sections_have_no_template():

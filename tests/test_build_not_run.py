@@ -85,7 +85,7 @@ def test_known_good_input_gives_status_pass_for_every_gate(env):
                         keyword_map=fx.keyword_map_primary())
     results = [g for g in results if g.name not in fx.NOT_APPLICABLE_OK]   # nothing to check
     assert {g.name: status(g) for g in results} == {g.name: "pass" for g in results}
-    assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "glossary"} \
+    assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "tone_voice"} \
         <= {g.name for g in results}
 
 
@@ -319,7 +319,7 @@ def test_a_not_run_check_that_is_required_blocks_even_when_the_score_is_high(tmp
 
 def test_a_not_run_check_in_the_round_report_has_status_not_run(tmp_path):
     result = build(tmp_path, glossary={"preferred": [], "forbidden": []})
-    entry = next(g for g in result["report"]["rounds"][0]["gates"] if g["name"] == "glossary")
+    entry = next(g for g in result["report"]["rounds"][0]["gates"] if g["name"] == "tone_voice")
     assert entry["status"] == "not_run" and entry["passed"] is False
     assert entry["issues"][0].startswith("not run: ")
 
@@ -328,7 +328,7 @@ def test_a_not_run_check_in_the_round_report_has_status_not_run(tmp_path):
 
 def test_required_checks_list_every_gate_and_the_three_new_checks():
     cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
-    assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "glossary",
+    assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "tone_voice",
             "top_facts", "keyword_fit"} <= set(cfg["required_checks"])
 
 
@@ -341,7 +341,7 @@ def test_plant_files_have_headers_and_cover_the_minimum():
         assert first.startswith("# PLANTS:") and "Must fail" in first, p.name
     covered = {runpy.run_path(str(p))["CHECK"] for p in PLANTS}
     assert covered >= {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-                       "glossary", "top_facts", "keyword_fit"}
+                       "tone_voice", "top_facts", "keyword_fit"}
 
 
 
@@ -381,8 +381,7 @@ def test_text_gates_do_not_pass_on_a_page_without_visible_text():
     gates = {g.name: g for g in run_gates(page, EMPTY_HTML.replace(">x<", "><"), fx.facts_by_id(),
                                           fx.ALLOWED, {}, fx.SOURCES_CFG, **fx.gate_cfg(), judge=fx.judge_ok(page),
                                           glossary=fx.CLEAN_GLOSSARY)}
-    for name in ("du", "no_pressure", "glossary"):
-        assert status(gates[name]) == "not_run", name
+    assert status(gates["tone_voice"]) == "not_run"
 
 
 def test_score_parts_without_input_are_listed(scoring):

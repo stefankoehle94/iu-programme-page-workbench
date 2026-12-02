@@ -178,7 +178,7 @@ def judge_ok(page: dict, overrides: dict | None = None, coverage="yes") -> dict:
         for s in sec["sentences"]:
             default = "supported" if s["type"] == "fact" else "framing_ok"
             sents.append({"id": s["id"], "verdict": overrides.get(s["id"], default), "reason": "ok"})
-    return {"sentences": sents,
+    return {"tone": [], "sentences": sents,
             "coverage": [{"section": k, "answer": coverage, "reason": "ok"} for k in QUESTION_SECTIONS]}
 
 
@@ -326,7 +326,7 @@ def page_without_sentences() -> dict:
 
 def judge_framing_only(page: dict) -> dict:
     """A judge answer that holds verdicts for framing text only: no fact verdict at all."""
-    return {"sentences": [{"id": "title", "verdict": "framing_ok", "reason": "ok"}],
+    return {"tone": [], "sentences": [{"id": "title", "verdict": "framing_ok", "reason": "ok"}],
             "coverage": []}
 
 
