@@ -268,3 +268,13 @@ def test_track_line_counts_simulated_ab_tests(tmp_path):
         {"simulated": True, "decision": {"winner": "control"}}), encoding="utf-8")
     assert track_line("x", cfg, tmp_path) == "1 of 2 A/B tests run (simulated)"
     assert track_line("none", cfg, tmp_path) == "No A/B test planned"
+
+
+def test_research_line_counts_shared_sources():
+    from app.workflow import research_line
+    sources = [{"programme": "x", "role": "hub"}, {"programme": "x", "role": "model"},
+               {"programme": None, "role": "iu_wide"}, {"programme": None, "role": "independent",
+                                                         "for_programme": None},
+               {"programme": None, "role": "independent", "for_programme": "other"},
+               {"programme": "other", "role": "hub"}]
+    assert research_line("x", sources) == "2 own pages + 2 shared"

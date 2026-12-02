@@ -22,7 +22,10 @@ EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready
                    "budget_cap",
                    # refresh loop (IU · 7): volumes older than 30 days without approval,
                    # or a fetch that keeps failing
-                   "stale_data")
+                   "stale_data",
+                   # keyword research: a paid search-volume call waits for the user's
+                   # approval in the Workbench (estimate, amount, keywords)
+                   "spend_approval")
 DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 

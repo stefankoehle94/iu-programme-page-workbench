@@ -33,6 +33,7 @@ The pipeline decides by itself and writes down why. The user only gets exception
 | `not_built` | a step the run needs is not built yet |
 | `release_blocked` | the build could not release the page (e.g. score below target, a required check not run) |
 | `budget_cap` | a paid search-volume call would go over the approved budget |
+| `spend_approval` | a paid search-volume call is estimated and waits for the user's approval in the Workbench (amount, keywords) |
 | `stale_data` | search volumes older than 30 days without approval to refresh, or a fetch that keeps failing |
 
 ## Rules

@@ -45,6 +45,7 @@ def list_sources(sources_dir: Path) -> list[dict]:
             "id": d.name, "url": meta.get("url"), "programme": meta.get("programme"),
             "role": meta.get("role") or "", "model": meta.get("model"),
             "question": meta.get("question"), "tier": meta.get("tier"),
+            "for_programme": meta.get("for_programme"),
             "fetched_at": meta.get("fetched_at"),
             "hash_short": (meta.get("hash") or "").removeprefix("sha256:")[:12],
             "status": "broken" if problems else "ok", "problems": problems,

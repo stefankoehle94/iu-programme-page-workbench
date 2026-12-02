@@ -22,7 +22,7 @@ import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
 from app import (briefs, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
-                 refresh_view, review,
+                 refresh_view, review, spend_view,
                  rules as rulesdb, theme, workflow)
 from app.annotate import annotate  # noqa: E402
 from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
@@ -427,16 +427,16 @@ def create_page_button(slug: str, key: str = "create") -> None:
                       "Stops only for exceptions."):
         start_run(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
     run_panel(kind)
-    last = data.last_run(RUNS, kind)
-    if last:
-        tail = (last.get("output_tail") or "").strip().splitlines()
-        c2.caption(f"Last run {last['at']}: {tail[-1] if tail else ''}")
+    line = refresh_view.last_run_line(RUNS, slug)    # Workbench, CLI and source-check runs
+    if line:
+        c2.caption(line)
 EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflict the rules "
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
              "ready_to_publish": "Ready to publish",
              "release_blocked": "Page not released", "step_failed": "A step failed",
              "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
-             "stale_data": "Data out of date"}
+             "stale_data": "Data out of date",
+             "spend_approval": "Approve spend"}
 
 
 def _facts_doc(slug: str) -> dict:
@@ -447,9 +447,10 @@ def _facts_doc(slug: str) -> dict:
 def step_lines(prog: dict, open_exc: list[dict]) -> dict:
     """One line per step for the progress strip."""
     slug, out = prog["slug"], {}
-    own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
+    sources = data.list_sources(SOURCES)
+    own = [s for s in sources if s["programme"] == slug]
     out["define"] = "Page chosen" if prog.get("hub_url") else "New programme"
-    out["research"] = f"{len(own)} pages saved"
+    out["research"] = workflow.research_line(slug, sources)
     doc = _facts_doc(slug)
     if doc:
         acc = sum(f.get("status") in ("auto_accepted", "approved") for f in doc["facts"])
@@ -495,14 +496,19 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                            "or accept the gap: the page then says it openly.")
                 if st.button("Accept as gap", key=f"gap_{e['id']}"):
                     _user_resolves(slug, e, note or "gap accepted by the user")
+            elif e.get("exception_kind") == "spend_approval":
+                spend_card(slug, e, "inbox")
             elif is_version:
                 version = (e.get("evidence") or {}).get("version", "")
                 st.caption(f"The daily source check found changes and built a new version "
                            f"(data/pages/{slug}/versions/{version}/). The live page stays as it "
                            "is until you publish.")
                 busy = st.session_state.get(f"_publishing_{e['id']}", False)
-                if st.button("Publish this version", key=f"pub_{e['id']}", type="primary",
-                             disabled=busy):
+                ready, why_not = refresh_view.version_ready(ROOT, slug, version, open_exc, e)
+                for reason in why_not:
+                    st.caption(f"Not ready to publish: {reason}")
+                if ready and st.button("Publish this version", key=f"pub_{e['id']}",
+                                       type="primary", disabled=busy):
                     st.session_state[f"_publishing_{e['id']}"] = True   # no double publish
                     try:
                         refresh_view.publish_version(slug, version, ROOT,
@@ -515,6 +521,50 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
             else:
                 if st.button("Resolve", key=f"res_{e['id']}"):
                     _user_resolves(slug, e, note or "resolved by the user")
+
+
+def spend_card(slug: str, req: dict, where: str) -> None:
+    """A paid search-volume request (written by the pipeline): estimate, caps, age, and one
+    'Approve $X' button that calls pipeline.keywords.spend.approve. Then the keyword run can
+    start here and spends exactly the approved amount."""
+    c = spend_view.card_info(req)
+    ev = req.get("evidence") or {}
+    money = lambda v: f"${v:.2f}" if isinstance(v, (int, float)) else "unknown"
+    st.write(f"Paid search volume for **{c['keywords']} keywords**: estimate "
+             f"**{money(c['estimate_usd'])}**. Spent so far {money(c['spent_usd'])} of the "
+             f"{money(c['total_cap_usd'])} cap ({money(c['remaining_usd'])} left"
+             + (f"; per run max {money(c['per_run_cap_usd'])}" if c["per_run_cap_usd"]
+                is not None else "") + ")."
+             + (f" Asked {c['age_days']} day(s) ago." if c["age_days"] is not None else ""))
+    with st.expander("Keywords that need a paid lookup"):
+        st.write(", ".join(ev.get("keywords") or []) or "none")
+    if c["expired"]:
+        st.caption("This request is older than 7 days, so an approval would be void. Run "
+                   "keyword research again for a fresh estimate.")
+    if not c["valid"]:
+        st.caption("This request has no usable estimate or cap. Run keyword research again.")
+    elif not c["within_cap"]:
+        st.caption("The estimate is above what is left of the cap or above the per-run cap: "
+                   "raise the cap in the keyword settings first.")
+    key = f"_approved_{req['id']}"
+    done = st.session_state.get(key, False)
+    if st.button(f"Approve {money(c['estimate_usd'])}", key=f"spend_{where}_{req['id']}",
+                 type="primary",
+                 disabled=done or c["expired"] or not c["valid"] or not c["within_cap"]):
+        st.session_state[key] = True                    # one click = one approval
+        try:
+            spend_view.approve_request(req, DECISIONS, slug, spend_view.spend_api())
+        except RuntimeError as err:
+            st.session_state[key] = False
+            st.error(str(err))
+        else:
+            st.success("Approved and logged. Start the keyword run below, or Create page.")
+    if st.session_state.get(key):
+        if st.button("Run keyword research now (uses the approval)",
+                     key=f"kwrun_{where}_{req['id']}"):
+            start_run(f"keywords-{slug}", [PY, "-m", "pipeline.keywords", slug,
+                                           "--volume", "live"])
+        run_panel(f"keywords-{slug}")
 
 
 def _user_resolves(slug: str, exc: dict, reason: str, action=None) -> None:
@@ -605,6 +655,8 @@ def keyword_panel(prog: dict) -> None:
     No checkboxes, no manual approve: the user only overrules."""
     slug = prog["slug"]
     log = decisionlog.load_decisions(DECISIONS, slug)
+    for req in spend_view.spend_requests(decisionlog.open_exceptions(log)):
+        spend_card(slug, req, "step4")
     view = kwdb.keyword_view(slug, None, log)
     if not view:
         st.write("No keyword research yet. **Create page** runs it; until then the keyword "

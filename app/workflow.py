@@ -259,3 +259,13 @@ def filter_pages(rows: list[dict], query: str, status: str) -> list[dict]:
            and (status not in _ORDER or r["status"] == status)]
     return sorted(out, key=lambda r: (_ORDER.index(r["status"]) if r["status"] in _ORDER
                                       else len(_ORDER), r["page"].lower()))
+
+
+def research_line(slug: str, sources: list[dict]) -> str:
+    """Step 2 chip: this programme's own pages plus the shared ones it also uses (IU-wide
+    pages, independent official pages for all programmes or for this one)."""
+    own = sum(1 for s in sources if s.get("programme") == slug)
+    shared = sum(1 for s in sources if not s.get("programme") and (
+        s.get("role") == "iu_wide" or (s.get("role") == "independent"
+                                       and s.get("for_programme") in (None, slug))))
+    return f"{own} own pages + {shared} shared" if shared else f"{own} own pages"

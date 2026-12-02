@@ -167,3 +167,65 @@ def set_auto_refresh(path, slug: str | None, mode: str) -> None:
     tmp = path.with_name(f".{path.name}.tmp")
     tmp.write_bytes(text.replace("\n", newline).encode("utf-8"))
     tmp.replace(path)
+
+
+def version_ready(root, slug: str, version: str, open_exc: list[dict],
+                  card: dict) -> tuple[bool, list[str]]:
+    """Control decision 2026-12-02: offer 'Publish this version' only when that version is
+    itself ready: its build released it, and no other exception is open for the page.
+    Returns (ready, reasons it isn't)."""
+    import json
+    from pathlib import Path
+    path = Path(root) / "data" / "pages" / slug / "versions" / str(version) / "report.json"
+    try:
+        rep = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False, [f"no readable report for this version ({path.name} missing)"]
+    reasons = []
+    if not isinstance(rep, dict):
+        rep = {}
+    dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
+    status = rep.get("status") or dec.get("status")
+    if status != "auto_released":
+        reasons.append("This version was not released: "
+                       + (dec.get("reason") or f"build status {status or 'unknown'}"))
+    for e in open_exc:
+        if e.get("id") != card.get("id") and e.get("exception_kind") not in (
+                "ready_to_publish", "spend_approval"):
+            reasons.append(f"Still open: {e.get('reason') or e.get('exception_kind') or 'an exception'}")
+    return not reasons, reasons
+
+
+def last_run_line(runs_dir, slug: str) -> str:
+    """Newest run for this page from data/runs: Workbench/CLI Create page runs and source
+    checks (refresh) that rebuilt or checked it. '' when none."""
+    import json
+    from pathlib import Path
+    runs_dir = Path(runs_dir)
+    found = []
+    p = runs_dir / f"create-{slug}_latest.json"
+    try:
+        r = json.loads(p.read_text(encoding="utf-8"))
+        tail = (r.get("output_tail") or "").strip().splitlines()
+        found.append((r.get("at", ""), f"Create page: {tail[-1] if tail else ''}"))
+    except (OSError, ValueError):
+        pass
+    for f in sorted(runs_dir.glob("refresh_*.json"))[-50:]:     # the newest 50 are enough
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        mine = slug in (r.get("rebuilt") or []) or r.get("mode") == f"manual:{slug}" or any(
+            v.get("slug") == slug for v in r.get("new_versions") or [])
+        if mine:
+            new = [v for v in r.get("new_versions") or [] if v.get("slug") == slug]
+            found.append((r.get("at", ""), "source check" + (
+                ", rebuilt, new version waiting" if new else
+                ", rebuilt" if slug in (r.get("rebuilt") or []) else ", nothing changed")))
+    if not found:
+        return ""
+    found = [(at or "", what) for at, what in found if at]
+    if not found:
+        return ""
+    at, what = max(found)
+    return f"Last run {at}: {what}"

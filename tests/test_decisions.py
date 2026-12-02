@@ -63,7 +63,7 @@ def test_open_exceptions_until_resolved(tmp_path):
 def test_exception_kinds_and_steps_are_fixed():
     assert {"hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish",
             "step_failed", "not_built", "release_blocked",
-            "budget_cap", "stale_data"} == set(EXCEPTION_KINDS)
+            "budget_cap", "stale_data", "spend_approval"} == set(EXCEPTION_KINDS)
     assert STEPS[:3] == ("define", "research", "facts")
 
 

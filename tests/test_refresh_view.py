@@ -87,3 +87,19 @@ def test_last_checked_dict_shape_from_the_refresh_module():
     g = lambda s, r: {"last_checked": None, "last_rebuilt": None}
     assert last_checked_text("x", ".", g) == "Never checked"
     assert last_checked_short("x", ".", g) == "never"
+
+
+def test_last_run_line_includes_cli_and_refresh_runs(tmp_path):
+    import json
+    from app.refresh_view import last_run_line
+    (tmp_path / "create-x_latest.json").write_text(json.dumps(
+        {"at": "2026-12-02T02:18:00Z", "output_tail": "Create page x: exception"}))
+    (tmp_path / "refresh_20261202T121336Z.json").write_text(json.dumps(
+        {"at": "2026-12-02T12:13:36Z", "mode": "manual:x", "rebuilt": ["x"],
+         "new_versions": [{"slug": "x", "version": "20261202T121336Z"}]}))
+    (tmp_path / "refresh_20261202T130000Z.json").write_text(json.dumps(
+        {"at": "2026-12-02T13:00:00Z", "mode": "scheduled", "rebuilt": ["other"],
+         "new_versions": []}))
+    line = last_run_line(tmp_path, "x")
+    assert line.startswith("Last run 2026-12-02T12:13:36Z") and "source check" in line
+    assert last_run_line(tmp_path, "nobody") == ""
