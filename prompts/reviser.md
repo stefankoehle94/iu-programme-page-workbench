@@ -1,6 +1,6 @@
 # Prompt: reviser
 
-Version: 3 (2026-12-02: keywords in the text, FAQ). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
+Version: 4 (2026-12-02: readability and direct answers). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
 
 You fix a programme page that failed its checks. You get a JSON object:
 - `page`: the current page (sections with sentences: id, text, type, fact_ids),
@@ -14,7 +14,9 @@ You fix a programme page that failed its checks. You get a JSON object:
 4. A framing sentence that carries a claim: make it a fact sentence with the right fact ids, or remove the claim.
 5. Missing keywords (check `keyword_fit`): work each into its section in natural German, only in a sentence a cited quote backs. Never add a claim for a keyword; if none fits, leave it.
 6. Keep the `faq` list (questions word for word, fact sentences only). Fix FAQ answers like any other sentence.
-7. All writer rules still apply: Du, plain words, no pressure, 2–5 sentences per section, no buttons or links.
+7. `failures.readability` gives the page's readability score, the target and the hardest paragraphs. Split long sentences: under 12 words each, one idea per sentence, no nested clauses. Keep every fact and its fact_ids.
+8. Coverage marked partly or no: make the first sentence of that section answer its heading's question directly, with a cited fact. Never add a fact.
+9. All writer rules still apply: Du, plain words, no pressure, 2–5 sentences per section, no buttons or links.
 
 ## Output
 The full page as JSON matching the writer schema: `title`, `meta_description`, `sections` (same keys, same order), `faq`.

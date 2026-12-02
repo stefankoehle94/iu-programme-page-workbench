@@ -599,3 +599,19 @@ def test_planted_decision_id_not_latest_flagged():
     newer = {"id": "d_new", "step": "seo", "action": "drop", "subject": "x-kurs studieren",
              "evidence": {}}
     assert has(check(d, [old, newer]), "latest")
+
+
+def test_value_contains_also_matches_the_facts_study_model():
+    c = cand("k", [{"field": "study_models", "value_contains": "Fernstudium"}])
+    f = [dict(fact("f_m", "study_models", "Vollzeit, Teilzeit I"), model="Fernstudium")]
+    assert backing(c, f, ALLOWED) == ["f_m"]
+
+
+def test_stale_gap_of_removed_candidate_is_dropped(tmp_path, sources, facts_path):
+    # PLANTED: a gap from run 1 whose template is removed must not stay the current decision.
+    from pipeline.decisions import latest
+    run(tmp_path, sources, facts_path)
+    t = copy.deepcopy(TEMPLATES)
+    t["templates"] = [x for x in t["templates"] if x["pattern"] != "{name} kosten"]
+    run(tmp_path, sources, facts_path, templates=t)
+    assert latest(load_decisions(tmp_path / "dec", "x"))["x-kurs kosten"]["action"] == "drop"

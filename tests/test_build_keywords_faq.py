@@ -712,3 +712,60 @@ def test_real_config_has_the_faq_section_and_requires_no_keyword_stuffing():
 def test_fixture_build_cfg_keeps_the_faq_section():
     assert "faq" in [s["key"] for s in fx.build_cfg()["sections"]]
     assert "content" not in [s["key"] for s in fx.build_cfg()["sections"]]
+
+
+# ---------- review fixes (code-reviewer, 2026-12-02) ----------
+
+def test_the_judge_sees_each_faq_answer_with_its_question(tmp_path):
+    runner = FaqRunner(writer_outputs=[fx.good_writer_output_faq()])
+    faq_build(tmp_path, runner)
+    judge_items = json.loads(next(c for c in runner.calls if c["role"] == "judge")["user"])["sentences"]
+    faq_items = [i for i in judge_items if i["section"] == "faq"]
+    assert faq_items and {i["question"] for i in faq_items} == {Q1, Q2}
+
+
+def test_judge_prompt_says_an_answer_must_answer_its_question():
+    text = (Path(__file__).resolve().parent.parent / "prompts" / "judge.md").read_text(encoding="utf-8")
+    assert "question" in text and "answer" in text.lower()
+
+
+def test_last_round_does_not_release_a_page_worse_than_an_earlier_passing_one(tmp_path):
+    km = fx.keyword_map_faq()
+    km["keywords"].append(fx.keyword_entry("Raumfahrttechnik", "section", section="admission"))
+    km["keywords"].append(fx.keyword_entry("Mondlandung", "section", section="cost"))
+    worse = fx.good_writer_output_faq()
+    worse["title"] = "Runde 2 Testprogramm studieren: Zugang, Kosten"
+    better = fx.good_writer_output_faq()
+    adm = next(s for s in better["sections"] if s["key"] == "admission")
+    adm["sentences"][0]["text"] = "Du kannst mit Abitur oder Fachabitur starten, ganz ohne Raumfahrttechnik."
+    # round 1: 1 keyword missing (better); round 2: 2 missing (worse) → round 1 must be released
+    runner = FaqRunner(writer_outputs=[better], reviser_outputs=[worse])
+    result = faq_build(tmp_path, runner, km=km, max_rounds=2)
+    assert result["status"] == "auto_released"
+    assert not result["page"]["title"].startswith("Runde 2")
+
+
+def test_a_faq_keyword_without_a_section_is_asked_when_any_fact_exists():
+    km = fx.keyword_map([fx.keyword_entry(Q1, "faq", section=None)])
+    plan = keyword_plan(km, usable(), fx.build_cfg()["sections"])
+    assert plan["faq_questions"] == [Q1] and plan["skipped"] == []
+
+
+def test_stuffing_limit_lives_in_config_and_faq_questions_do_not_count():
+    assert fx.real_build_cfg()["keywords"]["stuffing_max"] == 3
+    page = fx.good_page_faq()
+    html = fx.render_faq(page)
+    # the question is the keyword; three more uses in the answers stay within the limit
+    html = html.replace("Du kannst mit Abitur oder Fachabitur starten.",
+                        f"{Q1} {Q1} {Q1}", 1)
+    km = fx.keyword_map([fx.keyword_entry(Q1, "faq", section="admission")])
+    assert check_no_keyword_stuffing(page, html, km).passed
+
+
+def test_the_reviser_learns_why_a_faq_question_was_dropped(tmp_path):
+    out = fx.good_writer_output_faq()
+    out["faq"][1]["sentences"] = [fx._s("Dazu gleich mehr.")]           # Q2 dropped: no fact
+    runner = FaqRunner(writer_outputs=[out])
+    faq_build(tmp_path, runner, max_rounds=2)
+    revise = [c for c in runner.calls if c["role"] == "reviser"]
+    assert revise and Q2 in json.dumps(json.loads(revise[0]["user"])["failures"], ensure_ascii=False)

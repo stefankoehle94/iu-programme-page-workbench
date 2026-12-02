@@ -55,6 +55,12 @@ def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[di
             continue
         if target in HEAD_TARGETS or sec == "head":
             plan["head"].append(kw)
+        elif target == "faq" and sec is None:          # a general question: any fact may answer
+            if usable:
+                plan["faq_questions"].append(kw)
+            elif k.get("must_appear"):
+                plan["skipped"].append({"keyword": kw, "target": target, "section": None,
+                                        "reason": "no fact: no usable fact at all"})
         elif target == "faq" or target in SECTION_TARGETS or sec:
             if sec in with_facts:
                 (plan["faq_questions"] if target == "faq"

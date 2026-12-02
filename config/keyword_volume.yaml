@@ -1,0 +1,22 @@
+# Search volume source for the keyword service (pipeline/keywords/dataforseo.py).
+# Chosen by the user 2026-12-02: DataForSEO, account holds $1, so spending is capped hard.
+# Credentials: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD in .env only (never here, never logged).
+provider: dataforseo
+# DataForSEO Labs "keyword overview", live: volume + 12 months of monthly searches, one task per call.
+endpoint: https://api.dataforseo.com/v3/dataforseo_labs/google/keyword_overview/live
+location_code: 2276        # Germany (Google geo target id)
+language_code: de
+# Price as found on https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api (2026-12-02):
+# general Labs live rate, $0.012 per task + $0.00012 per keyword returned. Used for the estimate;
+# the real charge is taken from the API response ("cost").
+price_usd: {per_task: 0.012, per_keyword: 0.00012}
+total_cap_usd: 0.50        # hard limit over all runs (ledger below)
+per_run_cap_usd: 0.05      # hard limit for one call
+max_keywords_per_run: 20   # only the best fact-backed candidates are looked up
+max_keyword_chars: 80      # API limits per keyword
+max_keyword_words: 10
+cache_days: 30             # volumes are monthly; a re-run within 30 days costs $0
+# Ledger and cache live in the MAIN checkout (not a worktree), so every worktree shares one
+# spend record for the one account. Both are git-ignored.
+cache_dir: data/keywords/volume_cache
+ledger: data/keywords/volume_spend.jsonl
