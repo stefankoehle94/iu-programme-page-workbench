@@ -6,8 +6,10 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,8 +26,10 @@ import yaml  # noqa: E402
 from pipeline import decisions as decisionlog  # noqa: E402
 from app import data, facts as factsdb, keywords as kwdb, review, rules as rulesdb, workflow  # noqa: E402
 from app.annotate import annotate  # noqa: E402
-from pipeline.checks.text import (check_glossary, check_keywords, load_glossary,  # noqa: E402
-                                  load_rules, run_text_checks)
+from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
+                                  load_explanations, load_glossary, load_rules,
+                                  run_text_checks)
+from pipeline.checks.text import status as check_status  # noqa: E402
 
 SOURCES = ROOT / "data" / "sources"
 FACTS = ROOT / "data" / "facts"
@@ -58,26 +62,35 @@ def run_live(kind: str, args: list[str]) -> int | None:
     if not data.acquire_lock(RUNS, kind):
         st.warning(f"A {kind} run is already going. Wait for it to finish.")
         return None
-    box, lines = st.empty(), []
+    box, proc = st.empty(), None
+    log_path = Path(RUNS) / f"{kind}.log"
     try:
-        proc = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True, bufsize=1)
-        for line in proc.stdout:
-            lines.append(line.rstrip("\n"))
-            box.code("\n".join(lines))
-        code = proc.wait()
+        # output goes to a file, not a pipe: if this page reloads mid-run, the child keeps
+        # writing (no broken pipe) and keeps the lock until it ends
+        with log_path.open("w", encoding="utf-8") as out:
+            proc = subprocess.Popen(args, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT,
+                                    text=True, env={**os.environ, "PYTHONUNBUFFERED": "1"})
+        data.hold_lock(RUNS, kind, proc.pid)     # the lock follows the run, not this page
+        while proc.poll() is None:
+            box.code(log_path.read_text(encoding="utf-8", errors="replace")[-8000:])
+            time.sleep(0.5)
+        code = proc.returncode
     finally:
-        data.release_lock(RUNS, kind)
+        if proc is None or proc.poll() is not None:
+            data.release_lock(RUNS, kind)
+    lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    box.code("\n".join(lines[-200:]))
     data.save_run(RUNS, kind, code, "\n".join(lines))
-    (st.success if code == 0 else st.error)(f"{kind}: {'done' if code == 0 else 'failed'}")
+    tail = next((ln for ln in reversed(lines) if ln.strip()), "")
+    (st.success if code == 0 else st.error)(
+        f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
     return code
 
 
 def all_checks(html: str, slug: str) -> list:
     """Every check we have today, for one page."""
-    keywords = (load_yaml("config/keywords.yaml").get("pages") or {}).get(slug) or []
-    return (run_text_checks(html, load_rules())
-            + [check_glossary(html, load_glossary()), check_keywords(html, keywords)])
+    return (run_text_checks(html, load_rules())          # keywords: research picks minus drops
+            + [check_glossary(html, load_glossary()), kwdb.keyword_check(html, slug)])
 
 
 def review_form(target_type: str, target_id: str, key: str, source_hash: str | None = None):
@@ -111,6 +124,10 @@ def pages_screen() -> None:
                "○ not built yet (lights up with its phase)")
     st.html(pages_table(rows, steps))
     st.caption("How the pipeline works, step by step: see **How it works** in the sidebar.")
+    pick = st.selectbox("Create a page end to end", [p["slug"] for p in programmes()],
+                        format_func=lambda s: next(p["name"] for p in programmes()
+                                                   if p["slug"] == s), key="create_pick")
+    create_page_button(pick, key="create_pages")
 
     with st.expander("+ New page"):
         with st.form("new_page"):
@@ -162,29 +179,26 @@ def workspace_screen() -> None:
                         format_func=lambda s: progs[s]["name"])
     st.session_state["page"] = slug
     prog = progs[slug]
+    st.header(f"{prog['name']} ({prog.get('degree', '')})")
+    create_page_button(slug)               # first, so everything below shows the run's outcome
     steps = workflow.load_steps()
     status = workflow.page_progress(prog, steps, SOURCES, FACTS, PAGES)["steps"]
     log = decisionlog.load_decisions(DECISIONS, slug)
     open_exc = decisionlog.open_exceptions(log)
     lines = step_lines(prog, open_exc)
-    st.header(f"{prog['name']} ({prog.get('degree', '')})")
     st.caption(f"{len(open_exc)} exception(s) wait for you" if open_exc
                else "Nothing waits for you: the pipeline decided everything so far.")
+    open_step = st.session_state.get("open_step")
     st.html(workflow.progress_strip_html(slug, steps, status, lines,
-                                         {e["step"] for e in open_exc}))
+                                         {e["step"] for e in open_exc}, open_step))
     exception_inbox(prog, open_exc)
-
-    open_step = st.session_state.get("open_step", "facts")
-    left, right = st.columns([2, 3], gap="large")
-    with left:
-        st.subheader("Steps")
-        for s in steps:
-            with st.expander(f"{ICON[status[s['key']]]} {s['id']}. {s['name']}",
-                             expanded=s["key"] == open_step):
-                step_panel(s, prog)
-    with right:
-        st.subheader("Page with checks")
-        preview_panel(prog)
+    step = next((x for x in steps if x["key"] == open_step), None)
+    if step:                       # the clicked chip's details, directly under the strip
+        with st.container(border=True):
+            st.markdown(f"**{step['id']}. {step['name']}**  ·  click the chip again to close")
+            step_panel(step, prog)
+    st.subheader("Page with checks")
+    preview_panel(prog)
 
 
 def step_panel(step: dict, prog: dict) -> None:
@@ -198,8 +212,6 @@ def step_panel(step: dict, prog: dict) -> None:
         st.write(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
         for s in own:
             st.caption(f"{s['role']} {s['model'] or ''} · {s['fetched_at']} · {s['status']}")
-        if prog.get("hub_url") and st.button("Run research for this page", key="run_research"):
-            run_live("fetch", [PY, "-m", "pipeline.run", "fetch", "--programme", prog["slug"]])
     elif key == "facts":
         decision_log_panel(prog)
     elif key == "seo":
@@ -207,9 +219,28 @@ def step_panel(step: dict, prog: dict) -> None:
 
 
 DECISIONS = ROOT / "data" / "decisions"
+
+
+def create_page_button(slug: str, key: str = "create") -> None:
+    """One action for the whole defined process (Stefan, 2026-12-02). Stops only for
+    exceptions, which land in the exception inbox."""
+    kind = f"create-{slug}"
+    c1, c2 = st.columns([1, 4])
+    if c1.button("Create page", key=f"{key}_{slug}", type="primary",
+                 help="Research → facts → keywords → write + checks → release decision. "
+                      "Stops only for exceptions."):
+        # no rerun: the live log and result line stay; strip and inbox render after
+        # this button, so they already show the new outcome
+        run_live(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    last = data.last_run(RUNS, kind)
+    if last:
+        tail = (last.get("output_tail") or "").strip().splitlines()
+        c2.caption(f"Last run {last['at']}: {tail[-1] if tail else ''}")
 EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflict the rules "
              "can't resolve", "hard_fail_3x": "A check still fails after 3 rounds",
-             "ready_to_publish": "Ready to publish"}
+             "ready_to_publish": "Ready to publish",
+             "release_blocked": "Page not released", "step_failed": "A step failed",
+             "not_built": "A step is not built yet", "budget_cap": "Search volume over budget"}
 
 
 def _facts_doc(slug: str) -> dict:
@@ -229,8 +260,8 @@ def step_lines(prog: dict, open_exc: list[dict]) -> dict:
         n_exc = sum(e["step"] == "facts" for e in open_exc)
         out["facts"] = f"{acc} accepted · {len(doc.get('gaps', []))} gaps" + (
             f" · {n_exc} exception(s)" if n_exc else "")
-    kws = (load_yaml("config/keywords.yaml").get("pages") or {}).get(slug) or []
-    out["seo"] = f"{len(kws)} keywords" if kws else "No keywords yet"
+    kws = kwdb.page_keywords(slug)          # keyword research's picks minus user drops
+    out["seo"] = f"{len(kws)} keywords" if kws else "No keyword research yet"
     out["write"] = "Page built" if (PAGES / slug / "default.html").exists() else "Not built yet"
     return out
 
@@ -288,7 +319,7 @@ def decision_log_panel(prog: dict) -> None:
         st.error(st.session_state.pop("fact_error"))
     doc = _facts_doc(slug)
     if not doc:
-        st.write(f"No facts yet. Run: `python -m pipeline.run facts --programme {slug}`")
+        st.write("No facts yet. **Create page** collects and decides them.")
         return
     facts = {f["id"]: f for f in doc["facts"]}
     labels = {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]}
@@ -353,39 +384,44 @@ def rejected_panel(doc: dict) -> None:
     st.dataframe(pd.DataFrame(rows), height=220, **WIDE)
 
 
-KW_LOG = ROOT / "data" / "reviews" / "rule_changes.jsonl"
-KW_RUNS = ROOT / "data" / "keywords"
 
 
 def keyword_panel(prog: dict) -> None:
-    """Step 4: continuous keyword research from public sources."""
+    """Step 4: what keyword research picked for this page and why (data/keywords/<slug>.json).
+    No checkboxes, no manual approve: the user only overrules."""
     slug = prog["slug"]
-    kws = (load_yaml("config/keywords.yaml").get("pages") or {}).get(slug) or []
-    st.write("**Keyword brief:** " + (", ".join(kws) if kws else "empty"))
-    st.caption("Runs again any time (scheduled in Phase 10). Conversion per keyword comes "
-               "from tracking (Phases 7–8). Search volume needs a data source.")
-    if st.button("Find keyword suggestions", key="kw_run"):
-        st.session_state[f"kw_{slug}"] = kwdb.suggest_keywords(
-            slug, prog["name"], SOURCES, KW_RUNS, existing=kws)
-    rows = st.session_state.get(f"kw_{slug}")
-    if rows is None:
+    log = decisionlog.load_decisions(DECISIONS, slug)
+    view = kwdb.keyword_view(slug, None, log)
+    if not view:
+        st.write("No keyword research yet. **Create page** runs it; until then the keyword "
+                 "check is *not run*.")
         return
-    if not rows:
-        st.info("No new suggestions.")
-        return
-    df = pd.DataFrame(rows)[["keyword", "kind", "new", "conversion", "source_id"]]
-    picked = st.dataframe(df, on_select="rerun", selection_mode="multi-row",
-                          key=f"kw_table_{slug}", **WIDE)
-    reason = st.text_input("Why these keywords?", key=f"kw_reason_{slug}")
-    if st.button("Approve selected", key=f"kw_ok_{slug}"):
-        chosen = [rows[i]["keyword"] for i in picked.selection.rows]
-        try:
-            kwdb.approve_keywords(ROOT / "config" / "keywords.yaml", KW_LOG, slug, chosen,
-                                  reason)
-            st.success(f"Added {len(chosen)} keywords to the brief.")
-            st.session_state.pop(f"kw_{slug}", None)
-        except ValueError as e:
-            st.error(str(e))
+    n = sum(len(v) for v in view.values())
+    no_vol = sum(r["volume"] == "no volume data" for v in view.values() for r in v)
+    st.write(f"**{n} keywords** picked by keyword research"
+             + (f" · {no_vol} without search volume data" if no_vol else ""))
+    for intent, rows in view.items():
+        st.markdown(f"**{intent.capitalize()} intent** ({len(rows)})")
+        st.dataframe(pd.DataFrame(rows).drop(columns=["decision_id"]), **WIDE)
+    with st.form(f"kw_overrule_{slug}"):
+        st.caption("Overrule a keyword decision. It is logged, and the page checks use it at once "
+                   "(a dropped keyword is no longer looked for).")
+        all_rows = [r for v in view.values() for r in v]
+        kw = st.selectbox("Keyword", [r["keyword"] for r in all_rows])
+        action = st.radio("New decision", ["drop", "keep as primary", "keep as secondary"],
+                          horizontal=True)
+        note = st.text_input("Note (optional)")
+        if st.form_submit_button("Overrule") and kw:
+            row = next(r for r in all_rows if r["keyword"] == kw)
+            try:
+                decisionlog.append_decision(
+                    DECISIONS, slug, step="seo", subject=kw, action=action.replace(" ", "_"),
+                    reason=note or f"{action} (the user overruled)", evidence={},
+                    who="user", overrules=row["decision_id"] if any(
+                        d["id"] == row["decision_id"] for d in log) else None)
+                st.rerun()
+            except ValueError as e:
+                st.error(str(e))
 
 
 def preview_panel(prog: dict) -> None:
@@ -413,30 +449,29 @@ def preview_panel(prog: dict) -> None:
 
 def show_annotated(html: str, url: str, slug: str, target_id: str, source_hash) -> None:
     results = all_checks(html, slug)
-    st.caption("Checks are shown on the page: red = fail, yellow = warning, wavy underline = "
-               "hard to read. Hover a mark for the rule; click a check in the dark bar to "
-               "jump to it.")
-    components.html(annotate(html, url, results, load_rules()), height=800, scrolling=True)
-    with st.expander("Check details and review"):
-        st.dataframe(pd.DataFrame([{
-            "check": r.name, "result": "pass" if r.passed else "FAIL", "score": r.score,
-            "issues": "; ".join(r.issues), "warnings": "; ".join(r.warnings)}
-            for r in results]), **WIDE)
-        review_form("page_check", target_id, target_id, source_hash)
+    st.caption("Checks on the page: green = pass, red = fail, yellow = warning, grey = not "
+               "run (input missing). Hover a check in the dark bar for what it checks and "
+               "this page's numbers; click it to jump to the first mark.")
+    rules = load_rules()
+    components.html(annotate(html, url, results, rules), height=800, scrolling=True)
+    with st.expander("What the checks mean", expanded=False):
+        rows = []
+        for r in results:
+            try:
+                e = explain(r, rules)
+            except KeyError:
+                e = {"label": r.name, "what": "", "how": "", "threshold": "",
+                     "numbers": "", "missing": ""}
+            rows.append({"check": e["label"], "result": check_status(r).replace("_", " "),
+                         "this page": e["numbers"], "missing input": e["missing"],
+                         "what it checks": e["what"], "how": e["how"],
+                         "threshold (where set)": e["threshold"],
+                         "problems": "; ".join(i for i in r.issues if not i.startswith("not run:"))})
+        st.dataframe(pd.DataFrame(rows), **WIDE)
 
 
 # ---------- screen 3: rules & knowledge ----------
 
-CHECKS = [
-    ("du", "gate", "No formal 'Sie' in the middle of a sentence", "Word lists → formal_address"),
-    ("one_primary_cta", "gate", "Exactly one main button (data-cta='primary')", "Word lists"),
-    ("no_pressure", "gate", "No pressure or unbacked promises; some phrases only warn",
-     "Word lists → pressure / banned / warning phrases"),
-    ("glossary", "gate", "No forbidden glossary terms", "Glossary"),
-    ("readability", "score", "Flesch-Amstad; target in the raw text rules", "Word lists"),
-    ("seo", "score", "Title, German meta description, one H1, lang=de, indexable", "SEO rules"),
-    ("keywords", "score", "Brief keywords in title/H1, meta and body", "Keywords"),
-]
 
 
 def rules_screen() -> None:
@@ -447,9 +482,11 @@ def rules_screen() -> None:
                     "Page blueprint", "SEO rules", "Design system", "Facts DB", "Patterns",
                     "Change log"])
     with tabs[0]:
-        st.write("**Gate** = must pass, or the page fails. **Score** = 0–100.")
-        st.dataframe(pd.DataFrame(CHECKS, columns=["check", "type", "what it checks",
-                                                   "rules in"]), **WIDE)
+        st.write("**Gate** = must pass, or the page fails. **Score** = 0–100. A check whose "
+                 "input is missing is **not run**: grey, never a pass.")
+        st.dataframe(pd.DataFrame([{"check": e["label"], "what it checks": e["what"],
+                                    "how": e["how"], "threshold (where set)": e["threshold"]}
+                                   for e in load_explanations().values()]), **WIDE)
         st.caption("Coming with Phase 3: quote in source, numbers in the fact DB, every claim "
                    "has a fact, core facts identical across variants, claim support (AI judge).")
     with tabs[1]:
@@ -633,13 +670,13 @@ SCREENS = {"Pages": pages_screen, "Page workspace": workspace_screen,
            "How it works": how_it_works_screen, "Rules & knowledge": rules_screen,
            "System": system_screen}
 
-if "page" in st.query_params:          # a page link was clicked
+if "page" in st.query_params:          # a page link or a progress-strip chip was clicked
     st.session_state["page"] = st.query_params["page"]
     st.session_state["screen"] = "Page workspace"
-    del st.query_params["page"]
-if "step" in st.query_params:          # a progress-strip chip was clicked
-    st.session_state["open_step"] = st.query_params["step"]
-    del st.query_params["step"]
+    # the chip link says which step is open; no step = closed (one full page load per click)
+    st.session_state["open_step"] = workflow.open_step_from_param(
+        st.query_params.get("step"), workflow.load_steps())
+    st.query_params.clear()
 if "goto" in st.session_state:
     st.session_state["screen"] = st.session_state.pop("goto")
 st.sidebar.title("IU Workbench")

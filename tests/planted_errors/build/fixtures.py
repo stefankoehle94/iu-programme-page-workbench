@@ -28,7 +28,7 @@ SOURCES_CFG = {
 }
 EMPTY_GLOSSARY = {"preferred": [], "forbidden": []}
 
-QUESTION_SECTIONS = ["admission", "cost", "time_model", "recognition", "career"]
+QUESTION_SECTIONS = ["admission", "cost", "time_model", "recognition", "career", "content"]
 
 # Models given to build_page. The fake runner tells the agents apart by these names.
 MODELS = {"writer": "fake-writer", "judge": "fake-judge", "reviser": "fake-reviser"}
@@ -82,8 +82,16 @@ def make_sources(tmp_path: Path) -> dict:
             for d in sorted(tmp_path.iterdir()) if (d / "meta.json").exists()}
 
 
-def build_cfg() -> dict:
+def real_build_cfg() -> dict:
     return yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+
+
+def build_cfg() -> dict:
+    """config/build.yaml without the "content" section (Phase 4b step 3). The fixture page was
+    written for the 5 original questions; step 3 has its own tests on real_build_cfg()."""
+    cfg = real_build_cfg()
+    cfg["sections"] = [s for s in cfg["sections"] if s["key"] != "content"]
+    return cfg
 
 
 def settings(**override) -> dict:
@@ -185,3 +193,224 @@ def duplicate_cta(html: str) -> str:
     tag = soup.find(attrs={"data-cta": "primary"})
     tag.insert_after(copy.copy(tag))
     return str(soup)
+
+
+# ---------- references on the page (Phase 4b step 1) ----------
+
+FETCHED_AT = "2026-12-01T20:17:02Z"          # shown on the page as 01.12.2026
+
+# 30 distinct words, so a cut at 25 words is easy to see.
+LONG_WORDS = [f"wort{i}" for i in range(1, 31)]
+LONG_QUOTE = "Das Studium bietet " + " ".join(LONG_WORDS) + " und vieles mehr."   # > 25 words
+
+
+def source_info() -> dict:
+    """source_id -> meta.json dict (url, fetched_at), as render() gets it from the command."""
+    return {sid: {**meta, "fetched_at": FETCHED_AT} for sid, meta in SOURCE_META.items()}
+
+
+def long_quote_fact(fid="f_long", field="career_fields") -> dict:
+    return _fact(fid, field, "viele Möglichkeiten", LONG_QUOTE, "approved")
+
+
+def facts_with_long_quote() -> dict:
+    """facts_by_id() plus f_long (quote has more than 25 words)."""
+    facts = facts_by_id()
+    facts["f_long"] = long_quote_fact()
+    return facts
+
+
+# An IU quote may hold what our own text must never say: a banned phrase and a formal "Sie".
+IU_QUOTE_FORBIDDEN = "Studiere 100% flexibel, denn Sie können Ihr Tempo selbst wählen."
+
+
+def facts_with_iu_wording() -> dict:
+    """facts_by_id() plus f_flex whose quote has '100% flexibel' and a mid-sentence 'Sie'."""
+    facts = facts_by_id()
+    facts["f_flex"] = _fact("f_flex", "time_model_flex", "flexibel", IU_QUOTE_FORBIDDEN, "approved")
+    return facts
+
+
+def page_citing(fact_id: str, sid="s7") -> dict:
+    """good_page() where sentence `sid` (a fact sentence) cites `fact_id` as well."""
+    page = copy.deepcopy(good_page())
+    sentence(page, sid)["fact_ids"] = list(sentence(page, sid)["fact_ids"]) + [fact_id]
+    return page
+
+
+def render_with_sources(page=None, facts=None, urls=None) -> str:
+    from pipeline.build.render import render
+    urls = urls or {sid: m["url"] for sid, m in SOURCE_META.items()}
+    return render(page or good_page(), facts or facts_by_id(), urls, source_info())
+
+
+def sources_soup(html: str) -> BeautifulSoup:
+    return BeautifulSoup(html, "html.parser")
+
+
+def source_entries(soup: BeautifulSoup) -> list:
+    sec = soup.find("section", class_="sources")
+    return sec.find_all("li") if sec else []
+
+
+# ---------- fact box "Kurz und knapp" (Phase 4b step 2) ----------
+
+FIELD_LABELS = {"degree": "Abschluss", "study_models": "Angebotene Studienmodelle",
+                "duration": "Studiendauer je Zeitmodell",
+                "price": "Preis je Studien- und Zeitmodell", "ects": "ECTS-Punkte"}
+
+
+def facts_with_ects() -> dict:
+    """facts_by_id() plus f_ects_fern: approved, cited by nothing but the fact box."""
+    facts = facts_by_id()
+    facts["f_ects_fern"] = _fact("f_ects_fern", "ects", "180 ECTS",
+                                 "Das Studium umfasst 180 ECTS-Punkte.", "approved", "Fernstudium")
+    return facts
+
+
+def _box(fid, field, model, value):
+    return {"field": field, "label": FIELD_LABELS[field], "model": model, "value": value,
+            "fact_id": fid}
+
+
+def good_fact_box() -> list:
+    """Fact box for facts_with_ects(): order by config fields, then model name."""
+    return [_box("f_deg", "degree", None, "B.A."),
+            _box("f_dur", "duration", "Fernstudium", "36, 48 oder 72 Monate"),
+            _box("f_price_dual", "price", "Duales Studium", "699 €"),
+            _box("f_price_fern", "price", "Fernstudium", "359 €"),
+            _box("f_ects_fern", "ects", "Fernstudium", "180 ECTS")]
+
+
+def good_page_with_fact_box() -> dict:
+    page = copy.deepcopy(good_page())
+    page["fact_box"] = good_fact_box()
+    return page
+
+
+# ---------- "no check passes without its input" (spec 2026-12-02) ----------
+
+# A glossary that has a forbidden term (one the good page never uses): the glossary check can run.
+CLEAN_GLOSSARY = {"preferred": [], "forbidden": [{"term": "Billigstudium", "use_instead": "Studium"}]}
+
+
+def keyword_entry(keyword, target="head", must_appear=True, **extra) -> dict:
+    """One keyword-map entry in the shape of data/keywords/<slug>.json."""
+    return {"keyword": keyword, "topic": "test", "search_intent": "informational",
+            "target": target, "section": None if target == "head" else target, "priority": 1,
+            "source": "test", "must_appear": must_appear, "volume": None, "volume_source": None,
+            "decision_id": "d_test", **extra}
+
+
+def keyword_map(entries=None) -> dict:
+    """Keyword map whose must_appear keywords are all on good_page() at their target."""
+    if entries is None:
+        entries = [keyword_entry("Testprogramm", "head"),       # title, h1
+                   keyword_entry("Zugang", "head"),             # title
+                   keyword_entry("Abitur", "admission"),
+                   keyword_entry("fernstudium", "cost")]        # case-insensitive
+    return {"programme": "testprogramm", "decided_at": "2026-12-02", "keywords": entries}
+
+
+def page_without_sentences() -> dict:
+    """good_page() with every sentence, table and fact removed: nothing to check."""
+    page = copy.deepcopy(good_page())
+    for sec in page["sections"]:
+        sec["sentences"], sec["table"] = [], []
+    page["h1_fact_ids"], page["fact_box"] = [], []
+    return page
+
+
+def judge_framing_only(page: dict) -> dict:
+    """A judge answer that holds verdicts for framing text only: no fact verdict at all."""
+    return {"sentences": [{"id": "title", "verdict": "framing_ok", "reason": "ok"}],
+            "coverage": []}
+
+
+# ---------- keywords in the text + FAQ (Phase 4b step 4) ----------
+
+FAQ_Q_ADMISSION = "Kann ich Testprogramm ohne Abitur studieren?"
+FAQ_Q_COST = "Was kostet das Studium Testprogramm?"
+FAQ_HEADING = "Häufige Fragen"
+FAQ_SECTION = {"key": "faq", "heading": FAQ_HEADING, "question": False, "fields": []}
+
+
+def faq_build_cfg() -> dict:
+    """build_cfg() with the FAQ section (before next_step) and no_keyword_stuffing required,
+    whether or not config/build.yaml has them yet."""
+    cfg = build_cfg()
+    if "faq" not in [s["key"] for s in cfg["sections"]]:
+        i = [s["key"] for s in cfg["sections"]].index("next_step")
+        cfg["sections"].insert(i, dict(FAQ_SECTION))
+    if "no_keyword_stuffing" not in cfg["required_checks"]:
+        cfg["required_checks"] = list(cfg["required_checks"]) + ["no_keyword_stuffing"]
+    return cfg
+
+
+def faq_keyword_entries() -> list:
+    """Two FAQ keywords (the question is the keyword); target faq, topic section = admission/cost."""
+    return [keyword_entry(FAQ_Q_ADMISSION, "faq", section="admission", topic="admission"),
+            keyword_entry(FAQ_Q_COST, "faq", section="cost", topic="cost")]
+
+
+def keyword_map_faq() -> dict:
+    """keyword_map() plus the two FAQ keywords. All of them are on good_page_faq()."""
+    return keyword_map(keyword_map()["keywords"] + faq_keyword_entries())
+
+
+def good_writer_output_faq() -> dict:
+    """good_writer_output() plus two FAQ answers, each with a fact sentence."""
+    out = good_writer_output()
+    out["faq"] = [
+        {"question": FAQ_Q_ADMISSION,
+         "sentences": [_s("Du kannst mit Abitur oder Fachabitur starten.", ["f_abitur"])]},
+        {"question": FAQ_Q_COST,
+         "sentences": [_s("Das Fernstudium kostet 359 € im Monat.", ["f_price_fern"])]},
+    ]
+    return out
+
+
+def good_page_faq(out=None) -> dict:
+    """The page.json the code builds from good_writer_output_faq(): FAQ section before
+    next_step, sentence ids in page order (faq = s8, s9; next_step = s10)."""
+    cfg, out, base = faq_build_cfg(), out or good_writer_output_faq(), good_page()
+    by_key = {s["key"]: s for s in out["sections"]}
+    old = {s["key"]: s for s in base["sections"]}
+    sections, n = [], 0
+    for sec in cfg["sections"]:
+        sents, entry = [], {"key": sec["key"], "heading": sec["heading"]}
+        if sec["key"] == "faq":
+            entry["faq"] = []
+            for q in out.get("faq") or []:
+                ids = []
+                for s in q["sentences"]:
+                    n += 1
+                    sents.append({"id": f"s{n}", **s})
+                    ids.append(f"s{n}")
+                entry["faq"].append({"question": q["question"], "sentence_ids": ids})
+        else:
+            for s in (by_key.get(sec["key"]) or {}).get("sentences") or []:
+                n += 1
+                sents.append({"id": f"s{n}", **s})
+        entry["sentences"] = sents
+        entry["table"] = copy.deepcopy((old.get(sec["key"]) or {}).get("table") or [])
+        sections.append(entry)
+    return {**copy.deepcopy(base), "sections": sections}
+
+
+def render_faq(page=None) -> str:
+    from pipeline.build.render import render
+    urls = {sid: m["url"] for sid, m in SOURCE_META.items()}
+    return render(page or good_page_faq(), facts_by_id(), urls, source_info(), faq_build_cfg())
+
+
+def page_with_repeated_keyword(keyword="Studienstart", times=4, section="admission") -> dict:
+    """good_page_faq() where `section` gets `times` extra framing sentences that each hold
+    `keyword` once (the heading and the other sentences don't hold it)."""
+    page = copy.deepcopy(good_page_faq())
+    sec = next(s for s in page["sections"] if s["key"] == section)
+    n = max(int(s["id"][1:]) for x in page["sections"] for s in x["sentences"])
+    for i in range(times):
+        sec["sentences"].append({"id": f"s{n + 1 + i}", "text": f"{keyword} ist bei Dir flexibel.",
+                                 "type": "framing", "fact_ids": []})
+    return page

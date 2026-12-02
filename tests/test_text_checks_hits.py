@@ -16,9 +16,10 @@ def wrap(body):
             f"<body><h1>Titel</h1>{body}</body></html>")
 
 
-def test_hits_is_last_field_with_empty_default():
-    last = fields(CheckResult)[-1]
-    assert last.name == "hits"
+def test_hits_field_with_empty_default():
+    """hits stays a positional field after warnings (status/input/checked come after it)."""
+    names = [f.name for f in fields(CheckResult)]
+    assert names.index("hits") == names.index("warnings") + 1
     assert CheckResult("x", "gate", True).hits == []
 
 

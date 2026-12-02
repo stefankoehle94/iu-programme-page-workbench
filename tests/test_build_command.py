@@ -27,6 +27,9 @@ def root(tmp_path, monkeypatch):
     fx.make_sources(tmp_path / "data" / "sources")
     (tmp_path / "data/facts").mkdir(parents=True)
     (tmp_path / "data/facts/testprogramm.json").write_text(json.dumps(fx.fact_doc()), encoding="utf-8")
+    (tmp_path / "data/keywords").mkdir(parents=True)
+    (tmp_path / "data/keywords/testprogramm.json").write_text(json.dumps(fx.keyword_map()),
+                                                              encoding="utf-8")
     return tmp_path
 
 
@@ -43,12 +46,12 @@ def test_missing_fact_file_exits_2(root):
 def test_good_build_writes_page_html_and_traceable_report(root):
     code, summary = build("testprogramm", FakeRunner(), root=root)
     out = root / "data/pages/testprogramm"
-    assert code == 0 and "in_review" in summary
+    assert code == 0 and "auto_released" in summary
     assert 'data-cta="primary"' in (out / "default.html").read_text(encoding="utf-8")
     page = json.loads((out / "page.json").read_text(encoding="utf-8"))
     assert page["sections"][0]["sentences"][0]["fact_ids"] == ["f_deg"]
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
-    assert report["status"] == "in_review"
+    assert report["status"] == "auto_released"
     assert report["models"] == fx.MODELS
     assert report["inputs"]["facts"]["sha256"]
     assert all(report["inputs"][p] for p in INPUT_FILES)
@@ -65,7 +68,7 @@ def test_no_usable_facts_writes_report_only_and_removes_an_old_page(root):
     code, summary = build("testprogramm", runner, root=root)
     assert code == 1 and runner.calls == []
     assert not (out / "default.html").exists()
-    assert json.loads((out / "report.json").read_text(encoding="utf-8"))["status"] == "needs_human"
+    assert json.loads((out / "report.json").read_text(encoding="utf-8"))["status"] == "exception"
 
 
 def test_cli_build_is_registered(monkeypatch):

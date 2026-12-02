@@ -39,8 +39,10 @@ def test_glossary_known_good_passes():
     assert (r.name, r.kind, r.passed) == ("glossary", "gate", True)
 
 
-def test_glossary_empty_passes():
-    assert check_glossary(page("<p>Fernstudium</p>"), {"preferred": [], "forbidden": []}).passed
+def test_glossary_empty_is_not_run():
+    """Stefan 2026-12-02: no check passes without its input."""
+    r = check_glossary(page("<p>Fernstudium</p>"), {"preferred": [], "forbidden": []})
+    assert r.status == "not_run" and not r.passed
 
 
 def test_glossary_plant_term_in_body():
@@ -74,10 +76,11 @@ def test_keywords_known_good_full_score():
     assert r.hits == ["Soziale Arbeit"]
 
 
-def test_keywords_empty_list_warns():
+def test_keywords_empty_list_is_not_run():
+    """Stefan 2026-12-02: 'Keyword pass altho there was no research' must not happen."""
     r = check_keywords(page(), [])
-    assert r.passed is True and r.score is None
-    assert r.warnings == ["no keyword brief"]
+    assert r.passed is False and r.status == "not_run" and r.score is None
+    assert r.issues[0].startswith("not run:")
 
 
 def test_keywords_plant_missing_everywhere():

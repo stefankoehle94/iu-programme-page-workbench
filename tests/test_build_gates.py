@@ -37,7 +37,8 @@ def gates(page, env, html=None, judge="ok", glossary=None):
     judge = fx.judge_ok(page) if judge == "ok" else judge
     return {g.name: g for g in run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"],
                                          fx.SOURCES_CFG, judge=judge,
-                                         glossary=glossary or fx.EMPTY_GLOSSARY)}
+                                         glossary=glossary or fx.CLEAN_GLOSSARY,
+                                         keyword_map=fx.keyword_map())}
 
 
 # ---------- known good ----------
@@ -57,7 +58,7 @@ def test_known_good_passes_with_the_real_glossary_and_rules(env):
     page = fx.good_page()
     html = render(page, env["facts"], env["source_urls"])
     results = run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"], fx.SOURCES_CFG,
-                        judge=fx.judge_ok(page))
+                        judge=fx.judge_ok(page), keyword_map=fx.keyword_map())
     assert [g.name for g in results if not g.passed] == []
 
 

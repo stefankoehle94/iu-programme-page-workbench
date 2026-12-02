@@ -170,6 +170,14 @@ def last_run(runs_dir: Path, kind: str) -> dict | None:
 
 
 def _alive(pid: int) -> bool:
+    try:                       # our own finished child (a zombie): reap it, it is gone
+        done, _ = os.waitpid(pid, os.WNOHANG)
+        if done:
+            return False
+    except ChildProcessError:  # not our child: fall through to the plain check
+        pass
+    except (OSError, ValueError):
+        return False
     try:
         os.kill(pid, 0)
     except (OSError, ValueError):
@@ -191,6 +199,14 @@ def acquire_lock(runs_dir: Path, kind: str) -> bool:
             pass
     lock.write_text(str(os.getpid()), encoding="utf-8")
     return True
+
+
+def hold_lock(runs_dir: Path, kind: str, pid: int) -> None:
+    """Hand the lock to the child process doing the run: it stays taken while that process
+    lives, even if the app page reloads and the script that started it stops."""
+    if not RUN_KIND.match(kind or ""):
+        raise ValueError(f"bad run kind: {kind!r}")
+    (Path(runs_dir) / f"{kind}.lock").write_text(str(int(pid)), encoding="utf-8")
 
 
 def release_lock(runs_dir: Path, kind: str) -> None:

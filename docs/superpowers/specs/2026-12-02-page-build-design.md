@@ -53,7 +53,7 @@ Judge output: `{"sentences": [{"id": "s3", "verdict": "supported|partly|unsuppor
 Quality = 40 % support (supported 1, partly 0.5, over fact sentences) + 30 % coverage (yes 1, partly 0.5, no/missing 0, over the 5 question sections) + 20 % readability (Flesch-Amstad score) + 10 % glossary (100/0). Total = 0.7 quality + 0.3 SEO. Pass = all gates + total ≥ `target_score`.
 
 ## Loop
-Round 1 writer, later rounds reviser (gets page + failure report; may only cite ids given to the writer). Stop on pass → status `in_review`; after `max_rounds` → `needs_human`, keep the round with fewest failed gates, then highest score. No usable facts at all → no model call, status `needs_human`, reason in report.
+Round 1 writer, later rounds reviser (gets page + failure report; may only cite ids given to the writer). Stop on pass → `auto_released` (or `exception` if a top fact is a gap); after `max_rounds` → `exception`, keep the round with fewest failed gates, then highest score. No usable facts at all → no model call, status `exception`, reason in report.
 
 ## Output
 `data/pages/<slug>/default.html`, `page.json`, `report.json` (status, rounds with gates/scores/verdicts, gaps, input hashes of facts file/prompts/config/template, model names).
@@ -65,3 +65,68 @@ Round 1 writer, later rounds reviser (gets page + failure report; may only cite 
 - `short_quote(text, max_words)` = the first `max_words` words of the quote word for word, plus " …" if cut. `config/build.yaml`: `sources: {heading: Quellen, quote_max_words: 25}`.
 - New gate `sources_listed`: each cited fact has exactly one list entry; every footnote link points to an entry; each entry's quote (without " …") is word for word in its fact's quote; no entry for an uncited fact.
 - Text gates (du, no_pressure, glossary) and readability run on the HTML **without** the Quellen section: quotes are IU's words, not ours (they may hold "100% flexibel" or a formal "Sie").
+
+## Phase 4b step 2: IU design language + "kurz und knapp" fact box (Stefan approved 2026-12-02)
+- Look from `docs/design_system.md` Part 1, in `templates/page.css` only:
+  - text gray-1000 `#1d1d1f`; sections alternate white / gray-50 `#f3f3f5`;
+  - fact box on scheme-light `#d2fafb`; strokes gray-200 `#d9d9dd`;
+  - primary button: accent `#00f9ff`, dark text, 2px `#1d1d1f` border, pill, uppercase, bold, hover accent light, visible focus ring;
+  - font stack "Source Sans Pro", "Source Sans 3", system-ui (no web font is loaded: no licence question); weights 400/700 only (iu.de loads no 600);
+  - type scale 1.5 / 1.875 / 2.25 rem headings at 0/48/64 rem breakpoints; container max 80rem, padding 1/1.5/2 rem; sections 3rem → 4rem vertical padding; text measure 48rem.
+- Not copied: logo, images, trust seals, sticky multi-CTA header, floating contact button, "Beliebt" badges, promo banners.
+- **Fact box** ("Kurz und knapp", right after the hero): code-built, never written by a model. Fields from `config/build.yaml` `fact_box.fields` (default degree, study_models, duration, price, ects). One row per field; model-scoped fields list each study model. Only usable facts. A field with no usable fact is left out (it is a gap, reported as before). Each value carries its footnote, like table cells.
+- `page["fact_box"]` = list of `{field, label, model, value, fact_id}`. `cited_in_order`: H1, **fact box**, sentences, table rows. Gates `facts_allowed` and `sources_listed` cover fact-box ids.
+
+### Step 2 review fixes (2026-12-02)
+- Values code copies onto the page (fact box, tables) are the extractor's *value*, which can say more than the quote. The judge now checks each one against its quote (`box:<id>`, `table:<id>`). A value not judged `supported`, or skipped, is dropped from the whole page and logged in `rounds[].dropped_values`.
+- Fact box tie-break: the first usable fact by id per (field, study model). Two usable facts for the same slot are a Phase 2 matter (conflict detection).
+- Report warning when the hero has no sentences.
+- Known limit: the Quellen short quote (first 25 words) may end before the part that proves a value.
+
+## Proof off the page (Stefan 2026-12-02, reverses the Quellen list)
+- No Quellen section, no footnote markers, no hover titles on the page. Claims keep invisible `data-fact-ids`.
+- Gate `no_proof_on_page` (replaces `sources_listed`). The trail sentence/box/table → facts → quote → source URL → fetched_at → judge verdict is in `report.json` → `trace`.
+
+## No check passes without its input (Stefan 2026-12-02, via Control)
+- Convention (until `CheckResult` gets a field): not run = `passed=False`, first issue `"not run: <what is missing>"`. `pipeline.build.gates.status(r)` → "pass" | "fail" | "not_run".
+- Not run when:
+  - `claims_cited`: the page has no sentences;
+  - `facts_allowed`: the page cites no fact;
+  - `numbers_in_facts`: the page has no sentences;
+  - `no_unsupported`: no judge answer, or the judge returned no fact verdict;
+  - `glossary`: the glossary has no forbidden terms;
+  - `top_facts`: the key is missing from `config/settings.yaml`, or the list is empty;
+  - `keyword_fit`: no `data/keywords/<slug>.json`, or no keyword with `must_appear` in it.
+- Score: a part that did not run adds 0 and is listed in `score["not_run"]`. It is never counted as full marks.
+- `keyword_fit` (score item, decision 4): the share of `must_appear` keywords found, case-insensitive, at their target (head = title/H1/meta; a section key = that section's text). SEO = (check_seo score + 20 × keyword_fit) / 1.2.
+- `config/build.yaml` → `required_checks`: every gate above plus `top_facts`, `keyword_fit` and `glossary`. Any required check that is `not_run` makes the page an `exception`, reason "not run: …".
+- Every gate in `report.json` → `rounds[].gates` gets `status`, `checked` (what and how many) and `input`.
+
+## Phase 4b step 4: keywords in the text + FAQ (Stefan: "build into the text", "Yes, add FAQ")
+Input: `data/keywords/<slug>.json`, shape agreed with Control:
+`{programme, decided_at, keywords: [{keyword, topic, search_intent, target, section, priority, source, must_appear, volume, volume_source, decision_id}]}`.
+- `target` ∈ title | h1 | meta | heading | section | faq | cta. `section` is a `build.yaml` section key, or "head".
+- **Where a keyword counts as present** (`check_keyword_fit`):
+  - title / h1 / meta / section "head" → the title, H1 or meta description;
+  - heading / section / cta → that section's visible text, heading included;
+  - faq → the FAQ section's questions.
+- **Matching:** case-insensitive. Every word of the keyword (letters only) appears in the target text, in any order. This allows natural wording ("Du kannst Soziale Arbeit auch ohne Abitur studieren").
+- **Skip rule:** a must_appear keyword whose target section has no usable fact is skipped. It is listed in `report["keywords_skipped"]` with "no fact", and it doesn't count in keyword_fit.
+- **keyword_fit status:**
+  - "fail" when a must_appear, non-skipped keyword is missing at its target. The issues name each one.
+  - The score stays the share found.
+  - The reviser gets the missing keywords as failures, so another round tries to fit them in.
+  - Release stays decided by the gates and the score: a minimum for keyword_fit is a decision for Control and Stefan, so it isn't coded.
+- **Writer input:**
+  - `keywords.head`: the primary keyword and the keywords with target title/h1/meta, for title and meta;
+  - per section, `keywords` (must_appear first);
+  - `faq_questions`: keywords with target faq, only where that topic's section has usable facts.
+  The prompt says: natural German, no lists of keywords, no repeats.
+- **FAQ section** `faq` (heading "Häufige Fragen") sits before `next_step` and is not a deciding question.
+  - Writer output adds an optional `faq: [{question, sentences:[…]}]`.
+  - Code keeps only questions that match a `faq` keyword (case-insensitive, exact) and have at least one fact sentence.
+  - Others are dropped and listed in `report["faq_dropped"]`.
+  - FAQ answer sentences are normal page sentences (ids s…, judged, all gates). A framing sentence in an FAQ answer counts as a claim without a fact.
+  - Rendered as `<section data-section="faq">` with `<h3>` per question and the answer `<p>`.
+  - No FAQPage JSON-LD: the page has no `<script>` (a design test). Google stopped showing FAQ rich results on 2026-05-07 (`docs/seo_rules.md`).
+- **New gate `no_keyword_stuffing`:** fails when the same keyword phrase occurs more than 3 times in one section (DRAFT threshold from `docs/seo_rules.md`). It is not run without a keyword map, and it is required.

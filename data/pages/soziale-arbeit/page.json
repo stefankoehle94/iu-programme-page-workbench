@@ -1,9 +1,90 @@
 {
   "programme": "soziale-arbeit",
-  "title": "Soziale Arbeit Bachelor an der IU",
-  "meta_description": "Soziale Arbeit als Bachelor studieren: Hier siehst Du Studienformen, Finanzierung, Prüfungen und mögliche Arbeitsfelder.",
-  "h1": "Soziale Arbeit studieren",
-  "h1_fact_ids": [],
+  "title": "Soziale Arbeit studieren",
+  "meta_description": "Alle Infos zum Studium Soziale Arbeit im Überblick.",
+  "h1": "Soziale Arbeit (B.A.) studieren",
+  "h1_fact_ids": [
+    "f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "Bachelor of Arts (B.A.) Soziale Arbeit",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Duales Studium",
+      "value": "7 Semester",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Duales myStudium",
+      "value": "7 Semester",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium",
+      "value": "36, 48 oder 72 Monate, je nach Zeitmodell",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium Teilzeit I",
+      "value": "48 Monate",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium Teilzeit II",
+      "value": "72 Monate",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Fernstudium Vollzeit",
+      "value": "36 Monate",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3"
+    },
+    {
+      "field": "price",
+      "label": "Preis je Studien- und Zeitmodell",
+      "model": "Duales Studium",
+      "value": "0€, Praxispartner übernimmt Studiengebühren",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Duales Studium",
+      "value": "180 ECTS",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Duales myStudium",
+      "value": "210 ECTS",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d"
+    },
+    {
+      "field": "ects",
+      "label": "ECTS-Punkte",
+      "model": "Fernstudium",
+      "value": "180 ECTS",
+      "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e"
+    }
+  ],
   "sections": [
     {
       "key": "hero",
@@ -11,7 +92,7 @@
       "sentences": [
         {
           "id": "s1",
-          "text": "Du kannst Soziale Arbeit als Bachelor studieren.",
+          "text": "Du kannst Soziale Arbeit als Bachelor in verschiedenen Studienformen studieren.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81"
@@ -19,19 +100,136 @@
         },
         {
           "id": "s2",
-          "text": "Dafür gibt es verschiedene Studienformen.",
+          "text": "Du kannst im Dualen Studium oder im Dualen myStudium studieren. Im Fernstudium entscheidest Du selbst über Deine Studiendauer.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_soziale-arbeit_study_models_all_202c81"
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_d5d00f"
+          ]
+        },
+        {
+          "id": "s3",
+          "text": "Der Abschluss ist ein Bachelor of Arts Soziale Arbeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_degree_all_387fa1"
           ]
         }
       ],
       "table": []
     },
     {
+      "key": "content",
+      "heading": "Was lernst Du?",
+      "sentences": [
+        {
+          "id": "s4",
+          "text": "Du lernst Sozialpädagogik, Beratung, Recht, gesellschaftliche Rahmenbedingungen, Methoden Sozialer Arbeit und professionelle Fallarbeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_contents_all_e002ce"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "In den höheren Semestern kannst Du einen fachlichen Schwerpunkt wählen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Im Dualen Studium bist Du 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09"
+          ]
+        },
+        {
+          "id": "s7",
+          "text": "Im Fernstudium ist für die staatliche Anerkennung ein Praktikum im Umfang von 100 Tagen notwendig.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Duales Studium",
+          "field": "learning_method",
+          "label": "Lernmethode",
+          "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_a33ff4"
+        },
+        {
+          "model": "Duales myStudium",
+          "field": "learning_method",
+          "label": "Lernmethode",
+          "value": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-myStudium_c9eedb"
+        },
+        {
+          "model": "Duales Studium",
+          "field": "practice",
+          "label": "Praxis / Praktikum",
+          "value": "Praxis: 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_practice_Duales-Studium_f58d09"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "learning_method",
+          "label": "Lernmethode",
+          "value": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_56f35e"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "practice",
+          "label": "Praxis / Praktikum",
+          "value": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_0bc131"
+        }
+      ]
+    },
+    {
       "key": "admission",
       "heading": "Kann ich das studieren?",
-      "sentences": [],
+      "sentences": [
+        {
+          "id": "s8",
+          "text": "Mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_admission_abitur_all_4c5bb5"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Das Studium geht ganz ohne NC, mit oder ohne allgemeines Abitur.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Ohne Abitur geht es, wenn Du staatlich geprüfte:r Techniker:in oder Betriebswirt:in bist oder einen Meisterbrief besitzt.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0"
+          ]
+        },
+        {
+          "id": "s11",
+          "text": "Auch eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung reichen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_6e03f0"
+          ]
+        }
+      ],
       "table": []
     },
     {
@@ -39,36 +237,59 @@
       "heading": "Was kostet das Studium?",
       "sentences": [
         {
-          "id": "s3",
-          "text": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren.",
+          "id": "s12",
+          "text": "Im Dualen Studium zahlst Du 0€, denn Dein Praxispartner übernimmt Deine Studiengebühren.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_funding_all_1695c4"
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254"
           ]
         },
         {
-          "id": "s4",
-          "text": "Im Dualen Studium zahlst Du ab 0 €, weil Dein Praxispartner finanziert.",
+          "id": "s13",
+          "text": "Im Fernstudium kannst Du 1 Monat kostenlos testen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_finanzielles_kosten_funding_Duales-Studium_d5cabc"
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de"
+          ]
+        },
+        {
+          "id": "s14",
+          "text": "Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de"
+          ]
+        },
+        {
+          "id": "s15",
+          "text": "Ob Stipendium, BAföG, Studienkredit oder Unterstützung durch Deinen Arbeitgeber: Es gibt viele Wege, Dein Studium zu finanzieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_finanzielles_kosten_funding_all_f20448"
           ]
         }
       ],
       "table": [
         {
           "model": "Duales Studium",
-          "field": "funding",
-          "label": "Finanzierung / Kostenübernahme",
-          "value": "Praxispartner übernimmt die Studiengebühren",
-          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_1695c4"
+          "field": "price",
+          "label": "Preis je Studien- und Zeitmodell",
+          "value": "0€, Praxispartner übernimmt Studiengebühren",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_price_Duales-Studium_912254"
         },
         {
           "model": "Fernstudium",
+          "field": "trial_month",
+          "label": "Probemonat",
+          "value": "1 Monat kostenlos testen",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de"
+        },
+        {
+          "model": "Duales Studium",
           "field": "funding",
           "label": "Finanzierung / Kostenübernahme",
-          "value": "Finanzierungs-Check zu BAföG, Studienkredit und mehr",
-          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_funding_Fernstudium_341410"
+          "value": "Praxispartner übernimmt die Studiengebühren komplett",
+          "fact_id": "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_795543"
         }
       ]
     },
@@ -77,64 +298,177 @@
       "heading": "Passt das Studium in mein Leben?",
       "sentences": [
         {
-          "id": "s5",
-          "text": "Je nach Modul sind Prüfungen online oder an einem Prüfungszentrum möglich.",
+          "id": "s16",
+          "text": "Das Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c"
+          ]
+        },
+        {
+          "id": "s17",
+          "text": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65"
+          ]
+        },
+        {
+          "id": "s18",
+          "text": "Das Duale Studium dauert 7 Semester.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3"
+          ]
+        },
+        {
+          "id": "s19",
+          "text": "Im Dualen Studium kannst Du 2x im Jahr starten: am 1. April oder am 1. Oktober.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5"
+          ]
+        },
+        {
+          "id": "s20",
+          "text": "Im Fernstudium sind Prüfungen je nach Modul online oder an einem Prüfungszentrum möglich.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_ae143c"
           ]
-        },
-        {
-          "id": "s6",
-          "text": "Im Dualen myStudium kannst Du Prüfungen auch vor Ort an einem IU Campus oder in einem externen Prüfungszentrum ablegen.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_7b48d3"
-          ]
         }
       ],
-      "table": []
+      "table": [
+        {
+          "model": "Duales Studium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "7 Semester",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3"
+        },
+        {
+          "model": "Duales myStudium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "7 Semester",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+        },
+        {
+          "model": "Duales Studium",
+          "field": "study_start",
+          "label": "Studienstart",
+          "value": "2x im Jahr: 1. April, 1. Oktober",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "36, 48 oder 72 Monate, je nach Zeitmodell",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duration_Fernstudium_272e8c"
+        },
+        {
+          "model": "Fernstudium Teilzeit II",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "72 Monate",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_1ca797"
+        },
+        {
+          "model": "Fernstudium Teilzeit I",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "48 Monate",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_a41b65"
+        },
+        {
+          "model": "Fernstudium Vollzeit",
+          "field": "duration",
+          "label": "Studiendauer je Zeitmodell",
+          "value": "36 Monate",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_85a2e3"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "study_start",
+          "label": "Studienstart",
+          "value": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+          "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_study_start_Fernstudium_313d02"
+        }
+      ]
     },
     {
       "key": "recognition",
       "heading": "Ist der Abschluss anerkannt?",
-      "sentences": [],
-      "table": []
+      "sentences": [
+        {
+          "id": "s21",
+          "text": "Die IU Internationale Hochschule ist staatlich anerkannt und systemakkreditiert.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_state_recognition_all_aa82d4"
+          ]
+        },
+        {
+          "id": "s22",
+          "text": "Das Duale Studium ist als duales Präsenzstudium akkreditiert, das Duale myStudium als duales Fernstudium.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_accreditation_all_269736"
+          ]
+        },
+        {
+          "id": "s23",
+          "text": "Im Fernstudium erreichst Du den Abschluss B.A. mit 180 ECTS-Punkten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e"
+          ]
+        },
+        {
+          "id": "s24",
+          "text": "Das Duale Studium hat 180 ECTS-Punkte, das Duale myStudium 210 ECTS-Punkte.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Duales Studium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "180 ECTS",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e"
+        },
+        {
+          "model": "Duales myStudium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "210 ECTS",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d"
+        },
+        {
+          "model": "Fernstudium",
+          "field": "ects",
+          "label": "ECTS-Punkte",
+          "value": "180 ECTS",
+          "fact_id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e"
+        }
+      ]
     },
     {
       "key": "career",
       "heading": "Was kann ich danach machen?",
       "sentences": [
         {
-          "id": "s7",
-          "text": "Du kannst in Einrichtungen der Sozialen Arbeit oder im öffentlichen Dienst arbeiten.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d"
-          ]
-        },
-        {
-          "id": "s8",
-          "text": "Auch der ambulante Kontext oder Unternehmen bzw. Träger der Sozialen Arbeit sind möglich.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_soziale-arbeit_career_fields_all_13e14d"
-          ]
-        },
-        {
-          "id": "s9",
-          "text": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_career_fields_all_7af582"
-          ]
-        },
-        {
-          "id": "s10",
+          "id": "s25",
           "text": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_f7e9fd"
+            "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_career_fields_all_354931"
           ]
         }
       ],
@@ -145,7 +479,7 @@
       "heading": "Dein nächster Schritt",
       "sentences": [
         {
-          "id": "s11",
+          "id": "s26",
           "text": "Möchtest Du mehr erfahren? Dann hol Dir die Broschüre.",
           "type": "framing",
           "fact_ids": []

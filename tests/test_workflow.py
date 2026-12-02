@@ -208,3 +208,48 @@ def test_strip_escapes_text():
     from app.workflow import load_steps
     html = _strip({s["key"]: "done" for s in load_steps()}, {"facts": "<script>x</script>"})
     assert "<script>x" not in html
+
+
+def test_strip_marks_the_open_step():
+    from app.workflow import load_steps, progress_strip_html
+    steps = load_steps()
+    html = progress_strip_html("x", steps, {s["key"]: "done" for s in steps}, {}, set(),
+                               open_step="facts")
+    chip = html.split("wb-open'")[1].split("</a>")[0]       # the one open chip
+    assert "Facts" in chip
+    assert html.count("wb-open'") == 1
+
+
+def test_open_chip_links_to_close_the_others_to_open():
+    """Review 2026-12-02: each chip click is a full page load (new app session), so the
+    open/closed state lives in the link itself: the open chip's link closes it."""
+    from app.workflow import load_steps, progress_strip_html
+    steps = load_steps()
+    html = progress_strip_html("x", steps, {s["key"]: "done" for s in steps}, {}, set(),
+                               open_step="facts")
+    facts_chip = html.split("wb-open'")[0].rsplit("<a ", 1)[1]
+    assert "step=facts" not in facts_chip and "step='" not in facts_chip   # closes
+    assert "?page=x&amp;step=seo'" in html                                  # others open
+
+
+def test_open_step_param_is_validated():
+    """PLANT: a junk ?step= value opens nothing."""
+    from app.workflow import load_steps, open_step_from_param
+    steps = load_steps()
+    assert open_step_from_param("facts", steps) == "facts"
+    assert open_step_from_param("", steps) is None
+    assert open_step_from_param("<script>", steps) is None
+
+def test_seo_step_done_when_keyword_research_wrote_its_file(tmp_path):
+    """Review 2026-12-02: the strip read the legacy config/keywords.yaml and said
+    'No keywords yet' although keyword research had picked 16."""
+    import json
+    from app.workflow import load_steps, page_progress
+    kw = tmp_path / "kw"
+    kw.mkdir()
+    prog = {"slug": "x", "name": "X"}
+    steps = load_steps()
+    before = page_progress(prog, steps, tmp_path, tmp_path, tmp_path, keywords_dir=kw)
+    (kw / "x.json").write_text(json.dumps({"keywords": [{"keyword": "x studieren"}]}))
+    after = page_progress(prog, steps, tmp_path, tmp_path, tmp_path, keywords_dir=kw)
+    assert before["steps"]["seo"] == "todo" and after["steps"]["seo"] == "done"

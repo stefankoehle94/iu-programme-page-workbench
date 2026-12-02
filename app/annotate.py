@@ -5,7 +5,7 @@ import re
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 from app.data import NO_MARK_PARENTS, preview_html
-from pipeline.checks.text import paragraph_readability
+from pipeline.checks.text import explain, paragraph_readability, status
 
 STYLE = """
 #wb-checkbar{position:sticky;top:0;z-index:99999;background:#111;color:#eee;
@@ -13,6 +13,7 @@ STYLE = """
 #wb-checkbar span{padding:2px 8px;border-radius:10px;cursor:pointer;background:#333}
 #wb-checkbar .ok{background:#1f5f2e}#wb-checkbar .bad{background:#8b1e1e}
 #wb-checkbar .warn{background:#7a5a00}
+#wb-checkbar .nr{background:#555;color:#ddd;font-style:italic}
 mark.wb-fail{background:#ff6b6b;color:#000;outline:2px solid #b00000}
 mark.wb-warn{background:#ffd43b;color:#000}
 p.wb-hard{text-decoration:underline wavy #d9480f}
@@ -28,11 +29,35 @@ document.querySelectorAll('#wb-checkbar span[data-check]').forEach(function(s){
 
 
 def _status(r) -> tuple[str, str]:
+    if status(r) == "not_run":
+        return "not run", "nr"
     if not r.passed:
         label = f"FAIL ({r.score})" if r.score is not None else "FAIL"
         return label, "bad"
     label = f"pass ({r.score})" if r.score is not None else "pass"
     return label, "warn" if r.warnings else "ok"
+
+
+def _hover(r, rules: dict) -> str:
+    """Plain words for the check bar: what, how, threshold, this page's numbers, missing."""
+    try:
+        e = explain(r, rules)
+    except KeyError:
+        return "; ".join(r.issues + r.warnings)
+    parts = [f"{e['label']}: {e['what']}", f"How: {e['how']}", f"Threshold: {e['threshold']}",
+             f"This page: {e['numbers']}"]
+    if e["missing"]:
+        parts.append(f"Not run, missing: {e['missing']}")
+    elif r.issues:
+        parts.append("Problems: " + "; ".join(r.issues[:5]))
+    return "\n".join(parts)
+
+
+def _label(r, rules: dict) -> str:
+    try:
+        return explain(r, rules)["label"]
+    except KeyError:
+        return r.name
 
 
 def _note_for(r, hit: str) -> str:
@@ -90,8 +115,8 @@ def annotate(html: str, url: str, results, rules: dict) -> str:
     for r in results:
         label, css = _status(r)
         span = soup.new_tag("span", attrs={"class": css, "data-check": r.name,
-                                           "title": "; ".join(r.issues + r.warnings)})
-        span.string = f"{r.name}: {label}"
+                                           "title": _hover(r, rules)})
+        span.string = f"{_label(r, rules)}: {label}"
         bar.append(span)
     body.insert(0, bar)
     style = soup.new_tag("style")

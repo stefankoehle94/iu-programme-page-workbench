@@ -38,7 +38,7 @@ def _research_status(slug: str, sources_dir: Path) -> str:
 
 
 def page_progress(programme: dict, steps: list[dict], sources_dir: Path, facts_dir: Path,
-                  pages_dir: Path) -> dict:
+                  pages_dir: Path, keywords_dir: Path | None = None) -> dict:
     """Status of every step for one page: done, todo, failed or not_built."""
     slug, built = programme.get("slug", ""), {s["key"]: s["built"] for s in steps}
     fallback = lambda key: "todo" if built.get(key) else "not_built"
@@ -51,6 +51,10 @@ def page_progress(programme: dict, steps: list[dict], sources_dir: Path, facts_d
             status[key] = _research_status(slug, sources_dir)
         elif key == "facts":
             status[key] = "done" if (Path(facts_dir) / f"{slug}.json").exists() else fallback(key)
+        elif key == "seo":
+            from app.keywords import page_keywords
+            status[key] = ("done" if page_keywords(slug, keywords_dir, decisions=[])
+                           else fallback(key))
         elif key == "write":
             status[key] = ("done" if (Path(pages_dir) / slug / "default.html").exists()
                            else fallback(key))
@@ -187,15 +191,21 @@ STRIP_CSS = """<style>
  color:inherit;font:13px/1.35 system-ui,sans-serif}
 .wb-chip b{font-weight:600}.wb-chip span{display:block;font-size:12px;opacity:.8}
 .wb-done{border-color:#2f9e44}.wb-run{border-color:#1c7ed6}
-.wb-exc{border:2px solid #f59f00}.wb-nb{border-style:dashed;opacity:.65}.wb-todo{border-color:#777}
+.wb-exc{border:2px solid #f59f00}.wb-open{outline:2px solid #fff;outline-offset:1px}.wb-nb{border-style:dashed;opacity:.65}.wb-todo{border-color:#777}
 </style>"""
 _ICON = {"wb-done": "✓", "wb-exc": "!", "wb-run": "…", "wb-nb": "", "wb-todo": "○"}
 
 
+def open_step_from_param(value: str | None, steps: list[dict]) -> str | None:
+    """The ?step= value from a chip link: a known step key, or None (closed)."""
+    return value if value in {s["key"] for s in steps} else None
+
+
 def progress_strip_html(slug: str, steps: list[dict], status: dict, lines: dict,
-                        exception_steps: set) -> str:
+                        exception_steps: set, open_step: str | None = None) -> str:
     """8 clickable chips: state colour + one line. A chip link opens that step."""
     from html import escape
+    from urllib.parse import quote
     chips = []
     for s in steps:
         key = s["key"]
@@ -203,8 +213,13 @@ def progress_strip_html(slug: str, steps: list[dict], status: dict, lines: dict,
                {"done": "wb-done", "todo": "wb-todo", "failed": "wb-exc",
                 "not_built": "wb-nb"}.get(status.get(key), "wb-todo"))
         line = lines.get(key) or ("Not built yet" if cls == "wb-nb" else "")
-        chips.append(f"<a href='?page={escape(slug)}&amp;step={key}' class='wb-chip {cls}' "
+        icon = _ICON[cls]
+        is_open = key == open_step
+        cls += " wb-open" if is_open else ""
+        # the link carries the toggle: the open chip closes, any other chip opens
+        href = f"?page={quote(slug)}" + ("" if is_open else f"&amp;step={key}")
+        chips.append(f"<a href='{href}' class='wb-chip {cls}' "
                      f"target='_self' title='{escape(s['name'])}: {escape(s.get('hint', ''))}'>"
-                     f"<b>{_ICON[cls]} {s['id']} {escape(s.get('short', s['name']))}</b>"
+                     f"<b>{icon} {s['id']} {escape(s.get('short', s['name']))}</b>"
                      f"<span>{escape(line)}</span></a>")
     return STRIP_CSS + "<div class='wb-strip'>" + "".join(chips) + "</div>"

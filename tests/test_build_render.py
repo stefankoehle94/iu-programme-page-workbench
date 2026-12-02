@@ -58,18 +58,12 @@ def test_framing_sentence_has_no_fact_ids(soup):
     assert not el.get("title")
 
 
-def test_sentence_title_has_value_quote_and_source_url(soup):
+def test_no_hover_proof_on_sentences(soup):
+    # Stefan 2026-12-02: no quote or source on the page; the trail lives in report.json
     f = fx.facts_by_id()["f_price_fern"]
-    title = soup.find(attrs={"data-sentence-id": "s4"})["title"]
-    assert f["value"] in title and f["quote"] in title and SOURCE_URLS[f["source_id"]] in title
-
-
-def test_sentence_title_covers_every_cited_fact():
-    page = fx.edit_sentence(fx.good_page(), "s4", fact_ids=["f_price_fern", "f_price_dual"])
-    title = BeautifulSoup(build(page), "html.parser").find(attrs={"data-sentence-id": "s4"})["title"]
-    for fid in ("f_price_fern", "f_price_dual"):
-        f = fx.facts_by_id()[fid]
-        assert f["value"] in title and f["quote"] in title
+    el = soup.find(attrs={"data-sentence-id": "s4"})
+    assert not el.get("title") and f"„{f['quote']}" not in str(soup)
+    assert SOURCE_URLS[f["source_id"]] not in str(soup)
 
 
 def test_table_rows_carry_fact_id_model_and_value(soup):
@@ -115,13 +109,6 @@ def test_text_is_html_escaped():
     soup = BeautifulSoup(build(page), "html.parser")
     assert not soup.find("b")
     assert "<b>fett</b>" in soup.find(attrs={"data-sentence-id": "s2"}).get_text()
-
-
-def test_quotes_in_a_fact_quote_do_not_break_the_title_attribute():
-    facts = fx.facts_by_id()
-    facts["f_abitur"]["quote"] = 'Er sagt "Abitur" <oder> Fachabitur'
-    el = BeautifulSoup(build(facts=facts), "html.parser").find(attrs={"data-sentence-id": "s2"})
-    assert 'Er sagt "Abitur" <oder> Fachabitur' in el["title"]
 
 
 def test_render_is_deterministic_and_does_not_change_the_page():

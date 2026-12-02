@@ -16,6 +16,7 @@ The order follows the 5 deciding questions (Handover §2). *(proposal: same orde
 | # | Section | Heading *(proposal)* | Fact fields (`config/fact_fields.yaml`) |
 |---|---|---|---|
 | 0 | Hero | "{Programme} ({degree}) studieren" + one sentence on what you study | degree, study_models |
+| 0b | Fact box "Kurz und knapp" (added 2026-12-02, Phase 4b) | "Kurz und knapp" | degree, study_models, duration, price, ects — built by code, no model text |
 | 1 | Can I get in? | "Kann ich das studieren?" | admission_abitur, admission_ohne_abitur, nc |
 | 2 | Can I afford it? | "Was kostet das Studium?" | price, trial_month, funding |
 | 3 | Can I manage it alongside my life? | "Passt das Studium in mein Leben?" | duration, study_start, exam_format |
