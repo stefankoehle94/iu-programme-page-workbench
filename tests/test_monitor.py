@@ -37,10 +37,7 @@ def root(tmp_path):
          "path": "data/pages/a/variant/fs--x/default.html"},
         {"request_id": "a__sm__ds", "page_type": "study_model", "scope": "ds", "label": "Duales Studium Bachelor A",
          "path": "data/pages/a/study_model/ds/default.html"}]}))
-    from pipeline.page_selection import seed, set_switch
-    seed("a", [{"layer": "study_model", "scope": "fs"}, {"layer": "study_model", "scope": "ds"},
-               {"layer": "variant", "scope": "fs/x"}], tmp_path)
-    set_switch("a", "variant", "fs/x", False, "", tmp_path, tmp_path / "data" / "decisions")
+    # page switches were removed with the scope reduction (2026-12-02)
     return tmp_path
 
 
@@ -51,9 +48,6 @@ def test_rows_cover_every_page_in_the_tree_with_result(root):
     assert rows["study_model:fs"]["action"].endswith("· 3 rounds")
 
 
-def test_plant_removed_page_is_not_shown_as_released(root):
-    """PLANT: a released page the user removed still read 'Released'."""
-    assert {r["key"]: r for r in agent_rows("a", root)}["variant:fs/x"]["result"] == "Removed by you"
 
 
 def test_plant_unbuilt_page_is_not_shown_as_released(root):
@@ -82,12 +76,6 @@ def test_plant_why_without_rounds_is_not_run():
     assert why_line({}).startswith("not run")
 
 
-def test_run_line_counts_rounds_and_window(root):
-    from datetime import datetime
-    hm = lambda s: datetime.fromisoformat(s).astimezone().strftime("%H:%M")  # local, like the rest
-    line = run_line(agent_rows("a", root))
-    assert f"{hm('2026-12-02T16:56:00+00:00')}–{hm('2026-12-02T17:17:00+00:00')}" in line and "3 pages" in line and "6 writer/reviser rounds" in line
-    assert "1 released" in line and "1 held back" in line and "1 removed by you" in line
 
 
 def test_run_line_with_nothing_built():

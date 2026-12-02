@@ -83,11 +83,10 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
               ) -> list[dict]:
     """[{key, label, page_type, scope, switch, path, built, status, score, reason, before}].
     Order, paths, status and score from the Page builder's tree.json when it exists; else
-    computed from the tree (requests_for/output_dir). 'built' always checks the file itself."""
-    from pipeline.build.request import output_dir, requests_for
-    from pipeline.page_selection import SWITCHABLE, load, state
+    computed from the page registry (one overview per programme since the scope reduction of
+    2026-12-02). 'built' always checks the file itself."""
+    from pipeline import registry
     root = Path(root)
-    sel = load(slug, root)
     layers = [x for x in layers if isinstance(x, dict) and isinstance(x.get("layer"), str)
               and isinstance(x.get("scope", ""), str)] if isinstance(layers, list) else None
     tree = _tree_rows(slug, root)
@@ -100,9 +99,10 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
         rows = [(x["page_type"], x["scope"], x["_path"], x) for x in tree]
     else:
         rows = []
-        for req in requests_for(slug, layers, page_types):
-            rows.append((req.get("page_type"), str(req.get("scope") or "").strip("/"),
-                         output_dir(req, root) / "default.html", {}))
+        for e in registry.pages(slug, root=root) or [{"page_type": "overview", "scope": "",
+                                                      "id": f"{slug}__overview"}]:
+            rows.append((e["page_type"], e["scope"],
+                         root / "data" / "pages" / slug / "default.html", {"request_id": e["id"]}))
     out = []
     for ptype, scope, path, idx in rows:
         built = bool(path) and path.is_file()
@@ -115,7 +115,7 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
         out.append({"key": f"{ptype}:{scope}", "label": label, "page_type": ptype,
                     "request_id": idx.get("request_id") if isinstance(idx.get("request_id"), str)
                     else None,
-                    "switch": state(sel, ptype, scope) if ptype in SWITCHABLE else None,
+                    "switch": None,
                     "scope": scope, "path": path, "built": built,
                     "status": (idx.get("status") if isinstance(idx.get("status"), str) else None)
                     or rep.get("status") or dec.get("status"),

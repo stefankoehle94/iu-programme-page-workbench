@@ -2,6 +2,7 @@
 
 > **For Claude Code.** This file is the brief for building the project. Read all of it before writing code. Build in the phases in §10, one phase per session, and stop at each "Done when" so the human can review.
 > **Update:** read [`docs/HANDOVER_UPDATE_01.md`](docs/HANDOVER_UPDATE_01.md) (with `docs/journey_v2.png`) too. It extends this file and **wins where they conflict**; its steps start only after Phase 5.
+> **Scope reduced 2026-12-02: overview page only.** One overview (Übersicht) page per programme, made only by a pipeline run. Study-model/variant pages, SEA pages, personalisation variants, tracking, simulated visitors and A/B tests (§6, §6.1, Phases 6–8) are out of scope for now; tag `before-reset-2026-12-02` has the removed code and data.
 > **Owner:** Stefan Köhle (product owner, not an engineer). Explain decisions in plain words, keep the code simple, and prefer boring tech.
 
 ---

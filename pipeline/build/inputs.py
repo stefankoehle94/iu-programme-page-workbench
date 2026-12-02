@@ -234,32 +234,3 @@ def _names(text: str, phrases) -> bool:
     import re
     return any(re.search(rf"(?<![\wäöüß]){re.escape(p.lower())}(?![\wäöüß])", text.lower())
                for p in phrases if p)
-
-
-def layer_keyword_skips(keyword_map: dict | None, build_cfg: dict) -> list[dict]:
-    """Keywords that can't count on this page (real tree run 2026-12-02): their target section
-    isn't in this page type's blueprint, or (layer page) they name another study model. The
-    overview has every section and no model, so nothing is skipped there."""
-    keys = {s["key"] for s in build_cfg.get("sections") or []}
-    model = (build_cfg.get("page_meta") or {}).get("model")
-    names = _study_model_names() if model else {}
-    own = names.get(model, [model] if model else [])
-    other = [p for m, ps in names.items() if m != model for p in ps]
-    out = []
-    for e in (keyword_map or {}).get("keywords") or []:
-        kw = (e.get("keyword") or "").strip()
-        if not kw:
-            continue
-        target, sec = e.get("target"), e.get("section")
-        if target not in HEAD_ONLY and sec != "head":
-            need = "faq" if target == "faq" else (sec or ("next_step" if target == "cta"
-                                                          else target))
-            if need and need not in keys and (target in ("faq", "cta", "section", "heading")
-                                              or target in keys or need == target):
-                out.append({"keyword": kw, "target": target, "section": sec,
-                            "reason": "section not on this page type"})
-                continue
-        if model and _names(kw, other) and not _names(kw, own):
-            out.append({"keyword": kw, "target": target, "section": sec,
-                        "reason": "names another study model"})
-    return out

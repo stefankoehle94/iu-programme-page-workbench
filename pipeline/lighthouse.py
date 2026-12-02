@@ -1,12 +1,11 @@
 """Lighthouse on every built page, locally (user request 2026-12-02). Config: config/lighthouse.yaml.
 
-The local server serves each page exactly as built at /audit/<slug>/<rel>/ (no banner, no
-tracker, no noindex), Lighthouse (pinned in package.json, run with Playwright's Chromium)
-checks it for mobile and desktop, and the result goes next to the page as lighthouse.json.
-Today's iu.de pages ("Before") are audited the same way from their saved snapshots, with
-scripts removed, at /audit-snapshot/<source id>/ → data/baseline/lighthouse/<source id>.json.
+A local server serves each overview page exactly as built at /audit/<slug>/, Lighthouse
+(pinned in package.json, run with Playwright's Chromium) checks it for mobile and desktop, and
+the result goes next to the page as lighthouse.json. The iu.de "Before" comparison was removed
+with the scope reduction (2026-12-02).
 
-    python -m pipeline.lighthouse [--programme <slug>] [--before]
+    python -m pipeline.lighthouse [--programme <slug>]
 """
 from __future__ import annotations
 
@@ -181,40 +180,6 @@ def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
     return out
 
 
-def audit_snapshots(root: Path, cfg: dict, *, source_ids: list[str], base_url: str, run,
-                    chrome: str | None, now, deadline: float | None = None) -> list[dict]:
-    """The "Before": today's iu.de pages from their saved snapshots, scripts removed."""
-    out = []
-    for sid in source_ids:
-        url = f"{base_url}/audit-snapshot/{sid}/"
-        doc = {"source_id": sid, "audited_at": _ts(now),
-               "label": cfg.get("before_label", "snapshot, scripts removed"),
-               "measurement": cfg.get("measurement", {}),
-               "results": {ff: _safe_audit(url, ff, cfg, chrome, run, deadline)
-                           for ff in cfg["form_factors"]}}
-        try:
-            _write(Path(root) / cfg["baseline_dir"] / f"{sid}.json", doc)
-        except OSError as e:
-            doc["write_error"] = str(e)
-        out.append(doc)
-    return out
-
-
-def hub_and_model_sources(root: Path, slug: str | None = None) -> list[str]:
-    """Saved iu.de programme pages (hub and study model) to compare against."""
-    out = []
-    for meta in sorted((Path(root) / "data" / "sources").glob("*/meta.json")):
-        try:
-            m = json.loads(meta.read_text("utf-8"))
-        except (OSError, ValueError):
-            continue
-        if m.get("programme") and m.get("role") in ("hub", "model") \
-                and (slug is None or m["programme"] == slug) \
-                and (meta.parent / "snapshot.html").is_file():
-            out.append(meta.parent.name)
-    return out
-
-
 # ---------- real runs ----------
 
 def subprocess_run(args: list[str], timeout: int, chrome: str | None) -> tuple[int, str]:
@@ -237,13 +202,46 @@ def subprocess_run(args: list[str], timeout: int, chrome: str | None) -> tuple[i
     return proc.returncode, out
 
 
+SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
 class _LocalServer:
-    """The project's own server on a free local port, for the duration of a run."""
+    """A local server for one Lighthouse run: GET /audit/<slug>/ returns
+    data/pages/<slug>/default.html exactly as built. Nothing else is served (and an empty /favicon.ico). Bound to
+    127.0.0.1 on a free port; standard library only (the old test server was removed with
+    the scope reduction, 2026-12-02)."""
 
     def __init__(self, root: Path):
-        from pipeline.serve.server import make_server
-        from pipeline.tracking.events import load_tracking_config
-        self.server = make_server(load_tracking_config(), root=Path(root), port=0)
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        pages = Path(root) / "data" / "pages"
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):      # no client address in any log
+                pass
+
+            def do_GET(self):
+                path = self.path.split("?", 1)[0].split("#", 1)[0]
+                if path == "/favicon.ico":   # no icon locally; no 404 in every audit
+                    self.send_response(204)
+                    self.end_headers()
+                    return
+                parts = path.split("/")
+                body = None
+                if len(parts) == 4 and parts[1] == "audit" and parts[3] == "" \
+                        and SLUG.match(parts[2]):
+                    f = pages / parts[2] / "default.html"
+                    body = f.read_bytes() if f.is_file() else None
+                self.send_response(200 if body is not None else 404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body or b"")))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body or b"")
+
+        class Server(ThreadingHTTPServer):
+            daemon_threads = True
+
+        self.server = Server(("127.0.0.1", 0), Handler)
 
     def __enter__(self) -> str:
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -268,8 +266,6 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--programme", help="only this programme slug")
-    ap.add_argument("--before", action="store_true",
-                    help="also audit today's iu.de pages (saved snapshots, scripts removed)")
     a = ap.parse_args(argv)
     cfg = load_lighthouse_config()
     if not LIGHTHOUSE_BIN.exists():
@@ -285,9 +281,6 @@ def main(argv=None) -> int:
     with _LocalServer(ROOT) as base:
         docs = audit_pages(ROOT, cfg, pages=pages, base_url=base, run=subprocess_run,
                            chrome=chrome, now=now, deadline=deadline)
-        before = audit_snapshots(ROOT, cfg, source_ids=hub_and_model_sources(ROOT, a.programme),
-                                 base_url=base, run=subprocess_run, chrome=chrome,
-                                 now=now, deadline=deadline) if a.before else []
     from pipeline.checks.text import status
     broken = 0
     for d in docs:
@@ -295,10 +288,6 @@ def main(argv=None) -> int:
         broken += status(res) == "not_run" or "write_error" in d
         label = f"{d['page']['slug']}/{d['page']['rel']}".rstrip("/")
         print(f"{res.status:8} {label}: " + (res.issues[0] if res.issues else "all thresholds met"))
-    for d in before:
-        s = {ff: (r.get("scores") or {}) for ff, r in d["results"].items()}
-        print(f"before   {d['source_id']} ({d['label']}): {s}")
-        broken += any("error" in r for r in d["results"].values()) or "write_error" in d
     if broken:
         print(f"{broken} result(s) not usable (see 'not_run' / errors above)")
     return 1 if broken else 0

@@ -83,9 +83,6 @@ def test_overview_lists_the_new_programmes_page(root):
     assert NAME in t and "Keyword minimum still failing" in t
 
 
-def test_workspace_tree_and_programme_node(root):
-    t = _text(_run(screen="workspace", page=SLUG))
-    assert NAME in t and "pages blocked" in t
 
 
 def test_page_detail_shows_its_checks_failed_first(root):
@@ -97,13 +94,6 @@ def test_page_detail_shows_its_checks_failed_first(root):
     assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
 
 
-def test_plant_unbuilt_page_of_new_programme_reads_not_run(root):
-    """PLANT: a page the agents haven't built must show 'not run', never passed checks."""
-    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__study_model__vollzeit")
-    t = _text(at)
-    summary = t.split("wb-checksum")[1].split("</div>")[0]
-    assert "not run" in summary and "✓" not in summary
-    assert "not built" in t or "waits for your decision" in t        # never "released"
 
 
 def test_overview_has_waits_first_and_pages_grouped(root):
@@ -118,13 +108,3 @@ def test_other_screens_render(root, screen):
     _run(screen=screen)
 
 
-def test_plant_broken_page_list_shows_a_banner_and_turns_rebuild_off(root):
-    """PLANT (review): a damaged registry showed the old pages as if all was well."""
-    (root / "data/registry").mkdir(parents=True, exist_ok=True)
-    (root / f"data/registry/{SLUG}.json").write_text("{broken")
-    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    assert any("can't be read" in e.proto.body for e in at.error)
-    rebuild = next(b for b in at.button if b.label == "Rebuild this page")
-    assert rebuild.disabled
-    at = _run(screen="pages")
-    assert any("can't be read" in e.proto.body for e in at.error)

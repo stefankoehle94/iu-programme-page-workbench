@@ -46,28 +46,12 @@ def root(tmp_path):
     return tmp_path
 
 
-def test_lists_overview_then_tree_pages_with_readable_names(root):
-    pages = our_pages("x", root, LAYERS, SOURCES, PT)
-    assert [p["label"] for p in pages][:3] == ["Overview", "Duales Studium", "Duales myStudium"]
 
 
-def test_each_page_has_its_own_status_and_score(root):
-    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
-    assert pages[""]["status"] == "auto_released" and pages[""]["score"] == 87.9
-    assert pages["duales-studium"]["status"] == "exception" and pages["duales-studium"]["score"] == 70.0
 
 
-def test_plant_unbuilt_page_is_listed_as_not_built_never_hidden(root):
-    """PLANT: a tree page the run hasn't written yet must say so, not vanish."""
-    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
-    assert pages["duales-studium/dms"]["built"] is False
-    assert pages["fernstudium"]["built"] is False and pages["fernstudium"]["label"] == "Fernstudium"
 
 
-def test_pairs_with_the_iu_page_ignoring_the_trailing_slash(root):
-    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
-    assert pages[""]["before"] == "src_hub" and pages["duales-studium"]["before"] == "src_ds"
-    assert pages["fernstudium"]["before"] is None                      # no snapshot saved
 
 
 def test_no_layers_gives_the_overview_only(root):
@@ -131,11 +115,11 @@ def test_scripts_stay_stripped():
 ROOT = Path(__file__).parent.parent
 
 
-@pytest.mark.skipif(not list((ROOT / "data" / "pages").glob("*/default.html")),
-                    reason="no generated page yet")
 def test_our_generated_pages_need_no_script_for_their_accordions():
-    """Our pages: no scripts, nothing hidden, accordions are native <details>."""
-    for p in (ROOT / "data" / "pages").glob("**/default.html"):
+    """Our pages: no scripts, nothing hidden, accordions are native <details> (frozen copy)."""
+    pages = list((ROOT / "tests/fixtures/real/data/pages").glob("**/default.html"))
+    assert pages
+    for p in pages:
         soup = BeautifulSoup(p.read_text(encoding="utf-8"), "html.parser")
         assert not soup.find_all("script"), p
         assert not soup.find_all(attrs={"aria-expanded": True}), p
@@ -183,24 +167,7 @@ def test_odd_report_rounds_give_no_score(tmp_path, rounds):
     assert our_pages("x", tmp_path, None, SOURCES, PT)[0]["score"] is None
 
 
-# ---- page switches (pipeline/page_selection.py) ----
-
-def test_each_page_carries_its_switch_state(root):
-    from pipeline.page_selection import seed, set_switch
-    seed("x", LAYERS, root)
-    set_switch("x", "variant", "duales-studium/dms", False, "", root, root / "dec")
-    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
-    assert pages[""]["switch"] is None                               # overview: no switch
-    assert pages["duales-studium"]["switch"] == "on"
-    assert pages["duales-studium/dms"]["switch"] == "off"
-
-
-def test_plant_page_found_after_the_seed_shows_waits(root):
-    from pipeline.page_selection import seed
-    seed("x", LAYERS[:2], root)                                       # dms found later
-    pages = {p["scope"]: p for p in our_pages("x", root, LAYERS, SOURCES, PT)}
-    assert pages["duales-studium/dms"]["switch"] == "waits"
-
+# ---- status lines of switched pages (the switches themselves were removed 2026-12-02) ----
 
 @pytest.mark.parametrize("page,shown", [
     ({"built": False, "switch": "off"}, "Removed by you: not built"),

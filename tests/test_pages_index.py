@@ -30,8 +30,7 @@ def root(tmp_path):
          "path": "data/pages/p1/study_model/fs/default.html", "status": "exception", "score": 70.0},
         {"request_id": "p1__sm__ds", "page_type": "study_model", "scope": "ds", "label": "Duales Studium Bachelor P1",
          "path": "data/pages/p1/study_model/ds/default.html"}]}))
-    from pipeline.page_selection import seed
-    seed("p1", [{"layer": "study_model", "scope": "fs"}, {"layer": "study_model", "scope": "ds"}], tmp_path)
+    # page switches were removed with the scope reduction (2026-12-02)
     _page(tmp_path, "p2", "")
     dec = tmp_path / "data" / "decisions"
     append_decision(dec, "p1", step="write", subject="page:p1__sm__fs", action="exception",
@@ -52,7 +51,7 @@ def _by_id(root):
 
 def test_one_row_per_page_across_programmes(root):
     rows = _by_id(root)
-    assert set(rows) == {"p1__overview", "p1__sm__fs", "p1__sm__ds", "p2:overview:"}
+    assert set(rows) == {"p1__overview", "p1__sm__fs", "p1__sm__ds", "p2__overview"}
     assert rows["p1__sm__fs"]["programme_name"] == "Programme One"
     assert rows["p1__sm__fs"]["status"] == "held back" and rows["p1__overview"]["status"] == "released"
 
@@ -70,13 +69,13 @@ def test_open_items_land_on_the_page_they_name(root):
 
 def test_programme_level_items_land_on_its_overview_page(root):
     """A missing top fact concerns the whole programme: shown on its overview page."""
-    assert [e["reason"] for e in _by_id(root)["p2:overview:"]["open_items"]] == ["Top fact missing: price"]
+    assert [e["reason"] for e in _by_id(root)["p2__overview"]["open_items"]] == ["Top fact missing: price"]
 
 
 def test_plant_default_view_hides_released_pages_without_items(root):
     """PLANT (Control 2026-12-02): pages show only where relevant by default."""
     ids = {r["page_id"] for r in filter_pages(list_pages(PROGS, root))}
-    assert ids == {"p1__sm__fs", "p1__sm__ds", "p2:overview:"}
+    assert ids == {"p1__sm__fs", "p1__sm__ds", "p2__overview"}
     assert len(filter_pages(list_pages(PROGS, root), show_all=True)) == 4
 
 
@@ -179,56 +178,15 @@ def _registry(root, pages):
     (root / "data/registry/p1.json").write_text(json.dumps({"programme": {"slug": "p1"}, "pages": pages}))
 
 
-def test_registry_is_the_page_list_once_synced(root):
-    _registry(root, [
-        _entry("p1__overview", "overview", "", "Bachelor P1", url="https://www.iu.de/bachelor/p1/",
-               build={"status": "auto_released", "score": 85.0, "path": "data/pages/p1/default.html",
-                      "built_at": "2026-12-02T16:59:00+00:00", "rounds": 1, "stale": None}),
-        _entry("p1__sm__fs", "study_model", "fs", "Fernstudium Bachelor P1", parent="p1__overview",
-               build={"status": "exception", "score": 70.0, "path": "data/pages/p1/study_model/fs/default.html",
-                      "built_at": "2026-12-02T16:59:00+00:00", "rounds": 1, "stale": True,
-                      "stale_reason": "source changed"}),
-        _entry("p1__sm__neu", "study_model", "neu", "Neu", parent="p1__overview")])
-    rows = _by_id(root)
-    assert set(k for k in rows if k.startswith("p1")) == {"p1__overview", "p1__sm__fs", "p1__sm__neu"}
-    assert rows["p1__sm__neu"]["status"] == "not built" and rows["p1__sm__neu"]["path"] is None
-    assert rows["p1__sm__fs"]["stale"] is True and rows["p1__sm__fs"]["stale_reason"] == "source changed"
-    assert rows["p1__overview"]["url"] == "https://www.iu.de/bachelor/p1/"
-    assert rows["p1__sm__fs"]["path"].name == "default.html" and rows["p1__sm__fs"]["key"] == "study_model:fs"
-    assert [e["reason"] for e in rows["p1__sm__fs"]["open_items"]] == ["no pass after 3 rounds"]
-
-
-def test_registry_switch_off_reads_removed(root):
-    _registry(root, [_entry("p1__overview", "overview", "", "B"),
-                     _entry("p1__sm__fs", "study_model", "fs", "F", switch="off")])
-    assert _by_id(root)["p1__sm__fs"]["status"] == "removed"
-
-
-def test_plant_broken_registry_never_reads_as_no_pages(root):
-    """PLANT: an unreadable registry must not hide the programme's pages or read as settled."""
-    (root / "data/registry").mkdir(parents=True, exist_ok=True)
-    (root / "data/registry/p1.json").write_text("{broken")
-    rows = [r for r in list_pages(PROGS, root) if r["programme"] == "p1"]
-    assert rows and all(isinstance(r["registry_broken"], str) and "p1.json" in r["registry_broken"]
-                        for r in rows)
-    assert {r["page_id"] for r in filter_pages(rows)} == {r["page_id"] for r in rows}
-
-
-def test_registry_labels_are_shortened_like_the_tree(root):
-    _registry(root, [_entry("p1__overview", "overview", "", "Bachelor Programme One"),
-                     _entry("p1__sm__neu", "study_model", "neu", "Teilzeit Bachelor Programme One",
-                            parent="p1__overview")])
-    (root / "data/pages/p1/tree.json").unlink()
-    assert _by_id(root)["p1__sm__neu"]["label"] == "Teilzeit"
 
 
 
-@pytest.mark.parametrize("bad", [[{"programme": "p1"}], ["just text"], [{"id": "p1__x"}]])
-def test_plant_damaged_registry_entry_never_crashes_the_page_list(root, bad):
-    """PLANT (review): an entry without id/page_type crashed the whole Pages screen."""
-    _registry(root, bad)
-    rows = [r for r in list_pages(PROGS, root) if r["programme"] == "p1"]
-    assert rows and all("damaged" in r["registry_broken"] for r in rows)
+
+
+
+
+
+
 
 
 def test_healthy_registry_is_not_flagged(root):

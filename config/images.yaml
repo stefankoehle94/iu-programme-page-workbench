@@ -119,3 +119,6 @@ pool:
       alt_regex: '(?i)(fernstud|dual|mystudium|campus|präsenz|standort|studienort|hörsaal|online)'
       reason: "the picture implies a study model or a place that this programme may not have"
   min_topic_hits: 1          # a pooled picture needs at least this many topic words (alt, heading, source programme)
+
+# The banner that always comes with the IU logo on our pages (Stefan 2026-12-02).
+case_banner: "Fallstudie – nicht die offizielle IU-Seite"

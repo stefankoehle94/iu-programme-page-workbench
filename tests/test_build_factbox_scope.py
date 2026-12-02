@@ -17,9 +17,6 @@ def box(scope):
     return [e["value"] for e in fact_box(FACTS, cfg, {})]
 
 
-def test_variant_page_shows_its_own_price():
-    assert box("fernstudium/180-ects-de")[0] in ("399 €", "299 €")   # a variant-level value
-    assert box("fernstudium/180-ects-de") != ["359 €"]
 
 
 def test_overview_and_study_model_page_prefer_the_study_model_price_over_a_variant():

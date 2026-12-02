@@ -1,7 +1,17 @@
 """The one-line summary of `build` names the round that decided (Control 2026-12-02: the Soziale
 Arbeit rebuild printed round 3 "failed claims_cited" while round 1 was released)."""
 from pipeline.build import command
-from tests.test_build_request import EchoRunner, SLUG, root  # noqa: F401  (fixture)
+import pytest
+
+from tests.fixtures import demo_root as demo
+from tests.test_phase5_offline import EchoRunner
+
+SLUG = demo.SLUG
+
+
+@pytest.fixture
+def root(tmp_path):
+    return demo.build_demo_root(tmp_path / "root", build=False)
 
 
 def fake(passed_round=None, kept_round=None):

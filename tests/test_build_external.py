@@ -427,7 +427,7 @@ def test_family_prefix_trap(plant):
     assert ns["leaks"](sm(ns["fact_box"]())) == []
 
 
-REAL = ROOT / "data" / "facts" / "soziale-arbeit.json"
+REAL = ROOT / "tests/fixtures/real/data/facts/soziale-arbeit.json"   # frozen copy
 
 
 def real_box():

@@ -4,8 +4,8 @@ Lighthouse (Google's page checker) rates every built page for **performance, acc
 
 ## Run it
 - Once: `make setup` installs Lighthouse from `package.json` (pinned 13.6.0, `npm ci`, nothing global). It uses Playwright's Chromium (or `$CHROME_PATH`).
-- All pages plus today's iu.de pages: `make lighthouse`.
-- One programme: `python -m pipeline.lighthouse --programme <slug>` (add `--before` for its iu.de pages).
+- All built overview pages: `make lighthouse`.
+- One programme: `python -m pipeline.lighthouse --programme <slug>`.
 - About 20 seconds per page and form factor.
 
 ## What it checks
@@ -22,14 +22,13 @@ Lighthouse (Google's page checker) rates every built page for **performance, acc
 ## How to read the numbers: lab estimate, not real readings
 Everything here is measured **on this computer** ("lab estimate, local"). That is fine for some numbers and skewed for others:
 - **Fair to compare:** SEO, accessibility, best practices, **page weight** (`weight_kb`) and **number of requests** (`requests`). They depend only on the page itself, not on where it is served.
-- **Skewed:** the performance score, LCP and TBT. Our page is served locally with everything in one file; the iu.de copy has its scripts (tracking, chat, consent) removed. Both look faster than they would live. For mobile, Lighthouse simulates a slow 4G phone for both, which narrows the gap but does not remove it.
+- **Skewed:** the performance score, LCP and TBT. Our page is served locally with everything in one file, so it looks faster than it would live. For mobile, Lighthouse simulates a slow 4G phone, which narrows the gap but does not remove it.
 - **In a real setup** the page is hosted, and these become **actual readings**: Lighthouse on the live URL, plus field data from real visitors (Core Web Vitals, e.g. from the Chrome UX Report or the site's own real-user monitoring).
-Every result file carries this explanation under `measurement` (from `config/lighthouse.yaml`), so the Workbench and the compare table can show it next to the numbers.
+Every result file carries this explanation under `measurement` (from `config/lighthouse.yaml`), so the Workbench can show it next to the numbers.
 
 ## Before vs new
-Today's iu.de hub and study-model pages are checked the same way from their **saved snapshots, served locally with scripts removed** (the user's choice: no live iu.de audits). Results: `data/baseline/lighthouse/<source id>.json`, labelled **"snapshot, scripts removed"**. Without IU's scripts (tracking, chat, consent) the old page looks faster than it really is; every comparison must show that label.
+Removed with the scope reduction (2026-12-02): no iu.de comparison audits for now.
 
 ## Limits
-- Locally there is no favicon; the server answers `/favicon.ico` with an empty response so audits don't log an error a real host wouldn't have.
 - Performance numbers depend on how busy the computer is; scores move by a few points between runs. `make reproduce` therefore ignores the numbers in `lighthouse.json`.
 - Lighthouse simulates a mid-range phone on a slow network for "mobile"; desktop uses Lighthouse's desktop preset.

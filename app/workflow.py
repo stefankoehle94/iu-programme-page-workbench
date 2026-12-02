@@ -131,10 +131,8 @@ EXCEPTION_LANE = ("<b>Exceptions go to the user</b> · any step can stop here: a
 # What each loop step does once built (true of the code on main, 2026-12-02)
 LOOP_TEXT = {"variants": "variants per entry point",
              "interact": "personalisation for what the visitor tells us",
-             "tracking": "tracking and A/B tests on simulated visitors; a fixed statistical rule "
-                         "picks the winner (or keeps the current page) and proposes the next "
-                         "page flow, re-checked by the gates; the winner is to promote itself "
-                         "to live (decided, not built yet)"}
+             "tracking": "tracking of real visitors (removed with the scope reduction, "
+                         "2026-12-02)"}
 HAND_SAVED = "Some official pages must be saved by hand first. "
 
 

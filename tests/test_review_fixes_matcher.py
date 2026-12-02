@@ -33,32 +33,10 @@ def test_word_ratio_keeps_unrelated_text_far_apart():
     assert sim < 0.3
 
 
-def test_check_distinct_uses_the_word_ratio():
-    import inspect
-    from pipeline.build import command
-    src = inspect.getsource(command.check_distinct)
-    assert ".ratio()" in src and "quick_ratio()" not in src.replace("quick_ratio only", "")
 
 
-def test_variant_short_name_h1_templates_name_the_label():
-    v = R.load_page_types()["page_types"]["variant"]
-    for key in ("h1_short", "h1_short_no_degree"):
-        assert "{label}" in v[key] and "{short}" in v[key], key
 
 
-def test_two_variants_with_short_name_get_different_h1s():
-    from pipeline.build.loop import assemble
-    pt = R.load_page_types()
-    h1 = []
-    for label in ("Vollzeit (180 ECTS)", "Teilzeit (120 ECTS)"):
-        req = R.make_request("x", "variant", scope="fernstudium/a", page_types=pt,
-                             model="Fernstudium", label=label)
-        cfg, _, meta = R.adapt(req, fx.real_build_cfg(), {"programme": "x", "facts": []}, pt)
-        cfg["page_meta"] = meta
-        prog = {**fx.PROGRAMME, "short_name": "TP"}
-        page = assemble(fx.good_writer_output(), prog, list(fx.facts_by_id().values()), cfg)
-        h1.append(page["h1"])
-    assert h1[0] != h1[1] and "Vollzeit (180 ECTS)" in h1[0], h1
 
 
 def test_plant_claim_keyword_in_the_title_stays_a_claim(tmp_path, monkeypatch):

@@ -20,8 +20,9 @@ from pipeline.build.command import build
 
 ROOT = Path(__file__).resolve().parent.parent
 FAKE = {"writer": "fake-writer", "judge": "fake-judge", "reviser": "fake-reviser"}
-REAL_SLUGS = [p["slug"] for p in yaml.safe_load(
-    (ROOT / "config/programmes.yaml").read_text(encoding="utf-8"))["programmes"]]
+# real programmes with a frozen fact file (tests/fixtures/real; data/ was wiped on 2026-12-02)
+FIX = ROOT / "tests/fixtures/real"
+REAL_SLUGS = sorted(p.stem for p in (FIX / "data/facts").glob("*.json"))
 
 
 class EchoRunner:
@@ -74,11 +75,11 @@ def make_root(tmp_path: Path, slugs, extra_programme=None) -> Path:
     for sub in ("facts", "keywords", "decisions"):
         (root / "data" / sub).mkdir(parents=True)
     for slug in slugs:
-        for src, dst in ((f"data/facts/{slug}.json", None), (f"data/keywords/{slug}.json", None),
-                         (f"data/decisions/{slug}.jsonl", None)):
-            if (ROOT / src).exists():
-                shutil.copy(ROOT / src, root / src)
-    for meta in (ROOT / "data/sources").glob("*/meta.json"):
+        for src in (f"data/facts/{slug}.json", f"data/keywords/{slug}.json",
+                    f"data/decisions/{slug}.jsonl"):
+            if (FIX / src).exists():
+                shutil.copy(FIX / src, root / src)
+    for meta in (FIX / "data/sources").glob("*/meta.json"):
         (root / "data/sources" / meta.parent.name).mkdir(parents=True, exist_ok=True)
         shutil.copy(meta, root / "data/sources" / meta.parent.name / "meta.json")
     if extra_programme:
@@ -101,10 +102,6 @@ def all_built(tmp_path_factory):
 def test_every_programme_builds_offline_without_a_crash(all_built, slug):
     root, results = all_built
     code, summary = results[slug]
-    if not (ROOT / f"data/facts/{slug}.json").exists():
-        # A missing fact file is bad input (exit 2) and is reported, never built around.
-        assert code == 2 and "No fact file" in summary
-        pytest.skip(f"{slug}: no data/facts/{slug}.json on main yet (reported to Control)")
     assert code in (0, 1), summary                   # released or exception, never a crash
     out = root / "data/pages" / slug
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
@@ -119,11 +116,9 @@ def test_every_offline_page_keeps_the_principles(all_built, slug):
     """One primary CTA, Du, every claim with facts, no invented number (principles 1–3)."""
     root, results = all_built
     report_path = root / "data/pages" / slug / "report.json"
-    if not report_path.exists():
-        pytest.skip(f"{slug}: not built (see the crash test)")
+    assert report_path.exists(), f"{slug}: not built (see the crash test)"
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    if not report.get("rounds"):
-        pytest.skip(f"{slug}: no round ran ({report.get('reason')})")
+    assert report.get("rounds"), f"{slug}: no round ran ({report.get('reason')})"
     n = report.get("passed_round") or report.get("kept_round") or len(report["rounds"])
     gates = {g["name"]: g["status"] for g in report["rounds"][n - 1]["gates"]}
     for name in ("one_primary_cta", "claims_cited", "facts_allowed", "numbers_in_facts",
