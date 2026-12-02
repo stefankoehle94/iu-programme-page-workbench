@@ -164,7 +164,7 @@ The pipeline decides on its own (the user, 2026-12-02; this replaces the earlier
 5. **Every approved change gets a test:** the real sentence becomes a planted error or a known-good case, so a fixed mistake cannot return unnoticed.
 
 ### 3.6 New programme with no public source
-Core facts about IU's own offer (price, duration, modules, admission, start dates, exams) are **decisions IU makes**; no AI can find them. Input is a **programme brief** (`briefs/<slug>.yaml`, ~10 fields) treated as a tier-1 internal source, **for IU's own offer only** (the user's fact rule, 2026-12-02). Claims about the outside world (state recognition, accreditation, career fields, BAföG) can't come from a brief or from IU's pages. They need an independent official source (e.g. ZFU, Akkreditierungsrat, BERUFENET, BAföG.de); with none, they stay a gap and don't appear on the page. The system reuses IU-wide facts about the offer (trial month, exam format), adds tier-2 context (job market) from independent sources, and outputs a **gap list** for missing facts instead of inventing them.
+Core facts about IU's own offer (price, duration, modules, admission, start dates, exams) are **decisions IU makes**; no AI can find them. Input is a **programme brief** (`briefs/<slug>.yaml`, ~10 fields) treated as a tier-1 internal source, **for IU's own offer only** (the user's fact rule, 2026-12-02). Claims about the outside world (state recognition, accreditation, career fields, BAföG) can't come from a brief or from IU's pages. They need an independent official source (e.g. ZFU, Akkreditierungsrat, BERUFENET, BAföG.de); with none, they stay a gap and don't appear on the page. The system reuses IU-wide facts about the offer (trial month, exam format), adds tier-2 context (job market) from independent sources, and outputs a **gap list** for missing facts instead of inventing them. The facts count as complete when every field in `config/fact_fields.yaml` that applies to the programme's degree (field `degrees`; unknown degree = all fields) is a fact or a listed gap.
 
 ---
 
@@ -364,7 +364,7 @@ Defaults (Stefan, "build it"): one page per programme; keywords = keyword brief 
 
 **Phase 2: Facts**
 Extractor agent → `data/facts/*.json`. Gates: quote-in-source, schema, allowlist. Conflict detection. Automatic decisions with logged reasons, exceptions to the user, per §3.5.
-*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed. "Complete" (confirmed by the user 2026-12-02) = every field in `config/fact_fields.yaml` is either a fact or a listed gap, and all fact exceptions are resolved by the user or accepted as gaps.
+*Done when:* one programme's facts are complete, every fact's quote is found verbatim, and conflicts are listed. "Complete" (confirmed by the user 2026-12-02) = every field in `config/fact_fields.yaml` that applies to the programme's degree (field `degrees`; unknown degree = all fields) is a fact or a listed gap (the user, "fields per degree", 2026-12-02), and all fact exceptions are resolved by the user or accepted as gaps.
 
 **Phase 3: Checks first** (before writing)
 Implement all gates and scores. Build the **planted-errors suite** (invented price, quote not in source, "Sie", second CTA, blocked source, urgency phrase, variant with a different fact, unsupported claim). Run **Review** mode on the current iu.de pages → `data/baseline/`.
