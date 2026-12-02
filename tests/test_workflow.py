@@ -253,3 +253,18 @@ def test_seo_step_done_when_keyword_research_wrote_its_file(tmp_path):
     (kw / "x.json").write_text(json.dumps({"keywords": [{"keyword": "x studieren"}]}))
     after = page_progress(prog, steps, tmp_path, tmp_path, tmp_path, keywords_dir=kw)
     assert before["steps"]["seo"] == "todo" and after["steps"]["seo"] == "done"
+
+
+def test_track_line_counts_simulated_ab_tests(tmp_path):
+    """Step 8 is built (Phase 7+8): its chip says how many A/B tests ran, and that they are
+    simulated, never a blank line."""
+    import json
+    from app.workflow import track_line
+    cfg = {"experiments": [{"id": "t1", "slug": "x"}, {"id": "t2", "slug": "x"},
+                           {"id": "t9", "slug": "other"}]}
+    assert track_line("x", cfg, tmp_path) == "No A/B test run yet"
+    (tmp_path / "t1").mkdir()
+    (tmp_path / "t1" / "result.json").write_text(json.dumps(
+        {"simulated": True, "decision": {"winner": "control"}}), encoding="utf-8")
+    assert track_line("x", cfg, tmp_path) == "1 of 2 A/B tests run (simulated)"
+    assert track_line("none", cfg, tmp_path) == "No A/B test planned"

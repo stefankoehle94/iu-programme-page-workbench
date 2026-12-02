@@ -288,6 +288,8 @@ def step_lines(prog: dict, open_exc: list[dict]) -> dict:
             f" · {n_exc} exception(s)" if n_exc else "")
     kws = kwdb.page_keywords(slug)          # keyword research's picks minus user drops
     out["seo"] = f"{len(kws)} keywords" if kws else "No keyword research yet"
+    out["tracking"] = workflow.track_line(slug, load_yaml("config/experiments.yaml"),
+                                          ROOT / "data" / "experiments")
     out["write"] = "Page built" if (PAGES / slug / "default.html").exists() else "Not built yet"
     return out
 
@@ -393,7 +395,8 @@ def decision_log_panel(prog: dict) -> None:
 
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
-    st.title("One click makes a page. The user only answers exceptions and publishes.")
+    st.title("The user defines the page and publishes it. Agents do the rest, log why, "
+             "and stop only for exceptions.")
     st.html(workflow.how_it_works_html(load_yaml("config/models.yaml")["agents"]))
 
 
