@@ -125,9 +125,10 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
     existing = load_decisions(decisions_dir, slug)
     now_latest = latest([d for d in existing if d["step"] == "seo"])
     for subject, d in now_latest.items():
-        if d["action"] == "pick" and subject not in current and subject != "search_volume":
+        if (d["action"] in ("pick", "gap", "skip") and subject not in current
+                and subject != "search_volume"):
             plan.append({"subject": subject, "action": "drop",
-                         "reason": "No longer picked: it is not a candidate any more.",
+                         "reason": "Not a candidate any more (template or source changed).",
                          "evidence": {"previous_decision": d["id"]}})
     no_volume = sum(1 for p in picked if p["volume"] is None)
     if no_volume:

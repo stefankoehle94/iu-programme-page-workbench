@@ -13,7 +13,8 @@ def _meets(need: dict, fact: dict) -> bool:
     if fact.get("field") != need["field"]:
         return False
     want = need.get("value_contains")
-    return not want or want.lower() in str(fact.get("value", "")).lower()
+    said = f"{fact.get('value', '')} {fact.get('model') or ''}".lower()   # value or its study model
+    return not want or want.lower() in said
 
 
 def backing(candidate: dict, facts: list[dict], allowed_statuses) -> list[str]:
