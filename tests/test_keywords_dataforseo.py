@@ -639,3 +639,15 @@ def test_planted_broken_cache_file_is_a_miss_not_a_crash(tmp_path):
     c.put("a", 1, [], "2026-12-01")
     next((tmp_path / "c").glob("*.json")).write_text("{half", encoding="utf-8")
     assert c.get("a", TODAY) is None
+
+
+def test_planted_missing_facts_file_is_a_clear_error(tmp_path):
+    # PLANTED: a programme without a facts file must fail with a plain message, not a traceback.
+    import shutil
+    from pipeline.keywords.candidates import ROOT
+    root = tmp_path / "repo"
+    (root / "config").mkdir(parents=True)
+    for f in ("programmes.yaml", "build.yaml", "keyword_templates.yaml", "keyword_volume.yaml"):
+        shutil.copy(ROOT / "config" / f, root / "config" / f)
+    with pytest.raises(ValueError, match="facts"):
+        run_for_programme("psychologie", root=root)

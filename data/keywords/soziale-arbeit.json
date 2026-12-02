@@ -1,6 +1,6 @@
 {
   "programme": "soziale-arbeit",
-  "decided_at": "2026-12-02T01:48:00Z",
+  "decided_at": "2026-12-02T11:45:29Z",
   "keywords": [
     {
       "keyword": "soziale arbeit studieren",
@@ -13,7 +13,10 @@
       "priority": "primary",
       "source": "template:{name} studieren",
       "must_appear": true,
-      "decision_id": "d_0f089d294d5c"
+      "decision_id": "d_cf199688b0b9",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9"
+      ]
     },
     {
       "keyword": "soziale arbeit studium",
@@ -26,7 +29,10 @@
       "priority": "primary_variant",
       "source": "template:{name} studium",
       "must_appear": true,
-      "decision_id": "d_8ecca575439d"
+      "decision_id": "d_8b28e5e3824b",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9"
+      ]
     },
     {
       "keyword": "soziale arbeit studieren ohne abitur",
@@ -39,7 +45,17 @@
       "priority": "secondary",
       "source": "template:{name} studieren ohne abitur",
       "must_appear": true,
-      "decision_id": "d_37f438d49482"
+      "decision_id": "d_f0321ebd255e",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_1d9c68",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
     },
     {
       "keyword": "soziale arbeit studium start",
@@ -52,7 +68,11 @@
       "priority": "secondary",
       "source": "template:{name} studium start",
       "must_appear": true,
-      "decision_id": "d_49e61c03c23c"
+      "decision_id": "d_393538c28d5c",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_28fbd5",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_cd3e4c"
+      ]
     },
     {
       "keyword": "soziale arbeit studium kosten",
@@ -65,7 +85,12 @@
       "priority": "secondary",
       "source": "template:{name} studium kosten",
       "must_appear": true,
-      "decision_id": "d_6a1afcfaa6ef"
+      "decision_id": "d_7600e32f4410",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
     },
     {
       "keyword": "soziale arbeit duales studium",
@@ -73,25 +98,33 @@
       "search_intent": "commercial",
       "volume": 8100,
       "volume_source": "dataforseo",
-      "target": "heading",
+      "target": "section",
       "section": "hero",
       "priority": "secondary",
       "source": "template:{name} duales studium",
       "must_appear": true,
-      "decision_id": "d_702b3353fe76"
+      "decision_id": "d_68eb6d9b97cb",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9"
+      ]
     },
     {
-      "keyword": "soziale arbeit staatlich anerkannt",
-      "topic": "recognition",
-      "search_intent": "commercial",
+      "keyword": "soziale arbeit berufsfelder",
+      "topic": "career",
+      "search_intent": "informational",
       "volume": null,
-      "volume_source": "dataforseo",
+      "volume_source": "none",
       "target": "heading",
-      "section": "recognition",
+      "section": "career",
       "priority": "secondary",
-      "source": "template:{name} staatlich anerkannt",
+      "source": "template:{name} berufsfelder",
       "must_appear": true,
-      "decision_id": "d_cc2c782d8b58"
+      "decision_id": "d_e7e279a6366f",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_b6790e",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_bce27c"
+      ]
     },
     {
       "keyword": "Kann ich Soziale Arbeit ohne Abitur studieren?",
@@ -104,7 +137,17 @@
       "priority": "long_tail",
       "source": "template:Kann ich {Name} ohne Abitur studieren?",
       "must_appear": true,
-      "decision_id": "d_89886aed530a"
+      "decision_id": "d_033bf257fdf2",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_1d9c68",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
     },
     {
       "keyword": "soziale arbeit studium ohne nc",
@@ -117,20 +160,10 @@
       "priority": "long_tail",
       "source": "template:{name} studium ohne nc",
       "must_appear": false,
-      "decision_id": "d_f13ad604357b"
-    },
-    {
-      "keyword": "soziale arbeit teilzeit studieren",
-      "topic": "time_model",
-      "search_intent": "transactional",
-      "volume": 70,
-      "volume_source": "dataforseo",
-      "target": "section",
-      "section": "time_model",
-      "priority": "long_tail",
-      "source": "template:{name} teilzeit studieren",
-      "must_appear": false,
-      "decision_id": "d_3aa4b5869527"
+      "decision_id": "d_f13ad604357b",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_nc_all_4fc3fd"
+      ]
     },
     {
       "keyword": "soziale arbeit fernstudium kostenlos testen",
@@ -143,33 +176,10 @@
       "priority": "long_tail",
       "source": "template:{name} fernstudium kostenlos testen",
       "must_appear": false,
-      "decision_id": "d_783d659364b6"
-    },
-    {
-      "keyword": "soziale arbeit fernstudium",
-      "topic": "basics",
-      "search_intent": "commercial",
-      "volume": 4400,
-      "volume_source": "dataforseo",
-      "target": "heading",
-      "section": "hero",
-      "priority": "long_tail",
-      "source": "template:{name} fernstudium",
-      "must_appear": false,
-      "decision_id": "d_e6e6bc58ece8"
-    },
-    {
-      "keyword": "soziale arbeit online studieren",
-      "topic": "basics",
-      "search_intent": "commercial",
-      "volume": 390,
-      "volume_source": "dataforseo",
-      "target": "section",
-      "section": "hero",
-      "priority": "long_tail",
-      "source": "template:{name} online studieren",
-      "must_appear": false,
-      "decision_id": "d_f12da4f94979"
+      "decision_id": "d_783d659364b6",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_1fa9de"
+      ]
     },
     {
       "keyword": "soziale arbeit bachelor",
@@ -182,7 +192,10 @@
       "priority": "long_tail",
       "source": "template:{name} bachelor",
       "must_appear": false,
-      "decision_id": "d_1e1c7b04f9e6"
+      "decision_id": "d_63ab5b6d6b8a",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050"
+      ]
     },
     {
       "keyword": "Was kostet das Studium Soziale Arbeit?",
@@ -195,7 +208,12 @@
       "priority": "long_tail",
       "source": "template:Was kostet das Studium {Name}?",
       "must_appear": true,
-      "decision_id": "d_db70fd65b2e6"
+      "decision_id": "d_53d10d5f6f6d",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
     },
     {
       "keyword": "soziale arbeit studium finanzieren",
@@ -208,7 +226,71 @@
       "priority": "long_tail",
       "source": "template:{name} studium finanzieren",
       "must_appear": false,
-      "decision_id": "d_2e08e3c0f989"
+      "decision_id": "d_7c3e4fa69a57",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_252d5e",
+        "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_9ccf48"
+      ]
+    },
+    {
+      "keyword": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "topic": "admission",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "faq",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "src_iu-de_bachelor_soziale-arbeit",
+      "must_appear": true,
+      "decision_id": "d_dfc826848a4c",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_62ec67",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_admission_ohne_abitur_all_1d9c68",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_aba984",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_all_de4f11",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_all_5a32b6",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_all_5c08af",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_b730b2",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
+    },
+    {
+      "keyword": "Was kann ich nach dem Studium Soziale Arbeit beruflich machen?",
+      "topic": "career",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "career",
+      "priority": "long_tail",
+      "source": "template:Was kann ich nach dem Studium {Name} beruflich machen?",
+      "must_appear": true,
+      "decision_id": "d_9ccdee373200",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_b6790e",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_bce27c"
+      ]
+    },
+    {
+      "keyword": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "topic": "career",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "none",
+      "target": "faq",
+      "section": "career",
+      "priority": "long_tail",
+      "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "must_appear": true,
+      "decision_id": "d_3b16421ee054",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_e4197c",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_b6790e",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_58775_career_fields_all_bce27c"
+      ]
     }
   ]
 }

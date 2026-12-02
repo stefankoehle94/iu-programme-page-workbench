@@ -15,7 +15,10 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     if a.volume == "live" and a.approve_usd is None:
         ap.error("--volume live needs --approve-usd <amount the user OK'd after the dry run>")
-    out = run_for_programme(a.slug, volume=a.volume, approve_usd=a.approve_usd)
+    try:
+        out = run_for_programme(a.slug, volume=a.volume, approve_usd=a.approve_usd)
+    except ValueError as e:          # plain message as the last line (the orchestrator shows it)
+        raise SystemExit(f"keywords failed: {e}")
     if "dry_run" in out:
         p = out["dry_run"]
         print(f"DRY RUN (no call made) · endpoint {p['endpoint']}")

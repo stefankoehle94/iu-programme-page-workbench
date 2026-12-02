@@ -5,7 +5,9 @@
 # {name} = programme name lowercased (search style), {Name} = as written (questions).
 # search_intent is a rule-based label per pattern; edit here if it is wrong.
 # needs_mode: all (default) = every need met; any = one is enough.
-# value_contains must name what the fact has to SAY (the promise), not just a related word.
+# value_contains / value_contains_any must name what the fact has to SAY (the promise), not just a
+# related word. E.g. "IU ist staatlich anerkannt" (the university) does not back a degree promise.
+# "Master" is left out on purpose: these are Bachelor pages.
 # Equal scores are broken alphabetically (primary: "{name} studieren" before "{name} studium").
 
 topics:   # topic -> page section (config/build.yaml key)
@@ -60,8 +62,8 @@ templates:
   - {pattern: "{name} prüfungen online",               topic: time_model, search_intent: informational, target: section, needs: [{field: exam_format}]}
   - {pattern: "Wie laufen die Prüfungen im Studium {Name} ab?", topic: time_model, search_intent: informational, target: faq, needs: [{field: exam_format}]}
   # recognition
-  - {pattern: "{name} staatlich anerkannt",            topic: recognition, search_intent: commercial, target: heading, needs: [{field: state_recognition}]}
-  - {pattern: "Ist der Abschluss in {Name} staatlich anerkannt?", topic: recognition, search_intent: commercial, target: faq, needs: [{field: state_recognition}]}
+  - {pattern: "{name} staatlich anerkannt",            topic: recognition, search_intent: commercial, target: heading, needs: [{field: state_recognition, value_contains_any: [Abschluss, Abschlüsse, Bachelor, Studiengang, Studiengänge, Studienprogramm]}]}
+  - {pattern: "Ist der Abschluss in {Name} staatlich anerkannt?", topic: recognition, search_intent: commercial, target: faq, needs: [{field: state_recognition, value_contains_any: [Abschluss, Abschlüsse, Bachelor, Studiengang, Studiengänge, Studienprogramm]}]}
   - {pattern: "{name} studium akkreditiert",           topic: recognition, search_intent: commercial, target: section, needs: [{field: accreditation}]}
   # career
   - {pattern: "{name} berufsfelder",                   topic: career, search_intent: informational, target: heading, needs: [{field: career_fields}]}
