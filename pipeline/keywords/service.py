@@ -19,7 +19,7 @@ from pipeline.keywords.dataforseo import norm
 from pipeline.keywords.volume import _valid_volume, apply_volumes
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
-          "navigational"}
+          "navigational", "study_model"}     # study_model: Control 2026-12-03 (keyword_templates.yaml)
 INTENTS = {"informational", "commercial", "transactional", "navigational"}
 TARGETS = {"title", "h1", "meta", "heading", "section", "faq", "cta"}
 PRIORITIES = ["primary", "primary_variant", "secondary", "long_tail"]

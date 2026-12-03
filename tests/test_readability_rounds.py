@@ -14,6 +14,17 @@ HARD = ("Die Studienorganisation ermöglicht eine individuelle Gestaltung Deiner
         "vereinbaren kannst.")
 
 
+# long sentences of short words: below target but reachable by splitting sentences
+LONG = "Du lernst " + " ".join(["Themen, Fragen, Methoden und Ideen"] * 16) + " in Ruhe."
+
+
+def long_output():
+    out = fx.good_writer_output()
+    s = next(s for sec in out["sections"] for s in sec["sentences"] if s["type"] == "framing")
+    s["text"] = LONG
+    return out
+
+
 def hard_output():
     out = fx.good_writer_output()
     s = next(s for sec in out["sections"] for s in sec["sentences"] if s["type"] == "framing")
@@ -52,10 +63,22 @@ def test_the_reviser_is_told_to_fix_readability(tmp_path):
 
 
 def test_rounds_continue_while_readability_improves_too_slowly(tmp_path):
-    """No early "no progress" stop while readability is below target: rounds run out first."""
-    runner = FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()])
+    """No early "no progress" stop while readability is below target and reachable: rounds
+    run out first."""
+    runner = FakeRunner(writer_outputs=[long_output()], reviser_outputs=[long_output()])
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
     assert len(result["report"]["rounds"]) == 3
+    assert "readability_out_of_reach" not in result["report"]
+
+
+def test_plant_out_of_reach_readability_stops_after_one_try_and_reports_numbers(tmp_path):
+    """Control 2026-12-03: long subject words that shorter sentences can't fix → one reviser
+    try, then the numbers are reported instead of looping."""
+    runner = FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()])
+    result = run(runner, tmp_path=tmp_path, max_rounds=3)
+    assert len(result["report"]["rounds"]) == 2
+    reach = result["report"]["readability_out_of_reach"]
+    assert reach["asl_needed"] < reach["min_asl"] and reach["asw"] > 2
 
 
 def test_when_rounds_run_out_the_report_says_what_was_tried(tmp_path):

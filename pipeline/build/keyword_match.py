@@ -10,6 +10,13 @@ matches(kw, text, max_gap)
                  tokens, any order. max_gap defaults to config/build.yaml keywords.max_gap.
 count(kw, text, max_gap)
                  non-overlapping matches (for the stuffing gate).
+Compounds (Control 2026-12-03): a text word that holds two or more keyword stems
+("Studienstart", "Teilzeitstudium", hyphenated compounds) counts for
+each of them, so natural German never loses a keyword. A wanted word itself stays whole.
+split_matches(kw, heading, body)
+                 a section keyword whose leading words its heading already holds ("Kann ich
+                 X studieren?") and whose remaining words sit in one window of the
+                 body ("Auch ohne Abitur …"): natural German, no repeated phrase.
 Used by the keyword gates in pipeline/build/gates.py; no programme names here.
 """
 from __future__ import annotations
@@ -60,10 +67,28 @@ def stems(text: str | None) -> list[str]:
     return [stem(t) for t in normalize(text)]
 
 
+def _split_compounds(toks: list[str], want: set[str]) -> list[str]:
+    """A token holding two or more wanted stems (each at least MIN_STEM long) stands for each
+    of them, in their order inside the word; any other token stays as it is."""
+    out = []
+    for tok in toks:
+        inside = sorted(((tok.find(w), w) for w in want
+                         if len(w) >= MIN_STEM and w in tok and w != tok), key=lambda x: x[0])
+        hits, end = [], -1
+        for pos, w in inside:               # non-overlapping, left to right
+            if pos >= end:
+                hits.append(w)
+                end = pos + len(w)
+        # a wanted word stays whole ("fachabitur" is not "abitur"); only an unwanted compound
+        # that holds two or more wanted stems is split
+        out += [tok] if tok in want or len(hits) < 2 else hits
+    return out
+
+
 def _spans(keyword: str, text: str, max_gap: int | None):
     """Yield (start, end) of non-overlapping windows that hold every keyword stem."""
     want = set(stems(keyword))
-    toks = stems(text)
+    toks = _split_compounds(stems(text), want)
     if not want or not toks:
         return
     size = len(normalize(keyword)) + (default_max_gap() if max_gap is None else max_gap)
@@ -90,3 +115,16 @@ def matches(keyword: str, text: str, max_gap: int | None = None) -> bool:
 
 def count(keyword: str, text: str, max_gap: int | None = None) -> int:
     return sum(1 for _ in _spans(keyword, text, max_gap))
+
+
+def split_matches(keyword: str, heading: str, body: str, max_gap: int | None = None) -> bool:
+    """True when the keyword's leading words (at least two) are all in the heading and its
+    remaining words match one window of the body. The heading is what the reader and search
+    engines read first; repeating it in the text is the stiff phrasing the tone judge rejects."""
+    words = normalize(keyword)
+    head = set(_split_compounds(stems(heading), set(stems(keyword))))
+    for cut in range(len(words) - 1, 1, -1):
+        lead, rest = words[:cut], words[cut:]
+        if {stem(w) for w in lead} <= head and matches(" ".join(rest), body, max_gap):
+            return True
+    return False

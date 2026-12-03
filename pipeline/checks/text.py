@@ -254,6 +254,27 @@ def check_readability(html: str, rules: dict) -> CheckResult:
                        checked=f"{len(words)} words in {len(sentences)} sentences")
 
 
+def readability_reach(html: str, rules: dict) -> dict:
+    """Can this text reach the Flesch-Amstad target by shorter sentences alone? At its own
+    syllables per word (ASW, set by the subject's vocabulary: "Studiengebühren",
+    "Lehrveranstaltungen") the target needs ASL = 180 − target − 58.5 × ASW words per sentence.
+    Below readability.min_reachable_asl that is not a natural German sentence: out of reach,
+    so the loop reports the numbers instead of spending rounds (Control 2026-12-03)."""
+    cfg = rules.get("readability") or {}
+    target, min_asl = cfg.get("target_min"), cfg.get("min_reachable_asl", 7)
+    sentences = [s for line in _body_lines(html)
+                 for s in re.split(r"[.!?]+", _protect_abbreviations(line, rules))]
+    sentences = [s for s in (re.findall(r"[A-Za-zÄÖÜäöüß]+", x) for x in sentences) if s]
+    words = [w for s in sentences for w in s]
+    if target is None or not words:
+        return {"reachable": True, "reason": "not measured"}
+    asl = len(words) / len(sentences)
+    asw = sum(count_syllables(w) for w in words) / len(words)
+    needed = round(180 - target - 58.5 * asw, 1)
+    return {"reachable": needed >= min_asl, "target": target, "asl": round(asl, 1),
+            "asw": round(asw, 2), "asl_needed": needed, "min_asl": min_asl}
+
+
 def check_seo(html: str, rules: dict) -> CheckResult:
     """Five items × 20 points; see docs/seo_rules.md for sources."""
     soup, seo = _soup(html), rules.get("seo") or {}

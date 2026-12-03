@@ -61,6 +61,11 @@ cta:
 readability:        # DRAFT thresholds
   formula: flesch_amstad
   target_min: 60    # roughly "mittelschwer"; Stefan to confirm
+  # Out of reach (Control 2026-12-03): when the subject's words are so long that the target
+  # needs sentences shorter than this many words on average, the loop stops revising for
+  # readability and reports the numbers (pipeline/checks/text.readability_reach). Our call:
+  # 7 words is about the shortest German sentence that still carries one fact.
+  min_reachable_asl: 7
 
 # SEO basics (score, not a gate). Language check for the meta description:
 # German if German signals (stopwords + words with ä/ö/ü/ß) >= English stopwords
