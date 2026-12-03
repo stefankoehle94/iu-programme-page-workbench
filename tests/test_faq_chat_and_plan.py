@@ -126,5 +126,4 @@ def test_plant_page_view_has_no_faq_section(root):  # noqa: F811
     (page / "report.json").write_text(json.dumps(rep))
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     assert "FAQ on this page" not in _text(at)
-    assert not [h for h in at.html if "wb-faq-plan" in h.proto.body or Q in h.proto.body]
-
+    assert not [h for h in at.html if "wb-faq-plan" in h.proto.body or "Not on the page" in h.proto.body]
