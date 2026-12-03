@@ -6,7 +6,8 @@ Scope: a NEW programme (its overview page) or IMPROVE an existing programme's ov
   new     = name + degree + the iu.de page if one exists; without one, a short brief the agent
             asks for in the chat, only the top facts that are still missing (the user
             2026-12-03: "I don't have the time to fill everything out")
-  improve = programme + what should change
+  improve = programme + what should change, and/or a question for its FAQ (the user's own
+            words; it goes into the questions file, the next Rebuild researches it)
 Goal, market and language are defaulted silently by the pipeline.
 
   Chat(progs, hosts, runner, model).say(text) -> the reply (model text; one plain line from code
@@ -43,7 +44,7 @@ SCHEMA = {"type": "object", "properties": {
         "kind": {"type": "string", "enum": ["new", "improve"]},
         "programme": {"type": "string"}, "name": {"type": "string"},
         "degree": {"type": "string"}, "source_url": {"type": "string"},
-        "change": {"type": "string"},
+        "change": {"type": "string"}, "question": {"type": "string"},
         "brief": {"type": "object", "additionalProperties": {"type": "string"}}}}},
     "required": ["reply", "language", "draft"]}
 
@@ -54,7 +55,9 @@ SYSTEM = (
     "of its page on www.iu.de, which becomes the source; (2) IMPROVE the overview page of an "
     "existing programme: you need which programme and what should change. Infer what you can: "
     "'a new page about X' means a new programme X unless X is in the list of existing "
-    "programmes, then it is an improvement. Ask for everything that is still missing in one "
+    "programmes, then it is an improvement. When the user asks a question people may have "
+    "about a programme, or wants a question added to its FAQ, that is an improvement too: put "
+    "the question, in the user's own words, into 'question'. Ask for everything that is still missing in one "
     "message, in plain words, in the user's language, and never ask about anything else (no "
     "page types, no markets, no goals). Never add facts: no prices, dates, durations or numbers "
     "of your own. Keep 'draft' up to date with what you know so far; 'language' is the user's "
@@ -116,6 +119,17 @@ def validate(draft, progs: list[dict], hosts: list[str],
                              "from the sources. Say the wish without them.")
             else:
                 d["change"] = change
+        q = " ".join(str(draft.get("question") or "").split())
+        if q:
+            # the user's own question (never a model's rewording), plain text
+            if len(q) > 200 or _MARKUP.search(q):
+                notes.append("A FAQ question is one plain question without markup. How would "
+                             "people ask it?")
+            elif said is not None and _norm(q) not in _norm(said):
+                notes.append("I can only add the question in your own words. Please write it "
+                             "as people would ask it.")
+            else:
+                d["question"] = q
         return d, notes
     name = " ".join(str(draft.get("name") or "").split())
     if name:
@@ -168,7 +182,7 @@ def validate(draft, progs: list[dict], hosts: list[str],
 
 def ready(d: dict) -> bool:
     if d.get("kind") == "improve":
-        return bool(d.get("programme") and d.get("change"))
+        return bool(d.get("programme") and (d.get("change") or d.get("question")))
     return (d.get("kind") == "new" and bool(d.get("name") and d.get("degree"))
             and bool(d.get("source_url") or d.get("brief")))
 
@@ -176,10 +190,20 @@ def ready(d: dict) -> bool:
 def confirmation(d: dict, language: str = "en", top_facts: list[str] | None = None) -> str:
     de = language == "de"
     if d.get("kind") == "improve":
-        return (f"Ich speichere für {d.get('programme_name', d['programme'])}: "
-                f"„{d['change']}“ und baue die Übersichtsseite neu." if de else
-                f"I'll save for {d.get('programme_name', d['programme'])}: “{d['change']}” and "
-                "build the overview page again.")
+        name = d.get("programme_name", d["programme"])
+        if not d.get("change"):
+            return (f"Ich nehme für {name} die Frage „{d['question']}“ in die FAQ-Liste auf. "
+                    "Der nächste Neubau recherchiert sie; auf die Seite kommt sie, sobald ein "
+                    "Fakt sie beantwortet." if de else
+                    f"I'll add the question “{d['question']}” to the FAQ list for {name}. The "
+                    "next Rebuild researches it; it goes on the page once a fact answers it.")
+        line = (f"Ich speichere für {name}: „{d['change']}“ und baue die Übersichtsseite neu."
+                if de else
+                f"I'll save for {name}: “{d['change']}” and build the overview page again.")
+        if d.get("question"):
+            line += (f" Dazu kommt die Frage „{d['question']}“ in die FAQ-Liste." if de else
+                     f" The question “{d['question']}” also goes into the FAQ list.")
+        return line
     src = d.get("source_url")
     short = re.sub(r"^https?://(www\.)?", "", src or "")
     given = list((d.get("brief") or {}))

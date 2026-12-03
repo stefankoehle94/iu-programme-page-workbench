@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (advice, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, faq_view, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -238,7 +238,8 @@ def request_chat_panel(progs: list[dict]) -> None:
 def _chat_confirm(chat, progs: list[dict]) -> None:
     """The one confirmation, as buttons under the last message."""
     d = chat.draft
-    needs_role = d["kind"] == "improve" or (d["kind"] == "new" and d.get("brief"))
+    only_q = d["kind"] == "improve" and d.get("question") and not d.get("change")
+    needs_role = (d["kind"] == "improve" and not only_q) or (d["kind"] == "new" and d.get("brief"))
     role = (st.selectbox("Asked by (a role, never a name)" if d["kind"] == "improve" else
                          "Who at IU gave these facts (a role, never a name)",
                          briefs.load_roles(ROOT / "config" / "briefs.yaml"), key="ask-role")
@@ -250,6 +251,11 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     if d["kind"] == "new":
         go = bar.button("Create page", type="primary", key="ask-create",
                         help="Adds the programme and starts the pipeline for its overview page.")
+    elif only_q:
+        go = bar.button("Add the question", type="primary", key="ask-question",
+                        help="Adds it to this programme's FAQ questions (no run, no spend). The "
+                             "next Rebuild researches it; it goes on the page once a fact "
+                             "answers it.")
     else:
         go = bar.button("Save and run again", type="primary", key="ask-save",
                         help="Saves the wish for the writer (never a fact) and rebuilds the page.")
@@ -261,6 +267,11 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     if not go:
         return
     from app import request_agent
+    if only_q:
+        chat.history.append(("agent", _add_faq_question(d["programme"], d["question"])))
+        chat.draft = {}                   # saved: a second click can't add it twice
+        st.rerun()
+        return
     try:
         if d["kind"] == "new":
             slug = request_agent.slug_for(d["name"])
@@ -276,6 +287,8 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
                                    briefs.load_roles(ROOT / "config" / "briefs.yaml"),
                                    load_yaml("config/fact_fields.yaml"),
                                    request_id=f"{slug}__overview")
+            if d.get("question"):
+                chat.history.append(("agent", _add_faq_question(slug, d["question"])))
     except (ValueError, OSError) as err:
         chat.history.append(("agent", f"Not saved: {err}."))
         st.rerun()
@@ -288,6 +301,21 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     del st.session_state["chat"]
     st.session_state.update(page=slug, pid=f"{slug}__overview", screen="workspace")
     st.rerun()
+
+
+def _add_faq_question(slug: str, question: str) -> str:
+    """The chat's FAQ question into data/questions/<slug>.json, via Build's own function (the
+    same as `python -m pipeline.build.faq add`), in-process so the chat can say at once
+    whether it was new. Never an answer: a gap until Facts' research matches facts to it."""
+    from pipeline.build import faq
+    try:
+        out = faq.add_user_question(slug, question, root=ROOT)
+    except (ValueError, OSError) as err:
+        return f"The question wasn't added: {err}."
+    if not out.get("added"):
+        return f"“{question}” is already in the FAQ questions; nothing changed."
+    return (f"Added “{question}” to the FAQ questions. The next Rebuild researches it; it "
+            "goes on the page once a fact answers it.")
 
 
 def _current_cards(cards: list[dict], summaries: list[dict]) -> list[dict]:
@@ -668,6 +696,12 @@ def page_detail(prog: dict, row: dict) -> None:
     if passed:
         with st.expander(f"Passed · {len(passed)}"):
             st.html(page_checks.rows_html(passed, sents))
+    st.subheader("FAQ on this page")                  # the user via Control 2026-12-03
+    try:
+        qdoc = json.loads((ROOT / "data" / "questions" / f"{slug}.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        qdoc = None
+    st.html(faq_view.plan_html(rep, qdoc, exception_view.when))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
