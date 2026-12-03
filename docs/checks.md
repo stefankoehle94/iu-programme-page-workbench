@@ -1,8 +1,10 @@
 # Check catalogue
 
-Status: **DRAFT for the user's approval (Phase A, 2026-12-03).** Part 1 lists every check the
-build runs today, grouped as in `config/build.yaml` `check_groups`. Part 2 proposes drops and
-merges. Thresholds come from config; if this page and the config disagree, the config wins and
+Status: **Part 2 approved by the user (2026-12-03, "Yes, 13 checks") and built in Phase B**: the
+Workbench rows, their UI line, threshold, examples and owner live in `config/build.yaml`
+`checks`. Part 1 lists the code checks behind them; they all still run, and every gate still
+blocks on its own. Count correction: Part 1 has 19 code checks (not 18), so merges 1–4 give
+**16 rows, 14 visible** (2 shown only when they fail), not 13. Thresholds come from config; if this page and the config disagree, the config wins and
 this page gets fixed.
 
 - **Gate:** a fail blocks the release (the page goes to the user as an open check).
@@ -60,7 +62,7 @@ Also in the report, not shown as checks: the quality score parts (support, cover
 readability, glossary) and the rationale check (every number in the "Why this page" text is
 traceable).
 
-## Part 2 — Proposed drops and merges (decisions for the user)
+## Part 2 — Drops and merges (approved 2026-12-03, built)
 
 | # | Proposal | Why | Effect |
 |---|---|---|---|
@@ -70,4 +72,4 @@ traceable).
 | 4 | **Fold seo into keyword_placement as "Title, meta and H1"** | the seo score's 5 items overlap title/H1 placement; one row with a pass/fail is clearer than a score with no target | removes a score without a target (no vacuous pass) |
 | 5 | **Rename for the UI** (keep code names) | plain names per group | e.g. external_framing → "Outside facts said as such", price_label → "Prices labelled as regular" |
 
-After 1–4 the page shows **13 checks in 6 groups** instead of 18. Every gate stays enforceable.
+After 1–4 the page shows **14 checks in 6 groups** (16 rows, 2 hidden unless they fail) instead of 19. Every gate stays enforceable. Merge 4: the SEO basics count as passed only with all 5 items; they still don't block a release on their own.

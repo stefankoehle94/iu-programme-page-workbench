@@ -90,10 +90,10 @@ def test_known_good_input_gives_status_pass_for_every_gate(env):
 
 
 def test_a_real_failure_is_fail_not_not_run(env):
-    page = fx.edit_sentence(env["page"], "s2", fact_ids=[])
+    page = fx.edit_sentence(env["page"], "s4", fact_ids=[])
     r = check_claims_cited(page, fx.judge_ok(page))
     assert status(r) == "fail" and not r.issues[0].startswith("not run")
-    bad = check_no_unsupported(fx.judge_ok(env["page"], {"s4": "unsupported"}))
+    bad = check_no_unsupported(fx.judge_ok(env["page"], {"s3": "unsupported"}))
     assert status(bad) == "fail"
 
 

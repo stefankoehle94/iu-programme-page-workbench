@@ -116,10 +116,11 @@ def good_writer_output(title="Testprogramm studieren: Zugang, Kosten, Dauer") ->
         "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. "
                             "Du siehst, was zu Dir passt.",
         "sections": [
+            # config order (the user, 2026-12-03): hero, cost, admission, time_model, …
             {"key": "hero", "sentences": [_s("Du schließt das Studium mit dem Abschluss B.A. ab.", ["f_deg"])]},
-            {"key": "admission", "sentences": [_s("Du kannst mit Abitur oder Fachabitur starten.", ["f_abitur"])]},
             {"key": "cost", "sentences": [_s("Hier siehst Du die Kosten."),
                                           _s("Regulär kostet das Fernstudium 359 € im Monat.", ["f_price_fern"])]},
+            {"key": "admission", "sentences": [_s("Du kannst mit Abitur oder Fachabitur starten.", ["f_abitur"])]},
             {"key": "time_model", "sentences": [_s("Das Studium dauert 36, 48 oder 72 Monate.", ["f_dur"])]},
             {"key": "recognition", "sentences": [_s("Der Abschluss ist staatlich anerkannt.", ["f_recog"])]},
             {"key": "career", "sentences": [

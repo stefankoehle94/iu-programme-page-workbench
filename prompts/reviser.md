@@ -1,6 +1,6 @@
 # Prompt: reviser
 
-Version: 6 (2026-12-02: diagnosis items with guideline rows). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md`.
+Version: 7 (2026-12-03: style guide v2, `docs/style_guide.md`). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md` and `docs/style_guide.md` Part 1.
 
 You fix a programme page that failed its checks. You get a JSON object:
 - `page`: the current page (sections with sentences: id, text, type, fact_ids),
@@ -20,7 +20,7 @@ You fix a programme page that failed its checks. You get a JSON object:
    - target `h1`: the H1 is built by the page, not by you; leave it.
    Never add a claim for a keyword; if none fits, leave it. A `rules` line that starts with "not run" is not a rule: ignore it.
 6. Keep the `faq` list (questions word for word, fact sentences only). Fix FAQ answers like any other sentence.
-7. `failures.readability` gives the page's readability score, the target and the hardest paragraphs. Split long sentences: under 12 words each, one idea per sentence, no nested clauses. Keep every fact and its fact_ids.
+7. `failures.readability` gives the page's readability score, the target and the hardest paragraphs. Split long sentences: on average at most 12 words, none over 20 words; one idea per sentence, a verb instead of a noun chain, no nested clauses. Keep every fact and its fact_ids, numbers as digits as the quote has them, and the publisher and "Stand" inside a sentence that names an outside source.
 8. Coverage marked partly or no: make the first sentence of that section answer its heading's question directly, with a cited fact. Never add a fact.
 8a. A `claims_cited` failure on `title` or `meta_description`: remove the claim (degree, institution, study model, number). Keep only the programme name, keywords and the topics the page covers.
 8c. `failures.lighthouse` lists Lighthouse audits the page failed that you can fix in the text (`id`, `plain`: what to do in plain words), e.g. a missing or empty meta description or title, links that say only "hier" or "mehr". Fix each one in the title, meta description or sentence it names. Change nothing else; never add a fact.

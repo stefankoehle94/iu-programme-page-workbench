@@ -49,10 +49,13 @@ warning_phrases:
 # Abbreviations whose dots do not end a sentence (readability, Du check).
 abbreviations: ["z. B.", "d. h.", "u. a.", "z. T.", "ca.", "bzw.", "inkl.", "evtl.", "ggf.", "etc.", "usw.", "Nr.", "max.", "min.", "vgl."]
 
-# Primary CTA marking in our own pages: <a|button data-cta="primary">. Gate: exactly one.
+# Primary CTA marking in our own pages: <a|button data-cta="primary">. Gate: one label and one
+# target, 1 to max_primary times (the user via Control, 2026-12-03: "Yes, same CTA up to 3×":
+# hero, after cost, end of page).
 cta:
   attribute: data-cta
   primary_value: primary
+  max_primary: 3
 
 # Readability (score, not a gate). Flesch-Amstad: 0–100, higher = easier.
 readability:        # DRAFT thresholds

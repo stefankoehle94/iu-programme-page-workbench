@@ -114,9 +114,9 @@ def test_planted_error_is_not_in_the_known_good_page(plant, env):
 # ---------- claims_cited ----------
 
 def test_claims_cited_fails_naming_the_sentence(env):
-    page = fx.edit_sentence(fx.good_page(), "s2", fact_ids=[])
+    page = fx.edit_sentence(fx.good_page(), "s4", fact_ids=[])
     r = check_claims_cited(page)
-    assert not r.passed and any("s2" in i for i in r.issues)
+    assert not r.passed and any("s4" in i for i in r.issues)
 
 
 def test_claims_cited_framing_sentence_without_ids_is_fine():
@@ -125,9 +125,9 @@ def test_claims_cited_framing_sentence_without_ids_is_fine():
 
 def test_claims_cited_judge_flag_fails_and_other_verdicts_pass():
     page = fx.good_page()
-    flagged = check_claims_cited(page, fx.judge_ok(page, {"s3": "framing_has_claim"}))
-    assert not flagged.passed and any("s3" in i for i in flagged.issues)
-    assert check_claims_cited(page, fx.judge_ok(page, {"s4": "unsupported", "s2": "partly"})).passed
+    flagged = check_claims_cited(page, fx.judge_ok(page, {"s2": "framing_has_claim"}))
+    assert not flagged.passed and any("s2" in i for i in flagged.issues)
+    assert check_claims_cited(page, fx.judge_ok(page, {"s3": "unsupported", "s4": "partly"})).passed
 
 
 # ---------- facts_allowed ----------
@@ -140,18 +140,18 @@ def test_facts_allowed_names_the_bad_fact(fid, env):
 
 
 def test_facts_allowed_one_bad_id_among_good_ones_fails(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", fact_ids=["f_price_fern", "f_conflict"])
+    page = fx.edit_sentence(fx.good_page(), "s3", fact_ids=["f_price_fern", "f_conflict"])
     assert not allowed(page, env).passed
 
 
 def test_facts_allowed_accepts_both_allowed_statuses(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", fact_ids=["f_price_fern", "f_price_dual"])  # auto_accepted + approved
+    page = fx.edit_sentence(fx.good_page(), "s3", fact_ids=["f_price_fern", "f_price_dual"])  # auto_accepted + approved
     assert allowed(page, env).passed
 
 
 def test_facts_allowed_checks_table_rows(env):
     page = copy.deepcopy(fx.good_page())
-    page["sections"][2]["table"][0]["fact_id"] = "f_rejected"
+    next(x for x in page["sections"] if x["key"] == "cost")["table"][0]["fact_id"] = "f_rejected"
     r = allowed(page, env)
     assert not r.passed and any("f_rejected" in i for i in r.issues)
 
@@ -184,7 +184,7 @@ def test_facts_allowed_follows_the_allowed_set(env):
 # ---------- numbers_in_facts ----------
 
 def test_numbers_invented_names_the_number_and_sentence(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Regulär kostet das Studium 299 € im Monat.")
     r = check_numbers(page, env["facts"])
     assert not r.passed and any("299" in i for i in r.issues)
 
@@ -194,13 +194,13 @@ def test_numbers_match_when_all_are_in_the_cited_value(env):
 
 
 def test_numbers_may_come_from_any_cited_fact(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 359 € oder 699 € im Monat.",
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Das Studium kostet 359 € oder 699 € im Monat.",
                             fact_ids=["f_price_fern", "f_price_dual"])
     assert check_numbers(page, env["facts"]).passed
 
 
 def test_number_from_an_uncited_fact_does_not_count(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Studium kostet 699 € im Monat.")   # cites the 359 fact
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Das Studium kostet 699 € im Monat.")   # cites the 359 fact
     assert not check_numbers(page, env["facts"]).passed
 
 
@@ -210,7 +210,7 @@ def test_one_wrong_number_among_right_ones_fails(env):
 
 
 def test_sentence_without_numbers_passes_even_if_the_fact_has_numbers(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Das Fernstudium hat einen festen Monatspreis.")
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Das Fernstudium hat einen festen Monatspreis.")
     assert check_numbers(page, env["facts"]).passed
 
 
@@ -229,21 +229,21 @@ def test_no_unsupported_fails_on_one_unsupported_and_names_it():
 
 def test_no_unsupported_passes_with_partly_and_framing_verdicts():
     page = fx.good_page()
-    judge = fx.judge_ok(page, {"s4": "partly", "s8": "framing_has_claim"})
+    judge = fx.judge_ok(page, {"s3": "partly", "s8": "framing_has_claim"})
     assert check_no_unsupported(judge).passed
 
 
 # ---------- run_gates ----------
 
 def test_run_gates_reports_each_planted_failure_once_and_keeps_others_green(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Regulär kostet das Studium 299 € im Monat.")
     results = gates(page, env)
     assert [n for n, g in results.items() if fx.counts(g)] == ["numbers_in_facts"]
 
 
 def test_run_gates_catches_two_errors_at_once(env):
-    page = fx.edit_sentence(fx.good_page(), "s4", text="Regulär kostet das Studium 299 € im Monat.")
-    page = fx.edit_sentence(page, "s2", text="Du kannst starten, wenn Sie Abitur haben.")
+    page = fx.edit_sentence(fx.good_page(), "s3", text="Regulär kostet das Studium 299 € im Monat.")
+    page = fx.edit_sentence(page, "s4", text="Du kannst starten, wenn Sie Abitur haben.")
     failed = {n for n, g in gates(page, env).items() if fx.counts(g)}
     assert failed == {"numbers_in_facts", "tone_voice"}
 

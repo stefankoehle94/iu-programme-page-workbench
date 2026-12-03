@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from app import exception_view, page_picker, review
+from app import exception_view, page_picker, review, ui
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -244,13 +244,36 @@ def money_line(b: dict) -> str:
     return f"${spent:.4f}"
 
 
-def kpis_html(t: dict, b: dict) -> str:
-    money = money_line(b)
-    tiles = [(t["built"], "pages built"), (t["released"], "released"), (t["held"], "held back"),
-             (t["exceptions"], "exceptions open"), (money, "keyword budget")]
-    return "<div class='wb-kpis'>" + "".join(
-        f"<div class='wb-kpi'><b>{_e(str(v))}</b>{_e(k)}</div>" for v, k in tiles) + "</div>"
+CARDS_SHOWN = 3                       # R2: at most 3 action cards, then "Show N more"
 
+
+def _n(k: int, one: str, many: str) -> str:
+    return f"{k} {one if k == 1 else many}"
+
+
+def header_sentence(t: dict, waits: int, unreadable: int = 0) -> str:
+    """The user's decision 3 (2026-12-03): one sentence instead of the KPI tiles. A programme
+    that can't be read is said, and then "nothing waits" is never claimed."""
+    w = (f"{waits} {'waits' if waits == 1 else 'wait'} for you" if waits else
+         "" if unreadable else "nothing waits for you")
+    parts = [_n(t["programmes"], "programme", "programmes"),
+             _n(t["built"], "page built", "pages built"), w,
+             f"{unreadable} can't be read" if unreadable else ""]
+    return " · ".join(p for p in parts if p)
+
+
+def patterns_line(pats: list) -> str:
+    return f"Patterns across pages · {len(pats)} found" if pats else "Patterns across pages · none yet"
+
+
+def budget_line(b: dict) -> str:
+    return f"Budget · keyword volumes {money_line(b)}"
+
+
+def activity_line(last, broken: bool = False) -> str:
+    if broken:
+        return "Agent activity · unknown (a log can't be read)"
+    return f"Agent activity · last {_when(last)}" if last else "Agent activity · none yet"
 
 
 def patterns_html(pats: list[dict]) -> str:
@@ -276,7 +299,17 @@ def activity_html(items: list[dict]) -> str:
 
 
 
-def programme_table_html(rows: list[dict]) -> str:
+def _num(x: float) -> str:
+    return f"{x:.1f}".removesuffix(".0")          # 79.6 stays 79.6, never shown as 80
+
+
+def score_text(score: float, target: float | None) -> str:
+    """R6: a score always carries its target; a missing target is said, not hidden."""
+    t = _num(target) if isinstance(target, (int, float)) else "unknown"
+    return f"score {_num(score)} (target {t})"
+
+
+def programme_table_html(rows: list[dict], target: float | None = None) -> str:
     """One row per programme (reset 2026-12-02): its overview page, or 'No page yet · Create
     page' as the normal start. Each name opens the programme's page view."""
     from urllib.parse import quote
@@ -285,12 +318,13 @@ def programme_table_html(rows: list[dict]) -> str:
     out = []
     for r in rows:
         link = f"?screen=workspace&amp;page={_e(quote(r['programme'], safe=''))}"
-        if r["status"] == "no page yet":
-            page = f"<span class='wb-notrun'>No page yet · </span><a href='{link}' target='_self'>Create page</a>"
-        else:
-            score = f" · {r['score']:.1f}" if isinstance(r.get("score"), (int, float)) else ""
-            page = _e(r["status"] + score)
         n = len(r["open_items"])
+        tag = ui.page_tag_html(r["status"], n, bool(r.get("log_broken")))
+        if r["status"] == "no page yet":
+            page = f"{tag} <a href='{link}' target='_self'>Create page</a>"
+        else:
+            page = tag + (f" <span class='wb-checked'>{_e(score_text(r['score'], target))}</span>"
+                          if isinstance(r.get("score"), (int, float)) else "")
         items = ("<span class='wb-st-waits'>log can't be read</span>" if r["log_broken"]
                  else f"<span class='wb-st-waits'>{n}</span>" if n else "—")
         out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "

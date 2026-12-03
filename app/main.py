@@ -27,7 +27,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -47,10 +47,17 @@ EXAMPLES = ROOT / "tests" / "rule_examples.yaml"
 RUNS = ROOT / "data" / "runs"
 PROGRAMMES = ROOT / "config" / "programmes.yaml"
 PY = sys.executable
-ICON = {"done": "✅", "todo": "⬜", "failed": "❌", "not_built": "○"}
 WIDE = {"hide_index": True, "width": "stretch"}
 
 st.set_page_config(page_title="IU Workbench", layout="wide")
+
+
+def _target_score():
+    """target_score from config/settings.yaml (R6: a score always shows its target)."""
+    try:
+        return yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")).get("target_score")
+    except (OSError, AttributeError, yaml.YAMLError):
+        return None
 
 
 # ---------- helpers ----------
@@ -109,9 +116,10 @@ def all_checks(html: str, slug: str) -> list:
 # ---------- screen 1: pages ----------
 
 def overview_screen() -> None:
-    """Overview (reset 2026-12-02): what waits for the user on top, counts, the request chat,
-    one row per programme (its overview page or 'No page yet · Create page'), patterns with
-    proof, budget, activity. Nothing pre-listed beyond the programmes in config."""
+    """Overview (docs/workbench_design_system.md R3): header sentence, what waits for the user
+    (3 cards visible), the request chat full width, one row per programme, then patterns (with
+    proof), budget and activity collapsed to one line each. Nothing pre-listed beyond the
+    programmes in config."""
     progs = programmes()
     summaries = []
     for p in progs:
@@ -122,37 +130,37 @@ def overview_screen() -> None:
     readable = [p for p in progs if p["slug"] in {s["slug"] for s in summaries}]
     t = overview.totals(summaries)
     last = max((s["last_run"] for s in summaries if s["last_run"]), default=None)
+    cards = overview.waits_across(summaries)
     st.html("<p class='wb-eyebrow'>Overview</p>")
     st.title("Programmes")
-    st.caption(f"Agents: last activity {exception_view.when(last) if last else 'none yet'} · "
-               f"{t['programmes']} programmes · {t['built']} overview pages built")
-    waits_panel(summaries)
-    budget = overview.budget(ROOT)
-    st.html(overview.kpis_html(t, budget))
-    request_chat_panel(readable)
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        st.subheader("Programmes")
-        st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT)))
-    with right:
-        st.subheader("Patterns across pages")
-        pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
+    st.caption(overview.header_sentence(t, len(cards), unreadable=len(progs) - len(summaries)))
+    waits_panel(summaries, cards)
+    request_chat_panel(readable)                                 # full width (item 16)
+    st.subheader("Programmes")
+    st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT),
+                                           target=_target_score()))
+    # decision 2: one collapsed line each under the table; proof is in the open line
+    pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
+    with st.expander(overview.patterns_line(pats)):
         if not pats:
             st.html("<p class='wb-notrun'>No pattern across pages yet.</p>")
         for pat in pats:
             st.html(overview.patterns_html([pat]))
-            with st.expander(f"Proof: {pat['pages']} pages"):
-                st.caption(pat["why"])
-                st.dataframe(pd.DataFrame([{
-                    "Programme": x["programme"], "Page": x["label"],
-                    "Rounds with it": ", ".join(map(str, x["rounds"])),
-                    "Now": "still failing" if x["still_failing"] else "fixed",
-                    "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
-        st.subheader("Budget")
-        st.write("Keyword volumes (paid): " + overview.money_line(budget))
+            st.caption(f"Proof: {pat['pages']} pages. {pat['why']}")
+            st.dataframe(pd.DataFrame([{
+                "Programme": x["programme"], "Page": x["label"],
+                "Rounds with it": ", ".join(map(str, x["rounds"])),
+                "Now": "still failing" if x["still_failing"] else "fixed",
+                "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
+    budget = overview.budget(ROOT)
+    with st.expander(overview.budget_line(budget)):
         st.caption(f"Model calls run on the Claude Code login: no API bill. "
                    f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
-        st.subheader("Recent agent activity")
+    broken = any(s.get("log_broken") for s in summaries)
+    with st.expander(overview.activity_line(last, broken=broken)):
+        if broken:
+            st.html("<p class='wb-notrun'>A decision log can't be read; its activity is missing "
+                    "here until it is repaired.</p>")
         st.html(overview.activity_html(overview.activity(readable, ROOT)))
 
 
@@ -248,15 +256,15 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     st.rerun()
 
 
-def waits_panel(summaries: list[dict]) -> None:
+def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     """At the top of the Overview (the user 2026-12-02). Plain buttons on each card; a reason is
     optional and sits in a small 'Add a note' field; a comment needs text."""
-    cards = overview.waits_across(summaries)
+    cards = overview.waits_across(summaries) if cards is None else cards
     st.subheader(f"Waits for you ({len(cards)})" if cards else "Waits for you")
     if not cards:
         st.write("Nothing waits for you: the agents decided everything so far.")
     by_id = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
-    SHOWN = 4                                     # the rest one click away: the screen stays short
+    SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
     for c in cards[:SHOWN]:
         _wait_card(c, by_id)
     if len(cards) > SHOWN:
@@ -280,7 +288,8 @@ def _wait_card(c: dict, by_id: dict) -> None:
         _decision_buttons(act, items, f"ov-{ident}")
 
 
-def _decision_buttons(where, items: list[tuple[str, dict]], key: str) -> None:
+def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
+                      primary_first: bool = False) -> None:
     """Plain buttons (the user 2026-12-02: not every decision needs a comment); an optional
     note in a small popover. No label is ever cut."""
     note_key = f"{key}-note"
@@ -288,8 +297,9 @@ def _decision_buttons(where, items: list[tuple[str, dict]], key: str) -> None:
         bar = where.container(horizontal=True)
     except TypeError:
         bar = where.container()
-    for choice, label, tip in pages_index.choices_for(items[0][1]):
-        if choice != "comment" and bar.button(label, key=f"{key}-{choice}", help=tip):
+    for i, (choice, label, tip) in enumerate(pages_index.choices_for(items[0][1])):
+        kind = "primary" if primary_first and i == 0 else "secondary"
+        if choice != "comment" and bar.button(label, key=f"{key}-{choice}", help=tip, type=kind):
             _decide(items, choice, st.session_state.get(note_key, ""))
     if st.session_state.get("note_error"):
         st.error(st.session_state.pop("note_error"))
@@ -463,7 +473,7 @@ def refresh_switch(slug: str) -> None:
         st.error(err)
 
 
-def edit_brief_form(prog: dict) -> None:
+def edit_brief_form(prog: dict, nested: bool = False) -> None:
     """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
     IU page. Logged who=user; Create page uses it on the next run."""
     slug = prog["slug"]
@@ -472,7 +482,11 @@ def edit_brief_form(prog: dict) -> None:
     current = briefs.load_brief(ROOT, slug)
     folder = ROOT / "data" / "briefs" / slug
     stored = {p.name for p in folder.glob("*") if p.is_file()} if folder.is_dir() else set()
-    with st.expander("Edit programme brief" if current else "Add a programme brief"):
+    title = "Edit programme brief" if current else "Add a programme brief"
+    # inside the collapsed Inputs block a second expander can't nest (R4): a toggle opens it
+    with (st.container() if nested else st.expander(title)):
+        if nested and not st.toggle(title, key=f"brief-open-{slug}", value=not prog.get("hub_url")):
+            return
         st.caption("IU-internal facts the IU page lacks, and the picture choice. Only fields IU "
                    "itself can prove; outside-world claims need an official source.")
         with st.form(f"brief_{slug}"):
@@ -509,8 +523,7 @@ def workspace_screen() -> None:
             f"<a class='wb-tprog{' wb-tnode-on' if s == slug else ''}' "
             f"href='?screen=workspace&amp;page={escape(quote(s, safe=''))}' target='_self'>"
             f"<span>{escape(p.get('name') or s)}</span>"
-            f"<span class='wb-t-{'bad' if rows[s]['status'] in ('held back', 'status unknown') or rows[s]['open_items'] else 'nb' if rows[s]['status'] == 'no page yet' else 'ok'}'>"
-            f"{escape(rows[s]['status'])}</span></a>" for s, p in progs.items()) + "</nav>")
+            f"<span>{ui.page_tag_html(rows[s]['status'], len(rows[s]['open_items']), bool(rows[s].get('log_broken')))}</span></a>" for s, p in progs.items()) + "</nav>")
     with right:
         if not slug:
             st.subheader("Pick a programme")
@@ -522,21 +535,23 @@ def workspace_screen() -> None:
         page_preview(progs[slug], rows[slug])
 
 
-ICON = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
-
-
 def page_detail(prog: dict, row: dict) -> None:
     slug = prog["slug"]
     st.html(f"<p class='wb-eyebrow'>{escape(prog.get('name') or slug)} › Overview page</p>")
-    st.header(f"{prog.get('name') or slug} ({prog.get('degree', '')})")
+    st.title(f"{prog.get('name') or slug} ({prog.get('degree', '')})")      # R7: IU-style H1
     if not row["built"]:
         st.caption("No page yet. Create page fetches the sources, extracts the facts, does "
                    "the keywords, writes the page and runs every check. It stops only for "
                    "what needs you.")
-        create_page_button(slug)
         log, _broken = decisionlog.load_decisions_safe(DECISIONS, slug)
-        exception_inbox(prog, decisionlog.open_exceptions(log or []))
-        page_data_panel(prog)
+        open_exc = decisionlog.open_exceptions(log or [])
+        # R1: an open spend approval or a ready version leads; else Create page
+        leads = any(e.get("exception_kind") == "spend_approval"
+                    or refresh_view.refreshed_versions([e]) for e in open_exc)
+        create_page_button(slug, primary=not leads)
+        exception_inbox(prog, open_exc)
+        with st.expander("Inputs", expanded=not prog.get("hub_url")):   # decision 5
+            page_data_panel(prog, nested=True)
         return
     rep = page_picker._report(row["path"].parent)
     from pipeline.checks.lighthouse import load_result
@@ -550,23 +565,65 @@ def page_detail(prog: dict, row: dict) -> None:
         recheck = None
     checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
     checks = page_checks.merge_open(checks, (rep or {}).get("open_checks") if isinstance(rep, dict) else None)
-    score = f" · score {row['score']:.1f}" if isinstance(row.get("score"), (int, float)) else ""
+    try:
+        bcfg = load_yaml("config/build.yaml")
+    except (OSError, yaml.YAMLError):
+        bcfg = {}                            # no config: code names, built-in groups
+    gmap = page_checks.group_map(bcfg)
+    checks = page_checks.apply_ui(checks, page_checks.check_ui(bcfg))
+    groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
+    needs = [c for g in groups for c in g["rows"] if c["status"] in ("fail", "not_run")]
     built = rep.get("built_at") if isinstance(rep, dict) else None
+    # one header sentence; the rest under "Read more about this page" (design doc §2)
+    st.html(page_checks.page_sentence(row["status"], len(row["open_items"]), len(needs),
+                                      row.get("score"), _target_score(),
+                                      exception_view.when(built) if built else None))
+    more = []
     head = page_checks.heading_line(rep)
     if head:
-        st.html(f"<p class='wb-small'>Page heading: {escape(head)}</p>")
-    st.caption(f"{row['status']}{score}"
-               + (f" · built {exception_view.when(built)} by the agents" if built else ""))
+        more.append(("Page heading", head))
+    if built:
+        more.append(("Built", f"{exception_view.when(built)} by the agents"))
     if isinstance(recheck, dict):
-        st.caption((f"Re-checked {exception_view.when(recheck.get('checked_at'))}."
-                    if recheck.get("page_sha256") == sha else
-                    "An older re-check exists, made before this version of the page: not used."))
+        more.append(("Re-check", f"made {exception_view.when(recheck.get('checked_at'))}"
+                     if recheck.get("page_sha256") == sha else
+                     "an older re-check exists, made before this version of the page: not used"))
+    if more:
+        st.html("<details class='wb-more'><summary>Read more about this page</summary>"
+                "<dl class='wb-check'>" + "".join(f"<dt>{escape(a)}</dt><dd>{escape(str(b))}</dd>"
+                                                  for a, b in more) + "</dl></details>")
     pid = row["page_id"]
+    # R1: one primary per screen. Something waits → its first button; else the first check
+    # that needs the user; else Rebuild this page.
+    first_need = (None if row["open_items"] else
+                  next((c["name"] for c in needs if _leads(c, row, pid, gmap)), None))
+    for i, e in enumerate(row["open_items"]):
+        with st.container(key=f"wb-exc-pd-{e['id']}"):
+            text, act = st.columns([3, 2], vertical_alignment="center")
+            text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
+                      f"{escape(e.get('reason', ''))}</p>")
+            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=i == 0)
+    st.subheader("Checks on this page")
+    st.html(page_checks.summary_html(checks))
+    for g in groups:
+        head = (f"{g['group']} · " + " · ".join(
+            f"{n} {w}" for n, w in ((g["failed"], "failed"), (g["not_run"], "not run"),
+                                    (g["notes"], "notes"), (g["passed"], "passed")) if n))
+        with st.expander(head, expanded=bool(g["failed"])):
+            for c in g["rows"]:
+                if c["status"] in ("fail", "not_run"):
+                    _failed_check(c, row, pid, gmap,
+                                  "primary" if c["name"] == first_need else "secondary")
+            rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
+            if rest:
+                st.html(page_checks.rows_html(rest))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
         bar = st.container()
+    nothing_waits = not row["open_items"] and first_need is None   # no other button leads
     if bar.button("Rebuild this page", key="pd-rebuild",
+                  type="primary" if nothing_waits else "secondary",
                   help="Writer + reviser run again (model calls on the Claude Code login). "
                        "Saved sources, facts and keywords are reused."):
         start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
@@ -576,92 +633,102 @@ def page_detail(prog: dict, row: dict) -> None:
         start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     bar.link_button("Improve with the agent", f"?screen=pages&page={quote(slug, safe='')}&ask=improve",
                     help="Opens the chat on the Overview about this page.")
-    for e in row["open_items"]:
-        with st.container(key=f"wb-exc-pd-{e['id']}"):
-            text, act = st.columns([3, 2], vertical_alignment="center")
-            text.html(f"<p class='wb-small'><b>Waits for you:</b> {escape(e.get('reason', ''))}</p>")
-            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}")
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
-    st.subheader("Checks on this page")
-    st.html(page_checks.summary_html(checks))
-    for g in page_checks.grouped(checks):
-        head = (f"{g['group']} · " + " · ".join(
-            f"{n} {w}" for n, w in ((g["failed"], "failed"), (g["not_run"], "not run"),
-                                    (g["notes"], "notes"), (g["passed"], "passed")) if n))
-        with st.expander(("✕ " if g["failed"] else "○ " if g["not_run"] else "✓ ") + head,
-                         expanded=bool(g["failed"])):
-            for c in g["rows"]:
-                if c["status"] in ("fail", "not_run"):
-                    _failed_check(c, row, pid)
-            rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
-            if rest:
-                st.html(page_checks.rows_html(rest))
     why_this_page(slug)
-    st.subheader("Sources, facts and keywords")
-    page_data_panel(prog)
+    with st.expander("Inputs"):                                          # decision 5
+        page_data_panel(prog, nested=True)
 
 
-def _failed_check(c: dict, row: dict, pid: str) -> None:
-    """Reset checklist item 12: what the agents tried, why it still fails, what you can do now
-    and the button that does it. The build report's open_checks decide the action; a check
-    the report doesn't explain falls back to the round history."""
+def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
+                  kind: str = "secondary") -> None:
+    """One visible line (tag · name · one-sentence reason) with its button right under it;
+    what the agents tried, why it still fails, what the button does and what the check
+    measures sit under Read more (the user's decision 1, 2026-12-03; R4, R10). The build
+    report's open_checks decide the action; otherwise the round history does."""
     if isinstance(c.get("open"), dict):
         x = page_checks.explain_open(c["open"])
     else:
-        x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
-    st.html(f"<div class='wb-fail-row'><b>{ICON[c['status']]} {escape(c['label'])}</b>"
-            f"<dl class='wb-check'><dt>What the agents tried</dt><dd>{escape(x['tried'])}</dd>"
-            f"<dt>Why it still fails</dt><dd>{escape(x['why'])}</dd>"
-            f"<dt>What you can do</dt><dd>{escape(x['do'])}</dd></dl></div>")
+        x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
+                                        group_of=group_of)
+    st.html(f"<div class='wb-check-line'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
+            f" <span class='wb-reason'>{escape(page_checks.reason(c.get('why') or x['why']))}</span></div>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
-    if kws:
-        st.html("<p class='wb-small'>Missing keywords: " + escape(" · ".join(
-            f"{k.get('keyword')} ({k.get('why')})" for k in kws if isinstance(k, dict))) + "</p>")
+    _check_buttons(c, row, pid, x, kind)
+    st.html(page_checks.read_more_html(c, x, keywords=kws))
+
+
+def _check_buttons(c: dict, row: dict, pid: str, x: dict, kind: str = "secondary") -> None:
     key = f"fc-{c['name']}"
     if "label" in x:                                   # an open check from the report
-        _open_action(x["button"], x["label"], c, row, pid, key)
+        _open_action(x["button"], x["label"], c, row, pid, key, kind)
         for i, a in enumerate(x.get("also") or []):
             _open_action(a["button"], a.get("label") or a["button"], c, row, pid, f"{key}-also{i}")
         return
     label = page_checks.BUTTON_TEXT[x["button"]]
     if x["button"] == "improve":
         st.link_button(label, f"?screen=pages&page={quote(row['programme'], safe='')}&ask=improve",
-                       help="Opens the chat about this page.", key=key)
+                       help="Opens the chat about this page.", key=key, type=kind)
     elif x["button"] == "rebuild":
-        if st.button(label, key=key, help="Writer + reviser run again on this page."):
+        if st.button(label, key=key, type=kind, help="Writer + reviser run again on this page."):
             start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
     elif x["button"] == "recheck":
-        if st.button(label, key=key, help="Runs every check again, no new text."):
+        if st.button(label, key=key, type=kind, help="Runs every check again, no new text."):
             start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     else:
         st.link_button(label, f"?screen=workspace&page={quote(row['programme'], safe='')}",
-                       help="The open decision is at the top of this page.", key=key)
+                       help="The open decision is at the top of this page.", key=key, type=kind)
 
 
-def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str) -> None:
+def _accept_state(c: dict, slug: str, pid: str) -> tuple[dict, bool]:
+    """The evidence an accept records, and whether the user already accepted exactly that."""
+    item = c.get("open") if isinstance(c.get("open"), dict) else {}
+    ev = {**(item.get("accept_evidence") if isinstance(item.get("accept_evidence"), dict)
+             else {"check": c["name"]}), "page": pid}
+    done = any(d.get("action") == "accept" and d.get("who") == "user"
+               and d.get("subject") == f"check:{c['name']}" and d.get("evidence") == ev
+               for d in decisionlog.load_decisions_safe(DECISIONS, slug)[0] or [])
+    return ev, done
+
+
+def _leads(c: dict, row: dict, pid: str, group_of: dict) -> bool:
+    """Can this check's main button take the primary (R1)? Only an enabled one can: an
+    accept_gap without an open gap or an accept already given is disabled."""
+    x = (page_checks.explain_open(c["open"]) if isinstance(c.get("open"), dict) else
+         page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
+                                     group_of=group_of))
+    b = x["button"]
+    if b == "accept_gap":
+        return any(e.get("exception_kind") == "top_fact_gap" for e in row["open_items"])
+    if b in ("accept_keyword_skip", "accept_readability"):
+        return not _accept_state(c, row["programme"], pid)[1]
+    return b in page_checks.ACTIONS or b in page_checks.BUTTON_TEXT
+
+
+def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str,
+                 kind: str = "secondary") -> None:
     """One handler per report button (config/build.yaml check_fixes). Each does what its label
     says; nothing here is a link to nowhere."""
     slug = row["programme"]
     if button == "rebuild":
-        if st.button(label, key=key, help="Writer + reviser run again on this page. Saved "
+        if st.button(label, key=key, type=kind, help="Writer + reviser run again on this page. Saved "
                                           "sources, facts and keywords are reused."):
             start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
     elif button == "run_lighthouse":
-        if st.button(label, key=key, help="Runs every check again on the page as it is, "
+        if st.button(label, key=key, type=kind, help="Runs every check again on the page as it is, "
                                           "Lighthouse included (about 40 s). No new text."):
             start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     elif button == "run_keywords":
-        if st.button(label, key=key, help="Runs the whole process again, keyword step "
+        if st.button(label, key=key, type=kind, help="Runs the whole process again, keyword step "
                                           "included; saved sources and answers are reused. Paid "
                                           "volumes still need your approval."):
             start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
     elif button == "edit_rule":
-        st.link_button(label, "?screen=rules", key=key,
+        st.link_button(label, "?screen=rules", key=key, type=kind,
                        help="Opens Rules & knowledge, where the style and template rules live.")
     elif button == "open_facts":
-        with st.popover(label, key=key):
+        with st.popover(label, key=key, type=kind):
             doc = _facts_doc(slug) or {}
             facts = [f for f in doc.get("facts") or [] if isinstance(f, dict)]
             if not facts:
@@ -674,7 +741,7 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
     elif button == "upload_source":
         hosts = list(((load_yaml("config/sources.yaml").get("tiers") or {}).get(1) or {})
                      .get("domains") or [])
-        with st.popover(label, key=key):
+        with st.popover(label, key=key, type=kind):
             st.caption("Open the iu.de page that states it, save it as HTML (browser: File → "
                        "Save page as) and upload it here. The page then runs again with it.")
             url = st.text_input("The page's address", key=f"{key}-url",
@@ -693,18 +760,14 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
         for i, e in enumerate(gaps):
             field = (e.get("evidence") or {}).get("field") or str(e.get("subject", "")).removeprefix("field:")
             if st.button(f"{label}: {field}" if len(gaps) > 1 else label, key=f"{key}-{i}",
+                         type=kind if i == 0 else "secondary",
                          help="The page says nothing about it. It is checked again when a "
                               "source appears."):
                 _user_resolves(slug, e, "gap accepted by the user",
                                also_closes=e.get("_also_closes") or [])
     elif button in ("accept_keyword_skip", "accept_readability"):
-        item = c.get("open") if isinstance(c.get("open"), dict) else {}
-        ev = {**(item.get("accept_evidence") if isinstance(item.get("accept_evidence"), dict)
-                 else {"check": c["name"]}), "page": pid}
-        done = any(d.get("action") == "accept" and d.get("who") == "user"
-                   and d.get("subject") == f"check:{c['name']}" and d.get("evidence") == ev
-                   for d in decisionlog.load_decisions_safe(DECISIONS, slug)[0] or [])
-        if st.button(label, key=key, disabled=done,
+        ev, done = _accept_state(c, slug, pid)
+        if st.button(label, key=key, disabled=done, type=kind,
                      help="Already accepted for this version of the facts and keywords." if done
                      else "The build keeps this check open-but-accepted until the facts or "
                           "keywords change."):
@@ -716,7 +779,7 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
     elif button == "report_bug":
         item = c.get("open") if isinstance(c.get("open"), dict) else {"name": c["name"]}
         text = page_checks.bug_text(item, pid)
-        if st.button(label, key=key, help="Logs it and shows the text to send to the "
+        if st.button(label, key=key, type=kind, help="Logs it and shows the text to send to the "
                                           "pipeline team."):
             decisionlog.append_decision(DECISIONS, slug, step="write",
                                         subject=f"check:{c['name']}", action="report_bug",
@@ -773,7 +836,7 @@ def why_this_page(slug: str) -> None:
     with st.container(key="wb-why"):
         st.html("<p class='wb-eyebrow'>Why this page</p>")
         if r["status"] != "ok":
-            st.html(f"<span class='wb-notrun'>⚪ not run: {escape(r['missing'])}</span>")
+            st.html(f"{ui.check_tag_html('not_run')} <span class='wb-notrun'>{escape(r['missing'])}</span>")
             return
         st.markdown(rationale.tldr_markdown(r["tldr"]))      # escaped: shown as text only
         if r["tldr_more"]:
@@ -792,7 +855,7 @@ def why_this_page(slug: str) -> None:
 
 
 
-def page_data_panel(prog: dict) -> None:
+def page_data_panel(prog: dict, nested: bool = False) -> None:
     """Sources, brief, facts and keywords of the programme behind its overview page (kept in
     the reset: 'facts and keyword panels', 'Check sources daily')."""
     slug = prog["slug"]
@@ -802,7 +865,7 @@ def page_data_panel(prog: dict) -> None:
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
         st.caption(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
         refresh_switch(slug)
-        edit_brief_form(prog)
+        edit_brief_form(prog, nested=nested)
     with t_facts:
         decision_log_panel(prog)
     with t_kw:
@@ -812,14 +875,15 @@ def page_data_panel(prog: dict) -> None:
 DECISIONS = ROOT / "data" / "decisions"
 
 
-def create_page_button(slug: str, key: str = "create") -> None:
+def create_page_button(slug: str, key: str = "create", primary: bool = True) -> None:
     """One action for the whole defined process (Stefan, 2026-12-02). Stops only for
     exceptions, which land in the exception inbox."""
     kind = f"create-{slug}"
     c1, c2 = st, st                       # button on its own line: never squeezed
     built = (PAGES / slug / "default.html").exists()
     label, help_text = exception_view.button_label(built)   # "Create page" / "Rebuild this page"
-    if c1.button(label, width="content", key=f"{key}_{slug}", type="primary", help=help_text):
+    if c1.button(label, width="content", key=f"{key}_{slug}",
+                 type="primary" if primary else "secondary", help=help_text):
         start_run(kind, [PY, "-m", "pipeline.run", "create", "--programme", slug])
     if built:
         c2.caption(help_text)
@@ -861,6 +925,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
         return
     slug = prog["slug"]
     log = decisionlog.load_decisions(DECISIONS, slug)
+    lead = True                                       # R1: only the first leading button
     for e in exception_view.merge_causes(open_exc):   # one card per cause
         with st.container(key=f"wb-exc-{e['id']}"):
             st.html(f"<p class='wb-eyebrow'>Exception · {escape(e['step'])}</p>")
@@ -887,7 +952,8 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
             elif e.get("exception_kind") == "top_fact_gap":
                 gap_card(slug, e, note, log)
             elif e.get("exception_kind") == "spend_approval":
-                spend_card(slug, e, "inbox", note)
+                spend_card(slug, e, "inbox", note, primary=lead)
+                lead = False
             elif is_version:
                 version = (e.get("evidence") or {}).get("version", "")
                 st.caption(f"The daily source check found changes and built a new version "
@@ -900,7 +966,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                 if ready:
                     st.caption(refresh_view.LOCAL_PUBLISH.replace("<slug>", slug))
                 if ready and st.button("Publish this version", key=f"pub_{e['id']}",
-                                       type="primary", disabled=busy,
+                                       type="primary" if lead else "secondary", disabled=busy,
                                        help=refresh_view.LOCAL_PUBLISH):
                     st.session_state[f"_publishing_{e['id']}"] = True   # no double publish
                     try:
@@ -911,6 +977,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                         st.error(str(err))
                     else:
                         st.rerun()
+                lead = lead and not ready
             else:
                 if st.button("Resolve", key=f"res_{e['id']}"):
                     _user_resolves(slug, e, note or "resolved by the user")
@@ -999,7 +1066,8 @@ def _save_proof(slug: str, e: dict, url: str, upload, note: str, hosts: list[str
                 "(click Run again when it ends).")
 
 
-def spend_card(slug: str, req: dict, where: str, note: str | None = None) -> None:
+def spend_card(slug: str, req: dict, where: str, note: str | None = None,
+               primary: bool = True, nested: bool = False) -> None:
     """A paid search-volume request (written by the pipeline): estimate, caps, age, and one
     'Approve $X' button that calls pipeline.keywords.spend.approve. Then the keyword run can
     start here and spends exactly the approved amount."""
@@ -1012,8 +1080,12 @@ def spend_card(slug: str, req: dict, where: str, note: str | None = None) -> Non
              + (f"; per run max {money(c['per_run_cap_usd'])}" if c["per_run_cap_usd"]
                 is not None else "") + ")."
              + (f" Asked {c['age_days']} day(s) ago." if c["age_days"] is not None else ""))
-    with st.expander("Keywords that need a paid lookup"):
-        st.write(", ".join(ev.get("keywords") or []) or "none")
+    kw_list = ", ".join(ev.get("keywords") or []) or "none"
+    if nested:                            # inside Inputs: no second expander (R4)
+        st.caption(f"Keywords that need a paid lookup: {kw_list}")
+    else:
+        with st.expander("Keywords that need a paid lookup"):
+            st.write(kw_list)
     if c["expired"]:
         st.caption("This request is older than 7 days, so an approval would be void. Run "
                    "keyword research again for a fresh estimate.")
@@ -1046,7 +1118,7 @@ def spend_card(slug: str, req: dict, where: str, note: str | None = None) -> Non
             st.success("Declined and logged. These keywords stay without search volume; "
                        "you won't be asked about them again for 30 days.")
     if b1.button(f"Approve {money(c['estimate_usd'])}", key=f"spend_{where}_{req['id']}",
-                 type="primary",
+                 type="primary" if primary else "secondary",
                  disabled=done or c["expired"] or not c["valid"] or not c["within_cap"]):
         st.session_state[key] = True                    # one click = one approval
         try:
@@ -1160,7 +1232,7 @@ def keyword_panel(prog: dict) -> None:
     slug = prog["slug"]
     log = decisionlog.load_decisions(DECISIONS, slug)
     for req in spend_view.all_requests(log, decisionlog.open_exceptions(log)):
-        spend_card(slug, req, "step4")
+        spend_card(slug, req, "step4", primary=False, nested=True)   # inside Inputs (R1, R4)
     view = kwdb.keyword_view(slug, None, log)
     if not view:
         st.write("No keyword research yet. **Create page** runs it; until then the keyword "

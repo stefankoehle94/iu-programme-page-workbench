@@ -89,14 +89,22 @@ def test_page_detail_groups_checks_and_explains_each_failure(root):
     """Reset checklist 15: six groups in a fixed order, a failed group opens, each failed check
     has its three lines and one action."""
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    groups = [e for e in at.expander if e.proto.label[:1] in "✕○!✓"]
+    from app.page_checks import GROUP_ORDER
+    groups = [e for e in at.expander if e.proto.label.split(" · ")[0] in GROUP_ORDER]
     seo = next(e for e in groups if "SEO & keywords" in e.proto.label)
-    assert seo.proto.label.startswith("✕") and seo.proto.expanded
-    assert all(not e.proto.expanded for e in groups if not e.proto.label.startswith("✕"))
+    assert "1 failed" in seo.proto.label and seo.proto.expanded
+    assert all(not e.proto.expanded for e in groups if "failed" not in e.proto.label)
+    assert not any(e.proto.label[:1] in "✕○!✓" for e in at.expander)   # words, no icons (R5)
     t = _text(at)
-    assert "✕ 1 failed" in t and "○ " in t                          # compact summary line
+    assert "wb-tag-needs'>Failed<" in t and "1 failed" in t and "Not run<" in t   # summary line
     assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
-    assert "What the agents tried" in t and "What you can do" in t
+    assert "What the agents tried" in t and "What the button does" in t
+    assert "<summary>Read more</summary>" in t and "What you can do" not in t   # one line + Read more
+    line = next(h.proto.body for h in at.html if "wb-check-line" in h.proto.body and "Keyword minimum" in h.proto.body)
+    assert "60 % &lt; 75 %" in line and "What the agents tried" not in line        # reason visible, detail hidden
+    keys = {b.key for b in at.button} | {getattr(b, "key", None) for b in at.get("link_button")}
+    for name in ("keyword_minimum", "external_framing"):                        # R10: fail and not run
+        assert f"fc-{name}" in keys, name
 
 
 
@@ -142,7 +150,7 @@ def test_open_checks_from_the_report_drive_the_buttons(root):
     labels = [b.proto.label for b in at.button]
     assert "Accept the missing keywords as skipped" in labels and "Accept this readability" in labels
     t = _text(at)
-    assert "Page heading: Musterfach studieren · Bachelor · B.A." in t
+    assert "<dt>Page heading</dt><dd>Musterfach studieren · Bachelor · B.A.</dd>" in t   # under Read more about this page
     assert "musterfach fernstudium" in t                   # the missing keyword, with its reason
 
 

@@ -5,5 +5,5 @@ from tests.framing_vocab_support import run_round_one, stays_claim
 
 
 def result(tmp_path):
-    rnd = run_round_one(tmp_path, flag=("s3",), sentence="Hier findest Du Infos zu Kosten.")
-    return not stays_claim(rnd, "s3")
+    rnd = run_round_one(tmp_path, flag=("s2",), sentence="Hier findest Du Infos zu Kosten.")
+    return not stays_claim(rnd, "s2")

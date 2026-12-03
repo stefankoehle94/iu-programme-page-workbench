@@ -51,8 +51,8 @@
 {% if page.h1_subline %}<div class="h1-subline"{% if page.h1_fact_ids %} data-fact-ids="{{ page.h1_fact_ids | join(' ') }}"{% endif %}>{{ page.h1_subline }}</div>{% endif %}
 {% for c in s.sentences %}<p><span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}"{% endif %}>{{ c.text }}</span></p>
 {% endfor %}
-{# The one primary CTA sits in the hero, above the fold (Stefan via Control, 2026-12-02). #}
-<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>
+{# The primary CTA, above the fold; repeated after cost and at the end (config build.yaml cta.places). #}
+{% if cta_in_hero %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
 </div>
 {% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
 {% else %}{# No photo (brief images.mode none, or none passed the rules): IU's frame in cyan with an icon. #}
@@ -84,8 +84,8 @@
 {% endfor %}</tbody>
 </table></div>
 {% endif %}
-{# Same next step again at the end, as IU's secondary (outline) button; not a second primary. #}
-{% if s.key == cta_section %}<a class="cta cta-secondary" data-cta="secondary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
+{# The same primary CTA (one label, one target) after cost and at the end (the user, 2026-12-03). #}
+{% if s.key in cta_places %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
 </div>
 {% endif %}
 </div>
