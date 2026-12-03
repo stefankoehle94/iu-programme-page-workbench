@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, ui, run_text, fact_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -92,6 +92,9 @@ def run_panel(kind: str, nested: bool = False) -> None:
     watching = st.session_state.get(f"_watch_{kind}")
     if s["running"]:
         st.info(f"{run_text.run_line(kind, True)}. You can switch screens; it keeps going.")
+        line = loop_view.progress_line(_progress(kind), _cfg("config/build.yaml"))
+        if line:                          # only what the pipeline wrote; never a guessed round
+            st.caption(line)
         if nested:                        # inside Inputs: a toggle, never a second expander
             if st.toggle("Show log", key=f"log-{kind}"):
                 st.code(s["log"][-8000:] or "starting…")
@@ -108,6 +111,17 @@ def run_panel(kind: str, nested: bool = False) -> None:
     if done and not s["running"]:
         code, tail = done
         (st.success if code == 0 else st.error)(f"{run_text.run_line(kind, False, code)} · {tail}")
+
+
+def _progress(kind: str) -> dict | None:
+    """data/pages/<slug>/progress.json of a create / rebuild run (written by the build loop)."""
+    head, _, rest = kind.partition("-")
+    if head not in ("create", "rebuild") or not rest:
+        return None
+    try:
+        return json.loads((PAGES / rest.split("__")[0] / "progress.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def all_checks(html: str, slug: str) -> list:
@@ -525,10 +539,18 @@ def page_detail(prog: dict, row: dict) -> None:
                 "<dl class='wb-check'>" + "".join(f"<dt>{escape(a)}</dt><dd>{escape(str(b))}</dd>"
                                                   for a, b in more) + "</dl></details>")
     pid = row["page_id"]
-    # R1: one primary per screen. Something waits → its first button; else the first check
-    # that needs the user; else Rebuild this page.
-    first_need = (None if row["open_items"] else
+    rep = rep if isinstance(rep, dict) else {}
+    what_the_agents_did(slug, rep, bcfg)
+    # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
+    stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
+    items = [e for e in row["open_items"] if not (
+        stop_ctx and e.get("step") == "write" and e.get("exception_kind") in RUN_KINDS)]
+    # R1: one primary per screen. The stop card's action or something that waits → it leads;
+    # else the first check that needs the user; else Rebuild this page.
+    first_need = (None if items or stop_ctx else
                   next((c["name"] for c in needs if _leads(c, row, pid, gmap)), None))
+    if stop_ctx:
+        _stop_card(stop_ctx, rep, checks, row, pid)
     def _item(i, e):
         with st.container(key=f"wb-exc-pd-{e['id']}"):
             text, act = st.columns([3, 2], vertical_alignment="center")
@@ -536,15 +558,16 @@ def page_detail(prog: dict, row: dict) -> None:
                       f"{escape(e.get('reason', ''))}</p>")
             proof = _proof_hosts(e)
             _card_context(text, slug, e, prog.get("name") or slug, _button_ways(e, proof))
-            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=i == 0)
+            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}",
+                              primary_first=i == 0 and not stop_ctx)
             if proof:
                 _proof_action(act, slug, e, f"pd-{e['id']}", proof)
-    shown = overview.CARDS_SHOWN                                   # R2
-    for i, e in enumerate(row["open_items"][:shown]):
+    shown = overview.CARDS_SHOWN - bool(stop_ctx)                  # R2
+    for i, e in enumerate(items[:shown]):
         _item(i, e)
-    if len(row["open_items"]) > shown:
-        with st.expander(f"Show {len(row['open_items']) - shown} more"):
-            for i, e in enumerate(row["open_items"][shown:], shown):
+    if len(items) > shown:
+        with st.expander(f"Show {len(items) - shown} more"):
+            for i, e in enumerate(items[shown:], shown):
                 _item(i, e)
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
@@ -564,7 +587,7 @@ def page_detail(prog: dict, row: dict) -> None:
         bar = st.container(horizontal=True)
     except TypeError:
         bar = st.container()
-    nothing_waits = not row["open_items"] and first_need is None   # no other button leads
+    nothing_waits = not items and not stop_ctx and first_need is None   # nothing else leads
     if bar.button("Rebuild this page", key="pd-rebuild",
                   type="primary" if nothing_waits else "secondary",
                   help="Writer + reviser run again (model calls on the Claude Code login). "
@@ -579,6 +602,53 @@ def page_detail(prog: dict, row: dict) -> None:
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
+
+
+RUN_KINDS = {"hard_fail_3x", "release_blocked"}
+
+
+def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
+    """After a run: why it stopped (visible), then per round what failed / got fixed / newly
+    failed / was rejected, the research per missing fact, the fresh check and readability."""
+    if not rep.get("rounds"):
+        return
+    lines = loop_view.round_lines(rep, bcfg)
+    try:
+        res = json.loads((ROOT / "data" / "requests" / f"{slug}__facts.result.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        res = None
+    labels = {f["key"]: f.get("label", f["key"]) for f in _cfg("config/fact_fields.yaml").get("fields") or []}
+    research = loop_view.research_lines(res, labels)
+    kept = next((r for r in rep["rounds"] if isinstance(r, dict)
+                 and r.get("round") == (rep.get("passed_round") or rep.get("kept_round"))),
+                rep["rounds"][-1] if isinstance(rep["rounds"][-1], dict) else {})
+    target = (_cfg("config/text_rules.yaml").get("readability") or {}).get("target_min")
+    with st.expander(f"What the agents did · {loop_view.stop_sentence(rep)}"):
+        st.html("<ul class='wb-findings'>" + "".join(f"<li>{escape(x)}</li>" for x in lines)
+                + "</ul>"
+                + ("<p class='wb-small'><b>Research for missing facts</b>"
+                   + (f" ({escape(exception_view.when(res.get('at')))})" if isinstance(res, dict) and res.get("at") else "")
+                   + "</p><ul class='wb-findings'>"
+                   + "".join(f"<li>{escape(x)}</li>" for x in research) + "</ul>" if research else "")
+                + f"<p class='wb-small'>{escape(loop_view.fresh_line(rep))}</p>"
+                + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>")
+
+
+def _stop_card(ctx: dict, rep: dict, checks: list[dict], row: dict, pid: str) -> None:
+    """report.stop_card: one card, 4 parts, its one action as the screen's primary."""
+    act = rep["stop_card"].get("action") if isinstance(rep["stop_card"].get("action"), dict) else {}
+    target = act.get("for")
+    c = next((x for x in checks if x["name"] == target or target in
+              [n for n, _ in x.get("parts") or []] or x.get("row") == target), None) \
+        or {"name": target or "build", "label": target or "build", "status": "fail"}
+    with st.container(key="wb-exc-pd-stop"):
+        text, act_col = st.columns([3, 2], vertical_alignment="center")
+        text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
+                  f"{escape(ctx['why_not'])}</p>" + exception_view.card_html(ctx))
+        button = act.get("button") if act.get("button") in page_checks.ACTIONS else "rebuild"
+        with act_col:
+            _open_action(button, act.get("label") or "Rebuild this page", c, row, pid,
+                         "stop-card", "primary")
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,

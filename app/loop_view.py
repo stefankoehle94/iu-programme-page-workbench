@@ -1,0 +1,156 @@
+"""The release loop in plain words (the user, 2026-12-03: "is the loop properly shown and explain
+to the users whats going on?" → "Yes, build it"). Reads only what the pipeline wrote:
+report.rounds (failed, rejected, readability), fresh_checks / fresh_check, stopped, stop_card,
+data/requests/<slug>__facts.result.json (research) and data/pages/<slug>/progress.json (live).
+A field that is missing says "not recorded"; nothing is guessed.
+
+  stop_sentence(report)            "Released after 3 rounds" / "Stopped after round 4: 2 rounds
+                                   without progress" / "Stopped: 6 rounds used"
+  round_lines(report, cfg)         one line per round: failed, fixed, newly failing, rejected,
+                                   fresh-check findings
+  research_lines(result, labels)   per missing fact: found / not found / needs you
+  fresh_line(report)               the fresh check's verdict
+  readability_line(round, target)  "Readability 58 (with fixed terms: 45) · target 60"
+  progress_line(progress, cfg)     "Round 2 of 6 · reviser fixing … · 3 checks still open"
+  stop_card_context(report, programme, cfg)
+                                   report.stop_card in the 4-part card format
+"""
+from __future__ import annotations
+
+import re
+
+from app.page_checks import NAMES, check_ui, row_of
+
+NR = "not recorded"
+
+
+def _label(name: str, cfg) -> str:
+    key = row_of(cfg).get(name)
+    return ((check_ui(cfg).get(key) or {}).get("name") if key else None) \
+        or NAMES.get(name) or str(name).replace("_", " ").capitalize()
+
+
+def _labels(names, cfg) -> str:
+    out = []
+    for n in names:
+        lab = _label(n, cfg)
+        if lab not in out:
+            out.append(lab)
+    return ", ".join(out)
+
+
+def _rounds(report) -> list[dict]:
+    r = report.get("rounds") if isinstance(report, dict) else None
+    return [x for x in r if isinstance(x, dict)] if isinstance(r, list) else []
+
+
+def stop_sentence(report) -> str:
+    report = report if isinstance(report, dict) else {}
+    n = len(_rounds(report))
+    status = report.get("status") or (report.get("decision") or {}).get("status")
+    if status == "auto_released":
+        done = report.get("passed_round") or n
+        return f"Released after {done} round{'s' if done != 1 else ''}" if done else \
+            "Released (rounds not recorded)"
+    why = report.get("stopped")
+    if not isinstance(why, str) or not why.strip():
+        return f"Why it stopped: {NR}"
+    m = re.match(r"no progress in (\d+) rounds", why)
+    if m:
+        return f"Stopped after round {n}: {m.group(1)} rounds without progress"
+    m = re.match(r"rounds ran out \((\d+)\)", why)
+    if m:
+        return f"Stopped: {m.group(1)} rounds used"
+    return f"Stopped: {why.strip()}"
+
+
+def round_lines(report, cfg) -> list[str]:
+    fresh = {fc.get("round"): fc for fc in (report or {}).get("fresh_checks") or []
+             if isinstance(fc, dict)}
+    out, prev = [], None
+    for i, r in enumerate(_rounds(report), 1):
+        n = r.get("round") or i
+        parts = [f"Round {n}", r.get("agent") or f"agent {NR}"]
+        failed = r.get("failed") if isinstance(r.get("failed"), list) else None
+        if failed is None:
+            parts.append(f"failed: {NR}")
+        else:
+            parts.append(f"failed: {_labels(failed, cfg) or 'nothing'}")
+            if prev is not None:
+                fixed = [x for x in prev if x not in failed]
+                new = [x for x in failed if x not in prev]
+                if fixed:
+                    parts.append(f"fixed: {_labels(fixed, cfg)}")
+                if new:
+                    parts.append(f"newly failing: {_labels(new, cfg)}")
+        if r.get("rejected"):
+            parts.append(f"rejected: {r['rejected']}")
+        fc = fresh.get(n)
+        if fc and not fc.get("agree"):
+            k = len(fc.get("findings") or [])
+            parts.append(f"fresh check: {k} finding{'s' if k != 1 else ''}")
+        out.append(" · ".join(parts))
+        prev = failed if failed is not None else prev
+    return out
+
+
+_RESEARCH = {"found": "found", "not_found": "not found", "needs_hand_save": "needs you",
+             "needs_approval": "needs you"}
+
+
+def research_lines(result, labels: dict) -> list[str]:
+    res = (result or {}).get("results") if isinstance(result, dict) else None
+    out = []
+    for field, r in (res.items() if isinstance(res, dict) else []):
+        if not isinstance(r, dict):
+            continue
+        word = _RESEARCH.get(r.get("status"), r.get("status") or NR)
+        out.append(f"{labels.get(field, field)}: {word}"
+                   + (f" ({r['reason']})" if r.get("reason") and word == "needs you" else ""))
+    return out
+
+
+def fresh_line(report) -> str:
+    fc = (report or {}).get("fresh_check")
+    if not isinstance(fc, dict):
+        return f"Fresh check: {NR}"
+    k = len(fc.get("findings") or [])
+    head = f"Fresh check (a new reader, round {fc.get('round', NR)})"
+    return f"{head}: agrees" if fc.get("agree") else \
+        f"{head}: disagrees · {k} finding{'s' if k != 1 else ''}"
+
+
+def readability_line(rnd, target) -> str:
+    r = (rnd or {}).get("readability") if isinstance(rnd, dict) else None
+    t = f" · target {target:g}" if isinstance(target, (int, float)) else f" · target {NR}"
+    if not isinstance(r, dict) or not isinstance(r.get("prose_score"), (int, float)):
+        return f"Readability: {NR}{t}"
+    allw = r.get("prose_score_all_words")
+    return (f"Readability {r['prose_score']:.0f}"
+            + (f" (with fixed terms: {allw:.0f})" if isinstance(allw, (int, float)) else "") + t)
+
+
+def progress_line(p, cfg) -> str | None:
+    if not isinstance(p, dict) or p.get("done") or not isinstance(p.get("round"), int):
+        return None
+    parts = [f"Round {p['round']} of {p.get('max_rounds') or NR}",
+             f"{p.get('agent') or f'agent {NR}'}"
+             + (f" fixing {_labels(p['fixing'], cfg)}" if p.get("fixing") else "")]
+    if isinstance(p.get("open"), int):
+        parts.append(f"{p['open']} check{'s' if p['open'] != 1 else ''} still open")
+    return " · ".join(parts)
+
+
+def stop_card_context(report, programme: str, cfg) -> dict | None:
+    card = (report or {}).get("stop_card")
+    if not isinstance(card, dict):
+        return None
+    act = card.get("action") if isinstance(card.get("action"), dict) else {}
+    why = stop_sentence(report)
+    if act.get("for") and act.get("why"):
+        why += f" · {_label(act['for'], cfg)}: {act['why']}"
+    return {"about": f"{programme} · overview page",
+            "tried": round_lines(report, cfg) or [NR],
+            "why_not": why,
+            "ways": [f"{act.get('label') or 'Rebuild the page'}"
+                     + (f": for {_label(act['for'], cfg)}" if act.get("for") else "")]}
