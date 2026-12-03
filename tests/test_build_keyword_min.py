@@ -335,7 +335,8 @@ def test_keyword_poor_page_every_round_never_releases(tmp_path):
     assert result["report"]["decision"]["reason"].startswith("keywords below minimum")
     rnd = result["report"]["rounds"][0]
     assert {"keyword_minimum", "keyword_placement"} <= set(rnd["failed"])
-    assert len(result["report"]["rounds"]) == fx.settings()["max_rounds"]
+    # no progress: round 1, then 2 rounds without progress (the user 2026-12-03)
+    assert len(result["report"]["rounds"]) == min(3, fx.settings()["max_rounds"])
 
 
 def test_page_fixed_by_the_reviser_in_round_2_releases(tmp_path):

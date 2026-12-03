@@ -297,13 +297,15 @@ def test_fail_then_reviser_fixes_in_two_rounds_and_gets_the_failure_report(tmp_p
 
 
 def test_always_failing_ends_as_exception_after_max_rounds_from_settings(tmp_path):
-    for max_rounds in (2, 4):
+    """Hard cap from settings; an unchanged failing page also stops after 2 rounds without
+    progress (the user 2026-12-03), whichever comes first."""
+    for max_rounds, want in ((2, 2), (4, 3)):
         runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[BAD_NUMBER])
         result = run(runner, tmp_path=tmp_path, max_rounds=max_rounds)
         assert result["status"] == "exception"
-        assert len(result["report"]["rounds"]) == max_rounds
-        assert (runner.count("writer"), runner.count("reviser")) == (1, max_rounds - 1)
-        assert result["report"]["reason"]
+        assert len(result["report"]["rounds"]) == want
+        assert (runner.count("writer"), runner.count("reviser")) == (1, want - 1)
+        assert result["report"]["reason"] and result["report"]["stopped"]
 
 
 def test_a_score_below_target_keeps_the_page_out_of_review(tmp_path):

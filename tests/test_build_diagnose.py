@@ -354,7 +354,8 @@ def test_a_page_that_stays_weak_is_released_not_an_exception_and_stops_spending(
     # code review 2026-12-02: a round that fixes nothing ends the loop (no more spend)
     runner = FakeRunner(writer_outputs=[fd.weak_cost_output()], reviser_outputs=[fd.weak_cost_output()])
     result = fd.run_loop(runner, tmp_path, max_rounds=3)
-    assert result["status"] == "auto_released" and runner.count("reviser") == 1
+    # stops after 2 rounds without progress (the user 2026-12-03), then releases the best
+    assert result["status"] == "auto_released" and runner.count("reviser") == 2
     assert result["report"]["passed_round"] in (1, 2)
 
 

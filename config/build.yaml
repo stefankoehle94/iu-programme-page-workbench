@@ -104,6 +104,25 @@ tone_voice:
     jargon: "No insider or marketing jargon (Kompetenzen, ganzheitlich, innovativ, Synergien)."
     style: "Short, concrete sentences that say what the reader can do; no empty filler."
 
+# Release-worthy (the user 2026-12-03: "run loops until its release worthy without inventing
+# anything"), written down once. A page is released only when ALL hold:
+#   gates       every gate passes (a check the user accepted excepted)
+#   score       the weighted score reaches config/settings.yaml target_score
+#   top_facts   every top fact is on the page or is a gap the user accepted
+#   nothing_invented  these fact gates pass in the released round; a round that fails more of
+#               them than the best round is rejected and the next round revises the best one
+release_worthy:
+  gates: all
+  score: target
+  top_facts: present_or_accepted_gap
+  nothing_invented: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, external_framing, price_label]
+
+# The loop (the user 2026-12-03): run until release-worthy; stop early when this many rounds in
+# a row make no progress (fewer invented claims, failed gates, missing keywords, weak or
+# partly-backed sections, or readability points); hard cap: settings.yaml max_rounds.
+loop:
+  stop_after_no_progress: 2
+
 # Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,
 # in this order. The report shows each round's groups (status = worst member).
 check_groups:

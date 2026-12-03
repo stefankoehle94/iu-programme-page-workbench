@@ -231,6 +231,15 @@ def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
     return out + [r for r in rows if r.get("name") not in used]
 
 
+def round_rank(*, failed, not_run, kw_missing, total, invented_gates) -> tuple:
+    """Which round is best (lower = better): fewest invented claims first (a failed
+    nothing_invented gate, config build.yaml release_worthy), then fewest failed gates, not
+    run checks, missing keywords, then the higher score (the user 2026-12-03: "without
+    inventing anything")."""
+    invented = sum(1 for g in failed if g in set(invented_gates or []))
+    return (invented, len(failed), len(not_run), kw_missing, -total)
+
+
 def readability_gap(target, score, reach: dict) -> float:
     """Points below the readability target that are worth a reviser round. 0 when there is
     no target, the target is met, or the subject's words put it out of reach (readability_reach)."""
@@ -755,6 +764,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                          for s in build_cfg["sections"] if s.get("question")]
     read_target = (rules.get("readability") or {}).get("target_min")
     best, candidate, prev_page, prev_failures = None, None, None, None
+    # release-worthy loop (the user 2026-12-03): stop after N rounds without progress
+    invented_gates = (build_cfg.get("release_worthy") or {}).get("nothing_invented") or []
+    stop_after = int((build_cfg.get("loop") or {}).get("stop_after_no_progress") or 2)
+    best_progress, stale, best_base = None, 0, None
     read_tried: list[dict] = []
     kw_cfg = build_cfg.get("keywords") or {}
 
@@ -910,10 +923,16 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         weak = weak_sections(rnd["refinement"], build_cfg)
         kw_missing = len(kw.issues) if status(kw) == "fail" and "keyword_minimum" not in accepted \
             else 0
-        rank = (len(failed), len(round_not_run), kw_missing, -sc["total"])
+        rank = round_rank(failed=failed, not_run=round_not_run, kw_missing=kw_missing,
+                          total=sc["total"], invented_gates=invented_gates)
+        # a rewrite that invents a claim (more failed nothing_invented gates than the best
+        # round) is rejected: the next round revises the best round, not this one
+        rnd["rejected"] = (f"adds an unbacked claim ({', '.join(g for g in failed if g in invented_gates)})"
+                           if best is not None and rank[0] > best[0][0] else None)
+        is_best = best is None or rank < best[0]
         this = {"page": page, "html": html, "verdict": verdict, "n": n, "sc": sc,
                 "checks": checks, "not_run": round_not_run, "faq_dropped": faq_dropped}
-        if best is None or rank < best[0]:
+        if is_best:
             best = (rank, page, html, n, verdict)
         read_score = round(100 * sc["parts"]["readability"], 1)
         # readability is a score, not a gate, but below target it still gets reviser rounds
@@ -932,6 +951,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         partly = [v["id"] for v in verdict.get("sentences") or [] if v.get("verdict") == "partly"
                   and not str(v.get("id", "")).startswith(("box:", "table:"))]
         rnd["partly"] = partly
+        progress = rank[:4] + (len(weak), len(partly), read_gap, rank[4])
+        if best_progress is None or progress < best_progress:
+            best_progress, stale = progress, 0
+        else:
+            stale += 1
         if not failed and sc["total"] >= settings["target_score"]:
             if not kw_missing and not weak and not read_gap and not partly:
                 return finish(this)
@@ -939,13 +963,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             # sentence is only partly backed or the page reads too hard: keep the best such
             # round and try again while rounds remain
             cand_rank = (kw_missing, len(weak), len(partly), read_gap, -sc["total"])
-            no_progress = candidate is not None and cand_rank[:3] >= candidate[0][:3]
             if candidate is None or cand_rank < candidate[0]:
                 candidate = (cand_rank, this)
-            if no_progress and not read_gap:
-                # another round fixed no keyword, weak section or partly sentence: stop spending and
-                # release the best candidate (code review 2026-12-02). Not while readability
-                # is below target: that runs until the rounds run out.
+            if stale >= stop_after:
+                # rounds that fixed nothing (no keyword, weak section, partly sentence or
+                # readability point): stop spending and release the best candidate
+                report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
                 return finish(candidate[1])
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         prev_failures["faq_dropped"] = faq_dropped
@@ -971,6 +994,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                             "below_target": read_score < read_target,
                                             "hardest": hard}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
+        if is_best:
+            best_base = (page, prev_failures)
+        elif rnd["rejected"] and best_base is not None:
+            prev_page, prev_failures = best_base
+        if stale >= stop_after:
+            report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
+            break
+    report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
 
     if candidate is not None:
         return finish(candidate[1])
@@ -979,7 +1010,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     decision_not_run[:] = kept["not_run"]
     below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
                   and g["status"] == "fail" and g.get("issues")), None)
-    reason = (f"no pass after {settings['max_rounds']} rounds; kept round {best[3]} "
+    reason = (f"no pass after {len(report['rounds'])} rounds ({report['stopped']}); kept round {best[3]} "
               f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
               f"{', '.join(kept['not_run']) or 'none'}; score "
               f"{kept['score']['total']}, target {settings['target_score']})")

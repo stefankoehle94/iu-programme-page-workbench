@@ -115,9 +115,11 @@ def test_new_release_closes_old_blocked_exception(tmp_path):
 
 
 def test_gates_still_failing_after_max_rounds_is_hard_fail(tmp_path):
-    """Page builder mapping: max rounds used and the kept round still has failed gates."""
+    """Page builder mapping: the loop gave up (here: 2 rounds without progress, 2026-12-03)
+    and the kept round still has failed gates."""
     report(tmp_path, "exception", "no pass after 3 rounds", kept_round=3,
-           rounds=[{"round": i, "failed": ["du"]} for i in (1, 2, 3)])
+           rounds=[{"round": i, "failed": ["du"]} for i in (1, 2, 3)],
+           stopped="no progress in 2 rounds after round 1")
     go(tmp_path, FakeRunner({"write": 1}))
     kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
     assert kinds == ["hard_fail_3x"]
@@ -138,6 +140,14 @@ def test_stale_report_from_last_run_is_never_released(tmp_path):
     out = go(tmp_path, NoReport())
     kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
     assert out["status"] == "exception" and "ready_to_publish" not in kinds
+
+
+def test_plant_stopped_for_another_reason_with_rounds_left_is_release_blocked(tmp_path):
+    report(tmp_path, "exception", "not run: keyword_fit", kept_round=1,
+           rounds=[{"round": 1, "failed": ["du"]}], stopped="rounds ran out (1)")
+    go(tmp_path, FakeRunner({"write": 1}))
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["release_blocked"]
 
 
 def test_release_closes_old_hard_fail(tmp_path):
