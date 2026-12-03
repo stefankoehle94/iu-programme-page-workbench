@@ -23,6 +23,12 @@ tiers:
       - www.wissenschaftsrat.de    # approved 2026-12-02 (institutional accreditation)
       - www.hochschulkompass.de    # approved 2026-12-02 (HRK register; 503 to robots so far)
       - antrag.akkreditierungsrat.de   # approved 2026-12-02, HAND-SAVED ONLY (robots block)
+      # approved by the user 2026-12-03 (Q4 "Yes, all four"; docs/fact_model.md §3)
+      - statistik.arbeitsagentur.de    # Statistik der BA: Engpassanalyse (no robots.txt)
+      - job-futuromat.iab.de           # IAB Job-Futuromat (no robots.txt)
+      - www.iab.de                     # IAB
+      - www.bibb.de                    # BIBB-IAB QuBe projections
+      - www.destatis.de                # Destatis (dl-de/by-2-0); robots blocks /SiteGlobals/
   3:
     label: Research (only when a claim needs it; backs no field yet)
     domains: []
@@ -58,19 +64,29 @@ publishers:
   www.kmk.org:                   {publisher: "Kultusministerkonferenz", licence: "Zitat mit Quellenangabe"}
   www.wissenschaftsrat.de:       {publisher: "Wissenschaftsrat", licence: "Zitat mit Quellenangabe"}
   www.hochschulkompass.de:       {publisher: "Hochschulrektorenkonferenz (Hochschulkompass)", licence: "Zitat mit Quellenangabe"}
+  statistik.arbeitsagentur.de:   {publisher: "Statistik der Bundesagentur für Arbeit", licence: "frei nutzbar mit Quellenangabe © Statistik der Bundesagentur für Arbeit"}
+  job-futuromat.iab.de:          {publisher: "Institut für Arbeitsmarkt- und Berufsforschung (IAB)", licence: "Zitat mit Quellenangabe"}
+  www.iab.de:                    {publisher: "Institut für Arbeitsmarkt- und Berufsforschung (IAB)", licence: "Zitat mit Quellenangabe"}
+  www.bibb.de:                   {publisher: "Bundesinstitut für Berufsbildung (BIBB)", licence: "Zitat mit Quellenangabe"}
+  www.destatis.de:               {publisher: "Statistisches Bundesamt (Destatis)", licence: "dl-de/by-2-0"}
 # Which external field each independent domain may prove. A domain proves nothing else.
 independent_fields:
   akkreditierungsrat.de:         [accreditation]
   antrag.akkreditierungsrat.de:  [accreditation]
   zfu.de:                        []         # ZFU approval is not one of our fields yet
   www.xn--bafg-7qa.de:           [public_funding]
-  web.arbeitsagentur.de:         [career_fields, next_degree]   # next_degree: the user, 2026-12-02 ("Yes, allow it"); general info about the subject only
+  web.arbeitsagentur.de:         [career_fields, next_degree]   # NOT career_pay: BERUFENET pages are on this host too; Entgeltatlas pay needs a path-level rule once its address is verified (2026-12-03)   # next_degree: the user, 2026-12-02 ("Yes, allow it"); general info about the subject only
   www.kmk.org:                   [next_degree, state_recognition, admission_legal_basis]
   www.wissenschaftsrat.de:       [accreditation]
   www.hochschulkompass.de:       [state_recognition]
+  statistik.arbeitsagentur.de:   [career_demand]
+  job-futuromat.iab.de:          [career_future]
+  www.iab.de:                    [career_future]
+  www.bibb.de:                   [career_future]
+  www.destatis.de:               [career_pay]
 # The pipeline never requests these hosts (their robots.txt blocks robots). Only a person saves
 # a page there; `python -m pipeline.run import-source` stores it as hand-saved (Stefan, 2026-12-02).
-hand_saved_only_hosts: [antrag.akkreditierungsrat.de]
+hand_saved_only_hosts: [antrag.akkreditierungsrat.de, zfu.de]   # zfu.de: Q3, blocks named AI crawlers
 # Independent pages are FOUND by rule for every programme: config/source_rules.yaml
 # (pipeline/discover.py). No hand-picked per-programme URLs (Stefan, 2026-12-02).
 independent_pages: []

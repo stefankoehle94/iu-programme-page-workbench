@@ -36,6 +36,9 @@
 
 - Phase A (2026-12-03): writing rules with a source and a good/bad example per rule made the guideline rows quotable for the reviser; keep the row texts the config looks up (`guidelines: contains`) stable.
 
+- 2026-12-03 Phase B: an additive record (new keys, old keys kept) let the fact model change without breaking the page builder. One code review per part found 3–4 real bugs each time, all before merge.
+- Read a per-field blueprint (used_in) from the page builder's own config instead of copying it, so the two can't drift.
+
 ## What went wrong
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
   position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
@@ -81,6 +84,8 @@
 - The decision step's trim compared value vs quote only and turned role titles into their descriptions. A new evidence key (heading) must reach every step that reads the quote.
 
 - Phase A: replacing a whole doc dropped an unapproved draft section; restored it. Edit docs section by section, never overwrite.
+
+- 2026-12-03: listing a field for a whole host (web.arbeitsagentur.de) would also ask unrelated pages on that host (BERUFENET) for it. Host-level allowlists need a path rule when one host serves several tools.
 
 ## Change for the real run
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.
