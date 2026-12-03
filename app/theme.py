@@ -158,6 +158,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 .wb-checksum{display:flex;gap:16px;flex-wrap:wrap;font:16px/1.4 var(--wb-font);margin:4px 0 12px}
 .wb-checksum b{font-weight:700}
 /* Phase B (docs/workbench_design_system.md R5): status as a word, 4 kinds, IU tokens only */
+.wb-check-line{font:16px/1.5 var(--wb-font);color:var(--wb-text);margin:8px 0 4px}
+.wb-reason{color:var(--wb-text);margin-left:8px}
+.wb-more{margin:4px 0 16px;font:14px/1.45 var(--wb-font);color:var(--wb-muted)}
+.wb-more summary{cursor:pointer;text-decoration:underline;color:var(--wb-text)}
 .wb-tag{display:inline-block;padding:2px 8px;border-radius:4px;font:700 12px/1.4 var(--wb-font);
   text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border:1px solid transparent}
 .wb-tag-needs{color:var(--wb-error);background:var(--wb-error-light)}

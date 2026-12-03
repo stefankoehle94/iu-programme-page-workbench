@@ -589,8 +589,14 @@ def page_detail(prog: dict, row: dict) -> None:
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
     st.subheader("Checks on this page")
+    try:
+        bcfg = load_yaml("config/build.yaml")
+    except (OSError, yaml.YAMLError):
+        bcfg = {}                            # no config: code names, built-in groups
+    gmap = page_checks.group_map(bcfg)
+    checks = page_checks.apply_ui(checks, page_checks.check_ui(bcfg))
     st.html(page_checks.summary_html(checks))
-    for g in page_checks.grouped(checks):
+    for g in page_checks.grouped(checks, gmap, page_checks.group_order(bcfg)):
         head = (f"{g['group']} · " + " · ".join(
             f"{n} {w}" for n, w in ((g["failed"], "failed"), (g["not_run"], "not run"),
                                     (g["notes"], "notes"), (g["passed"], "passed")) if n))
@@ -598,7 +604,7 @@ def page_detail(prog: dict, row: dict) -> None:
                          expanded=bool(g["failed"])):
             for c in g["rows"]:
                 if c["status"] in ("fail", "not_run"):
-                    _failed_check(c, row, pid)
+                    _failed_check(c, row, pid, gmap)
             rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
             if rest:
                 st.html(page_checks.rows_html(rest))
@@ -607,22 +613,24 @@ def page_detail(prog: dict, row: dict) -> None:
     page_data_panel(prog)
 
 
-def _failed_check(c: dict, row: dict, pid: str) -> None:
-    """Reset checklist item 12: what the agents tried, why it still fails, what you can do now
-    and the button that does it. The build report's open_checks decide the action; a check
-    the report doesn't explain falls back to the round history."""
+def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None) -> None:
+    """One visible line (tag · name · one-sentence reason) with its button right under it;
+    what the agents tried, why it still fails, what the button does and what the check
+    measures sit under Read more (the user's decision 1, 2026-12-03; R4, R10). The build
+    report's open_checks decide the action; otherwise the round history does."""
     if isinstance(c.get("open"), dict):
         x = page_checks.explain_open(c["open"])
     else:
-        x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
-    st.html(f"<div class='wb-fail-row'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
-            f"<dl class='wb-check'><dt>What the agents tried</dt><dd>{escape(x['tried'])}</dd>"
-            f"<dt>Why it still fails</dt><dd>{escape(x['why'])}</dd>"
-            f"<dt>What you can do</dt><dd>{escape(x['do'])}</dd></dl></div>")
+        x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
+                                        group_of=group_of)
+    st.html(f"<div class='wb-check-line'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
+            f" <span class='wb-reason'>{escape(page_checks.reason(c.get('why') or x['why']))}</span></div>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
-    if kws:
-        st.html("<p class='wb-small'>Missing keywords: " + escape(" · ".join(
-            f"{k.get('keyword')} ({k.get('why')})" for k in kws if isinstance(k, dict))) + "</p>")
+    _check_buttons(c, row, pid, x)
+    st.html(page_checks.read_more_html(c, x, keywords=kws))
+
+
+def _check_buttons(c: dict, row: dict, pid: str, x: dict) -> None:
     key = f"fc-{c['name']}"
     if "label" in x:                                   # an open check from the report
         _open_action(x["button"], x["label"], c, row, pid, key)

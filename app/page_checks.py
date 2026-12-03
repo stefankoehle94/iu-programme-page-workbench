@@ -11,6 +11,7 @@ Read only. A check that didn't run reads "not run", never "passed".
 """
 from __future__ import annotations
 
+import re
 from html import escape as _e
 
 from app import ui
@@ -55,7 +56,7 @@ def _as_list(v) -> list:
 
 
 def _row(name, status, checked="", why="", evidence=(), history=()) -> dict:
-    return {"name": name, "label": NAMES.get(name) or LABELS.get(name) or name.replace("_", " "),
+    return {"name": name, "label": NAMES.get(name) or LABELS.get(name) or name.replace("_", " ").capitalize(),
             "status": status, "checked": checked, "why": why, "evidence": list(evidence),
             "history": list(history), "next": NEXT[status]}
 
@@ -143,7 +144,7 @@ def summary_html(rows: list[dict]) -> str:
 def rows_html(rows: list[dict]) -> str:
     body = "".join(
         f"<tr><td>{ui.check_tag_html(r['status'])}</td><td><b>{_e(r['label'])}</b>"
-        + (f"<br><span class='wb-checked'>{_e(r['checked'])}</span>" if r["checked"] else "")
+        + "".join(f"<br><span class='wb-checked'>{_e(t)}</span>" for t in (r.get("line"), r["checked"]) if t)
         + f"</td><td>{_e(r['why'] or ('—' if r['status'] == 'pass' else ''))}</td>"
         f"<td class='wb-checked'>{_e(' · '.join(r['history']))}</td></tr>" for r in rows)
     return ("<table class='wb-pages'><tr><th></th><th>Check</th><th>Why</th><th>Rounds</th></tr>"
@@ -169,13 +170,16 @@ GROUP_OF = {
 }
 
 
-def grouped(rows: list[dict]) -> list[dict]:
-    """[{group, rows (failed first), failed, not_run, notes, passed}] in GROUP_ORDER; a check
-    no group knows goes to 'Other checks', never dropped."""
+def grouped(rows: list[dict], group_of: dict | None = None,
+            order: list[str] | None = None) -> list[dict]:
+    """[{group, rows (failed first), failed, not_run, notes, passed}] in the config's group
+    order (GROUP_ORDER without config); a check no group knows goes to 'Other checks', never
+    dropped."""
+    group_of = group_of or GROUP_OF
     out: dict[str, list] = {}
     for r in rows:
-        out.setdefault(GROUP_OF.get(r["name"], "Other checks"), []).append(r)
-    order = GROUP_ORDER + ["Other checks"]
+        out.setdefault(group_of.get(r["name"], "Other checks"), []).append(r)
+    order = list(order or GROUP_ORDER) + ["Other checks"]
     return [{"group": g, "rows": sorted(out[g], key=lambda r: ORDER.index(r["status"])),
              **{k: sum(r["status"] == st for r in out[g])
                 for k, st in (("failed", "fail"), ("not_run", "not_run"), ("notes", "note"),
@@ -208,10 +212,10 @@ def fact_items(open_items: list[dict]) -> bool:
     return any(e.get("exception_kind") in FACT_KINDS for e in open_items or [])
 
 
-def explain_failure(r: dict, open_items: bool) -> dict:
+def explain_failure(r: dict, open_items: bool, group_of: dict | None = None) -> dict:
     """What the agents tried · why it still fails · what the user can do now + the one button.
     Only from the report: tries from the round history, the reason from the check's issues."""
-    group = GROUP_OF.get(r["name"], "Other checks")
+    group = (group_of or GROUP_OF).get(r["name"], "Other checks")
     rounds = [h for h in r.get("history") or [] if h.startswith("round ")]
     if r["status"] == "not_run":
         return {"tried": "The check couldn't run.",
@@ -225,7 +229,7 @@ def explain_failure(r: dict, open_items: bool) -> dict:
         return {"tried": tried, "why": why, "button": "decide",
                 "do": "Decide on the open item at the top of this page (add proof or accept "
                       "the gap)."}
-    do, button = _DO[group]
+    do, button = _DO.get(group, _DO["Other checks"])
     return {"tried": tried, "why": why, "do": do, "button": button}
 
 
@@ -304,3 +308,96 @@ def bug_text(item: dict, page_id: str) -> str:
     x = explain_open(item)
     return (f"Page: {page_id}\nCheck: {item.get('name')} ({item.get('status')})\n"
             f"Owner: {item.get('owner')}\nTried: {x['tried']}\nWhy it still fails: {x['why']}")
+
+
+# ---------- one line + Read more (Phase B part 2; the user's decision 1, 2026-12-03) ----------
+# Names, one-line descriptions and explanations come from config/build.yaml
+# check_fixes.<name>.ui = {name, line, explain} (Build pages' check config). A merged check lists
+# its old names in check_fixes.<name>.merges; old reports keep working. No ui block = the code
+# name and no explanation: nothing is invented here.
+
+def _fixes(cfg) -> dict:
+    f = cfg.get("check_fixes") if isinstance(cfg, dict) else None
+    return f if isinstance(f, dict) else {}
+
+
+def check_ui(cfg) -> dict:
+    """{check name (and each merged old name): {name, line, explain}}."""
+    own, merged = {}, {}
+    for name, fix in _fixes(cfg).items():
+        u = fix.get("ui") if isinstance(fix, dict) else None
+        if not isinstance(u, dict) or not u.get("name"):
+            continue
+        entry = {k: str(u.get(k) or "") for k in ("name", "line", "explain")}
+        own[name] = entry
+        for m in fix.get("merges") or []:
+            if isinstance(m, str):
+                merged.setdefault(m, {**entry, "merged": True})
+    return {**merged, **own}                 # a check's own ui block wins over a merge
+
+
+def group_map(cfg) -> dict:
+    """{check name: group label} from config check_groups (merged old names included);
+    GROUP_OF when the config has no usable groups."""
+    gs = cfg.get("check_groups") if isinstance(cfg, dict) else None
+    out = {}
+    for g in gs if isinstance(gs, list) else []:
+        if not isinstance(g, dict) or not g.get("label"):
+            continue
+        for c in g.get("checks") or []:
+            if not isinstance(c, str):
+                continue
+            out[c] = g["label"]
+            fix = _fixes(cfg).get(c)
+            for m in (fix.get("merges") or []) if isinstance(fix, dict) else []:
+                if isinstance(m, str):
+                    out.setdefault(m, g["label"])
+    return {**GROUP_OF, **out}               # old report names keep their group
+
+
+def group_order(cfg) -> list[str]:
+    gs = cfg.get("check_groups") if isinstance(cfg, dict) else None
+    labels = [g["label"] for g in gs if isinstance(g, dict) and g.get("label")] \
+        if isinstance(gs, list) else []
+    return labels or GROUP_ORDER
+
+
+def apply_ui(rows: list[dict], ui_text: dict) -> list[dict]:
+    """Each row gets its plain name, its one line and its explanation (empty when unknown)."""
+    out = []
+    for r in rows:
+        u = ui_text.get(r["name"]) or {}
+        label = u.get("name") or r["label"]
+        if u.get("merged"):                  # an old report's name: say which part it was
+            label = f"{label} · {r['label']}"
+        out.append({**r, "label": label, "line": u.get("line", ""),
+                    "explain": u.get("explain", "")})
+    return out
+
+
+def reason(text: str, max_words: int = 20) -> str:
+    """The first sentence, at most ~20 words (R6); the full text stays under Read more."""
+    t = " ".join(str(text or "").split())
+    if not t:
+        return ""
+    t = re.split(r"(?<=[.?!])\s+(?=[A-ZÄÖÜ])", t, maxsplit=1)[0]   # never after "e.g." or "2.5"
+    words = t.split()
+    return t if len(words) <= max_words else " ".join(words[:max_words]) + " …"
+
+
+def read_more_html(row: dict, x: dict, keywords: list | None = None) -> str:
+    """R4: one Read more, nothing nested inside it. Everything is escaped text."""
+    found = " ".join(str(row.get("why") or "").split())
+    parts = [("What the check found", found if found and found != x.get("why") else ""),
+             ("What the agents tried", x.get("tried")), ("Why it still fails", x.get("why")),
+             ("What the button does", x.get("do"))]
+    if keywords:
+        parts.append(("Missing keywords", " · ".join(
+            f"{k['keyword']}" + (f" ({k['why']})" if k.get("why") else "")
+            for k in keywords if isinstance(k, dict) and k.get("keyword"))))
+    measures = " ".join(t for t in (row.get("line"), row.get("explain")) if t)
+    if measures:
+        parts.append(("What this check measures", measures))
+    body = "".join(f"<dt>{_e(a)}</dt><dd>{_e(str(b))}</dd>" for a, b in parts if b)
+    return ("<details class='wb-more'><summary>Read more</summary>"
+            f"<dl class='wb-check'>{body}</dl></details>")
