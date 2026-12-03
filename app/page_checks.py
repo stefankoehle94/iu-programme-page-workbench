@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from html import escape as _e
 
+from app import ui
 from app.patterns import LABELS
 
 ORDER = ["fail", "not_run", "note", "pass"]
@@ -128,13 +129,12 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
 # ---------- compact check views (the user 2026-12-02: "too long ... scroll forever") ----------
 
 WORD = {"fail": "failed", "not_run": "not run", "note": "score notes", "pass": "passed"}
-ICONS = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
 
 
 def summary_html(rows: list[dict]) -> str:
     n = {k: sum(r["status"] == k for r in rows) for k in ORDER}
     failed = [r["label"] for r in rows if r["status"] == "fail"]
-    parts = [f"<span><b>{ICONS[k]} {n[k]} {WORD[k]}</b>"
+    parts = [f"<span>{ui.check_tag_html(k)} <b>{n[k]} {WORD[k]}</b>"
              + (f": {_e(', '.join(failed))}" if k == "fail" and failed else "") + "</span>"
              for k in ORDER if n[k]]
     return "<div class='wb-checksum'>" + "".join(parts) + "</div>"
@@ -142,7 +142,7 @@ def summary_html(rows: list[dict]) -> str:
 
 def rows_html(rows: list[dict]) -> str:
     body = "".join(
-        f"<tr><td>{ICONS[r['status']]}</td><td><b>{_e(r['label'])}</b>"
+        f"<tr><td>{ui.check_tag_html(r['status'])}</td><td><b>{_e(r['label'])}</b>"
         + (f"<br><span class='wb-checked'>{_e(r['checked'])}</span>" if r["checked"] else "")
         + f"</td><td>{_e(r['why'] or ('—' if r['status'] == 'pass' else ''))}</td>"
         f"<td class='wb-checked'>{_e(' · '.join(r['history']))}</td></tr>" for r in rows)

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from app import exception_view, page_picker, review
+from app import exception_view, page_picker, review, ui
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -276,7 +276,17 @@ def activity_html(items: list[dict]) -> str:
 
 
 
-def programme_table_html(rows: list[dict]) -> str:
+def _num(x: float) -> str:
+    return f"{x:.1f}".removesuffix(".0")          # 79.6 stays 79.6, never shown as 80
+
+
+def score_text(score: float, target: float | None) -> str:
+    """R6: a score always carries its target; a missing target is said, not hidden."""
+    t = _num(target) if isinstance(target, (int, float)) else "unknown"
+    return f"score {_num(score)} (target {t})"
+
+
+def programme_table_html(rows: list[dict], target: float | None = None) -> str:
     """One row per programme (reset 2026-12-02): its overview page, or 'No page yet · Create
     page' as the normal start. Each name opens the programme's page view."""
     from urllib.parse import quote
@@ -285,12 +295,13 @@ def programme_table_html(rows: list[dict]) -> str:
     out = []
     for r in rows:
         link = f"?screen=workspace&amp;page={_e(quote(r['programme'], safe=''))}"
-        if r["status"] == "no page yet":
-            page = f"<span class='wb-notrun'>No page yet · </span><a href='{link}' target='_self'>Create page</a>"
-        else:
-            score = f" · {r['score']:.1f}" if isinstance(r.get("score"), (int, float)) else ""
-            page = _e(r["status"] + score)
         n = len(r["open_items"])
+        tag = ui.page_tag_html(r["status"], n, bool(r.get("log_broken")))
+        if r["status"] == "no page yet":
+            page = f"{tag} <a href='{link}' target='_self'>Create page</a>"
+        else:
+            page = tag + (f" <span class='wb-checked'>{_e(score_text(r['score'], target))}</span>"
+                          if isinstance(r.get("score"), (int, float)) else "")
         items = ("<span class='wb-st-waits'>log can't be read</span>" if r["log_broken"]
                  else f"<span class='wb-st-waits'>{n}</span>" if n else "—")
         out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "

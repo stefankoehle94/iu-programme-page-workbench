@@ -89,12 +89,14 @@ def test_page_detail_groups_checks_and_explains_each_failure(root):
     """Reset checklist 15: six groups in a fixed order, a failed group opens, each failed check
     has its three lines and one action."""
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    groups = [e for e in at.expander if e.proto.label[:1] in "✕○!✓"]
+    from app.page_checks import GROUP_ORDER
+    groups = [e for e in at.expander if e.proto.label.split(" · ")[0] in GROUP_ORDER]
     seo = next(e for e in groups if "SEO & keywords" in e.proto.label)
-    assert seo.proto.label.startswith("✕") and seo.proto.expanded
-    assert all(not e.proto.expanded for e in groups if not e.proto.label.startswith("✕"))
+    assert "1 failed" in seo.proto.label and seo.proto.expanded
+    assert all(not e.proto.expanded for e in groups if "failed" not in e.proto.label)
+    assert not any(e.proto.label[:1] in "✕○!✓" for e in at.expander)   # words, no icons (R5)
     t = _text(at)
-    assert "✕ 1 failed" in t and "○ " in t                          # compact summary line
+    assert "wb-tag-needs'>Failed<" in t and "1 failed" in t and "Not run<" in t   # summary line
     assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
     assert "What the agents tried" in t and "What you can do" in t
 

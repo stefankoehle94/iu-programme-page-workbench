@@ -27,7 +27,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -47,10 +47,17 @@ EXAMPLES = ROOT / "tests" / "rule_examples.yaml"
 RUNS = ROOT / "data" / "runs"
 PROGRAMMES = ROOT / "config" / "programmes.yaml"
 PY = sys.executable
-ICON = {"done": "✅", "todo": "⬜", "failed": "❌", "not_built": "○"}
 WIDE = {"hide_index": True, "width": "stretch"}
 
 st.set_page_config(page_title="IU Workbench", layout="wide")
+
+
+def _target_score():
+    """target_score from config/settings.yaml (R6: a score always shows its target)."""
+    try:
+        return yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")).get("target_score")
+    except (OSError, AttributeError, yaml.YAMLError):
+        return None
 
 
 # ---------- helpers ----------
@@ -133,7 +140,8 @@ def overview_screen() -> None:
     left, right = st.columns([3, 2], gap="large")
     with left:
         st.subheader("Programmes")
-        st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT)))
+        st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT),
+                                               target=_target_score()))
     with right:
         st.subheader("Patterns across pages")
         pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
@@ -509,8 +517,7 @@ def workspace_screen() -> None:
             f"<a class='wb-tprog{' wb-tnode-on' if s == slug else ''}' "
             f"href='?screen=workspace&amp;page={escape(quote(s, safe=''))}' target='_self'>"
             f"<span>{escape(p.get('name') or s)}</span>"
-            f"<span class='wb-t-{'bad' if rows[s]['status'] in ('held back', 'status unknown') or rows[s]['open_items'] else 'nb' if rows[s]['status'] == 'no page yet' else 'ok'}'>"
-            f"{escape(rows[s]['status'])}</span></a>" for s, p in progs.items()) + "</nav>")
+            f"<span>{ui.page_tag_html(rows[s]['status'], len(rows[s]['open_items']), bool(rows[s].get('log_broken')))}</span></a>" for s, p in progs.items()) + "</nav>")
     with right:
         if not slug:
             st.subheader("Pick a programme")
@@ -520,9 +527,6 @@ def workspace_screen() -> None:
     if slug and rows[slug]["built"]:          # full content width
         st.subheader("The page")
         page_preview(progs[slug], rows[slug])
-
-
-ICON = {"fail": "✕", "not_run": "○", "note": "!", "pass": "✓"}
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -590,7 +594,7 @@ def page_detail(prog: dict, row: dict) -> None:
         head = (f"{g['group']} · " + " · ".join(
             f"{n} {w}" for n, w in ((g["failed"], "failed"), (g["not_run"], "not run"),
                                     (g["notes"], "notes"), (g["passed"], "passed")) if n))
-        with st.expander(("✕ " if g["failed"] else "○ " if g["not_run"] else "✓ ") + head,
+        with st.expander(head,
                          expanded=bool(g["failed"])):
             for c in g["rows"]:
                 if c["status"] in ("fail", "not_run"):
@@ -611,7 +615,7 @@ def _failed_check(c: dict, row: dict, pid: str) -> None:
         x = page_checks.explain_open(c["open"])
     else:
         x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]))
-    st.html(f"<div class='wb-fail-row'><b>{ICON[c['status']]} {escape(c['label'])}</b>"
+    st.html(f"<div class='wb-fail-row'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
             f"<dl class='wb-check'><dt>What the agents tried</dt><dd>{escape(x['tried'])}</dd>"
             f"<dt>Why it still fails</dt><dd>{escape(x['why'])}</dd>"
             f"<dt>What you can do</dt><dd>{escape(x['do'])}</dd></dl></div>")
@@ -773,7 +777,7 @@ def why_this_page(slug: str) -> None:
     with st.container(key="wb-why"):
         st.html("<p class='wb-eyebrow'>Why this page</p>")
         if r["status"] != "ok":
-            st.html(f"<span class='wb-notrun'>⚪ not run: {escape(r['missing'])}</span>")
+            st.html(f"{ui.check_tag_html('not_run')} <span class='wb-notrun'>{escape(r['missing'])}</span>")
             return
         st.markdown(rationale.tldr_markdown(r["tldr"]))      # escaped: shown as text only
         if r["tldr_more"]:

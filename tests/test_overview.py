@@ -306,7 +306,8 @@ def test_programme_table_links_each_programme_and_shows_its_page():
     from app.overview import programme_table_html
     html = programme_table_html([_prow()])
     assert "?screen=workspace&amp;page=p" in html and "Prog" in html and "B.A." in html
-    assert "held back · 72.0" in html and ">1<" in html
+    assert "Held back<" in html and "score 72 (target unknown)<" in html and ">1<" in html
+    assert "score 72 (target 80)" in programme_table_html([_prow()], target=80)
 
 
 def test_plant_empty_programme_says_no_page_yet_with_create_link():
