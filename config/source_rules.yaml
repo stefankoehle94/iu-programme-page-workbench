@@ -59,6 +59,7 @@ rules:
       professional_recognition:
         join_next: 2
         needs_programme_name: true
+        degrees: [bachelor]            # the entry is about Bachelor degrees
         line_pattern: "^(?P<value>Erfolgreicher Abschluss eines Bachelor-Studiengangs .{10,400}? absolviert wurde, als: staatlich anerkannte[^,]{3,60}, staatlich anerkannte[^,]{3,60}),$"
   - id: akkreditierungsrat_programme
     fields: [accreditation]

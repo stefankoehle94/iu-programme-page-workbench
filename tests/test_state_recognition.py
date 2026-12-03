@@ -143,12 +143,12 @@ def _transport(pdf: bytes):
     return httpx.MockTransport(handler)
 
 
-def _run(tmp_path, slug, name, pdf_text=WR_TEXT):
+def _run(tmp_path, slug, name, pdf_text=WR_TEXT, degree="B.A."):
     rules = [r for r in load_rules() if r["id"] in ("wissenschaftsrat_institution",
                                                     "bundesportal_sozialberufe_th")]
     discover({"slug": slug, "name": name}, rules, _real_cfg(), tmp_path,
              transport=_transport(_pdf_bytes(pdf_text)), pause_seconds=0, backoff_seconds=0)
-    raws = rule_extract_raws(slug, tmp_path, programme_name=name)
+    raws = rule_extract_raws(slug, tmp_path, programme_name=name, degree=degree)
     return build_fact_file(slug, raws, load_fields(), tmp_path, _real_cfg())
 
 
@@ -183,6 +183,39 @@ def test_professional_recognition_only_for_the_named_programme(tmp_path):
     assert pr[0]["source"]["data_as_of"] == "15. Oktober 2013"
     other = _run(tmp_path / "bwl", "betriebswirtschaftslehre", "Betriebswirtschaftslehre")
     assert not _live(other, "professional_recognition")          # planted: other programme
+
+
+
+def test_name_suffix_is_ignored_and_master_gets_no_title(tmp_path):
+    assert _live(_run(tmp_path / "a", "sa-dual", "Soziale Arbeit (dual)"),
+                 "professional_recognition")
+    assert not _live(_run(tmp_path / "b", "sa-master", "Soziale Arbeit", degree="M.A."),
+                     "professional_recognition")                 # planted: Master programme
+
+
+def test_planted_scanned_pdf_fails_loudly(tmp_path):
+    rules = [r for r in load_rules() if r["id"] == "wissenschaftsrat_institution"]
+    res = discover({"slug": "x", "name": "X"}, rules, _real_cfg(), tmp_path,
+                   transport=_transport(_pdf_bytes("")), pause_seconds=0, backoff_seconds=0)
+    d = res["decisions"][0]
+    assert d["action"] == "none" and "no text layer" in d["reason"]
+
+
+def test_pdf_hash_is_checked(tmp_path):
+    from pipeline.fetch import verify_snapshot
+    _run(tmp_path, "soziale-arbeit", "Soziale Arbeit")
+    d = next(p for p in tmp_path.iterdir() if p.name.startswith("src_wissenschaftsrat"))
+    assert verify_snapshot(d) == []
+    (d / "source.pdf").write_bytes(b"%PDF-1.4 changed")
+    assert "hash does not match source.pdf" in verify_snapshot(d)
+
+
+def test_shared_page_whose_rule_has_no_extract_gives_nothing(tmp_path):
+    from pipeline.fetch import write_snapshot as ws
+    ws(tmp_path, "https://www.kmk.org/x.html", "<html><body><p>Die IU ist seit 1999 staatlich "
+       "anerkannt.</p></body></html>", NOW, 2, {"role": "independent", "for_programme": None,
+                                                "rule": "kmk_hochschulzugang"})
+    assert rule_extract_raws("x", tmp_path, programme_name="X", degree="B.A.") == []
 
 
 import json  # noqa: E402

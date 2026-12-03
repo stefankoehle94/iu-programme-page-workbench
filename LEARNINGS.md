@@ -94,6 +94,8 @@
 
 - 2026-12-03: a fixture written from a browser look differed from the page the pipeline really renders (other sentence, other study link). Do one live run before calling a scraper rule done.
 
+- 2026-12-03: a "checked" source in a gap reason must be checked FOR THAT FIELD. A host listed for two fields made an admission page look like a failed recognition search, which hid the real causes (site in maintenance, law portal blocking bots).
+
 ## Change for the real run
 - Screens show only what really works (the user, 2026-12-03): no switch for a scheduler that doesn't exist, no form the agent can ask for in the chat.
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.

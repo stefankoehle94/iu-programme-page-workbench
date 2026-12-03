@@ -1135,23 +1135,36 @@ def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
     return {r["id"]: r.get("extract") or {} for r in rules}
 
 
-def _programme_name(slug: str) -> str | None:
+def _programme(slug: str) -> dict:
     path = ROOT / "config" / "programmes.yaml"
     progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
         if path.exists() else []
-    return next((p.get("name") for p in progs if p.get("slug") == slug), None)
+    return next((p for p in progs if p.get("slug") == slug), {})
+
+
+def _programme_name(slug: str) -> str | None:
+    return _programme(slug).get("name")
+
+
+def _programme_degree(slug: str) -> str | None:
+    return _programme(slug).get("degree")
 
 
 def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | None = None,
-                      source_ids=None, programme_name: str | None = None) -> list[dict]:
+                      source_ids=None, programme_name: str | None = None,
+                      degree: str | None = None) -> list[dict]:
     """Proposals read by rule from independent pages a source rule found for this programme, or
     from shared official pages (for every programme): one per line matching the rule's
     line_pattern (quote = the whole line, word for word). Spec options (2026-12-03):
     join_next: n -> the line plus the next n lines, joined by a space (a list on the page);
-    needs_programme_name: true -> only if the matched value names the programme."""
+    needs_programme_name: true -> only if the matched value names the programme (its name
+    without a bracketed suffix such as "(dual)"); degrees: [bachelor] -> only for programmes of
+    that level (config degree_levels)."""
     specs, out = _rule_extract_specs(rules), []
     base = Path(sources_dir)
-    name = programme_name or _programme_name(programme)
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", programme_name or _programme_name(programme) or "")
+    if degree is None:
+        degree = _programme_degree(programme)
     for d in sorted(base.iterdir()) if base.exists() else []:
         meta_path = d / "meta.json"
         if not meta_path.exists() or (source_ids is not None and d.name not in source_ids):
@@ -1163,6 +1176,8 @@ def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | Non
                  for ln in (visible_text(d.name, base) or "").splitlines()]
         lines = [ln for ln in lines if ln]
         for key, spec in specs.get(meta.get("rule"), {}).items():
+            if spec.get("degrees") and degree_level(degree) not in spec["degrees"]:
+                continue
             pattern = re.compile(spec["line_pattern"])
             n = int(spec.get("join_next") or 0)
             for i in range(len(lines)):

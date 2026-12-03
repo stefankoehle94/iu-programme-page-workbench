@@ -178,6 +178,12 @@ def verify_snapshot(d: Path) -> list[str]:
             problems.append(f"meta.{key} missing or empty")
     if not ISO_DATE.match(str(meta.get("fetched_at") or "")):
         problems.append("meta.fetched_at is not an ISO date")
+    if meta.get("pdf_hash"):                       # the original PDF kept as proof
+        pdf = d / "source.pdf"
+        if not pdf.exists():
+            problems.append("missing source.pdf")
+        elif "sha256:" + hashlib.sha256(pdf.read_bytes()).hexdigest() != meta["pdf_hash"]:
+            problems.append("hash does not match source.pdf")
     if (d / "snapshot.html").exists() and meta.get("hash"):
         raw = (d / "snapshot.html").read_bytes()
         if "sha256:" + hashlib.sha256(raw).hexdigest() != meta["hash"]:
@@ -434,7 +440,10 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                         html, pdf = pdf_to_html(r.content), r.content
                     except Exception as e:  # noqa: BLE001 - broken PDFs fail in many ways
                         return fail(url, f"PDF could not be read: {e}")
+                    if "<p>" not in html:            # scanned PDF: no text layer, no proof
+                        return fail(url, "PDF has no text layer (scanned?); save its text by hand")
                     info["content_type"] = "application/pdf"
+                    info["pdf_hash"] = "sha256:" + hashlib.sha256(pdf).hexdigest()
                 else:
                     html = r.text
             if _clean(final) != _clean(url):
