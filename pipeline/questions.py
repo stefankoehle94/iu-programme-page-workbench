@@ -181,6 +181,67 @@ def forum_questions(slug: str, sources_dir: Path, programme_name: str | None,
     return out
 
 
+GENERAL_SYSTEM = """Du schreibst Fragen aus einem Forum für Studieninteressierte allgemein um.
+Regeln:
+- Entferne alles Persönliche: Alter, Namen, Herkunft, die eigene Lage ("mit 47", "als Schweizer",
+  "in meinem Job").
+- Füge nichts hinzu: keine neue Zahl, keine Behauptung, keine neue Sache. Nutze die Wörter der
+  Frage selbst und nur einfache Fragewörter (kann, ist, gibt es, wie, was, wann, welche ...).
+- Jede Frage ist genau EINE Frage und endet mit "?". Enthält das Original zwei Fragen, gib zwei
+  Fragen zurück.
+- Enthält das Original eine Behauptung, mache daraus nur eine Frage, nie eine Aussage.
+Antworte nur im verlangten Format."""
+GENERAL_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["general"],
+                  "properties": {"general": {"type": "array", "minItems": 1, "maxItems": 3,
+                                             "items": {"type": "string"}}}}
+_WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+|\d+(?:[.,]\d+)?")
+
+
+def _words(text: str) -> list[str]:
+    return [w.lower() for w in _WORD.findall(text or "")]
+
+
+def check_general(original: str, forms: list[str], cfg: dict | None = None
+                  ) -> tuple[list[str], list[str]]:
+    """(kept, problems). A general form is kept only if it is one question ("?" once, at the
+    end), adds no number, and every word is a word of the original (same stem: the first 5
+    letters appear in an original word, or the other way round) or an allowed question word."""
+    cfg = cfg or load_topics()
+    allowed = {w.lower() for w in cfg.get("general_allowed_words") or []}
+    orig = [w for w in _words(original) if not w[0].isdigit()]
+    numbers = {w for w in _words(original) if w[0].isdigit()}
+    kept, problems = [], []
+    for f in forms or []:
+        f = _clean(f)
+        if not f.endswith("?"):
+            problems.append(f"{f!r}: not a question (a general form must stay a question)")
+            continue
+        if f.count("?") > 1:
+            problems.append(f"{f!r}: more than one question in one form (split it)")
+            continue
+        new_numbers = [w for w in _words(f) if w[0].isdigit() and w not in numbers]
+        if new_numbers:
+            problems.append(f"{f!r}: adds a number not in the original: {new_numbers}")
+            continue
+        foreign = [w for w in _words(f) if not w[0].isdigit() and w not in allowed
+                   and not any(w[:5] in o or o[:5] in w for o in orig)]
+        if foreign:
+            problems.append(f"{f!r}: uses a word not in the original: {foreign}")
+            continue
+        kept.append(f)
+    return kept, problems
+
+
+def generalise(question: str, runner, model: str, cfg: dict | None = None
+               ) -> tuple[list[str], list[str]]:
+    """The writer model's general forms of a forum question, checked by rule."""
+    answer = runner(system=GENERAL_SYSTEM, user=f"Frage:\n{question}", schema=GENERAL_SCHEMA,
+                    model=model) or {}
+    forms = [f for f in answer.get("general") or [] if isinstance(f, str)]
+    kept, problems = check_general(question, forms, cfg)
+    return list(dict.fromkeys(kept)), problems
+
+
 def _live(facts_doc: dict) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     for f in facts_doc.get("facts", []):
@@ -191,7 +252,8 @@ def _live(facts_doc: dict) -> dict[str, list[str]]:
 
 def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None,
                     programme_name: str | None = None, now: str | None = None,
-                    cfg: dict | None = None, extra: list[dict] | None = None) -> dict:
+                    cfg: dict | None = None, extra: list[dict] | None = None,
+                    generalise_runner=None, model: str | None = None) -> dict:
     """The questions file for one programme (see the module docstring). extra: questions the
     user added (kind "user"), kept and filled in like every other question."""
     cfg = cfg or load_topics()
@@ -204,9 +266,9 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         if r["kind"] != "user" and _any(skip, r["question"]):   # page prompts, not student questions
             continue
         k = _key(r["question"])
-        q = merged.setdefault(k, {"question": r["question"], "sources": [], "general": True})
+        q = merged.setdefault(k, {"question": r["question"], "sources": [], "is_general": True})
         if r["kind"] != "forum" or r.get("names_programme"):
-            q["general"] = False         # IU's own, the user's, or a forum question naming it
+            q["is_general"] = False         # IU's own, the user's, or a forum question naming it
         src = {"kind": r["kind"], "url": r["url"], "retrieved_at": r["retrieved_at"]}
         if src not in q["sources"]:
             q["sources"].append(src)
@@ -214,7 +276,25 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
     for q in merged.values():
         q["topic"] = topic_for(q["question"], cfg)
         q["fields"] = fields_for(q["question"], q["topic"], cfg)
-    missing = sorted({f for q in merged.values() for f in q["fields"] if f not in live})
+        # general form (the user's FAQ fix): forum questions through the writer model and the
+        # word check; IU's own and the user's questions are their own general form
+        forum = any(src["kind"] == "forum" for src in q["sources"]) and \
+            not any(src["kind"] != "forum" for src in q["sources"])
+        if forum and generalise_runner is not None:
+            try:
+                forms, problems = generalise(q["question"], generalise_runner, model or "", cfg)
+            except Exception as e:  # noqa: BLE001 - a model failure must show, never hide
+                forms, problems = [], [f"writer model failed: {e}"]
+            q["general_problems"] = problems
+        elif forum:
+            forms, q["general_problems"] = [], ["not generalised (no writer model in this run)"]
+        else:
+            forms = [q["question"]]
+        q["general"] = [{"question": g, "topic": topic_for(g, cfg),
+                         "fields": fields_for(g, topic_for(g, cfg), cfg)} for g in forms]
+    missing = sorted({f for q in merged.values()
+                      for f in q["fields"] + [x for g in q["general"] for x in g["fields"]]
+                      if f not in live})
     found, why = {}, {}
     if missing and research is not None:
         try:
@@ -234,12 +314,19 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         if not ids:
             reason = ("no fact field answers this question" if not q["fields"] else
                       "; ".join(f"{f} {why.get(f, 'not researched')}" for f in q["fields"]))
+        for g in q["general"]:
+            g["fact_ids"] = list(dict.fromkeys(i for f in g["fields"]
+                                               for i in live.get(f, []) + found.get(f, [])))
+            g["status"] = "answerable" if g["fact_ids"] else "gap"
         questions.append({"id": question_id(q["question"]),
                           "question": q["question"], "topic": q["topic"],
                           "sources": q["sources"], "seen": len(q["sources"]),
-                          "scope": "general" if q["general"] else "programme",
+                          "scope": "general" if q["is_general"] else "programme",
                           "fields": q["fields"], "fact_ids": ids,
-                          "status": "answerable" if ids else "gap", "gap_reason": reason})
+                          "status": "answerable" if ids else "gap", "gap_reason": reason,
+                          "general": q["general"],
+                          **({"general_problems": q["general_problems"]}
+                             if q.get("general_problems") else {})})
     questions.sort(key=lambda q: (q["status"] != "answerable", -q["seen"], q["topic"]))
     topics: dict[str, int] = {}
     for q in questions:
@@ -286,7 +373,7 @@ def _fetch_question_sources(root: Path, sources_cfg: dict, cfg: dict, transport=
 
 def research_questions(slug: str, root: Path | None = None, research=None,
                        programme_name: str | None = None, transport=None,
-                       now: str | None = None) -> dict:
+                       now: str | None = None, generalise_runner=None) -> dict:
     """Build pages' hook (agreed 2026-12-03): refresh the forum pages (cache-first), rebuild
     data/questions/<slug>.json, keep the user's own questions (sources kind "user") and fill in
     their topic, fields and facts, keep each question's first_seen, and log added/removed
@@ -301,6 +388,11 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     if research is None:
         from pipeline.research import research as research_fn
         research = lambda s, f: research_fn(s, f, root=root)  # noqa: E731
+    model = (yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+             or {}).get("agents", {}).get("writer")
+    if generalise_runner is None:          # the writer model, cached (same question = no call)
+        from pipeline.llm import cached_runner, claude_code_runner
+        generalise_runner = cached_runner(claude_code_runner)
     stamp = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     _fetch_question_sources(root, sources_cfg, cfg, transport,
                             datetime.fromisoformat(stamp.replace("Z", "+00:00")))
@@ -314,7 +406,8 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     doc = build_questions(slug, root / "data" / "sources", facts_doc, research=research,
                           programme_name=programme_name, now=stamp, cfg=cfg,
                           extra=[{"question": q["question"], **src} for q in user
-                                 for src in q["sources"] if src.get("kind") == "user"])
+                                 for src in q["sources"] if src.get("kind") == "user"],
+                          generalise_runner=generalise_runner, model=model)
     for q in doc["questions"]:
         q["first_seen"] = (old_by.get(q["id"]) or {}).get("first_seen") or stamp
     new_ids = {q["id"] for q in doc["questions"]}

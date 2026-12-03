@@ -54,3 +54,33 @@ Forums, checked against robots.txt with the pipeline's own bot name:
   ranking.
 - The forum board is not per subject, so a programme mostly gets general study-life questions
   from it.
+
+---
+
+# Follow-up: FAQ fixes (the user: "Yes, send them", via Control)
+
+## What was built
+- New topic `study_model` (Studienmodell und Dauer). It covers "Wie lange dauert …?" and
+  "Kann ich … online studieren?" for any programme. It comes after exams, so online-exam
+  questions stay exams. time_per_week is now hours per week only. Planted tests use several
+  programme names.
+- A `general` form per forum question:
+  - the writer model (config/models.yaml, cached) removes personal details and splits double
+    questions;
+  - a rule then keeps a form only if it is one question, adds no number, and uses only words of
+    the original (same stem) or listed question words.
+  - Planted tests: a new number, an added claim, a statement, and two questions in one are each
+    rejected.
+  - The original text and URL stay for the record. IU's own and the user's questions are their
+    own general form, with no model call.
+  - Each general form has its own topic, fields, fact_ids and status.
+- One more forum filter: a subject named before "Fernstudium" ("Mediengestaltung Fernstudium …").
+
+## Live check (writer model, cached; scratch folder only)
+All 11 Soziale Arbeit forum questions got valid general forms, e.g.:
+- "… mit 47: Lohnt sich das und was kann angerechnet werden?" → "Lohnt sich Soziale Arbeit im
+  Fernstudium?" + "Was kann bei Sozialer Arbeit im Fernstudium angerechnet werden?"
+
+## Open issues
+- A split part can lose its context ("Ist März nur ein Nachholtermin?"). Build should prefer
+  forms that name the subject.

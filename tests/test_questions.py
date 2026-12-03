@@ -335,6 +335,8 @@ def test_naming_iu_does_not_excuse_another_provider():
     ("Onlinestudium Technik aus dem Ausland: Welche Studiengänge gibt es?", False),
     ("Kann ich als Luxemburgerin das Abitur online per Fernstudium nachholen?", False),
     ("Studium ohne Abitur: Muss meine Berufsausbildung zum Studiengang passen?", True),
+    ("Mediengestaltung Fernstudium oder Weiterbildung – was passt besser zu mir?", False),
+    ("Was bedeutet berufsbegleitendes Studium?", True),
 ])
 def test_forum_filter_on_real_titles(q, keep):
     from pipeline.questions import about_programme
@@ -346,3 +348,92 @@ def test_general_question_naming_another_programme_is_not_general():
     from pipeline.questions import about_programme
     q = "Psychologie im Fernstudium mit 47: Lohnt sich das?"
     assert not about_programme(q, "Soziale Arbeit", load_topics())
+
+
+# ---------------- FAQ fixes (the user: "Yes, send them", 2026-12-03, via Control) ----------------
+from pipeline.questions import check_general, generalise  # noqa: E402
+
+
+@pytest.mark.parametrize("q", ["Wie lange dauert das Soziale Arbeit Studium?",
+                               "Wie lange dauert das Psychologie Studium?",
+                               "Kann ich Soziale Arbeit online studieren?",
+                               "Kann ich Betriebswirtschaftslehre online studieren?",
+                               "Wie lange studiert man Wirtschaftspsychologie?"])
+def test_planted_duration_and_online_questions_are_study_model(q):
+    cfg = load_topics()
+    t = topic_for(q, cfg)
+    assert t == "study_model"
+    assert set(fields_for(q, t, cfg)) & {"duration", "study_models", "learning_method"}
+
+
+def test_time_per_week_stays_hours_per_week():
+    assert topic_for("Wie viele Stunden pro Woche muss ich lernen?", load_topics()) == "time_per_week"
+
+
+ORIG = "Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?"
+
+
+def test_check_general_keeps_plain_rewordings():
+    ok, bad = check_general(ORIG, ["Lohnt sich ein Fernstudium Soziale Arbeit?",
+                                   "Was kann angerechnet werden?"])
+    assert ok == ["Lohnt sich ein Fernstudium Soziale Arbeit?", "Was kann angerechnet werden?"]
+    assert bad == []
+
+
+@pytest.mark.parametrize("general,why", [
+    ("Kann ich Soziale Arbeit auch mit über 40 im Fernstudium studieren?", "number"),   # new number
+    ("Ist Soziale Arbeit ein sicherer Job mit gutem Gehalt?", "word"),               # adds a claim
+    ("Das Fernstudium Soziale Arbeit lohnt sich.", "question"),                      # a statement
+    ("Lohnt sich das? Was kann angerechnet werden?", "one question"),                # not split
+])
+def test_planted_general_forms_that_add_or_assert_are_rejected(general, why):
+    ok, bad = check_general(ORIG, [general])
+    assert ok == [] and bad and why in bad[0]
+
+
+def test_generalise_calls_the_writer_model_once_and_checks_it():
+    calls = []
+
+    def runner(*, system, user, schema, model):
+        calls.append(model)
+        return {"general": ["Lohnt sich ein Fernstudium Soziale Arbeit?",
+                            "Was kann angerechnet werden?",
+                            "Ist ein Fernstudium mit 47 sinnvoll?"]}       # last one fails
+    forms, problems = generalise(ORIG, runner, model="m")
+    assert calls == ["m"]
+    assert forms == ["Lohnt sich ein Fernstudium Soziale Arbeit?", "Was kann angerechnet werden?"]
+    assert problems and "sinnvoll" in problems[0]
+
+
+def test_forum_questions_get_general_forms_and_keep_the_original(tmp_path):
+    write_snapshot(tmp_path, FORUM, FORUM_HTML, NOW, "questions",
+                   {"role": "questions", "for_programme": None})
+    seen = []
+
+    def runner(*, system, user, schema, model):
+        seen.append(user)
+        if "mit 47" in user:
+            return {"general": ["Lohnt sich ein Fernstudium Soziale Arbeit?",
+                                "Was kann angerechnet werden?"]}
+        return {"general": [user.strip().splitlines()[-1]]}
+
+    doc = build_questions("soziale-arbeit", tmp_path, _facts("duration"), research=None,
+                          programme_name="Soziale Arbeit", now=NOW, generalise_runner=runner,
+                          model="m")
+    q = next(q for q in doc["questions"] if q["question"] == ORIG)
+    assert q["sources"][0]["url"] == FORUM and q["question"] == ORIG       # the record stays
+    assert [g["question"] for g in q["general"]] == ["Lohnt sich ein Fernstudium Soziale Arbeit?",
+                                                     "Was kann angerechnet werden?"]
+    assert all({"question", "topic", "fields", "fact_ids", "status"} <= set(g) for g in q["general"])
+    assert len(seen) == len([x for x in doc["questions"] if x["sources"][0]["kind"] == "forum"])
+
+
+def test_iu_questions_need_no_model_and_are_their_own_general_form(tmp_path):
+    def runner(**kw):
+        raise AssertionError("no model call for IU's own questions")
+    doc = build_questions("soziale-arbeit", _sources(tmp_path), _facts("price"), research=None,
+                          programme_name="Soziale Arbeit", now=NOW, generalise_runner=runner,
+                          model="m")
+    q = next(q for q in doc["questions"] if q["question"] == "Was kostet das Studium?")
+    assert [g["question"] for g in q["general"]] == ["Was kostet das Studium?"]
+    assert q["general"][0]["fact_ids"] == ["f_price"]

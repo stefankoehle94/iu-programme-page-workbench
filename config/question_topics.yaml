@@ -25,8 +25,8 @@ topics:
     fields: [funding, practice]
   - key: time_per_week
     label: "Zeitaufwand"
-    words: ["stunden", "pro woche", "zeitaufwand", "wie viel zeit", "lernaufwand", "dauer", "wie lange"]
-    fields: [duration]
+    words: ["stunden", "pro woche", "zeitaufwand", "wie viel zeit", "lernaufwand"]
+    fields: [duration, learning_method]
   - key: money
     label: "Kosten"
     words: ["kost", "preis", "gebühr", "bafög", "finanzier", "förder", "stipend", "rabatt", "bezahl", "geld"]
@@ -35,6 +35,13 @@ topics:
     label: "Prüfungen"
     words: ["prüfung", "klausur", "abschlussarbeit", "bachelorarbeit", "masterarbeit"]
     fields: [exam_format]
+  # Duration and study model (the user's FAQ fix, 2026-12-03): "Wie lange dauert ...?",
+  # "Kann ich ... online studieren?"
+  - key: study_model
+    label: "Studienmodell und Dauer"
+    words: ["dauer", "wie lange", "regelstudienzeit", "online", "\\bdual", "fernstudium oder",
+            "studienmodell", "teilzeit", "vollzeit", "wie studiert man", "studiert man"]
+    fields: [duration, study_models, learning_method]
   - key: admission
     label: "Zulassung und Start"
     words: ["voraussetzung", "zulassung", "abitur", "fachabitur", "\\bnc\\b", "numerus", "einschreib",
@@ -55,12 +62,13 @@ field_words:
   trial_month: ["probemonat", "testen", "kündig"]
   funding: ["arbeitgeber", "kostenübernahme"]
   public_funding: ["bafög", "stipend", "förder", "studienkredit"]
-  duration: ["dauer", "dauert", "wie lange", "regelstudienzeit", "teilzeit", "vollzeit"]
+  duration: ["dauer", "dauert", "wie lange", "regelstudienzeit", "teilzeit", "vollzeit", "studiert man"]
   study_start: ["start", "beginn", "anfangen", "einschreib", "wann kann ich"]
   exam_format: ["prüfung", "klausur"]
   learning_method: ["online", "flexibel", "lernmaterial", "vorlesung", "präsenz", "selbststudium",
                     "anwesenheit", "virtuell", "campus"]
-  study_models: ["in welcher stadt", "standort", "\\bdual", "fernstudium oder", "welches studienmodell"]
+  study_models: ["in welcher stadt", "standort", "\\bdual", "fernstudium oder", "welches studienmodell",
+                 "online studieren"]
   admission_abitur: ["abitur", "fachabitur", "voraussetzung", "zulassung", "wer kann"]
   admission_ohne_abitur: ["ohne abitur", "meister", "berufserfahrung"]
   nc: ["\\bnc\\b", "numerus"]
@@ -95,7 +103,7 @@ study_words: ["fernstudium", "studium", "studieren", "studiengang", "bachelor", 
               "semester", "hochschulabschluss"]
 # A general forum question (one that does not name the programme) counts only on these topics;
 # career and content questions are subject-specific, so they must name the programme.
-general_topics: [lifestyle, family, job, time_per_week, money, exams, admission]
+general_topics: [lifestyle, family, job, time_per_week, study_model, money, exams, admission]
 # ... and only if it names no other subject: "Bachelor in X", "Master im X", "X-Studium",
 # "Fernstudium Tourismus" (a capitalised subject after it), or an MBA.
 # (?i:...) = any case for the study word; the subject after it must start with a capital.
@@ -103,7 +111,17 @@ specific_markers: ["(?i:\\b(bachelor|master|mba|studium|fernstudium|weiterbildun
                    "\\b(?!IU\\b|IUBH\\b)\\w+-(?i:(fern)?studium)", "(?i:\\bmba\\b)",
                    "(?i:studium|studiengang|bachelor|master)\\s+[A-ZÄÖÜ][a-zäöü]{3,}",
                    "(?i:(fach)?abitur|hauptschulabschluss|realschulabschluss).{0,60}(?i:nachholen)",
-                   "\\bich\\s+[A-ZÄÖÜ][a-zäöü]{5,}\\s+(berufsbegleitend|studieren|nachholen)"]
+                   "\\bich\\s+[A-ZÄÖÜ][a-zäöü]{5,}\\s+(berufsbegleitend|studieren|nachholen)",
+                   "\\b[A-ZÄÖÜ][a-zäöü]{5,}\\s+(?i:fernstudium|studium)\\b"]
 # Short names in capitals name a provider ("HFH", "AKAD"), except these common terms.
 known_acronyms: [ECTS, BAFÖG, NC, IU, IUBH, IHK, DQR, EU, KI, IT, BA, MA, BSC, MSC, FAQ, ABI]
 refresh_days: 30             # forum pages older than this are fetched again
+# General form of a forum question (the user's FAQ fix, 2026-12-03): the writer model rewrites
+# it without personal details and splits double questions; a rule then keeps a form only if it
+# is ONE question, adds no number, and uses only words of the original (same word stem) or
+# these question and function words.
+general_allowed_words: [kann, können, ich, man, du, ist, sind, es, gibt, wie, was, wann, wo,
+  welche, welcher, welches, welchen, wer, warum, wieso, muss, müssen, darf, soll, sollte, lohnt,
+  sich, das, die, der, den, dem, des, ein, eine, einen, einem, einer, im, in, an, am, auf, mit,
+  für, und, oder, auch, noch, mir, mich, werden, wird, nach, bei, beim, vom, von, zu, zum, zur,
+  als, ob, hat, haben, geht, möglich, studieren, studium, dabei, dafür, mein, meine, meinen]
