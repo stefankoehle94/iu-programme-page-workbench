@@ -200,6 +200,9 @@ def authority_problems(field: dict, url: str, sources_cfg: dict) -> list[str]:
     tier = tier_for(url, sources_cfg)
     host = urlsplit(url).netloc.lower()
     key = field["key"]
+    if host in {h.lower() for h in sources_cfg.get("question_only_hosts") or []}:
+        return [f"authority: {host} is a question-only host (a forum): it shows what people "
+                "ask, never a fact (the user, 2026-12-03)"]
     if tier == "blocked":
         return [f"authority: {host or url!r} is not an allowed source (blocked or unknown host)"]
     if field.get("authority") == "external":
@@ -1102,8 +1105,8 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
     external fields its host is listed for; a variant page only sources.yaml
     layers.variant_fields (reset 2026-12-02: the overview takes price, duration, ECTS and trial
     month from one variant page per study model, nothing else); every other page all fields."""
-    if meta.get("role") in ("brief", "baseline"):   # brief: by rule; baseline: never a source
-        return []
+    if meta.get("role") in ("brief", "baseline", "questions"):
+        return []   # brief: by rule; baseline and question-only forums: never a source
     if page_kind(meta) != "independent":
         only = (sources_cfg.get("layers") or {}).get("variant_fields")
         if meta.get("role") == "variant" and only:
