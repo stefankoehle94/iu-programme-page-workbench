@@ -82,7 +82,9 @@ def test_fact_ids_on_the_entry_win_over_the_log_usable_on_the_entry():
 
 
 def test_a_usable_backing_fact_keeps_the_keyword():
-    facts = hx.recognition_facts([hx._f("f_sr2", "state_recognition", "approved")])
+    sr2 = {**hx._f("f_sr2", "state_recognition", "approved"),
+           "quote": "Der Studiengang ist staatlich anerkannt."}    # the fact says the claim
+    facts = hx.recognition_facts([sr2])
     plan = hx.plan_for([hx.recognition_entry(fact_ids=["f_sr2"])], all_facts=facts)
     assert plan["skipped"] == []
     assert hx.KW_RECOGNITION in plan["sections"]["recognition"]

@@ -22,8 +22,12 @@ def _final_round(report: dict) -> dict | None:
 
 
 def _group_of(name: str, cfg: dict) -> str:
-    return next((g["label"] for g in cfg.get("check_groups") or [] if name in g.get("checks", [])),
-                UNGROUPED)
+    """The group of a catalogue row, or of the row a code check is a member of
+    (faq_questions -> row faq, keyword_fit -> row keywords_on_page; Control 2026-12-03)."""
+    rows = [name] + [r for r, c in (cfg.get("checks") or {}).items()
+                     if name in (c or {}).get("members") or []]
+    return next((g["label"] for r in rows for g in cfg.get("check_groups") or []
+                 if r in g.get("checks", [])), UNGROUPED)
 
 
 def _fmt(x) -> str:
@@ -123,8 +127,8 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
                 "tried": tried, "changed": changed, "why_not_fixed": why,
                 "user_action": act, "also": also}
         if name == "tone_voice" and st == "fail":
-            # tone reaches the user only with the sentence and the facts it cites: a rewrite
-            # there would need a claim no cited fact backs (the user 2026-12-03)
+            # tone reaches the user only with the sentence and the facts it cites
+            # (the user 2026-12-03); a paraphrase keeps the value (Control 2026-12-03)
             cites = {t.get("id"): [f.get("fact_id") for f in t.get("facts") or []]
                      for t in report.get("trace") or []}
             sents = [{"id": f.get("id"), "evidence": f.get("evidence"),
@@ -136,7 +140,7 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
                     f"{len(counts)} round(s) of rewriting kept these wordings: "
                     + "; ".join(f"{s['id']} '{s['evidence']}' (cites "
                                 f"{', '.join(s['cites']) or 'no fact'})" for s in sents)
-                    + ". A rewrite would need a claim these facts don't back.")
+                    + ". The reviser was told to paraphrase them in plain words (same fact value); the judge did not accept a paraphrase yet.")
         if name == "keyword_minimum":
             item["keywords"] = _keywords(report)
         items.append(item)

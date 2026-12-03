@@ -40,6 +40,7 @@ Du and for flow, but never add to it. The section headings are fixed by the page
 
 ## FAQ
 - `faq_questions` lists the questions you may answer. Use each question word for word.
+- The page owns the questions: you write only the answers. A question you leave out or rename is put back under its own heading and answered from its fact's quote.
 - `faq_facts` (when given) maps a question people really ask to the fact ids that answer it. Answer such a question with those facts only, and answer every one of them. A lifestyle question ("neben dem Job", "mit Familie") is answered with what the facts say about time and study model, never with a promise.
 - Answer each with 1–3 `fact` sentences that cite the facts backing them. The first sentence is the direct answer ("Nein, für das Fernstudium gibt es keinen NC."). No framing sentences in an answer. Never send the reader to the brochure instead of answering, and don't repeat a page sentence word for word.
 - If no given fact answers a question, leave the question out.

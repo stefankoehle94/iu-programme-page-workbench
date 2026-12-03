@@ -233,3 +233,78 @@ def test_programme_questions_are_preferred_over_general_ones():
     own = {**q(2, "exams", seen=2), "scope": "programme"}
     out = faq.pick(doc(general, own), USABLE, {**CFG, "max": 1})
     assert [p["id"] for p in out["picked"]] == ["q_2"]
+
+
+# ---------- pick fixes (the user via Control, 2026-12-03: "Yes, send them") ----------
+
+ORDERED = {**CFG, "topic_order": ["admission", "money", "lifestyle", "job", "family",
+                                  "time_per_week", "duration", "study_model", "recognition",
+                                  "career", "content"]}
+
+
+def test_plant_tied_counts_pick_admission_before_content():
+    d = doc({**q(1, "content", seen=1), "question": "Aaa welche Module gibt es?"},
+            {**q(2, "admission", seen=1), "question": "Kann ich ohne Abitur X studieren?"})
+    out = faq.pick(d, USABLE, {**ORDERED, "max": 1})
+    assert [p["id"] for p in out["picked"]] == ["q_2"]
+    assert "admission" in out["picked"][0]["why"]
+
+
+def test_coverage_follows_the_topic_order():
+    d = doc(q(1, "content", 1), q(2, "career", 1), q(3, "recognition", 1), q(4, "money", 1))
+    ids = [p["id"] for p in faq.pick(d, USABLE, {**ORDERED, "max": 3})["picked"]]
+    assert ids == ["q_4", "q_3", "q_2"]
+
+
+def test_a_count_still_wins_over_the_topic_order():
+    d = doc(q(1, "content", seen=5), q(2, "admission", seen=1))
+    ids = [p["id"] for p in faq.pick(d, USABLE, {**ORDERED, "max": 2, "min": 1})["picked"]]
+    assert set(ids) == {"q_1", "q_2"}
+    rest = doc(q(1, "content", seen=5), q(3, "content", seen=1), q(2, "admission", seen=1))
+    fill = faq.pick(rest, USABLE, {**ORDERED, "max": 3})["picked"]
+    assert [p["id"] for p in fill][:2] == ["q_2", "q_1"] or [p["id"] for p in fill][:2] == ["q_1", "q_2"]
+
+
+def forum(n, topic, **kw):
+    item = q(n, topic, **kw)
+    item["sources"] = [{"kind": "forum", "url": "https://www.fernstudi.net/x", "retrieved_at": "2026"}]
+    return item
+
+
+def gen(question, topic, facts=("f_1",), status="answerable"):
+    return {"question": question, "topic": topic, "fields": [], "fact_ids": list(facts),
+            "status": status}
+
+
+def test_the_general_form_of_a_forum_question_is_shown():
+    """Facts (bb0c074): general is a list; IU's own questions carry [the question itself]."""
+    item = {**forum(1, "lifestyle"), "question": "Schaffe ich das mit 47 neben dem Job?",
+            "general": [gen("Kann ich das Studium neben dem Job schaffen?", "job")]}
+    p = faq.pick(doc(item), USABLE, ORDERED)["picked"][0]
+    assert p["question"] == "Kann ich das Studium neben dem Job schaffen?" and p["id"] == "q_1"
+    assert p["topic"] == "job"
+
+
+def test_a_split_double_question_gives_one_pick_per_part_from_its_own_facts():
+    item = {**forum(1, "money"), "question": "Mit 47: Lohnt sich das und was wird angerechnet?",
+            "general": [gen("Lohnt sich das Studium?", "career", ("f_1",)),
+                        gen("Was kann angerechnet werden?", "admission", ("f_2",))]}
+    out = faq.pick(doc(item), USABLE, ORDERED)
+    got = {p["question"]: p for p in out["picked"]}
+    assert got["Was kann angerechnet werden?"]["fact_ids"] == ["f_2"]
+    assert got["Lohnt sich das Studium?"]["fact_ids"] == ["f_1"]
+    assert {p["id"] for p in out["picked"]} == {"q_1#1", "q_1#2"}
+
+
+def test_plant_forum_question_without_a_passing_general_form_is_skipped():
+    item = {**forum(1, "lifestyle"), "question": "Schaffe ich das mit 47?", "general": [],
+            "general_problems": ["adds a number"]}
+    out = faq.pick(doc(item), USABLE, ORDERED)
+    assert out["picked"] == [] and "adds a number" in out["skipped"][0]["reason"]
+
+
+def test_a_gap_part_is_skipped_while_its_answerable_part_is_picked():
+    item = {**forum(1, "money"), "general": [gen("A?", "money"), gen("B?", "career", (), "gap")]}
+    out = faq.pick(doc(item), USABLE, ORDERED)
+    assert [p["question"] for p in out["picked"]] == ["A?"]
+    assert any(s["question"] == "B?" for s in out["skipped"])
