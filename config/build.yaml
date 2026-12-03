@@ -139,6 +139,14 @@ release_worthy:
 loop:
   stop_after_no_progress: 2
 
+# The institution's name on the page comes from here, never from a source's old wording
+# (Control 2026-12-03: „IUBH Internationale Hochschule" was kept from a Wissenschaftsrat PDF).
+# Code replaces an old name (whole words): a multi-word old name -> name, a single word -> short.
+institution:
+  name: "IU Internationale Hochschule"
+  short: "IU"
+  old_names: ["IUBH Internationale Hochschule", "IUBH"]
+
 # FAQ from the questions people ask (the user via Control, 2026-12-03; pipeline/build/faq.py).
 # Facts researches data/questions/<slug>.json (IU FAQ pages, robots-allowed forums: question
 # text only); the build picks min–max answerable ones: a lifestyle_topics question always when a
@@ -148,6 +156,10 @@ faq:
   min: 6
   max: 8
   lifestyle_topics: [lifestyle, job, family, time_per_week]
+  # topic importance (the user via Control, 2026-12-03): breaks ties in how often a question
+  # was asked and orders the topic coverage; follows the deciding questions
+  topic_order: [admission, money, lifestyle, job, family, time_per_week, duration, study_model,
+                recognition, career, content, exams, other]
   refresh_days: 30
 
 # Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,

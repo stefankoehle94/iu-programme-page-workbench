@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 10 (2026-12-03: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 11 (2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -55,6 +55,10 @@ Support and tone are judged apart: the address form, the wording and a keyword f
 never a reason for `partly`; if the content matches the quotes, the verdict is `supported` and
 the wording problem goes here. The programme's own name in a sentence is not a claim the quote
 must make.
+`institution` (when given) names the institution and its old names: a quote with an old name
+(„IUBH Internationale Hochschule") backs a sentence that uses the current name („IU
+Internationale Hochschule", „IU"). A paraphrase that keeps the quote's meaning and value in
+plainer words is `supported`; plain words are not an added claim.
 The CTA buttons („Studienplatz sichern", „Studienbroschüre anfordern") are fixed by the user
 (2026-12-03): never list a button label as pressure or any other tone finding. A sentence
 that adds urgency around them („jetzt schnell", a deadline) still is one.

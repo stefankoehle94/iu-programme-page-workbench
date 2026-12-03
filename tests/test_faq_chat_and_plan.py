@@ -1,11 +1,9 @@
 """FAQ (the user via Control, 2026-12-03): a question the user asks or wants added in the
 Request chat is confirmed once, then goes into the questions file (pipeline.build.faq
 add_user_question, same as `python -m pipeline.build.faq add <slug> "<question>"`). The page
-view shows the FAQ plan: picked questions with their reason, skipped ones with theirs, what
-changed, and when the questions were researched. No pop-up, no feedback box."""
+view shows no FAQ section (the user, 2026-12-03: "we see whats on the page itself")."""
 import json
 
-from app import faq_view
 from app.request_agent import Chat, confirmation, ready, validate
 from tests.test_sixth_programme import MAIN, SLUG, NAME, _run, _text, root  # noqa: F401
 
@@ -86,48 +84,6 @@ def test_plant_same_question_twice_says_it_is_already_there(root, monkeypatch): 
     assert len(doc["questions"]) == 1
 
 
-# page view -------------------------------------------------------------------------------
-PLAN = {"picked": [{"id": "q_a", "question": "Wie lange dauert das Studium?", "topic": "duration",
-                    "seen": 5, "fact_ids": ["f1"], "why": "most asked about duration (5 sources)"}],
-        "skipped": [{"id": "q_b", "question": Q, "reason": "gap: new: waits for Facts' question research"}],
-        "note": ""}
-CHANGES = [{"change": "added", "id": "q_a", "question": "Wie lange dauert das Studium?",
-            "reason": "most asked about duration (5 sources)"}]
-
-
-def test_plan_lines_show_picks_skips_changes_and_date():
-    h = faq_view.plan_html({"faq_plan": PLAN, "faq_changes": CHANGES},
-                           {"generated_at": "2026-12-03T09:00:00+00:00"}, lambda t: "3 Dec, 10:00")
-    for s in ("Wie lange dauert das Studium?", "most asked about duration (5 sources)", Q,
-              "waits for Facts&#x27; question research", "Questions researched 3 Dec, 10:00",
-              "Added", "On the page", "Not on the page"):
-        assert s in h, s
-
-
-def test_plant_no_plan_or_no_file_says_not_recorded():
-    h = faq_view.plan_html({}, None, lambda t: t)
-    assert "FAQ plan: not recorded" in h and "Questions researched: not yet" in h
-    h2 = faq_view.plan_html({"faq_plan": {"picked": [], "skipped": [], "note": "no questions file yet"}},
-                            None, lambda t: t)
-    assert "no questions file yet" in h2
-
-
-def test_plant_question_text_is_escaped():
-    h = faq_view.plan_html({"faq_plan": {"picked": [], "skipped": [{"id": "x", "question": "<b>x</b>",
-                                                                   "reason": "r"}]}}, None, lambda t: t)
-    assert "<b>x</b>" not in h
-
-
-def test_page_view_shows_the_faq_plan_without_a_popup(root):  # noqa: F811
-    page = root / "data/pages" / SLUG
-    rep = json.loads((page / "report.json").read_text())
-    rep.update(faq_plan=PLAN, faq_changes=CHANGES)
-    (page / "report.json").write_text(json.dumps(rep))
-    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    box = [h.proto.body for h in at.html if "wb-faq-plan" in h.proto.body]
-    assert box and "Wie lange dauert das Studium?" in box[0] and Q in box[0]
-
-
 def test_said_check_ignores_case_and_punctuation():
     """Review: the model adds a '?' or capitals; it is still the user's question."""
     d, notes = validate({"kind": "improve", "programme": "psychologie", "question": "Gibt es ein Teilzeitmodell?"},
@@ -158,7 +114,16 @@ def test_set_aside_names_the_open_question(root):  # noqa: F811
     assert Q in at.session_state["chat"].history[-2][1]
 
 
-def test_plant_bad_change_entry_never_crashes():
-    h = faq_view.plan_html({"faq_plan": {"picked": [], "skipped": []},
-                            "faq_changes": [{"change": ["x"], "question": "q", "reason": "r"}]}, None, lambda t: t)
-    assert "q" in h
+# page view -------------------------------------------------------------------------------
+def test_plant_page_view_has_no_faq_section(root):  # noqa: F811
+    """The user (2026-12-03): "This is not needed on this page I thing we see whats on the page
+    itself". The FAQ stays in the preview; the plan stays in report.faq_plan."""
+    page = root / "data/pages" / SLUG
+    rep = json.loads((page / "report.json").read_text())
+    rep.update(faq_plan={"picked": [{"id": "q_a", "question": "Wie lange dauert es?", "why": "x"}],
+                         "skipped": [{"id": "q_b", "question": Q, "reason": "y"}], "note": ""},
+               faq_changes=[{"change": "added", "id": "q_a", "question": "Wie lange dauert es?", "reason": "x"}])
+    (page / "report.json").write_text(json.dumps(rep))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    assert "FAQ on this page" not in _text(at)
+    assert not [h for h in at.html if "class='wb-faq-plan'" in h.proto.body or "Not on the page ·" in h.proto.body]

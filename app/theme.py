@@ -149,6 +149,7 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 .wb-group-sum{font:14px/1.4 var(--wb-font);color:var(--wb-muted)}
 .wb-checksum{display:flex;gap:16px;flex-wrap:wrap;font:16px/1.4 var(--wb-font);margin:4px 0 12px}
 .wb-checksum b{font-weight:700}
+.wb-faq-plan,.wb-faq-plan li,.wb-faq-plan summary{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .wb-checks-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 24px;margin:4px 0 16px}
 .wb-checks-all h4{font:700 14px/1.4 var(--wb-font);margin:0 0 4px}
 .wb-checks-all ul{list-style:none;margin:0;padding:0}

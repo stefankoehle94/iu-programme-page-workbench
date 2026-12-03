@@ -136,7 +136,8 @@ def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[di
         kw, target, sec = k.get("keyword", ""), k.get("target"), k.get("section")
         if not kw.strip():
             continue
-        gap = _gap_backed(k, usable, all_facts, decisions) if k.get("must_appear") else None
+        gap = (_gap_backed(k, usable, all_facts, decisions)
+               or _claim_unsaid(k, usable, decisions)) if k.get("must_appear") else None
         if gap:
             plan["skipped"].append({"keyword": kw, "target": target, "section": sec,
                                     "reason": gap})
@@ -157,6 +158,30 @@ def keyword_plan(keyword_map: dict | None, usable: list[dict], sections: list[di
                 plan["skipped"].append({"keyword": kw, "target": target, "section": sec,
                                         "reason": f"no fact: section {sec!r} has no usable fact"})
     return plan
+
+
+# A keyword word that is itself a claim: a usable fact of these fields must SAY it (its quote or
+# value holds the stem), or the keyword can't be placed without inventing (Control 2026-12-03:
+# „… studium akkreditiert" backed only by an institutional Wissenschaftsrat fact).
+CLAIM_WORDS = {"akkredit": ["accreditation"], "anerkannt": ["state_recognition",
+                                                           "professional_recognition"]}
+
+
+def _claim_unsaid(entry: dict, usable: list[dict], decisions: list[dict]) -> str | None:
+    """Skip reason when the keyword's claim word (CLAIM_WORDS) is backed only by usable facts
+    of that claim's field that don't say it. Backing facts of other fields, unknown or gap ids
+    keep their own rules (_gap_backed, code review 2026-12-02)."""
+    words = (entry.get("keyword") or "").lower()
+    ids = set(_backing_ids(entry, decisions))
+    for stem, fields in CLAIM_WORDS.items():
+        if stem not in words:
+            continue
+        backing = [f for f in usable if f["id"] in ids and f["field"] in fields]
+        if backing and not any(stem in f"{f.get('quote') or ''} {f.get('value') or ''}".lower()
+                               for f in usable if f["field"] in fields):
+            return (f"no fact says '{stem}…': its {', '.join(sorted({f['field'] for f in backing}))} "
+                    "fact doesn't, so the keyword can't be placed without a claim")
+    return None
 
 
 HEADING_WORD = re.compile(r"[a-zäöüß]+")

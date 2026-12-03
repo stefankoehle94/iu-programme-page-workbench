@@ -6,7 +6,9 @@ sources asked it), the fact fields and live fact ids that answer it, status answ
 
 Here:
 - pick(): 6–8 questions (config build.yaml `faq`). Only answerable ones with a fact usable on
-  the page; scope "programme" before "general" at every step. A lifestyle-fit question (job, family, time, lifestyle) is always picked when a
+  the page; scope "programme" before "general" at every step; config faq.topic_order breaks
+  ties and orders the topic coverage. Facts' `general` forms are what is shown (a split
+  double question gives one pick per part); a question with no general form is skipped. A lifestyle-fit question (job, family, time, lifestyle) is always picked when a
   fact answers it; then the most asked question of each topic not yet covered; then the most
   asked of the rest. Every pick and every skip has a reason (report + rationale).
 - check_faq(): gate `faq_questions` (catalogue row "faq"). Fails when a picked question is
@@ -50,6 +52,32 @@ def load_questions(slug: str, root: Path = ROOT) -> dict | None:
 
 # ---------- 1. pick ----------
 
+def _parts(questions: list[dict], skipped: list[dict]) -> list[dict]:
+    """What may reach the page: Facts' `general` forms (bb0c074: a list; a double question is
+    split, each part with its own topic, fields, fact_ids, status; IU's and the user's own
+    questions carry [the question itself]). An empty list = no form passed Facts' rule check:
+    skipped with Facts' reasons. No `general` key (older file): the question as it is. The
+    original text and sources stay in the file for the record."""
+    out = []
+    for item in questions:
+        oid = item.get("id") or question_id(item.get("question", ""))
+        forms = item.get("general")
+        if forms is None:
+            out.append({**item, "id": oid})
+            continue
+        if not forms:
+            why = "; ".join(item.get("general_problems") or []) or "no general form passed"
+            skipped.append({"id": oid, "question": norm(item.get("question")),
+                            "reason": f"no general form without personal details ({why})"})
+            continue
+        for k, g in enumerate(forms, 1):
+            out.append({**item, **{x: g[x] for x in ("question", "topic", "fields", "fact_ids",
+                                                     "status") if x in g},
+                        "id": oid if len(forms) == 1 else f"{oid}#{k}",
+                        "gap_reason": g.get("gap_reason") or item.get("gap_reason")})
+    return out
+
+
 def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
     """{picked: [{id, question, topic, seen, fact_ids, why}], skipped: [{id, question,
     reason}], note}. fact_ids keeps only the matched facts usable on this page."""
@@ -57,10 +85,13 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
         return {"picked": [], "skipped": [], "note": NO_FILE}
     limit, low = int(cfg.get("max", 8)), int(cfg.get("min", 6))
     lifestyle = set(cfg.get("lifestyle_topics") or [])
+    order = list(cfg.get("topic_order") or [])
+
+    def rank(topic):
+        return order.index(topic) if topic in order else len(order)
     ready, skipped = [], []
-    for item in doc.get("questions") or []:
-        base = {"id": item.get("id") or question_id(item.get("question", "")),
-                "question": norm(item.get("question"))}
+    for item in _parts(doc.get("questions") or [], skipped):
+        base = {"id": item["id"], "question": norm(item.get("question"))}
         if item.get("status") != "answerable":
             skipped.append({**base, "reason": f"gap: {item.get('gap_reason') or 'no fact answers it yet'}"})
             continue
@@ -73,8 +104,9 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
                       "scope": item.get("scope") or "programme",
                       "seen": int(item.get("seen") or 1), "fact_ids": ids})
     # a question about this programme before a general study-life one (Facts 2026-12-03),
-    # then the most asked
-    ready.sort(key=lambda x: (x["scope"] != "programme", -x["seen"], x["question"]))
+    # then the most asked, then the topic order (config faq.topic_order: ties and coverage)
+    ready.sort(key=lambda x: (x["scope"] != "programme", -x["seen"], rank(x["topic"]),
+                              x["question"]))
     picked: list[dict] = []
 
     def take(x, why):
@@ -84,12 +116,17 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
     if first:
         take(first, f"lifestyle fit (topic {first['topic']}): always picked when a fact "
                     f"answers it; asked {first['seen']}×")
-    for x in ready:                                     # one per topic, most asked first
+    # coverage: one per topic, topics in the config order (others after, by their best question)
+    best = {}
+    for x in ready:
+        best.setdefault(x["topic"], x)
+    for t in sorted(best, key=lambda t: (rank(t), ready.index(best[t]))):
+        x = best[t]
         if len(picked) >= limit:
             break
-        if x["id"] not in {p["id"] for p in picked} \
-                and x["topic"] not in {p["topic"] for p in picked}:
-            take(x, f"asked {x['seen']}×; the most asked question on topic {x['topic']}")
+        if x["id"] not in {p["id"] for p in picked} and t not in {p["topic"] for p in picked}:
+            where = f" (topic order #{rank(t) + 1})" if t in order else ""
+            take(x, f"asked {x['seen']}×; the most asked question on topic {t}{where}")
     done = {p["id"] for p in picked}
     for x in ready:                                     # then the most asked of the rest
         if len(picked) >= limit:
@@ -97,12 +134,26 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
         if x["id"] not in done:
             take(x, f"asked {x['seen']}×; fills the FAQ once every topic is covered")
             done.add(x["id"])
-    skipped += [{"id": x["id"], "question": x["question"],
+    # over the limit = the reserve, in pick order: code swaps one in when a picked question
+    # can't be answered (Control 2026-12-03)
+    skipped += [{**x, "reserve": True,
                  "reason": f"over the limit of {limit} questions (asked {x['seen']}×)"}
                 for x in ready if x["id"] not in done]
     note = (f"only {len(picked)} answerable question(s), fewer than {low}: said here, never "
             "padded with unanswered ones" if len(picked) < low else None)
     return {"picked": picked, "skipped": skipped, "note": note}
+
+
+def code_answer(p: dict, facts_by_id: dict) -> list[dict]:
+    """The FAQ is code-owned (Control 2026-12-03): a picked question the writer/reviser left
+    out or renamed is answered from its matched facts' own quotes, one fact sentence each,
+    when the quote reads as a sentence. The judge checks it like any sentence. [] = none."""
+    out = []
+    for fid in p.get("fact_ids") or []:
+        q = norm((facts_by_id.get(fid) or {}).get("quote"))
+        if q and q[-1] in ".!?" and 4 <= len(q.split()) <= 30:
+            out.append({"text": q, "type": "fact", "fact_ids": [fid]})
+    return out[:2]
 
 
 # ---------- 2./3. the check ----------

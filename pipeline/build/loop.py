@@ -375,6 +375,26 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     by_key = {s["key"]: s for s in out["sections"]}
     labels = model_fields()
     faq_kept, faq_dropped = _faq_items(out, keyword_map, faq_plan)
+    # the FAQ is code-owned: every picked question is on the page under its picked heading;
+    # one the writer/reviser left out or renamed is answered from its facts' quotes
+    from pipeline.build.faq import code_answer, norm as _norm
+    have = {_norm(k["question"]).lower() for k in faq_kept}
+    faq_filled, faq_unanswered = [], []
+    by_fact = {f["id"]: f for f in usable}
+    for p in faq_plan or []:
+        if _norm(p["question"]).lower() in have:
+            continue
+        sents = code_answer(p, by_fact)
+        if sents:
+            faq_kept.append({"question": p["question"], "sentences": sents})
+            faq_filled.append({"id": p["id"], "question": p["question"],
+                               "reason": "the writer/reviser left it out or renamed it; "
+                                         "answered from its fact's quote"})
+        else:
+            faq_unanswered.append(p["id"])
+    if faq_plan:                                # picked questions first, in pick order
+        order = {_norm(p["question"]).lower(): i for i, p in enumerate(faq_plan)}
+        faq_kept.sort(key=lambda k: order.get(_norm(k["question"]).lower(), len(order)))
     links = model_links(usable)
     sections, n = [], 0
 
@@ -411,6 +431,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             "h1_subline": head["subline"], "h1_fact_ids": head["fact_ids"],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
             "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
+            "faq_filled": faq_filled, "faq_unanswered": faq_unanswered,
             "model_links": links,
             # the picked questions (None = no questions file): gate faq_questions reads them
             **({"faq_plan": [{k: p[k] for k in ("id", "question", "fact_ids")} for p in faq_plan]}
@@ -447,6 +468,100 @@ def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict],
     return page, dropped, judge
 
 
+def rename_institution(page: dict, inst: dict | None) -> tuple[dict, list[str]]:
+    """IU's name comes from config (build.yaml institution), never from an old source wording
+    („IUBH Internationale Hochschule" -> „IU Internationale Hochschule"; Control 2026-12-03).
+    Returns (page, ids of the texts changed). Longest old name first, whole words only."""
+    inst = inst or {}
+    pairs = sorted(((o, inst.get("name") if " " in o else inst.get("short"))
+                    for o in inst.get("old_names") or []), key=lambda p: -len(p[0]))
+    pairs = [(o, n) for o, n in pairs if n]
+    if not pairs:
+        return page, []
+    page, changed = copy.deepcopy(page), []
+
+    def fix(text):
+        for old, new in pairs:
+            text = re.sub(rf"(?<![\wäöüß]){re.escape(old)}(?![\wäöüß])", new, text)
+        return text
+    for key in ("title", "meta_description"):
+        if isinstance(page.get(key), str) and fix(page[key]) != page[key]:
+            page[key] = fix(page[key])
+            changed.append(key)
+    for sec in page["sections"]:
+        for s in sec.get("sentences") or []:
+            new = fix(s["text"])
+            if new != s["text"]:
+                s["text"] = new
+                changed.append(s["id"])
+    return page, changed
+
+
+def route_tone_cells(page: dict, verdict: dict, plain: dict) -> tuple[dict, dict, list[dict]]:
+    """A tone finding on a value the code copied (fact box, table) never stays: that value
+    leaves the box/table from now on (`plain`: fact_id -> why, kept across rounds) and the
+    fact is still said in plain words in the sentences (Control 2026-12-03). Returns the page,
+    the verdict without those findings, and the new log entries."""
+    new = []
+    for f in verdict.get("tone") or []:
+        vid = str(f.get("id") or "")
+        if vid.startswith(("box:", "table:")):
+            fid = vid.split(":", 1)[1]
+            if fid not in plain:
+                plain[fid] = f"tone ({f.get('rule')}): '{f.get('evidence')}' is source wording"
+                new.append({"fact_id": fid, "where": vid.split(":")[0],
+                            "evidence": f.get("evidence"), "reason": plain[fid]})
+    if not plain:
+        return page, verdict, new
+    page = copy.deepcopy(page)
+    page["fact_box"] = [e for e in page.get("fact_box") or [] if e["fact_id"] not in plain]
+    for sec in page["sections"]:
+        sec["table"] = [r for r in sec.get("table") or [] if r["fact_id"] not in plain]
+    gone = {f"{p}:{fid}" for fid in plain for p in ("box", "table")}
+    verdict = {**verdict, "tone": [f for f in verdict.get("tone") or [] if f.get("id") not in gone],
+               "sentences": [v for v in verdict.get("sentences") or [] if v.get("id") not in gone]}
+    return page, verdict, new
+
+
+def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n) -> None:
+    """An FAQ answer that fails support gets one retry; the second failure (or no answer at
+    all) swaps the question for the next reserve pick from the NEXT round on, logged (Control
+    2026-12-03). Mutates plan, fails, given and report."""
+    from pipeline.build.faq import norm as _norm
+    bad = {v["id"] for v in verdict.get("sentences") or []
+           if v.get("verdict") in ("partly", "unsupported", "framing_has_claim")}
+    sec = next((s for s in page["sections"] if s["key"] == "faq"), None) or {}
+    failing = {_norm(i["question"]).lower() for i in sec.get("faq") or []
+               if set(i.get("sentence_ids") or []) & bad}
+    out = []
+    for p in list(plan):
+        if _norm(p["question"]).lower() in failing:
+            fails[p["id"]] = fails.get(p["id"], 0) + 1
+        why = ("no answer from the writer and no quote that reads as a sentence"
+               if p["id"] in unanswered else
+               "its answer failed the support check twice" if fails.get(p["id"], 0) >= 2 else None)
+        if why:
+            out.append((p, why))
+    used = {p["id"] for p in plan} | {s["id"] for s in report.get("faq_swapped") or []}
+    for p, why in out:
+        nxt = next((r for r in pick.get("skipped") or [] if r.get("reserve") and r["id"] not in used), None)
+        i = plan.index(p)
+        if nxt:
+            plan[i] = {k: nxt[k] for k in ("id", "question", "topic", "seen", "fact_ids")} | {
+                "why": f"swapped in for '{p['question']}' ({why})"}
+            used.add(nxt["id"])
+        else:
+            plan.pop(i)
+        report.setdefault("faq_swapped", []).append(
+            {"round": n, "id": p["id"], "question": p["question"], "reason": why,
+             "replaced_by": nxt["id"] if nxt else None})
+    if out:
+        given["faq_questions"] = [q for q in given.get("faq_questions") or []
+                                  if q not in {p["question"] for p, _ in out}]
+        given["faq_questions"] += [p["question"] for p in plan if p["question"] not in given["faq_questions"]]
+        given["faq_facts"] = {p["question"]: list(p["fact_ids"]) for p in plan}
+
+
 def _regular_label() -> str | None:
     import yaml
     from pathlib import Path
@@ -457,7 +572,8 @@ def _regular_label() -> str | None:
 
 def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                    question_sections: list[dict] | None = None,
-                   regular_label: str | None = None, tone_rubric: dict | None = None) -> dict:
+                   regular_label: str | None = None, tone_rubric: dict | None = None,
+                   institution: dict | None = None) -> dict:
     """What the judge sees. Each sentence also carries "facts": the facts it cites with id,
     quote and, for a price, IU · 2's price_kind and the regular label (check-quality
     audit 2026-12-02: the judge rejected "regulär" when only box items had that evidence)."""
@@ -501,6 +617,10 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
     return {"sections": [{"key": sec["key"], "heading": sec["heading"]} for sec in page["sections"]],
             "question_sections": list(question_sections or []),
             "tone_rubric": dict(tone_rubric or {}),
+            # the institution's name and its old names: the same institution (config)
+            **({"institution": {"name": institution.get("name"),
+                                "old_names": list(institution.get("old_names") or [])}}
+               if institution else {}),
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
                                   "type": s["type"], "cited_facts": cited(s["fact_ids"]),
                                   "facts": facts(s["fact_ids"]),
@@ -831,7 +951,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     from pipeline.build.faq import pick as pick_questions
     faq_pick = pick_questions(questions, {f["id"] for f in writable}, build_cfg.get("faq") or {})
     report["faq_plan"] = faq_pick
-    faq_plan = faq_pick["picked"] if questions is not None else None
+    faq_plan = list(faq_pick["picked"]) if questions is not None else None
+    faq_fails: dict = {}            # question id -> rounds its answer failed support
     given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan,
                          faq_plan=faq_plan)
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
@@ -844,6 +965,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     invented_gates = (build_cfg.get("release_worthy") or {}).get("nothing_invented") or []
     stop_after = int((build_cfg.get("loop") or {}).get("stop_after_no_progress") or 2)
     best_progress, stale, best_base = None, 0, None
+    plain_cells: dict = {}          # fact_id -> why its copied value left the box/table (tone)
+    base_failed = None              # failed gates of the page this round revises
     rejected_note = None
     read_tried: list[dict] = []
     kw_cfg = build_cfg.get("keywords") or {}
@@ -976,6 +1099,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map,
                         faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
+        filled, unanswered = page.pop("faq_filled", []), page.pop("faq_unanswered", [])
+        for e in filled:
+            report.setdefault("faq_filled", []).append({"round": n, **e})
+        page, renamed = rename_institution(page, build_cfg.get("institution"))
+        if renamed:
+            report.setdefault("institution_renamed", []).append({"round": n, "ids": renamed})
         for d in faq_dropped:                       # every question dropped in any round
             if d not in report["faq_dropped"]:
                 report["faq_dropped"].append(d)
@@ -985,10 +1114,16 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                                               (build_cfg.get("price_label") or {})
                                                               .get("regular"),
                                                               (build_cfg.get("tone_voice") or {})
-                                                              .get("rubric"))), page)
+                                                              .get("rubric"),
+                                                              build_cfg.get("institution"))), page)
         verdict, overruled = _overrule_framing(verdict, page, programme, keyword_map, usable,
                                                build_cfg)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
+        page, verdict, routed = route_tone_cells(page, verdict, plain_cells)
+        if faq_plan:
+            _faq_swap(page, verdict, faq_plan, faq_pick, faq_fails, unanswered, given, report, n)
+        for e in routed:
+            report.setdefault("values_plain", []).append({"round": n, **e})
         page["study_models"] = study_models(
             page.get("fact_box"), fact_doc.get("model_gaps"),
             tuple((build_cfg.get("study_models") or {}).get("fields") or MODEL_FIELDS))
@@ -1085,7 +1220,13 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         # round) is rejected: the next round revises the best round, not this one
         rnd["rejected"] = (f"adds an unbacked claim ({', '.join(g for g in failed if g in invented_gates)})"
                            if best is not None and rank[0] > best[0][0] else None)
-        is_best = best is None or rank < best[0]
+        # no thrashing (Control 2026-12-03): a revision that breaks a check the page it revised
+        # had passed, without failing fewer checks, is rejected; the base is revised again
+        broke = sorted(set(failed) - base_failed) if base_failed is not None else []
+        if broke and len(failed) >= len(base_failed) and not rnd["rejected"]:
+            rnd["rejected"] = (f"breaks {', '.join(broke)} that passed in the page it revised")
+            rnd["broke"] = broke
+        is_best = (best is None or rank < best[0]) and not rnd.get("broke")
         this = {"page": page, "html": html, "verdict": verdict, "n": n, "sc": sc,
                 "checks": checks, "not_run": round_not_run, "faq_dropped": faq_dropped}
         if is_best:
@@ -1169,17 +1310,28 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                             "below_target": read_score < read_target,
                                             "hardest": hard}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
+        # what this page already passes: a revision must keep it passing
+        prev_failures["keep_passing"] = sorted(g.name for g in gates if status(g) == "pass")
         rejected_note = None
+        this_failed = set(failed)
         if is_best:
-            best_base = (page, prev_failures)
-        elif rnd["rejected"] and best_base is not None:
-            prev_page, prev_failures = best_base
+            best_base = (page, prev_failures, this_failed)
+        if not rnd["rejected"]:
+            base_failed = this_failed
+        elif best_base is not None:
+            prev_page, prev_failures, base_failed = best_base
+            names = set(rnd.get("broke") or []) or set(invented_gates)
             rejected_note = {"round": n, "why": rnd["rejected"],
                              "issues": [{"check": g.name, "issues": g.issues[:5]} for g in gates
-                                        if status(g) == "fail" and g.name in invented_gates],
-                             "instruction": "Your last attempt added a claim no cited fact "
-                                            "backs. Revise the page below again; fix its "
-                                            "failures without adding any claim."}
+                                        if status(g) == "fail" and g.name in names],
+                             "instruction": (
+                                 "Your last attempt broke checks that passed before ("
+                                 + ", ".join(rnd["broke"]) + "). Revise the page below again; "
+                                 "fix its failures and keep every check in keep_passing passing."
+                                 if rnd.get("broke") else
+                                 "Your last attempt added a claim no cited fact backs. Revise "
+                                 "the page below again; fix its failures without adding any "
+                                 "claim.")}
         if stale >= stop_after:
             report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
             break
