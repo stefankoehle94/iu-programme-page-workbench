@@ -114,6 +114,8 @@ check_groups:
 #   measure  measured after the build (Lighthouse), fixed by its own round
 #   pipeline only a pipeline bug can cause it (a rebuild would repeat it): reported, not the user's
 # {field} in a label is filled with the missing top-fact field(s).
+# accept_scope (accept_* buttons): what the user's accept is tied to; it reopens when that
+# changes. inputs (default) = facts + keyword map; page_text = the page's own sentences.
 check_fixes:
   claims_cited:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   facts_allowed:     {owner: writer, action: {label: "Review the facts it cites", button: open_facts}}
@@ -126,7 +128,8 @@ check_fixes:
   top_facts:         {owner: facts, action: {label: "Upload the IU page that shows the {field}", button: upload_source},
                       also: [{label: "Accept as gap", button: accept_gap}]}
   tone_voice:        {owner: writer, action: {label: "Edit the style rule", button: edit_rule}}
-  readability:       {owner: writer, action: {label: "Accept this readability", button: accept_readability}}
+  readability:       {owner: writer, action: {label: "Accept this readability", button: accept_readability},
+                      accept_scope: page_text}    # holds until the page text changes (the user, 2026-12-03)
   keyword_fit:       {owner: keywords, action: {label: "Run the keyword step", button: run_keywords}}
   keyword_minimum:   {owner: keywords, action: {label: "Accept the missing keywords as skipped", button: accept_keyword_skip}}
   keyword_placement: {owner: writer, action: {label: "Run Create page again (new keywords, new page)", button: run_keywords}}

@@ -160,3 +160,62 @@ def test_command_build_honours_an_accept_until_the_keyword_map_changes(tmp_path)
     rep = json.loads((root / f"data/pages/{demo.SLUG}/report.json").read_text(encoding="utf-8"))
     assert rep["accepted_checks"] == []
     assert "keyword_minimum" in {c["name"] for c in rep["open_checks"]}
+
+
+# ---------- readability: release with a card; an accept holds until the page text changes ----------
+# (the user, 2026-12-03, via Control: "Release with card")
+
+def test_readability_below_target_after_all_rounds_is_released_with_a_card(tmp_path):
+    runner = FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()])
+    result = run(runner, tmp_path=tmp_path, max_rounds=2, accept_inputs=FP)
+    assert result["status"] == "auto_released"
+    item = next(c for c in result["report"]["open_checks"] if c["name"] == "readability")
+    assert item["user_action"]["button"] == "accept_readability"
+    # the card's accept is tied to this page's text, not to the facts or keywords
+    assert item["accept_evidence"] == {"check": "readability",
+                                       "inputs": result["report"]["page_text_fp"]}
+
+
+def test_readability_accepts_are_scoped_to_the_page_text_in_config():
+    assert fx.real_build_cfg()["check_fixes"]["readability"]["accept_scope"] == "page_text"
+
+
+def test_a_readability_accept_for_the_previous_page_text_counts_before_the_build():
+    d = [accept("readability", inputs="sha256:text1")]
+    got = accepted_checks(d, PID, FP, prev_text="sha256:text1", build_cfg=fx.real_build_cfg())
+    assert [(a["name"], a["scope"], a["fingerprint"]) for a in got] == \
+        [("readability", "page_text", "sha256:text1")]
+    assert accepted_checks(d, PID, FP, prev_text="sha256:text2",
+                           build_cfg=fx.real_build_cfg()) == []
+
+
+def _readability_acc(text_fp):
+    return [{"name": "readability", "decision_id": "d1", "reason": "ok", "scope": "page_text",
+             "fingerprint": text_fp}]
+
+
+def test_an_accepted_readability_stays_closed_while_the_page_text_is_the_same(tmp_path):
+    first = run(FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()]),
+                tmp_path=tmp_path, max_rounds=2)
+    text_fp = first["report"]["page_text_fp"]
+    runner = FakeRunner(writer_outputs=[hard_output()])
+    again = run(runner, tmp_path=tmp_path, max_rounds=2, accepted=_readability_acc(text_fp))
+    assert runner.count("reviser") == 0                    # no rounds spent on it again
+    assert again["report"]["page_text_fp"] == text_fp
+    assert "readability" not in {c["name"] for c in again["report"]["open_checks"]}
+    assert [a["name"] for a in again["report"]["accepted_checks"]] == ["readability"]
+
+
+def test_plant_a_changed_page_text_reopens_the_readability_card(tmp_path):
+    first = run(FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()]),
+                tmp_path=tmp_path, max_rounds=2)
+    other = hard_output()
+    s = next(s for sec in other["sections"] for s in sec["sentences"] if s["type"] == "framing"
+             and "Studienorganisation" not in s["text"])
+    s["text"] = ("Die Rahmenbedingungen gewährleisten umfassende Flexibilität hinsichtlich "
+                 "organisatorischer und inhaltlicher Studienplanungsentscheidungen.")
+    again = run(FakeRunner(writer_outputs=[other]), tmp_path=tmp_path, max_rounds=2,
+                accepted=_readability_acc(first["report"]["page_text_fp"]))
+    assert again["report"]["page_text_fp"] != first["report"]["page_text_fp"]
+    assert "readability" in {c["name"] for c in again["report"]["open_checks"]}
+    assert again["report"]["accepted_checks"] == []
