@@ -99,7 +99,7 @@ def test_plan_lines_show_picks_skips_changes_and_date():
     h = faq_view.plan_html({"faq_plan": PLAN, "faq_changes": CHANGES},
                            {"generated_at": "2026-12-03T09:00:00+00:00"}, lambda t: "3 Dec, 10:00")
     for s in ("Wie lange dauert das Studium?", "most asked about duration (5 sources)", Q,
-              "waits for Facts&#x27; question research", "Questions researched 3 Dec, 10:00",
+              "New: the next Rebuild researches it", "Questions researched 3 Dec, 10:00",
               "Added", "On the page", "Not on the page"):
         assert s in h, s
 
