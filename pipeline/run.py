@@ -346,6 +346,25 @@ def cmd_research(a) -> int:
     return exit_code(res)
 
 
+def cmd_questions(a) -> int:
+    from pipeline.questions import build_questions, write_questions
+    from pipeline.research import research
+    prog = next((p for p in _load("programmes.yaml")["programmes"]
+                 if p["slug"] == a.programme), None)
+    if prog is None:
+        print(f"Unknown programme: {a.programme}")
+        return 2
+    path = ROOT / "data" / "facts" / f"{a.programme}.json"
+    facts_doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"facts": []}
+    doc = build_questions(a.programme, SOURCES_DIR, facts_doc,
+                          research=None if a.no_research else research,
+                          programme_name=prog.get("name"))
+    out = write_questions(doc)
+    gaps = sum(q["status"] == "gap" for q in doc["questions"])
+    print(f"{len(doc['questions'])} questions ({gaps} gaps) by topic {doc['topics']} -> {out}")
+    return 0
+
+
 def cmd_create(a) -> int:
     from pipeline import create
     if a.all:
@@ -422,6 +441,12 @@ def main(argv=None) -> int:
     rs.add_argument("--programme", required=True)
     rs.add_argument("--fields", required=True, help="comma-separated keys from fact_fields.yaml")
     rs.set_defaults(func=cmd_research)
+    qu = sub.add_parser("questions", help="collect FAQ questions (IU FAQ + question-only "
+                        "forums), match them to facts, research missing ones")
+    qu.add_argument("--programme", required=True)
+    qu.add_argument("--no-research", action="store_true",
+                    help="only match existing facts; unanswered questions say 'not researched'")
+    qu.set_defaults(func=cmd_questions)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme")
     b.add_argument("--page", help="rebuild ONE page by its registry id (request_id)")

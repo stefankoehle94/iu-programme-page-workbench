@@ -106,7 +106,8 @@ def test_plant_ways_out_name_only_buttons_that_exist(root):  # noqa: F811
 
 
 def test_cards_lead_with_recommendation_and_missing_in_plain_words():
-    c = ctx(GAP)
+    tried = {"results": {"state_recognition": {"status": "not_found"}}}     # research found nothing
+    c = card_context(GAP, "Soziale Arbeit", SECTIONS, FIELDS, None, SRC_CFG, [], research=tried)
     assert c["recommendation"].startswith("Upload the official page that states Staatliche Anerkennung")
     assert c["missing"] == "Staatliche Anerkennung has no source the page may use."
     h = card_html(c)
@@ -123,3 +124,9 @@ def test_plant_why_is_three_short_lines_with_details_under_read_more():
     why = visible.split("<dt>Why it didn't work</dt>")[1].split("</dd>")[0]
     assert why.count("<li>") <= 3 and "docs/" not in why and "s10" not in why
     assert "What the agents tried" in h.split("<details")[1]
+
+
+def test_plant_gap_card_untried_recommends_research_not_a_gap():
+    c = ctx(GAP)                                              # research hasn't run
+    assert c["recommendation"].startswith("Let the agents research Staatliche Anerkennung")
+    assert "gap" not in c["recommendation"].lower()

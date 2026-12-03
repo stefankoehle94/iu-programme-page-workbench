@@ -11,4 +11,10 @@ def run_line(kind: str, running: bool, exit_code: int | None = None) -> str:
     what = LABEL.get(str(kind).split("-", 1)[0], str(kind))
     if running:
         return f"Running: {what}"
-    return f"Done: {what}" if exit_code == 0 else f"Failed: {what} (exit {exit_code})"
+    if exit_code == 0:
+        return f"Done: {what}"
+    if exit_code == 1 and str(kind).split("-", 1)[0] in ("create", "rebuild"):
+        # create exits 1 when the page isn't released or the run stopped before Write: a stop
+        # with its reasons on the page, not a crash (Build pages 81909cd)
+        return f"Stopped: {what} (not released; the page view says why)"
+    return f"Failed: {what} (exit {exit_code})"

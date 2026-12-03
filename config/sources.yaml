@@ -93,6 +93,10 @@ independent_fields:
 # host are never asked for it.
 independent_paths:
   web.arbeitsagentur.de/entgeltatlas/: [career_pay]
+# Question-only hosts (FAQ research, the user 2026-12-03): forums where robots.txt allows us.
+# Only the question, its URL and date are kept; a page from here never proves a fact (gate in
+# pipeline/facts.py authority_problems). Each host needs the user's approval first.
+question_only_hosts: [www.fernstudi.net]   # approved by the user 2026-12-03 (Control's question card: "Approve (Recommended)")
 # The pipeline never requests these hosts (their robots.txt blocks robots). Only a person saves
 # a page there; `python -m pipeline.run import-source` stores it as hand-saved (Stefan, 2026-12-02).
 hand_saved_only_hosts: [antrag.akkreditierungsrat.de, zfu.de]   # zfu.de: Q3, blocks named AI crawlers
