@@ -332,7 +332,11 @@ def _catalogue(cfg) -> dict:
 
 def row_of(cfg) -> dict:
     """{code check: catalogue row key}."""
-    return {m: key for key, e in _catalogue(cfg).items() for m in e["members"]}
+    out = {}
+    for key, e in _catalogue(cfg).items():
+        for m in e["members"]:
+            out.setdefault(m, key)           # a check listed twice stays in its first row
+    return out
 
 
 def check_ui(cfg) -> dict:
@@ -377,6 +381,8 @@ def collapse(rows: list[dict], cfg) -> list[dict]:
     'parts' lists each member's status. A hidden_unless_fail row shows only when not passing.
     Checks outside the catalogue stay as they are."""
     cat, ui_text, where = _catalogue(cfg), check_ui(cfg), row_of(cfg)
+    if any(r["name"] == "build_checks" for r in rows):
+        return [{**r, **_EMPTY_UI, "parts": []} for r in rows]   # no report: nothing to collapse
     out, done = [], set()
     for r in rows:
         key = where.get(r["name"])
@@ -387,13 +393,20 @@ def collapse(rows: list[dict], cfg) -> list[dict]:
             continue
         done.add(key)
         ms = [m for m in rows if where.get(m["name"]) == key]
+        have = {m["name"] for m in ms}
+        ms += [_row(n, "not_run", why="not run: no result for this part")      # missing = not run
+               for n in cat[key]["members"] if n not in have and where.get(n) == key]
         worst = min(ms, key=lambda m: ORDER.index(m["status"]))
-        lead = next((m for m in ms if isinstance(m.get("open"), dict)), worst)
+        opened = [m for m in ms if isinstance(m.get("open"), dict)]
+        lead = opened[0] if opened else worst
         if cat[key].get("hidden_unless_fail") and worst["status"] == "pass":
             continue
         u = ui_text.get(key) or {}
-        why = "; ".join(m["why"] for m in ms if m["status"] != "pass" and m.get("why"))
-        out.append({**lead, "status": worst["status"], "row": key, "label": u.get("name") or lead["label"], "why": why or lead["why"],
+        why = "; ".join([lead["why"]] * bool(lead.get("why")) + [
+            m["why"] for m in ms if m is not lead and m["status"] != "pass" and m.get("why")])
+        checked = " · ".join(m["checked"] for m in ms if m.get("checked"))
+        out.append({**lead, "status": worst["status"], "row": key, "more_open": opened[1:],
+                    "checked": checked if len(ms) > 1 else lead.get("checked", ""), "label": u.get("name") or lead["label"], "why": why or lead["why"],
                     **{k: u.get(k, "") for k in _EMPTY_UI},
                     "parts": [(m["label"], m["status"]) for m in ms] if len(ms) > 1 else []})
     return out

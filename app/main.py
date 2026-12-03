@@ -675,6 +675,8 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
             f" <span class='wb-reason'>{escape(page_checks.reason(c.get('why') or x['why']))}</span></div>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
+    for m in c.get("more_open") or []:              # a second open part of the same row
+        _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
     st.html(page_checks.read_more_html(c, x, keywords=kws))
 
 

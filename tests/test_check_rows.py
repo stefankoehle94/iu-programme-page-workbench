@@ -198,3 +198,40 @@ def test_page_view_uses_the_catalogue_rows(root):  # noqa: F811
     assert "<b>Keywords on the page</b>" in t and "at least 75 % of the planned keywords" in t
     keys = {b.key for b in at.button} | {getattr(b, "key", None) for b in at.get("link_button")}
     assert "fc-keyword_minimum" in keys
+
+
+def test_plant_two_open_members_keep_both_actions():
+    """PLANT (review): both open members of one row stay reachable."""
+    a = {**pc._row("keyword_fit", "fail", why="fit low"), "open": {"name": "keyword_fit"}}
+    b = {**pc._row("keyword_minimum", "fail", why="62 % < 75 %"), "open": {"name": "keyword_minimum"}}
+    r = pc.collapse([a, b], CFG)[0]
+    assert r["name"] == "keyword_fit" and [m["name"] for m in r["more_open"]] == ["keyword_minimum"]
+
+
+def test_plant_missing_member_is_not_run_never_pass():
+    """PLANT (review): a member with no result is 'not run', never a pass."""
+    r = pc.collapse([pc._row("claims_cited", "pass")], CFG)[0]
+    assert r["status"] == "not_run"
+    assert ("Nothing unsupported", "not_run") in r["parts"]
+
+
+def test_no_report_does_not_invent_missing_members():
+    r = pc.collapse([pc._row("build_checks", "not_run", why="no build report")], CFG)
+    assert [x["name"] for x in r] == ["build_checks"]
+
+
+def test_passed_merged_row_names_every_member_checked():
+    rows = [pc._row("claims_cited", "pass", checked="cites"), pc._row("no_unsupported", "pass", checked="judge")]
+    r = pc.collapse(rows, CFG)[0]
+    assert r["checked"] == "cites · judge"
+
+
+def test_plant_member_in_two_rows_stays_in_the_first():
+    cfg = {"checks": {"a": {"label": "A", "members": ["x"]}, "b": {"label": "B", "members": ["x"]}}}
+    assert pc.row_of(cfg)["x"] == "a"
+
+
+def test_lead_reason_comes_first_in_the_headline():
+    a = {**pc._row("claims_cited", "fail", why="second"), "open": {"name": "claims_cited"}}
+    rows = [pc._row("no_unsupported", "fail", why="first"), a]
+    assert pc.collapse(rows, CFG)[0]["why"].startswith("second")
