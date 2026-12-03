@@ -157,14 +157,14 @@ def test_plant_score_notes_on_every_page_are_not_patterns(root):
 
 # ---- HTML parts of the overview screen ----
 
-from app.overview import activity_html, kpis_html, patterns_html  # noqa: E402
+from app.overview import activity_html, budget_line, patterns_html  # noqa: E402
 
 
 
 
-def test_kpis_show_unknown_budget_as_unknown(root):
-    html = kpis_html(totals([programme_summary(PROGS[0], root)]), {"spent_usd": None, "cap_usd": 0.5})
-    assert "unknown" in html and "$0.00" not in html
+def test_budget_line_shows_unknown_budget_as_unknown():
+    line = budget_line({"spent_usd": None, "cap_usd": 0.5})
+    assert "unknown" in line and "$0.00" not in line
 
 
 def test_patterns_html_names_label_and_fixed_count(root):
