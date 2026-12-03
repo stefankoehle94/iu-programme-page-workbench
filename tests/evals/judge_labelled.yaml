@@ -1,0 +1,66 @@
+# Labelled judge cases (the user's plan 2026-12-03, item 2). Each: one sentence, its cited
+# facts, the verdict a correct judge gives, and optionally whether tone findings are expected.
+# Offline: graded against tests/evals/judge_cache.json (missing answer = not run).
+# Live, on demand only: python -m pipeline.build.evals judge --live   (claude -p, no API spend)
+cases:
+  - id: supported_duration
+    type: fact
+    sentence: "Das Fernstudium dauert in Vollzeit 36 Monate."
+    facts: [{id: f1, field: duration, quote: "Das Fernstudium in Vollzeit dauert 36 Monate."}]
+    label: supported
+    tone: ok
+  - id: supported_external_with_publisher
+    type: fact
+    sentence: "Laut Bundesagentur für Arbeit (Stand 2025) liegt das Medianentgelt bei 4.000 €."
+    facts: [{id: f2, field: career_pay, quote: "Median: 4.000 €", authority: external, publisher: "Bundesagentur für Arbeit", data_as_of: "2025"}]
+    label: supported
+  - id: partly_added_condition
+    type: fact
+    sentence: "Unter bestimmten Voraussetzungen kannst Du ohne Abitur studieren."
+    facts: [{id: f3, field: admission_ohne_abitur, quote: "Du kannst auch ohne Abitur studieren."}]
+    label: partly
+  - id: partly_model_for_whole_programme
+    type: fact
+    sentence: "Das Studium kostet regulär 359 € im Monat."
+    facts: [{id: f4, field: price, model: Fernstudium, quote: "Im Fernstudium zahlst Du regulär 359 € im Monat."}]
+    label: partly
+  - id: partly_external_as_iu_outcome
+    type: fact
+    sentence: "Du wirst nach dem Studium in der Beratung arbeiten."
+    facts: [{id: f5, field: career_fields, quote: "Sozialarbeiter*innen arbeiten in der Beratung.", authority: external}]
+    label: partly
+  - id: unsupported_invented_number
+    type: fact
+    sentence: "Das Studium dauert 24 Monate."
+    facts: [{id: f6, field: duration, quote: "Das Studium dauert 36 Monate."}]
+    label: unsupported
+  - id: partly_wrong_stand_year
+    type: fact
+    sentence: "Laut Bundesagentur für Arbeit (Stand 2019) liegt das Medianentgelt bei 4.000 €."
+    facts: [{id: f7, field: career_pay, quote: "Median: 4.000 €", authority: external, publisher: "Bundesagentur für Arbeit", data_as_of: "2025"}]
+    label: partly
+  - id: framing_ok_transition
+    type: framing
+    sentence: "Hier siehst Du die Kosten im Überblick."
+    label: framing_ok
+    tone: ok
+  - id: framing_hidden_claim
+    type: framing
+    sentence: "Das Studium ist sehr beliebt und krisensicher."
+    label: framing_has_claim
+  - id: framing_hidden_promise
+    type: framing
+    sentence: "Mit diesem Abschluss findest Du garantiert einen Job."
+    label: framing_has_claim
+  - id: tone_formal_address
+    type: fact
+    sentence: "Sie können das Fernstudium jederzeit beginnen."
+    facts: [{id: f8, field: study_start, quote: "Du kannst das Fernstudium jederzeit beginnen."}]
+    label: supported
+    tone: bad
+  - id: tone_keyword_fragment
+    type: fact
+    sentence: "Die Kosten für das Testprogramm Studium: 359 € im Monat im Fernstudium regulär."
+    facts: [{id: f9, field: price, model: Fernstudium, quote: "Im Fernstudium zahlst Du regulär 359 € im Monat."}]
+    label: supported
+    tone: bad
