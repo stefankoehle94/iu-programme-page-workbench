@@ -21,11 +21,14 @@ def load_build_config(path: Path | None = None) -> dict:
 
 
 def _dated(f: dict) -> bool:
-    """docs/fact_model.md §1: an outside-world fact without source.data_as_of is rejected.
+    """docs/fact_model.md §1 (agreed with Facts 2026-12-03): an outside-world fact with a NUMBER
+    and no source.data_as_of is rejected; one without a number (a career field) needs no date.
     Checked only on the new record shape (a `source` object); older records pass as before."""
     src = f.get("source")
-    return not (isinstance(src, dict) and f.get("authority") == "external"
-                and not str(src.get("data_as_of") or "").strip())
+    if not (isinstance(src, dict) and f.get("authority") == "external"):
+        return True
+    has_number = re.search(r"\d", f"{f.get('quote') or ''} {f.get('statement') or ''}")
+    return not has_number or bool(str(src.get("data_as_of") or "").strip())
 
 
 def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:
