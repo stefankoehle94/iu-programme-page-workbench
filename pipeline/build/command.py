@@ -137,7 +137,8 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
         prev = {}
     accepted = accepted_checks(decisions, _rid(req), fingerprint,
                                prev_inputs=prev.get("accept_inputs"),
-                               prev_built_at=prev.get("built_at"), build_cfg=build_cfg)
+                               prev_built_at=prev.get("built_at"),
+                               prev_text=prev.get("page_text_fp"), build_cfg=build_cfg)
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
                         build_cfg=build_cfg, models=models,

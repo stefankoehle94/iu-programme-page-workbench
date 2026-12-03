@@ -588,13 +588,24 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     result = _build_page(programme, fact_doc, runner, settings=settings, build_cfg=build_cfg,
                          accepted=names, **kw)
     report = result["report"]
+    from pipeline.build.accepted import page_text_fingerprint
+    text_fp = page_text_fingerprint(prose_html(result["page"])) if result.get("page") else None
+    report["page_text_fp"] = text_fp
+    # an accept tied to the page text holds only if this build produced that same text
+    accepted = [a for a in accepted if a.get("scope") != "page_text"
+                or (text_fp is not None and a.get("fingerprint") == text_fp)]
+    names = frozenset(a["name"] for a in accepted)
+    held = report.pop("readability_unmet_accepted", None)
+    if held and "readability" not in names:
+        report["readability_unmet"] = held          # new text: the card is open again
     report["accepted_checks"] = accepted
     rounds = report.get("rounds") or []
     n = report.get("passed_round") or report.get("kept_round") or len(rounds)
     if rounds and 0 < n <= len(rounds):
         report["keywords_missing"] = list(rounds[n - 1].get("keywords_missing") or [])
     report["open_checks"] = open_checks(report, build_cfg, settings["max_rounds"],
-                                        accepted=names, inputs=accept_inputs)
+                                        accepted=names,
+                                        inputs={"inputs": accept_inputs, "page_text": text_fp})
     return result
 
 
@@ -704,10 +715,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     def note_readability(sc: dict) -> None:
         """The kept round still reads too hard after every round: say what was tried."""
         score = round(100 * sc["parts"]["readability"], 1)
-        if read_target is None or "readability" in sc["not_run"] or score >= read_target \
-                or "readability" in accepted:
+        if read_target is None or "readability" in sc["not_run"] or score >= read_target:
             return
-        report["readability_unmet"] = {
+        # accepted: kept aside; build_page reopens it if the page text is not the accepted one
+        key = "readability_unmet_accepted" if "readability" in accepted else "readability_unmet"
+        report[key] = {
             "score": score, "target": read_target, "tried": list(read_tried),
             "why": f"{len(read_tried)} round(s) of rewriting (docs/style_guide.md: short "
                    "sentences, plain words) did not reach the target"}
