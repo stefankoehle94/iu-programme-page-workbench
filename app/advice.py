@@ -19,6 +19,7 @@ USER_BUTTONS = {"upload_source", "accept_gap", "accept_keyword_skip", "accept_re
 _PATH = re.compile(r"\b[\w./-]*?([\w-]+)\.(?:md|ya?ml|json|py)\b")
 _SID = re.compile(r"\b(?:box:|table:)?s\d+\s*:\s*")
 _GAP = re.compile(r"\bgap: ([a-z_]+)")
+RESEARCH_LABEL = "Let the agents research it"
 
 
 def _labels(fields) -> dict:
@@ -67,6 +68,12 @@ def _fields_of(row) -> list[str]:
     return list(dict.fromkeys(keys))
 
 
+def untried(field: str, research) -> bool:
+    """Has research not looked for this field yet? (no result recorded for it)"""
+    res = ((research or {}).get("results") or {}) if isinstance(research, dict) else {}
+    return not isinstance(res.get(field), dict) or not res[field].get("status")
+
+
 def needs_user(row) -> bool:
     """The user's decision: a missing fact (a gap, with or without an open item) or an action
     only a person can take. Everything else the agents redo on Rebuild."""
@@ -106,6 +113,11 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
         allowed = ", ".join(dict.fromkeys(h for k in keys for h in hosts.get(k) or []))
         upload = f"Upload the {'official' if external else 'IU'} page that states {names}"
         sts = {(res.get(k) or {}).get("status") for k in keys}
+        if None in sts:          # research hasn't tried yet (the user 2026-12-03: "find it out
+            rec = (f"Let the agents research {names} online first: click Rebuild "    # online")
+                   + (f"(they search {allowed})." if allowed else "(they search the official sites)."))
+            return {"recommendation": rec, "missing": missing, "label": RESEARCH_LABEL,
+                    "button": "rebuild"}
         if sts == {"found"}:
             rec = "Nothing to do: the agents found an official source; click Rebuild."
         elif "needs_approval" in sts or not allowed:

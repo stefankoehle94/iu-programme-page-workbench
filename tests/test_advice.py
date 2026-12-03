@@ -8,6 +8,8 @@ from app import advice
 FIELDS = [{"key": "state_recognition", "label": "Staatliche Anerkennung", "authority": "external"},
           {"key": "price", "label": "Preis", "authority": "iu"}]
 HOSTS = {"state_recognition": ["www.hochschulkompass.de"], "price": ["www.iu.de"]}
+# research looked and found nothing (an untried field leads with research: test_checks_overview_research)
+NF = {"results": {"state_recognition": {"status": "not_found"}, "price": {"status": "not_found"}}}
 
 
 def _top(issue, action_label="Upload the IU page that shows the state_recognition"):
@@ -19,7 +21,7 @@ def _top(issue, action_label="Upload the IU page that shows the state_recognitio
 
 
 def test_external_gap_recommends_the_official_page_with_hosts():
-    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, HOSTS, research=None)
+    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, HOSTS, research=NF)
     assert a["recommendation"] == ("Upload the official page that states Staatliche Anerkennung "
                                    "(allowed: www.hochschulkompass.de), or close it as a known gap.")
     assert a["missing"] == "Staatliche Anerkennung has no source the page may use."
@@ -28,14 +30,14 @@ def test_external_gap_recommends_the_official_page_with_hosts():
 
 def test_plant_no_field_key_and_never_the_iu_page_for_an_external_fact():
     """PLANT: the raw key and 'the IU page' must not survive for an external field."""
-    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, HOSTS, research=None)
+    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, HOSTS, research=NF)
     text = " ".join(a.values())
     assert "state_recognition" not in text and "IU page" not in text
 
 
 def test_iu_field_keeps_the_iu_page():
     a = advice.for_check(_top("top fact is a gap: price", "Upload the IU page that shows the price"),
-                         FIELDS, HOSTS, research=None)
+                         FIELDS, HOSTS, research=NF)
     assert a["label"] == "Upload the IU page that states Preis"
 
 
@@ -56,7 +58,7 @@ def test_writer_check_is_the_agents_work():
            "issues": ["s31: number(s) 2022 not in the cited facts: 'Laut IAB, Stand 2022, ...'"],
            "open": {"name": "numbers_in_facts", "owner": "writer",
                     "user_action": {"label": "Rebuild the page", "button": "rebuild"}}}
-    a = advice.for_check(row, FIELDS, HOSTS, research=None)
+    a = advice.for_check(row, FIELDS, HOSTS, research=NF)
     assert a["recommendation"] == "Nothing to decide: click Rebuild and the reviser fixes it."
     assert a["missing"] == "A number on the page (2022) is not in the cited facts."
     assert not advice.needs_user(row)
@@ -65,7 +67,7 @@ def test_writer_check_is_the_agents_work():
 def test_plant_missing_never_shows_ids_or_paths():
     row = {"name": "tone_voice", "label": "Tone & voice", "status": "fail",
            "issues": ["s7: see docs/style_guide.md rule 3: too long"], "open": None}
-    a = advice.for_check(row, FIELDS, HOSTS, research=None)
+    a = advice.for_check(row, FIELDS, HOSTS, research=NF)
     assert "s7" not in a["missing"] and "docs/" not in a["missing"] and ".md" not in a["missing"]
 
 
@@ -91,8 +93,16 @@ def test_why_lines_at_most_three_short_lines():
 from tests.test_sixth_programme import SLUG, _run, _text, root  # noqa: E402,F401
 
 
+def _tried(root):
+    import json
+    req = root / "data/requests"
+    req.mkdir(parents=True, exist_ok=True)
+    (req / f"{SLUG}__facts.result.json").write_text(json.dumps({"at": "2026-12-03T10:00:00+00:00", **NF}))
+
+
 def _plant_report(root, **extra):
     import json
+    _tried(root)
     page = root / "data/pages" / SLUG
     rep = json.loads((page / "report.json").read_text())
     rep.update(extra)
@@ -151,14 +161,14 @@ def test_plant_plain_keeps_normal_words_and_quoted_page_text():
 
 def test_plant_external_field_without_hosts_never_says_upload():
     """PLANT (review): no allowed official site → no upload; someone must allow a site first."""
-    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, {"state_recognition": []}, None)
+    a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, {"state_recognition": []}, NF)
     assert not a["recommendation"].startswith("Upload") and "allow an official site" in a["recommendation"]
 
 
 def test_two_gaps_name_both_fields():
     row = _top("top fact is a gap: state_recognition")
     row["issues"].append("top fact is a gap: price")
-    a = advice.for_check(row, FIELDS, HOSTS, None)
+    a = advice.for_check(row, FIELDS, HOSTS, NF)
     assert "Staatliche Anerkennung" in a["recommendation"] and "Preis" in a["recommendation"]
 
 
@@ -170,6 +180,7 @@ def test_gap_row_without_an_open_item_is_still_the_users():
 def test_plant_stop_card_speaks_in_labels_and_the_official_page(root):  # noqa: F811
     """PLANT (review): the stop card's button and first line use the field's own wording."""
     import json
+    _tried(root)
     page = root / "data/pages" / SLUG
     rep = json.loads((page / "report.json").read_text())
     rep["rounds"][-1]["gates"].append({"name": "top_facts", "kind": "gate", "status": "fail", "passed": False,

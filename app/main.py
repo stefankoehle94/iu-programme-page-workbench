@@ -361,16 +361,20 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
             return False
         slug0, e0 = items[0]
         proof = len(items) == 1 and _proof_hosts(e0)          # one page: proof can go there
-        _card_context(text, slug0, e0, " · ".join(c["programmes"]), _button_ways(e0, proof))
-        _decision_buttons(act, items, f"ov-{ident}", primary_first=lead)
+        first = next(((sl, e) for sl, e in items if _untried_gap(sl, e)), None)   # any folded gap
+        _card_context(text, slug0, e0, " · ".join(c["programmes"]), _button_ways(e0, proof, bool(first)))
+        if first:
+            _research_way(act, first[0], first[1], f"ov-{ident}", "primary" if lead else "secondary")
+        _decision_buttons(act, items, f"ov-{ident}", primary_first=lead and not first)
         if proof:
             _proof_action(act, slug0, e0, f"ov-{ident}", proof)
         return True
 
 
-def _button_ways(e: dict, proof) -> list[str]:
+def _button_ways(e: dict, proof, research_first: bool = False) -> list[str]:
     """'Ways out' = exactly the buttons _decision_buttons (and the proof popover) draw."""
-    return ([f"{label}: {tip}" for choice, label, tip in pages_index.choices_for(e)
+    return ([f"{advice.RESEARCH_LABEL}: Rebuild runs the research for it online"]
+            if research_first else []) + ([f"{label}: {tip}" for choice, label, tip in pages_index.choices_for(e)
              if choice != "comment"]
             + (["Add the proof: upload the official page that states it"] if proof else [])
             + ["Add a note: logged with your decision, or on its own"])
@@ -406,7 +410,27 @@ def _card_context(where, slug: str, e: dict, programme: str,
     where.html(exception_view.card_html(exception_view.card_context(
         e, programme, _cfg("config/build.yaml").get("sections") or [],
         _cfg("config/fact_fields.yaml").get("fields") or [], SOURCES,
-        _cfg("config/sources.yaml"), _cfg("config/source_rules.yaml").get("rules") or [], ways)))
+        _cfg("config/sources.yaml"), _cfg("config/source_rules.yaml").get("rules") or [], ways,
+        _research(slug))))
+
+
+def _untried_gap(slug: str, e: dict) -> bool:
+    """A missing top fact research hasn't looked for yet: the agents research first (the user
+    2026-12-03: "find it out online"); closing it as a gap is not the recommendation."""
+    if e.get("exception_kind") != "top_fact_gap":
+        return False
+    field = (e.get("evidence") or {}).get("field") or str(e.get("subject", "")).removeprefix("field:")
+    return advice.untried(field, _research(slug))
+
+
+def _research_way(where, slug: str, e: dict, key: str, kind: str) -> bool:
+    """The card's first button for an untried gap: Rebuild (the create path researches it)."""
+    if not _untried_gap(slug, e):
+        return False
+    pid = f"{slug}__overview"
+    if where.button(advice.RESEARCH_LABEL, key=f"{key}-research", type=kind, help=REBUILD_HELP):
+        start_run(f"rebuild-{pid}", _rebuild_argv(pid))
+    return True
 
 
 def _proof_action(where, slug: str, e: dict, key: str, hosts: list[str]) -> None:
@@ -572,6 +596,14 @@ def page_detail(prog: dict, row: dict) -> None:
     what_the_agents_did(slug, rep, bcfg)
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
+    try:
+        prog_file = json.loads((row["path"].parent / "progress.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        prog_file = None
+    stale = loop_view.stale_line(rep, prog_file, exception_view.when)
+    if stale:            # the old stop card isn't this run's: say so instead (the user 2026-12-03)
+        st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)}</p>")
+        stop_ctx = None
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
     stop_leads = bool(stop and stop[2])
     items = [e for e in row["open_items"]
@@ -606,9 +638,12 @@ def page_detail(prog: dict, row: dict) -> None:
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
                       f"{escape(e.get('reason', ''))}</p>")
             proof = _proof_hosts(e)
-            _card_context(text, slug, e, prog.get("name") or slug, _button_ways(e, proof))
-            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}",
-                              primary_first=i == 0 and not stop_leads)
+            first = _untried_gap(slug, e)
+            _card_context(text, slug, e, prog.get("name") or slug, _button_ways(e, proof, first))
+            lead = i == 0 and not stop_leads
+            if first:
+                _research_way(act, slug, e, f"pd-{e['id']}", "primary" if lead else "secondary")
+            _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=lead and not first)
             if proof:
                 _proof_action(act, slug, e, f"pd-{e['id']}", proof)
     shown = overview.CARDS_SHOWN - bool(stop_ctx)                  # R2
@@ -620,6 +655,7 @@ def page_detail(prog: dict, row: dict) -> None:
                 _item(i, e)
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
+    st.html(page_checks.overview_html(groups))          # every check and its state, visible
     ordered = [c for g in groups for c in g["rows"]]
     for c in needs:                                   # NEEDS YOU: only the user's decisions
         _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents)
@@ -731,13 +767,14 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
     ctx = {**ctx, "recommendation": a["recommendation"], "missing": a["missing"],
            "why_not": advice.plain(ctx["why_not"], fields),
            "why_lines": advice.why_lines(ctx["why_not"], fields) or ["not recorded"],
-           "tried": [advice.plain(t, fields) for t in ctx["tried"]],
-           "ways": [a["label"] if a["button"] == button else advice.plain(w, fields)
-                    for w in ctx.get("ways") or []]}
+           "tried": [advice.plain(t, fields) for t in ctx["tried"]]}
     if a["button"] == button:
         act = {**act, "label": a["label"]}                     # the field's own wording
     elif a["button"] == "accept_gap" and button == "upload_source":
         button, act = "accept_gap", {**act, "label": "Accept as gap"}   # nothing may be uploaded
+    elif a["button"] == "rebuild" and button in ("upload_source", "accept_gap"):
+        button, act = "rebuild", {**act, "label": a["label"]}  # research hasn't tried it yet
+    ctx["ways"] = [act.get("label") or advice.plain(w, fields) for w in (ctx.get("ways") or [])[:1]]
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
@@ -767,6 +804,9 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
     a = _advice_for(c, row["programme"])
     if a["button"] == x.get("button") and "label" in x:
         x = {**x, "label": a["label"], "do": a["label"]}   # the field's own wording
+    elif a["button"] == "rebuild" and x.get("button") in ("upload_source", "accept_gap"):
+        # research hasn't tried this fact: the button does what the recommendation says
+        x = {**x, "button": "rebuild", "label": a["label"], "do": a["label"], "also": []}
     st.html(f"<div class='wb-check-line'>{ui.tag_html('needs', 'Needs you')} <b>{escape(c['label'])}</b></div>"
             f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
             f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>")
