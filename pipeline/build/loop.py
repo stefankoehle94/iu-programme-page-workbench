@@ -21,7 +21,7 @@ from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
-from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules, readability_reach
+from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, fixed_terms, load_glossary, load_rules, readability_reach
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
@@ -688,6 +688,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     skip = not_for_degree(degree)
     usable = [f for f in usable if f["field"] not in skip]
     gaps = page_gaps(usable, build_cfg["sections"], degree)
+    # readability measures only how we write (the user 2026-12-03): the programme name and the
+    # long fact and glossary terms are left out of syllables per word
+    rules = {**rules, "fixed_terms": fixed_terms(programme.get("name") or "", usable, glossary)}
     pl = build_cfg.get("price_label") or {}
     report = {"programme": programme["slug"], "models": dict(models), "gaps": gaps,
               "usable_facts": len(usable), "rounds": [],
@@ -917,6 +920,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         copied_text = " ".join(str(v["value"]) for _, _, v in _copied_values(page))
         readability_block = {
             "prose_score": prose_read.score if prose_read else None,
+            "prose_score_all_words": (prose_read.input or {}).get("score_all_words")
+            if prose_read else None,
             "page_score": check_readability(html, rules).score,   # IU source wording included
             "prose_words": len(visible_text(prose).split()) if prose else 0,
             "copied_words": len(copied_text.split())}
