@@ -34,9 +34,12 @@ def test_external_fact_carries_publisher_and_date():
     assert b["publisher"] == "Bundesagentur für Arbeit" and b["data_as_of"] == "2025"
 
 
-def test_plant_external_fact_with_a_number_but_no_date_is_not_usable():
-    bad = {**EXT, "quote": "Median 3.900 Euro", "source": {**EXT["source"], "data_as_of": ""}}
-    assert usable_facts({"facts": [bad, OLD]}, {"approved"}) == [OLD]
+def test_external_fact_without_date_is_left_to_the_facts_gate():
+    """Facts (2026-12-03): the extraction gate rejects a statistic without data_as_of
+    (fields with needs_data_as_of); other external facts have null on purpose. The build
+    doesn't second-guess an accepted fact."""
+    f = {**EXT, "quote": "Median 3.900 Euro", "source": {**EXT["source"], "data_as_of": None}}
+    assert usable_facts({"facts": [f, OLD]}, {"approved"}) == [f, OLD]
 
 
 def test_old_external_record_without_source_object_stays_usable():
@@ -53,19 +56,39 @@ def test_external_fact_without_number_or_date_stays_usable():
     assert usable_facts({"facts": [f]}, {"approved"}) == [f]
 
 
-def test_plant_external_number_without_date_is_not_usable():
-    f = {**EXT, "field": "career_pay", "quote": "Median 3.900 Euro",
-         "statement": "Der Median liegt bei 3.900 Euro.",
-         "source": {**EXT["source"], "data_as_of": ""}}
-    assert usable_facts({"facts": [f]}, {"approved"}) == []
+def test_writer_never_names_the_publisher_twice():
+    """Facts' external statement already ends "(laut <publisher>, Stand <date>)"."""
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "prompts" / "writer.md").read_text(encoding="utf-8")
+    assert "already names the publisher" in text and "never twice" in text
+
+
+NEW_CAREER = ["career_pay", "career_demand", "career_future"]
+
+
+def test_the_three_external_career_fields_are_in_the_career_section():
+    from pipeline.build.inputs import load_build_config
+    career = next(s for s in load_build_config()["sections"] if s["key"] == "career")
+    assert set(NEW_CAREER) <= set(career["fields"])
+
+
+def test_plant_missing_career_stats_are_gaps_and_the_writer_gets_nothing_for_them():
+    """Facts (2026-12-03): the three stay gaps until their sources are verified. A gap gives
+    the section no text, never a made-up claim."""
+    from pipeline.build.inputs import load_build_config, page_gaps, writer_input
+    cfg = load_build_config()
+    usable = usable_facts({"facts": [EXT]}, {"approved"})
+    gaps = {g["field"] for g in page_gaps(usable, cfg["sections"], None)}
+    assert set(NEW_CAREER) <= gaps
+    payload = writer_input({"name": "X", "slug": "x"}, usable, cfg["sections"])
+    career = next(s for s in payload["sections"] if s["key"] == "career")
+    assert {f["field"] for f in career["facts"]} == {"career_fields"}
 
 
 def test_the_three_external_career_fields_have_framing_words_ready():
-    """They join the career section's fields once config/fact_fields.yaml (Facts) knows them;
-    tests/test_build_degree_fields.py guards that order."""
     from pipeline.build.inputs import load_build_config
     cfg = load_build_config()
-    new = ["career_pay", "career_demand", "career_future"]
+    new = NEW_CAREER
     ext = cfg["external_framing"]
     assert set(new) <= set(ext["fields"])
     for f in new:
