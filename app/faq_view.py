@@ -126,13 +126,16 @@ def sources_html(questions: dict | None) -> str:
         for s in q.get("sources") or []:
             if not isinstance(s, dict):
                 continue
-            url = str(s.get("url") or "")
-            host = url.split("/")[2] if url.startswith("http") and url.count("/") >= 2 else None
+            from urllib.parse import urlsplit
+            try:
+                host = urlsplit(str(s.get("url") or "")).hostname
+            except ValueError:
+                host = None
             count.setdefault((s.get("kind"), host), set()).add(q.get("id") or q.get("question"))
     rows = [f"{escape(SOURCE_KIND.get(k, str(k or 'Other source')))}"
             + (f" ({escape(h)})" if h and k != "user" else "") + f": {_n(len(ids))}"
             for (k, h), ids in sorted(count.items(), key=lambda kv: (-len(kv[1]), str(kv[0])))]
-    return _list("Sources", rows)
+    return _list("Where the researched questions come from", rows)
 
 
 def _topic(k: str, topics: dict) -> str:
@@ -147,9 +150,12 @@ def rules_html(cfg: dict, topics: dict) -> str:
     rows = [f"At most {cfg.get('max', 'not set')} questions; at least {cfg.get('min', 'not set')} "
             "when enough have a checked answer, never padded with unanswered ones",
             "Every answer comes only from checked facts matched to its question",
-            f"A question about fitting study into life ({escape(life) or 'not set'}) is always "
+            f"One question about fitting study into life ({escape(life) or 'not set'}) is always "
             "shown when a fact answers it",
-            "Then the most asked question of each topic, in this order: " + (escape(order) or "not set"),
+            "A question about this programme comes before a general one; then the most asked",
+            "Each topic gets its most asked question first, topics in this order (it also "
+            "breaks ties): " + (escape(order) or "not set"),
             "Forums give only the question text, never their answers",
-            f"Questions are researched again after {cfg.get('refresh_days', 'not set')} days"]
+            f"The questions are rebuilt on every Rebuild; forum pages are fetched again after "
+            f"{cfg.get('refresh_days', 'not set')} days"]
     return _list("Rules", rows)

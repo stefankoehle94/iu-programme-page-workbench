@@ -23,6 +23,7 @@ QDOC = {"generated_at": "2026-12-03T09:00:00+00:00", "questions": [
 
 def test_sources_name_each_kind_and_site_with_counts():
     h = faq_view.sources_html(QDOC)
+    assert "Where the researched questions come from" in h
     assert "IU FAQ pages (www.iu.de): 1 question" in h
     assert "Forums, question text only (www.fernstudi.net): 2 questions" in h
     assert "Added in the chat: 1 question" in h
@@ -32,6 +33,9 @@ def test_plant_rules_in_plain_labels_never_raw_keys():
     h = faq_view.rules_html(CFG, TOPICS)
     assert "Zulassung und Start, Kosten, Passt das Studium in mein Leben?, Study model, Other" in h
     assert "At most 8 questions" in h and "forum" in h.lower() and "never their answers" in h
+    assert "One question about fitting study into life" in h
+    assert "A question about this programme comes before a general one" in h
+    assert "rebuilt on every Rebuild" in h and "researched again after" not in h
     assert "Arbeitgeber und Job" in h                    # the lifestyle topics, as labels
     for raw in ("study_model", "time_per_week", "lifestyle_topics", "topic_order"):
         assert raw not in h, raw
@@ -78,3 +82,18 @@ def test_faq_tab_without_any_questions_file(root):  # noqa: F811
     tab = at.tabs[labels.index("FAQ")]
     assert "No programme has researched FAQ questions yet" in " ".join(
         x.proto.body for x in tab.get("html")) + " ".join(x.value for x in tab.get("caption"))
+
+
+def test_plant_html_in_questions_labels_and_urls_is_escaped():
+    doc = {"questions": [{"id": "x", "question": "<script>q</script>",
+                          "sources": [{"kind": "<b>k</b>", "url": "https://user@ev<il>.de:8080/x"}]}]}
+    h = faq_view.sources_html(doc) + faq_view.rules_html({"topic_order": ["a"]}, {"a": "<i>t</i>"})
+    assert "<script>" not in h and "<b>k</b>" not in h and "<i>t</i>" not in h and "user@" not in h
+
+
+def test_later_tabs_still_render_after_the_shift(root):  # noqa: F811
+    at = _run(screen="rules")
+    labels = [t.label for t in at.tabs]
+    assert labels[-1] == "Change log" and labels[labels.index("FAQ") + 1] == "Page blueprint"
+    log = at.tabs[labels.index("Change log")]
+    assert log.get("info") or log.get("dataframe")
