@@ -212,8 +212,11 @@ def _advice(exc: dict, fields, sources_cfg: dict, c: dict) -> dict:
     kind = exc.get("exception_kind")
     if kind == "top_fact_gap":
         key = ev.get("field") or str(exc.get("subject", "")).removeprefix("field:")
+        spec = next((f for f in fields if f.get("key") == key), {})
         hosts = {key: [h for h, fs in (sources_cfg.get("independent_fields") or {}).items()
-                       if key in (fs or []) and not h.endswith("iu.de")]}
+                       if key in (fs or []) and not h.endswith("iu.de")]
+                 if spec.get("authority") == "external" else
+                 list(((sources_cfg.get("tiers") or {}).get(1) or {}).get("domains") or [])}
         a = advice.for_check({"name": "top_facts", "status": "fail", "issues": [f"top fact is a gap: {key}"],
                               "open": {"user_action": {"button": "upload_source"}}},
                              fields, hosts, research=None)

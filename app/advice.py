@@ -25,12 +25,29 @@ def _labels(fields) -> dict:
     return {f["key"]: f.get("label") or f["key"] for f in fields or [] if isinstance(f, dict) and f.get("key")}
 
 
+_QUOTE = re.compile(r"'[^']*'|„[^“]*“|\"[^\"]*\"")
+
+
 def plain(text: str, fields) -> str:
+    """No sentence ids, no file paths, field keys as their labels. Quoted page text stays as it
+    is; a key that is also a normal word ("price", "degree") is replaced only where it is
+    clearly a key (after "gap:", "field:", or with an underscore)."""
     t = _SID.sub("", str(text or ""))
     t = _PATH.sub(lambda m: "the " + m.group(1).replace("_", " "), t)
-    for k, lab in sorted(_labels(fields).items(), key=lambda kv: -len(kv[0])):
-        t = re.sub(rf"\b{re.escape(k)}\b", lab, t)
-    return " ".join(t.split()).strip(" ;:")
+    labels = sorted(_labels(fields).items(), key=lambda kv: -len(kv[0]))
+
+    def swap(seg: str) -> str:
+        for k, lab in labels:
+            if "_" in k:
+                seg = re.sub(rf"\b{re.escape(k)}\b", lab, seg)
+            seg = re.sub(rf"((?:gap|field):\s*){re.escape(k)}\b", rf"\g<1>{lab}", seg)
+        return seg
+    out, last = [], 0
+    for m in _QUOTE.finditer(t):               # keep quoted page text untouched
+        out += [swap(t[last:m.start()]), m.group(0)]
+        last = m.end()
+    out.append(swap(t[last:]))
+    return " ".join("".join(out).split()).strip(" ;:")
 
 
 def _short(t: str, n: int = 20) -> str:
@@ -51,8 +68,12 @@ def _fields_of(row) -> list[str]:
 
 
 def needs_user(row) -> bool:
+    """The user's decision: a missing fact (a gap, with or without an open item) or an action
+    only a person can take. Everything else the agents redo on Rebuild."""
     if row.get("status") not in ("fail", "not_run"):
         return False
+    if _fields_of(row):
+        return True
     act = ((row.get("open") or {}).get("user_action") or {}) if isinstance(row.get("open"), dict) else {}
     return act.get("button") in USER_BUTTONS
 
@@ -80,20 +101,20 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
     keys = _fields_of(row)
     res = ((research or {}).get("results") or {}) if isinstance(research, dict) else {}
     if keys and button in ("upload_source", "accept_gap", None):
-        k = keys[0]
-        spec = labels.get(k, {})
-        name = spec.get("label") or k
-        external = spec.get("authority") == "external"
-        allowed = ", ".join(hosts.get(k) or [])
-        upload = f"Upload the {'official' if external else 'IU'} page that states {name}"
-        st = (res.get(k) or {}).get("status")
-        if st == "found":
+        names = " and ".join((labels.get(k) or {}).get("label") or k for k in keys)
+        external = any((labels.get(k) or {}).get("authority") == "external" for k in keys)
+        allowed = ", ".join(dict.fromkeys(h for k in keys for h in hosts.get(k) or []))
+        upload = f"Upload the {'official' if external else 'IU'} page that states {names}"
+        sts = {(res.get(k) or {}).get("status") for k in keys}
+        if sts == {"found"}:
             rec = "Nothing to do: the agents found an official source; click Rebuild."
-        elif st == "needs_approval":
-            rec = (f"Someone has to allow an official site for {name} first (the agents may "
+        elif "needs_approval" in sts or not allowed:
+            rec = (f"Someone has to allow an official site for {names} first (the agents may "
                    "read none yet); until then, close it as a known gap.")
+            return {"recommendation": rec, "missing": missing, "label": "Accept as gap",
+                    "button": "accept_gap"}
         else:
-            rec = upload + (f" (allowed: {allowed})" if allowed else "") + ", or close it as a known gap."
+            rec = upload + f" (allowed: {allowed}), or close it as a known gap."
         return {"recommendation": rec, "missing": missing, "label": upload, "button": "upload_source"}
     if button in ("accept_keyword_skip", "accept_readability"):
         return {"recommendation": f"{plain(label, fields)}: the agents can't do better without new facts.",

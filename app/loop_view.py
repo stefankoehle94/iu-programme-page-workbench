@@ -202,12 +202,27 @@ def replaced_by_stop_card(exc: dict, report: dict) -> bool:
     return bool(at and built and at >= built)
 
 
-def superseded(exc: dict, report: dict) -> bool:
+def superseded(exc: dict, report: dict, stop_enabled: bool = True) -> bool:
     """A run card (hard_fail_3x / release_blocked) stops speaking once a report exists: an
-    older one is superseded by the newer run, this run's gives way to report.stop_card."""
+    older one is superseded by the newer run; this run's gives way to report.stop_card, but
+    only when the stop card's action can be clicked."""
     if exc.get("step") != "write" or exc.get("exception_kind") not in RUN_KINDS:
         return False
     at, built = _ts(exc.get("at")), _ts((report or {}).get("built_at"))
     if not (at and built):
         return False
-    return at < built or bool((report or {}).get("stop_card"))
+    return at < built or (bool((report or {}).get("stop_card")) and stop_enabled)
+
+
+def stop_action_enabled(report: dict, open_gap: bool) -> bool:
+    """Can report.stop_card's one action be clicked? An accept needs the check's open item in
+    the report; accepting a gap needs an open gap."""
+    card = (report or {}).get("stop_card")
+    act = card.get("action") if isinstance(card, dict) and isinstance(card.get("action"), dict) else {}
+    b = act.get("button")
+    if b == "accept_gap":
+        return open_gap
+    if b in ("accept_keyword_skip", "accept_readability"):
+        return any(isinstance(i, dict) and i.get("name") == act.get("for")
+                   for i in (report or {}).get("open_checks") or [])
+    return bool(card)

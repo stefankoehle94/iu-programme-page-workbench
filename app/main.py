@@ -299,9 +299,14 @@ def _current_cards(cards: list[dict], summaries: list[dict]) -> list[dict]:
     out, stopped = [], set()
     for c in cards:
         items = [exc[i] for i in c.get("ids") or [] if i in exc]
-        if items and all(loop_view.superseded(e, reps.get(sl) or {}) for sl, e in items):
+        gap_open = {sl: any(e.get("exception_kind") == "top_fact_gap" for e in s2["exceptions"])
+                    for s2 in summaries for sl in [s2["slug"]]}
+        if items and all(loop_view.superseded(e, reps.get(sl) or {}, stop_enabled=loop_view.stop_action_enabled(
+                reps.get(sl) or {}, gap_open.get(sl, False))) for sl, e in items):
             continue
-        if c.get("kind") == "held_back" and (reps.get(c["slugs"][0]) or {}).get("stop_card"):
+        sl0 = c["slugs"][0]
+        if c.get("kind") == "held_back" and loop_view.stop_action_enabled(
+                reps.get(sl0) or {}, gap_open.get(sl0, False)):
             continue
         out.append(c)
     for s in summaries:
@@ -544,7 +549,7 @@ def page_detail(prog: dict, row: dict) -> None:
     needs = [c for g in groups for c in g["rows"] if advice.needs_user(c)]   # the user's decisions only
     built = rep.get("built_at") if isinstance(rep, dict) else None
     # one header sentence; the rest under "Read more about this page" (design doc §2)
-    st.html(page_checks.page_sentence(row["status"], len(row["open_items"]), len(needs),
+    st.html(page_checks.page_sentence(row["status"], _open_count(row, rep, checks, row["page_id"]), len(needs),
                                       row.get("score"), _target_score(),
                                       exception_view.when(built) if built else None,
                                       blockers=page_checks.blocking_labels(rep, bcfg)))
@@ -567,9 +572,10 @@ def page_detail(prog: dict, row: dict) -> None:
     what_the_agents_did(slug, rep, bcfg)
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
-    items = [e for e in row["open_items"] if not loop_view.superseded(e, rep)]
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
     stop_leads = bool(stop and stop[2])
+    items = [e for e in row["open_items"]
+             if not loop_view.superseded(e, rep, stop_enabled=stop_leads)]
     # R1: one primary per screen. The stop card's (enabled) action or something that waits
     # leads; else the first check that needs the user; else Rebuild this page.
     first_need = (None if items or stop_leads else
@@ -631,6 +637,13 @@ def page_detail(prog: dict, row: dict) -> None:
             run_panel(kind)
 
 
+def _open_count(row: dict, rep, checks: list[dict], pid: str) -> int:
+    """Open decisions the user sees (superseded run cards don't count)."""
+    rep = rep if isinstance(rep, dict) else {}
+    ok = bool(rep.get("stop_card")) and _stop_target(rep, checks, row, pid)[2]
+    return len([e for e in row["open_items"] if not loop_view.superseded(e, rep, stop_enabled=ok)])
+
+
 def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
     """After a run: why it stopped (visible), then per round what failed / got fixed / newly
     failed / was rejected, the research per missing fact, the fresh check and readability."""
@@ -683,16 +696,25 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
     button, c, enabled = stop
     act = rep["stop_card"].get("action") if isinstance(rep["stop_card"].get("action"), dict) else {}
     fields = _cfg("config/fact_fields.yaml").get("fields") or []
-    if c.get("open"):                                  # the agents' recommendation, plain words
-        a = _advice_for({**c, "issues": c.get("issues") or [c["open"].get("why_not_fixed") or ""]},
-                        row["programme"])
-        ctx = {**ctx, "recommendation": a["recommendation"], "missing": a["missing"]}
-    ctx = {**ctx, "why_lines": advice.why_lines(ctx["why_not"], fields) or ["not recorded"],
-           "tried": [advice.plain(t, fields) for t in ctx["tried"]]}
+    # the agents' recommendation, plain words, also without an open item in the report
+    gate_issues = [i for x in (rep.get("rounds") or [{}])[-1:] for g in x.get("gates") or []
+                   if isinstance(g, dict) and g.get("name") == c["name"] for i in g.get("issues") or []]
+    a = _advice_for({**c, "issues": c.get("issues") or gate_issues or [act.get("why") or ""],
+                     "open": c.get("open") or {"user_action": act}}, row["programme"])
+    ctx = {**ctx, "recommendation": a["recommendation"], "missing": a["missing"],
+           "why_not": advice.plain(ctx["why_not"], fields),
+           "why_lines": advice.why_lines(ctx["why_not"], fields) or ["not recorded"],
+           "tried": [advice.plain(t, fields) for t in ctx["tried"]],
+           "ways": [a["label"] if a["button"] == button else advice.plain(w, fields)
+                    for w in ctx.get("ways") or []]}
+    if a["button"] == button:
+        act = {**act, "label": a["label"]}                     # the field's own wording
+    elif a["button"] == "accept_gap" and button == "upload_source":
+        button, act = "accept_gap", {**act, "label": "Accept as gap"}   # nothing may be uploaded
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
-                  f"{escape(ctx['why_not'])}</p>" + exception_view.card_html(ctx))
+                  f"{escape(loop_view.stop_sentence(rep))}</p>" + exception_view.card_html(ctx))
         with act_col:
             if button in ("accept_keyword_skip", "accept_readability") and not c.get("open"):
                 st.button(act.get("label") or button, key="stop-card", disabled=True,
