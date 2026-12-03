@@ -706,7 +706,9 @@ def page_detail(prog: dict, row: dict) -> None:
         qdoc = None
     topics = {t["key"]: t.get("label") or t["key"] for t in _cfg("config/question_topics.yaml").get("topics") or []
               if isinstance(t, dict) and t.get("key")}
-    st.html(faq_view.plan_html(rep, qdoc, exception_view.when, topics))
+    flabels = {f["key"]: f.get("label") or f["key"] for f in _cfg("config/fact_fields.yaml").get("fields") or []
+               if isinstance(f, dict) and f.get("key")}
+    st.html(faq_view.plan_html(rep, qdoc, exception_view.when, topics, flabels))
     try:
         bar = st.container(horizontal=True)
     except TypeError:

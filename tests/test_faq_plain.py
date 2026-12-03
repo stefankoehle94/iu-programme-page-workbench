@@ -64,3 +64,24 @@ def test_plant_note_in_plain_words():
                             "only 4 answerable question(s), fewer than 6: said here, never padded with unanswered ones"}},
                            None, lambda t: t, TOPICS)
     assert "Only 4 questions have a checked answer (the FAQ aims for at least 6); unanswered ones are never added." in h
+
+
+FIELDS = {"price": "Preis", "duration": "Dauer", "state_recognition": "Staatliche Anerkennung"}
+
+
+def test_plant_research_failure_is_not_a_plain_gap():
+    """Review: a crash must not read like 'no fact answers it'."""
+    for raw in ("gap: research failed: Timeout", "gap: price error: research failed: boom"):
+        assert faq_view.plain_reason(raw, TOPICS, FIELDS) == "Research failed; the next Rebuild tries again"
+
+
+def test_per_field_gap_names_the_fields():
+    raw = "gap: price not_found: no page states it; state_recognition not researched"
+    assert faq_view.plain_reason(raw, TOPICS, FIELDS) == \
+        "No checked answer yet for: Preis, Staatliche Anerkennung"
+
+
+def test_plant_fallback_keeps_ordinary_words_and_odd_labels():
+    t = {"job": "Arbeitgeber und Job", "time_per_week": r"Zeit\1aufwand"}
+    out = faq_view.plain_reason("no job found for time_per_week", t)
+    assert out == r"no job found for Zeit\1aufwand"
