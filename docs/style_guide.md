@@ -1,29 +1,149 @@
-# Style guide
+# Style guide: how an IU overview page talks
 
-Status: lists approved by Stefan 2026-12-01 as a starting point. They change only via the rule-improvement loop (Handover §3.5).
-Word lists and thresholds live in `config/text_rules.yaml`; `pipeline/checks/text.py` reads them. If this page and the code disagree, the code wins and this page gets fixed.
+Status: **Version 2, DRAFT for the user's approval (Phase A, 2026-12-03).** Version 1 (approved
+2026-12-01: Du, no pressure, one CTA, plain German) stays in force and is kept as rules 1, 7, 12
+and 3 below. Until approval, code reads only version 1's word lists in `config/text_rules.yaml`.
+If this page and the code disagree, the code wins and this page gets fixed.
 
-## Address: Du, never Sie (gate)
-- Write "Du/Dein" (capitalised, as iu.de does).
-- A capitalised "Sie/Ihnen/Ihr/Ihre…" in the middle of a sentence fails the page.
-- At the start of a sentence it may mean "they", so it is only a warning for the judge.
+Evidence strength: **Strong** = law, standard or peer-reviewed meta-analysis; **Medium** =
+usability research with a stated method (NN/g, Baymard); **Weak** = vendor or agency case study.
+Sources are listed at the end (keys R-…). Rules marked *(ours)* are our own call, not a source's.
 
-## No pressure (gate, principle 4)
-- No fake urgency or scarcity: see `pressure_phrases`.
-- No promises no source can back: see `banned_phrases` (e.g. "absolut krisensicher", "100 % flexibel").
-- Some phrases are only sometimes pressure ("nur noch", "nur bis", "garantiert"): they give a warning for the judge, not a fail (`warning_phrases`).
-- Abbreviations like "z. B." don't end a sentence (`abbreviations`).
+## What we saw on today's iu.de overview pages (fetched 2026-12-03)
 
-## One next step (gate, principle 3)
-- Exactly one primary CTA per page, marked `data-cta="primary"`. Other links are secondary.
+Three hubs (BA Soziale Arbeit, BSc Psychologie, BA Betriebswirtschaftslehre) share one template:
+H1 "Bachelor {Programme} ({degree})" → a slogan H2 → careers (3 roles) → "Wie möchtest Du …
+studieren?" (one tile per study model, badges like "Beliebt") → brochure form → 5 FAQ → "Warum
+Du … studieren solltest" → "So sieht Dein … Studium aus" → "Blick in die Zukunft".
 
-## Plain German (score)
-- Flesch-Amstad readability score (the handover also names Wiener Sachtextformel; Flesch-Amstad picked as a DRAFT); target in `readability.target_min` (draft: 60).
-- Short sentences, everyday words, explain terms on first use (glossary: later).
+- **What works:** Du everywhere; FAQ built from real search questions (NC, ohne Abitur, Dauer,
+  Stadt); one clear offer (the free brochure); study models side by side.
+- **What we change:** no price or duration on the hub (the visitor's 2nd question needs a click
+  away); the brochure CTA appears 4–6 times; long nominal sentences ("Durch die Kombination
+  professionsspezifischer und transdisziplinärer Wissenschaftsbestände …"); claims nobody can
+  back ("Dein Job ist absolut krisensicher"); slogans as headings ("Deine Zukunft. Startet sozial
+  durch.") that answer no question; the H1 puts the degree between the keyword's words.
 
----
+## Part 1 — Copy rules
 
-## DRAFT – Design and interaction rules (proposal 2026-12-02, NOT approved)
+Each rule: one line, why (source), a good and a bad German example.
+
+### 1. Du, never Sie (gate)
+**Rule:** Address the reader as "Du/Dein" (capitalised, as iu.de does); never "Sie/Ihr".
+**Why:** IU's brand voice and principle 2; mixing forms reads as two authors (R-IU-PRINC).
+- Gut: „Du kannst jederzeit starten."
+- Schlecht: „Sie können jederzeit starten."
+
+### 2. Answer first
+**Rule:** Each section opens with the direct answer to its heading's question, in one sentence; details follow.
+**Why:** Readers skim and stop early; the inverted pyramid keeps the point for those who leave after one sentence (R-NNG-PYRAMID, R-NNG-F).
+- Gut: „Ja, Du kannst ohne Abitur studieren, wenn Du eine Berufsausbildung und Berufserfahrung hast."
+- Schlecht: „Der Zugang zum Studium ist vielfältig geregelt und hängt von verschiedenen Faktoren ab …"
+
+### 3. Keep sentences short (score: readability)
+- Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60.
+**Why:** Concise text tested 58 % more usable, the combined concise-scannable-objective version 124 % (R-NNG-CSO); German readability indices weigh sentence length and nesting (R-HOHENHEIM).
+- Gut: „Du lernst Methoden der Beratung. Du übst sie in Fallbeispielen."
+- Schlecht: „Durch die Kombination professionsspezifischer und transdisziplinärer Wissenschaftsbestände erhältst Du einen Abschluss, der Dich befähigt …"
+
+### 4. Objective, never hype
+**Rule:** Say what is true and checkable; no superlatives, no "beliebt", "einzigartig", "Karrieresprungbrett".
+**Why:** Removing promotional language alone made a site 27 % more usable; users "detest" marketing fluff and trust ad-like content less (R-NNG-CSO, R-NNG-UNI).
+- Gut: „Das Studium dauert in Vollzeit 36 Monate."
+- Schlecht: „Dein zukunftsreiches Studium mit maximalem Praxisbezug!"
+
+### 5. Specific numbers as digits
+**Rule:** Facts that are numbers appear as digits with their unit and scope: „36 Monate", „329 € im Monat (Vollzeit)", „180 ECTS".
+**Why:** Digits stop the scanning eye even inside text people otherwise skip (R-NNG-NUM).
+- Gut: „In Teilzeit dauert es 48 Monate."
+- Schlecht: „In Teilzeit dauert es vier Jahre und damit etwas länger."
+
+### 6. Every claim has its fact (gate)
+**Rule:** A sentence that states something about the programme cites a verified fact; a sentence with no fact adds no information.
+**Why:** IU principle 1 (never invent a fact); verification rubric (R-IU-PRINC).
+- Gut: „Der Bachelor ist staatlich anerkannt." (cites the recognition fact)
+- Schlecht: „Dein Job ist absolut krisensicher." (no source can back it)
+
+### 7. No pressure (gate)
+**Rule:** No fake urgency, scarcity or deadline; no promise of outcomes („garantiert", „sicher", „Jobgarantie").
+**Why:** Fake countdowns and urgency are unfair commercial practices; the EU sweep found them on 42 of 399 shops (R-UCPD, R-EU-SWEEP, R-NNG-DECEPT).
+- Gut: „Du kannst jederzeit starten."
+- Schlecht: „Nur noch heute: Jetzt einschreiben und sparen!"
+
+### 8. Headings are the visitor's questions
+**Rule:** Every deciding section has a question heading in the visitor's words, naming the programme once where it helps search.
+**Why:** Many readers scan headings only (layer-cake pattern); prospective students arrive with these questions (R-NNG-F, R-NNG-UNI).
+- Gut: „Was kostet das Studium Soziale Arbeit?"
+- Schlecht: „Deine Zukunft. Startet sozial durch."
+
+### 9. Scannable chunks
+**Rule:** 2–5 sentences per section; facts that differ per study model go in one small table, not in prose.
+**Why:** Scannable layout tested 47 % more usable; tables made cost pages findable (R-NNG-CSO, R-SPARKBOX-COST).
+- Gut: a table „Fernstudium Vollzeit · 36 Monate · 329 €/Monat".
+- Schlecht: one paragraph listing every model's price and duration.
+
+### 10. Handle the real objections
+**Rule:** The FAQ answers the questions people search for (NC, ohne Abitur, Dauer, Kosten, Anerkennung) with a direct first sentence; it never repeats the page word for word.
+**Why:** FAQ readers are often judging the offer before they commit; FAQs work when built from real user questions (R-NNG-FAQ); iu.de's own FAQ topics match search demand.
+- Gut: „Brauche ich einen NC? Nein, für das Fernstudium gibt es keinen NC."
+- Schlecht: „Brauche ich einen NC? Informiere Dich gern in unserer Broschüre."
+
+### 11. Proof is a fact, not an adjective
+**Rule:** Show proof as a checkable fact with its source (state recognition, accreditation, ECTS); quotes from students only when IU provides them, with name and study model.
+**Why:** Students trusted content from current students more, and distrusted ad-like claims (R-NNG-UNI); photos with testimonials raise recall (R-CXL-PROOF, Weak).
+- Gut: „Der Studiengang ist von der FIBAA akkreditiert." (fact with source)
+- Schlecht: „Tausende zufriedene Studierende vertrauen uns."
+
+### 12. Plain words, explained once (gate inside Tone & voice)
+**Rule:** Use the glossary's preferred words; a term the reader may not know (ECTS, Modul, Präsenzphase) is explained the first time.
+**Why:** Prospective students don't know university jargon yet (R-NNG-UNI).
+- Gut: „180 ECTS-Punkte, also die Leistungspunkte für einen Bachelor."
+- Schlecht: „Credit Points gemäß Modulhandbuch."
+
+### 13. Decision support, not a sales pitch
+**Rule:** Where study models differ, name the trade-off neutrally so the reader can choose („Vollzeit: schneller fertig · Teilzeit: weniger pro Woche").
+**Why:** Comparing options is the visitor's job on this page; equal weight avoids steering (R-SCHEIB for not overloading; principle 4).
+- Gut: „In Teilzeit brauchst Du länger, lernst aber weniger Stunden pro Woche."
+- Schlecht: „Beliebt: Fernstudium – flexibel & praxisnah!"
+
+### 14. Link and button text says where it goes
+**Rule:** Labels name the destination or result („Studienbroschüre anfordern"); never "Mehr anzeigen", "hier", "Learn more" alone.
+**Why:** Generic labels have poor information scent and fail screen-reader users (R-NNG-LINKS, R-WCAG).
+- Gut: „Studienbroschüre anfordern"
+- Schlecht: „Mehr erfahren"
+
+## Part 2 — Calls to action (CTA)
+
+### Which CTA per journey stage
+| Stage (Handover §5.2) | Visitor | Primary CTA | Why |
+|---|---|---|---|
+| Exploring | first visit, from search | **Studienbroschüre anfordern** (free, no obligation) | lowest commitment; iu.de already uses it; short forms win (R-UPCEA-RFI, R-EAB-FORM) |
+| Comparing | returning, looks at prices and models | **Studienberatung buchen** (or compare programmes) | questions left are personal; contact info is a top frustration when missing (R-RNL-2025) |
+| Deciding | known lead | **Jetzt bewerben** | only once the facts are seen; asking early is pressure (principle 4) |
+
+The overview page is built for **exploring**: its one primary CTA is the brochure. The
+comparing/deciding CTAs belong to later pages or a known visitor, not to this page *(ours)*.
+
+### Where, and how many
+Today's gate (version 1, in force): Exactly one primary CTA per page, marked `data-cta="primary"`; other links are secondary.
+**Decision for the user:** rule 1 below repeats that same CTA at up to 3 places. That needs the
+gate to change from "exactly one marked primary" to "one primary label and target, at most 3
+times". Until the user decides, the build keeps exactly one.
+1. **One primary CTA, one label, one target**, repeated at most at 3 fixed places *(ours: hero, after cost, end)*. Never a second, different primary action on the same page.
+   Why: more options lower choice satisfaction (R-SCHEIB); iu.de shows the same brochure button 4–6 times, which adds nothing after the third. *(ours)*
+2. **Hero (above the fold):** the primary CTA, so a returning visitor can act at once; visible attention is highest at the top (R-NNG-SCROLL).
+3. **After the cost section:** the same CTA, worded as the next step for cost questions („Preise und Förderung in der Broschüre"); the cost question is the most frequent reason to look further (R-EAB-COST, Medium-Weak).
+4. **End of page (next step):** one sentence on what happens next, then the CTA. Long, complex offers convert after the content (R-UNBOUNCE, Weak).
+5. **Sticky bar on mobile:** at most one, only the primary CTA, never covering focused content (R-NNG-STICKY, R-WCAG 2.4.11); evidence for a lift is weak (R-CRE), so it is optional and must be tested.
+6. **FAQ and decision-question sections:** no button; a plain text link to the cost or admission section is allowed *(ours)*.
+- Gut: three identical „Studienbroschüre anfordern" buttons: hero, after cost, end.
+- Schlecht: „Studienbroschüre anfordern", „Jetzt bewerben" and „Beratung buchen" as three equal buttons.
+
+### The CTA's own words
+- Verb + object, the result is clear: „Studienbroschüre anfordern". Under the button one line: what you get and that it is free and without obligation (only if IU's form confirms it).
+- No urgency („jetzt sofort"), no price promise next to the button (rule 7; R-UCPD).
+
+## Part 3 — DRAFT design and interaction rules (proposal 2026-12-02, NOT approved, unchanged)
 
 > Status: **DRAFT, waiting for Stefan's approval.** Not enforced by any check yet. Not added through the rule-improvement loop (§3.5); if Stefan wants these rules, they go through that loop like any other change. Numbers marked *(ours)* are our own proposals, not taken from a source. Evidence, source keys (R-…) and strength ratings are in `docs/design_system.md` (Parts 2–3). If approved, rules that can be counted should move to `config/` and get a planted-error test.
 
@@ -46,3 +166,24 @@ Interactivity and personalisation
 - D10. Interactive tools ask only essential inputs (≤ 4 *(ours)*; Handover §5.2 C needs one), show the result on the page at once, explain how it is worked out, and never ask for an email or name to show a result. (R-NNG-CALC1, R-NNG-CALC2; principle 5)
 - D11. Steering state lives in the URL (`?intent=`), not in cookies or local storage. (R-TDDDG § 25 — legal check still open)
 - D12. Don't claim an interactive feature raises conversion until our own test shows it; current outside evidence for quizzes is weak. (R-YANG, R-ASU)
+
+## Sources
+| Key | Source | Year | Strength |
+|---|---|---|---|
+| R-IU-PRINC | IU case brief, principles 1–5 (`docs/principles.md`) | 2026 | binding |
+| R-NNG-CSO | NN/g, J. Morkes & J. Nielsen, "Concise, SCANNABLE, and Objective: How to Write for the Web", https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/ — 51 users, 5 conditions | 1997 | Medium (one study, old) |
+| R-NNG-PYRAMID | NN/g, A. Schade, "Inverted Pyramid: Writing for Comprehension", https://www.nngroup.com/articles/inverted-pyramid/ | 2018 | Medium |
+| R-NNG-F | NN/g, K. Pernice, "F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant", https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ | 2017 | Medium (eyetracking) |
+| R-NNG-NUM | NN/g, "Show Numbers as Numerals When Writing for Online Readers", https://www.nngroup.com/articles/web-writing-show-numbers-as-numerals/ | 2016 | Medium (eyetracking) |
+| R-NNG-UNI | NN/g, K. Sherwin, "University Websites: Top 10 Design Guidelines", https://www.nngroup.com/articles/university-sites/ — 57 sites, 33 users | 2016 | Medium |
+| R-NNG-FAQ | NN/g, "FAQs Still Deliver Great Value", https://www.nngroup.com/articles/faqs-deliver-value/ ; report "Strategic Design for FAQs" | — | Medium |
+| R-NNG-LINKS | NN/g, "'Learn More' Links: You Can Do Better", https://www.nngroup.com/articles/learn-more-links/ | — | Medium |
+| R-NNG-SCROLL, R-NNG-STICKY, R-NNG-DECEPT, R-SCHEIB, R-UCPD, R-WCAG, R-CRE, R-RNL-2025 | see `docs/design_system.md` source tables | — | as rated there |
+| R-EU-SWEEP | European Commission press release IP/23/418, dark-pattern sweep (399 shops, 42 fake countdowns) | 2023 | Strong (authority finding) |
+| R-HOHENHEIM | Hohenheimer Verständlichkeitsindex (Brettschneider et al.): sentence length, share of sentences > 20 words, nesting; summary at https://wishare.univie.ac.at/fileadmin/user_upload/p_wishare/Wann_ist_ein_Satz_zu_lang.pdf | — | Medium |
+| R-SPARKBOX-COST | Sparkbox, usability review of 4 university sites: cost found on a page labelled "cost", in a table, https://sparkbox.com/foundry/user_experience_tips_website_organization_for_higher_education_websites | — | Weak-Medium |
+| R-EAB-COST | EAB, "Enrollment-optimized website" guide: cost is the top factor, "a single, scannable cost block", https://eab.com/wp-content/uploads/2023/11/37432-ES-Enrollment-Optimized-Website-IG-Web.pdf | 2023 | Medium-Weak (vendor) |
+| R-EAB-FORM | EAB Inquiry Form Builder: short forms, optional non-essential fields, https://attachment.eab.com/wp-content/uploads/2019/07/Tool-13-Inquiry-Form-Builder.pdf | 2019 | Weak |
+| R-UPCEA-RFI | UPCEA, "Generation Z Requesting Information" (audit of 100 inquiry forms), https://upcea.edu/wp-content/uploads/2020/09/Generation-Z-Requesting-Information_whitepaper_Sept-22-2020.pdf | 2020 | Weak-Medium |
+| R-UNBOUNCE | Unbounce, CTA placement case study, https://unbounce.com/conversion-rate-optimization/landing-page-cta-placement/ | — | Weak |
+| R-CXL-PROOF | CXL, "Which types of social proof work best", https://cxl.com/research-study/social-proof/ | — | Weak (recall, not conversion) |

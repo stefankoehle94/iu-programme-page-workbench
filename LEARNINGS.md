@@ -33,6 +33,8 @@
 
 - Reset (2026-12-02): 600 correct module facts per programme were still wrong for the goal. Before reading more of a page, ask which section of the target page uses the fact; set a per-field limit (overview_max) from that.
 
+- Phase A (2026-12-03): writing rules with a source and a good/bad example per rule made the guideline rows quotable for the reviser; keep the row texts the config looks up (`guidelines: contains`) stable.
+
 ## What went wrong
 - Part 1 (2026-12-02): the Workbench kept growing screens while the pages stayed poor; the user stopped it ("back to the drawing board"). Check each new screen against the goal (agents build and maintain pages) before drawing it.
 - A browser check after each step found what tests missed: the chat asked for a new-page goal on an improve request, and the tree listed an add link under every page.
@@ -73,6 +75,8 @@
 
 - A price check that reads only one page passed a promo amount ("Ab 249 Euro" on the model page while every variant strikes 259 €). Facts that repeat across layers need a cross-page check.
 - The decision step's trim compared value vs quote only and turned role titles into their descriptions. A new evidence key (heading) must reach every step that reads the quote.
+
+- Phase A: replacing a whole doc dropped an unapproved draft section; restored it. Edit docs section by section, never overwrite.
 
 ## Change for the real run
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.

@@ -1,45 +1,62 @@
-# Page blueprint
+# Page blueprint: the overview page
 
-Status: **Approved by Stefan 2026-12-02** (all *(proposal)* lines accepted as written).
-Code that enforces it: `pipeline/build/` (Phase 4). If code and this page disagree, the code wins and this page gets fixed.
+Status: the **approved blueprint (Stefan, 2026-12-02)** below is what the code builds today
+(`pipeline/build/`, `config/build.yaml`). Part 2 is a **DRAFT proposal (Phase A, 2026-12-03)**
+for the user's approval; nothing in it is built yet. If code and this page disagree, the code
+wins and this page gets fixed.
 
-## What a page is
-- One merged page per programme (Handover §12 default; still an assumption until IU answers).
-  It shows the deciding facts for each study model the programme has.
-- Built from facts with status `approved` or `auto_accepted` only (Stefan, 2026-12-02).
-- Exactly one primary CTA, marked `data-cta="primary"`. Other links are plain links.
-- Gaps are not shown to visitors. They go to `report.json` and the workbench (Stefan, 2026-12-02).
+## Part 1 — What is built today (approved 2026-12-02, updated to the code)
+- One overview page per programme (scope reduced 2026-12-02). It shows the deciding facts for
+  each study model the programme has.
+- Built from facts with status `approved` or `auto_accepted` only.
+- Exactly one primary CTA, marked `data-cta="primary"` ("Studienbroschüre anfordern"), in the
+  hero above the fold; the header has the same next step as an outline button (secondary).
+- H1 = the primary keyword as an exact phrase; the degree in a subline ("Bachelor · B.A.").
+- Gaps are not shown to visitors; they go to `report.json` and the Workbench.
 
-## Sections, in this order
-The order follows the 5 deciding questions (Handover §2). *(proposal: same order on every default page; Phase 6 variants reorder.)*
-
-| # | Section | Heading *(proposal)* | Fact fields (`config/fact_fields.yaml`) |
+| # | Section | Heading | Fact fields |
 |---|---|---|---|
-| 0 | Hero | "{Programme} ({degree}) studieren" + one sentence on what you study | degree, study_models |
-| 0b | Fact box "Kurz und knapp" (added 2026-12-02, Phase 4b) | "Kurz und knapp" | degree, study_models, duration, price, ects — built by code, no model text |
-| 1 | Can I get in? | "Kann ich das studieren?" | admission_abitur, admission_ohne_abitur, nc |
-| 2 | Can I afford it? | "Was kostet das Studium?" | price, trial_month, funding |
-| 3 | Can I manage it alongside my life? | "Passt das Studium in mein Leben?" | duration, study_start, exam_format |
-| 4 | Is it recognised? | "Ist der Abschluss anerkannt?" | state_recognition, accreditation, degree, ects |
-| 5 | Where does it lead? | "Was kann ich danach machen?" | career_fields, next_degree |
-| 6 | Next step | One sentence + the primary CTA | — |
+| 0 | Hero | H1 from the primary keyword + subline with the degree | degree, study_models |
+| 0b | Fact box "Kurz und knapp" | built by code, no model text | degree, study_models, duration, price, ects |
+| 1 | Content | "Was lernst Du in {Programme}?" | contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad |
+| 2 | Can I get in? | "Kann ich {Programme} studieren?" | admission_abitur, admission_ohne_abitur, admission_first_degree, nc |
+| 3 | Can I afford it? | "Welche Kosten hat das Studium {Programme}?" | price, trial_month, funding |
+| 4 | Does it fit my life? | "Passt das Studium in mein Leben?" | duration, study_start, exam_format |
+| 5 | Is it recognised? | "Ist der Abschluss anerkannt?" | state_recognition, accreditation, degree, ects |
+| 6 | Where does it lead? | "Was kann ich danach machen?" | career_fields, next_degree |
+| 7 | FAQ | "Häufige Fragen" | questions from the keyword map, answered from facts |
+| 8 | Next step | "Dein nächster Schritt": one sentence | — |
 
-- Facts that differ per study model (`scope: model`, e.g. price, duration) go in one small table per section: one row per study model. *(proposal)*
-- A section whose fields all have no usable fact is left out of the page and reported as a gap. A section with some facts shows only those. *(proposal)*
-- Length: 2–5 sentences per section, plus the table. *(proposal)*
+(The exact order and headings come from `config/page_types.yaml` and `config/build.yaml`.)
 
-## The one CTA
-- Where: once, in section 6 "Next step". Hero has no button. *(proposal; alternative: in the hero instead)*
-- Label and target for the default page: "Studienbroschüre anfordern" (Handover §5.2: exploring → brochure). *(proposal)*
-- Target URL: `#` until Phase 7 builds the local "Danke – das ist eine Fallstudie" page. *(proposal)*
+## Part 2 — Proposed overview blueprint with CTA positions (DRAFT, Phase A)
 
-## Head
-- `<html lang="de">`, one `<title>`, one German meta description, one `<h1>` (the hero heading).
-- `noindex` and the "Fallstudie – nicht die offizielle IU-Seite" banner (Handover §6.1) are added when the page is served locally (Phase 7), not in the built file, so the SEO check scores the page itself. *(proposal)*
+Rules: `docs/style_guide.md` Part 1 (copy) and Part 2 (CTA). Journey stage: **exploring**
+(the overview page's visitor comes from search). Primary CTA everywhere = the same label and
+target: „Studienbroschüre anfordern". ⬛ = primary button, ▫ = text link only, — = nothing.
 
-## Sentence types (see `docs/verification_rubric.md`)
-- **fact**: states something checkable about the programme or IU. Must cite ≥ 1 fact id.
-- **framing**: question, transition or invitation with no new information. Cites nothing.
+| # | Section | Answers | CTA | Why there |
+|---|---|---|---|---|
+| 0 | Hero: H1 = primary keyword, subline "Bachelor · B.A.", 1–2 sentences what you study | What is it? | ⬛ primary | attention is highest at the top; a returning visitor acts at once (R-NNG-SCROLL) |
+| 1 | Fact box "Kurz und knapp": duration, price per model, ECTS, start, recognition | the 5 facts at a glance | — | the facts must be visible without the brochure (style guide D1) |
+| 2 | "Welche Kosten hat das Studium {Programme}?" price table per model, trial month, funding | Can I afford it? | ⬛ primary, worded for cost: line „Alle Preise und Förderwege in der Broschüre" | cost is the first question for many (R-EAB-COST); moved up from #3 *(proposal)* |
+| 3 | "Kann ich {Programme} studieren?" admission with/without Abitur, NC | Can I get in? | ▫ link to FAQ "ohne Abitur" | objection answered in place |
+| 4 | "Passt das Studium in mein Leben?" duration table, start, exam format | Does it fit? | — | |
+| 5 | "Ist der Abschluss anerkannt?" recognition, accreditation, ECTS | Is it recognised? | — | proof as facts (style guide rule 11) |
+| 6 | "Was lernst Du in {Programme}?" contents, specialisations | What do I learn? | — | |
+| 7 | "Was kann ich danach machen?" career fields (outside-world facts, framed), next degree | Where does it lead? | — | |
+| 8 | FAQ: NC, ohne Abitur, Dauer, Kosten, Anerkennung (from the keyword map) | the remaining objections | — | (R-NNG-FAQ) |
+| 9 | Next step: what happens after the request (one sentence) | What now? | ⬛ primary | long, complex offers convert after the content (R-UNBOUNCE, Weak) |
+| — | Mobile only: sticky bar with the primary CTA, hidden while a form field has focus | | ⬛ primary (optional, to be tested) | evidence weak (R-CRE); never cover focus (R-WCAG 2.4.11) |
 
-## Open
-- Every *(proposal)* above.
+**Count:** 3 primary buttons with one label and one target (hero, after cost, end), plus an
+optional mobile sticky bar. iu.de today shows 4–6 brochure buttons.
+
+**Changes against Part 1, each a decision for the user:**
+1. Cost moves from section 3 to section 2 (right after the fact box).
+2. The primary CTA appears 3 times instead of once; the `one_primary_cta` gate becomes "one
+   primary label and target, at most 3 times" (style guide Part 2).
+3. "Was lernst Du?" moves after the deciding questions (it answers no deciding question).
+4. The comparing/deciding CTAs (Studienberatung, Bewerbung) stay off the overview page.
+
+Sources: see `docs/style_guide.md` (keys R-…).
