@@ -119,7 +119,7 @@ def test_tldr_has_at_most_five_lines_and_all_five_facts(ctx, good):
 
     qs = {s["key"] for s in ctx["build_cfg"]["sections"] if s.get("question")}
     first_q = next(s["heading"] for s in ctx["page"]["sections"] if s["key"] in qs)
-    assert first_q.startswith("Kann ich") and first_q in "\n".join(tldr)
+    assert first_q.startswith("Was kostet") and first_q in "\n".join(tldr)   # cost first since 2026-12-03
 
     facts = line_with(tldr, "gap")
     for n in (len(used_fact_ids(report)), report["usable_facts"], len(report["gaps"])):

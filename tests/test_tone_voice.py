@@ -130,7 +130,9 @@ def test_checks_are_grouped_into_a_few_plainly_named_categories():
 
 
 def test_every_check_belongs_to_exactly_one_group():
-    members = [c for g in groups() for c in g["checks"]]
+    """Groups list catalogue checks since 2026-12-03; each code check is a member of one."""
+    cat = fx.real_build_cfg()["checks"]
+    members = [m for g in groups() for c in g["checks"] for m in cat[c]["members"]]
     assert len(members) == len(set(members))
     must = set(_gate_names()) | {"top_facts", "keyword_fit", "readability", "seo", "lighthouse"}
     assert must <= set(members), must - set(members)

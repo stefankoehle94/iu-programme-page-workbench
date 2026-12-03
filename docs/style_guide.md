@@ -1,8 +1,8 @@
 # Style guide: how an IU overview page talks
 
-Status: **Version 2, DRAFT for the user's approval (Phase A, 2026-12-03).** Version 1 (approved
-2026-12-01: Du, no pressure, one CTA, plain German) stays in force and is kept as rules 1, 7, 12
-and 3 below. Until approval, code reads only version 1's word lists in `config/text_rules.yaml`.
+Status: **Version 2, approved by the user (2026-12-03, "Yes, start Phase B").** Parts 1 and 2 are
+in the writer and reviser prompts (v7) and the CTA gate. Part 3 stays a draft. Word lists still
+live in `config/text_rules.yaml`.
 If this page and the code disagree, the code wins and this page gets fixed.
 
 Evidence strength: **Strong** = law, standard or peer-reviewed meta-analysis; **Medium** =
@@ -131,10 +131,9 @@ The overview page is built for **exploring**: its one primary CTA is the brochur
 comparing/deciding CTAs belong to later pages or a known visitor, not to this page *(ours)*.
 
 ### Where, and how many
-Today's gate (version 1, in force): Exactly one primary CTA per page, marked `data-cta="primary"`; other links are secondary.
-**Decision for the user:** rule 1 below repeats that same CTA at up to 3 places. That needs the
-gate to change from "exactly one marked primary" to "one primary label and target, at most 3
-times". Until the user decides, the build keeps exactly one.
+Gate `one_primary_cta` (approved 2026-12-03, "Yes, same CTA up to 3×"): the buttons marked
+`data-cta="primary"` share one label and one target and appear 1 to 3 times
+(`config/text_rules.yaml` `cta.max_primary`); other links are secondary.
 1. **One primary CTA, one label, one target**, repeated at most at 3 fixed places *(ours: hero, after cost, end)*. Never a second, different primary action on the same page.
    Why: more options lower choice satisfaction (R-SCHEIB); iu.de shows the same brochure button 4–6 times, which adds nothing after the third. *(ours)*
 2. **Hero (above the fold):** the primary CTA, so a returning visitor can act at once; visible attention is highest at the top (R-NNG-SCROLL).
@@ -159,7 +158,7 @@ Layout and content order
 - D3. Study models are compared with the same visual weight: same button style, no badge like "Beliebt" unless a source backs it. (G9; principle 4)
 
 Calls to action
-- D4. Exactly one primary CTA per page, as in the gate above (principle 3). Header, floating contact and banners must not add a second primary button. (G4)
+- D4. One primary CTA (one label, one target, up to 3 places; superseded by Part 2, 2026-12-03) (principle 3). Header, floating contact and banners must not add a second primary button. (G4)
 - D5. No promotions, discount codes or deadlines in the hero or next to the CTA. A deadline shown anywhere must be true and carry a year *(year: ours, from Handover §1 finding)*. (G5; R-UCPD Annex I.7, R-NNG-DECEPT)
 
 Accessibility and mobile

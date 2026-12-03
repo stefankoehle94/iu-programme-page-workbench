@@ -48,7 +48,7 @@ def writer_output(title=KNOWN_GOOD_TITLE, meta=KNOWN_GOOD_META, sentence=None) -
     out["meta_description"] = meta
     if sentence:
         cost = next(s for s in out["sections"] if s["key"] == "cost")
-        cost["sentences"][0]["text"] = sentence     # sentence s3 in page order
+        cost["sentences"][0]["text"] = sentence     # sentence s2 in page order (cost is 2nd since 2026-12-03)
     return out
 
 

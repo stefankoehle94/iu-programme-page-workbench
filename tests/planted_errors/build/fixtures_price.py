@@ -83,7 +83,7 @@ def labelled_page() -> dict:
     """fx.good_page() with the regular label on every price (box, table) and "Regulär" in the
     price sentence. Known good for check_price_label."""
     page = copy.deepcopy(fx.good_page())
-    fx.sentence(page, "s4")["text"] = REGULAR_SENTENCE
+    fx.sentence(page, "s3")["text"] = REGULAR_SENTENCE
     cost = next(s for s in page["sections"] if s["key"] == "cost")
     for row in cost["table"]:
         row["label"] = REGULAR_LABEL

@@ -407,7 +407,7 @@ def test_render_has_no_script_and_still_one_primary_cta():
     html = fx.render_faq()
     soup = soup_of(html)
     assert soup.find("script") is None and "FAQPage" not in html and "ld+json" not in html
-    assert len(soup.find_all(attrs={"data-cta": "primary"})) == 1
+    assert len(soup.find_all(attrs={"data-cta": "primary"})) == 3      # hero, cost, end (2026-12-03)
 
 
 def test_render_without_faq_has_no_faq_section():
@@ -436,7 +436,7 @@ def test_a_framing_sentence_in_an_faq_answer_fails_claims_cited():
 
 def test_a_framing_sentence_outside_the_faq_is_still_fine():
     page = fx.good_page_faq()
-    assert any(s["type"] == "framing" for s in page["sections"][2]["sentences"])
+    assert any(s["type"] == "framing" for s in next(x for x in page["sections"] if x["key"] == "cost")["sentences"])
     assert check_claims_cited(page, fx.judge_ok(page)).passed
 
 

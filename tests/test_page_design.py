@@ -92,7 +92,7 @@ def test_real_page_images_have_alt_and_hero_photo():
 def test_programme_without_pictures_still_renders():
     html = render(fx.good_page())
     soup = BeautifulSoup(html, "html.parser")
-    assert len(soup.find_all(attrs={"data-cta": "primary"})) == 1
+    assert len(soup.find_all(attrs={"data-cta": "primary"})) == 3      # hero, cost, end (2026-12-03)
     hero = soup.find("section", attrs={"data-section": "hero"})
     assert hero.find("img") is None
     assert reuse.external_refs(html) == []

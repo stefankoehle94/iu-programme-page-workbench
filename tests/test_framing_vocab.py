@@ -136,8 +136,8 @@ def test_one_bad_word_keeps_the_whole_text_a_claim_but_the_other_is_still_overru
 
 
 def test_body_sentences_are_never_overruled(tmp_path):
-    rnd = run_round_one(tmp_path, flag=("s3",), sentence="Hier findest Du Infos zu Kosten.")
-    assert stays_claim(rnd, "s3") and overruled_ids(rnd) == []
+    rnd = run_round_one(tmp_path, flag=("s2",), sentence="Hier findest Du Infos zu Kosten.")
+    assert stays_claim(rnd, "s2") and overruled_ids(rnd) == []
 
 
 def test_without_a_framing_vocab_in_the_config_nothing_is_overruled(tmp_path):
