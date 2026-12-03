@@ -21,6 +21,16 @@ CFG = {
     "blocked": {"domains": ["blog.example"]},
     "independent_fields": {"www.wissenschaftsrat.de": ["accreditation"]},
 }
+
+
+def _with_publishers(c):
+    """Fact record (Phase B): every tier-2 host names a publisher and licence."""
+    c["publishers"] = {h: {"publisher": f"Herausgeber {h}", "licence": "Zitat mit Quellenangabe"}
+                       for h in (c.get("tiers", {}).get(2, {}).get("domains") or [])}
+    return c
+
+
+_with_publishers(CFG)
 GOOD_QUOTE = "Die IUBH Internationale Hochschule, Erfurt, wurde 2024 für fünf Jahre reakkreditiert."
 PLANT = runpy.run_path(str(PLANTED / "fact_other_institution.py"))
 

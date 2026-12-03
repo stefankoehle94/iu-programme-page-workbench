@@ -20,6 +20,9 @@ CFG = {
     "blocked": {"domains": []},
     "independent_fields": {"akkreditierungsrat.de": ["accreditation"],
                            "www.kmk.org": ["next_degree", "admission_legal_basis"]},
+    # fact record (Phase B): every tier-2 host names a publisher and licence
+    "publishers": {h: {"publisher": f"Herausgeber {h}", "licence": "Zitat mit Quellenangabe"}
+                   for h in ("akkreditierungsrat.de", "www.kmk.org")},
 }
 
 

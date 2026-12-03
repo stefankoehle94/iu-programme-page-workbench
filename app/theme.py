@@ -111,10 +111,6 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-checked{color:var(--wb-muted);font-size:14px}
 .wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
 .wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
-.wb-kpis{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
-.wb-kpi{background:var(--wb-gray-50);border-radius:12px;padding:12px 16px;min-width:112px;
-  font:14px/1.3 var(--wb-font);color:var(--wb-text)}
-.wb-kpi b{display:block;font-size:24px}
 .wb-pattern{border:2px dashed var(--wb-muted);border-radius:14px;padding:12px 16px;margin:0 0 10px;
   font:14px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-feed{list-style:none;padding:0;margin:0;font:14px/1.7 var(--wb-font);color:var(--wb-text)}
@@ -135,13 +131,12 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-tnode-on{background:var(--wb-accent-light);font-weight:700}
 .wb-tprog:hover,.wb-tnode:hover{background:var(--wb-gray-50)}
 .wb-tprog span:last-child,.wb-tnode span:last-child{font-size:12px;font-weight:400;white-space:nowrap}
-.wb-t-bad{color:var(--wb-error);font-weight:700}.wb-t-ok{color:var(--wb-muted)}.wb-t-nb{color:var(--wb-muted)}
 .wb-tadd{display:block;padding:3px 8px;font-size:14px;color:var(--wb-muted);text-decoration:none}
 .wb-check{margin:0;font:14px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-check dt{font-weight:700;margin-top:6px}.wb-check dd{margin:0}
 .wb-row-why{font:14px/1.45 var(--wb-font);color:var(--wb-muted)}
 /* design-system audit 2026-12-02 (docs/design_system.md 1.4-1.6) */
-.stApp h1{font-size:36px;line-height:1.2}
+.stApp h1{font-size:30px;line-height:1.2;text-transform:uppercase;letter-spacing:-0.6px}
 .stApp h2{font-size:24px;line-height:1.25;font-weight:700}
 .stApp h3{font-size:20px;line-height:1.3;font-weight:700}
 [data-testid=stBaseButton-primary] p,[data-testid=stBaseButton-secondary] p,
@@ -158,6 +153,17 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 .wb-group-sum{font:14px/1.4 var(--wb-font);color:var(--wb-muted)}
 .wb-checksum{display:flex;gap:16px;flex-wrap:wrap;font:16px/1.4 var(--wb-font);margin:4px 0 12px}
 .wb-checksum b{font-weight:700}
+/* Phase B (docs/workbench_design_system.md R5): status as a word, 4 kinds, IU tokens only */
+.wb-check-line{font:16px/1.5 var(--wb-font);color:var(--wb-text);margin:8px 0 4px}
+.wb-reason{color:var(--wb-text);margin-left:8px}
+.wb-more{margin:4px 0 16px;font:14px/1.45 var(--wb-font);color:var(--wb-muted)}
+.wb-more summary{cursor:pointer;text-decoration:underline;color:var(--wb-text)}
+.wb-tag{display:inline-block;padding:2px 8px;border-radius:4px;font:700 12px/1.4 var(--wb-font);
+  text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border:1px solid transparent}
+.wb-tag-needs{color:var(--wb-error);background:var(--wb-error-light)}
+.wb-tag-done{color:var(--wb-success);background:var(--wb-success-light)}
+.wb-tag-progress{color:var(--wb-text);background:var(--wb-accent-light)}
+.wb-tag-neutral{color:var(--wb-muted);background:var(--wb-gray-50);border-color:var(--wb-gray-200)}
 """
 
 

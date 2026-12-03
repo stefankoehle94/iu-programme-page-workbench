@@ -54,9 +54,11 @@ def test_every_screen_renders_the_demo_programme(demo, monkeypatch, screen):
     _run(demo, monkeypatch, screen=screen)
 
 
-def test_overview_lists_its_blocked_pages(demo, monkeypatch):
+def test_overview_lists_the_programme_with_its_real_page_status(demo, monkeypatch):
+    """The demo overview page is auto-released; it shows that word, never a made-up state.
+    (Before Phase B this passed only via the "0 held back" KPI tile label.)"""
     t = _texts(_run(demo, monkeypatch, screen="pages"))
-    assert "Klang" in t and "held back" in t
+    assert "Klang" in t and "wb-tag-done'>Released<" in t
 
 
 
@@ -65,3 +67,12 @@ def test_overview_lists_its_blocked_pages(demo, monkeypatch):
 
 
 
+
+
+def test_r1_one_primary_on_the_demo_page_view(demo, monkeypatch):
+    """R1: exactly one primary. Nothing waits on the demo page → it is Rebuild this page;
+    something waits → its own button leads instead."""
+    at = _run(demo, monkeypatch, screen="workspace", page=_slug(demo))
+    prim = [b for b in at.button if b.proto.type == "primary"] + \
+           [b for b in at.get("link_button") if getattr(b.proto, "type", "") == "primary"]
+    assert len(prim) == 1 and prim[0].key != "pd-rebuild"     # a check needs the user: it leads

@@ -33,6 +33,8 @@ def cfg(max_depth=3, baseline=True):
          "layers": {"max_depth": max_depth}, "baseline_only_hosts": ["iu-fernstudium.de"]}
     if baseline:
         c["baseline_pages"] = [{"url_template": "https://iu-fernstudium.de/lp/bachelor/{slug}/"}]
+    c["publishers"] = {"akkreditierungsrat.de": {"publisher": "Stiftung Akkreditierungsrat",
+                                                 "licence": "Zitat mit Quellenangabe"}}
     return c
 
 
@@ -211,7 +213,8 @@ DUR = "Das Studium dauert 36 Monate."
 
 
 @pytest.mark.parametrize("role,url,extra,field,text,layer", [
-    ("hub", HUB, {"programme": "x"}, "duration", DUR, "programme"),
+    ("hub", HUB, {"programme": "x"}, "contents",                 # duration: model/variant pages
+     "Das Studium vermittelt Grundlagen der Psychologie.", "programme"),
     ("iu_wide", "https://www.iu.de/pruefungen/", {}, "exam_format",
      "Die Prüfung ist eine Klausur online.", "programme"),
     ("independent", "https://akkreditierungsrat.de/a/", {"for_programme": "x"}, "accreditation",
