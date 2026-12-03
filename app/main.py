@@ -27,7 +27,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, ui, run_text, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, run_text, fact_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -1131,6 +1131,18 @@ def decision_log_panel(prog: dict) -> None:
     st.write(f"**{acc} accepted** · {sum(f.get('status') == 'rejected' for f in facts.values())} "
              f"rejected or merged · gaps: "
              f"{', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
+    # the fact format (docs/fact_model.md §1): statement · source · where the page uses it
+    bcfg = load_yaml("config/build.yaml")
+    shown_facts = fact_view.fact_rows(
+        list(facts.values()), {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]},
+        bcfg.get("sections") or [], tuple(bcfg.get("allowed_statuses") or fact_view.ALLOWED))
+    st.markdown("**Facts the page may use**")
+    if shown_facts:
+        st.dataframe(pd.DataFrame(shown_facts), height=320,
+                     column_config={"Link": st.column_config.LinkColumn("Link")}, **WIDE)
+    else:
+        st.caption("None yet: no fact is accepted.")
+    st.markdown("**Decisions per fact**")
     rows, labels = [], _labels(slug)
     for subj, d in now.items():
         f = facts.get(subj, {})
