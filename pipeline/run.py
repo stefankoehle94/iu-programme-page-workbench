@@ -351,6 +351,7 @@ def cmd_create(a) -> int:
     if a.all:
         return create.main_all(volume=a.volume, approve_usd=a.approve_usd, refresh=a.refresh)
     out = create.create_page(a.programme, log=print, volume=a.volume, approve_usd=a.approve_usd,
+                             research_fn=create.default_research,
                              refresh=a.refresh)
     print(f"Create page {a.programme}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
