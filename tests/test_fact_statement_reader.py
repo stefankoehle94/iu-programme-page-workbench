@@ -34,9 +34,12 @@ def test_external_fact_carries_publisher_and_date():
     assert b["publisher"] == "Bundesagentur für Arbeit" and b["data_as_of"] == "2025"
 
 
-def test_plant_external_fact_with_a_number_but_no_date_is_not_usable():
-    bad = {**EXT, "quote": "Median 3.900 Euro", "source": {**EXT["source"], "data_as_of": ""}}
-    assert usable_facts({"facts": [bad, OLD]}, {"approved"}) == [OLD]
+def test_external_fact_without_date_is_left_to_the_facts_gate():
+    """Facts (2026-12-03): the extraction gate rejects a statistic without data_as_of
+    (fields with needs_data_as_of); other external facts have null on purpose. The build
+    doesn't second-guess an accepted fact."""
+    f = {**EXT, "quote": "Median 3.900 Euro", "source": {**EXT["source"], "data_as_of": None}}
+    assert usable_facts({"facts": [f, OLD]}, {"approved"}) == [f, OLD]
 
 
 def test_old_external_record_without_source_object_stays_usable():
@@ -53,11 +56,11 @@ def test_external_fact_without_number_or_date_stays_usable():
     assert usable_facts({"facts": [f]}, {"approved"}) == [f]
 
 
-def test_plant_external_number_without_date_is_not_usable():
-    f = {**EXT, "field": "career_pay", "quote": "Median 3.900 Euro",
-         "statement": "Der Median liegt bei 3.900 Euro.",
-         "source": {**EXT["source"], "data_as_of": ""}}
-    assert usable_facts({"facts": [f]}, {"approved"}) == []
+def test_writer_never_names_the_publisher_twice():
+    """Facts' external statement already ends "(laut <publisher>, Stand <date>)"."""
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / "prompts" / "writer.md").read_text(encoding="utf-8")
+    assert "already names the publisher" in text and "never twice" in text
 
 
 def test_the_three_external_career_fields_have_framing_words_ready():
