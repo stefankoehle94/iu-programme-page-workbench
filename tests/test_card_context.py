@@ -87,3 +87,19 @@ def test_plant_every_card_on_both_screens_explains_itself(root):  # noqa: F811
         for body in cards:
             for part in PARTS:
                 assert part in body, (qp, part)
+
+
+def test_plant_ways_out_name_only_buttons_that_exist(root):  # noqa: F811
+    """PLANT (review): every 'Ways out' entry is a button or popover drawn on that screen."""
+    import re
+    from html import unescape
+    for qp in ({"screen": "pages"}, {"screen": "workspace", "page": SLUG, "pid": f"{SLUG}__overview"}):
+        at = _run(**qp)
+        buttons = {b.proto.label for b in at.button}
+        inside = {"Add a note": "Save note only", "Add the proof": "Save proof and run again"}
+        drawn = buttons | {pop for pop, btn in inside.items() if btn in buttons} \
+            | {"Open this page to decide"}       # popovers: AppTest sees their inner button
+        for body in (h.proto.body for h in at.html if "wb-card-ctx" in h.proto.body):
+            ways = body.split("<dt>Ways out</dt>")[1]
+            for li in re.findall(r"<li>(.*?)</li>", ways):
+                assert unescape(li).split(":")[0] in drawn, (qp, li, drawn)

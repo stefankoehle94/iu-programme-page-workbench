@@ -55,10 +55,11 @@ def _as_list(v) -> list:
     return [v] if isinstance(v, str) else list(v) if isinstance(v, (list, tuple)) else []
 
 
-def _row(name, status, checked="", why="", evidence=(), history=()) -> dict:
+def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -> dict:
     return {"name": name, "label": NAMES.get(name) or LABELS.get(name) or name.replace("_", " ").capitalize(),
             "status": status, "checked": checked, "why": why, "evidence": list(evidence),
-            "history": list(history), "next": NEXT[status]}
+            "history": list(history), "next": NEXT[status],
+            "issues": [str(x) for x in issues if str(x).strip()] if status != "pass" else []}
 
 
 def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
@@ -89,10 +90,9 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                         hist.append(f"round {i}: {HIST_WORD[_status(m)]}")
                 issues = [str(x) for x in g.get("issues") or []]
                 checked = str(g.get("checked") or "")
-                rows.append({**_row(name, st, checked="" if checked == name else checked,
-                                    why="; ".join(issues) if st != "pass" else "",
-                                    evidence=_as_list(g.get("hits")), history=hist),
-                             "issues": issues if st != "pass" else []})
+                rows.append(_row(name, st, checked="" if checked == name else checked,
+                                 why="; ".join(issues) if st != "pass" else "",
+                                 evidence=_as_list(g.get("hits")), history=hist, issues=issues))
             have = {r["name"] for r in rows}
             # score members (seo, readability) aren't gates: Build pages puts their status in
             # rounds[].groups[].checks[].members[]. A gate result always wins; an older report
@@ -105,7 +105,8 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                             have.add(m["name"])
                             rows.append(_row(m["name"], m["status"],
                                              why="; ".join(str(x) for x in m.get("issues") or [])
-                                             if m["status"] != "pass" else ""))
+                                             if m["status"] != "pass" else "",
+                                             issues=m.get("issues") or []))
             for d in rounds[kept - 1].get("diagnosis") or []:
                 if (isinstance(d, dict) and d.get("kind") == "score"
                         and isinstance(d.get("name"), str) and d["name"] not in have):
@@ -118,7 +119,7 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
     if st == "fail" and lh.kind == "score":
         st = "note"
     rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
-                     why="; ".join(lh.issues) if st != "pass" else ""))
+                     why="; ".join(lh.issues) if st != "pass" else "", issues=lh.issues))
     if (isinstance(recheck, dict) and page_sha256 and recheck.get("page_sha256") == page_sha256
             and isinstance(recheck.get("checks"), list)):
         by = {r["name"]: r for r in rows}
@@ -127,11 +128,12 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                 continue
             st = _status(c)
             old = by.get(c["name"])
-            issues = "; ".join(str(x) for x in c.get("issues") or [])
+            issues = [str(x) for x in c.get("issues") or []]
             new = _row(c["name"], st, checked=(old or {}).get("checked", ""),
-                       why=issues if st != "pass" else "",
+                       why="; ".join(issues) if st != "pass" else "",
                        evidence=(old or {}).get("evidence", []),
-                       history=[*(old or {}).get("history", []), f"re-check: {HIST_WORD[st]}"])
+                       history=[*(old or {}).get("history", []), f"re-check: {HIST_WORD[st]}"],
+                       issues=issues)
             if old:
                 rows[rows.index(old)] = new
             else:
@@ -156,7 +158,8 @@ def summary_html(rows: list[dict]) -> str:
 
 _SID = re.compile(r"^(s\d+):\s*(.*)$", re.S)
 _QUOTED = re.compile(r"^(.*?):\s*'(.+)'$", re.S)
-_JUDGE = re.compile(r"^.*?\(judge\):\s*'(.+?)'\s*[–-]\s*(.+)$", re.S)
+_JUDGE = re.compile(r"^(.*?)\s*\(judge\):\s*'(.+?)'\s+[–-]\s+(.+)$", re.S)
+_JUDGE_ONLY = re.compile(r"^(.*?)\s*\(judge\):\s*'(.+)'$", re.S)
 _PARTLY = re.compile(r"^(partly|unsupported)\s*\((.*)\)$", re.S)
 
 
@@ -166,7 +169,10 @@ def finding(issue: str, sentences: dict) -> tuple[str | None, str]:
     t = " ".join(str(issue or "").split())
     m = _JUDGE.match(t)
     if m:
-        return m.group(1), m.group(2)
+        return m.group(2), m.group(3)
+    m = _JUDGE_ONLY.match(t)
+    if m:
+        return m.group(2), f"{m.group(1) or 'The judge'} flags this sentence"
     quote, msg = None, t
     m = _SID.match(t)
     if m:
@@ -180,20 +186,35 @@ def finding(issue: str, sentences: dict) -> tuple[str | None, str]:
     return quote, msg
 
 
+def finding_label(issue: str) -> str:
+    """'Fix (Style guide)' only when the judge proposes a fix; else 'Problem' (a diagnosis)."""
+    t = " ".join(str(issue or "").split())
+    m = _JUDGE.match(t)
+    if m:
+        return f"Fix ({m.group(1)})" if m.group(1) else "Fix"
+    m = _JUDGE_ONLY.match(t)
+    if m and m.group(1):
+        return f"Problem ({m.group(1)})"
+    return "Problem"
+
+
+_STARTS = r"s\d+:|[A-ZÄÖÜ][\w ]* \(judge\):|keyword '|top fact|outside-world|number\(s\)"
+
+
 def findings(row: dict) -> list[str]:
     """One finding per issue; an old run-on 'why' is split at each sentence id."""
     issues = [str(x) for x in row.get("issues") or [] if str(x).strip()]
     if issues:
         return issues
     why = str(row.get("why") or "").strip()
-    return [x for x in re.split(r";\s+(?=s\d+:|Style guide)", why) if x.strip()] if why else []
+    return [x for x in re.split(rf";\s+(?={_STARTS})", why) if x.strip()] if why else []
 
 
 def findings_html(row: dict, sentences: dict, shown: int | None = 3) -> str:
     def li(issue):
         q, fix = finding(issue, sentences)
         return ("<li>" + (f"„{_e(q)}“<br>" if q else "")
-                + f"<span class='wb-fix'>Fix: {_e(fix)}</span></li>")
+                + f"<span class='wb-fix'>{_e(finding_label(issue))}: {_e(fix)}</span></li>")
     items = findings(row)
     head, rest = (items, []) if shown is None else (items[:shown], items[shown:])
     out = "<ul class='wb-findings'>" + "".join(li(i) for i in head) + "</ul>"
@@ -531,7 +552,8 @@ def read_more_html(row: dict, x: dict, keywords: list | None = None,
             f"<dl class='wb-check'>{body}</dl></details>")
 
 
-def page_sentence(status: str, open_items: int, needs: int, score, target, built) -> str:
+def page_sentence(status: str, open_items: int, needs: int, score, target, built,
+                  blockers: list[str] | None = None) -> str:
     """The page view's one header sentence (design doc §2 "What we drop"): its status tag, what
     needs the user, the score with its target (R6) and when it was built. Escaped html."""
     def num(x):
@@ -539,10 +561,52 @@ def page_sentence(status: str, open_items: int, needs: int, score, target, built
     who = [f"{n} {w}{'s' if n != 1 else ''}" for n, w in ((open_items, "decision"), (needs, "check")) if n]
     total = (open_items or 0) + (needs or 0)
     parts = [f"{' and '.join(who)} need{'s' if total == 1 else ''} you" if who else "nothing needs you"]
-    if isinstance(score, (int, float)) and not isinstance(score, bool):
+    is_num = isinstance(score, (int, float)) and not isinstance(score, bool)
+    if status == "held back" and blockers:
+        # lead with what holds the page back; the score is only a small second line
+        parts = [f"Held back {held_by(blockers)}"] + parts
+        if built:
+            parts.append(f"built {built}")
+        return (f"<p class='wb-small'>{ui.page_tag_html(status, open_items)} "
+                f"{_e(' · '.join(parts))}</p>"
+                + (f"<p class='wb-checked wb-score-line'>{_e(f'Score {num(score)} · {SCORE_NOTE}')}</p>"
+                   if is_num else ""))
+    if is_num:
         t = num(target) if isinstance(target, (int, float)) and not isinstance(target, bool) else "unknown"
         parts.append(f"score {num(score)} (target {t})")
     if built:
         parts.append(f"built {built}")
     return (f"<p class='wb-small'>{ui.page_tag_html(status, open_items)} "
             f"{_e(' · '.join(parts))}</p>")
+
+
+
+# ---------- lead with checks (the user, 2026-12-03: "Yes, lead with checks") ----------
+
+SCORE_NOTE = "picks the best draft, never releases a page alone"
+
+
+def blocking_labels(report, cfg) -> list[str]:
+    """The checks that hold the page back: failed gates of the kept round, by their catalogue
+    row label (code name when the catalogue lacks them), in report order, each once."""
+    rounds = _rounds(report)
+    if not rounds:
+        return []
+    kept = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    kept = kept if isinstance(kept, int) and 0 < kept <= len(rounds) else len(rounds)
+    where, ui_text = row_of(cfg), check_ui(cfg)
+    out = []
+    for g in rounds[kept - 1].get("gates") or []:
+        if (isinstance(g, dict) and isinstance(g.get("name"), str) and g.get("kind") != "score"
+                and _status(g) == "fail"):
+            key = where.get(g["name"])
+            label = (ui_text.get(key) or {}).get("name") if key else None
+            label = label or NAMES.get(g["name"]) or g["name"].replace("_", " ").capitalize()
+            if label not in out:
+                out.append(label)
+    return out
+
+
+def held_by(blockers: list[str]) -> str:
+    n = len(blockers)
+    return f"by {n} check{'s' if n != 1 else ''}: {', '.join(blockers)}"

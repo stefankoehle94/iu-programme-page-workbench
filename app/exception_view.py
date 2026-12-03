@@ -185,7 +185,15 @@ def _plain(name: str) -> str:
 
 
 def card_context(exc: dict, programme: str, sections: list[dict], fields: list[dict],
-                 sources_dir, sources_cfg: dict, source_rules: list[dict]) -> dict:
+                 sources_dir, sources_cfg: dict, source_rules: list[dict],
+                 ways: list[str] | None = None) -> dict:
+    """ways: the buttons the caller really draws on this card (else the kind's own buttons)."""
+    c = _card_context(exc, programme, sections, fields, sources_dir, sources_cfg, source_rules)
+    return {**c, "ways": ways} if ways else c
+
+
+def _card_context(exc: dict, programme: str, sections: list[dict], fields: list[dict],
+                  sources_dir, sources_cfg: dict, source_rules: list[dict]) -> dict:
     ev = exc.get("evidence") if isinstance(exc.get("evidence"), dict) else {}
     kind = exc.get("exception_kind")
     page = f"{programme} · overview page"

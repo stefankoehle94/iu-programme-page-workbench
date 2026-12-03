@@ -37,7 +37,7 @@ def test_findings_html_shows_three_then_more_and_escapes():
     row = {"issues": [f"s7: partly (n{i})" for i in range(5)] + ["<b>raw</b>"]}
     h = pc.findings_html(row, SENT)
     assert h.count("<li>") == 6 and "Show 3 more" in h
-    assert "„Das Studium dauert 36 Monate.“" in h and "Fix: only partly backed: n0" in h
+    assert "„Das Studium dauert 36 Monate.“" in h and "Problem: only partly backed: n0" in h
     assert "<b>raw</b>" not in h
 
 
@@ -68,3 +68,38 @@ def test_plant_page_view_never_shows_bare_sentence_ids(root):  # noqa: F811
     t = _text(_run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview"))
     assert "„Das Studium dauert 36 Monate.“" in t and "„Du zahlst 329 € im Monat.“" in t
     assert "s7:" not in t and "s8:" not in t
+
+
+def test_only_judge_findings_are_labelled_fix():
+    """Review: a diagnosis is a problem, not a fix."""
+    assert pc.finding_label("s30: number(s) 2025 not in the cited facts: 'x'") == "Problem"
+    assert pc.finding_label("Style guide (judge): 'a' – Schreib b.") == "Fix (Style guide)"
+    h = pc.findings_html({"issues": ["top fact is a gap: state_recognition"]}, {})
+    assert "Problem: top fact is a gap: state_recognition" in h and "Fix:" not in h
+
+
+def test_plant_judge_without_a_fix_is_not_called_a_fix():
+    q, msg = pc.finding("Plain words (judge): 'ganzheitliche Kompetenzen'", {})
+    assert q == "ganzheitliche Kompetenzen" and msg == "Plain words flags this sentence"
+    assert pc.finding_label("Plain words (judge): 'x'") == "Problem (Plain words)"
+
+
+def test_plant_dash_inside_a_word_does_not_split():
+    q, fix = pc.finding("Style guide (judge): 'Duales myStudium-Angebot' – Schreib einfach.", {})
+    assert q == "Duales myStudium-Angebot" and fix == "Schreib einfach."
+
+
+def test_run_on_split_knows_every_finding_start():
+    why = ("keyword 'a' missing at hero; top fact is a gap: price; "
+           "Plain words (judge): 'x' – y; outside-world fact stated as an IU outcome (danach)")
+    assert len(pc.findings({"why": why})) == 4
+
+
+def test_recheck_and_lighthouse_rows_carry_issues():
+    rep = {"kept_round": 1, "rounds": [{"gates": [
+        {"name": "tone_voice", "kind": "gate", "status": "pass", "passed": True, "issues": []}]}]}
+    recheck = {"page_sha256": "h", "checks": [
+        {"name": "tone_voice", "status": "fail", "issues": ["Style guide (judge): 'a' – b", "Plain words (judge): 'c' – d"]}]}
+    rows = pc.check_rows(rep, None, {}, recheck, "h")
+    tv = next(r for r in rows if r["name"] == "tone_voice")
+    assert tv["status"] == "fail" and len(pc.findings(tv)) == 2
