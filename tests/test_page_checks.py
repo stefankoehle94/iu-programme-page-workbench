@@ -141,7 +141,7 @@ def test_summary_line_counts_and_names_the_failures():
 def test_all_checks_list_shows_every_row_escaped():
     from app.page_checks import rows_html
     rows = check_rows(REPORT, None, {})
-    html = rows_html(rows + [{**rows[0], "label": "<x>", "why": "a<b"}])
+    html = rows_html(rows + [{**rows[0], "label": "<x>", "why": "a<b", "issues": []}])
     assert html.count("<tr>") == len(rows) + 2                 # header + rows
     assert "&lt;x&gt;" in html and "a&lt;b" in html
 

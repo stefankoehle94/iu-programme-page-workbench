@@ -55,10 +55,11 @@ def _as_list(v) -> list:
     return [v] if isinstance(v, str) else list(v) if isinstance(v, (list, tuple)) else []
 
 
-def _row(name, status, checked="", why="", evidence=(), history=()) -> dict:
+def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -> dict:
     return {"name": name, "label": NAMES.get(name) or LABELS.get(name) or name.replace("_", " ").capitalize(),
             "status": status, "checked": checked, "why": why, "evidence": list(evidence),
-            "history": list(history), "next": NEXT[status]}
+            "history": list(history), "next": NEXT[status],
+            "issues": [str(x) for x in issues if str(x).strip()] if status != "pass" else []}
 
 
 def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
@@ -91,7 +92,7 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                 checked = str(g.get("checked") or "")
                 rows.append(_row(name, st, checked="" if checked == name else checked,
                                  why="; ".join(issues) if st != "pass" else "",
-                                 evidence=_as_list(g.get("hits")), history=hist))
+                                 evidence=_as_list(g.get("hits")), history=hist, issues=issues))
             have = {r["name"] for r in rows}
             # score members (seo, readability) aren't gates: Build pages puts their status in
             # rounds[].groups[].checks[].members[]. A gate result always wins; an older report
@@ -104,7 +105,8 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                             have.add(m["name"])
                             rows.append(_row(m["name"], m["status"],
                                              why="; ".join(str(x) for x in m.get("issues") or [])
-                                             if m["status"] != "pass" else ""))
+                                             if m["status"] != "pass" else "",
+                                             issues=m.get("issues") or []))
             for d in rounds[kept - 1].get("diagnosis") or []:
                 if (isinstance(d, dict) and d.get("kind") == "score"
                         and isinstance(d.get("name"), str) and d["name"] not in have):
@@ -117,7 +119,7 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
     if st == "fail" and lh.kind == "score":
         st = "note"
     rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
-                     why="; ".join(lh.issues) if st != "pass" else ""))
+                     why="; ".join(lh.issues) if st != "pass" else "", issues=lh.issues))
     if (isinstance(recheck, dict) and page_sha256 and recheck.get("page_sha256") == page_sha256
             and isinstance(recheck.get("checks"), list)):
         by = {r["name"]: r for r in rows}
@@ -126,11 +128,12 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                 continue
             st = _status(c)
             old = by.get(c["name"])
-            issues = "; ".join(str(x) for x in c.get("issues") or [])
+            issues = [str(x) for x in c.get("issues") or []]
             new = _row(c["name"], st, checked=(old or {}).get("checked", ""),
-                       why=issues if st != "pass" else "",
+                       why="; ".join(issues) if st != "pass" else "",
                        evidence=(old or {}).get("evidence", []),
-                       history=[*(old or {}).get("history", []), f"re-check: {HIST_WORD[st]}"])
+                       history=[*(old or {}).get("history", []), f"re-check: {HIST_WORD[st]}"],
+                       issues=issues)
             if old:
                 rows[rows.index(old)] = new
             else:
@@ -153,14 +156,96 @@ def summary_html(rows: list[dict]) -> str:
     return "<div class='wb-checksum'>" + "".join(parts) + "</div>"
 
 
-def rows_html(rows: list[dict]) -> str:
-    body = "".join(
-        f"<tr><td>{ui.check_tag_html(r['status'])}</td><td><b>{_e(r['label'])}</b>"
-        + "".join(f"<br><span class='wb-checked'>{_e(t)}</span>" for t in (r.get("line"), r["checked"]) if t)
-        + f"</td><td>{_e(r['why'] or ('—' if r['status'] == 'pass' else ''))}</td>"
-        f"<td class='wb-checked'>{_e(' · '.join(r['history']))}</td></tr>" for r in rows)
-    return ("<table class='wb-pages'><tr><th></th><th>Check</th><th>Why</th><th>Rounds</th></tr>"
-            + body + "</table>")
+_SID = re.compile(r"^(s\d+):\s*(.*)$", re.S)
+_QUOTED = re.compile(r"^(.*?):\s*'(.+)'$", re.S)
+_JUDGE = re.compile(r"^(.*?)\s*\(judge\):\s*'(.+?)'\s+[–-]\s+(.+)$", re.S)
+_JUDGE_ONLY = re.compile(r"^(.*?)\s*\(judge\):\s*'(.+)'$", re.S)
+_PARTLY = re.compile(r"^(partly|unsupported)\s*\((.*)\)$", re.S)
+
+
+def finding(issue: str, sentences: dict) -> tuple[str | None, str]:
+    """(the page sentence it is about, or None; the fix in one short line). A sentence id is
+    replaced by the sentence itself; an id we can't resolve is never shown on its own."""
+    t = " ".join(str(issue or "").split())
+    m = _JUDGE.match(t)
+    if m:
+        return m.group(2), m.group(3)
+    m = _JUDGE_ONLY.match(t)
+    if m:
+        return m.group(2), f"{m.group(1) or 'The judge'} flags this sentence"
+    quote, msg = None, t
+    m = _SID.match(t)
+    if m:
+        quote, msg = sentences.get(m.group(1)), m.group(2)
+    m = _QUOTED.match(msg)
+    if m:
+        msg, quote = m.group(1), m.group(2)
+    m = _PARTLY.match(msg)
+    if m:
+        msg = ("only partly backed: " if m.group(1) == "partly" else "not backed: ") + m.group(2)
+    return quote, msg
+
+
+def finding_label(issue: str) -> str:
+    """'Fix (Style guide)' only when the judge proposes a fix; else 'Problem' (a diagnosis)."""
+    t = " ".join(str(issue or "").split())
+    m = _JUDGE.match(t)
+    if m:
+        return f"Fix ({m.group(1)})" if m.group(1) else "Fix"
+    m = _JUDGE_ONLY.match(t)
+    if m and m.group(1):
+        return f"Problem ({m.group(1)})"
+    return "Problem"
+
+
+_STARTS = r"s\d+:|[A-ZÄÖÜ][\w ]* \(judge\):|keyword '|top fact|outside-world|number\(s\)"
+
+
+def findings(row: dict) -> list[str]:
+    """One finding per issue; an old run-on 'why' is split at each sentence id."""
+    issues = [str(x) for x in row.get("issues") or [] if str(x).strip()]
+    if issues:
+        return issues
+    why = str(row.get("why") or "").strip()
+    return [x for x in re.split(rf";\s+(?={_STARTS})", why) if x.strip()] if why else []
+
+
+def findings_html(row: dict, sentences: dict, shown: int | None = 3) -> str:
+    def li(issue):
+        q, fix = finding(issue, sentences)
+        return ("<li>" + (f"„{_e(q)}“<br>" if q else "")
+                + f"<span class='wb-fix'>{_e(finding_label(issue))}: {_e(fix)}</span></li>")
+    items = findings(row)
+    head, rest = (items, []) if shown is None else (items[:shown], items[shown:])
+    out = "<ul class='wb-findings'>" + "".join(li(i) for i in head) + "</ul>"
+    if rest:
+        out += (f"<details class='wb-more'><summary>Show {len(rest)} more</summary>"
+                "<ul class='wb-findings'>" + "".join(li(i) for i in rest) + "</ul></details>")
+    return out
+
+
+def rows_html(rows: list[dict], sentences: dict | None = None) -> str:
+    """Passed rows on one line; other rows list their findings; Rounds only after more than
+    one round (the user on 8501, 2026-12-03)."""
+    sentences = sentences or {}
+    rounds = any(len(r.get("history") or []) > 1 for r in rows)
+    cols = 3 + rounds
+    body = []
+    for r in rows:
+        meta = " · ".join(t for t in (r.get("line"), r.get("checked")) if t)
+        if r["status"] == "pass":
+            body.append(f"<tr><td>{ui.check_tag_html('pass')}</td><td colspan='{cols - 1}'>"
+                        f"<b>{_e(r['label'])}</b>"
+                        + (f" <span class='wb-checked'>{_e(meta)}</span>" if meta else "")
+                        + "</td></tr>")
+            continue
+        body.append(f"<tr><td>{ui.check_tag_html(r['status'])}</td><td><b>{_e(r['label'])}</b>"
+                    + (f"<br><span class='wb-checked'>{_e(meta)}</span>" if meta else "")
+                    + f"</td><td>{findings_html(r, sentences)}</td>"
+                    + (f"<td class='wb-checked'>{_e(' · '.join(r.get('history') or []))}</td>"
+                       if rounds else "") + "</tr>")
+    return ("<table class='wb-pages'><tr><th></th><th>Check</th><th>Why</th>"
+            + ("<th>Rounds</th>" if rounds else "") + "</tr>" + "".join(body) + "</table>")
 
 
 
@@ -416,12 +501,21 @@ def collapse(rows: list[dict], cfg) -> list[dict]:
         u = ui_text.get(key) or {}
         why = "; ".join([lead["why"]] * bool(lead.get("why")) + [
             m["why"] for m in ms if m is not lead and m["status"] != "pass" and m.get("why")])
+        issues = [i for m in [lead] + [m for m in ms if m is not lead and m["status"] != "pass"]
+                  for i in findings(m)]
         checked = " · ".join(m["checked"] for m in ms if m.get("checked"))
         out.append({**lead, "status": worst["status"], "row": key, "more_open": opened[1:],
+                    "issues": issues,
                     "checked": checked if len(ms) > 1 else lead.get("checked", ""), "label": u.get("name") or lead["label"], "why": why or lead["why"],
                     **{k: u.get(k, "") for k in _EMPTY_UI},
                     "parts": [(m["label"], m["status"]) for m in ms] if len(ms) > 1 else []})
     return out
+
+
+def first_fix(row: dict, sentences: dict | None = None) -> str:
+    """The visible line's reason: the first finding's fix, never a bare sentence id."""
+    f = findings(row)
+    return finding(f[0], sentences or {})[1] if f else ""
 
 
 def reason(text: str, max_words: int = 20) -> str:
@@ -434,11 +528,10 @@ def reason(text: str, max_words: int = 20) -> str:
     return t if len(words) <= max_words else " ".join(words[:max_words]) + " …"
 
 
-def read_more_html(row: dict, x: dict, keywords: list | None = None) -> str:
+def read_more_html(row: dict, x: dict, keywords: list | None = None,
+                   sentences: dict | None = None) -> str:
     """R4: one Read more, nothing nested inside it. Everything is escaped text."""
-    found = " ".join(str(row.get("why") or "").split())
-    parts = [("What the check found", found if found and found != x.get("why") else ""),
-             ("What the agents tried", x.get("tried")), ("Why it still fails", x.get("why")),
+    parts = [("What the agents tried", x.get("tried")), ("Why it still fails", x.get("why")),
              ("What the button does", x.get("do"))]
     if keywords:
         parts.append(("Missing keywords", " · ".join(
@@ -452,11 +545,15 @@ def read_more_html(row: dict, x: dict, keywords: list | None = None) -> str:
         word = {"fail": "failed", "not_run": "not run", "note": "score note", "pass": "passed"}
         parts.append(("Parts", " · ".join(f"{n}: {word.get(st, st)}" for n, st in row["parts"])))
     body = "".join(f"<dt>{_e(a)}</dt><dd>{_e(str(b))}</dd>" for a, b in parts if b)
+    if findings(row):                      # one finding per line, the page sentence quoted
+        body = ("<dt>What the check found</dt><dd>" + findings_html(row, sentences or {}, None)
+                + "</dd>" + body)
     return ("<details class='wb-more'><summary>Read more</summary>"
             f"<dl class='wb-check'>{body}</dl></details>")
 
 
-def page_sentence(status: str, open_items: int, needs: int, score, target, built) -> str:
+def page_sentence(status: str, open_items: int, needs: int, score, target, built,
+                  blockers: list[str] | None = None) -> str:
     """The page view's one header sentence (design doc §2 "What we drop"): its status tag, what
     needs the user, the score with its target (R6) and when it was built. Escaped html."""
     def num(x):
@@ -464,10 +561,52 @@ def page_sentence(status: str, open_items: int, needs: int, score, target, built
     who = [f"{n} {w}{'s' if n != 1 else ''}" for n, w in ((open_items, "decision"), (needs, "check")) if n]
     total = (open_items or 0) + (needs or 0)
     parts = [f"{' and '.join(who)} need{'s' if total == 1 else ''} you" if who else "nothing needs you"]
-    if isinstance(score, (int, float)) and not isinstance(score, bool):
+    is_num = isinstance(score, (int, float)) and not isinstance(score, bool)
+    if status == "held back" and blockers:
+        # lead with what holds the page back; the score is only a small second line
+        parts = [f"Held back {held_by(blockers)}"] + parts
+        if built:
+            parts.append(f"built {built}")
+        return (f"<p class='wb-small'>{ui.page_tag_html(status, open_items)} "
+                f"{_e(' · '.join(parts))}</p>"
+                + (f"<p class='wb-checked wb-score-line'>{_e(f'Score {num(score)} · {SCORE_NOTE}')}</p>"
+                   if is_num else ""))
+    if is_num:
         t = num(target) if isinstance(target, (int, float)) and not isinstance(target, bool) else "unknown"
         parts.append(f"score {num(score)} (target {t})")
     if built:
         parts.append(f"built {built}")
     return (f"<p class='wb-small'>{ui.page_tag_html(status, open_items)} "
             f"{_e(' · '.join(parts))}</p>")
+
+
+
+# ---------- lead with checks (the user, 2026-12-03: "Yes, lead with checks") ----------
+
+SCORE_NOTE = "picks the best draft, never releases a page alone"
+
+
+def blocking_labels(report, cfg) -> list[str]:
+    """The checks that hold the page back: failed gates of the kept round, by their catalogue
+    row label (code name when the catalogue lacks them), in report order, each once."""
+    rounds = _rounds(report)
+    if not rounds:
+        return []
+    kept = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    kept = kept if isinstance(kept, int) and 0 < kept <= len(rounds) else len(rounds)
+    where, ui_text = row_of(cfg), check_ui(cfg)
+    out = []
+    for g in rounds[kept - 1].get("gates") or []:
+        if (isinstance(g, dict) and isinstance(g.get("name"), str) and g.get("kind") != "score"
+                and _status(g) == "fail"):
+            key = where.get(g["name"])
+            label = (ui_text.get(key) or {}).get("name") if key else None
+            label = label or NAMES.get(g["name"]) or g["name"].replace("_", " ").capitalize()
+            if label not in out:
+                out.append(label)
+    return out
+
+
+def held_by(blockers: list[str]) -> str:
+    n = len(blockers)
+    return f"by {n} check{'s' if n != 1 else ''}: {', '.join(blockers)}"

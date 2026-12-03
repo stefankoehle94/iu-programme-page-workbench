@@ -5,6 +5,7 @@ Organised around building a page: pick a page, follow its 8 steps, see the check
 """
 from __future__ import annotations
 
+import functools
 import json
 from datetime import date
 import sys
@@ -307,11 +308,74 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
                   f"<p class='wb-small'>{escape(c['title'])}</p>")
         if not items:
             page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
+            text.html(exception_view.card_html({
+                "about": f"{' · '.join(c['programmes'])} · overview page",
+                "tried": ["not recorded on this card: the page lists each check and what the "
+                          "agents tried"],
+                "why_not": c["title"], "ways": ["Open this page to decide"]}))
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
                      f"{page}' target='_self'>Open this page to decide</a>")
             return False
+        slug0, e0 = items[0]
+        proof = len(items) == 1 and _proof_hosts(e0)          # one page: proof can go there
+        _card_context(text, slug0, e0, " · ".join(c["programmes"]), _button_ways(e0, proof))
         _decision_buttons(act, items, f"ov-{ident}", primary_first=lead)
+        if proof:
+            _proof_action(act, slug0, e0, f"ov-{ident}", proof)
         return True
+
+
+def _button_ways(e: dict, proof) -> list[str]:
+    """'Ways out' = exactly the buttons _decision_buttons (and the proof popover) draw."""
+    return ([f"{label}: {tip}" for choice, label, tip in pages_index.choices_for(e)
+             if choice != "comment"]
+            + (["Add the proof: upload the official page that states it"] if proof else [])
+            + ["Add a note: logged with your decision, or on its own"])
+
+
+def _proof_hosts(e: dict) -> list[str]:
+    if e.get("exception_kind") != "top_fact_gap":
+        return []
+    return exception_view.gap_context(
+        e, SOURCES, _cfg("config/build.yaml").get("sections") or [],
+        _cfg("config/fact_fields.yaml").get("fields") or [], _cfg("config/sources.yaml"),
+        _cfg("config/source_rules.yaml").get("rules") or [],
+        blocks_release=bool(e.get("_also_closes")))["proof_hosts"]
+
+
+def _cfg(rel: str) -> dict:
+    """A config file, parsed once per change of the file (cards read it on every rerun)."""
+    path = ROOT / rel
+    try:
+        return _cfg_cached(str(path), path.stat().st_mtime_ns)
+    except OSError:
+        return {}
+
+
+@functools.lru_cache(maxsize=32)
+def _cfg_cached(path: str, _mtime: int) -> dict:
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+
+
+def _card_context(where, slug: str, e: dict, programme: str,
+                  ways: list[str] | None = None) -> None:
+    """(a) page and section, (b) what the agents tried, (c) why it didn't work, (d) ways out."""
+    where.html(exception_view.card_html(exception_view.card_context(
+        e, programme, _cfg("config/build.yaml").get("sections") or [],
+        _cfg("config/fact_fields.yaml").get("fields") or [], SOURCES,
+        _cfg("config/sources.yaml"), _cfg("config/source_rules.yaml").get("rules") or [], ways)))
+
+
+def _proof_action(where, slug: str, e: dict, key: str, hosts: list[str]) -> None:
+    """The 'Add the proof' way out of a missing top fact, right on the card (only when an
+    official site is listed: otherwise the card doesn't offer it)."""
+    with where.popover("Add the proof", help="Upload the official page that states it."):
+        st.caption("Open one of these official sites, find the page that states it, save it "
+                   "as HTML (browser: File → Save page as) and upload it here: " + ", ".join(hosts))
+        url = st.text_input("The page's address", key=f"{key}-proof-url")
+        up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-proof-file")
+        if st.button("Save proof and run again", key=f"{key}-proof-go", disabled=not (url and up)):
+            _save_proof(slug, e, url, up, "", hosts)
 
 
 def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
@@ -424,6 +488,13 @@ def page_detail(prog: dict, row: dict) -> None:
     except (OSError, ValueError):
         recheck = None
     checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
+    try:                                   # sentence ids in findings -> the sentences themselves
+        from pipeline.build.gates import _sentences
+        pj = json.loads((row["path"].parent / "page.json").read_text("utf-8"))
+        sents = {x["id"]: x.get("text", "") for x in _sentences(pj)
+                 if isinstance(x, dict) and x.get("id")}
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
+        sents = {}
     checks = page_checks.merge_open(checks, (rep or {}).get("open_checks") if isinstance(rep, dict) else None)
     try:
         bcfg = load_yaml("config/build.yaml")
@@ -437,7 +508,8 @@ def page_detail(prog: dict, row: dict) -> None:
     # one header sentence; the rest under "Read more about this page" (design doc §2)
     st.html(page_checks.page_sentence(row["status"], len(row["open_items"]), len(needs),
                                       row.get("score"), _target_score(),
-                                      exception_view.when(built) if built else None))
+                                      exception_view.when(built) if built else None,
+                                      blockers=page_checks.blocking_labels(rep, bcfg)))
     more = []
     head = page_checks.heading_line(rep)
     if head:
@@ -462,7 +534,11 @@ def page_detail(prog: dict, row: dict) -> None:
             text, act = st.columns([3, 2], vertical_alignment="center")
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
                       f"{escape(e.get('reason', ''))}</p>")
+            proof = _proof_hosts(e)
+            _card_context(text, slug, e, prog.get("name") or slug, _button_ways(e, proof))
             _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=i == 0)
+            if proof:
+                _proof_action(act, slug, e, f"pd-{e['id']}", proof)
     shown = overview.CARDS_SHOWN                                   # R2
     for i, e in enumerate(row["open_items"][:shown]):
         _item(i, e)
@@ -480,10 +556,10 @@ def page_detail(prog: dict, row: dict) -> None:
             for c in g["rows"]:
                 if c["status"] in ("fail", "not_run"):
                     _failed_check(c, row, pid, gmap,
-                                  "primary" if c["name"] == first_need else "secondary")
+                                  "primary" if c["name"] == first_need else "secondary", sents)
             rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
             if rest:
-                st.html(page_checks.rows_html(rest))
+                st.html(page_checks.rows_html(rest, sents))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -506,7 +582,7 @@ def page_detail(prog: dict, row: dict) -> None:
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
-                  kind: str = "secondary") -> None:
+                  kind: str = "secondary", sents: dict | None = None) -> None:
     """One visible line (tag · name · one-sentence reason) with its button right under it;
     what the agents tried, why it still fails, what the button does and what the check
     measures sit under Read more (the user's decision 1, 2026-12-03; R4, R10). The build
@@ -516,13 +592,14 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
     else:
         x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
                                         group_of=group_of)
+    sents = sents or {}
     st.html(f"<div class='wb-check-line'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
-            f" <span class='wb-reason'>{escape(page_checks.reason(c.get('why') or x['why']))}</span></div>")
+            f" <span class='wb-reason'>{escape(page_checks.reason(page_checks.first_fix(c, sents) or x['why']))}</span></div>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row
         _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
-    st.html(page_checks.read_more_html(c, x, keywords=kws))
+    st.html(page_checks.read_more_html(c, x, keywords=kws, sentences=sents))
 
 
 def _check_buttons(c: dict, row: dict, pid: str, x: dict, kind: str = "secondary") -> None:
@@ -801,6 +878,15 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                         f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
             if spend_view.show_reason(e):     # the spend card says the cost itself, once
                 st.write(e["reason"])
+            kind = e.get("exception_kind")
+            if kind != "top_fact_gap":                      # gap_card explains itself below
+                ways = (["Keep this one: the chosen fact stays, the others are dropped"]
+                        if kind == "unresolved_conflict" else
+                        None if kind == "spend_approval" else      # its own Approve / Decline
+                        ["Publish this version (local), once it is ready to publish"]
+                        if refresh_view.refreshed_versions([e]) else
+                        ["Resolve: close it with your reason"])
+                _card_context(st, slug, e, prog.get("name") or slug, ways)
             note = st.text_input("Your reason (optional)", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
             if e.get("exception_kind") == "unresolved_conflict":
