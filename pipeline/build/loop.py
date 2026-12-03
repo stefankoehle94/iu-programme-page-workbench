@@ -14,8 +14,8 @@ from html import escape as html_escape
 from dataclasses import asdict
 
 from pipeline.build import agents
-from pipeline.build.gates import (check_keyword_fit, missing_keywords, not_run, run_gates, status,
-                                  visible_text)
+from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
+                                  missing_keywords, not_run, run_gates, status, visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
@@ -830,6 +830,35 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                     if report["accepted_gaps"] else ""))
         return {"status": "auto_released", "page": page, "html": html, "report": report}
 
+    def fresh(r: dict) -> dict:
+        """The user's plan (2026-12-03), item 6: a separate judge call with a new context reads
+        the finished page from scratch. It agrees when no fact sentence is unsupported, no
+        framing sentence hides a claim and the tone gate passes on its findings ("partly" is
+        noted, not blocking, as in the rounds)."""
+        payload = {**_judge_payload(r["page"], facts_by_id, source_urls, question_sections,
+                                    (build_cfg.get("price_label") or {}).get("regular"),
+                                    (build_cfg.get("tone_voice") or {}).get("rubric")),
+                   "fresh_check": True}
+        v = _complete_judge(agents.fresh_check(runner, models.get("fresh_check") or models["judge"],
+                                               payload), r["page"])
+        v, _ = _overrule_framing(v, r["page"], programme, keyword_map, usable, build_cfg)
+        findings = [f"{x['id']}: {x['verdict']}: {x.get('reason', '')}" for x in v["sentences"]
+                    if x["verdict"] in ("unsupported", "framing_has_claim")]
+        tone = check_tone_voice(r["html"], rules, glossary, v,
+                                (build_cfg.get("tone_voice") or {}).get("judge_rules")
+                                or TONE_JUDGE_RULES)
+        if status(tone) == "fail":
+            findings += tone.issues
+        fc = {"round": r["n"], "agree": not findings, "findings": findings,
+              "partly": [x["id"] for x in v["sentences"] if x["verdict"] == "partly"]}
+        report.setdefault("fresh_checks", []).append(fc)
+        report["fresh_check"] = fc
+        return fc
+
+    def release(r: dict) -> dict | None:
+        """finish() only when the fresh check agrees; else None (the loop goes on)."""
+        return finish(r) if fresh(r)["agree"] else None
+
     for n in range(1, settings["max_rounds"] + 1):
         if n == 1 and revise_from is not None:
             out = agents.revise(runner, models["reviser"],
@@ -957,20 +986,31 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         else:
             stale += 1
         if not failed and sc["total"] >= settings["target_score"]:
+            fresh_said = None
             if not kw_missing and not weak and not read_gap and not partly:
-                return finish(this)
+                out = release(this)
+                if out:
+                    return out
+                fresh_said = report["fresh_check"]
             # passes, but keywords are missing, a section is weak (refinement rubric), a
             # sentence is only partly backed or the page reads too hard: keep the best such
             # round and try again while rounds remain
             cand_rank = (kw_missing, len(weak), len(partly), read_gap, -sc["total"])
-            if candidate is None or cand_rank < candidate[0]:
-                candidate = (cand_rank, this)
-            if stale >= stop_after:
+            if fresh_said is None and (candidate is None or cand_rank < candidate[0]):
+                candidate = (cand_rank, this)      # a round the fresh check rejected never is
+            if stale >= stop_after and candidate is not None:
                 # rounds that fixed nothing (no keyword, weak section, partly sentence or
                 # readability point): stop spending and release the best candidate
                 report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
-                return finish(candidate[1])
+                out = release(candidate[1])
+                if out:
+                    return out
+                candidate = None
+        else:
+            fresh_said = None
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
+        if fresh_said is not None:
+            prev_failures["fresh_check"] = fresh_said["findings"]
         prev_failures["faq_dropped"] = faq_dropped
         # The reviser gets only what it can change: checks on code-built parts (config
         # diagnose.code_owned) stay in the round report but aren't sent (review 2026-12-02).
@@ -1004,7 +1044,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
 
     if candidate is not None:
-        return finish(candidate[1])
+        out = release(candidate[1])
+        if out:
+            return out
     kept = report["rounds"][best[3] - 1]
     note_readability(kept["score"])
     decision_not_run[:] = kept["not_run"]
@@ -1014,6 +1056,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
               f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
               f"{', '.join(kept['not_run']) or 'none'}; score "
               f"{kept['score']['total']}, target {settings['target_score']})")
+    fc = report.get("fresh_check")
+    if fc and not fc["agree"]:
+        reason = (f"the fresh check disagreed on round {fc['round']} "
+                  f"({'; '.join(fc['findings'][:3])}); " + reason)
     decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
     report["kept_round"] = best[3]
     report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})

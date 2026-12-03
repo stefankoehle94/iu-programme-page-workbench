@@ -80,5 +80,21 @@ def judge(runner, model: str, payload: dict) -> dict:
     return _call("judge", JUDGE_SCHEMA, runner, model, payload)
 
 
+def fresh_check(runner, model: str, payload: dict) -> dict:
+    """The user's plan (2026-12-03), item 6: a separate judge call with a new context reads
+    the finished page from scratch before release. Same rubric and schema as the judge."""
+    system = ((PROMPTS / "fresh_check.md").read_text(encoding="utf-8") + "\n\n"
+              + (PROMPTS / "judge.md").read_text(encoding="utf-8"))
+    answer = runner(system=system, user=json.dumps(payload, ensure_ascii=False, indent=1),
+                    schema=JUDGE_SCHEMA, model=model)
+    if answer is None:
+        raise ValueError("fresh_check: model gave no structured answer")
+    try:
+        jsonschema.validate(answer, JUDGE_SCHEMA)
+    except jsonschema.ValidationError as e:
+        raise ValueError(f"fresh_check: answer does not fit the schema: {e.message}") from e
+    return answer
+
+
 def revise(runner, model: str, payload: dict) -> dict:
     return _call("reviser", WRITER_SCHEMA, runner, model, payload)
