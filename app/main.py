@@ -1133,9 +1133,8 @@ def decision_log_panel(prog: dict) -> None:
              f"{', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
     # the fact format (docs/fact_model.md §1): statement · source · where the page uses it
     bcfg = load_yaml("config/build.yaml")
-    shown_facts = fact_view.fact_rows(
-        list(facts.values()), {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]},
-        bcfg.get("sections") or [], tuple(bcfg.get("allowed_statuses") or fact_view.ALLOWED))
+    shown_facts = fact_view.fact_rows(list(facts.values()), labels, bcfg.get("sections") or [],
+                                      tuple(bcfg.get("allowed_statuses") or ()))
     st.markdown("**Facts the page may use**")
     if shown_facts:
         st.dataframe(pd.DataFrame(shown_facts), height=320,
