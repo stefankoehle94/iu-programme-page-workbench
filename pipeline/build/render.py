@@ -77,7 +77,8 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
         if s["key"] == "faq" and not faq:
             continue
         sections.append({"key": s["key"], "heading": s.get("heading"), "sentences": sentences,
-                         "table": bool(table), "columns": columns, "rows": rows, "faq": faq})
+                         "table": bool(table), "columns": columns, "rows": rows, "faq": faq,
+                         "blocks": s.get("blocks") or []})
     if CTA_SECTION not in [s["key"] for s in sections]:
         sections.append({"key": CTA_SECTION, "heading": None, "sentences": [],
                          "table": False, "columns": [], "rows": []})

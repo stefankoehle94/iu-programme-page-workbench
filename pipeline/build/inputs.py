@@ -203,7 +203,9 @@ def writer_input(programme: dict, usable: list[dict], sections: list[dict],
     out = {"programme": programme["name"],
            "sections": [{"key": s["key"], "heading": s.get("heading"),
                          "facts": [_brief(f) for f in usable
-                                   if f["field"] in (s.get("fields") or [])]}
+                                   if f["field"] in (s.get("fields") or [])
+                                   # models section: only a model's own facts (2026-12-03)
+                                   and (f.get("model") or not s.get("models_only"))]}
                         for s in sections]}
     if keyword_plan is not None:
         out["keywords"] = {"head": list(keyword_plan["head"])}

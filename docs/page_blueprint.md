@@ -43,6 +43,7 @@ target: „Studienbroschüre anfordern". ⬛ = primary button, ▫ = text link o
 | 2 | "Welche Kosten hat das Studium {Programme}?" price table per model, trial month, funding | Can I afford it? | ⬛ primary, worded for cost: line „Alle Preise und Förderwege in der Broschüre" | cost is the first question for many (R-EAB-COST); moved up from #3 *(proposal)* |
 | 3 | "Kann ich {Programme} studieren?" admission with/without Abitur, NC | Can I get in? | ▫ link to FAQ "ohne Abitur" | objection answered in place |
 | 4 | "Passt das Studium in mein Leben?" duration table, start, exam format | Does it fit? | — | |
+| 4a | "Welches Studienmodell passt zu Dir?" one block per model (what it is, who it suits, time model) from that model's facts only, each ending with its live iu.de page *(the user, 2026-12-03)* | Which model suits me? | ▫ link to the model's iu.de page | the model pages were unreachable from the overview |
 | 5 | "Ist der Abschluss anerkannt?" recognition, accreditation, ECTS | Is it recognised? | — | proof as facts (style guide rule 11) |
 | 6 | "Was lernst Du in {Programme}?" contents, specialisations | What do I learn? | — | |
 | 7 | "Was kann ich danach machen?" career fields (outside-world facts, framed), next degree | Where does it lead? | — | |

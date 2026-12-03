@@ -7,7 +7,7 @@ from pipeline.build.inputs import load_build_config
 from pipeline.build.render import render
 from tests.planted_errors.build import fixtures as fx
 
-ORDER = ["hero", "cost", "admission", "time_model", "recognition", "content", "career", "faq",
+ORDER = ["hero", "cost", "admission", "time_model", "models", "recognition", "content", "career", "faq",
          "next_step"]
 
 
