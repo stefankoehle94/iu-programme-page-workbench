@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from app import exception_view, page_picker, review, ui
+from app import exception_view, page_checks, page_picker, review, ui
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -323,8 +323,15 @@ def programme_table_html(rows: list[dict], target: float | None = None) -> str:
         if r["status"] == "no page yet":
             page = f"{tag} <a href='{link}' target='_self'>Create page</a>"
         else:
-            page = tag + (f" <span class='wb-checked'>{_e(score_text(r['score'], target))}</span>"
-                          if isinstance(r.get("score"), (int, float)) else "")
+            blockers = r.get("blockers") or []
+            has_score = isinstance(r.get("score"), (int, float))
+            if r["status"] == "held back" and blockers:       # the user: lead with checks
+                page = (tag + f" {_e(page_checks.held_by(blockers))}"
+                        + (f"<br><span class='wb-checked'>Score {_e(_num(r['score']))} · "
+                           f"{_e(page_checks.SCORE_NOTE)}</span>" if has_score else ""))
+            else:
+                page = tag + (f" <span class='wb-checked'>{_e(score_text(r['score'], target))}</span>"
+                              if has_score else "")
         items = (ui.tag_html("needs", "Log can't be read") if r["log_broken"]       # R9: red only
                  else str(n) if n else "—")                                          # in a tag
         out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "

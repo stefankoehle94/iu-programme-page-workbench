@@ -13,6 +13,8 @@ import json
 import math
 from pathlib import Path
 
+import yaml
+
 from app import exception_view
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,6 +49,16 @@ def _score(rep: dict):
     return total if ok else None
 
 
+def _blockers(rep: dict, root: Path) -> list[str]:
+    """The failed gates holding the page back, by check label (the user: lead with checks)."""
+    from app.page_checks import blocking_labels
+    try:
+        cfg = yaml.safe_load((Path(root) / "config" / "build.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        cfg = {}
+    return blocking_labels(rep, cfg)
+
+
 def programme_rows(progs: list[dict], root=ROOT) -> list[dict]:
     from pipeline.decisions import open_exceptions
     root = Path(root)
@@ -67,6 +79,7 @@ def programme_rows(progs: list[dict], root=ROOT) -> list[dict]:
                        else "status unknown"),
             "score": _score(rep) if built else None, "built_at": rep.get("built_at"),
             "reason": dec.get("reason") or "",
+            "blockers": _blockers(rep, root) if built else [],
             "open_items": exception_view.merge_causes(open_exceptions(log)),
             "log_broken": broken, "url": prog.get("hub_url") or None,
             # kept for screens that read a page row
