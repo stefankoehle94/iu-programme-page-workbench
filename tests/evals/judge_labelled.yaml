@@ -61,6 +61,8 @@ cases:
   - id: tone_keyword_fragment
     type: fact
     sentence: "Die Kosten für das Testprogramm Studium: 359 € im Monat im Fernstudium regulär."
-    facts: [{id: f9, field: price, model: Fernstudium, quote: "Im Fernstudium zahlst Du regulär 359 € im Monat."}]
+    # the price fact carries the price gate's evidence, so the content is fully backed: only
+    # the keyword-fragment phrasing is wrong, and that is a tone finding
+    facts: [{id: f9, field: price, model: Fernstudium, quote: "Im Fernstudium zahlst Du regulär 359 € im Monat.", price_kind: regular, label: "Regulärer Preis pro Monat"}]
     label: supported
     tone: bad

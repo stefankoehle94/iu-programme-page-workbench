@@ -91,3 +91,24 @@ def test_live_run_only_through_the_given_runner_and_writes_the_cache(tmp_path):
     out = evals.run_live(CASES[:2], runner, "judge-model", cache_path=tmp_path / "c.json")
     assert calls == ["judge-model"] * 2 and json.loads((tmp_path / "c.json").read_text())
     assert out["passed"] + len(out["failed"]) == 2
+
+
+# ---------- the committed cache gates the suite (Control 2026-12-03) ----------
+
+def test_cached_judge_answers_have_no_failure():
+    """A failed cached case fails the suite; a case without an answer stays not run."""
+    cache = json.loads(evals.CACHE.read_text(encoding="utf-8")) if evals.CACHE.exists() else {}
+    out = evals.judge_eval(CASES, cache)
+    assert not out["failed"], out["failed"]
+
+
+def test_a_changed_judge_prompt_invalidates_the_cache():
+    """Old answers never grade a new prompt: the key includes the judge prompt."""
+    case = CASES[0]
+    assert evals.case_key(case) != evals.case_key(case, prompt="other prompt")
+
+
+def test_judge_prompt_names_formal_address_and_keyword_fragments():
+    text = (evals.ROOT / "prompts" / "judge.md").read_text(encoding="utf-8")
+    assert "Sie" in text and "keyword fragment" in text
+    assert "not a reason for `partly`" in text

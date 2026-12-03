@@ -31,7 +31,7 @@ def test_without_fixed_terms_the_long_name_scores_worse_and_the_report_shows_bot
 
 def test_fact_and_glossary_terms_are_fixed_only_when_long():
     facts = [{"quote": "Die Studiengebühren trägt Dein Praxispartner.", "statement": None,
-              "value": "ja"}]
+              "value": "Studiengebühren, Praxispartner"}]
     terms = fixed_terms("Kunst", facts, {"preferred": [{"term": "Leistungspunkte"}]})
     assert {"studiengebühren", "praxispartner", "leistungspunkte", "kunst"} <= terms
     assert "die" not in terms and "trägt" not in terms     # short everyday words still count
@@ -55,3 +55,27 @@ def test_build_reports_both_numbers(tmp_path):
     rnd = run(FakeRunner(), tmp_path=tmp_path)["report"]["rounds"][0]
     rb = rnd["readability"]
     assert "prose_score" in rb and "prose_score_all_words" in rb
+
+
+# ---------- the user's pick (2026-12-03, option 2): "Only fact values + glossary" ----------
+
+def test_plant_word_from_a_quote_is_not_excused_but_a_value_word_is():
+    facts = [{"quote": "Das Studium dauert lange, Studiengebühren fallen an.",
+              "statement": "Das Studium ist teuer.", "value": "Studiengebühren"}]
+    terms = fixed_terms("Kunst", facts, {})
+    assert "studiengebühren" in terms                # from the value
+    assert "studium" not in terms                    # only in the quote / statement
+
+
+def test_source_of_fixed_terms_is_config():
+    assert RULES["readability"]["fixed_terms_from"] == ["programme_name", "fact_values", "glossary"]
+
+
+def test_plant_everyday_words_in_a_value_still_count():
+    """The user named Studium and Monate as words that count normally; real fact values are
+    often whole sentences, so the syllable floor (config, 4) keeps them in."""
+    rules = load_rules()
+    facts = [{"quote": "", "value": "Das Studium dauert 36 Monate; Studiengebühren übernimmt der Praxispartner."}]
+    terms = fixed_terms("Kunst", facts, {}, rules["readability"]["fixed_terms_min_syllables"])
+    assert "studium" not in terms and "monate" not in terms
+    assert {"studiengebühren", "praxispartner"} <= terms

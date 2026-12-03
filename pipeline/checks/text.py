@@ -236,13 +236,15 @@ WORDS = re.compile(r"[A-Za-zÄÖÜäöüß]+")
 
 
 def fixed_terms(programme_name: str, facts=(), glossary: dict | None = None,
-                min_syllables: int = 3) -> set[str]:
-    """Words the writer can't avoid (the user 2026-12-03: "Leave fixed terms out"): every word
-    of the programme name, plus words of at least `min_syllables` syllables that come from a
-    fact (quote, statement, value) or the glossary (preferred and use_instead terms). Short
-    everyday words in a quote still count: they are how we write. Lower case."""
+                min_syllables: int = 4) -> set[str]:
+    """Words the writer can't avoid (the user 2026-12-03: "Leave fixed terms out", option 2
+    "Only fact values + glossary"): every word of the programme name, plus words of at least
+    `min_syllables` syllables from a fact's VALUE or the glossary (preferred and use_instead
+    terms). Words that are only in a quote or statement count normally: they are how we
+    write. Sources: config/text_rules.yaml readability.fixed_terms_from; syllable floor:
+    readability.fixed_terms_min_syllables. Lower case."""
     out = {w.lower() for w in WORDS.findall(programme_name or "")}
-    texts = [str(f.get(k) or "") for f in facts or [] for k in ("quote", "statement", "value")]
+    texts = [str(f.get("value") or "") for f in facts or []]
     for key in ("preferred", "forbidden"):
         for e in (glossary or {}).get(key) or []:
             texts += [str(e.get("term") or ""), str(e.get("use_instead") or "")]

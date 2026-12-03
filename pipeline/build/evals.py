@@ -80,7 +80,8 @@ def case_payload(case: dict) -> dict:
     """A one-sentence judge payload, the same shape the build sends (loop._judge_payload)."""
     facts = [{"id": f["id"], "field": f.get("field", "x"), "model": f.get("model"),
               "quote": f["quote"], "authority": f.get("authority", "iu"), "source_url": None,
-              "publisher": f.get("publisher"), "data_as_of": f.get("data_as_of")}
+              "publisher": f.get("publisher"), "data_as_of": f.get("data_as_of"),
+              **({"price_kind": f["price_kind"], "label": f.get("label")} if f.get("price_kind") else {})}
              for f in case.get("facts") or []]
     return {"sections": [{"key": case.get("section", "content"), "heading": case.get("heading")}],
             "question_sections": [], "tone_rubric": case.get("tone_rubric"),
@@ -89,9 +90,15 @@ def case_payload(case: dict) -> dict:
                            "cited_facts": facts}]}
 
 
-def case_key(case: dict) -> str:
-    return hashlib.sha256(json.dumps(case_payload(case), sort_keys=True,
-                                     ensure_ascii=False).encode()).hexdigest()[:16]
+def judge_prompt() -> str:
+    return (ROOT / "prompts" / "judge.md").read_text(encoding="utf-8")
+
+
+def case_key(case: dict, prompt: str | None = None) -> str:
+    """Payload + the judge prompt: an answer to an older prompt never grades a new one."""
+    body = json.dumps(case_payload(case), sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256((body + "\n" + (prompt if prompt is not None else judge_prompt()))
+                          .encode()).hexdigest()[:16]
 
 
 def grade(case: dict, answer: dict | None) -> dict:

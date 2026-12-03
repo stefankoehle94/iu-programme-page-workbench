@@ -66,6 +66,14 @@ readability:        # DRAFT thresholds
   # readability and reports the numbers (pipeline/checks/text.readability_reach). Our call:
   # 7 words is about the shortest German sentence that still carries one fact.
   min_reachable_asl: 7
+  # Fixed terms (the user 2026-12-03: "Leave fixed terms out", then option 2 "Only fact values +
+  # glossary"): left out of syllables per word, never from whole quotes. Code:
+  # pipeline/checks/text.fixed_terms (fact-value and glossary words, syllable floor below).
+  fixed_terms_from: [programme_name, fact_values, glossary]
+  # Value and glossary words count as fixed only from this many syllables. 4, because real fact
+  # values are often whole sentences and the user named Studium and Monate (3 syllables) as
+  # words that count normally; Studiengebühren, Sozialarbeiter, Zugangsberechtigung stay fixed.
+  fixed_terms_min_syllables: 4
 
 # SEO basics (score, not a gate). Language check for the meta description:
 # German if German signals (stopwords + words with ä/ö/ü/ß) >= English stopwords
