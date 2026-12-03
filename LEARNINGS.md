@@ -1,6 +1,7 @@
 # Learnings: test run
 
 ## What worked
+- A suite-wide conftest that strips API keys makes "no paid call in tests" a guarantee, not a habit.
 - Part 1 (2026-12-02): rendering every screen against a made-up programme in a temporary data folder (WORKBENCH_ROOT) caught paths that only worked for the real programmes.
 - Workbench v2: asking for the owner's job-to-be-done (8 steps) gave a better UI than building from the file structure. Ask for the JTBD before the first screen.
 - Workbench v1: building the UI early made the pipeline visible; the live preview showed a highlight bug (duplicate hits) that no test had caught.
@@ -36,6 +37,9 @@
 - Phase A (2026-12-03): writing rules with a source and a good/bad example per rule made the guideline rows quotable for the reviser; keep the row texts the config looks up (`guidelines: contains`) stable.
 
 ## What went wrong
+- Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
+  position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
+- A doc's check count (13) was arithmetic on a miscount; count from config in a test instead.
 - Part 1 (2026-12-02): the Workbench kept growing screens while the pages stayed poor; the user stopped it ("back to the drawing board"). Check each new screen against the goal (agents build and maintain pages) before drawing it.
 - A browser check after each step found what tests missed: the chat asked for a new-page goal on an improve request, and the tree listed an add link under every page.
 - Workbench v2: I changed the layout on my own because my preview pane was narrow; Stefan rejected it. Layout is a product decision: ask first.

@@ -23,7 +23,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import yaml
 from bs4 import BeautifulSoup
 
-from pipeline.images import reuse
+from pipeline.images import reuse, stock
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = Path("config/images.yaml")
@@ -400,8 +400,10 @@ def select(programme: str, root: Path = ROOT, rules: dict | None = None,
     mode = images_cfg.get("mode") or "none"
     if mode not in rules.get("brief_modes", []):
         return _none(programme, rules, f"unknown images.mode {mode!r} in the brief → used none")
-    if mode == "generate":
-        return _none(programme, rules, "images.mode generate is not built yet → fell back to none")
+    if mode == "generate":                       # every slot goes to the fallbacks (run → stock.fill)
+        manifest, log = _none(programme, rules, "images.mode generate: no IU pictures; the fallbacks fill the slots")
+        manifest["mode"] = log["mode"] = "generate"
+        return manifest, log
     if mode == "none":
         return _none(programme, rules, "the brief chose images.mode none")
     if mode == "upload":
@@ -500,6 +502,13 @@ def site_manifest(root: Path, rules: dict) -> dict:
     return {"programme": SITE, "generated_by": GENERATED_BY, "images": images, "fonts": fonts}
 
 
+def _topic(programme: str, root: Path) -> str:
+    """{topic} for the fallback queries: the brief's first images.topics entry, else the name."""
+    topics = [t for t in (((load_brief(programme, root) or {}).get("images") or {}).get("topics") or [])
+              if str(t).strip()]
+    return str(topics[0]) if topics else programme_names(root).get(programme, programme)
+
+
 def run(programmes: list[str], root: Path = ROOT) -> dict:
     """Select, download, write manifests + logs + templates. Returns a summary per programme."""
     rules = load_rules(root)
@@ -510,10 +519,12 @@ def run(programmes: list[str], root: Path = ROOT) -> dict:
     summary[SITE] = {"problems": problems + reuse.image_problems(site, root)}
     for slug in programmes:
         manifest, log = select(slug, root, rules)
+        if manifest.get("mode") != "none":       # the brief's "none" means no pictures at all
+            stock.fill(manifest, log, slug, _topic(slug, root), root, rules, load_facts(slug, root))
         folder = root / reuse.IMAGES / slug
         problems = _copy_uploads([e for e in manifest["images"] if e.get("origin") == "upload"], slug, root, folder)
-        problems += _download([e for e in manifest["images"] if e.get("origin") != "upload"], folder, rules,
-                              keep_extra={e.get("file") for e in manifest["images"]})
+        problems += _download([e for e in manifest["images"] if e.get("origin") not in ("upload", "generated")],
+                              folder, rules, keep_extra={e.get("file") for e in manifest["images"]})
         manifest["rules_version"] = rules_version(root)
         manifest["snapshots"] = {s["id"]: s.get("hash") for s in snapshots(slug, root)}
         _write_json(folder / "manifest.json", manifest)

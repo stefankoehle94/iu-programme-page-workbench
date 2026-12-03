@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 IMAGES = Path("data/images")
 SITE = "_site"                                  # logo + fonts, shared by all programmes
 ALLOWED_HOSTS = {"res.cloudinary.com", "www.iu.de"}
+STOCK_HOSTS = {"images.pexels.com"}             # Pexels fallback (pipeline/images/stock.py, 2026-12-03)
 REQUIRED = ("slot", "file", "source_url", "source_id", "fetched_at", "sha256", "alt", "rights")
 # Alt text describes the picture only. These words would turn it into a claim (seal, rank).
 CLAIM_WORDS = re.compile(r"\b(staatlich|anerkannt|akkreditier\w*|platz|award|ranking|top|beste\w*|"
@@ -82,15 +83,19 @@ UPLOAD_REQUIRED = ("slot", "file", "source", "sha256", "alt", "rights")
 
 def entry_problems(e: dict, refs: set[str], folder: Path, known: set[str]) -> list[str]:
     name = e.get("file") or e.get("slot") or "?"
-    upload = e.get("origin") == "upload"
+    origin = e.get("origin")
+    upload = origin in ("upload", "generated")           # our own file: no host, no snapshot
     problems = [f"{name}: missing {key}" + (" (alt text)" if key == "alt" else "")
                 for key in (UPLOAD_REQUIRED if upload else REQUIRED) if not e.get(key)]
     if e.get("slot") and e["slot"] not in known:
         problems.append(f"{name}: unknown slot {e['slot']!r}")
     url = e.get("source_url") or ""
-    if not upload and urlsplit(url).netloc not in ALLOWED_HOSTS:
+    hosts = STOCK_HOSTS if origin == "pexels" else ALLOWED_HOSTS
+    if not upload and urlsplit(url).netloc not in hosts:
         problems.append(f"{name}: host {urlsplit(url).netloc!r} not allowed")
-    if not upload and not _in_snapshot(url, refs):
+    if origin == "generated" and not e.get("ai_generated"):
+        problems.append(f"{name}: a generated picture must be marked ai_generated (KI-generiert label)")
+    if not upload and origin != "pexels" and not _in_snapshot(url, refs):
         problems.append(f"{name}: source_url not found in snapshot {e.get('source_id')}")
     file = e.get("file") or ""
     if file and Path(file).name != file:
@@ -192,7 +197,7 @@ def page_design_problems(html: str) -> list[str]:
     """Rules from Stefan (2026-12-02, "Yes, both"):
     - the IU logo appears only together with the case-study banner (data-case-banner, "Fallstudie");
     - a button in the header is an outline (secondary) button to the SAME target as the one
-      primary CTA, never a second primary."""
+      primary CTA (repeated up to 3×, 2026-12-03), never a second primary."""
     soup = BeautifulSoup(html, "html.parser")
     problems = []
     logos = [i for i in soup.find_all("img") if (i.get("alt") or "").strip() == LOGO_ALT]
@@ -203,7 +208,8 @@ def page_design_problems(html: str) -> list[str]:
     if hero is not None and hero.find("img") is None and hero.select_one(".frame.no-photo") is None:
         problems.append("hero has neither a photo nor the no-photo frame (looks unfinished)")
     primary = soup.find_all(attrs={"data-cta": "primary"})
-    target = primary[0].get("href") if len(primary) == 1 else None
+    targets = {b.get("href") for b in primary}
+    target = targets.pop() if len(targets) == 1 else None     # the one target, repeated up to 3×
     for header in soup.find_all("header"):
         for b in header.find_all(["a", "button"]):
             if not b.get("data-cta"):

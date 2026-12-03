@@ -206,10 +206,11 @@ def test_css_has_the_iu_colours():
         assert colour in css
 
 
-def test_primary_cta_has_class_cta_and_there_is_exactly_one():
+def test_primary_cta_has_class_cta_one_label_at_most_three_times():
     soup = soup_of(html_of())
     ctas = soup.find_all(attrs={"data-cta": "primary"})
-    assert len(ctas) == 1 and "cta" in ctas[0].get("class", [])
+    assert 1 <= len(ctas) <= 3 and all("cta" in c.get("class", []) for c in ctas)
+    assert len({c.get_text(strip=True) for c in ctas}) == 1
 
 
 @pytest.mark.parametrize("with_box", [True, False])

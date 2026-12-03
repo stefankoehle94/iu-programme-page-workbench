@@ -1,11 +1,12 @@
 # Page blueprint: the overview page
 
-Status: the **approved blueprint (Stefan, 2026-12-02)** below is what the code builds today
-(`pipeline/build/`, `config/build.yaml`). Part 2 is a **DRAFT proposal (Phase A, 2026-12-03)**
-for the user's approval; nothing in it is built yet. If code and this page disagree, the code
-wins and this page gets fixed.
+Status: **Part 2 is approved (the user via Control, 2026-12-03) and built in Phase B**:
+section order in `config/build.yaml` `sections`, CTA places in `cta.places`, gate limit in
+`config/text_rules.yaml` `cta.max_primary`. Part 1 is the older blueprint (2026-12-02), kept for
+history. Not built yet: the optional mobile sticky bar and the FAQ text link in admission. If
+code and this page disagree, the code wins and this page gets fixed.
 
-## Part 1 — What is built today (approved 2026-12-02, updated to the code)
+## Part 1 — Blueprint of 2026-12-02 (replaced by Part 2 on 2026-12-03)
 - One overview page per programme (scope reduced 2026-12-02). It shows the deciding facts for
   each study model the programme has.
 - Built from facts with status `approved` or `auto_accepted` only.
@@ -29,7 +30,7 @@ wins and this page gets fixed.
 
 (The exact order and headings come from `config/page_types.yaml` and `config/build.yaml`.)
 
-## Part 2 — Proposed overview blueprint with CTA positions (DRAFT, Phase A)
+## Part 2 — Overview blueprint with CTA positions (approved 2026-12-03, built)
 
 Rules: `docs/style_guide.md` Part 1 (copy) and Part 2 (CTA). Journey stage: **exploring**
 (the overview page's visitor comes from search). Primary CTA everywhere = the same label and
@@ -52,7 +53,7 @@ target: „Studienbroschüre anfordern". ⬛ = primary button, ▫ = text link o
 **Count:** 3 primary buttons with one label and one target (hero, after cost, end), plus an
 optional mobile sticky bar. iu.de today shows 4–6 brochure buttons.
 
-**Changes against Part 1, each a decision for the user:**
+**Changes against Part 1 (all approved by the user, 2026-12-03):**
 1. Cost moves from section 3 to section 2 (right after the fact box).
 2. The primary CTA appears 3 times instead of once; the `one_primary_cta` gate becomes "one
    primary label and target, at most 3 times" (style guide Part 2).

@@ -122,7 +122,7 @@ def test_a_regular_sentence_with_a_capital_or_a_run_on_word_counts():
     for text in ("Regulär kostet das Fernstudium 359 € im Monat.",
                  "Das Fernstudium kostet regulär 359 € im Monat.",
                  "Der reguläre Preis im Fernstudium ist 359 € im Monat."):
-        page = fx.edit_sentence(fp.labelled_page(), "s4", text=text)
+        page = fx.edit_sentence(fp.labelled_page(), "s3", text=text)
         assert status(price_gate(page)) == "pass", text
 
 
@@ -132,7 +132,7 @@ def test_gate_looks_at_faq_answers_too():
     page["fact_box"], page["study_models"] = [], []
     for sec in page["sections"]:
         sec["table"] = []
-    fx.sentence(page, "s4")["text"] = fp.REGULAR_SENTENCE
+    fx.sentence(page, "s3")["text"] = fp.REGULAR_SENTENCE
     assert status(price_gate(page)) == "fail"
     page = fx.edit_sentence(page, "s9", text=fp.REGULAR_SENTENCE)
     assert status(price_gate(page)) == "pass"
@@ -140,7 +140,7 @@ def test_gate_looks_at_faq_answers_too():
 
 def test_a_sentence_without_a_price_fact_needs_no_regulaer():
     page = fp.labelled_page()
-    assert "regul" not in fx.sentence(page, "s2")["text"].lower()
+    assert "regul" not in fx.sentence(page, "s4")["text"].lower()
     assert status(price_gate(page)) == "pass"
 
 
@@ -180,7 +180,7 @@ def test_a_price_fact_with_price_kind_promo_fails():
 
 def test_issues_name_the_sentence_or_the_fact():
     res = load(PLANT_DIR / "sentence_no_regulaer.py")["result"](None)
-    assert any("s4" in i for i in res.issues)
+    assert any("s3" in i for i in res.issues)
     res = load(PLANT_DIR / "price_no_label_table.py")["result"](None)
     assert any("f_price_fern" in i or "f_price_dual" in i for i in res.issues)
 
@@ -203,7 +203,7 @@ def test_not_run_when_the_page_has_sentences_but_no_price():
     page["fact_box"], page["study_models"] = [], []
     for sec in page["sections"]:
         sec["table"] = []
-    fx.sentence(page, "s4").update(type="framing", fact_ids=[], text="Hier siehst Du die Kosten.")
+    fx.sentence(page, "s3").update(type="framing", fact_ids=[], text="Hier siehst Du die Kosten.")
     assert status(price_gate(page)) == "not_run"
 
 
@@ -213,7 +213,7 @@ def test_a_page_with_a_price_in_text_only_is_still_checked():
     for sec in page["sections"]:
         sec["table"] = []
     assert status(price_gate(page)) == "pass"
-    page = fx.edit_sentence(page, "s4", text=fp.PLAIN_SENTENCE)
+    page = fx.edit_sentence(page, "s3", text=fp.PLAIN_SENTENCE)
     assert status(price_gate(page)) == "fail"
 
 
@@ -231,7 +231,7 @@ def gates_for(page, cfg_kwargs=None, **extra):
 def test_run_gates_returns_price_label_from_the_build_config():
     g = gates_for(fp.labelled_page())["price_label"]
     assert g.kind == "gate" and status(g) == "pass"
-    assert status(gates_for(fx.edit_sentence(fp.labelled_page(), "s4", text=fp.PLAIN_SENTENCE))["price_label"]) == "fail"
+    assert status(gates_for(fx.edit_sentence(fp.labelled_page(), "s3", text=fp.PLAIN_SENTENCE))["price_label"]) == "fail"
 
 
 def test_run_gates_prefers_the_explicit_price_label_dict():
@@ -650,7 +650,7 @@ def test_a_regulaer_sentence_citing_a_promo_fact_fails():
     # PLANTS: "Regulär kostet …" citing the promo fact (no price_kind regular). Must fail.
     from pipeline.build.gates import check_price_label
     page = fp.labelled_page()
-    s = fx.sentence(page, "s4")
+    s = fx.sentence(page, "s3")
     s.update(text="Regulär kostet das Fernstudium 299 € im Monat.", fact_ids=[fp.PROMO_ID])
     r = check_price_label(page, fp.facts_with_promo(), fp.PRICE_LABEL_CFG)
     assert status(r) == "fail" and any(fp.PROMO_ID in i for i in r.issues)
@@ -675,7 +675,7 @@ def test_the_writer_never_gets_a_non_regular_price_fact(tmp_path):
 
 def test_a_price_sentence_without_an_amount_needs_no_regulaer():
     """'Der Preis hängt vom gewählten Zeitmodell ab.' shows no price, so it labels nothing."""
-    page = fx.edit_sentence(fp.labelled_page(), "s4",
+    page = fx.edit_sentence(fp.labelled_page(), "s3",
                             text="Der Preis hängt vom gewählten Zeitmodell ab.")
     assert status(price_gate(page)) == "pass"
 
@@ -684,5 +684,5 @@ def test_a_price_sentence_without_an_amount_needs_no_regulaer():
                                   "Ab 249 Euro im Monat zahlst Du.",
                                   "Das Studium kostet ein paar hundert Euro."])
 def test_a_price_sentence_with_an_amount_still_needs_regulaer(text):
-    page = fx.edit_sentence(fp.labelled_page(), "s4", text=text)
+    page = fx.edit_sentence(fp.labelled_page(), "s3", text=text)
     assert status(price_gate(page)) == "fail"

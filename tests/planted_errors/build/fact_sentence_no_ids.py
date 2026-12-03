@@ -3,4 +3,4 @@
 from tests.planted_errors.build import fixtures as fx
 
 GATE = "claims_cited"
-PAGE = fx.edit_sentence(fx.good_page(), "s2", fact_ids=[])
+PAGE = fx.edit_sentence(fx.good_page(), "s4", fact_ids=[])

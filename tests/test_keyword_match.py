@@ -245,13 +245,13 @@ def test_hero_heading_target_includes_the_h1_too():
 
 
 def test_keyword_fit_reads_inflections_brackets_and_order():
-    page = fx.edit_sentence(fx.good_page(), "s2", text="Du kannst Testprogramm (B.A.) im Dualen Studium starten.")
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Du kannst Testprogramm (B.A.) im Dualen Studium starten.")
     entries = [fx.keyword_entry("testprogramm duales studium", "section", section="admission")]
     assert status(fit(entries, page)) == "pass"
 
 
 def test_keyword_fit_still_fails_for_far_apart_words():
-    page = fx.edit_sentence(fx.good_page(), "s2", text="Du kannst Testprogramm " + " ".join(
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Du kannst Testprogramm " + " ".join(
         f"wort{i}" for i in range(1, 21)) + " Duales Studium starten.")
     r = fit([fx.keyword_entry("testprogramm duales studium", "section", section="admission")], page)
     assert status(r) == "fail" and any("duales studium" in i for i in r.issues)
