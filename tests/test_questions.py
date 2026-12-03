@@ -437,3 +437,35 @@ def test_iu_questions_need_no_model_and_are_their_own_general_form(tmp_path):
     q = next(q for q in doc["questions"] if q["question"] == "Was kostet das Studium?")
     assert [g["question"] for g in q["general"]] == ["Was kostet das Studium?"]
     assert q["general"][0]["fact_ids"] == ["f_price"]
+
+
+
+def test_planted_short_word_inside_a_new_word_is_rejected():
+    ok, bad = check_general(ORIG, ["Ist Soziale Arbeit im Fernstudium simpel?"])   # "im" in "simpel"
+    assert ok == [] and "simpel" in bad[0]
+
+
+def test_same_word_start_still_counts():
+    ok, _ = check_general(ORIG, ["Was kann bei Sozialer Arbeit im Fernstudium angerechnet werden?"])
+    assert ok
+
+
+@pytest.mark.parametrize("answer", [None, {}, {"general": []}])
+def test_planted_empty_model_answer_is_visible(answer):
+    forms, problems = generalise(ORIG, lambda **kw: answer, model="m")
+    assert forms == [] and problems == ["writer model returned no question"]
+
+
+def test_planted_model_error_and_missing_model_are_visible(tmp_path):
+    write_snapshot(tmp_path, FORUM, FORUM_HTML, NOW, "questions",
+                   {"role": "questions", "for_programme": None})
+
+    def boom(**kw):
+        raise RuntimeError("Claude Code: overloaded")
+    for runner, model, why in ((boom, "m", "writer model failed"),
+                               (lambda **kw: {"general": ["x?"]}, None, "no writer model")):
+        doc = build_questions("soziale-arbeit", tmp_path, {"facts": []}, research=None,
+                              programme_name="Soziale Arbeit", now=NOW,
+                              generalise_runner=runner, model=model)
+        forum = [q for q in doc["questions"] if q["sources"][0]["kind"] == "forum"]
+        assert forum and all(q["general"] == [] and why in q["general_problems"][0] for q in forum)

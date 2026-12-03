@@ -204,8 +204,8 @@ def _words(text: str) -> list[str]:
 def check_general(original: str, forms: list[str], cfg: dict | None = None
                   ) -> tuple[list[str], list[str]]:
     """(kept, problems). A general form is kept only if it is one question ("?" once, at the
-    end), adds no number, and every word is a word of the original (same stem: the first 5
-    letters appear in an original word, or the other way round) or an allowed question word."""
+    end), adds no number, and every word is a word of the original (the same word, or the same
+    first 5 letters) or an allowed question word; words under 5 letters must match exactly."""
     cfg = cfg or load_topics()
     allowed = {w.lower() for w in cfg.get("general_allowed_words") or []}
     orig = [w for w in _words(original) if not w[0].isdigit()]
@@ -223,8 +223,10 @@ def check_general(original: str, forms: list[str], cfg: dict | None = None
         if new_numbers:
             problems.append(f"{f!r}: adds a number not in the original: {new_numbers}")
             continue
+        # same word, or the same first 5 letters (Soziale/Sozialer); short words must match
         foreign = [w for w in _words(f) if not w[0].isdigit() and w not in allowed
-                   and not any(w[:5] in o or o[:5] in w for o in orig)]
+                   and not any(w == o or (len(w) >= 5 and len(o) >= 5 and w[:5] == o[:5])
+                               for o in orig)]
         if foreign:
             problems.append(f"{f!r}: uses a word not in the original: {foreign}")
             continue
@@ -238,6 +240,8 @@ def generalise(question: str, runner, model: str, cfg: dict | None = None
     answer = runner(system=GENERAL_SYSTEM, user=f"Frage:\n{question}", schema=GENERAL_SCHEMA,
                     model=model) or {}
     forms = [f for f in answer.get("general") or [] if isinstance(f, str)]
+    if not forms:
+        return [], ["writer model returned no question"]
     kept, problems = check_general(question, forms, cfg)
     return list(dict.fromkeys(kept)), problems
 
@@ -280,9 +284,12 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         # word check; IU's own and the user's questions are their own general form
         forum = any(src["kind"] == "forum" for src in q["sources"]) and \
             not any(src["kind"] != "forum" for src in q["sources"])
-        if forum and generalise_runner is not None:
+        if forum and generalise_runner is not None and not model:
+            forms, q["general_problems"] = [], ["not generalised: no writer model in "
+                                                "config/models.yaml agents.writer"]
+        elif forum and generalise_runner is not None:
             try:
-                forms, problems = generalise(q["question"], generalise_runner, model or "", cfg)
+                forms, problems = generalise(q["question"], generalise_runner, model, cfg)
             except Exception as e:  # noqa: BLE001 - a model failure must show, never hide
                 forms, problems = [], [f"writer model failed: {e}"]
             q["general_problems"] = problems
