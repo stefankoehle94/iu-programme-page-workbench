@@ -156,16 +156,16 @@ def overview_screen() -> None:
                 "Rounds with it": ", ".join(map(str, x["rounds"])),
                 "Now": "still failing" if x["still_failing"] else "fixed",
                 "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
-    budget = overview.budget(ROOT)
-    with st.expander(overview.budget_line(budget)):
-        st.caption(f"Model calls run on the Claude Code login: no API bill. "
-                   f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
     broken = any(s.get("log_broken") for s in summaries)
     with st.expander(overview.activity_line(last, broken=broken)):
         if broken:
             st.html("<p class='wb-notrun'>A decision log can't be read; its activity is missing "
                     "here until it is repaired.</p>")
         st.html(overview.activity_html(overview.activity(readable, ROOT)))
+    budget = overview.budget(ROOT)                    # the user: keep it, last and quiet
+    with st.expander(overview.budget_line(budget)):
+        st.caption(f"Model calls run on the Claude Code login: no API bill. "
+                   f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
 
 
 def request_chat_panel(progs: list[dict]) -> None:
@@ -186,10 +186,23 @@ def request_chat_panel(progs: list[dict]) -> None:
                                               "programme_name": name}
     chat = st.session_state["chat"]
     chat.progs = progs
+    if not getattr(chat, "brief_fields", None):          # fields IU itself can state
+        chat.brief_fields = [f["key"] for f in briefs.brief_fields(load_yaml("config/fact_fields.yaml"))]
     with st.container(key="wb-ask"):
-        st.markdown("**Add a programme or improve a page**")
+        head, add = st.columns([4, 1], vertical_alignment="center")
+        head.markdown("**Add a programme or improve a page**")
+        if add.button("Add a programme", key="ask-add",
+                      help="The agent asks for the name, the degree and the iu.de page if "
+                           "there is one; without a page, only for the missing top facts."):
+            chat.draft = {"kind": "new"}
+            st.session_state["ask-hold"] = False
+            chat.history.append(("agent", "Which programme do you want to add? Tell me its "
+                                          "name, its degree (e.g. B.Sc.) and its page on "
+                                          "www.iu.de if there is one."))
+            st.rerun()
         st.caption("Write what you need in your own words. The agent asks back when something "
-                   "is missing and never adds facts: those come only from sources.")
+                   "is missing and never adds facts: those come only from sources and from "
+                   "what you tell it.")
         for who, text in chat.history:
             st.chat_message("user" if who == "user" else "assistant").write(text)
         if request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"):
@@ -206,22 +219,18 @@ def request_chat_panel(progs: list[dict]) -> None:
 def _chat_confirm(chat, progs: list[dict]) -> None:
     """The one confirmation, as buttons under the last message."""
     d = chat.draft
-    role = (st.selectbox("Asked by (a role, never a name)",
+    needs_role = d["kind"] == "improve" or (d["kind"] == "new" and d.get("brief"))
+    role = (st.selectbox("Asked by (a role, never a name)" if d["kind"] == "improve" else
+                         "Who at IU gave these facts (a role, never a name)",
                          briefs.load_roles(ROOT / "config" / "briefs.yaml"), key="ask-role")
-            if d["kind"] == "improve" else None)
+            if needs_role else None)
     try:
         bar = st.container(horizontal=True)
     except TypeError:
         bar = st.container()
     if d["kind"] == "new":
         go = bar.button("Create page", type="primary", key="ask-create",
-                        help="Adds the programme and starts the pipeline for its overview page.",
-                        disabled=not d.get("source_url"))
-        if not d.get("source_url"):
-            st.caption("Without an iu.de page the pipeline needs a short brief: use the brief "
-                       "form below.")
-            with st.expander("Programme brief (no iu.de page)"):
-                new_page_form()
+                        help="Adds the programme and starts the pipeline for its overview page.")
     else:
         go = bar.button("Save and run again", type="primary", key="ask-save",
                         help="Saves the wish for the writer (never a fact) and rebuilds the page.")
@@ -236,9 +245,12 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     try:
         if d["kind"] == "new":
             slug = request_agent.slug_for(d["name"])
+            from datetime import date
+            brief = (request_agent.brief_from_draft(d, slug, role, date.today().isoformat())
+                     if d.get("brief") else None)
             briefs.add_programme_with_brief(
-                ROOT, slug=slug, name=d["name"], degree=d["degree"], hub=d["source_url"],
-                brief=None, photos={}, fact_fields=load_yaml("config/fact_fields.yaml"),
+                ROOT, slug=slug, name=d["name"], degree=d["degree"], hub=d.get("source_url") or "",
+                brief=brief, photos={}, fact_fields=load_yaml("config/fact_fields.yaml"),
                 sources_cfg=load_yaml("config/sources.yaml"))
         else:
             slug = d["programme"]
@@ -272,7 +284,7 @@ def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     from app import request_agent
     chat = st.session_state.get("chat")                  # R1: a ready chat confirmation leads
     talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold")
-                   and (chat.draft.get("kind") != "new" or chat.draft.get("source_url")))  # enabled only
+                   )                                       # its button is always enabled
     lead = not talking                                    # else the first card with buttons leads
     for c in cards[:SHOWN]:
         if _wait_card(c, by_id, lead=lead):
@@ -413,78 +425,6 @@ def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
             "photo_rows": photo_rows, "label_to_key": {v: k for k, v in label_of.items()}}
 
 
-def new_page_form() -> None:
-    """Step 1 'Define a new page' (2026-12-02): an existing iu.de page and/or a programme brief
-    (data/briefs/<slug>.yaml) that the pipeline quotes like a page."""
-    fact_fields = load_yaml("config/fact_fields.yaml")
-    fields = briefs.brief_fields(fact_fields)
-    with st.form("new_page"):
-        c1, c2 = st.columns(2)
-        new_slug = c1.text_input("Short name (slug)", placeholder="e.g. informatik")
-        name = c2.text_input("Name", placeholder="the programme name as on iu.de")
-        degree = c1.text_input("Degree", placeholder="e.g. B.Sc.")
-        hub = c2.text_input("Existing iu.de page (optional)",
-                            help="Leave empty for a new programme without a public page; "
-                                 "then fill in the programme brief below.")
-        st.html("<p class='wb-eyebrow'>Programme brief (needed without an iu.de page)</p>")
-        raw = _brief_inputs("new", None, fields)
-        if st.form_submit_button("Add page"):
-            brief, photos, err = briefs.collect_brief(new_slug, name, degree, raw)
-            if err:
-                st.error(err)
-                return
-            try:
-                briefs.add_programme_with_brief(
-                    ROOT, slug=new_slug, name=name, degree=degree, hub=hub, brief=brief,
-                    photos=photos, fact_fields=fact_fields,
-                    sources_cfg=load_yaml("config/sources.yaml"))
-            except ValueError as e:
-                st.error(str(e))
-                return
-            st.success(f"Added {name}" + (" with its brief" if brief else "")
-                       + ". Open it and click Create page.")
-
-
-REFRESH_CFG = ROOT / "config" / "refresh.yaml"
-
-
-def _log_switch(slug: str, subject: str, mode: str) -> None:
-    decisionlog.append_decision(
-        DECISIONS, slug, step="research", subject=subject, action=f"auto_refresh_{mode}",
-        who="user", evidence={"file": "config/refresh.yaml", "mode": mode},
-        reason=f"The user set the daily source check to '{mode}'.")
-
-
-def _apply_switch(slug: str | None, widget_key: str, to_mode) -> None:
-    """on_change: runs only on a real click, so a hand edit of the file is never overwritten."""
-    mode = to_mode(st.session_state[widget_key])
-    try:
-        refresh_view.set_auto_refresh(REFRESH_CFG, slug, mode)
-        _log_switch(slug or "all-programmes", f"auto_refresh:{slug}" if slug else "auto_refresh",
-                    mode)
-    except ValueError as e:
-        st.session_state["_switch_error"] = str(e)
-
-
-def refresh_switch(slug: str) -> None:
-    """Per page: check its sources daily? use the global setting / on / off (default: global,
-    which is off). A refresh that changes the page makes a new version that waits for the
-    user's Publish click (local only)."""
-    state = refresh_view.auto_refresh_state(REFRESH_CFG, slug)
-    labels = {"global": f"Use the setting for all pages (now {'on' if state['global'] else 'off'})",
-              "on": "On: check this page's sources every day",
-              "off": "Off: never check automatically"}
-    key = f"refresh_{slug}_{state['mode']}_{state['global']}"     # follows the file
-    st.selectbox("Check sources daily", list(labels), format_func=labels.get,
-                 index=list(labels).index(state["mode"]), key=key,
-                 on_change=_apply_switch, args=(slug, key, lambda m: m),
-                 help="A change found by the daily check becomes a new version that waits "
-                      "for your Publish click (local only: nothing goes to iu.de); the live "
-                      "page never changes by itself.")
-    if err := st.session_state.pop("_switch_error", None):
-        st.error(err)
-
-
 def edit_brief_form(prog: dict, nested: bool = False) -> None:
     """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
     IU page. Logged who=user; Create page uses it on the next run."""
@@ -497,7 +437,7 @@ def edit_brief_form(prog: dict, nested: bool = False) -> None:
     title = "Edit programme brief" if current else "Add a programme brief"
     # inside the collapsed Inputs block a second expander can't nest (R4): a toggle opens it
     with (st.container() if nested else st.expander(title)):
-        if nested and not st.toggle(title, key=f"brief-open-{slug}", value=not prog.get("hub_url")):
+        if nested and not st.toggle(title, key=f"brief-open-{slug}"):
             return
         st.caption("IU-internal facts the IU page lacks, and the picture choice. Only fields IU "
                    "itself can prove; outside-world claims need an official source.")
@@ -565,7 +505,7 @@ def page_detail(prog: dict, row: dict) -> None:
                     or refresh_view.refreshed_versions([e]) for e in open_exc)
         create_page_button(slug, primary=not leads)
         exception_inbox(prog, open_exc)
-        with st.expander("Inputs", expanded=not prog.get("hub_url")):   # decision 5
+        with st.expander("Inputs"):                                      # decision 5
             page_data_panel(prog, nested=True)
         return
     rep = page_picker._report(row["path"].parent)
@@ -878,14 +818,13 @@ def why_this_page(slug: str) -> None:
 
 def page_data_panel(prog: dict, nested: bool = False) -> None:
     """Sources, brief, facts and keywords of the programme behind its overview page (kept in
-    the reset: 'facts and keyword panels', 'Check sources daily')."""
+    the reset: 'facts and keyword panels'). No daily-check switch: nothing schedules it."""
     slug = prog["slug"]
     t_src, t_facts, t_kw = st.tabs(["Sources & brief", "Facts", "Keywords"])
     with t_src:
         st.write(f"iu.de page: {prog.get('hub_url') or '— (new programme, needs a brief)'}")
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
         st.caption(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
-        refresh_switch(slug)
         edit_brief_form(prog, nested=nested)
     with t_facts:
         decision_log_panel(prog)
@@ -1474,14 +1413,8 @@ def patterns() -> None:
 
 def system_screen() -> None:
     st.header("System")
-    glob = refresh_view.auto_refresh_state(REFRESH_CFG, "")["global"]
-    key = f"refresh_global_{glob}"                               # follows the file
-    st.toggle("Check sources daily (all pages)", value=glob, key=key,
-              on_change=_apply_switch, args=(None, key, lambda on: "on" if on else "off"),
-              help="Off by default. Each page can override this in its step 1. A change found "
-                   "by the check becomes a new version that waits for your Publish click (local only).")
-    if err := st.session_state.pop("_switch_error", None):
-        st.error(err)
+    # No "Check sources daily" switch (the user 2026-12-03: nothing on screen that doesn't
+    # really work): nothing schedules the check; sources are re-fetched by `make refresh`.
     st.caption("Developer things: tests and a full data refresh.")
     for kind, label, args in (("pytest", "Run tests", [PY, "-m", "pytest", "-q", "--color=no"]),
                               ("fetch", "Re-fetch all pages", [PY, "-m", "pipeline.run", "fetch"])):
