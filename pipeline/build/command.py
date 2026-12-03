@@ -126,15 +126,27 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     page_types = _page_types(root)
     build_doc = fact_doc
     req = make_request(slug, page_types=page_types)
+    # the user's accepted checks count until the content inputs change (pipeline/build/accepted)
+    from pipeline.build.accepted import accepted_checks, inputs_fingerprint
+    from pipeline.build.request import request_id as _rid
+    fingerprint = inputs_fingerprint(facts_path, kw_path)
+    prev_path = output_dir(req, root) / "report.json"
+    try:
+        prev = json.loads(prev_path.read_text(encoding="utf-8")) if prev_path.is_file() else {}
+    except ValueError:
+        prev = {}
+    accepted = accepted_checks(decisions, _rid(req), fingerprint,
+                               prev_inputs=prev.get("accept_inputs"),
+                               prev_built_at=prev.get("built_at"), build_cfg=build_cfg)
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
-                        decisions=decisions,
+                        decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
                         build_cfg=build_cfg, models=models,
                         source_urls=source_urls(root / "data" / "sources"),
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
                         sources_cfg=_yaml(root / "config/sources.yaml"),
                         revise_from=revise_from)
-    report = {**result["report"], "status": result["status"],
+    report = {**result["report"], "status": result["status"], "accept_inputs": fingerprint,
               "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "inputs": {"facts": {"path": str(facts_path.relative_to(root)),
                                    "sha256": _sha(facts_path)},

@@ -98,7 +98,8 @@ def test_every_check_in_a_group_has_an_owner_and_a_user_action_in_config():
     for g in CFG["check_groups"]:
         for name in g["checks"]:
             assert name in fixes, name
-            assert fixes[name]["owner"] in ("writer", "code", "facts", "keywords", "measure")
+            assert fixes[name]["owner"] in ("writer", "code", "facts", "keywords", "measure",
+                                            "pipeline")
             assert fixes[name]["action"]["label"] and fixes[name]["action"]["button"]
 
 
@@ -173,3 +174,19 @@ def test_a_plain_string_skipped_keyword_does_not_crash():
                keywords_skipped=["kw a"], keywords_missing=[])
     item = by_name(open_checks(r, CFG, max_rounds=1))["keyword_minimum"]
     assert item["keywords"][0]["keyword"] == "kw a"
+
+
+# ---------- honest actions (Control relaying IU · 1–3, 2026-12-03) ----------
+
+def test_keyword_placement_says_it_reruns_create_page():
+    act = CFG["check_fixes"]["keyword_placement"]["action"]
+    assert act["button"] == "run_keywords" and "Create page" in act["label"]
+
+
+def test_plant_no_proof_on_page_is_a_pipeline_error_never_a_rebuild():
+    """Rebuild reproduces it (the template puts proof on the page): not the user's to fix."""
+    assert CFG["check_fixes"]["no_proof_on_page"]["action"]["button"] != "rebuild"
+    r = report([rnd(1, [("no_proof_on_page", "fail", ["source URL in the page"])])])
+    item = by_name(open_checks(r, CFG, max_rounds=1))["no_proof_on_page"]
+    assert item["owner"] == "pipeline_error" and "pipeline bug" in item["why_not_fixed"]
+    assert item["user_action"]["button"] == "report_bug"

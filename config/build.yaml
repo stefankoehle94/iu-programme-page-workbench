@@ -112,13 +112,14 @@ check_groups:
 #   facts    needs a fact the sources don't give
 #   keywords some keywords can't be placed (reasons per keyword)
 #   measure  measured after the build (Lighthouse), fixed by its own round
+#   pipeline only a pipeline bug can cause it (a rebuild would repeat it): reported, not the user's
 # {field} in a label is filled with the missing top-fact field(s).
 check_fixes:
   claims_cited:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   facts_allowed:     {owner: writer, action: {label: "Review the facts it cites", button: open_facts}}
   numbers_in_facts:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   no_unsupported:    {owner: writer, action: {label: "Review the sentence and its fact", button: open_facts}}
-  no_proof_on_page:  {owner: code, action: {label: "Rebuild the page", button: rebuild}}
+  no_proof_on_page:  {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   external_framing:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   price_label:       {owner: facts, action: {label: "Upload the IU page that shows the regular price", button: upload_source},
                       also: [{label: "Accept as gap", button: accept_gap}]}
@@ -128,7 +129,7 @@ check_fixes:
   readability:       {owner: writer, action: {label: "Accept this readability", button: accept_readability}}
   keyword_fit:       {owner: keywords, action: {label: "Run the keyword step", button: run_keywords}}
   keyword_minimum:   {owner: keywords, action: {label: "Accept the missing keywords as skipped", button: accept_keyword_skip}}
-  keyword_placement: {owner: writer, action: {label: "Pick another primary keyword", button: run_keywords}}
+  keyword_placement: {owner: writer, action: {label: "Run Create page again (new keywords, new page)", button: run_keywords}}
   no_keyword_stuffing: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   seo:               {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   one_primary_cta:   {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}

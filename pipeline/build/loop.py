@@ -582,13 +582,19 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     run, with what was tried, why it wasn't fixed and the user's one action
     (pipeline/build/open_checks.py; the user, 2026-12-02)."""
     from pipeline.build.open_checks import open_checks
-    result = _build_page(programme, fact_doc, runner, settings=settings, build_cfg=build_cfg, **kw)
+    accepted = list(kw.pop("accepted", None) or [])          # the user's accepts (accepted.py)
+    accept_inputs = kw.pop("accept_inputs", None)
+    names = frozenset(a["name"] for a in accepted)
+    result = _build_page(programme, fact_doc, runner, settings=settings, build_cfg=build_cfg,
+                         accepted=names, **kw)
     report = result["report"]
+    report["accepted_checks"] = accepted
     rounds = report.get("rounds") or []
     n = report.get("passed_round") or report.get("kept_round") or len(rounds)
     if rounds and 0 < n <= len(rounds):
         report["keywords_missing"] = list(rounds[n - 1].get("keywords_missing") or [])
-    report["open_checks"] = open_checks(report, build_cfg, settings["max_rounds"])
+    report["open_checks"] = open_checks(report, build_cfg, settings["max_rounds"],
+                                        accepted=names, inputs=accept_inputs)
     return result
 
 
@@ -596,8 +602,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 models: dict, source_urls: dict, sources_cfg: dict,
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
-                decisions: list[dict] | None = None, revise_from: dict | None = None) -> dict:
-    """revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
+                decisions: list[dict] | None = None, revise_from: dict | None = None,
+                accepted: frozenset = frozenset()) -> dict:
+    """accepted: checks the user accepted for these inputs; they don't block or get rounds.
+    revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
     loop, gates and max_rounds as any build."""
     rules = rules or load_rules()
@@ -696,7 +704,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     def note_readability(sc: dict) -> None:
         """The kept round still reads too hard after every round: say what was tried."""
         score = round(100 * sc["parts"]["readability"], 1)
-        if read_target is None or "readability" in sc["not_run"] or score >= read_target:
+        if read_target is None or "readability" in sc["not_run"] or score >= read_target \
+                or "readability" in accepted:
             return
         report["readability_unmet"] = {
             "score": score, "target": read_target, "tried": list(read_tried),
@@ -792,7 +801,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                           programme_name=programme["name"])
         sc = score(verdict, page, html, rules, glossary, cfg, keyword_map=keyword_map,
                    skipped=skipped)
-        failed = [g.name for g in gates if status(g) == "fail"]
+        failed = [g.name for g in gates if status(g) == "fail" and g.name not in accepted]
         checks = gates + [top_check, kw]
         round_not_run = sorted({g.name for g in checks if status(g) == "not_run"}
                                | set(sc["not_run"]))
@@ -816,6 +825,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  "failed": failed, "not_run": list(round_not_run),
                                  "score": sc, "judge": verdict, "judge_overruled": overruled})
         rnd = report["rounds"][-1]
+        for g in rnd["gates"]:
+            if g["name"] in accepted:
+                g["accepted"] = True              # shown as it is, but the user accepted it
         if keyword_map:
             rnd["keywords_missing"] = [m["keyword"] if isinstance(m, dict) else m
                                        for m in missing_keywords(html, keyword_map, skipped)]
@@ -832,7 +844,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
         weak = weak_sections(rnd["refinement"], build_cfg)
-        kw_missing = len(kw.issues) if status(kw) == "fail" else 0
+        kw_missing = len(kw.issues) if status(kw) == "fail" and "keyword_minimum" not in accepted \
+            else 0
         rank = (len(failed), len(round_not_run), kw_missing, -sc["total"])
         this = {"page": page, "html": html, "verdict": verdict, "n": n, "sc": sc,
                 "checks": checks, "not_run": round_not_run, "faq_dropped": faq_dropped}
@@ -842,7 +855,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         # readability is a score, not a gate, but below target it still gets reviser rounds
         # until it is met or the rounds run out (the user, 2026-12-02)
         read_gap = round(max(0.0, read_target - read_score), 1) \
-            if read_target is not None and "readability" not in sc["not_run"] else 0.0
+            if read_target is not None and "readability" not in sc["not_run"] \
+            and "readability" not in accepted else 0.0
         read_tried.append({"round": n, "score": read_score})
         if not failed and sc["total"] >= settings["target_score"]:
             if not kw_missing and not weak and not read_gap:
