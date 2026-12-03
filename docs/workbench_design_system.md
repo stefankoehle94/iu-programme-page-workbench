@@ -68,10 +68,10 @@ We borrow three things:
 | Now | Why it goes | Instead |
 |---|---|---|
 | 5 KPI tiles on the overview | Numbers without a decision; the table already shows them | One sentence in the page header: "5 programmes · 2 pages built · 1 waits for you" |
-| Patterns, budget and activity open on the overview | Useful, but not for the daily job; they push the table down | Each collapsed to one line under the table; patterns keep their proof (pages, rounds, cause) one click away (question 2) |
+| Patterns, budget and activity open on the overview | Useful, but not for the daily job; they push the table down | Each collapsed to one line under the table; patterns keep their proof (pages, rounds, cause) one click away (decision 2) |
 | ✕ ○ ✓ ! icons as the only status | Colour or symbol alone (GOV.UK rule) | Status tag with a word |
 | All 3 explanation lines always open | Too much text at once (the user's feedback) | One-line reason + **Read more** |
-| Sources / Facts / Keywords tabs open under every page | Three panels most visits don't need | The same tabs inside one collapsed "Sources, facts and keywords" block; "Check sources daily" and "Edit brief" stay in its first tab (question 5) |
+| Sources / Facts / Keywords tabs open under every page | Three panels most visits don't need | The same tabs inside one collapsed **"Inputs"** block; "Check sources daily" and "Edit brief" stay in its first tab (decision 5) |
 | Model, score, built-at and re-check captions stacked under the title | Four grey lines nobody reads | One header sentence; details under "Read more about this page" |
 | Three buttons of equal weight side by side | No clear next step | One primary per screen; "Rebuild this page" and "Re-run checks on this page" stay buttons with their tooltips (item 15), as secondary |
 
@@ -134,18 +134,18 @@ On the overview the request chat stays full width (item 16), directly under the 
 
 ### R7 · Type scale (IU scale 12/14/16/18/20/24/30/36 px; we use 4 sizes)
 
-This is a deliberate difference from the public page: page.css sets the page H1 at 30 px
-uppercase. The Workbench is a tool, not the page, and keeps its current 36 px mixed-case title
-(app/theme.py). Question 6 asks whether to match the page instead.
+Decided (decision 6): the Workbench title follows IU style, like the public page in page.css:
+30 px, uppercase, letter-spacing −0.6 px. The current 36 px mixed-case title in app/theme.py
+changes in Phase B.
 
 | Use | Size / weight |
 |---|---|
-| Page title (H1) | 36 px / 700 |
+| Page title (H1) | 30 px / 700, uppercase, letter-spacing −0.6 px |
 | Section title (H2) | 24 px / 700 |
 | Body, buttons, table text | 16 px / 400 (buttons 14 px / 700 uppercase, IU style) |
 | Meta: eyebrow, captions, table headers, tags | 14 px (eyebrow and headers 12 px uppercase) |
 
-18, 20 and 30 px are not used in the Workbench (fewer sizes = clearer hierarchy).
+18, 20 and 36 px are not used in the Workbench (fewer sizes = clearer hierarchy).
 
 ### R8 · Spacing (IU `--space` = 0.25 rem = 4 px)
 - 8 px inside a row (tag ↔ text).
@@ -172,17 +172,16 @@ Open [docs/mockups/workbench_design_system_v1.html](mockups/workbench_design_sys
 It shows the Overview and the Page view, each as today (left) and with these rules (right).
 It is static HTML with IU tokens, made-up sample data, and no real programme facts.
 
-## Open questions for the user (product / layout decisions)
+## Decisions (the user, 2026-12-03, relayed by Control)
 
-Each one changes something you approved in the reset checklist or see today; nothing changes
-before you answer.
+All six layout questions are answered. Phase B builds them, and only after the user approves
+all Phase A docs.
 
-1. **Check rows:** one line + "Read more" (recommended), instead of the 3 lines always visible
-   that the reset checklist (item 15) asked for. OK to change that item?
-2. **Overview:** collapse patterns (with their proof), budget and activity to one line each
-   under the table?
-3. **KPI tiles:** replace them with one header sentence?
-4. **Status:** replace the ✕ ○ ✓ icons with word tags (Needs you · Released · Running · Not run)?
-5. **Page view:** collapse the Sources / Facts / Keywords tabs into one block, "Check sources
-   daily" and "Edit brief" inside it?
-6. **Title size:** keep the Workbench's 36 px title, or match the public page's 30 px uppercase H1?
+| # | Question | Decision |
+|---|---|---|
+| 1 | Check rows | **One line + "Read more"**: reason and button visible; what the agents tried, why it still fails and what the button does go under Read more. This replaces "3 lines always visible" in reset checklist item 15. |
+| 2 | Patterns, budget, activity on the overview | **Collapse**: one line each under the table, patterns keep their proof one click away. |
+| 3 | KPI tiles | **Replace** with one sentence in the page header ("5 programmes · 2 pages built · 1 waits for you"). |
+| 4 | Status icons | **Word tags** instead of ✕ ○ ✓ (Needs you · Released · Running · Not run), per R5. |
+| 5 | Sources / Facts / Keywords tabs | **One collapsed "Inputs" block** on the page view; "Check sources daily" and "Edit brief" inside it. |
+| 6 | Title size | **IU style: 30 px uppercase** (R7). |
