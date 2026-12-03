@@ -673,7 +673,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
-                accepted: frozenset = frozenset()) -> dict:
+                accepted: frozenset = frozenset(), on_round=None) -> dict:
     """accepted: checks the user accepted for these inputs; they don't block or get rounds.
     revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
@@ -868,7 +868,27 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         """finish() only when the fresh check agrees; else None (the loop goes on)."""
         return finish(r) if fresh(r)["agree"] else None
 
+    def fixing_now(failures: dict | None) -> list[str]:
+        """The code checks this round's reviser is sent to fix (Workbench progress line)."""
+        f = failures or {}
+        names = [g["name"] for g in f.get("gates") or []]
+        if any(v.get("verdict") == "partly" for v in f.get("sentences") or []):
+            names.append("partly_backed")
+        if (f.get("readability") or {}).get("below_target"):
+            names.append("readability")
+        if f.get("fresh_check"):
+            names.append("fresh_check")
+        return list(dict.fromkeys(names))
+
     for n in range(1, settings["max_rounds"] + 1):
+        if on_round is not None:        # live progress for the Workbench (iu13, 2026-12-03)
+            last = report["rounds"][-1] if report["rounds"] else None
+            on_round({"round": n, "max_rounds": settings["max_rounds"],
+                      "agent": "writer" if n == 1 and revise_from is None else "reviser",
+                      "fixing": fixing_now(prev_failures if n > 1 else
+                                           (revise_from or {}).get("failures")),
+                      "open": (len(last.get("failed") or []) + len(last.get("not_run") or []))
+                      if last else None})
         if n == 1 and revise_from is not None:
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(revise_from["page"]),
