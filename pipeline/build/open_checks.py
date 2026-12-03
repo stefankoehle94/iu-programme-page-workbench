@@ -122,6 +122,21 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
         item = {"name": name, "group": _group_of(name, build_cfg), "status": st, "owner": owner,
                 "tried": tried, "changed": changed, "why_not_fixed": why,
                 "user_action": act, "also": also}
+        if name == "tone_voice" and st == "fail":
+            # tone reaches the user only with the sentence and the facts it cites: a rewrite
+            # there would need a claim no cited fact backs (the user 2026-12-03)
+            cites = {t.get("id"): [f.get("fact_id") for f in t.get("facts") or []]
+                     for t in report.get("trace") or []}
+            sents = [{"id": f.get("id"), "evidence": f.get("evidence"),
+                      "cites": cites.get(f.get("id"), [])}
+                     for f in g.get("findings") or [] if f.get("source") == "judge"]
+            if sents:
+                item["sentences"] = sents
+                item["why_not_fixed"] = (
+                    f"{len(counts)} round(s) of rewriting kept these wordings: "
+                    + "; ".join(f"{s['id']} '{s['evidence']}' (cites "
+                                f"{', '.join(s['cites']) or 'no fact'})" for s in sents)
+                    + ". A rewrite would need a claim these facts don't back.")
         if name == "keyword_minimum":
             item["keywords"] = _keywords(report)
         items.append(item)

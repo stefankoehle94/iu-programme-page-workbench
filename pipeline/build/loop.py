@@ -17,6 +17,7 @@ from pipeline.build import agents
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
                                   missing_keywords, not_run, run_gates, status, visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
+from pipeline.build.keyword_match import matches as kw_matches
 from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
@@ -603,7 +604,10 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
                       "config/settings.yaml top_facts"),
         "keyword_fit": (f"{len(wanted)} must_appear keywords", "data/keywords/<slug>.json"),
     }.get(g.name, (g.name, "-"))
-    return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1]}
+    extra = ({"findings": [{k: f.get(k) for k in ("rule", "source", "id", "evidence", "fix")}
+                           for f in (g.input or {}).get("findings") or []]}
+             if g.name == "tone_voice" and isinstance(g.input, dict) else {})
+    return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1], **extra}
 
 
 def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
@@ -933,6 +937,27 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                           stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
                           min_fit=kw_cfg.get("min_fit"), fit=kw, build_cfg=build_cfg,
                           programme_name=programme["name"])
+        # tone wins over keywords (the user 2026-12-03): a keyword the judge's tone finding
+        # quotes only fits as a label or stiff phrase. It is skipped from the next round on
+        # (skipped, not missing; never the primary or its H1 variant) and the reviser gets
+        # the judge's rewrite instead.
+        tone_g = next((g for g in gates if g.name == "tone_voice"), None)
+        tone_findings = [f for f in ((tone_g.input or {}).get("findings") or [] if tone_g else [])
+                         if f.get("source") == "judge"]
+        tone_skip_now = []
+        for f in tone_findings:
+            for k in (keyword_map or {}).get("keywords") or []:
+                kwd = (k.get("keyword") or "").strip()
+                if (kwd and k.get("must_appear") and kwd not in skipped
+                        and k.get("priority") not in ("primary", "primary_variant")
+                        and k.get("target") in ("section", "heading")
+                        and kw_matches(kwd, f["evidence"])):
+                    skipped.add(kwd)
+                    tone_skip_now.append(kwd)
+                    report["keywords_skipped"].append(
+                        {"keyword": kwd, "round": n, "evidence": f["evidence"],
+                         "reason": "only fit as a label or stiff phrase; tone wins over "
+                                   "keywords (the user 2026-12-03)"})
         sc = score(verdict, page, html, rules, glossary, cfg, keyword_map=keyword_map,
                    skipped=skipped)
         failed = [g.name for g in gates if status(g) == "fail" and g.name not in accepted]
@@ -1048,6 +1073,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         if fresh_said is not None:
             prev_failures["fresh_check"] = fresh_said["findings"]
         prev_failures["faq_dropped"] = faq_dropped
+        tone_skipped = [k["keyword"] for k in report["keywords_skipped"]
+                        if isinstance(k, dict) and "tone wins" in str(k.get("reason"))]
+        if tone_skipped:
+            prev_failures["keywords_skipped_for_tone"] = tone_skipped
+        rewrites = [{"id": f.get("id"), "evidence": f["evidence"], "rewrite": f["fix"]}
+                    for f in tone_findings if f.get("fix")]
+        if rewrites:
+            prev_failures["tone_rewrites"] = rewrites
         # The reviser gets only what it can change: checks on code-built parts (config
         # diagnose.code_owned) stay in the round report but aren't sent (review 2026-12-02).
         code_owned = set((build_cfg.get("diagnose") or {}).get("code_owned") or [])
