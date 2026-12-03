@@ -70,6 +70,40 @@ def test_planted_page_without_a_named_job_gives_none():
     assert job_links(html, SUBJECT, "Hochschulberuf") == []
 
 
+def test_two_named_jobs_keep_page_order():
+    html = SUBJECT_HTML.replace("</ul>", '<li><div><a href="beruf/11111#ueberblick"></a>'
+                                "<span>Rechtspsychologe/-psychologin</span><span>Hochschulberuf"
+                                "</span></div></li></ul>")
+    assert [j["id"] for j in job_links(html, SUBJECT, "Hochschulberuf")] == ["58770", "11111"]
+
+
+def test_planted_single_link_in_a_big_block_gives_no_runaway_name():
+    html = ("<html><body><main><p>" + "Viel Text über das Studium. " * 20 + "</p>"
+            '<a href="beruf/58770#ueberblick"></a><p>Mehr dazu: Hochschulberuf</p></main>'
+            "</body></html>")
+    assert job_links(html, SUBJECT, "Hochschulberuf") == []
+
+
+def test_follow_reason_lists_jobs_not_used(tmp_path):
+    two = SUBJECT_HTML.replace("</ul>", '<li><div><a href="beruf/11111#ueberblick"></a>'
+                               "<span>Rechtspsychologe/-psychologin</span><span>Hochschulberuf"
+                               "</span></div></li></ul>")
+
+    class Two(Renderer):
+        def __call__(self, url, user_agent, allow_host):
+            got = super().__call__(url, user_agent, allow_host)
+            return (url, two, 200) if "/berufenet/beruf/93692" in url else got
+
+    r = _rules()
+    res = discover({"slug": "psy", "name": "Psychologie"},
+                   [r["berufenet_study_subject"], r["entgeltatlas_occupation"]], _cfg(), tmp_path,
+                   renderer=Two(), pause_seconds=0, backoff_seconds=0,
+                   transport=httpx.MockTransport(
+                       lambda req: httpx.Response(200, text="User-agent: *\nAllow: /\n")))
+    d = next(d for d in res["decisions"] if d["rule"] == "entgeltatlas_occupation")
+    assert "Psychologe/Psychologin" in d["reason"] and "not used: Rechtspsychologe" in d["reason"]
+
+
 # ---------------- config ----------------
 
 def test_follow_rules_are_live_for_pay_and_future():

@@ -192,6 +192,7 @@ def discover(programme: dict, rules: list[dict], sources_cfg: dict, out_dir: Pat
     return {"pages": pages, "decisions": per_field}
 
 
+JOB_NAME_MAX = 80
 _JOB_HREF = re.compile(r"(?:^|/)beruf/(\d+)(?:[#?].*)?$")
 
 
@@ -214,7 +215,8 @@ def job_links(html: str, base_url: str, label: str) -> list[dict]:
             text = " ".join(node.get_text(" ", strip=True).split())
             if text.endswith(label) and text != label:
                 name = text[: -len(label)].strip()
-                if name:
+                # a job name is short; a long text means the climb reached a big container
+                if name and len(name) <= JOB_NAME_MAX and len(name.split()) <= 8:
                     seen.add(m.group(1))
                     out.append({"id": m.group(1), "name": name})
                 break
@@ -230,7 +232,9 @@ def _follow(rule, base, programme, fetched, sources_cfg, out_dir, kw, pages, dec
                                     "found or fetched for this programme"})
         return
     html = (Path(out_dir) / parent[1] / "snapshot.html").read_text(encoding="utf-8")
-    jobs = job_links(html, parent[0], rule["label"])[: int(rule.get("max_jobs", 1))]
+    found = job_links(html, parent[0], rule["label"])
+    jobs = found[: int(rule.get("max_jobs", 1))]
+    others = [j["name"] for j in found[len(jobs):]]
     if not jobs:
         decisions.append({**base, "action": "none", "url": parent[0],
                           "reason": f"BERUFENET names no job ('{rule['label']}' link) on "
@@ -249,6 +253,8 @@ def _follow(rule, base, programme, fetched, sources_cfg, out_dir, kw, pages, dec
                           "term": programme["name"], "job": job["name"], "job_id": job["id"]})
         decisions.append({**base, "action": "source" if ok else "none", "url": url,
                           "reason": (f"the job BERUFENET names for the subject: {job['name']}"
+                                     + (f" (first of {len(found)}; not used: "
+                                        f"{', '.join(others)})" if others else "")
                                      if ok else "found but not fetched: " + _failure(m, url))})
 
 

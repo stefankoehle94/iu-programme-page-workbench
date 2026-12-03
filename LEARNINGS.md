@@ -39,6 +39,8 @@
 - 2026-12-03 Phase B: an additive record (new keys, old keys kept) let the fact model change without breaking the page builder. One code review per part found 3–4 real bugs each time, all before merge.
 - Read a per-field blueprint (used_in) from the page builder's own config instead of copying it, so the two can't drift.
 
+- 2026-12-03: one stable id (the BERUFENET job id) opened three official tools (BERUFENET, Entgeltatlas, Job-Futuromat). Following a link the official source itself shows beat any name search, and it doubles as the proof that the source names the job.
+
 ## What went wrong
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
   position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
@@ -86,6 +88,8 @@
 - Phase A: replacing a whole doc dropped an unapproved draft section; restored it. Edit docs section by section, never overwrite.
 
 - 2026-12-03: listing a field for a whole host (web.arbeitsagentur.de) would also ask unrelated pages on that host (BERUFENET) for it. Host-level allowlists need a path rule when one host serves several tools.
+
+- 2026-12-03: a fixture written from a browser look differed from the page the pipeline really renders (other sentence, other study link). Do one live run before calling a scraper rule done.
 
 ## Change for the real run
 - Committing from the shared folder raced with an executor still editing: the commit took a newer loop.py than the one tested and main stopped importing (12f9b7f). Commit from the tested worktree itself, and only file sets the executor calls stable.

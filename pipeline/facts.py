@@ -1116,13 +1116,15 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
     return [f for f in fields if f["key"] in listed and f["key"] not in by_rule]
 
 
+@lru_cache(maxsize=1)
+def _rules_by_id() -> dict:
+    from pipeline.discover import load_rules
+    return {r["id"]: r for r in load_rules()}     # an invalid rules file raises, never hidden
+
+
 def _rule_by_id(rule_id: str) -> dict | None:
     """The source rule (config/source_rules.yaml) that found a page, for its data_as_of_pattern."""
-    from pipeline.discover import load_rules
-    try:
-        return next((r for r in load_rules() if r["id"] == rule_id), None)
-    except (OSError, ValueError):
-        return None
+    return _rules_by_id().get(rule_id)
 
 
 def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
