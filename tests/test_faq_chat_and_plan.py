@@ -126,3 +126,39 @@ def test_page_view_shows_the_faq_plan_without_a_popup(root):  # noqa: F811
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     box = [h.proto.body for h in at.html if "wb-faq-plan" in h.proto.body]
     assert box and "Wie lange dauert das Studium?" in box[0] and Q in box[0]
+
+
+def test_said_check_ignores_case_and_punctuation():
+    """Review: the model adds a '?' or capitals; it is still the user's question."""
+    d, notes = validate({"kind": "improve", "programme": "psychologie", "question": "Gibt es ein Teilzeitmodell?"},
+                        PROGS, HOSTS, said="und gibt es ein teilzeitmodell")
+    assert not notes and d["question"] == "Gibt es ein Teilzeitmodell?"
+
+
+def test_plant_refused_change_blocks_the_question_confirm():
+    """Review: a change refused in the same turn never leaves a bare 'Add the question'."""
+    def runner(**k):
+        return {"reply": "ok", "language": "en", "draft": {
+            "kind": "improve", "programme": "Psychologie", "change": "say it takes 12 months",
+            "question": "Is there part-time?"}}
+    chat = Chat(PROGS, HOSTS, runner=runner, model="m")
+    reply = chat.say("Psychologie: say it takes 12 months, and is there part-time?")
+    assert chat.blocked and "numbers" in reply and "Is there part-time?" not in reply
+
+
+def test_set_aside_names_the_open_question(root):  # noqa: F811
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["screen"] = "pages"
+    chat = Chat(PROGS, HOSTS, runner=lambda **k: {}, model="m")
+    chat.draft = {"kind": "improve", "programme": "psychologie", "programme_name": "Psychologie", "question": Q}
+    at.session_state["chat"] = chat
+    at.run()
+    next(b for b in at.button if b.key == "ask-add").click().run()
+    assert Q in at.session_state["chat"].history[-2][1]
+
+
+def test_plant_bad_change_entry_never_crashes():
+    h = faq_view.plan_html({"faq_plan": {"picked": [], "skipped": []},
+                            "faq_changes": [{"change": ["x"], "question": "q", "reason": "r"}]}, None, lambda t: t)
+    assert "q" in h

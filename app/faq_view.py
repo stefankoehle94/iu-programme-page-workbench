@@ -39,7 +39,7 @@ def plan_html(report: dict, questions: dict | None, when) -> str:
                                          for x in skipped]))
     ch = [x for x in report.get("faq_changes") or [] if isinstance(x, dict)]
     out.append(_list("Changed since the last build",
-                     [f"{CHANGE.get(x.get('change'), escape(str(x.get('change') or 'Changed')))}: "
+                     [f"{CHANGE.get(str(x.get('change')), escape(str(x.get('change') or 'Changed')))}: "
                       f"{_q(x)}: {escape(str(x.get('reason') or 'reason not recorded'))}" for x in ch]))
     if not picked and not skipped and not plan.get("note"):
         out.append("<p class='wb-small'>No questions yet.</p>")

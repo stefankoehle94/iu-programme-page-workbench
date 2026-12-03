@@ -210,7 +210,8 @@ def request_chat_panel(progs: list[dict]) -> None:
                       help="The agent asks for the name, the degree and the iu.de page if "
                            "there is one; without a page, only for the missing top facts."):
             if chat.draft:                         # never drop an open request silently
-                what = chat.draft.get("change") or chat.draft.get("name") or chat.draft.get("kind")
+                what = (chat.draft.get("change") or chat.draft.get("question") or chat.draft.get("name")
+                        or chat.draft.get("kind"))
                 chat.history.append(("agent", f"I set aside the open request ({what}). Tell "
                                               "me if you want it back."))
             chat.draft = {"kind": "new"}
@@ -224,7 +225,8 @@ def request_chat_panel(progs: list[dict]) -> None:
                    "what you tell it.")
         for who, text in chat.history:
             st.chat_message("user" if who == "user" else "assistant").write(text)
-        if request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"):
+        if (request_agent.ready(chat.draft) and not st.session_state.get("ask-hold")
+                and not getattr(chat, "blocked", False)):
             _chat_confirm(chat, progs)
         text = st.chat_input("e.g. “New page about <subject>” or “Make the <programme> page "
                              "clearer about part-time study”", key="ask-input")
@@ -358,7 +360,8 @@ def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
     from app import request_agent
     chat = st.session_state.get("chat")                  # R1: a ready chat confirmation leads
-    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"))
+    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold")
+                   and not getattr(chat, "blocked", False))
     lead = not talking                                    # else the first card with buttons leads
     for c in cards[:SHOWN]:
         if _wait_card(c, by_id, lead=lead):

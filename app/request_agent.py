@@ -96,6 +96,12 @@ def _norm(t: str) -> str:
     return " ".join(str(t or "").lower().split())
 
 
+def _words(t: str) -> str:
+    """Letters and digits only, lower case: the model's "?" or capitals keep it the user's
+    question (review 2026-12-03)."""
+    return " " + " ".join(re.sub(r"[^\w]+", " ", str(t or "").lower()).split()) + " "
+
+
 def validate(draft, progs: list[dict], hosts: list[str],
              brief_fields: list[str] | None = None, said: str | None = None) -> tuple[dict, list[str]]:
     """Only the request fields, each checked. Returns the clean draft and the lines to show
@@ -125,7 +131,7 @@ def validate(draft, progs: list[dict], hosts: list[str],
             if len(q) > 200 or _MARKUP.search(q):
                 notes.append("A FAQ question is one plain question without markup. How would "
                              "people ask it?")
-            elif said is not None and _norm(q) not in _norm(said):
+            elif said is not None and _words(q) not in _words(said):
                 notes.append("I can only add the question in your own words. Please write it "
                              "as people would ask it.")
             else:
@@ -238,6 +244,7 @@ class Chat:
         self.history: list[tuple[str, str]] = []          # (who, text), who = user | agent
         self.draft: dict = {}
         self.language = "en"
+        self.blocked = False          # something was refused this turn: no confirm button
 
     def _prompt(self) -> str:
         known = "; ".join(f"{p.get('name', p['slug'])} ({p.get('degree', '')})" for p in self.progs)
@@ -265,6 +272,7 @@ class Chat:
             merged["brief"] = {**self.draft["brief"], **merged["brief"]}     # the brief grows
         said = " ".join(t for w, t in self.history if w == "user")
         self.draft, notes = validate(merged, self.progs, self.hosts, self.brief_fields, said)
+        self.blocked = bool(notes)    # a refused part never leaves the rest to confirm alone
         reply = " ".join(notes) if notes else str(out.get("reply") or "").strip()
         if not notes and ready(self.draft):
             reply = (reply + "\n\n" if reply else "") + confirmation(self.draft, self.language,
