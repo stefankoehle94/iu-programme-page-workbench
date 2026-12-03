@@ -543,14 +543,16 @@ def page_detail(prog: dict, row: dict) -> None:
     what_the_agents_did(slug, rep, bcfg)
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
-    items = [e for e in row["open_items"] if not (
-        stop_ctx and e.get("step") == "write" and e.get("exception_kind") in RUN_KINDS)]
-    # R1: one primary per screen. The stop card's action or something that waits → it leads;
-    # else the first check that needs the user; else Rebuild this page.
-    first_need = (None if items or stop_ctx else
+    items = [e for e in row["open_items"]
+             if not (stop_ctx and loop_view.replaced_by_stop_card(e, rep))]
+    stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
+    stop_leads = bool(stop and stop[2])
+    # R1: one primary per screen. The stop card's (enabled) action or something that waits
+    # leads; else the first check that needs the user; else Rebuild this page.
+    first_need = (None if items or stop_leads else
                   next((c["name"] for c in needs if _leads(c, row, pid, gmap)), None))
     if stop_ctx:
-        _stop_card(stop_ctx, rep, checks, row, pid)
+        _stop_card(stop_ctx, rep, row, pid, stop)
     def _item(i, e):
         with st.container(key=f"wb-exc-pd-{e['id']}"):
             text, act = st.columns([3, 2], vertical_alignment="center")
@@ -559,7 +561,7 @@ def page_detail(prog: dict, row: dict) -> None:
             proof = _proof_hosts(e)
             _card_context(text, slug, e, prog.get("name") or slug, _button_ways(e, proof))
             _decision_buttons(act, [(slug, e)], f"pd-{e['id']}",
-                              primary_first=i == 0 and not stop_ctx)
+                              primary_first=i == 0 and not stop_leads)
             if proof:
                 _proof_action(act, slug, e, f"pd-{e['id']}", proof)
     shown = overview.CARDS_SHOWN - bool(stop_ctx)                  # R2
@@ -587,7 +589,7 @@ def page_detail(prog: dict, row: dict) -> None:
         bar = st.container(horizontal=True)
     except TypeError:
         bar = st.container()
-    nothing_waits = not items and not stop_ctx and first_need is None   # nothing else leads
+    nothing_waits = not items and not stop_leads and first_need is None   # nothing else leads
     if bar.button("Rebuild this page", key="pd-rebuild",
                   type="primary" if nothing_waits else "secondary",
                   help="Writer + reviser run again (model calls on the Claude Code login). "
@@ -604,9 +606,6 @@ def page_detail(prog: dict, row: dict) -> None:
             run_panel(kind)
 
 
-RUN_KINDS = {"hard_fail_3x", "release_blocked"}
-
-
 def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
     """After a run: why it stopped (visible), then per round what failed / got fixed / newly
     failed / was rejected, the research per missing fact, the fresh check and readability."""
@@ -619,36 +618,57 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
         res = None
     labels = {f["key"]: f.get("label", f["key"]) for f in _cfg("config/fact_fields.yaml").get("fields") or []}
     research = loop_view.research_lines(res, labels)
-    kept = next((r for r in rep["rounds"] if isinstance(r, dict)
-                 and r.get("round") == (rep.get("passed_round") or rep.get("kept_round"))),
-                rep["rounds"][-1] if isinstance(rep["rounds"][-1], dict) else {})
+    kept = loop_view.kept_round(rep)              # None: never another round's numbers
     target = (_cfg("config/text_rules.yaml").get("readability") or {}).get("target_min")
     with st.expander(f"What the agents did · {loop_view.stop_sentence(rep)}"):
         st.html("<ul class='wb-findings'>" + "".join(f"<li>{escape(x)}</li>" for x in lines)
                 + "</ul>"
-                + ("<p class='wb-small'><b>Research for missing facts</b>"
-                   + (f" ({escape(exception_view.when(res.get('at')))})" if isinstance(res, dict) and res.get("at") else "")
-                   + "</p><ul class='wb-findings'>"
+                + ("<p class='wb-small'><b>" + escape(loop_view.research_title(
+                    res, exception_view.when(res.get("at")) if isinstance(res, dict) and res.get("at") else None))
+                   + "</b></p><ul class='wb-findings'>"
                    + "".join(f"<li>{escape(x)}</li>" for x in research) + "</ul>" if research else "")
                 + f"<p class='wb-small'>{escape(loop_view.fresh_line(rep))}</p>"
                 + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>")
 
 
-def _stop_card(ctx: dict, rep: dict, checks: list[dict], row: dict, pid: str) -> None:
-    """report.stop_card: one card, 4 parts, its one action as the screen's primary."""
+def _stop_target(rep: dict, checks: list[dict], row: dict, pid: str):
+    """(button, the code check the action is for, can it be clicked). The check is
+    action.for itself, with its open item from the report, so an accept records check:<for>
+    with the item's fingerprint; never the catalogue row's name."""
     act = rep["stop_card"].get("action") if isinstance(rep["stop_card"].get("action"), dict) else {}
     target = act.get("for")
-    c = next((x for x in checks if x["name"] == target or target in
-              [n for n, _ in x.get("parts") or []] or x.get("row") == target), None) \
-        or {"name": target or "build", "label": target or "build", "status": "fail"}
+    button = act.get("button") if act.get("button") in page_checks.ACTIONS else "rebuild"
+    item = next((i for i in rep.get("open_checks") or []
+                 if isinstance(i, dict) and i.get("name") == target), None)
+    shown = next((x for x in checks if x["name"] == target), None)
+    c = {"name": target or "build", "label": (shown or {}).get("label") or target or "build",
+         "status": "fail", "open": item}
+    if button == "accept_gap":
+        enabled = any(e.get("exception_kind") == "top_fact_gap" for e in row["open_items"])
+    elif button in ("accept_keyword_skip", "accept_readability"):
+        enabled = bool(target and item) and not _accept_state(c, row["programme"], pid)[1]
+    else:
+        enabled = True
+    return button, c, enabled
+
+
+def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
+    """report.stop_card: one card, 4 parts, its one action (the screen's primary when it can
+    be clicked; an accept without the check's open item stays disabled)."""
+    button, c, enabled = stop
+    act = rep["stop_card"].get("action") if isinstance(rep["stop_card"].get("action"), dict) else {}
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
                   f"{escape(ctx['why_not'])}</p>" + exception_view.card_html(ctx))
-        button = act.get("button") if act.get("button") in page_checks.ACTIONS else "rebuild"
         with act_col:
+            if button in ("accept_keyword_skip", "accept_readability") and not c.get("open"):
+                st.button(act.get("label") or button, key="stop-card", disabled=True,
+                          help="The report doesn't name this check's open item, so an accept "
+                               "can't be recorded for it. Rebuild the page.")
+                return
             _open_action(button, act.get("label") or "Rebuild this page", c, row, pid,
-                         "stop-card", "primary")
+                         "stop-card", "primary" if enabled else "secondary")
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,

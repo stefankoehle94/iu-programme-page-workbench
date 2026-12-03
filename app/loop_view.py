@@ -55,9 +55,12 @@ def stop_sentence(report) -> str:
     why = report.get("stopped")
     if not isinstance(why, str) or not why.strip():
         return f"Why it stopped: {NR}"
-    m = re.match(r"no progress in (\d+) rounds", why)
+    m = re.match(r"no progress in (\d+) rounds(?: after round (\d+))?", why)
     if m:
-        return f"Stopped after round {n}: {m.group(1)} rounds without progress"
+        k = int(m.group(1))
+        at = int(m.group(2)) + k if m.group(2) else (n or None)   # the stall, not the last round
+        return (f"Stopped after round {at}: {k} rounds without progress" if at else
+                f"Stopped (round not recorded): {k} rounds without progress")
     m = re.match(r"rounds ran out \((\d+)\)", why)
     if m:
         return f"Stopped: {m.group(1)} rounds used"
@@ -83,8 +86,10 @@ def round_lines(report, cfg) -> list[str]:
                     parts.append(f"fixed: {_labels(fixed, cfg)}")
                 if new:
                     parts.append(f"newly failing: {_labels(new, cfg)}")
-        if r.get("rejected"):
-            parts.append(f"rejected: {r['rejected']}")
+        rej = r.get("rejected")
+        if rej:
+            parts.append("rejected: " + (", ".join(map(str, rej)) if isinstance(rej, (list, tuple))
+                                         else str(rej)))
         fc = fresh.get(n)
         if fc and not fc.get("agree"):
             k = len(fc.get("findings") or [])
@@ -154,3 +159,38 @@ def stop_card_context(report, programme: str, cfg) -> dict | None:
             "why_not": why,
             "ways": [f"{act.get('label') or 'Rebuild the page'}"
                      + (f": for {_label(act['for'], cfg)}" if act.get("for") else "")]}
+
+
+def kept_round(report) -> dict | None:
+    """The round the page comes from (passed_round, else kept_round); None if not recorded:
+    another round's numbers are never shown as the page's."""
+    want = (report or {}).get("passed_round") or (report or {}).get("kept_round")
+    return next((r for r in _rounds(report) if r.get("round") == want), None) if want else None
+
+
+def research_title(result, when: str | None) -> str:
+    """Research is kept per programme, not per run: say when it ran, never claim it is this
+    run's."""
+    return ("Latest research for missing facts ("
+            + (f"ran {when}" if isinstance(result, dict) and result.get("at") and when
+               else "time not recorded") + ")")
+
+
+RUN_KINDS = {"hard_fail_3x", "release_blocked"}
+
+
+def _ts(x):
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def replaced_by_stop_card(exc: dict, report: dict) -> bool:
+    """Only THIS run's run card gives way to the stop card: a write exception of a run kind,
+    logged at or after the report was built. Without both times it stays visible."""
+    if exc.get("step") != "write" or exc.get("exception_kind") not in RUN_KINDS:
+        return False
+    at, built = _ts(exc.get("at")), _ts((report or {}).get("built_at"))
+    return bool(at and built and at >= built)

@@ -107,6 +107,10 @@ def _plant(root, **extra):
 def test_plant_stop_card_renders_once_and_replaces_the_run_card(root):  # noqa: F811
     """PLANT: with report.stop_card, the old run card (hard_fail_3x) is not shown again."""
     _plant(root, stopped="no progress in 2 rounds after round 0",
+           open_checks=[{"name": "keyword_minimum", "status": "fail", "owner": "keywords",
+                         "accept_evidence": {"check": "keyword_minimum", "inputs": "fp"},
+                         "user_action": {"label": "Accept the missing keywords as skipped",
+                                         "button": "accept_keyword_skip"}}],
            stop_card={"title": "Not released", "stopped": "x", "rounds": [], "routes": {},
                       "action": {"label": "Accept the missing keywords as skipped",
                                  "button": "accept_keyword_skip", "for": "keyword_minimum",
@@ -145,3 +149,64 @@ def test_live_progress_line_in_the_run_panel(root, monkeypatch):  # noqa: F811
     assert not at.exception, at.exception
     t = _text(at) + "\n".join(i.proto.body for i in at.info)
     assert "Round 2 of 6 · reviser fixing Tone & voice · 3 checks still open" in t
+
+
+def test_plant_stop_round_comes_from_the_stop_text_not_the_round_count():
+    """PLANT (review): stalled at round 4, the loop went on to round 6: say round 4."""
+    rep = {"status": "exception", "stopped": "no progress in 2 rounds after round 2", "rounds": [{}] * 6}
+    assert lv.stop_sentence(rep) == "Stopped after round 4: 2 rounds without progress"
+    assert lv.stop_sentence({"status": "exception", "stopped": "no progress in 2 rounds", "rounds": []}) \
+        == "Stopped (round not recorded): 2 rounds without progress"
+
+
+def test_rejected_list_is_plain_text():
+    lines = lv.round_lines({"rounds": [{"round": 1, "agent": "writer", "failed": [],
+                                        "rejected": ["a", "b"]}]}, CFG)
+    assert lines[0].endswith("rejected: a, b")
+
+
+def test_plant_readability_never_borrows_another_rounds_score():
+    rep = {"kept_round": 9, "rounds": [{"round": 1, "readability": {"prose_score": 70}}]}
+    assert lv.kept_round(rep) is None
+
+
+def test_research_says_when_it_ran():
+    assert lv.research_title({"at": "2026-12-03T10:00:00Z"}, "today 10:00") == \
+        "Latest research for missing facts (ran today 10:00)"
+    assert lv.research_title({}, None) == "Latest research for missing facts (time not recorded)"
+
+
+def test_plant_only_this_runs_run_card_is_hidden():
+    """PLANT (review): an older run card stays visible next to the stop card."""
+    rep = {"built_at": "2026-12-03T11:00:00+00:00"}
+    old = {"step": "write", "exception_kind": "release_blocked", "at": "2026-12-02T09:00:00Z"}
+    new = {"step": "write", "exception_kind": "hard_fail_3x", "at": "2026-12-03T11:00:05Z"}
+    assert lv.replaced_by_stop_card(new, rep) and not lv.replaced_by_stop_card(old, rep)
+
+
+def test_plant_accept_from_the_stop_card_records_the_code_check(root):  # noqa: F811
+    """PLANT (review): the accept is logged on check:<action.for> with the open item's evidence."""
+    import json
+    _plant(root, stopped="rounds ran out (6)",
+           open_checks=[{"name": "keyword_minimum", "status": "fail", "owner": "keywords",
+                         "why_not_fixed": "2 keywords", "accept_evidence": {"check": "keyword_minimum", "inputs": "fp1"},
+                         "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"}}],
+           stop_card={"title": "Not released", "stopped": "x", "rounds": [], "routes": {},
+                      "action": {"label": "Accept the missing keywords as skipped",
+                                 "button": "accept_keyword_skip", "for": "keyword_minimum", "why": "2 keywords"}})
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    next(b for b in at.button if b.key == "stop-card").click().run()
+    logs = [json.loads(x) for x in (root / f"data/decisions/{SLUG}.jsonl").read_text().splitlines()]
+    acc = [d for d in logs if d.get("action") == "accept" and d.get("who") == "user"][-1]
+    assert acc["subject"] == "check:keyword_minimum"
+    assert acc["evidence"]["inputs"] == "fp1" and acc["evidence"]["page"] == f"{SLUG}__overview"
+
+
+def test_plant_disabled_stop_action_does_not_hold_the_primary(root):  # noqa: F811
+    """PLANT (review): accept_gap without an open gap is disabled; another button leads."""
+    _plant(root, stopped="rounds ran out (6)",
+           stop_card={"title": "Not released", "stopped": "x", "rounds": [], "routes": {},
+                      "action": {"label": "Accept as gap", "button": "accept_gap", "for": "top_facts"}})
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    prim = [b for b in at.button if b.proto.type == "primary" and not b.disabled]
+    assert len(prim) == 1 and not prim[0].key.startswith("stop-card")
