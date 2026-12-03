@@ -64,6 +64,12 @@ Each rule: one line, why (source), a good and a bad German example.
 - Gut: „Der Bachelor ist staatlich anerkannt." (cites the recognition fact)
 - Schlecht: „Dein Job ist absolut krisensicher." (no source can back it)
 
+### 6a. Facts that help a student decide (the user, 2026-12-03; `docs/fact_model.md` §5)
+**Rule:** Every claim is one clear statement with one proven source. IU's own pages prove only IU's offer (price, duration, models, admission, content). Jobs, pay, demand, recognition and "future-proof" come only from official public sources (e.g. Bundesagentur für Arbeit, IAB, BIBB, Destatis, Akkreditierungsrat), never from IU. Name the publisher and the date inside the sentence; no source list, no footnotes. Pay is always the market median of a named job. Show fewer, stronger facts: no fact, no sentence; a gap stays off the page.
+**Why:** IU principle 1 and the user's fact model decisions Q1–Q5 (`docs/fact_model.md`); objective, checkable statements test as more usable than claims (R-NNG-CSO).
+- Gut: „Laut Bundesagentur für Arbeit (Stand 2025) verdienen Sozialarbeiter:innen im Median {Betrag} € brutto im Monat." ({Betrag} only from that fact; never typed in)
+- Schlecht: „Mit dem Abschluss verdienst Du richtig gut." / „Dein Job ist zukunftssicher."
+
 ### 7. No pressure (gate)
 **Rule:** No fake urgency, scarcity or deadline; no promise of outcomes („garantiert", „sicher", „Jobgarantie").
 **Why:** Fake countdowns and urgency are unfair commercial practices; the EU sweep found them on 42 of 399 shops (R-UCPD, R-EU-SWEEP, R-NNG-DECEPT).

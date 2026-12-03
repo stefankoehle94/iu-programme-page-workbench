@@ -52,7 +52,10 @@ Every verdict comes with a one-line reason, which the reviser sees.
 - The user is asked only on an exception, and for the final publish.
 - The reviser may reword sentences and drop them. It may only cite fact ids the writer was given. It never adds facts.
 
-## 7. References on the page (Phase 4b, 2026-12-02)
-- Every cited fact gets a footnote number; a "Quellen" list after the next step shows a short quote (first 25 words, word for word), the source link and the fetch date.
-- Gate `sources_listed`: each cited fact has exactly one entry, every footnote lands on an entry, every entry quote is word for word in the fact's quote, no entry for an uncited fact.
-- Du, pressure, glossary and readability judge our own words only: the Quellen section is left out of those checks.
+## 7. Sources on the page (updated 2026-12-03, the user's fact model Q1)
+- No footnotes and no "Quellen" list on the page (gate `no_proof_on_page`). The proof trail
+  (fact id, quote, source URL, fetch date) lives in `report.json` and the Workbench.
+- An outside-world fact (jobs, pay, demand, recognition) names its publisher and date inside
+  the sentence: „laut Bundesagentur für Arbeit, Stand 2025". Pay is always the market median of
+  a named job (`docs/fact_model.md`, `docs/style_guide.md` rule 6a).
+- Du, pressure, glossary and readability judge our own words only.

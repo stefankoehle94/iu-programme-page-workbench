@@ -471,3 +471,13 @@ def test_number_glued_to_a_unit_is_still_checked(ctx, good):
     r = copy.deepcopy(good)
     r["tldr"][0] += " 4242pts."
     assert status(check_rationale(r, fx.rationale_inputs_text(ctx))) == "fail"
+
+
+def test_numbers_in_quoted_guideline_rows_are_not_flagged_but_others_are():
+    from pipeline.build.rationale import check_rationale
+    r = {"tldr": [], "keywords": [], "checks": [], "derived": [],
+         "sections": [{"section": "cost", "why": "x",
+                       "chosen": {"guidelines": ["none over 20 words"], "facts": []}}]}
+    assert check_rationale(r, "").passed
+    r["sections"][0]["why"] = "answers question 7"          # plant: a number from nowhere
+    assert not check_rationale(r, "").passed

@@ -340,6 +340,11 @@ def check_rationale(rationale: dict, inputs_text: str) -> CheckResult:
     body = {k: v for k, v in rationale.items() if k != "derived"}
     body["checks"] = [c for c in body.get("checks") or []
                       if not (isinstance(c, dict) and c.get("name") == "rationale")]
+    # guideline rows are quoted word for word from the rule docs (guidelines.rules_for), not
+    # numbers the builder made: they are not scanned
+    body["sections"] = [{**r, "chosen": {**r["chosen"], "guidelines": []}}
+                        if isinstance(r, dict) and isinstance(r.get("chosen"), dict) else r
+                        for r in body.get("sections") or []]
     text = json.dumps(body, ensure_ascii=False, default=str)
     derived = {float(d["value"]) for d in rationale.get("derived") or []
                if isinstance(d, dict) and isinstance(d.get("value"), (int, float))}
