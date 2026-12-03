@@ -181,6 +181,19 @@ def page_kind(meta: dict) -> str:
     return "external"
 
 
+def independent_fields_for(url: str, sources_cfg: dict) -> list[str]:
+    """External fields an independent URL may prove: its host's list (independent_fields) plus
+    every independent_paths prefix ("host/path/") the URL starts with. One host can serve
+    several tools (web.arbeitsagentur.de: BERUFENET and Entgeltatlas, 2026-12-03)."""
+    parts = urlsplit(url or "")
+    where = (parts.netloc + parts.path).lower()
+    out = list((sources_cfg.get("independent_fields") or {}).get(parts.netloc.lower()) or [])
+    for prefix, keys in (sources_cfg.get("independent_paths") or {}).items():
+        if where.startswith(prefix.lower()):
+            out += [k for k in keys or [] if k not in out]
+    return out
+
+
 def authority_problems(field: dict, url: str, sources_cfg: dict) -> list[str]:
     """Who may prove this field (Stefan, 2026-12-02). iu fields: only IU's own pages (tier 1).
     external fields: only a tier-2 host listed for exactly this field. Tier 3 backs nothing."""
@@ -193,7 +206,7 @@ def authority_problems(field: dict, url: str, sources_cfg: dict) -> list[str]:
         if tier == IU_TIER:
             return [f"authority: '{key}' is a claim about the outside world; IU's own page "
                     "cannot prove it, it needs an independent official source"]
-        listed = (sources_cfg.get("independent_fields") or {}).get(host) or []
+        listed = independent_fields_for(url, sources_cfg)
         if tier != INDEPENDENT_TIER or key not in listed:
             return [f"authority: {host} is not listed as an independent source for '{key}'"]
         return []
@@ -783,7 +796,10 @@ def career_link(facts: list[dict], fields: list[dict]) -> tuple[list[dict], list
         field = by_key.get(f["field"]) or {}
         value = _norm(f.get("value")).lower()
         problems = []
-        if field.get("needs_named_job") and not any(j.search(value) for j in jobs):
+        # the job is named by BERUFENET: a live career_fields fact names it, or the page was
+        # reached from the job link on the BERUFENET study page (discover kind follow)
+        linked = bool((f.get("source") or {}).get("about_job"))
+        if field.get("needs_named_job") and not linked and not any(j.search(value) for j in jobs):
             problems.append(f"career: '{f['field']}' must name a job that BERUFENET names for "
                             "this study subject (a live career_fields fact); none is named")
         must = field.get("value_must_contain")
@@ -881,8 +897,12 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     if meta.get("variant"):                  # e.g. 180-ects-de: never stands for another variant
         fact["variant"] = meta["variant"]
     # fact record (docs/fact_model.md §1, Phase B): statement, source, used_in, owner
-    fact, record_problems = record_fields(fact, meta, visible_text(sid, sources_dir) or "",
-                                          sources_cfg, title=_page_title(d), field=field)
+    rule = _rule_by_id(meta.get("rule")) if meta.get("rule") else None
+    html_path = Path(d) / "snapshot.html"
+    fact, record_problems = record_fields(
+        fact, meta, visible_text(sid, sources_dir) or "", sources_cfg, title=_page_title(d),
+        field=field, rule=rule,
+        page_html=html_path.read_text(encoding="utf-8") if rule and html_path.exists() else "")
     if record_problems:
         return None, record_problems
     expired = apply_valid_until(fact, today)
@@ -1091,10 +1111,18 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
         # job statistics name a BERUFENET job and only official statistics prove them: an IU
         # page is never asked for them (Phase B, 2026-12-03)
         return [f for f in fields if not f.get("needs_named_job")]
-    listed = (sources_cfg.get("independent_fields") or {}).get(
-        urlsplit(meta.get("url", "")).netloc.lower()) or []
+    listed = independent_fields_for(meta.get("url", ""), sources_cfg)
     by_rule = set(_rule_extract_specs().get(meta.get("rule"), {}))   # read by rule, not LLM
     return [f for f in fields if f["key"] in listed and f["key"] not in by_rule]
+
+
+def _rule_by_id(rule_id: str) -> dict | None:
+    """The source rule (config/source_rules.yaml) that found a page, for its data_as_of_pattern."""
+    from pipeline.discover import load_rules
+    try:
+        return next((r for r in load_rules() if r["id"] == rule_id), None)
+    except (OSError, ValueError):
+        return None
 
 
 def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
@@ -1136,7 +1164,6 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
     """{field: [source ids]} of the independent snapshots that could prove it for this
     programme (host listed for the field; page for all programmes or this one). With
     `selected`, only pages this run's discovery chose (hand-saved pages always count)."""
-    listed = sources_cfg.get("independent_fields") or {}
     out: dict[str, list[str]] = {}
     for d in sorted(Path(sources_dir).iterdir()) if Path(sources_dir).exists() else []:
         m = d / "meta.json"
@@ -1148,7 +1175,7 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
         if (selected is not None and meta.get("fetch_method") != "hand-saved"
                 and meta.get("url") not in selected):
             continue
-        for key in listed.get(urlsplit(meta.get("url", "")).netloc.lower()) or []:
+        for key in independent_fields_for(meta.get("url", ""), sources_cfg):
             out.setdefault(key, []).append(d.name)
     return out
 

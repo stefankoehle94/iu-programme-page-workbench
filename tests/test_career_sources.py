@@ -143,7 +143,7 @@ def test_disabled_rule_reason_reaches_the_gap(tmp_path):
     from pipeline.discover import discover, load_rules
     from pipeline.fact_decide import auto_decide
     res = discover({"slug": "x", "name": "X"},
-                   [r for r in load_rules() if r["id"] == "entgeltatlas_occupation"],
+                   [r for r in load_rules() if r["id"] == "ba_engpassanalyse_occupation"],
                    _cfg("sources.yaml"), tmp_path)
     none = {}
     for d in res["decisions"]:
@@ -151,7 +151,7 @@ def test_disabled_rule_reason_reaches_the_gap(tmp_path):
             for k in d["fields"]:
                 none.setdefault(k, []).append(f"{d['rule']}: {d['reason']}")
     doc = {"facts": [], "rejected": [], "discovery_none": none}
-    doc, _ = auto_decide(doc, [f for f in load_fields() if f["key"] == "career_pay"], tmp_path,
+    doc, _ = auto_decide(doc, [f for f in load_fields() if f["key"] == "career_demand"], tmp_path,
                          "B.A.", [])
     reason = doc["gaps"][0]["reason"]
-    assert "no source by rule" in reason and "Entgeltatlas" in reason
+    assert "no source by rule" in reason and "Engpassanalyse" in reason
