@@ -401,3 +401,20 @@ def read_more_html(row: dict, x: dict, keywords: list | None = None) -> str:
     body = "".join(f"<dt>{_e(a)}</dt><dd>{_e(str(b))}</dd>" for a, b in parts if b)
     return ("<details class='wb-more'><summary>Read more</summary>"
             f"<dl class='wb-check'>{body}</dl></details>")
+
+
+def page_sentence(status: str, open_items: int, needs: int, score, target, built) -> str:
+    """The page view's one header sentence (design doc §2 "What we drop"): its status tag, what
+    needs the user, the score with its target (R6) and when it was built. Escaped html."""
+    def num(x):
+        return f"{x:.1f}".removesuffix(".0")
+    who = [f"{n} {w}{'s' if n != 1 else ''}" for n, w in ((open_items, "decision"), (needs, "check")) if n]
+    total = (open_items or 0) + (needs or 0)
+    parts = [f"{' and '.join(who)} need{'s' if total == 1 else ''} you" if who else "nothing needs you"]
+    if isinstance(score, (int, float)) and not isinstance(score, bool):
+        t = num(target) if isinstance(target, (int, float)) and not isinstance(target, bool) else "unknown"
+        parts.append(f"score {num(score)} (target {t})")
+    if built:
+        parts.append(f"built {built}")
+    return (f"<p class='wb-small'>{ui.page_tag_html(status, open_items)} "
+            f"{_e(' · '.join(parts))}</p>")

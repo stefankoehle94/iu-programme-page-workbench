@@ -150,7 +150,7 @@ def test_open_checks_from_the_report_drive_the_buttons(root):
     labels = [b.proto.label for b in at.button]
     assert "Accept the missing keywords as skipped" in labels and "Accept this readability" in labels
     t = _text(at)
-    assert "Page heading: Musterfach studieren · Bachelor · B.A." in t
+    assert "<dt>Page heading</dt><dd>Musterfach studieren · Bachelor · B.A.</dd>" in t   # under Read more about this page
     assert "musterfach fernstudium" in t                   # the missing keyword, with its reason
 
 
