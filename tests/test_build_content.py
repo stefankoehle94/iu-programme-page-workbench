@@ -25,7 +25,8 @@ def content_doc():
 
 def content_writer_output():
     out = fx.good_writer_output()
-    out["sections"].insert(1, {"key": "content", "sentences": [
+    at = [x["key"] for x in out["sections"]].index("career")      # config order: content before career
+    out["sections"].insert(at, {"key": "content", "sentences": [
         {"text": "Du lernst Recht, Methoden und Fallarbeit.", "type": "fact", "fact_ids": ["f_contents"]},
         {"text": "Im Fernstudium machst Du ein Praktikum von 100 Tagen.", "type": "fact",
          "fact_ids": ["f_practice"]}]})
@@ -41,10 +42,12 @@ def run_real(tmp_path, doc, out):
                       glossary=fx.CLEAN_GLOSSARY), runner
 
 
-def test_config_has_the_content_section_right_after_the_hero():
+def test_config_has_the_content_section_after_the_deciding_questions():
+    """Order since 2026-12-03 (the user): content after recognition, before career."""
     secs = fx.real_build_cfg()["sections"]
-    assert [s["key"] for s in secs][:2] == ["hero", "content"]
-    content = secs[1]
+    keys = [s["key"] for s in secs]
+    assert keys.index("content") == keys.index("recognition") + 1 == keys.index("career") - 1
+    content = secs[keys.index("content")]
     assert content["heading"] == "Was lernst Du?" and content["question"] is True
     assert content["fields"] == CONTENT_FIELDS
 
@@ -57,15 +60,15 @@ def test_writer_gets_the_content_facts_in_the_content_section():
     assert {f["id"] for f in content["facts"]} == {"f_contents", "f_practice"}
 
 
-def test_page_shows_was_lernst_du_after_the_fact_box_and_before_admission(tmp_path):
+def test_page_shows_was_lernst_du_after_recognition_and_before_career(tmp_path):
     result, _ = run_real(tmp_path, content_doc(), content_writer_output())
     keys = [s["key"] for s in result["page"]["sections"]]
-    assert keys.index("content") == keys.index("hero") + 1
+    assert keys.index("recognition") < keys.index("content") < keys.index("career")
     html = result["html"]
     # headings may carry the programme name (heading templates, 2026-12-02): read them from the page
     shown = {s["key"]: s["heading"] for s in result["page"]["sections"]}
     assert shown["content"].startswith("Was lernst Du")
-    assert html.index(shown["content"]) < html.index(shown["admission"])
+    assert html.index(shown["admission"]) < html.index(shown["content"])
     assert html.index("Kurz und knapp") < html.index(shown["content"])
     assert result["status"] == "auto_released", result["report"].get("reason")
 
@@ -73,7 +76,7 @@ def test_page_shows_was_lernst_du_after_the_fact_box_and_before_admission(tmp_pa
 def test_content_counts_for_decision_coverage(tmp_path):
     with_content, _ = run_real(tmp_path, content_doc(), content_writer_output())
     without = copy.deepcopy(content_writer_output())
-    without["sections"][1]["sentences"] = []
+    next(x for x in without["sections"] if x["key"] == "content")["sentences"] = []
     no_content, _ = run_real(tmp_path, fx.fact_doc(), without)   # no content facts at all
     cov = lambda r: r["report"]["rounds"][0]["score"]["parts"]["coverage"]   # noqa: E731
     assert cov(with_content) > cov(no_content)

@@ -69,11 +69,12 @@ def test_mode_none_gives_no_pictures_and_says_so(root):
     assert manifest["images"] == [] and manifest["mode"] == "none" and log["mode"] == "none"
 
 
-def test_mode_generate_falls_back_to_none_and_logs_it(root):
+def test_mode_generate_leaves_every_slot_to_the_fallbacks(root):
+    """Since 2026-12-03: select() picks no IU picture; run() → stock.fill (Pexels, FLUX)."""
     brief(root, {"mode": "generate"})
     manifest, log = sel(root)
-    assert manifest["images"] == [] and manifest["mode"] == "none"
-    assert "generate" in log["note"] and "not built" in log["note"]
+    assert manifest["images"] == [] and manifest["mode"] == "generate"
+    assert "fallbacks" in log["note"] and log["empty_slots"]
 
 
 def test_no_brief_and_no_snapshot_means_none(root):

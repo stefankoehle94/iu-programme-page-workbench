@@ -84,6 +84,9 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
     for i, s in enumerate(sections):                       # IU section themes: hero gray, alternate
         s["theme"] = "gray" if i % 2 == 0 else "white"
     css = (TEMPLATES / "page.css").read_text(encoding="utf-8")
+    places = (build_cfg.get("cta") or {}).get("places") or ["hero"]
     html = env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
-                                                        cta_section=CTA_SECTION)
+                                                        cta_section=CTA_SECTION,
+                                                        cta_places=[p for p in places if p != "hero"],
+                                                        cta_in_hero="hero" in places)
     return html

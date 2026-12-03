@@ -104,7 +104,7 @@ def test_faq_target_reads_only_the_faq_questions():
 def test_cta_target_reads_the_cta_label_and_the_next_step_section():
     assert found([fx.keyword_entry("Studienbroschüre anfordern", "cta", section="next_step")])  # label
     assert found([fx.keyword_entry("Lies Ruhe nach", "cta", section="next_step")])              # section
-    assert not found([fx.keyword_entry("Studienbroschüre anfordern", "cta", section="cost")])
+    assert not found([fx.keyword_entry("Studienbroschüre anfordern", "cta", section="admission")])  # no button there
     assert not found([fx.keyword_entry("Abitur Fachabitur", "cta", section="next_step")])        # admission text
 
 

@@ -30,12 +30,27 @@ def test_head_has_lang_title_meta_and_one_h1(soup):
     assert len(h1) == 1 and h1[0].get_text(strip=True) == "Testprogramm studieren"
 
 
-def test_exactly_one_primary_cta_with_label(soup):
+def test_same_primary_cta_in_hero_after_cost_and_at_the_end(soup):
+    """The user via Control, 2026-12-03: "Yes, same CTA up to 3×" (hero, after cost, end)."""
     ctas = soup.find_all(attrs={"data-cta": "primary"})
-    assert len(ctas) == 1
-    assert ctas[0].name == "a"
-    assert ctas[0].get_text(strip=True) == "Studienbroschüre anfordern"
-    assert ctas[0]["href"] == "#"
+    places = [c.find_parent("section")["data-section"] for c in ctas]
+    assert places == ["hero", "cost", "next_step"]
+    assert {c.name for c in ctas} == {"a"}
+    assert {c.get_text(strip=True) for c in ctas} == {"Studienbroschüre anfordern"}
+    assert {c["href"] for c in ctas} == {"#"}
+
+
+def test_no_cost_section_means_no_cost_cta():
+    page = fx.good_page()
+    page["sections"] = [s for s in page["sections"] if s["key"] != "cost"]
+    places = [c.find_parent("section")["data-section"] for c in
+              BeautifulSoup(build(page), "html.parser").find_all(attrs={"data-cta": "primary"})]
+    assert places == ["hero", "next_step"]
+
+
+def test_places_come_from_config():
+    from pipeline.build.inputs import load_build_config
+    assert load_build_config()["cta"]["places"] == ["hero", "cost", "next_step"]
 
 
 def test_every_sentence_has_its_own_element_with_id_and_text(soup):
@@ -47,13 +62,13 @@ def test_every_sentence_has_its_own_element_with_id_and_text(soup):
 
 
 def test_fact_sentence_lists_fact_ids_space_separated():
-    page = fx.edit_sentence(fx.good_page(), "s4", fact_ids=["f_price_fern", "f_price_dual"])
-    el = BeautifulSoup(build(page), "html.parser").find(attrs={"data-sentence-id": "s4"})
+    page = fx.edit_sentence(fx.good_page(), "s3", fact_ids=["f_price_fern", "f_price_dual"])
+    el = BeautifulSoup(build(page), "html.parser").find(attrs={"data-sentence-id": "s3"})
     assert el["data-fact-ids"] == "f_price_fern f_price_dual"
 
 
 def test_framing_sentence_has_no_fact_ids(soup):
-    el = soup.find(attrs={"data-sentence-id": "s3"})
+    el = soup.find(attrs={"data-sentence-id": "s2"})
     assert not el.get("data-fact-ids")
     assert not el.get("title")
 
@@ -61,7 +76,7 @@ def test_framing_sentence_has_no_fact_ids(soup):
 def test_no_hover_proof_on_sentences(soup):
     # Stefan 2026-12-02: no quote or source on the page; the trail lives in report.json
     f = fx.facts_by_id()["f_price_fern"]
-    el = soup.find(attrs={"data-sentence-id": "s4"})
+    el = soup.find(attrs={"data-sentence-id": "s3"})
     assert not el.get("title") and f"„{f['quote']}" not in str(soup)
     assert SOURCE_URLS[f["source_id"]] not in str(soup)
 
@@ -105,10 +120,10 @@ def test_no_gap_text_on_the_page():
 
 
 def test_text_is_html_escaped():
-    page = fx.edit_sentence(fx.good_page(), "s2", text="Du lernst <b>fett</b> & gern.")
+    page = fx.edit_sentence(fx.good_page(), "s4", text="Du lernst <b>fett</b> & gern.")
     soup = BeautifulSoup(build(page), "html.parser")
     assert not soup.find("b")
-    assert "<b>fett</b>" in soup.find(attrs={"data-sentence-id": "s2"}).get_text()
+    assert "<b>fett</b>" in soup.find(attrs={"data-sentence-id": "s4"}).get_text()
 
 
 def test_render_is_deterministic_and_does_not_change_the_page():

@@ -2,8 +2,12 @@
 
 Status: research note (Phase A, 2026-12-03), checked on the providers' own pages that day.
 Limits change; re-check before a paid or high-volume run. Not legal advice: the use on an IU
-page needs IU's legal check. Today the pipeline reuses IU's own pictures (`config/images.yaml`)
-or shows no photo; nothing below is wired in.
+page needs IU's legal check. **Built (Phase B, 2026-12-03, the user: "Yes, this order"):** IU's
+own pictures → Pexels → Cloudflare FLUX.1 [schnell] (`pipeline/images/stock.py`, config
+`config/images.yaml` `fallbacks`). Each needs a key the user creates, set as environment
+variables: `PEXELS_API_KEY` (free at https://www.pexels.com/api/), and `CLOUDFLARE_ACCOUNT_ID` +
+`CLOUDFLARE_API_TOKEN` (a Workers AI token). Without a key the step is logged "not run: no key"
+and makes no call. FLUX is capped at 200 pictures a day (`max_per_day`).
 
 | Option | Free limit | Commercial use | Attribution | Restrictions that matter for us | Source |
 |---|---|---|---|---|---|

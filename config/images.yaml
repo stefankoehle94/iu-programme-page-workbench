@@ -8,7 +8,7 @@
 version: 1
 
 # Only pictures from these hosts are candidates (IU's own image service and site).
-allowed_hosts: [res.cloudinary.com, www.iu.de]
+allowed_hosts: [res.cloudinary.com, www.iu.de, images.pexels.com]   # pexels: fallbacks below (2026-12-03)
 
 # Model fallback for pictures without a usable IU alt text. Off: the default run is fully
 # deterministic and needs no API (Stefan via Control, 2026-12-02). Without it such pictures drop out.
@@ -109,7 +109,7 @@ site_assets:
 # data/briefs/<slug>.yaml chooses images.mode. Programmes WITH an IU page always use their own snapshots.
 #   upload   : the brief's own files (images.files: slot, file, source, alt, rights), same checks
 #   pool     : rule-based match from other programmes' snapshots by images.topics
-#   generate : not built yet → falls back to none (logged)
+#   generate : no IU pictures; empty slots go to the fallbacks below (Pexels, then FLUX)
 #   none     : no photos; the template shows IU's design without them (cyan frame, icon)
 brief_modes: [upload, pool, generate, none]
 pool:
@@ -122,3 +122,45 @@ pool:
 
 # The banner that always comes with the IU logo on our pages (Stefan 2026-12-02).
 case_banner: "Fallstudie – nicht die offizielle IU-Seite"
+
+# Fallbacks for slots still empty after IU's own pictures (the user via Control, 2026-12-03:
+# "Yes, this order": IU's own → Pexels → Cloudflare FLUX.1 [schnell]). Code:
+# pipeline/images/stock.py. Each provider needs a key the user creates; without it the step is
+# "not run: no key" (logged in selection_log.json `fallbacks`), never a pass, never a call.
+# Terms and limits: docs/image_sources.md. The same rules as IU pictures apply to the alt text
+# (licensed professions, claim words) plus pool.exclude (no study model or place implied).
+# queries/alts: {topic} = the brief's first images.topics entry, else the programme name.
+fallbacks:
+  - name: pexels
+    key_env: [PEXELS_API_KEY]
+    url: https://api.pexels.com/v1/search
+    per_page: 15
+    locale: de-DE
+    orientation: landscape
+    size: large2x
+    # Pexels alt texts are often English even with locale de-DE. Our alt rules are German and the
+    # page is lang=de, so an alt needs a German function word and no English one (code review 2026-12-03).
+    alt_german_regex: '(?i)\b(der|die|das|dem|den|des|ein|eine|einen|einem|einer|und|mit|im|am|auf|bei|zum|zur|von|vor|neben|unter|über|für|sitzt|steht|lernt)\b'
+    alt_english_regex: '(?i)\b(the|a|with|and|of|at|on|to|is|are|woman|man|people|person)\b'
+    rights: "Pexels License: free commercial use, no attribution required (https://www.pexels.com/license/)"
+    queries:
+      hero: "{topic} Studium"
+      content: "Studium lernen Laptop"
+      time_model: "Lernen zu Hause Kalender"
+      career: "{topic} Arbeit"
+  - name: flux
+    key_env: [CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN]
+    url: "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    steps: 4
+    max_per_day: 200          # under the free 10,000 Neurons/day (~230 images at 4 steps; docs/image_sources.md)
+    rights: "Generated with FLUX.1 [schnell] (Apache 2.0) on Cloudflare Workers AI; labelled KI-generiert"
+    prompts:
+      hero: "Photo of an adult student studying at a desk with a laptop, natural light, no text, no logos"
+      content: "Photo of open notebooks and a laptop on a wooden desk, natural light, no text, no logos"
+      time_model: "Photo of a calendar and a coffee cup next to a laptop at home, no text, no logos"
+      career: "Photo of two adults talking at a table in a bright office, no text, no logos"
+    alts:
+      hero: "Eine Person lernt am Schreibtisch mit einem Laptop"
+      content: "Notizbücher und ein Laptop auf einem Holztisch"
+      time_model: "Ein Kalender und eine Tasse neben einem Laptop"
+      career: "Zwei Personen im Gespräch an einem Tisch"

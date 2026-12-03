@@ -427,7 +427,7 @@ def test_a_fact_sentence_the_judge_skips_counts_as_unsupported(tmp_path):
         def __call__(self, **kw):
             out = super().__call__(**kw)
             if kw["model"] == M["judge"]:
-                out["sentences"] = [v for v in out["sentences"] if v["id"] != "s4"]
+                out["sentences"] = [v for v in out["sentences"] if v["id"] != "s3"]
             return out
     result = run(SkippingJudge(), tmp_path=tmp_path, target_score=0, max_rounds=1)
     assert result["status"] == "exception"
@@ -451,18 +451,18 @@ def _judge_dropping(ids=(), override=None):
 
 def test_a_framing_sentence_the_judge_skips_fails_claims_cited(tmp_path):
     # s3 = "Hier siehst Du die Kosten." (framing)
-    result = run(_judge_dropping(ids=("s3",)), tmp_path=tmp_path, target_score=0, max_rounds=1)
+    result = run(_judge_dropping(ids=("s2",)), tmp_path=tmp_path, target_score=0, max_rounds=1)
     assert "claims_cited" in failed(result["report"]["rounds"][0])
 
 
 def test_a_fact_sentence_judged_framing_ok_counts_as_unsupported(tmp_path):
-    result = run(_judge_dropping(override={"s4": "framing_ok"}), tmp_path=tmp_path,
+    result = run(_judge_dropping(override={"s3": "framing_ok"}), tmp_path=tmp_path,
                  target_score=0, max_rounds=1)
     assert "no_unsupported" in failed(result["report"]["rounds"][0])
 
 
 def test_a_framing_sentence_judged_supported_counts_as_hidden_claim(tmp_path):
-    result = run(_judge_dropping(override={"s3": "supported"}), tmp_path=tmp_path,
+    result = run(_judge_dropping(override={"s2": "supported"}), tmp_path=tmp_path,
                  target_score=0, max_rounds=1)
     assert "claims_cited" in failed(result["report"]["rounds"][0])
 

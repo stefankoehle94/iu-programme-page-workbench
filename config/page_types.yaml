@@ -41,5 +41,5 @@ next_steps:
 page_types:
   overview:
     goal: help_decide
-    sections: [hero, content, admission, cost, time_model, recognition, career, faq, next_step]
+    sections: [hero, cost, admission, time_model, recognition, content, career, faq, next_step]   # order: the user, 2026-12-03
     next_step: {exploring: brochure, comparing: advisor, deciding: apply}

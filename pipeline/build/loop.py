@@ -201,22 +201,56 @@ def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[di
     return kept, dropped
 
 
-def group_checks(rows: list[dict], groups: list[dict]) -> list[dict]:
-    """Check rows ({name, status, …}) into config check_groups, in config order. A group's status
-    is its worst member (fail > not_run > pass); a group with no member here is not_run. A row
-    no group lists goes into a last group "ungrouped" (never silently dropped)."""
-    rank = {"fail": 2, "not_run": 1, "pass": 0}
+RANK = {"fail": 2, "not_run": 1, "pass": 0}
+
+
+def _worst(statuses) -> str:
+    return max(statuses, key=lambda x: RANK.get(x, 1), default="not_run")
+
+
+def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
+    """Code check rows → catalogue rows (config build.yaml `checks`, the user 2026-12-03): one row
+    per catalogue check, status = worst member, a member without a row = not_run (never a pass).
+    A hidden_unless_fail row is dropped only while it passes (not_run still shows); it is marked pipeline_error.
+    Code rows no catalogue check lists stay as they are (never silently dropped)."""
+    by_name = {r.get("name"): r for r in rows}
+    out, used = [], set()
+    for key, c in catalogue.items():
+        members = []
+        for m in c.get("members") or []:
+            used.add(m)
+            members.append(by_name.get(m) or {"name": m, "status": "not_run"})
+        worst = _worst([m.get("status") or "not_run" for m in members])
+        if c.get("hidden_unless_fail") and worst == "pass":   # not_run still shows (no vacuous pass)
+            continue
+        out.append({"name": key, "label": c.get("label", key), "status": worst,
+                    "members": members, "owner": c.get("owner"),
+                    "pipeline_error": bool(c.get("hidden_unless_fail")),
+                    **{f: c.get(f) for f in ("ui_line", "threshold", "pass_example",
+                                              "fail_example")}})
+    return out + [r for r in rows if r.get("name") not in used]
+
+
+def group_checks(rows: list[dict], groups: list[dict], catalogue: dict | None = None) -> list[dict]:
+    """Check rows ({name, status, …}) into config check_groups, in config order. With a catalogue
+    the rows are first merged into catalogue rows (catalogue_rows). A group's status is its
+    worst member (fail > not_run > pass); a group with no member here is not_run. A row no
+    group lists goes into a last group "ungrouped" (never silently dropped)."""
+    if catalogue:
+        rows = catalogue_rows(rows, catalogue)
     out, seen = [], set()
     for g in groups or []:
-        members = [r for r in rows if r.get("name") in set(g.get("checks") or [])]
+        listed = list(g.get("checks") or [])
+        members = sorted((r for r in rows if r.get("name") in set(listed)),
+                         key=lambda r: listed.index(r["name"]))
         seen |= {r.get("name") for r in members}
-        worst = max((r.get("status") or "not_run" for r in members),
-                    key=lambda x: rank.get(x, 1), default="not_run")
-        out.append({"key": g["key"], "label": g["label"], "status": worst, "checks": members})
+        out.append({"key": g["key"], "label": g["label"],
+                    "status": _worst([r.get("status") or "not_run" for r in members]),
+                    "checks": members})
     rest = [r for r in rows if r.get("name") not in seen]
     if rest:
-        worst = max((r.get("status") or "not_run" for r in rest), key=lambda x: rank.get(x, 1))
-        out.append({"key": "ungrouped", "label": "Not in a group", "status": worst,
+        out.append({"key": "ungrouped", "label": "Not in a group",
+                    "status": _worst([r.get("status") or "not_run" for r in rest]),
                     "checks": rest})
     return out
 
@@ -848,11 +882,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             {"name": "readability", "kind": "score", "score": prose_now, "target": read_target,
              "status": "not_run" if prose_now is None or read_target is None
              else "pass" if prose_now >= read_target else "fail"}]
-        # the SEO score has no target, so it gets no pass/fail row here (no vacuous pass)
+        # the SEO basics count only when all 5 are there (merge 4, the user 2026-12-03): no
+        # target-less score in the catalogue; a missing seo result is not_run, never a pass
+        seo_now = check_seo(html, rules)
+        score_rows.append({"name": "seo", "kind": "score", "score": seo_now.score,
+                           "status": "not_run" if status(seo_now) == "not_run"
+                           or seo_now.score is None
+                           else "pass" if seo_now.score >= 100 else "fail"})
         rnd["groups"] = group_checks(
             [{"name": g["name"], "status": g["status"]} for g in rnd["gates"]]
             + [{k: v for k, v in r.items()} for r in score_rows],
-            build_cfg.get("check_groups") or [])
+            build_cfg.get("check_groups") or [], build_cfg.get("checks"))
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
         weak = weak_sections(rnd["refinement"], build_cfg)

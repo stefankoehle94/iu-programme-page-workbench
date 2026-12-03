@@ -158,13 +158,29 @@ def check_du(html: str, rules: dict) -> CheckResult:
 
 
 def check_one_primary_cta(html: str, rules: dict) -> CheckResult:
+    """One primary next step: 1 to max_primary buttons marked primary, all with the same label
+    and target (the user via Control, 2026-12-03: "Yes, same CTA up to 3×"). Never two
+    different primary actions."""
     attr, value = rules["cta"]["attribute"], rules["cta"]["primary_value"]
-    found = [t for t in _soup(html).find_all(["a", "button"]) if t.get(attr) == value]
+    most = int(rules["cta"].get("max_primary", 1))
     links = _soup(html).find_all(["a", "button"])
-    issues = [] if len(found) == 1 else [f"found {len(found)} primary CTAs, need exactly 1"]
+    found = [t for t in links if t.get(attr) == value]
+    labels = sorted({" ".join(t.get_text(" ").split()) for t in found})
+    targets = sorted({t.get("href") or "" for t in found})
+    issues = []
+    if not found:
+        issues.append("found 0 primary CTAs, need 1")
+    elif len(found) > most:
+        issues.append(f"found {len(found)} primary CTAs, at most {most} allowed")
+    if len(labels) > 1:
+        issues.append(f"primary CTAs have {len(labels)} different labels: {labels}; need one label")
+    if len(targets) > 1:
+        issues.append(f"primary CTAs have {len(targets)} different targets: {targets}; need one target")
     return CheckResult("one_primary_cta", "gate", not issues, None, issues,
-                       input={"links_and_buttons": len(links), "marked_primary": len(found)},
-                       checked=f"{len(links)} links/buttons, {len(found)} marked {attr}={value}")
+                       input={"links_and_buttons": len(links), "marked_primary": len(found),
+                              "labels": labels, "targets": targets, "max_primary": most},
+                       checked=f"{len(links)} links/buttons, {len(found)} marked {attr}={value} "
+                               f"(1–{most}, one label, one target)")
 
 
 def _find_phrase(text: str, phrase: str) -> list[str]:

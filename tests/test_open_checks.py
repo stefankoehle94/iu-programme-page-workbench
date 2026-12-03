@@ -95,8 +95,9 @@ def test_not_run_checks_are_open_too_and_say_what_input_is_missing():
 
 def test_every_check_in_a_group_has_an_owner_and_a_user_action_in_config():
     fixes = CFG["check_fixes"]
-    for g in CFG["check_groups"]:
-        for name in g["checks"]:
+    members = [m for g in CFG["check_groups"] for c in g["checks"] for m in CFG["checks"][c]["members"]]
+    for name in members:
+        if True:
             assert name in fixes, name
             assert fixes[name]["owner"] in ("writer", "code", "facts", "keywords", "measure",
                                             "pipeline")
