@@ -98,7 +98,7 @@ def test_plant_disabled_first_button_does_not_take_the_primary(root, monkeypatch
     assert len(prim) == 1 and not prim[0].disabled and prim[0].key != "fc-top_facts"
 
 
-def test_not_built_page_create_is_primary_and_inputs_open_without_hub(root):  # noqa: F811
+def test_not_built_page_create_is_primary_and_inputs_collapsed(root):  # noqa: F811
     import shutil
     import yaml
     progs = yaml.safe_load((root / "config/programmes.yaml").read_text())
@@ -108,8 +108,8 @@ def test_not_built_page_create_is_primary_and_inputs_open_without_hub(root):  # 
     prim = _primaries(at)
     assert [b.key for b in prim] == ["create_zz-neu"]
     inputs = [e for e in at.expander if e.proto.label == "Inputs"]
-    assert inputs and inputs[0].proto.expanded
-    assert any(t.proto.label == "Add a programme brief" and t.value for t in at.toggle)
+    assert inputs and not inputs[0].proto.expanded      # the user: the brief comes via the chat
+    assert not any(t.proto.label == "Add a programme brief" and t.value for t in at.toggle)
 
 
 def test_spend_request_renders_inside_inputs_without_a_second_primary(root):  # noqa: F811

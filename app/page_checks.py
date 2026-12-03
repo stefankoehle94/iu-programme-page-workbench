@@ -33,7 +33,7 @@ NAMES = {"keyword_minimum": "Keyword minimum", "keyword_fit": "Keyword fit", "re
          "keyword_placement": "Keyword placement", "page_design": "Page design",
          "headings": "Headings", "external_framing": "Outside-world framing",
          "price_label": "Price label", "links": "Links", "top_facts": "Top facts",
-         "build_checks": "Build checks", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
+         "build_checks": "Build checks", "seo": "Basic SEO items", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
 
 
 def _rounds(rep) -> list[dict]:
@@ -93,6 +93,18 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                                  why="; ".join(issues) if st != "pass" else "",
                                  evidence=_as_list(g.get("hits")), history=hist))
             have = {r["name"] for r in rows}
+            # score members (seo, readability) aren't gates: Build pages puts their status in
+            # rounds[].groups[].checks[].members[]. A gate result always wins; an older report
+            # without them leaves them missing, which the catalogue shows as "not run".
+            for grp in rounds[kept - 1].get("groups") or []:
+                for row in (grp.get("checks") or []) if isinstance(grp, dict) else []:
+                    for m in (row.get("members") or []) if isinstance(row, dict) else []:
+                        if (isinstance(m, dict) and isinstance(m.get("name"), str)
+                                and m["name"] not in have and m.get("status") in ORDER):
+                            have.add(m["name"])
+                            rows.append(_row(m["name"], m["status"],
+                                             why="; ".join(str(x) for x in m.get("issues") or [])
+                                             if m["status"] != "pass" else ""))
             for d in rounds[kept - 1].get("diagnosis") or []:
                 if (isinstance(d, dict) and d.get("kind") == "score"
                         and isinstance(d.get("name"), str) and d["name"] not in have):
@@ -311,48 +323,58 @@ def bug_text(item: dict, page_id: str) -> str:
 
 
 # ---------- one line + Read more (Phase B part 2; the user's decision 1, 2026-12-03) ----------
-# Names, one-line descriptions and explanations come from config/build.yaml
-# check_fixes.<name>.ui = {name, line, explain} (Build pages' check config). A merged check lists
-# its old names in check_fixes.<name>.merges; old reports keep working. No ui block = the code
-# name and no explanation: nothing is invented here.
+# Rows come from Build pages' check catalogue, config/build.yaml `checks`: one entry per Workbench
+# row {label, group, members: [code checks], ui_line, threshold, pass_example, fail_example,
+# owner, hidden_unless_fail}. check_groups[].checks lists row keys. Code checks keep their own
+# names for actions (check_fixes, open_checks, accepts). No catalogue = the code names and no
+# explanation: nothing is invented here.
 
-def _fixes(cfg) -> dict:
-    f = cfg.get("check_fixes") if isinstance(cfg, dict) else None
-    return f if isinstance(f, dict) else {}
+def _catalogue(cfg) -> dict:
+    c = cfg.get("checks") if isinstance(cfg, dict) else None
+    out = {}
+    for key, e in (c.items() if isinstance(c, dict) else []):
+        if not isinstance(e, dict):
+            continue
+        m = e.get("members", [key])
+        members = [x for x in m if isinstance(x, str)] if isinstance(m, list) else []
+        if members:
+            out[key] = {**e, "members": members}
+    return out
+
+
+def row_of(cfg) -> dict:
+    """{code check: catalogue row key}."""
+    out = {}
+    for key, e in _catalogue(cfg).items():
+        for m in e["members"]:
+            out.setdefault(m, key)           # a check listed twice stays in its first row
+    return out
 
 
 def check_ui(cfg) -> dict:
-    """{check name (and each merged old name): {name, line, explain}}."""
-    own, merged = {}, {}
-    for name, fix in _fixes(cfg).items():
-        u = fix.get("ui") if isinstance(fix, dict) else None
-        if not isinstance(u, dict) or not u.get("name"):
-            continue
-        entry = {k: str(u.get(k) or "") for k in ("name", "line", "explain")}
-        own[name] = entry
-        for m in fix.get("merges") or []:
-            if isinstance(m, str):
-                merged.setdefault(m, {**entry, "merged": True})
-    return {**merged, **own}                 # a check's own ui block wins over a merge
+    """{row key: {name, line, explain, pass_example, fail_example}} for rows with a label."""
+    return {key: {"name": str(e["label"]), "line": str(e.get("ui_line") or ""),
+                  "explain": str(e.get("threshold") or ""),
+                  "pass_example": str(e.get("pass_example") or ""),
+                  "fail_example": str(e.get("fail_example") or "")}
+            for key, e in _catalogue(cfg).items() if e.get("label")}
 
 
 def group_map(cfg) -> dict:
-    """{check name: group label} from config check_groups (merged old names included);
-    GROUP_OF when the config has no usable groups."""
+    """{code check or row key: group label} from check_groups (which list row keys); GROUP_OF
+    fills in names the config doesn't know, so old reports keep their groups."""
     gs = cfg.get("check_groups") if isinstance(cfg, dict) else None
+    cat = _catalogue(cfg)
     out = {}
     for g in gs if isinstance(gs, list) else []:
         if not isinstance(g, dict) or not g.get("label"):
             continue
         for c in g.get("checks") or []:
-            if not isinstance(c, str):
-                continue
-            out[c] = g["label"]
-            fix = _fixes(cfg).get(c)
-            for m in (fix.get("merges") or []) if isinstance(fix, dict) else []:
-                if isinstance(m, str):
+            if isinstance(c, str):
+                out[c] = g["label"]
+                for m in (cat.get(c) or {}).get("members", []):
                     out.setdefault(m, g["label"])
-    return {**GROUP_OF, **out}               # old report names keep their group
+    return {**GROUP_OF, **out}
 
 
 def group_order(cfg) -> list[str]:
@@ -362,16 +384,43 @@ def group_order(cfg) -> list[str]:
     return labels or GROUP_ORDER
 
 
-def apply_ui(rows: list[dict], ui_text: dict) -> list[dict]:
-    """Each row gets its plain name, its one line and its explanation (empty when unknown)."""
-    out = []
+_EMPTY_UI = {"line": "", "explain": "", "pass_example": "", "fail_example": ""}
+
+
+def collapse(rows: list[dict], cfg) -> list[dict]:
+    """One row per catalogue row: worst member status; the member with an open check (else the
+    worst member) gives the row its code name, so every action stays keyed by the code check.
+    'parts' lists each member's status. A hidden_unless_fail row shows only when not passing.
+    Checks outside the catalogue stay as they are."""
+    cat, ui_text, where = _catalogue(cfg), check_ui(cfg), row_of(cfg)
+    if any(r["name"] == "build_checks" for r in rows):
+        return [{**r, **_EMPTY_UI, "parts": []} for r in rows]   # no report: nothing to collapse
+    out, done = [], set()
     for r in rows:
-        u = ui_text.get(r["name"]) or {}
-        label = u.get("name") or r["label"]
-        if u.get("merged"):                  # an old report's name: say which part it was
-            label = f"{label} · {r['label']}"
-        out.append({**r, "label": label, "line": u.get("line", ""),
-                    "explain": u.get("explain", "")})
+        key = where.get(r["name"])
+        if key is None:
+            out.append({**r, **_EMPTY_UI, "parts": []})
+            continue
+        if key in done:
+            continue
+        done.add(key)
+        ms = [m for m in rows if where.get(m["name"]) == key]
+        have = {m["name"] for m in ms}
+        ms += [_row(n, "not_run", why="not run: no result for this part")      # missing = not run
+               for n in cat[key]["members"] if n not in have and where.get(n) == key]
+        worst = min(ms, key=lambda m: ORDER.index(m["status"]))
+        opened = [m for m in ms if isinstance(m.get("open"), dict)]
+        lead = opened[0] if opened else worst
+        if cat[key].get("hidden_unless_fail") and worst["status"] == "pass":
+            continue
+        u = ui_text.get(key) or {}
+        why = "; ".join([lead["why"]] * bool(lead.get("why")) + [
+            m["why"] for m in ms if m is not lead and m["status"] != "pass" and m.get("why")])
+        checked = " · ".join(m["checked"] for m in ms if m.get("checked"))
+        out.append({**lead, "status": worst["status"], "row": key, "more_open": opened[1:],
+                    "checked": checked if len(ms) > 1 else lead.get("checked", ""), "label": u.get("name") or lead["label"], "why": why or lead["why"],
+                    **{k: u.get(k, "") for k in _EMPTY_UI},
+                    "parts": [(m["label"], m["status"]) for m in ms] if len(ms) > 1 else []})
     return out
 
 
@@ -398,6 +447,10 @@ def read_more_html(row: dict, x: dict, keywords: list | None = None) -> str:
     measures = " ".join(t for t in (row.get("line"), row.get("explain")) if t)
     if measures:
         parts.append(("What this check measures", measures))
+    parts += [("Passes when", row.get("pass_example")), ("Fails when", row.get("fail_example"))]
+    if row.get("parts"):
+        word = {"fail": "failed", "not_run": "not run", "note": "score note", "pass": "passed"}
+        parts.append(("Parts", " · ".join(f"{n}: {word.get(st, st)}" for n, st in row["parts"])))
     body = "".join(f"<dt>{_e(a)}</dt><dd>{_e(str(b))}</dd>" for a, b in parts if b)
     return ("<details class='wb-more'><summary>Read more</summary>"
             f"<dl class='wb-check'>{body}</dl></details>")

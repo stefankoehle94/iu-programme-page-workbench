@@ -71,7 +71,7 @@ We borrow three things:
 | Patterns, budget and activity open on the overview | Useful, but not for the daily job; they push the table down | Each collapsed to one line under the table; patterns keep their proof (pages, rounds, cause) one click away (decision 2) |
 | ✕ ○ ✓ ! icons as the only status | Colour or symbol alone (GOV.UK rule) | Status tag with a word |
 | All 3 explanation lines always open | Too much text at once (the user's feedback) | One-line reason + **Read more** |
-| Sources / Facts / Keywords tabs open under every page | Three panels most visits don't need | The same tabs inside one collapsed **"Inputs"** block; "Check sources daily" and "Edit brief" stay in its first tab (decision 5) |
+| Sources / Facts / Keywords tabs open under every page | Three panels most visits don't need | The same tabs inside one collapsed **"Inputs"** block; "Edit brief" stays in its first tab (decision 5) |
 | Model, score, built-at and re-check captions stacked under the title | Four grey lines nobody reads | One header sentence; details under "Read more about this page" |
 | Three buttons of equal weight side by side | No clear next step | One primary per screen; "Rebuild this page" and "Re-run checks on this page" stay buttons with their tooltips (item 15), as secondary |
 
@@ -114,10 +114,12 @@ On the overview the request chat stays full width (item 16), directly under the 
 
 | Tag | Words | Colour (IU tokens) |
 |---|---|---|
-| Needs you | "Needs you", "Failed", "Held back" | text `--error` on `--error-light` |
+| Needs you | "Needs you", "Failed", "Held back", "Log can't be read", "Status unknown" | text `--error` on `--error-light` |
 | Done | "Released", "Passed", "Published (local)" | text `--success` on `--success-light` |
 | In progress | "Running", "Checking" | text `--text` on `--accent-light` |
-| Neutral | "No page yet", "Not run", "Accepted" | text `--muted` on `--gray-50`, border `--gray-200` |
+| Neutral | "No page yet", "Not run", "Accepted", "Score note" | text `--muted` on `--gray-50`, border `--gray-200` |
+
+"Log can't be read", "Status unknown" and "Score note" added by the user, 2026-12-03 ("Yes, OK").
 
 - IU's tokens have no warning (amber) colour (page.css only hard-codes `#fff3c4` once for
   `.case-banner`), so we don't add a fifth colour.
@@ -156,7 +158,10 @@ changes in Phase B.
 - Max content width `--page-max` (80 rem); text lines max `--measure` (48 rem).
 
 ### R9 · Colour carries meaning only
-- Accent (`--accent`) marks the current place: active nav link, selected programme, focus.
+- Accent (`--accent`, cyan) fills the one primary button, IU style (the user, 2026-12-03:
+  "Keep cyan").
+- The current place (active nav link, selected programme) is marked without colour: bold text
+  and a 4 px bar in `--text` on its left; focus is a 2 px `--text` outline.
 - Never decoration.
 - Red and green appear only inside status tags and inline notices.
 
@@ -183,5 +188,5 @@ all Phase A docs.
 | 2 | Patterns, budget, activity on the overview | **Collapse**: one line each under the table, patterns keep their proof one click away. |
 | 3 | KPI tiles | **Replace** with one sentence in the page header ("5 programmes · 2 pages built · 1 waits for you"). |
 | 4 | Status icons | **Word tags** instead of ✕ ○ ✓ (Needs you · Released · Running · Not run), per R5. |
-| 5 | Sources / Facts / Keywords tabs | **One collapsed "Inputs" block** on the page view; "Check sources daily" and "Edit brief" inside it. |
+| 5 | Sources / Facts / Keywords tabs | **One collapsed "Inputs" block** on the page view, also when there is no iu.de page (the user, 2026-12-03: "Yes, keep closed"; the brief comes through the chat). "Edit brief" is inside it; "Check sources daily" was removed (nothing schedules it). |
 | 6 | Title size | **IU style: 30 px uppercase** (R7). |

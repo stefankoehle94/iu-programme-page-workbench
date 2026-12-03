@@ -3,7 +3,9 @@ then "simplify it"). The model leads a real conversation with the full history a
 draft of the request; code is only the safety net.
 
 Scope: a NEW programme (its overview page) or IMPROVE an existing programme's overview page.
-  new     = name + degree + the iu.de page if one exists
+  new     = name + degree + the iu.de page if one exists; without one, a short brief the agent
+            asks for in the chat, only the top facts that are still missing (the user
+            2026-12-03: "I don't have the time to fill everything out")
   improve = programme + what should change
 Goal, market and language are defaulted silently by the pipeline.
 
@@ -20,6 +22,19 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from pathlib import Path
+
+import yaml
+
+_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _settings_top_facts() -> list[str]:
+    try:
+        cfg = yaml.safe_load((_ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return []
+    return [f for f in cfg.get("top_facts") or [] if isinstance(f, str)]
 
 SCHEMA = {"type": "object", "properties": {
     "reply": {"type": "string"},
@@ -28,7 +43,8 @@ SCHEMA = {"type": "object", "properties": {
         "kind": {"type": "string", "enum": ["new", "improve"]},
         "programme": {"type": "string"}, "name": {"type": "string"},
         "degree": {"type": "string"}, "source_url": {"type": "string"},
-        "change": {"type": "string"}}}},
+        "change": {"type": "string"},
+        "brief": {"type": "object", "additionalProperties": {"type": "string"}}}}},
     "required": ["reply", "language", "draft"]}
 
 SYSTEM = (
@@ -42,7 +58,11 @@ SYSTEM = (
     "message, in plain words, in the user's language, and never ask about anything else (no "
     "page types, no markets, no goals). Never add facts: no prices, dates, durations or numbers "
     "of your own. Keep 'draft' up to date with what you know so far; 'language' is the user's "
-    "language. When the draft is complete, say so briefly; the app shows the confirmation.")
+    "language. When the draft is complete, say so briefly; the app shows the confirmation. "
+    "If a NEW programme has no page on www.iu.de, ask only for the missing top facts listed "
+    "below, all in one message, in plain words; put the user's own words into 'brief' "
+    "(field key -> text) and never write a value the user didn't say. Anything the user "
+    "doesn't know stays missing: the page says nothing about it.")
 
 DEGREE = re.compile(r"^(B|M)\.?\s?(A|Sc|Eng|Ed|BA|Mus|Ed\.)\.?$|^MBA$|^LL\.?\s?[BM]\.?$", re.I)
 _FACTLIKE = re.compile(r"\d|€|%|\beuro\b", re.I)
@@ -66,7 +86,15 @@ def _find(progs: list[dict], value: str) -> dict | None:
                  or slug_for(v) == p["slug"]), None)
 
 
-def validate(draft, progs: list[dict], hosts: list[str]) -> tuple[dict, list[str]]:
+_MARKUP = re.compile(r"[<>`]|\[[^\]]*\]\(")
+
+
+def _norm(t: str) -> str:
+    return " ".join(str(t or "").lower().split())
+
+
+def validate(draft, progs: list[dict], hosts: list[str],
+             brief_fields: list[str] | None = None, said: str | None = None) -> tuple[dict, list[str]]:
     """Only the request fields, each checked. Returns the clean draft and the lines to show
     because something was refused (empty = nothing blocks)."""
     d, notes = {}, []
@@ -112,16 +140,40 @@ def validate(draft, progs: list[dict], hosts: list[str]) -> tuple[dict, list[str
         else:
             notes.append(f"I can only use pages on {', '.join(hosts)} as the source. Is there "
                          "one there?")
+    raw = draft.get("brief")
+    if isinstance(raw, dict) and raw:
+        # A brief holds only the user's own words (the model can't invent a fact): each value
+        # must appear in what the user wrote. IU fields only; no markup.
+        allowed, heard = set(brief_fields or []), _norm(said)
+        kept, outside, unheard = {}, False, False
+        for k, v in raw.items():
+            v = " ".join(str(v).split()) if isinstance(v, str) else ""
+            if k not in allowed or not v or len(v) > 300 or _MARKUP.search(v):
+                outside = True
+            elif said is None or _norm(v) not in heard:
+                unheard = True
+            else:
+                kept[k] = v
+        if outside:
+            notes.append("A brief can only hold facts IU itself states (like price, duration "
+                         "or admission), in plain words; outside-world claims need an official "
+                         "source.")
+        if unheard:
+            notes.append("I can only save facts in your own words. Please write them as you "
+                         "want them on the page.")
+        if kept:
+            d["brief"] = kept
     return d, notes
 
 
 def ready(d: dict) -> bool:
     if d.get("kind") == "improve":
         return bool(d.get("programme") and d.get("change"))
-    return d.get("kind") == "new" and bool(d.get("name") and d.get("degree"))
+    return (d.get("kind") == "new" and bool(d.get("name") and d.get("degree"))
+            and bool(d.get("source_url") or d.get("brief")))
 
 
-def confirmation(d: dict, language: str = "en") -> str:
+def confirmation(d: dict, language: str = "en", top_facts: list[str] | None = None) -> str:
     de = language == "de"
     if d.get("kind") == "improve":
         return (f"Ich speichere für {d.get('programme_name', d['programme'])}: "
@@ -130,16 +182,35 @@ def confirmation(d: dict, language: str = "en") -> str:
                 "build the overview page again.")
     src = d.get("source_url")
     short = re.sub(r"^https?://(www\.)?", "", src or "")
+    given = list((d.get("brief") or {}))
+    shown = "; ".join(f"{k}: {v}" for k, v in (d.get("brief") or {}).items())
+    missing = [f for f in (top_facts if top_facts is not None else _settings_top_facts())
+               if f not in given]
     if de:
+        brief = (f"Steckbrief: {shown}"
+                 + (f" · bleibt offen (Lücke): {', '.join(missing)}" if missing else "")) if given else ""
         return (f"Ich lege an: {d['name']} ({d['degree']}) · Übersichtsseite · "
-                + (f"Quelle: {short}" if src else "ohne iu.de-Seite (ich brauche dann einen kurzen Steckbrief)"))
+                + " · ".join(x for x in (f"Quelle: {short}" if src else "", brief) if x))
+    brief = (f"brief: {shown}"
+             + (f" · still open (a gap): {', '.join(missing)}" if missing else "")) if given else ""
     return (f"I'll create: {d['name']} ({d['degree']}) · overview page · "
-            + (f"source: {short}" if src else "no iu.de page (then I need a short brief)"))
+            + " · ".join(x for x in (f"source: {short}" if src else "", brief) if x))
+
+
+def brief_from_draft(d: dict, slug: str, provided_by: str, provided_at: str) -> dict:
+    """The chat's brief in the saved brief shape (app/briefs.validate_brief checks it)."""
+    return {"programme": slug, "name": d["name"], "degree": d["degree"],
+            "provided_by": provided_by, "provided_at": provided_at,
+            "fields": {k: [{"model": None, "text": v}] for k, v in (d.get("brief") or {}).items()},
+            "images": {"mode": "none"}}
 
 
 class Chat:
-    def __init__(self, progs: list[dict], hosts: list[str], runner, model: str):
+    def __init__(self, progs: list[dict], hosts: list[str], runner, model: str,
+                 brief_fields: list[str] | None = None, top_facts: list[str] | None = None):
         self.progs, self.hosts, self.runner, self.model = progs, hosts, runner, model
+        self.brief_fields = list(brief_fields or [])
+        self.top_facts = list(top_facts) if top_facts is not None else _settings_top_facts()
         self.history: list[tuple[str, str]] = []          # (who, text), who = user | agent
         self.draft: dict = {}
         self.language = "en"
@@ -147,8 +218,10 @@ class Chat:
     def _prompt(self) -> str:
         known = "; ".join(f"{p.get('name', p['slug'])} ({p.get('degree', '')})" for p in self.progs)
         talk = "\n".join(f"{'User' if w == 'user' else 'You'}: {t}" for w, t in self.history)
+        missing = [f for f in self.top_facts if f not in (self.draft.get("brief") or {})]
         return (f"Existing programmes: {known or 'none'}\nDraft so far: {self.draft}\n"
-                f"Conversation:\n{talk}")
+                f"Top facts still missing (ask only for these, only without an iu.de page): "
+                f"{', '.join(missing) or 'none'}\nConversation:\n{talk}")
 
     def say(self, text: str) -> str:
         self.history.append(("user", text))
@@ -164,9 +237,13 @@ class Chat:
             if isinstance(out.get("draft"), dict) else self.draft
         if merged.get("kind") != self.draft.get("kind") and self.draft:
             merged = {k: v for k, v in (out.get("draft") or {}).items() if v}
-        self.draft, notes = validate(merged, self.progs, self.hosts)
+        if isinstance(merged.get("brief"), dict) and isinstance(self.draft.get("brief"), dict):
+            merged["brief"] = {**self.draft["brief"], **merged["brief"]}     # the brief grows
+        said = " ".join(t for w, t in self.history if w == "user")
+        self.draft, notes = validate(merged, self.progs, self.hosts, self.brief_fields, said)
         reply = " ".join(notes) if notes else str(out.get("reply") or "").strip()
         if not notes and ready(self.draft):
-            reply = (reply + "\n\n" if reply else "") + confirmation(self.draft, self.language)
+            reply = (reply + "\n\n" if reply else "") + confirmation(self.draft, self.language,
+                                                                     self.top_facts)
         self.history.append(("agent", reply))
         return reply
