@@ -34,8 +34,8 @@ def test_external_fact_carries_publisher_and_date():
     assert b["publisher"] == "Bundesagentur für Arbeit" and b["data_as_of"] == "2025"
 
 
-def test_plant_external_fact_without_date_is_not_usable():
-    bad = {**EXT, "source": {**EXT["source"], "data_as_of": ""}}
+def test_plant_external_fact_with_a_number_but_no_date_is_not_usable():
+    bad = {**EXT, "quote": "Median 3.900 Euro", "source": {**EXT["source"], "data_as_of": ""}}
     assert usable_facts({"facts": [bad, OLD]}, {"approved"}) == [OLD]
 
 
@@ -43,3 +43,30 @@ def test_old_external_record_without_source_object_stays_usable():
     """Until Facts delivers the new schema, records without `source` are judged as before."""
     old_ext = {k: v for k, v in EXT.items() if k not in ("source", "statement")}
     assert usable_facts({"facts": [old_ext]}, {"approved"}) == [old_ext]
+
+
+# ---------- aligned with Facts (2026-12-03): only an external NUMBER needs its date ----------
+
+def test_external_fact_without_number_or_date_stays_usable():
+    """A BERUFENET career field ("Beratung, Betreuung") has no number; it needs no Stand."""
+    f = {**EXT, "source": {**EXT["source"], "data_as_of": ""}}
+    assert usable_facts({"facts": [f]}, {"approved"}) == [f]
+
+
+def test_plant_external_number_without_date_is_not_usable():
+    f = {**EXT, "field": "career_pay", "quote": "Median 3.900 Euro",
+         "statement": "Der Median liegt bei 3.900 Euro.",
+         "source": {**EXT["source"], "data_as_of": ""}}
+    assert usable_facts({"facts": [f]}, {"approved"}) == []
+
+
+def test_the_three_external_career_fields_have_framing_words_ready():
+    """They join the career section's fields once config/fact_fields.yaml (Facts) knows them;
+    tests/test_build_degree_fields.py guards that order."""
+    from pipeline.build.inputs import load_build_config
+    cfg = load_build_config()
+    new = ["career_pay", "career_demand", "career_future"]
+    ext = cfg["external_framing"]
+    assert set(new) <= set(ext["fields"])
+    for f in new:
+        assert "laut" in [w.lower() for w in ext["require_any"][f]]
