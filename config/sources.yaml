@@ -44,6 +44,20 @@ baseline_pages:
 # Programme briefs (data/briefs/<slug>.yaml, snapshot brief://brief-<slug>) are IU's own
 # statements: tier 1, so they prove only fields with authority iu (the user, 2026-12-02).
 brief_sources: {scheme: brief, tier: 1}
+# Publisher and licence per host (docs/fact_model.md §3, Phase B 2026-12-03). Every fact's
+# source names them; an external statement names the publisher inside the sentence (the user,
+# Q1). "Zitat mit Quellenangabe" = no reuse licence found: a short quote or one number with
+# the publisher named, never a copied table. An external host without an entry proves nothing.
+publishers:
+  www.iu.de:                     {publisher: "IU Internationale Hochschule", licence: "IU-eigene Angaben"}
+  akkreditierungsrat.de:         {publisher: "Stiftung Akkreditierungsrat", licence: "Zitat mit Quellenangabe"}
+  antrag.akkreditierungsrat.de:  {publisher: "Stiftung Akkreditierungsrat", licence: "Zitat mit Quellenangabe"}
+  zfu.de:                        {publisher: "Staatliche Zentralstelle für Fernunterricht", licence: "Zitat mit Quellenangabe"}
+  www.xn--bafg-7qa.de:           {publisher: "Bundesministerium für Bildung (BAföG.de)", licence: "Zitat mit Quellenangabe"}
+  web.arbeitsagentur.de:         {publisher: "Bundesagentur für Arbeit", licence: "Weitergabe unverändert mit Quellenangabe"}
+  www.kmk.org:                   {publisher: "Kultusministerkonferenz", licence: "Zitat mit Quellenangabe"}
+  www.wissenschaftsrat.de:       {publisher: "Wissenschaftsrat", licence: "Zitat mit Quellenangabe"}
+  www.hochschulkompass.de:       {publisher: "Hochschulrektorenkonferenz (Hochschulkompass)", licence: "Zitat mit Quellenangabe"}
 # Which external field each independent domain may prove. A domain proves nothing else.
 independent_fields:
   akkreditierungsrat.de:         [accreditation]

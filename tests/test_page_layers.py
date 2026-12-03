@@ -33,6 +33,8 @@ def cfg(max_depth=3, baseline=True):
          "layers": {"max_depth": max_depth}, "baseline_only_hosts": ["iu-fernstudium.de"]}
     if baseline:
         c["baseline_pages"] = [{"url_template": "https://iu-fernstudium.de/lp/bachelor/{slug}/"}]
+    c["publishers"] = {"akkreditierungsrat.de": {"publisher": "Stiftung Akkreditierungsrat",
+                                                 "licence": "Zitat mit Quellenangabe"}}
     return c
 
 
