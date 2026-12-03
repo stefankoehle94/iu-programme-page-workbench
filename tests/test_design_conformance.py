@@ -83,3 +83,64 @@ def test_r1_ready_chat_confirmation_leads_over_the_top_card(root):  # noqa: F811
     assert not at.exception, at.exception
     prim = [b.key for b in at.button if b.proto.type == "primary"]
     assert prim == ["ask-create"], prim
+
+
+def test_part10_every_run_kind_has_plain_words():
+    """PLANT (review): no internal run name on screen."""
+    from app.run_text import run_line
+    assert run_line("keywords-musterfach", True) == "Running: Keyword research"
+    assert run_line("pytest", True) == "Running: Run tests"
+    assert run_line("fetch", False, 0) == "Done: Re-fetch all pages"
+
+
+def test_plant_run_log_inside_inputs_uses_no_expander(root, monkeypatch):  # noqa: F811
+    """PLANT (review): a running keyword run inside Inputs must not open a nested expander."""
+    from app import data as appdata
+    monkeypatch.setattr(appdata, "run_status", lambda runs, kind: {
+        "running": True, "log": "line", "exit_code": None})
+    from streamlit.testing.v1 import AppTest
+    from tests.test_sixth_programme import MAIN
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["screen"], at.query_params["page"] = "workspace", SLUG
+    import json
+    from pipeline.decisions import append_decision
+    append_decision(root / "data/decisions", SLUG, step="seo", subject="keywords:volume",
+                    action="exception", exception_kind="spend_approval", reason="Paid volume",
+                    evidence={"keywords": ["kw a"], "estimate_usd": 0.01,
+                              "request_id": f"{SLUG}__overview"})
+    rid = [json.loads(x) for x in (root / f"data/decisions/{SLUG}.jsonl").read_text().splitlines()
+           if '"spend_approval"' in x][-1]["id"]
+    at.session_state[f"_approved_{rid}"] = True          # approved: the keyword run panel shows
+    at.run()
+    assert not at.exception, at.exception
+    inputs = next(e for e in at.expander if e.proto.label == "Inputs")
+    assert not any(e.proto.label == "Show log" for e in inputs.expander)
+    assert any(t.proto.label == "Show log" for t in inputs.toggle)
+
+
+def test_plant_top_card_without_buttons_passes_the_lead_on(root, monkeypatch):  # noqa: F811
+    """PLANT (review): a card that only links must not swallow the overview's one primary."""
+    from app import overview as ov
+    real = ov.waits_across
+    def first_link_only(summaries):
+        cards = real(summaries)
+        return [{"kind": "held_back", "programmes": ["X"], "slugs": [SLUG], "ids": [],
+                 "page": "overview", "title": "held back"}] + cards
+    monkeypatch.setattr(ov, "waits_across", first_link_only)
+    at = _run(screen="pages")
+    prim = [b for b in at.button if b.proto.type == "primary"]
+    assert len(prim) == 1 and prim[0].key.startswith("ov-")
+
+
+def test_plant_disabled_chat_create_does_not_take_the_lead(root):  # noqa: F811
+    from streamlit.testing.v1 import AppTest
+    from app.request_agent import Chat
+    from tests.test_sixth_programme import MAIN
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["screen"] = "pages"
+    chat = Chat([], ["www.iu.de"], runner=lambda **k: {}, model="m")
+    chat.draft = {"kind": "new", "name": "Neufach", "degree": "B.A."}       # no iu.de page
+    at.session_state["chat"] = chat
+    at.run()
+    prim = [b for b in at.button if b.proto.type == "primary" and not b.disabled]
+    assert len(prim) == 1 and prim[0].key.startswith("ov-")

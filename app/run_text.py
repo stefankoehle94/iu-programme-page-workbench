@@ -3,11 +3,12 @@ button's own label, never an internal run name; the raw log stays under "Show lo
 from __future__ import annotations
 
 LABEL = {"create": "Create page", "rebuild": "Rebuild this page",
-         "recheck": "Re-run checks on this page"}
+         "recheck": "Re-run checks on this page", "keywords": "Keyword research",
+         "pytest": "Run tests", "fetch": "Re-fetch all pages"}
 
 
 def run_line(kind: str, running: bool, exit_code: int | None = None) -> str:
-    what = LABEL.get(str(kind).split("-", 1)[0], kind) if "-" in str(kind) else str(kind)
+    what = LABEL.get(str(kind).split("-", 1)[0], str(kind))
     if running:
         return f"Running: {what}"
     return f"Done: {what}" if exit_code == 0 else f"Failed: {what} (exit {exit_code})"

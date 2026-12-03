@@ -331,4 +331,4 @@ def test_plant_programme_table_broken_log_never_shows_zero_items():
     """PLANT: an unreadable decision log must never read as 'nothing open'."""
     from app.overview import programme_table_html
     html = programme_table_html([_prow(open_items=[], log_broken=True)])
-    assert "log can't be read" in html and ">—<" not in html.split("<td>")[3]
+    assert "Log can&#x27;t be read" in html and ">—<" not in html.split("<td>")[3]

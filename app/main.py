@@ -84,15 +84,19 @@ def start_run(kind: str, args: list[str]) -> bool:
 
 
 @st.fragment(run_every=2)
-def run_panel(kind: str) -> None:
+def run_panel(kind: str, nested: bool = False) -> None:
     """Live log of a background run, refreshed every 2 s without blocking the app. When the
     run ends, the whole screen reloads once so strip and inbox show the outcome."""
     s = data.run_status(RUNS, kind)
     watching = st.session_state.get(f"_watch_{kind}")
     if s["running"]:
         st.info(f"{run_text.run_line(kind, True)}. You can switch screens; it keeps going.")
-        with st.expander("Show log"):                         # part 10: raw log on demand
-            st.code(s["log"][-8000:] or "starting…")
+        if nested:                        # inside Inputs: a toggle, never a second expander
+            if st.toggle("Show log", key=f"log-{kind}"):
+                st.code(s["log"][-8000:] or "starting…")
+        else:
+            with st.expander("Show log"):                     # part 10: raw log on demand
+                st.code(s["log"][-8000:] or "starting…")
         st.session_state[f"_watch_{kind}"] = True
     elif watching and s["exit_code"] is not None:
         st.session_state[f"_watch_{kind}"] = False
@@ -267,16 +271,20 @@ def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
     from app import request_agent
     chat = st.session_state.get("chat")                  # R1: a ready chat confirmation leads
-    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"))
-    for i, c in enumerate(cards[:SHOWN]):
-        _wait_card(c, by_id, lead=i == 0 and not talking)  # else the top card's button leads
+    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold")
+                   and (chat.draft.get("kind") != "new" or chat.draft.get("source_url")))  # enabled only
+    lead = not talking                                    # else the first card with buttons leads
+    for c in cards[:SHOWN]:
+        if _wait_card(c, by_id, lead=lead):
+            lead = False
     if len(cards) > SHOWN:
         with st.expander(f"Show {len(cards) - SHOWN} more"):
             for c in cards[SHOWN:]:
                 _wait_card(c, by_id)
 
 
-def _wait_card(c: dict, by_id: dict, lead: bool = False) -> None:
+def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
+    """Draws one card; True if it drew decision buttons (so it took the lead if offered)."""
     items = [by_id[x] for x in c["ids"] if x in by_id]
     ident = c["ids"][0] if c["ids"] else f"{c['slugs'][0]}-{c.get('page', '')}"
     with st.container(key=f"wb-exc-ov-{ident}"):
@@ -287,8 +295,9 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> None:
             page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
                      f"{page}' target='_self'>Open this page to decide</a>")
-            return
+            return False
         _decision_buttons(act, items, f"ov-{ident}", primary_first=lead)
+        return True
 
 
 def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
@@ -1144,7 +1153,7 @@ def spend_card(slug: str, req: dict, where: str, note: str | None = None,
                      key=f"kwrun_{where}_{req['id']}"):
             start_run(f"keywords-{slug}", [PY, "-m", "pipeline.keywords", slug,
                                            "--volume", "live"])
-        run_panel(f"keywords-{slug}")
+        run_panel(f"keywords-{slug}", nested=nested)          # step 4 sits in Inputs
 
 
 def _user_resolves(slug: str, exc: dict, reason: str, action=None,
