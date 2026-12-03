@@ -99,6 +99,16 @@ def _page_types(root: Path) -> dict:
     return load_page_types(root if (root / "config/page_types.yaml").is_file() else ROOT)
 
 
+def write_progress(path: Path, data: dict) -> None:
+    """data/pages/<slug>/progress.json for the Workbench's live line (iu13, 2026-12-03):
+    written atomically (tmp file + rename) so a reader never sees half a file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = {**data, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
 def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = None,
           max_rounds: int | None = None) -> tuple[int, str]:
     """The programme's overview page in data/pages/<slug>/ (the only page type since the scope
@@ -139,7 +149,9 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                                prev_inputs=prev.get("accept_inputs"),
                                prev_built_at=prev.get("built_at"),
                                prev_text=prev.get("page_text_fp"), build_cfg=build_cfg)
+    progress = output_dir(req, root) / "progress.json"
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
+                        on_round=lambda d: write_progress(progress, d),
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
                         build_cfg=build_cfg, models=models,
                         source_urls=source_urls(root / "data" / "sources"),
@@ -155,6 +167,8 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
               "request": req}
     out = output_dir(req, root)
     out.mkdir(parents=True, exist_ok=True)
+    write_progress(progress, {"done": True, "status": result["status"],
+                              "rounds": len(result["report"].get("rounds") or [])})
     for name in ("default.html", "page.json"):
         (out / name).unlink(missing_ok=True)      # never leave an older page next to a new report
     if result["page"] is not None:

@@ -77,7 +77,8 @@ def run(runner, doc=None, tmp_path=None, keyword_map=_DEFAULT_MAP, accepted=None
     """Known-good inputs by default, including a keyword map (no check passes without its input).
     accepted / accept_inputs: the user's accepted checks and the inputs fingerprint."""
     src = fx.make_sources(tmp_path)
-    return build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner,
+    on_round = settings.pop("on_round", None)
+    return build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner, on_round=on_round,
                       settings=fx.settings(**settings), build_cfg=fx.build_cfg(), models=M,
                       source_urls=src, sources_cfg=fx.SOURCES_CFG,
                       keyword_map=fx.keyword_map_primary() if keyword_map is _DEFAULT_MAP else keyword_map,
