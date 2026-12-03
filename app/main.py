@@ -462,6 +462,13 @@ def page_detail(prog: dict, row: dict) -> None:
     except (OSError, ValueError):
         recheck = None
     checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
+    try:                                   # sentence ids in findings -> the sentences themselves
+        from pipeline.build.gates import _sentences
+        pj = json.loads((row["path"].parent / "page.json").read_text("utf-8"))
+        st.session_state["_page_sentences"] = {x["id"]: x.get("text", "") for x in _sentences(pj)
+                                               if isinstance(x, dict) and x.get("id")}
+    except (OSError, ValueError, TypeError, AttributeError):
+        st.session_state["_page_sentences"] = {}
     checks = page_checks.merge_open(checks, (rep or {}).get("open_checks") if isinstance(rep, dict) else None)
     try:
         bcfg = load_yaml("config/build.yaml")
@@ -523,7 +530,7 @@ def page_detail(prog: dict, row: dict) -> None:
                                   "primary" if c["name"] == first_need else "secondary")
             rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
             if rest:
-                st.html(page_checks.rows_html(rest))
+                st.html(page_checks.rows_html(rest, st.session_state.get("_page_sentences")))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -556,13 +563,14 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
     else:
         x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
                                         group_of=group_of)
+    sents = st.session_state.get("_page_sentences") or {}
     st.html(f"<div class='wb-check-line'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
-            f" <span class='wb-reason'>{escape(page_checks.reason(c.get('why') or x['why']))}</span></div>")
+            f" <span class='wb-reason'>{escape(page_checks.reason(page_checks.first_fix(c, sents) or x['why']))}</span></div>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row
         _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
-    st.html(page_checks.read_more_html(c, x, keywords=kws))
+    st.html(page_checks.read_more_html(c, x, keywords=kws, sentences=sents))
 
 
 def _check_buttons(c: dict, row: dict, pid: str, x: dict, kind: str = "secondary") -> None:
