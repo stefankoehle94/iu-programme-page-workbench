@@ -197,7 +197,7 @@ def heading_for(section_cfg: dict, programme_name: str, keyword_map: dict | None
 
 
 def writer_input(programme: dict, usable: list[dict], sections: list[dict],
-                 keyword_plan: dict | None = None) -> dict:
+                 keyword_plan: dict | None = None, faq_plan: list[dict] | None = None) -> dict:
     """The writer's whole world: programme name and, per section, its usable facts (plus the
     keyword plan when there is one)."""
     out = {"programme": programme["name"],
@@ -210,6 +210,11 @@ def writer_input(programme: dict, usable: list[dict], sections: list[dict],
         out["faq_questions"] = list(keyword_plan["faq_questions"])
         for s in out["sections"]:
             s["keywords"] = list(keyword_plan["sections"].get(s["key"], []))
+    if faq_plan:
+        # the questions people ask (pipeline/build/faq.py), each answered only from its facts
+        qs = out.setdefault("faq_questions", [])
+        qs += [p["question"] for p in faq_plan if p["question"] not in qs]
+        out["faq_facts"] = {p["question"]: list(p["fact_ids"]) for p in faq_plan}
     return out
 
 

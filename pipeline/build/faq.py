@@ -1,0 +1,222 @@
+"""The page's FAQ from the questions people really ask (the user via Control, 2026-12-03).
+
+Facts writes data/questions/<slug>.json (IU FAQ pages and robots-allowed forums, question
+text only; shape agreed 2026-12-03): per question its topic, sources, `seen` (how many
+sources asked it), the fact fields and live fact ids that answer it, status answerable | gap.
+
+Here:
+- pick(): 6–8 questions (config build.yaml `faq`). Only answerable ones with a fact usable on
+  the page. A lifestyle-fit question (job, family, time, lifestyle) is always picked when a
+  fact answers it; then the most asked question of each topic not yet covered; then the most
+  asked of the rest. Every pick and every skip has a reason (report + rationale).
+- check_faq(): gate `faq_questions` (catalogue row "faq"). Fails when a picked question is
+  missing or its answer cites no fact matched to it. No questions file, or nothing
+  answerable = not run (never a pass). Not in required_checks: until Facts' research has
+  run it shows "not run" without blocking; a fail blocks like every gate.
+- add_user_question(): a question the user adds in the Workbench chat goes into the file
+  (kind "user", status gap until Facts' research matches facts). is_stale(): the file is
+  researched again after `refresh_days`. changes(): what the FAQ gained or lost, with why.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+QUESTIONS = Path("data") / "questions"
+NO_FILE = "no questions file yet (Facts' question research)"
+
+
+def norm(text: str) -> str:
+    return " ".join(str(text or "").split())
+
+
+def question_id(text: str) -> str:
+    """q_ + sha256 of the whitespace-collapsed, lower-cased question (shared with Facts)."""
+    return "q_" + hashlib.sha256(norm(text).lower().encode("utf-8")).hexdigest()[:12]
+
+
+def path_for(slug: str, root: Path = ROOT) -> Path:
+    return root / QUESTIONS / f"{slug}.json"
+
+
+def load_questions(slug: str, root: Path = ROOT) -> dict | None:
+    p = path_for(slug, root)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+# ---------- 1. pick ----------
+
+def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
+    """{picked: [{id, question, topic, seen, fact_ids, why}], skipped: [{id, question,
+    reason}], note}. fact_ids keeps only the matched facts usable on this page."""
+    if doc is None:
+        return {"picked": [], "skipped": [], "note": NO_FILE}
+    limit, low = int(cfg.get("max", 8)), int(cfg.get("min", 6))
+    lifestyle = set(cfg.get("lifestyle_topics") or [])
+    ready, skipped = [], []
+    for item in doc.get("questions") or []:
+        base = {"id": item.get("id") or question_id(item.get("question", "")),
+                "question": norm(item.get("question"))}
+        if item.get("status") != "answerable":
+            skipped.append({**base, "reason": f"gap: {item.get('gap_reason') or 'no fact answers it yet'}"})
+            continue
+        ids = [f for f in item.get("fact_ids") or [] if f in usable_ids]
+        if not ids:
+            skipped.append({**base, "reason": "no matched fact is usable on the page "
+                                              "(a gap, rejected or outdated fact)"})
+            continue
+        ready.append({**base, "topic": item.get("topic") or "other",
+                      "seen": int(item.get("seen") or 1), "fact_ids": ids})
+    ready.sort(key=lambda x: (-x["seen"], x["question"]))
+    picked: list[dict] = []
+
+    def take(x, why):
+        picked.append({**x, "why": why})
+
+    first = next((x for x in ready if x["topic"] in lifestyle), None)
+    if first:
+        take(first, f"lifestyle fit (topic {first['topic']}): always picked when a fact "
+                    f"answers it; asked {first['seen']}×")
+    for x in ready:                                     # one per topic, most asked first
+        if len(picked) >= limit:
+            break
+        if x["id"] not in {p["id"] for p in picked} \
+                and x["topic"] not in {p["topic"] for p in picked}:
+            take(x, f"asked {x['seen']}×; the most asked question on topic {x['topic']}")
+    done = {p["id"] for p in picked}
+    for x in ready:                                     # then the most asked of the rest
+        if len(picked) >= limit:
+            break
+        if x["id"] not in done:
+            take(x, f"asked {x['seen']}×; fills the FAQ once every topic is covered")
+            done.add(x["id"])
+    skipped += [{"id": x["id"], "question": x["question"],
+                 "reason": f"over the limit of {limit} questions (asked {x['seen']}×)"}
+                for x in ready if x["id"] not in done]
+    note = (f"only {len(picked)} answerable question(s), fewer than {low}: said here, never "
+            "padded with unanswered ones" if len(picked) < low else None)
+    return {"picked": picked, "skipped": skipped, "note": note}
+
+
+# ---------- 2./3. the check ----------
+
+def _answers(page: dict) -> dict[str, list[dict]]:
+    sec = next((s for s in page.get("sections") or [] if s.get("key") == "faq"), None) or {}
+    by_id = {s["id"]: s for s in sec.get("sentences") or []}
+    return {norm(i.get("question")).lower(): [by_id[x] for x in i.get("sentence_ids") or [] if x in by_id]
+            for i in sec.get("faq") or []}
+
+
+def answer_problem(sentences: list[dict], fact_ids) -> str | None:
+    """None when the answer has a fact sentence and cites only the question's matched facts."""
+    allowed = set(fact_ids or [])
+    facts = [s for s in sentences if s.get("type") == "fact"]
+    if not facts or not any(set(s.get("fact_ids") or []) & allowed for s in facts):
+        return "the answer has no fact matched to this question"
+    if any(set(s.get("fact_ids") or []) - allowed for s in facts):
+        return "the answer cites a fact not matched to this question"
+    return None
+
+
+def check_faq(page: dict):
+    from pipeline.checks.text import CheckResult, not_run
+    plan = page.get("faq_plan")
+    if plan is None:
+        return not_run("faq_questions", "gate", NO_FILE, {"questions": 0})
+    if not plan:
+        return not_run("faq_questions", "gate", "no answerable question in the questions file",
+                       {"questions": 0})
+    answers, issues = _answers(page), []
+    for p in plan:
+        got = answers.get(norm(p["question"]).lower())
+        if got is None:
+            issues.append(f"missing frequent question: '{p['question']}'")
+        else:
+            why = answer_problem(got, p.get("fact_ids"))
+            if why:
+                issues.append(f"'{p['question']}': {why}")
+    return CheckResult("faq_questions", "gate", not issues, None, issues,
+                       input={"questions": len(plan)},
+                       checked=f"{len(plan)} picked question(s), each answered from its facts")
+
+
+# ---------- 4. keeps updating ----------
+
+def _now(now=None) -> str:
+    return (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def log_changes(slug: str, entries: list[dict], root: Path = ROOT, now=None) -> None:
+    """data/questions/<slug>.changes.jsonl: one line per FAQ change, with its reason."""
+    if not entries:
+        return
+    p = root / QUESTIONS / f"{slug}.changes.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8") as fh:
+        for e in entries:
+            fh.write(json.dumps({"at": _now(now), **e}, ensure_ascii=False) + "\n")
+
+
+def add_user_question(slug: str, text: str, root: Path = ROOT, now=None) -> dict:
+    """The user's question from the Workbench chat. Stored once (same text = same id), as a
+    gap until Facts' question research matches facts to it. Never an answer."""
+    question = norm(text)
+    if not question:
+        raise ValueError("empty question")
+    p = path_for(slug, root)
+    doc = load_questions(slug, root) or {"slug": slug, "generated_at": None, "questions": []}
+    qid = question_id(question)
+    if any(x.get("id") == qid or norm(x.get("question")).lower() == question.lower()
+           for x in doc.get("questions") or []):
+        return {"added": False, "id": qid}
+    at = _now(now)
+    doc.setdefault("questions", []).append({
+        "id": qid, "question": question, "topic": "other",
+        "sources": [{"kind": "user", "url": None, "retrieved_at": at}],
+        "seen": 1, "first_seen": at, "fields": [], "fact_ids": [], "status": "gap",
+        "gap_reason": "new: waits for Facts' question research"})
+    _write_atomic(p, json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+    log_changes(slug, [{"change": "added", "id": qid, "question": question, "by": "user",
+                        "reason": "the user added it in the Workbench chat"}], root, now)
+    return {"added": True, "id": qid}
+
+
+def is_stale(doc: dict | None, now=None, days: int = 30) -> bool:
+    at = (doc or {}).get("generated_at")
+    if not at:
+        return True
+    then = datetime.fromisoformat(str(at).replace("Z", "+00:00"))
+    return ((now or datetime.now(timezone.utc)) - then).days >= days
+
+
+def changes(prev: list[dict] | None, picked: list[dict], skipped: list[dict]) -> list[dict]:
+    """What the page's FAQ gained or lost since the last build, each with its reason."""
+    before = {p["id"]: p for p in prev or []}
+    now_ids = {p["id"] for p in picked}
+    why_out = {s["id"]: s["reason"] for s in skipped}
+    out = [{"change": "added", "id": p["id"], "question": p["question"], "reason": p.get("why", "")}
+           for p in picked if p["id"] not in before]
+    out += [{"change": "removed", "id": i, "question": p["question"],
+             "reason": why_out.get(i, "no longer in the questions file")}
+            for i, p in before.items() if i not in now_ids]
+    return out
+
+
+if __name__ == "__main__":
+    # python -m pipeline.build.faq add <slug> "<question>"   (the Workbench chat)
+    if len(sys.argv) == 4 and sys.argv[1] == "add":
+        print(json.dumps(add_user_question(sys.argv[2], sys.argv[3]), ensure_ascii=False))
+        sys.exit(0)
+    print(__doc__)
+    sys.exit(2)

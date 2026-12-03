@@ -150,6 +150,8 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                                prev_built_at=prev.get("built_at"),
                                prev_text=prev.get("page_text_fp"), build_cfg=build_cfg)
     progress = output_dir(req, root) / "progress.json"
+    from pipeline.build import faq
+    questions = faq.load_questions(slug, root)
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
                         on_round=lambda d: write_progress(progress, d),
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
@@ -158,7 +160,14 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
                         sources_cfg=_yaml(root / "config/sources.yaml"),
-                        revise_from=revise_from)
+                        revise_from=revise_from, questions=questions)
+    # every FAQ change since the last build, with its reason (data/questions/<slug>.changes.jsonl)
+    fp = result["report"].get("faq_plan") or {}
+    if questions is not None:
+        prev_plan = (prev.get("faq_plan") or {}).get("picked") if prev.get("faq_plan") else None
+        result["report"]["faq_changes"] = faq.changes(prev_plan, fp.get("picked") or [],
+                                                      fp.get("skipped") or [])
+        faq.log_changes(slug, [{**c, "by": "build"} for c in result["report"]["faq_changes"]], root)
     report = {**result["report"], "status": result["status"], "accept_inputs": fingerprint,
               "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "inputs": {"facts": {"path": str(facts_path.relative_to(root)),

@@ -47,8 +47,8 @@ def test_merges_1_to_4():
 
 
 def test_visible_count():
-    """docs/checks.md said 13; the real count after merges 1–4 is 14 visible (its 18 was 19)."""
-    assert sum(1 for c in CAT.values() if not c.get("hidden_unless_fail")) == 14
+    """docs/checks.md said 13; 14 after merges 1–4, 15 with the FAQ row (2026-12-03)."""
+    assert sum(1 for c in CAT.values() if not c.get("hidden_unless_fail")) == 15
 
 
 def test_merged_row_is_the_worst_member():

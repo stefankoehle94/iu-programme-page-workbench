@@ -23,10 +23,26 @@ def good_facts():
     return facts
 
 
+FAQ_Q = "Kann ich ohne Abitur studieren?"
+
+
+def with_faq(page, answered=True):
+    """The FAQ section (pipeline/build/faq.py): one picked question, answered from its fact."""
+    page = copy.deepcopy(page)
+    sec = {"key": "faq", "heading": "Häufige Fragen", "table": [],
+           "sentences": [{"id": "s90", "text": "Du kannst mit Abitur oder Fachabitur studieren.",
+                          "type": "fact", "fact_ids": ["f_abitur"]}] if answered else [],
+           "faq": [{"question": FAQ_Q, "sentence_ids": ["s90"]}] if answered else []}
+    keys = [s["key"] for s in page["sections"]]
+    page["sections"].insert(keys.index("next_step") if "next_step" in keys else len(keys), sec)
+    page["faq_plan"] = [{"id": "q_1", "question": FAQ_Q, "fact_ids": ["f_abitur"]}]
+    return page
+
+
 def good_page():
     page = fx.edit_sentence(fx.good_page_with_fact_box(), "s7", text=fx.GOOD_EXTERNAL_SENTENCE,
                             fact_ids=[fx.EXT_FACT_ID])
-    return page
+    return with_faq(page)
 
 
 def _lighthouse(name="good.json"):
@@ -145,6 +161,13 @@ def bad_headings():
 
 def bad_page_design():
     return _html_edit(lambda s: s.find("header").find("a").__setitem__("data-cta", "primary"))
+
+
+def bad_faq():
+    """Planted: the most asked question is picked but missing from the page."""
+    page = fx.edit_sentence(fx.good_page_with_fact_box(), "s7", text=fx.GOOD_EXTERNAL_SENTENCE,
+                            fact_ids=[fx.EXT_FACT_ID])
+    return inputs(page=with_faq(page, answered=False))
 
 
 def bad_lighthouse():

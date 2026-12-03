@@ -363,6 +363,7 @@ def cmd_create(a) -> int:
             return 2
     out = create.create_page(slug, log=print, volume=a.volume, approve_usd=a.approve_usd,
                              research_fn=create.default_research,
+                             questions_fn=create.default_question_research,
                              refresh=a.refresh)
     if a.page:
         from pipeline.build import command

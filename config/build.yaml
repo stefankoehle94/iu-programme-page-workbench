@@ -25,7 +25,7 @@ sections:
   - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, degree, ects, professional_recognition]}   # professional_recognition: Facts 2026-12-03, Bundesportal, only where the entry names the programme
   - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
   - {key: career,      heading: "Was kann ich danach machen?",      heading_template: "Was kann ich mit {programme} danach machen?",   question: true,  fields: [career_fields, next_degree, career_pay, career_demand, career_future]}   # pay/demand/future: Facts 2026-12-03, gaps until their sources are verified
-  - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # Phase 4b step 4: questions from the keyword map (target faq), answers only from facts
+  - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # questions people ask (data/questions, `faq` below) + faq keywords; answers only from facts
   - {key: next_step,   heading: "Dein nächster Schritt",            question: false, fields: []}
 
 # Headings with the programme name (Stefan: "Yes, option A", 2026-12-02). A question section's
@@ -128,6 +128,17 @@ release_worthy:
 loop:
   stop_after_no_progress: 2
 
+# FAQ from the questions people ask (the user via Control, 2026-12-03; pipeline/build/faq.py).
+# Facts researches data/questions/<slug>.json (IU FAQ pages, robots-allowed forums: question
+# text only); the build picks min–max answerable ones: a lifestyle_topics question always when a
+# fact answers it, then the most asked per topic, then the most asked. The file is researched
+# again after refresh_days; a question the user adds in the Workbench chat goes into it.
+faq:
+  min: 6
+  max: 8
+  lifestyle_topics: [lifestyle, job, family, time_per_week]
+  refresh_days: 30
+
 # Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,
 # in this order. The report shows each round's groups (status = worst member).
 check_groups:
@@ -135,7 +146,7 @@ check_groups:
   - {key: tone_voice, label: "Tone & voice", checks: [tone_voice]}
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing]}
-  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design]}
+  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq]}
   - {key: performance, label: "Performance", checks: [lighthouse]}
 
 # Check catalogue (the user via Control, 2026-12-03: "Yes, 13 checks" = docs/checks.md Part 2,
@@ -143,7 +154,7 @@ check_groups:
 # owner from here. members = the code checks behind a row (they keep running, and every gate
 # still blocks on its own); the row's status is its worst member, a missing member = not run.
 # hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
-# as a pipeline error. Count: 16 rows, 14 visible (docs/checks.md said 13; its 18 was 19).
+# as a pipeline error. Count: 17 rows, 15 visible (faq added 2026-12-03; docs/checks.md said 13).
 # seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
 checks:
   claims_backed:
@@ -283,6 +294,15 @@ checks:
     pass_example: "Banner, logo and an outline header button."
     fail_example: "Logo without the banner."
     owner: pipeline
+  faq:
+    label: "FAQ answers the questions people ask"
+    group: structure
+    members: [faq_questions]
+    ui_line: "The FAQ answers the most asked questions (lifestyle fit included), each only from its matched facts."
+    threshold: "Every picked question (config build.yaml faq: 6–8, answerable only) on the page; every answer cites only facts matched to its question"
+    pass_example: "„Kann ich das Studium neben dem Vollzeitjob schaffen?“ answered with the duration and learning-method facts."
+    fail_example: "A most-asked question left out, or an answer citing a fact that does not answer it."
+    owner: writer
   lighthouse:
     label: "Fast and accessible"
     group: performance
@@ -326,6 +346,7 @@ check_fixes:
   one_primary_cta:   {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
   headings:          {owner: code, action: {label: "Edit the heading template", button: edit_rule}}
   page_design:       {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
+  faq_questions:     {owner: writer, action: {label: "Add or check the questions in the Workbench chat", button: rebuild}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
 # Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.

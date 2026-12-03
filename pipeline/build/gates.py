@@ -703,4 +703,12 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_price_label(page, facts_by_id,
                               price_label or (build_cfg or {}).get("price_label")),
             check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
-                                  min_fit)]
+                                  min_fit)] + (
+        # FAQ from the questions file: only a page built with one has a plan; without it the
+        # catalogue row "faq" has no member result and shows "not run" (never a pass)
+        [_check_faq(page)] if "faq_plan" in page else [])
+
+
+def _check_faq(page: dict) -> CheckResult:
+    from pipeline.build.faq import check_faq
+    return check_faq(page)

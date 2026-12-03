@@ -159,7 +159,12 @@ def _sections(report, page, build_cfg, derived, fact_doc=None, keyword_map=None)
                                                 f"sections of config/build.yaml"})
             why = f"answers deciding question #{i} in config order"
         elif key == "faq":
-            why = "questions come from the keyword map (target faq), answered from facts"
+            fp = report.get("faq_plan") or {}
+            picks = "; ".join(f"'{p['question']}': {p.get('why', '')}" for p in fp.get("picked") or [])
+            why = ("questions people ask (data/questions), each answered only from its matched "
+                   f"facts. Picked: {picks}" if picks else
+                   "questions come from the keyword map (target faq), answered from facts"
+                   + (f"; {fp['note']}" if fp.get("note") else ""))
         elif key == "next_step":
             why = f"holds the one primary CTA: {(page.get('cta') or {}).get('label', 'none')}"
         else:

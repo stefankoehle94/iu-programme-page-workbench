@@ -136,13 +136,52 @@ def _stopped(pages_dir: Path, slug: str, step: str, outputs: dict) -> dict:
             "outputs": outputs}
 
 
-def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
-                decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
-                log=lambda line: None,
-                volume: str | None = None, approve_usd: float | None = None,
-                refresh: bool = False, research_fn=None) -> dict:
-    """Run the whole process for one page. Returns {status, stopped_at, outputs}.
+def default_question_research(slug: str):
+    """Facts' question research (data/questions/<slug>.json; agreed 2026-12-03)."""
+    from pipeline import questions                     # Facts' module
+    return questions.research_questions(slug)
+
+
+def refresh_questions(slug: str, questions_fn, root: Path = ROOT, log=lambda line: None) -> dict:
+    """The FAQ keeps updating (the user 2026-12-03): a missing or stale questions file
+    (config build.yaml faq.refresh_days) is researched again before Write. An error or a
+    missing hook is reported, never a stop: the page then uses the file as it is."""
+    if questions_fn is None:                      # also: no hook = no read of data/
+        return {"status": "not_run", "reason": "no question research hook"}
+    from pipeline.build import faq
+    from pipeline.build.inputs import load_build_config
+    days = int((load_build_config(root / "config" / "build.yaml").get("faq") or {})
+               .get("refresh_days", 30)) if (root / "config" / "build.yaml").exists() else 30
+    if not faq.is_stale(faq.load_questions(slug, root), days=days):
+        return {"status": "fresh"}
+    log("▶ Questions research")
+    try:
+        got = questions_fn(slug)
+    except ImportError as e:
+        return {"status": "not_run", "reason": f"Facts' question research is not merged yet ({e})"}
+    except Exception as e:                       # noqa: BLE001 - a FAQ never blocks a page
+        return {"status": "error", "error": f"{type(e).__name__}: {e}"[:300]}
+    return {"status": "researched", "result": got}
+
+
+def create_page(slug: str, *, questions_fn=None, questions_root: Path = ROOT, **kw) -> dict:
+    """Run the whole process for one page. Returns {status, stopped_at, outputs, questions}.
     status: 'ready_to_publish' (released, waits for the user to publish) or 'exception'."""
+    state = {"status": "not_run", "reason": "the run stopped before Write"}
+
+    def before_write():
+        state.clear()
+        state.update(refresh_questions(slug, questions_fn, questions_root, kw.get("log") or (lambda l: None)))
+    out = _create_page(slug, before_write=before_write, **kw)
+    out["questions"] = dict(state)
+    return out
+
+
+def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
+                 decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
+                 log=lambda line: None,
+                 volume: str | None = None, approve_usd: float | None = None,
+                 refresh: bool = False, research_fn=None, before_write=lambda: None) -> dict:
     built = built if built is not None else built_steps()
     built = {"images": built.get("write", False), **built}
     outputs = {}
@@ -155,6 +194,7 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
             return _stopped(pages_dir, slug, step, outputs)
         log(f"▶ {STEP_LABEL[step]}")
         if step == "write":
+            before_write()
             write_started = time.time()
         code, out = runner(step, step_args(step, slug, volume, approve_usd, refresh))
         outputs[step] = {"code": code, "output": out[-4000:]}
@@ -264,7 +304,8 @@ def create_all(slugs: list[str], *, create=create_page, runs_dir: Path = RUNS_DI
 def main_all(volume: str | None = None, approve_usd: float | None = None,
              refresh: bool = False) -> int:
     s = create_all(programme_slugs(), log=print, volume=volume, approve_usd=approve_usd,
-                   refresh=refresh, research_fn=default_research)
+                   refresh=refresh, research_fn=default_research,
+                questions_fn=default_question_research)
     for p in s["programmes"]:
         print(f"{p['slug']}: {p['status']}" + (f" (stopped at {p['stopped_at']})"
                                                if p["stopped_at"] else ""))
@@ -272,7 +313,8 @@ def main_all(volume: str | None = None, approve_usd: float | None = None,
 
 
 def main(slug: str) -> int:
-    out = create_page(slug, log=print, research_fn=default_research)
+    out = create_page(slug, log=print, research_fn=default_research,
+                      questions_fn=default_question_research)
     print(f"Create page {slug}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
     # a stop for an exception is the run working as designed; crashes raise instead

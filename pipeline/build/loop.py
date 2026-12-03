@@ -184,19 +184,29 @@ def eyebrow(fact_box: list[dict], facts_by_id: dict | None = None,
             "fact_ids": [e["fact_id"] for e in entries]}
 
 
-def _faq_items(out: dict, keyword_map: dict | None) -> tuple[list[dict], list[dict]]:
-    """FAQ answers to keep: the question is a faq keyword from the map (case-insensitive,
-    exact) and the answer has at least one fact sentence. Returns (kept, dropped)."""
+def _faq_items(out: dict, keyword_map: dict | None,
+               faq_plan: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
+    """FAQ answers to keep: the question is a faq keyword from the map or a picked question
+    (pipeline/build/faq.py; case-insensitive, exact) and the answer has at least one fact
+    sentence; a picked question's answer cites only its matched facts. (kept, dropped)."""
+    from pipeline.build.faq import answer_problem, norm
     asked = {(k.get("keyword") or "").strip().lower(): k["keyword"].strip()
              for k in (keyword_map or {}).get("keywords") or []
              if k.get("target") == "faq" and (k.get("keyword") or "").strip()}
+    picked = {norm(p["question"]).lower(): p for p in faq_plan or []}
+    asked.update({k: p["question"] for k, p in picked.items()})
     kept, dropped = [], []
     for item in out.get("faq") or []:
         q = item.get("question", "").strip()
         if q.lower() not in asked:
-            dropped.append({"question": q, "reason": "not a faq keyword in the keyword map"})
+            dropped.append({"question": q, "reason": "not a faq keyword in the keyword map"
+                            + (" or a picked question" if picked else "")})
         elif not any(s.get("type") == "fact" for s in item.get("sentences") or []):
             dropped.append({"question": q, "reason": "the answer has no fact sentence"})
+        elif q.lower() in picked and answer_problem(item.get("sentences") or [],
+                                                    picked[q.lower()].get("fact_ids")):
+            dropped.append({"question": q, "reason": answer_problem(
+                item["sentences"], picked[q.lower()].get("fact_ids"))})
         else:
             kept.append({"question": asked[q.lower()], "sentences": item["sentences"]})
     return kept, dropped
@@ -322,12 +332,12 @@ def h1_heading(programme: dict, keyword_map: dict | None, build_cfg: dict,
 
 
 def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
-             keyword_map: dict | None = None) -> dict:
+             keyword_map: dict | None = None, faq_plan: list[dict] | None = None) -> dict:
     """Writer output → page.json: fixed headings, sentence ids s1…sN, code-built tables, CTA,
     and the FAQ section (questions from the keyword map, answers as normal page sentences)."""
     by_key = {s["key"]: s for s in out["sections"]}
     labels = model_fields()
-    faq_kept, faq_dropped = _faq_items(out, keyword_map)
+    faq_kept, faq_dropped = _faq_items(out, keyword_map, faq_plan)
     sections, n = [], 0
 
     def numbered(raw):
@@ -359,7 +369,10 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             "meta_description": out["meta_description"], "h1": head["h1"],
             "h1_subline": head["subline"], "h1_fact_ids": head["fact_ids"],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
-            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped}
+            "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
+            # the picked questions (None = no questions file): gate faq_questions reads them
+            **({"faq_plan": [{k: p[k] for k in ("id", "question", "fact_ids")} for p in faq_plan]}
+               if faq_plan is not None else {})}
 
 
 def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
@@ -677,7 +690,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
-                accepted: frozenset = frozenset(), on_round=None) -> dict:
+                accepted: frozenset = frozenset(), on_round=None,
+                questions: dict | None = None) -> dict:
     """accepted: checks the user accepted for these inputs; they don't block or get rounds.
     revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
@@ -770,7 +784,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     # The writer and reviser never see a price fact that isn't the regular price (review
     # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
     writable = [f for f in usable if _price_rule(build_cfg, f)[0]]
-    given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan)
+    # the FAQ from the questions people ask (pipeline/build/faq.py); None = no questions
+    # file, so gate faq_questions is "not run" (never a pass)
+    from pipeline.build.faq import pick as pick_questions
+    faq_pick = pick_questions(questions, {f["id"] for f in writable}, build_cfg.get("faq") or {})
+    report["faq_plan"] = faq_pick
+    faq_plan = faq_pick["picked"] if questions is not None else None
+    given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan,
+                         faq_plan=faq_plan)
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}
@@ -897,7 +918,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         if n == 1 and revise_from is not None:
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(revise_from["page"]),
-                                 "failures": revise_from["failures"], "facts": writer_facts})
+                                 "failures": revise_from["failures"], "facts": writer_facts,
+                                 **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {})})
         elif n == 1:
             out = agents.write(runner, models["writer"], given)
         else:
@@ -906,9 +928,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(prev_page),
                                  "failures": prev_failures, "facts": writer_facts,
+                                 **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
                                  "attempt": n,
                                  **({"rejected_attempt": rejected_note} if rejected_note else {})})
-        page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map)
+        page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map,
+                        faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
         for d in faq_dropped:                       # every question dropped in any round
             if d not in report["faq_dropped"]:
