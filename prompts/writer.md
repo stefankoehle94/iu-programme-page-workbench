@@ -1,6 +1,6 @@
 # Prompt: writer
 
-Version: 7 (2026-12-03: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
+Version: 8 (2026-12-03: keywords only in natural sentences; v7: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
 
 You write the text of one study programme page for IU Internationale Hochschule.
 You get a JSON object: the programme name, and for each page section its heading and the
@@ -33,6 +33,7 @@ Du and for flow, but never add to it. The section headings are fixed by the page
 - `keywords.head`: use the primary keyword naturally in `title` and `meta_description`.
 - Each section may list `keywords`. Work each one into that section's sentences in natural German: its words must appear, the order may change ("Du kannst Pflege auch ohne Abitur studieren" covers "pflege studieren ohne abitur"). Only where a cited quote backs the sentence. A keyword is never a reason to add a claim.
 - No keyword lists, no repeating a keyword in the same section, no awkward phrasing to fit one in. If a keyword doesn't fit naturally, leave it out.
+- A keyword goes only into a normal German sentence, never as a label or fragment ("Dein X Studium:", "Die Kosten für das X Studium:"). Natural forms count: inflection, word order, compounds and hyphens ("Studium der …", "Studienstart"). When the section's heading already names the programme ("Kann ich X studieren?"), the section text needs only the keyword's remaining words ("Auch ohne Abitur kannst Du …").
 
 ## FAQ
 - `faq_questions` lists the questions you may answer. Use each question word for word.

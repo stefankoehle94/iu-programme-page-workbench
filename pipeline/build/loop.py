@@ -21,7 +21,7 @@ from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
-from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules
+from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, load_glossary, load_rules, readability_reach
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
@@ -229,6 +229,14 @@ def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
                     **{f: c.get(f) for f in ("ui_line", "threshold", "pass_example",
                                               "fail_example")}})
     return out + [r for r in rows if r.get("name") not in used]
+
+
+def readability_gap(target, score, reach: dict) -> float:
+    """Points below the readability target that are worth a reviser round. 0 when there is
+    no target, the target is met, or the subject's words put it out of reach (readability_reach)."""
+    if target is None or score is None or not (reach or {}).get("reachable", True):
+        return 0.0
+    return round(max(0.0, target - score), 1)
 
 
 def group_checks(rows: list[dict], groups: list[dict], catalogue: dict | None = None) -> list[dict]:
@@ -910,9 +918,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         read_score = round(100 * sc["parts"]["readability"], 1)
         # readability is a score, not a gate, but below target it still gets reviser rounds
         # until it is met or the rounds run out (the user, 2026-12-02)
-        read_gap = round(max(0.0, read_target - read_score), 1) \
-            if read_target is not None and "readability" not in sc["not_run"] \
-            and "readability" not in accepted else 0.0
+        # the writer's word choice can still change: out of reach counts only after the
+        # reviser had a round to pick shorter words
+        reach = readability_reach(prose_html(page), rules) if n >= 2 else {"reachable": True}
+        rnd["readability_reach"] = reach
+        if not reach.get("reachable", True):
+            report["readability_out_of_reach"] = reach
+        read_gap = readability_gap(read_target, read_score, reach) \
+            if "readability" not in sc["not_run"] and "readability" not in accepted else 0.0
         read_tried.append({"round": n, "score": read_score})
         # "partly" sentences come with the judge's fix: fixable, so they get reviser rounds
         # like a fail (reset rule 7, Control 2026-12-03); code-copied values are dropped instead

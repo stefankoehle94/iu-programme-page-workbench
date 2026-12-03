@@ -17,6 +17,10 @@ topics:   # topic -> page section (config/build.yaml key)
   # fact field(s) that can answer it. The question is kept only if one of those facts is usable.
   basics:       {section: hero, hints: {}}
   navigational: {section: hero, hints: {}}
+  # A study-model search ("… duales studium") wants to compare models: the section where the
+  # models are compared (durations and weekly time per model), never the hero (Control
+  # 2026-12-03, first real run: the hero can't carry it naturally).
+  study_model:  {section: time_model, hints: {}}
   admission:
     section: admission
     # Fields that don't apply to the programme's degree (fact_fields.yaml `degrees`) are dropped.
@@ -44,9 +48,9 @@ templates:
   - {pattern: "{name} studium",           topic: basics, search_intent: commercial, target: h1,      primary_candidate: true, needs: [{field: study_models}]}
   - {pattern: "{name} bachelor",          topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}], degrees: [bachelor]}
   - {pattern: "{name} master",            topic: basics, search_intent: commercial, target: meta,    needs: [{field: degree}], degrees: [master]}
-  - {pattern: "{name} fernstudium",       topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Fernstudium"}]}
-  - {pattern: "{name} duales studium",    topic: basics, search_intent: commercial, target: heading, needs: [{field: study_models, value_contains: "Dual"}]}
-  - {pattern: "{name} online studieren",  topic: basics, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Fernstudium"}]}
+  - {pattern: "{name} fernstudium",       topic: study_model, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Fernstudium"}]}
+  - {pattern: "{name} duales studium",    topic: study_model, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Dual"}]}
+  - {pattern: "{name} online studieren",  topic: study_model, search_intent: commercial, target: section, needs: [{field: study_models, value_contains: "Fernstudium"}]}
   - {pattern: "iu {name}",                topic: navigational, search_intent: navigational, target: meta, needs: [{field: degree}]}
   # admission
   - {pattern: "{name} studieren ohne abitur",          topic: admission, search_intent: transactional, target: section, needs: [{field: admission_ohne_abitur}]}
