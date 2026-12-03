@@ -34,7 +34,7 @@ def test_config_default_path_has_sections_in_order(cfg):
 
 
 def test_config_has_cta_statuses_and_weights(cfg):
-    assert cfg["cta"]["label"] == "Studienbroschüre anfordern"
+    assert cfg["cta"]["label"] == "Studienplatz sichern"          # the user, 2026-12-03
     assert set(cfg["allowed_statuses"]) == fx.ALLOWED
     assert sum(cfg["quality_weights"].values()) == pytest.approx(1.0)
 
@@ -42,7 +42,7 @@ def test_config_has_cta_statuses_and_weights(cfg):
 def test_config_reads_a_given_path(tmp_path):
     copy = tmp_path / "build.yaml"
     shutil.copy(ROOT / "config" / "build.yaml", copy)
-    text = copy.read_text(encoding="utf-8").replace("Studienbroschüre anfordern", "Testlabel")
+    text = copy.read_text(encoding="utf-8").replace('label: "Studienplatz sichern"', 'label: "Testlabel"')
     copy.write_text(text, encoding="utf-8")
     assert load_build_config(copy)["cta"]["label"] == "Testlabel"
 

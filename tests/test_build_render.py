@@ -36,7 +36,7 @@ def test_same_primary_cta_in_hero_after_cost_and_at_the_end(soup):
     places = [c.find_parent("section")["data-section"] for c in ctas]
     assert places == ["hero", "cost", "next_step"]
     assert {c.name for c in ctas} == {"a"}
-    assert {c.get_text(strip=True) for c in ctas} == {"Studienbroschüre anfordern"}
+    assert {c.get_text(strip=True) for c in ctas} == {"Studienplatz sichern"}   # the user, 2026-12-03
     assert {c["href"] for c in ctas} == {"#"}
 
 

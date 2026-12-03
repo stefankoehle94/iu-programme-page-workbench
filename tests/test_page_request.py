@@ -76,7 +76,7 @@ def test_plant_fails_validation_naming_input(pt, path):
     assert errs and any(ns["EXPECT_IN_ERROR"] in e for e in errs), (path.stem, errs)
 
 
-@pytest.mark.parametrize("stage,step", [("exploring", "brochure"), ("comparing", "advisor"),
+@pytest.mark.parametrize("stage,step", [("exploring", "secure_place"), ("comparing", "advisor"),
                                         ("deciding", "apply")])
 def test_next_step_by_stage(pt, stage, step):
     assert R.next_step(mk(pt, journey_stage=stage), pt)["key"] == step

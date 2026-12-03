@@ -32,8 +32,10 @@ request_defaults:
   seo_target_queries: auto           # auto = from the keyword map
 
 # The one next step a page offers (one primary CTA). href "#" until the thank-you page.
-# brochure = today's CTA (config/build.yaml cta.label).
+# secure_place = the overview's primary CTA (config/build.yaml cta.label; the user 2026-12-03);
+# brochure = its secondary button (cta.secondary).
 next_steps:
+  secure_place: {label: "Studienplatz sichern", href: "#"}
   brochure: {label: "Studienbroschüre anfordern", href: "#"}
   advisor:  {label: "Studienberatung vereinbaren", href: "#"}
   apply:    {label: "Jetzt bewerben", href: "#"}
@@ -42,4 +44,4 @@ page_types:
   overview:
     goal: help_decide
     sections: [hero, cost, admission, time_model, recognition, content, career, faq, next_step]   # order: the user, 2026-12-03
-    next_step: {exploring: brochure, comparing: advisor, deciding: apply}
+    next_step: {exploring: secure_place, comparing: advisor, deciding: apply}

@@ -123,12 +123,17 @@ Each rule: one line, why (source), a good and a bad German example.
 ### Which CTA per journey stage
 | Stage (Handover §5.2) | Visitor | Primary CTA | Why |
 |---|---|---|---|
-| Exploring | first visit, from search | **Studienbroschüre anfordern** (free, no obligation) | lowest commitment; iu.de already uses it; short forms win (R-UPCEA-RFI, R-EAB-FORM) |
+| Exploring | first visit, from search | **Studienplatz sichern** (the user's decision, 2026-12-03); **Studienbroschüre anfordern** as the secondary button | the user chose the apply step as primary; the brochure stays the low-commitment option beside it (R-UPCEA-RFI, R-EAB-FORM) |
 | Comparing | returning, looks at prices and models | **Studienberatung buchen** (or compare programmes) | questions left are personal; contact info is a top frustration when missing (R-RNL-2025) |
 | Deciding | known lead | **Jetzt bewerben** | only once the facts are seen; asking early is pressure (principle 4) |
 
-The overview page is built for **exploring**: its one primary CTA is the brochure. The
-comparing/deciding CTAs belong to later pages or a known visitor, not to this page *(ours)*.
+The overview's one primary CTA is **„Studienplatz sichern"** (the user's decision, 2026-12-03,
+Control question card: "Yes, Studienplatz sichern", chosen after being told this guide calls an
+early apply ask pressure). **„Studienbroschüre anfordern"** is a visible secondary outline
+button (`data-cta="secondary"`) beside it in the hero and at the end. Principle 4 is why the
+rest of the copy stays pressure-free: no urgency, no deadline, no promise around the buttons.
+The button labels themselves are fixed and are never a tone finding. Parked: a brochure pop-up
+for visitors who show no interest (later, with tracking and A/B).
 
 ### Where, and how many
 Gate `one_primary_cta` (approved 2026-12-03, "Yes, same CTA up to 3×"): the buttons marked
@@ -141,11 +146,11 @@ Gate `one_primary_cta` (approved 2026-12-03, "Yes, same CTA up to 3×"): the but
 4. **End of page (next step):** one sentence on what happens next, then the CTA. Long, complex offers convert after the content (R-UNBOUNCE, Weak).
 5. **Sticky bar on mobile:** at most one, only the primary CTA, never covering focused content (R-NNG-STICKY, R-WCAG 2.4.11); evidence for a lift is weak (R-CRE), so it is optional and must be tested.
 6. **FAQ and decision-question sections:** no button; a plain text link to the cost or admission section is allowed *(ours)*.
-- Gut: three identical „Studienbroschüre anfordern" buttons: hero, after cost, end.
-- Schlecht: „Studienbroschüre anfordern", „Jetzt bewerben" and „Beratung buchen" as three equal buttons.
+- Gut: three identical „Studienplatz sichern" buttons (hero, after cost, end), with „Studienbroschüre anfordern" as an outline button beside it in the hero and at the end.
+- Schlecht: „Studienplatz sichern", „Studienbroschüre anfordern" and „Beratung buchen" as three equal primary buttons.
 
 ### The CTA's own words
-- Verb + object, the result is clear: „Studienbroschüre anfordern". Under the button one line: what you get and that it is free and without obligation (only if IU's form confirms it).
+- Verb + object, the result is clear: „Studienplatz sichern", „Studienbroschüre anfordern". Under the button one line: what you get and that it is free and without obligation (only if IU's form confirms it).
 - No urgency („jetzt sofort"), no price promise next to the button (rule 7; R-UCPD).
 
 ## Part 3 — DRAFT design and interaction rules (proposal 2026-12-02, NOT approved, unchanged)

@@ -76,10 +76,18 @@ study_models:
 # (the user via Control, 2026-12-03: "Yes, same CTA up to 3×": hero, after cost, end). A place
 # whose section has no text is skipped. The header keeps an outline (secondary) copy.
 # href "#" until Phase 7 adds the thank-you page. Gate: config/text_rules.yaml cta.max_primary.
+# The primary CTA (the user, 2026-12-03, Control question card: "Yes, Studienplatz sichern"):
+# „Studienplatz sichern" at the same 3 places; the brochure stays as a visible SECONDARY outline
+# button in the hero and at the end (data-cta="secondary", never a second primary). href "#"
+# until the thank-you page. Parked: a brochure pop-up (later, with tracking and A/B).
 cta:
-  label: "Studienbroschüre anfordern"
+  label: "Studienplatz sichern"
   href: "#"
   places: [hero, cost, next_step]
+  secondary:
+    label: "Studienbroschüre anfordern"
+    href: "#"
+    places: [hero, next_step]
 
 # "Kurz und knapp" fact box right after the hero (Phase 4b step 2): built by code from usable
 # facts only, never by a model. A field without a usable fact is left out (it's a gap).
@@ -272,8 +280,8 @@ checks:
     members: [one_primary_cta]
     ui_line: "One next step: the same brochure button, at most 3 times."
     threshold: "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)"
-    pass_example: "„Studienbroschüre anfordern“ in the hero, after cost and at the end."
-    fail_example: "„Studienbroschüre anfordern“ and „Jetzt bewerben“ as primary buttons."
+    pass_example: "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it."
+    fail_example: "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."
     owner: code
   headings:
     label: "Headings ask the visitor's question"

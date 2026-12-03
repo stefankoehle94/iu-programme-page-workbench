@@ -53,6 +53,8 @@
 {% endfor %}
 {# The primary CTA, above the fold; repeated after cost and at the end (config build.yaml cta.places). #}
 {% if cta_in_hero %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
+{# The brochure: a visible secondary outline button next to the primary (the user, 2026-12-03). #}
+{% if page.cta.secondary and "hero" in page.cta.secondary.places %}<a class="cta cta-secondary" data-cta="secondary" href="{{ page.cta.secondary.href }}">{{ page.cta.secondary.label }}</a>{% endif %}
 </div>
 {% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
 {% else %}{# No photo (brief images.mode none, or none passed the rules): IU's frame in cyan with an icon. #}
@@ -86,6 +88,7 @@
 {% endif %}
 {# The same primary CTA (one label, one target) after cost and at the end (the user, 2026-12-03). #}
 {% if s.key in cta_places %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
+{% if page.cta.secondary and s.key in page.cta.secondary.places %}<a class="cta cta-secondary" data-cta="secondary" href="{{ page.cta.secondary.href }}">{{ page.cta.secondary.label }}</a>{% endif %}
 </div>
 {% endif %}
 </div>
