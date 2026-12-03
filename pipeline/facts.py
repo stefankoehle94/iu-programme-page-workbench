@@ -1135,29 +1135,47 @@ def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
     return {r["id"]: r.get("extract") or {} for r in rules}
 
 
+def _programme_name(slug: str) -> str | None:
+    path = ROOT / "config" / "programmes.yaml"
+    progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
+        if path.exists() else []
+    return next((p.get("name") for p in progs if p.get("slug") == slug), None)
+
+
 def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | None = None,
-                      source_ids=None) -> list[dict]:
-    """Proposals read by rule from independent pages a source rule found for this programme:
-    one per line matching the rule's line_pattern (quote = the whole line, word for word)."""
+                      source_ids=None, programme_name: str | None = None) -> list[dict]:
+    """Proposals read by rule from independent pages a source rule found for this programme, or
+    from shared official pages (for every programme): one per line matching the rule's
+    line_pattern (quote = the whole line, word for word). Spec options (2026-12-03):
+    join_next: n -> the line plus the next n lines, joined by a space (a list on the page);
+    needs_programme_name: true -> only if the matched value names the programme."""
     specs, out = _rule_extract_specs(rules), []
     base = Path(sources_dir)
+    name = programme_name or _programme_name(programme)
     for d in sorted(base.iterdir()) if base.exists() else []:
         meta_path = d / "meta.json"
         if not meta_path.exists() or (source_ids is not None and d.name not in source_ids):
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if meta.get("role") != "independent" or meta.get("for_programme") != programme:
+        if meta.get("role") != "independent" or meta.get("for_programme") not in (None, programme):
             continue
         lines = [re.sub(r"\s+", " ", ln).strip()
                  for ln in (visible_text(d.name, base) or "").splitlines()]
+        lines = [ln for ln in lines if ln]
         for key, spec in specs.get(meta.get("rule"), {}).items():
             pattern = re.compile(spec["line_pattern"])
-            for ln in lines:
+            n = int(spec.get("join_next") or 0)
+            for i in range(len(lines)):
+                ln = " ".join(lines[i:i + 1 + n])
                 m = pattern.match(ln)
-                if m:
-                    out.append({"field": key, "value": m.group("value").strip(), "quote": ln,
-                                "model": None, "source_id": d.name,
-                                "proposed_by": f"rule:{meta.get('rule')}"})
+                if not m:
+                    continue
+                value = m.group("value").strip()
+                if spec.get("needs_programme_name") and not (
+                        name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", value, re.I)):
+                    continue
+                out.append({"field": key, "value": value, "quote": ln, "model": None,
+                            "source_id": d.name, "proposed_by": f"rule:{meta.get('rule')}"})
     return out
 
 

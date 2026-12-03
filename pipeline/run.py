@@ -200,7 +200,8 @@ def _facts_one(slug: str, args) -> int:
         from pipeline.brief_source import BRIEFS_DIR
         raws += brief_raws(slug, BRIEFS_DIR, brief_id)
     from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
-    raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources))
+    raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources),
+                              programme_name=programme.get("name"))
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
