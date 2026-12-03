@@ -213,7 +213,8 @@ DUR = "Das Studium dauert 36 Monate."
 
 
 @pytest.mark.parametrize("role,url,extra,field,text,layer", [
-    ("hub", HUB, {"programme": "x"}, "duration", DUR, "programme"),
+    ("hub", HUB, {"programme": "x"}, "contents",                 # duration: model/variant pages
+     "Das Studium vermittelt Grundlagen der Psychologie.", "programme"),
     ("iu_wide", "https://www.iu.de/pruefungen/", {}, "exam_format",
      "Die Prüfung ist eine Klausur online.", "programme"),
     ("independent", "https://akkreditierungsrat.de/a/", {"for_programme": "x"}, "accreditation",

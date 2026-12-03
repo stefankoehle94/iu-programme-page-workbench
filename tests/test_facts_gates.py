@@ -569,7 +569,7 @@ def test_model_field_from_iu_wide_page_rejected(sources_dir, fields):
     """PLANT: a generic IU price page must not back this programme's price."""
     raw = planted("fact_scope_iu_price")["RAW"]
     fact, problems = validate_fact(raw, fields, sources_dir, SOURCES_CFG, programme="x")
-    assert fact is None and any("scope" in p for p in problems)
+    assert fact is None and any("owner" in p for p in problems)
 
 
 def test_iu_field_from_iu_page_ok(sources_dir, fields):
@@ -691,9 +691,10 @@ def test_iu_rule_field_from_programme_page_ok(sources_dir, fields):
 
 
 def test_strict_fields_stay_strict(sources_dir, fields):
-    """price, duration, ects, degree, accreditation: never from IU-wide pages."""
-    from pipeline.facts import BOTH_PAGE_KINDS
-    assert not {"price", "duration", "ects", "degree", "accreditation"} & BOTH_PAGE_KINDS
+    """price, duration, ects, degree, accreditation: never from IU-wide pages (owner_pages)."""
+    owners = {f["key"]: f["owner_pages"] for f in fields}
+    assert not any("iu_wide" in owners[k] for k in ("price", "duration", "ects", "degree",
+                                                     "accreditation"))
     fact, problems = validate_fact(planted("fact_scope_iu_price")["RAW"], fields, sources_dir,
                                    SOURCES_CFG, programme="x")
     assert fact is None

@@ -79,9 +79,16 @@ def publisher_for(url: str, sources_cfg: dict) -> dict | None:
     return None
 
 
-def owner_of(meta: dict) -> str:
+def page_role(meta: dict) -> str:
+    """The page role for owner_pages: hub, model, variant, iu_wide, independent, brief, or
+    "other" for a snapshot without a known role (fetch always sets one; "other" is not ranked
+    and not refused by the owner rule, the other gates still apply)."""
     role = meta.get("role")
     return role if role in OWNERS else "other"
+
+
+def owner_of(meta: dict) -> str:
+    return page_role(meta)
 
 
 def record_fields(fact: dict, meta: dict, page_text: str, sources_cfg: dict,
