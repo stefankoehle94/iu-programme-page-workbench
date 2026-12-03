@@ -704,7 +704,9 @@ def page_detail(prog: dict, row: dict) -> None:
         qdoc = json.loads((ROOT / "data" / "questions" / f"{slug}.json").read_text("utf-8"))
     except (OSError, ValueError):
         qdoc = None
-    st.html(faq_view.plan_html(rep, qdoc, exception_view.when))
+    topics = {t["key"]: t.get("label") or t["key"] for t in _cfg("config/question_topics.yaml").get("topics") or []
+              if isinstance(t, dict) and t.get("key")}
+    st.html(faq_view.plan_html(rep, qdoc, exception_view.when, topics))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
