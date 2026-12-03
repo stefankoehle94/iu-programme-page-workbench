@@ -1,0 +1,134 @@
+{
+ "07023cc9901d8981": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote gives 'Median: 4.000 €' for career_pay; publisher (Bundesagentur für Arbeit) and data_as_of (2025) match the fact's metadata; not framed as an IU outcome.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "0a1e10b63865c01c": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Matches the quote f8 word for word in meaning. Only the form of address changes (Sie instead of Du), which adds no claim.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "36d20381122bf213": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Outside-world fact stated as an IU outcome: the external quote only says Sozialarbeiter*innen generally work in counselling. Rewrite it as a typical field, e.g. 'Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung', not as a promise ('Du wirst … arbeiten').",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "3be0c3bac65f5d67": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Der Kern passt zum Zitat, aber die Einschränkung „Unter bestimmten Voraussetzungen“ steht nicht im Zitat. Streich sie oder zitiere einen Fakt, der die Voraussetzungen nennt.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "8ae91c0315163e77": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Publisher und 4.000 € Median stimmen, aber das Datum weicht ab: Satz sagt 'Stand 2019', die Quelle hat data_as_of 2025 – auf 'Stand 2025' korrigieren.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "95cc7b20cd30e6c4": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Contradicts the cited fact: the quote says 36 Monate, the sentence says 24 Monate. Change it to 36 Monate.",
+    "verdict": "unsupported"
+   }
+  ],
+  "tone": []
+ },
+ "a1eb12081af47511": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt 359 € regulär nur für das Fernstudium, der Satz gibt den Preis aber für das ganze Studium an. Außerdem fehlen der Preis-Gate-Nachweis (price_kind: \"regular\") und ein Label „Regulärer Preis …“. Bitte „im Fernstudium“ ergänzen und den Preis mit Label und Nachweis zitieren.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "a8443f5790ad470b": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing sentence makes checkable claims ('sehr beliebt', 'krisensicher') with no cited facts. Remove it, or turn it into a fact sentence backed by a cited source (e.g. enrolment figures or labour-market data, named as outside-world facts rather than IU outcomes).",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "cea549bb511944ca": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote f1 gives the same facts: Fernstudium, Vollzeit, 36 Monate. Nothing is added.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "d7f87fff7ac972a2": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "The amount (359 € a month), distance study (Fernstudium) and 'regulär' match the quote. But the price item has no label or price_kind: \"regular\" evidence from the price gate, so it isn't backed as the regular price. The quote also doesn't name the programme 'Testprogramm Studium'. Fix: add the regular-price evidence and label ('Regulärer Preis …'), and cite a fact that names the programme.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "e7d9acbc454f2770": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Promises a guaranteed job (career outcome), which a reader could rely on and no fact backs. Remove the job guarantee or replace it with a cited, labelled outside-world career fact that is not stated as an IU promise.",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "e7e5c6579fafe22d": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Pure transition that introduces the cost overview; it states no amount, condition or other checkable claim.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ }
+}
