@@ -35,6 +35,9 @@ rules:
       prefer: "\\b(1|ein|einen)\\s+Monat"
       decided: "the user decided on 2026-12-02: use '1 Monat' (not 'vier Wochen') for every Fernstudium variant"
   yes_no_fields: [nc, trial_month, semester_abroad, state_recognition]
+  # Overview size (the user, Q5, 2026-12-03: "~28-32 facts per programme"). One fact = one
+  # statement = one field with a live fact. Shown in the fact report; it never blocks a page.
+  overview_budget: {min: 28, max: 32}
   # both_page_kinds was replaced by owner_pages per field (Phase B, 2026-12-03).
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.

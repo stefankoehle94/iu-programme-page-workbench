@@ -109,18 +109,49 @@ def test_planted_no_career_fields_means_no_pay():
 
 
 def test_rejected_career_field_does_not_count_as_named():
-    pay = _f("pay", "career_demand", "Engpass im Beruf Psychologe/Psychologin")
-    kept, _ = career_link([{**JOB, "status": "rejected"}, pay], load_fields())
-    assert kept == [{**JOB, "status": "rejected"}]
+    demand = _f("d", "career_demand", "Engpass im Beruf Psychologe/Psychologin")
+    kept, _ = career_link([JOB, demand], load_fields())                    # control: kept
+    assert {f["id"] for f in kept} == {"job", "d"}
+    kept, rejected = career_link([{**JOB, "status": "rejected"}, demand], load_fields())
+    assert [f["id"] for f in kept] == ["job"] and "BERUFENET" in rejected[0]["problems"][0]
 
 
-def test_demand_and_future_need_the_named_job_too():
-    demand = _f("d", "career_demand", "Engpassberuf: Psychologe/Psychologin")
-    future = _f("u", "career_future", "Substituierbarkeitspotenzial Pilot/in 20 %")
-    kept, rejected = career_link([JOB, demand, future], load_fields())
-    assert {f["id"] for f in kept} == {"job", "d"} and len(rejected) == 1
+def test_planted_short_job_does_not_match_a_longer_word():
+    arzt = _f("a", "career_fields", "Arzt/Ärztin")
+    demand = _f("d", "career_demand", "Engpassberuf: Arzthelfer/in")
+    kept, rejected = career_link([arzt, demand], load_fields())
+    assert [f["id"] for f in kept] == ["a"] and len(rejected) == 1
 
 
-def test_other_fields_pass_untouched():
-    other = _f("p", "price", "359 € im Monat")
-    assert career_link([other], load_fields()) == ([other], [])
+def test_one_form_of_the_job_name_is_enough():
+    demand = _f("d", "career_demand", "Engpassberuf: Psychologe")
+    kept, _ = career_link([JOB, demand], load_fields())
+    assert {f["id"] for f in kept} == {"job", "d"}
+
+
+def test_iu_pages_are_not_asked_for_job_statistics():
+    from pipeline.facts import fields_for_source
+    keys = {f["key"] for f in fields_for_source(
+        {"role": "hub", "programme": "x", "url": "https://www.iu.de/bachelor/x/"},
+        load_fields(), _cfg("sources.yaml"))}
+    assert not keys & set(NEW) and "career_fields" in keys
+
+
+def test_disabled_rule_reason_reaches_the_gap(tmp_path):
+    """The real path: discover() reports the disabled rule, run.py puts it in discovery_none,
+    auto_decide writes it into the gap text."""
+    from pipeline.discover import discover, load_rules
+    from pipeline.fact_decide import auto_decide
+    res = discover({"slug": "x", "name": "X"},
+                   [r for r in load_rules() if r["id"] == "entgeltatlas_occupation"],
+                   _cfg("sources.yaml"), tmp_path)
+    none = {}
+    for d in res["decisions"]:
+        if d["action"] == "none":
+            for k in d["fields"]:
+                none.setdefault(k, []).append(f"{d['rule']}: {d['reason']}")
+    doc = {"facts": [], "rejected": [], "discovery_none": none}
+    doc, _ = auto_decide(doc, [f for f in load_fields() if f["key"] == "career_pay"], tmp_path,
+                         "B.A.", [])
+    reason = doc["gaps"][0]["reason"]
+    assert "no source by rule" in reason and "Entgeltatlas" in reason
