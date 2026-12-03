@@ -323,6 +323,21 @@ check_fixes:
   page_design:       {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
+# Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.
+# reviser = the loop's own rounds; keywords_step = rerun the keyword plan (cached volumes,
+# no spend); facts_research = Facts researches allowed sources (hook agreed with Facts);
+# lighthouse_round = its own fix round; pipeline_team = a bug report. Only a source/host
+# approval or spend is the user's (the card's action for facts is a source upload).
+routing:
+  writer: reviser
+  keywords: keywords_step
+  facts: facts_research
+  measure: lighthouse_round
+  code: pipeline_team
+  pipeline: pipeline_team
+# The stop card's ONE action (plan item 7): the first open check in this owner order.
+stop_card_priority: [facts, keywords, measure, writer, code, pipeline_error, pipeline]
+
 # Rationale: the guideline rows (config guidelines above) that shaped each kind of section.
 rationale_guidelines:
   question: [answer_first, short_sentences]

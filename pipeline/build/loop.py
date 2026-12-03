@@ -661,6 +661,10 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     report["open_checks"] = open_checks(report, build_cfg, settings["max_rounds"],
                                         accepted=names,
                                         inputs={"inputs": accept_inputs, "page_text": text_fp})
+    from pipeline.build.stop_card import stop_card
+    card = stop_card({**report, "status": result["status"]}, build_cfg)
+    if card:
+        report["stop_card"] = card
     return result
 
 

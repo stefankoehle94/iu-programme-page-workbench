@@ -1,0 +1,58 @@
+"""Routing and the stop card (the user's plan, 2026-12-03, items 3 and 7).
+
+route(item, cfg)   where an open check goes: config/build.yaml `routing` maps each owner
+                   (check_fixes) to who fixes it: the reviser, the keyword step, Facts research,
+                   a Lighthouse round or the pipeline team. Only a source/host approval or spend
+                   is the user's.
+stop_card(report, cfg)
+                   for a page the loop did not release: ONE card with what each round tried,
+                   why it stopped, the route of every open check and ONE action with its button
+                   (the first open check in config `stop_card_priority` order).
+Template text only, no model.
+"""
+from __future__ import annotations
+
+
+def route(item: dict, cfg: dict) -> str:
+    owner = "pipeline" if item.get("owner") == "pipeline_error" else item.get("owner")
+    return (cfg.get("routing") or {}).get(owner, "pipeline_team")
+
+
+def _rounds(report: dict) -> list[dict]:
+    out, prev = [], None
+    for r in report.get("rounds") or []:
+        failed = list(r.get("failed") or [])
+        row = {"round": r.get("round"), "agent": r.get("agent"), "failed": failed,
+               "score": (r.get("score") or {}).get("total")}
+        if prev is not None:
+            row["fixed"] = sorted(set(prev) - set(failed))
+            row["new"] = sorted(set(failed) - set(prev))
+        if r.get("rejected"):
+            row["rejected"] = r["rejected"]
+        out.append(row)
+        prev = failed
+    for fc in report.get("fresh_checks") or []:
+        hit = next((x for x in out if x["round"] == fc.get("round")), None)
+        if hit is not None and not fc.get("agree"):
+            hit["fresh_check"] = fc.get("findings")
+    return out
+
+
+def stop_card(report: dict, cfg: dict) -> dict | None:
+    status = report.get("status") or (report.get("decision") or {}).get("status")
+    if status == "auto_released":
+        return None
+    items = report.get("open_checks") or []
+    order = cfg.get("stop_card_priority") or []
+    rank = {o: i for i, o in enumerate(order)}
+    first = min(items, key=lambda i: rank.get(i.get("owner"), len(order)), default=None)
+    action = dict(first["user_action"]) if first else {"label": "Rebuild the page",
+                                                         "button": "rebuild"}
+    if first:
+        action["for"] = first["name"]
+        action["why"] = first.get("why_not_fixed")
+    return {"title": "Not released",
+            "stopped": report.get("stopped") or (report.get("decision") or {}).get("reason"),
+            "rounds": _rounds(report),
+            "routes": {i["name"]: route(i, cfg) for i in items},
+            "action": action}

@@ -100,6 +100,9 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
         elif page_status == "auto_released":
             why = (f"the page was released after {n_rounds} round(s); this check doesn't block "
                    f"the release, so no more rounds were spent on it; still: {last}")
+        elif owner == "writer" and "no progress" in str(report.get("stopped") or ""):
+            why = (f"{n_rounds} round(s) of revising, the last ones without progress "
+                   f"({report['stopped']}); still: {last}")
         elif owner == "writer" and n_rounds < max_rounds:
             owner = "pipeline_error"
             why = (f"the pipeline stopped after {n_rounds} of {max_rounds} rounds although the "
