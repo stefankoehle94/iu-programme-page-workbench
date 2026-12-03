@@ -119,6 +119,23 @@ def default_research(slug: str, fields: list[str]) -> dict:
     return research(slug, fields)
 
 
+def _stopped(pages_dir: Path, slug: str, step: str, outputs: dict) -> dict:
+    """A stop before Write (Control 2026-12-03): progress.json says where the run stopped and
+    how old the page on screen is, so the Workbench never shows an old page as current."""
+    from pipeline.build.command import write_progress
+    folder = Path(pages_dir) / slug
+    rep = folder / "report.json"
+    page_from = (datetime.fromtimestamp(rep.stat().st_mtime, timezone.utc)
+                 .isoformat(timespec="seconds") if rep.exists() else None)
+    msg = (f"Stopped at {STEP_LABEL[step]}; "
+           + (f"the page shown is from {page_from}." if page_from else "no page yet."))
+    write_progress(folder / "progress.json", {"done": True, "status": "exception",
+                                              "stopped_at": step, "page_from": page_from,
+                                              "message": msg})
+    return {"status": "exception", "stopped_at": step, "page_from": page_from,
+            "outputs": outputs}
+
+
 def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
                 decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
                 log=lambda line: None,
@@ -135,7 +152,7 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
             _exception(decisions_dir, slug, step, "not_built",
                        f"{STEP_LABEL[step]} is not built yet, so the page can't be made "
                        "properly. The run stopped here instead of skipping it.", {"step": step})
-            return {"status": "exception", "stopped_at": step, "outputs": outputs}
+            return _stopped(pages_dir, slug, step, outputs)
         log(f"▶ {STEP_LABEL[step]}")
         if step == "write":
             write_started = time.time()
@@ -148,7 +165,9 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
                        f"{STEP_LABEL[step]} failed (exit {code}): "
                        f"{(out.strip().splitlines() or ['no output'])[-1][:200]}",
                        {"step": step, "exit_code": code})
-            return {"status": "exception", "stopped_at": step, "outputs": outputs}
+            if step == "write":
+                return {"status": "exception", "stopped_at": step, "outputs": outputs}
+            return _stopped(pages_dir, slug, step, outputs)
     path = Path(pages_dir) / slug / "report.json"
     if not path.exists() or (write_started and path.stat().st_mtime < write_started):
         # an old report.json from the last run never counts for this run

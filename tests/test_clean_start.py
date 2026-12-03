@@ -101,11 +101,16 @@ def test_keywords_never_pay(run):
     assert not (root / "data/keywords/volume_spend.jsonl").exists()
 
 
+def _page_files(root):
+    """Page output other than progress.json (a stop writes only its "stopped at" line)."""
+    return [f for f in (root / "data/pages").rglob("*") if f.is_file() and f.name != "progress.json"]
+
+
 def test_plant_no_brief_stops_at_research_with_no_page(tmp_path, offline):
     root = cs.make_root(tmp_path / "root")
     (root / f"data/briefs/{cs.SLUG}.yaml").unlink()
     out = _create(root)
-    assert out["stopped_at"] == "research" and not (root / "data/pages").exists()
+    assert out["stopped_at"] == "research" and not _page_files(root)
 
 
 def test_plant_a_crashing_step_stops_the_run_with_its_reason(tmp_path, offline):
@@ -117,7 +122,7 @@ def test_plant_a_crashing_step_stops_the_run_with_its_reason(tmp_path, offline):
             return 9, "Traceback ...\nRuntimeError: planted keyword crash"
         return real(step, args)
     out = _create(root, broken)
-    assert out["stopped_at"] == "seo" and not (root / "data/pages").exists()
+    assert out["stopped_at"] == "seo" and not _page_files(root)
     open_ = open_exceptions(load_decisions(root / "data/decisions", cs.SLUG))
     assert any(e.get("exception_kind") == "step_failed" and "planted keyword crash" in e["reason"]
                for e in open_)

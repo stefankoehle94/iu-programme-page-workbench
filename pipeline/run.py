@@ -369,7 +369,8 @@ def cmd_create(a) -> int:
         command._log_built(slug, entry["request"], a.page, True, ROOT)
     print(f"Create page {slug}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
-    return 0
+    # a stop before Write means no new page: never ok (Control 2026-12-03)
+    return 1 if out["stopped_at"] not in (None, "write") else 0
 
 
 def main(argv=None) -> int:

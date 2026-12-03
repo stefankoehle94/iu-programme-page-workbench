@@ -524,7 +524,9 @@ def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
         reuse.write(root)
     else:
         site_m, problems = json.loads(site_path.read_text(encoding="utf-8")), []
-    summary[SITE] = {"problems": problems + reuse.image_problems(site_m, root)}
+    # the shared logo/fonts are not this page's programme: their problems are warnings, never
+    # a stop (Control 2026-12-03: a stale site manifest blocked a Rebuild)
+    summary[SITE] = {"warnings": problems + reuse.image_problems(site_m, root)}
     for slug in programmes:
         manifest, log = select(slug, root, rules)
         if manifest.get("mode") != "none":       # the brief's "none" means no pictures at all
@@ -543,6 +545,11 @@ def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
     return summary
 
 
+def exit_code(summary: dict, programmes: list[str]) -> int:
+    """1 only if one of the requested programmes has a problem of its own."""
+    return 1 if any((summary.get(p) or {}).get("problems") for p in programmes) else 0
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     site = "--site" in args
@@ -553,4 +560,4 @@ if __name__ == "__main__":
         sys.exit(1)
     result = run(slugs, site=site)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    sys.exit(1 if any(v["problems"] for v in result.values()) else 0)
+    sys.exit(exit_code(result, slugs))
