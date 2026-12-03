@@ -222,3 +222,16 @@ def test_progress_pseudo_names_and_open_null():
     assert lv.progress_line(p, CFG) == ("Round 3 of 6 · reviser fixing partly backed sentences, "
                                         "Readability, the fresh check's findings · 2 checks still open")
     assert lv.progress_line({"done": True, "status": "exception", "rounds": 4}, CFG) is None
+
+
+def test_contract_build_writer_and_workbench_reader(tmp_path):
+    """Build's write_progress → the Workbench's live line (same keys, same file)."""
+    import json
+    from pipeline.build.command import write_progress
+    f = tmp_path / "progress.json"
+    write_progress(f, {"round": 2, "max_rounds": 6, "agent": "reviser",
+                       "fixing": ["tone_voice", "partly_backed"], "open": 3})
+    line = lv.progress_line(json.loads(f.read_text()), CFG)
+    assert line == "Round 2 of 6 · reviser fixing Tone & voice, partly backed sentences · 3 checks still open"
+    write_progress(f, {"done": True, "status": "exception", "rounds": 4})
+    assert lv.progress_line(json.loads(f.read_text()), CFG) is None
