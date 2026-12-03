@@ -46,6 +46,16 @@ CFG = {
 }
 
 
+def _with_publishers(c):
+    """Fact record (Phase B): every tier-2 host names a publisher and licence."""
+    c["publishers"] = {h: {"publisher": f"Herausgeber {h}", "licence": "Zitat mit Quellenangabe"}
+                       for h in (c.get("tiers", {}).get(2, {}).get("domains") or [])}
+    return c
+
+
+_with_publishers(CFG)
+
+
 def planted(name):
     return runpy.run_path(str(PLANTED / f"{name}.py"))
 

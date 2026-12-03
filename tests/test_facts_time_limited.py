@@ -21,6 +21,16 @@ CFG = {
 }
 
 
+def _with_publishers(c):
+    """Fact record (Phase B): every tier-2 host names a publisher and licence."""
+    c["publishers"] = {h: {"publisher": f"Herausgeber {h}", "licence": "Zitat mit Quellenangabe"}
+                       for h in (c.get("tiers", {}).get(2, {}).get("domains") or [])}
+    return c
+
+
+_with_publishers(CFG)
+
+
 def tlp(value, quote, today=TODAY):
     assert hasattr(facts, "time_limit_problems"), "time_limit_problems is missing in pipeline/facts.py"
     return facts.time_limit_problems(value, quote, today)

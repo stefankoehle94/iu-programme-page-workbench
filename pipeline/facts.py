@@ -21,6 +21,7 @@ import yaml
 
 from urllib.parse import urlsplit
 
+from pipeline.fact_record import record_fields
 from pipeline.fetch import tier_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -247,6 +248,16 @@ def visible_text(source_id: str, sources_dir: Path) -> str | None:
     if d is None:
         return None
     return (d / "text.txt").read_text(encoding="utf-8").split(FAQ_MARKER)[0]
+
+
+def _page_title(d: Path) -> str:
+    """The <title> of a snapshot, for the fact record's source title ("" if none)."""
+    html_path = Path(d) / "snapshot.html"
+    if not html_path.exists():
+        return ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", html_path.read_text(encoding="utf-8"),
+                  re.IGNORECASE | re.DOTALL)
+    return " ".join(m.group(1).split()) if m else ""
 
 
 def quote_in_source(quote: str, source_id: str, sources_dir: Path) -> bool:
@@ -790,6 +801,11 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     fact["layer"], fact["scope"] = page_layer(meta)
     if meta.get("variant"):                  # e.g. 180-ects-de: never stands for another variant
         fact["variant"] = meta["variant"]
+    # fact record (docs/fact_model.md §1, Phase B): statement, source, used_in, owner
+    fact, record_problems = record_fields(fact, meta, visible_text(sid, sources_dir) or "",
+                                          sources_cfg, title=_page_title(d), field=field)
+    if record_problems:
+        return None, record_problems
     expired = apply_valid_until(fact, today)
     if expired:                                            # fail closed: already over
         return None, expired

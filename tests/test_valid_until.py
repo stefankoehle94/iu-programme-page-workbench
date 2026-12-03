@@ -24,6 +24,16 @@ CFG = {
 }
 
 
+def _with_publishers(c):
+    """Fact record (Phase B): every tier-2 host names a publisher and licence."""
+    c["publishers"] = {h: {"publisher": f"Herausgeber {h}", "licence": "Zitat mit Quellenangabe"}
+                       for h in (c.get("tiers", {}).get(2, {}).get("domains") or [])}
+    return c
+
+
+_with_publishers(CFG)
+
+
 def vu(field, value, quote):
     assert hasattr(facts, "valid_until"), "valid_until is missing in pipeline/facts.py"
     return facts.valid_until(field, value, quote)
