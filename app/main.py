@@ -585,7 +585,7 @@ def page_detail(prog: dict, row: dict) -> None:
     except (OSError, yaml.YAMLError):
         bcfg = {}                            # no config: code names, built-in groups
     gmap = page_checks.group_map(bcfg)
-    checks = page_checks.apply_ui(checks, page_checks.check_ui(bcfg))
+    checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
     groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
     needs = [c for g in groups for c in g["rows"] if c["status"] in ("fail", "not_run")]
     built = rep.get("built_at") if isinstance(rep, dict) else None
