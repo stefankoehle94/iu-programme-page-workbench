@@ -14,6 +14,12 @@ TEMPLATES = ROOT / "templates"
 CTA_SECTION = "next_step"
 
 
+def picture_slots(programme, root=ROOT):
+    """Programme pictures for the template, read at render time (pipeline/images/reuse)."""
+    from pipeline.images.reuse import picture_slots as slots
+    return slots(programme, root)
+
+
 def cited_in_order(page: dict) -> list[str]:
     """Fact ids by first appearance: H1, fact box, sentences in page order, table rows."""
     ids = list(page.get("h1_fact_ids") or [])
@@ -88,5 +94,7 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
     html = env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
                                                         cta_section=CTA_SECTION,
                                                         cta_places=[p for p in places if p != "hero"],
-                                                        cta_in_hero="hero" in places)
+                                                        cta_in_hero="hero" in places,
+                                                        pictures=picture_slots(page.get("programme"),
+                                                                               ROOT))
     return html
