@@ -16,7 +16,8 @@ FIELDS = ["admission_abitur", "price", "duration", "state_recognition", "degree"
 def test_new_programme_without_iu_page_collects_a_brief_in_the_chat():
     d, notes = validate({"kind": "new", "name": "Neufach", "degree": "B.A.",
                          "brief": {"price": "329 € im Monat", "duration": "36 Monate"}},
-                        PROGS, HOSTS, brief_fields=FIELDS)
+                        PROGS, HOSTS, brief_fields=FIELDS,
+                        said="329 € im Monat, 36 Monate")
     assert not notes and d["brief"] == {"price": "329 € im Monat", "duration": "36 Monate"}
     assert ready(d)
     c = confirmation(d, "en")
@@ -27,7 +28,7 @@ def test_plant_brief_field_outside_iu_fields_is_dropped():
     """PLANT: outside-world claims need an official source, not a brief."""
     d, notes = validate({"kind": "new", "name": "Neufach", "degree": "B.A.",
                          "brief": {"career_fields": "Psychotherapeut"}}, PROGS, HOSTS,
-                        brief_fields=FIELDS)
+                        brief_fields=FIELDS, said="Psychotherapeut")
     assert "brief" not in d and notes
 
 
@@ -116,3 +117,48 @@ def test_create_page_from_a_chat_brief_saves_programme_and_brief(root, monkeypat
     assert brief["fields"]["price"][0]["text"] == "329 € im Monat"
     assert brief["provided_by"] == role
     assert started == ["create-neufach"]
+
+
+def test_plant_brief_value_the_user_never_said_is_dropped():
+    """PLANT (review): the model writes a price no user message contains; it must not be saved."""
+    def runner(**k):
+        return {"reply": "ok", "language": "de", "draft": {
+            "kind": "new", "name": "Neufach", "degree": "B.A.",
+            "brief": {"price": "299 € im Monat", "duration": "36 Monate"}}}
+    chat = Chat(PROGS, HOSTS, runner=runner, model="m", brief_fields=FIELDS, top_facts=FIELDS[:5])
+    chat.say("Neufach, B.A., keine iu.de-Seite. Es dauert 36 Monate.")
+    assert chat.draft.get("brief") == {"duration": "36 Monate"}
+
+
+def test_confirmation_shows_every_brief_value():
+    d = {"kind": "new", "name": "Neufach", "degree": "B.A.", "brief": {"duration": "36 Monate"}}
+    assert "duration: 36 Monate" in confirmation(d, "en", top_facts=["duration"])
+
+
+def test_plant_brief_value_with_markup_is_refused():
+    said = "price: <b>329</b> and [x](http://e.x)"
+    d, notes = validate({"kind": "new", "name": "N", "degree": "B.A.",
+                         "brief": {"price": "<b>329</b>", "duration": "[x](http://e.x)"}},
+                        PROGS, HOSTS, brief_fields=FIELDS, said=said)
+    assert "brief" not in d and notes
+
+
+def test_brief_is_dropped_on_an_improve_draft():
+    d, _ = validate({"kind": "improve", "programme": "psychologie", "change": "kürzer",
+                     "brief": {"price": "x"}}, PROGS, HOSTS, brief_fields=FIELDS, said="x")
+    assert "brief" not in d
+
+
+def test_add_a_programme_says_it_set_aside_an_open_draft(root):  # noqa: F811
+    from streamlit.testing.v1 import AppTest
+    from tests.test_sixth_programme import MAIN
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["screen"] = "pages"
+    chat = Chat(PROGS, HOSTS, runner=lambda **k: {}, model="m")
+    chat.draft = {"kind": "improve", "programme": "psychologie", "programme_name": "Psychologie",
+                  "change": "kürzer"}
+    at.session_state["chat"] = chat
+    at.run()
+    next(b for b in at.button if b.key == "ask-add").click().run()
+    msg = at.session_state["chat"].history[-2][1]
+    assert "set aside" in msg and "kürzer" in msg

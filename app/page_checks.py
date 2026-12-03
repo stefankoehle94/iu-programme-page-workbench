@@ -33,7 +33,7 @@ NAMES = {"keyword_minimum": "Keyword minimum", "keyword_fit": "Keyword fit", "re
          "keyword_placement": "Keyword placement", "page_design": "Page design",
          "headings": "Headings", "external_framing": "Outside-world framing",
          "price_label": "Price label", "links": "Links", "top_facts": "Top facts",
-         "build_checks": "Build checks", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
+         "build_checks": "Build checks", "seo": "Basic SEO items", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
 
 
 def _rounds(rep) -> list[dict]:
@@ -93,6 +93,18 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                                  why="; ".join(issues) if st != "pass" else "",
                                  evidence=_as_list(g.get("hits")), history=hist))
             have = {r["name"] for r in rows}
+            # score members (seo, readability) aren't gates: Build pages puts their status in
+            # rounds[].groups[].checks[].members[]. A gate result always wins; an older report
+            # without them leaves them missing, which the catalogue shows as "not run".
+            for grp in rounds[kept - 1].get("groups") or []:
+                for row in (grp.get("checks") or []) if isinstance(grp, dict) else []:
+                    for m in (row.get("members") or []) if isinstance(row, dict) else []:
+                        if (isinstance(m, dict) and isinstance(m.get("name"), str)
+                                and m["name"] not in have and m.get("status") in ORDER):
+                            have.add(m["name"])
+                            rows.append(_row(m["name"], m["status"],
+                                             why="; ".join(str(x) for x in m.get("issues") or [])
+                                             if m["status"] != "pass" else ""))
             for d in rounds[kept - 1].get("diagnosis") or []:
                 if (isinstance(d, dict) and d.get("kind") == "score"
                         and isinstance(d.get("name"), str) and d["name"] not in have):

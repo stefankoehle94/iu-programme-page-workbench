@@ -235,3 +235,33 @@ def test_lead_reason_comes_first_in_the_headline():
     a = {**pc._row("claims_cited", "fail", why="second"), "open": {"name": "claims_cited"}}
     rows = [pc._row("no_unsupported", "fail", why="first"), a]
     assert pc.collapse(rows, CFG)[0]["why"].startswith("second")
+
+
+def _rep(members, gates=()):
+    return {"kept_round": 1, "rounds": [{"gates": list(gates) or [
+        {"name": "keyword_placement", "kind": "gate", "status": "pass", "passed": True, "issues": []}],
+        "groups": [{"key": "seo_keywords", "checks": [{"name": "title_meta_h1", "members": members}]}]}]}
+
+
+def test_score_members_come_from_the_report_groups():
+    """Build pages: seo and readability are score rows, not gates; their status is in
+    rounds[].groups[].checks[].members[]."""
+    rows = pc.check_rows(_rep([{"name": "keyword_placement", "status": "pass"},
+                               {"name": "seo", "status": "fail", "issues": ["meta missing"]}]),
+                         None, {})
+    seo = next(r for r in rows if r["name"] == "seo")
+    assert seo["status"] == "fail" and "meta missing" in seo["why"]
+
+
+def test_plant_old_report_without_member_status_shows_seo_not_run():
+    """PLANT: never a pass it didn't earn."""
+    rows = pc.check_rows(_rep([]), None, {})
+    cfg = {"checks": {"title_meta_h1": {"label": "Title, meta and H1",
+                                        "members": ["keyword_placement", "seo"]}}}
+    r = next(x for x in pc.collapse(rows, cfg) if x.get("row") == "title_meta_h1")
+    assert r["status"] == "not_run" and ("Basic SEO items", "not_run") in r["parts"]
+
+
+def test_gate_result_wins_over_a_group_member_copy():
+    rows = pc.check_rows(_rep([{"name": "keyword_placement", "status": "fail"}]), None, {})
+    assert [r["status"] for r in rows if r["name"] == "keyword_placement"] == ["pass"]

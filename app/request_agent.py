@@ -86,8 +86,15 @@ def _find(progs: list[dict], value: str) -> dict | None:
                  or slug_for(v) == p["slug"]), None)
 
 
+_MARKUP = re.compile(r"[<>`]|\[[^\]]*\]\(")
+
+
+def _norm(t: str) -> str:
+    return " ".join(str(t or "").lower().split())
+
+
 def validate(draft, progs: list[dict], hosts: list[str],
-             brief_fields: list[str] | None = None) -> tuple[dict, list[str]]:
+             brief_fields: list[str] | None = None, said: str | None = None) -> tuple[dict, list[str]]:
     """Only the request fields, each checked. Returns the clean draft and the lines to show
     because something was refused (empty = nothing blocks)."""
     d, notes = {}, []
@@ -135,12 +142,25 @@ def validate(draft, progs: list[dict], hosts: list[str],
                          "one there?")
     raw = draft.get("brief")
     if isinstance(raw, dict) and raw:
-        allowed = set(brief_fields or [])
-        kept = {k: " ".join(str(v).split()) for k, v in raw.items()
-                if k in allowed and isinstance(v, str) and v.strip() and len(v) <= 300}
-        if len(kept) < len(raw):
+        # A brief holds only the user's own words (the model can't invent a fact): each value
+        # must appear in what the user wrote. IU fields only; no markup.
+        allowed, heard = set(brief_fields or []), _norm(said)
+        kept, outside, unheard = {}, False, False
+        for k, v in raw.items():
+            v = " ".join(str(v).split()) if isinstance(v, str) else ""
+            if k not in allowed or not v or len(v) > 300 or _MARKUP.search(v):
+                outside = True
+            elif said is None or _norm(v) not in heard:
+                unheard = True
+            else:
+                kept[k] = v
+        if outside:
             notes.append("A brief can only hold facts IU itself states (like price, duration "
-                         "or admission); outside-world claims need an official source.")
+                         "or admission), in plain words; outside-world claims need an official "
+                         "source.")
+        if unheard:
+            notes.append("I can only save facts in your own words. Please write them as you "
+                         "want them on the page.")
         if kept:
             d["brief"] = kept
     return d, notes
@@ -163,14 +183,15 @@ def confirmation(d: dict, language: str = "en", top_facts: list[str] | None = No
     src = d.get("source_url")
     short = re.sub(r"^https?://(www\.)?", "", src or "")
     given = list((d.get("brief") or {}))
+    shown = "; ".join(f"{k}: {v}" for k, v in (d.get("brief") or {}).items())
     missing = [f for f in (top_facts if top_facts is not None else _settings_top_facts())
                if f not in given]
     if de:
-        brief = (f"Steckbrief: {', '.join(given)}"
+        brief = (f"Steckbrief: {shown}"
                  + (f" · bleibt offen (Lücke): {', '.join(missing)}" if missing else "")) if given else ""
         return (f"Ich lege an: {d['name']} ({d['degree']}) · Übersichtsseite · "
                 + " · ".join(x for x in (f"Quelle: {short}" if src else "", brief) if x))
-    brief = (f"brief: {', '.join(given)}"
+    brief = (f"brief: {shown}"
              + (f" · still open (a gap): {', '.join(missing)}" if missing else "")) if given else ""
     return (f"I'll create: {d['name']} ({d['degree']}) · overview page · "
             + " · ".join(x for x in (f"source: {short}" if src else "", brief) if x))
@@ -218,7 +239,8 @@ class Chat:
             merged = {k: v for k, v in (out.get("draft") or {}).items() if v}
         if isinstance(merged.get("brief"), dict) and isinstance(self.draft.get("brief"), dict):
             merged["brief"] = {**self.draft["brief"], **merged["brief"]}     # the brief grows
-        self.draft, notes = validate(merged, self.progs, self.hosts, self.brief_fields)
+        said = " ".join(t for w, t in self.history if w == "user")
+        self.draft, notes = validate(merged, self.progs, self.hosts, self.brief_fields, said)
         reply = " ".join(notes) if notes else str(out.get("reply") or "").strip()
         if not notes and ready(self.draft):
             reply = (reply + "\n\n" if reply else "") + confirmation(self.draft, self.language,

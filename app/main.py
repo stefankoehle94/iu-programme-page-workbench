@@ -194,6 +194,10 @@ def request_chat_panel(progs: list[dict]) -> None:
         if add.button("Add a programme", key="ask-add",
                       help="The agent asks for the name, the degree and the iu.de page if "
                            "there is one; without a page, only for the missing top facts."):
+            if chat.draft:                         # never drop an open request silently
+                what = chat.draft.get("change") or chat.draft.get("name") or chat.draft.get("kind")
+                chat.history.append(("agent", f"I set aside the open request ({what}). Tell "
+                                              "me if you want it back."))
             chat.draft = {"kind": "new"}
             st.session_state["ask-hold"] = False
             chat.history.append(("agent", "Which programme do you want to add? Tell me its "
@@ -245,7 +249,6 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     try:
         if d["kind"] == "new":
             slug = request_agent.slug_for(d["name"])
-            from datetime import date
             brief = (request_agent.brief_from_draft(d, slug, role, date.today().isoformat())
                      if d.get("brief") else None)
             briefs.add_programme_with_brief(
@@ -283,8 +286,7 @@ def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
     from app import request_agent
     chat = st.session_state.get("chat")                  # R1: a ready chat confirmation leads
-    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold")
-                   )                                       # its button is always enabled
+    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"))
     lead = not talking                                    # else the first card with buttons leads
     for c in cards[:SHOWN]:
         if _wait_card(c, by_id, lead=lead):
@@ -822,7 +824,8 @@ def page_data_panel(prog: dict, nested: bool = False) -> None:
     slug = prog["slug"]
     t_src, t_facts, t_kw = st.tabs(["Sources & brief", "Facts", "Keywords"])
     with t_src:
-        st.write(f"iu.de page: {prog.get('hub_url') or '— (new programme, needs a brief)'}")
+        has_brief = (ROOT / "data" / "briefs" / f"{slug}.yaml").exists()
+        st.write(f"iu.de page: {prog.get('hub_url') or ('— (the programme brief is the source)' if has_brief else '— (new programme, needs a brief: tell the agent in the chat)')}")
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
         st.caption(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
         edit_brief_form(prog, nested=nested)
