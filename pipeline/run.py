@@ -350,10 +350,24 @@ def cmd_create(a) -> int:
     from pipeline import create
     if a.all:
         return create.main_all(volume=a.volume, approve_usd=a.approve_usd, refresh=a.refresh)
-    out = create.create_page(a.programme, log=print, volume=a.volume, approve_usd=a.approve_usd,
+    slug, entry = a.programme, None
+    if a.page:
+        # "Rebuild this page" = the Create-page path for that page (Control 2026-12-03):
+        # sources reused, facts from the cache, research for gaps, keyword plan from the
+        # volume cache (no spend); then logged as a build of that page
+        from pipeline.build import command
+        try:
+            slug, entry = command._page_entry(a.page, ROOT)
+        except ValueError as e:
+            print(e)
+            return 2
+    out = create.create_page(slug, log=print, volume=a.volume, approve_usd=a.approve_usd,
                              research_fn=create.default_research,
                              refresh=a.refresh)
-    print(f"Create page {a.programme}: {out['status']}"
+    if a.page:
+        from pipeline.build import command
+        command._log_built(slug, entry["request"], a.page, True, ROOT)
+    print(f"Create page {slug}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
     return 0
 
@@ -390,6 +404,8 @@ def main(argv=None) -> int:
                        "keywords, write + checks, release decision (stops only for exceptions)")
     target = c.add_mutually_exclusive_group(required=True)
     target.add_argument("--programme", help="one programme slug")
+    target.add_argument("--page", help="a page id (<slug>__overview): the Workbench's "
+                        "'Rebuild this page' (same path as create, cached inputs, no spend)")
     target.add_argument("--all", action="store_true",
                         help="every programme in config/programmes.yaml (Phase 10)")
     c.add_argument("--volume", choices=("none", "dry-run", "live"), default=None,
