@@ -39,3 +39,18 @@ rules:
     fields: [accreditation]
     kind: disabled
     reason: "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
+  # Job statistics (Phase B, Q2/Q4 approved 2026-12-03). The job comes from BERUFENET (career_fields);
+  # these tools are browser apps whose per-job address is not verified yet, so the rules stay
+  # disabled and the fields are gaps with this reason until an address is checked.
+  - id: entgeltatlas_occupation
+    fields: [career_pay]
+    kind: disabled
+    reason: "Entgeltatlas (web.arbeitsagentur.de) is a browser app; the address per job (KldB code from the BERUFENET job page) is not verified yet"
+  - id: ba_engpassanalyse_occupation
+    fields: [career_demand]
+    kind: disabled
+    reason: "Engpassanalyse (statistik.arbeitsagentur.de) is an interactive chart; no verified address per job yet"
+  - id: iab_job_futuromat_occupation
+    fields: [career_future]
+    kind: disabled
+    reason: "IAB Job-Futuromat is a browser app; no verified address per job yet (BIBB QuBe gives occupation fields, not jobs)"

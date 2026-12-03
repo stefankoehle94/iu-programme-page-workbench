@@ -767,6 +767,35 @@ def owner_precedence(facts: list[dict], fields: list[dict]) -> tuple[list[dict],
     return kept, rejected
 
 
+def career_link(facts: list[dict], fields: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Q2 (the user, 2026-12-03), a rule for any programme: a job statistic (fields with
+    needs_named_job: pay, demand, future) is kept only when its value names a job that a live
+    career_fields fact (BERUFENET) names; a field with value_must_contain (pay: "Median") must
+    also say that. (kept, rejected)."""
+    by_key = {f["key"]: f for f in fields}
+    jobs = [_norm(f.get("value")).lower() for f in facts if f["field"] == "career_fields"
+            and f.get("status") not in ("rejected", "conflict") and f.get("value")]
+    kept, rejected = [], []
+    for f in facts:
+        field = by_key.get(f["field"]) or {}
+        value = _norm(f.get("value")).lower()
+        problems = []
+        if field.get("needs_named_job") and not any(j and j in value for j in jobs):
+            problems.append(f"career: '{f['field']}' must name a job that BERUFENET names for "
+                            "this study subject (a live career_fields fact); none is named")
+        must = field.get("value_must_contain")
+        if must and must.lower() not in value:
+            problems.append(f"career: '{f['field']}' must be framed as the market {must} "
+                            f"(\"{must} aller Vollzeitbeschäftigten im Beruf ...\")")
+        if problems and not _fixed(f):
+            rejected.append({"raw": {x: f.get(x) for x in ("field", "value", "quote", "model",
+                                                           "source_id") if f.get(x) is not None},
+                             "problems": problems})
+        else:
+            kept.append(f)
+    return kept, rejected
+
+
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
                   sources_cfg: dict, programme: str | None = None,
                   today: str | None = None) -> tuple[dict | None, list[str]]:
@@ -1216,7 +1245,8 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
     facts, not_owner = owner_precedence(facts, fields)     # one owner page per field
-    rejected += not_owner
+    facts, no_job = career_link(facts, fields)             # Q2: job named by BERUFENET
+    rejected += not_owner + no_job
     facts, conflicts, variants = _settle(facts)
     checked = independent_checked(programme, sources_dir, sources_cfg, selected)
     waiting = waiting_for_hand_saved(programme, sources_dir, sources_cfg)
@@ -1313,7 +1343,8 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     live = [f for f in facts if f.get("status") != "rejected"]
     dead = [f for f in facts if f.get("status") == "rejected"]
     live, not_owner = owner_precedence(live, fields)     # carried-over facts too (Phase B)
-    rejected += not_owner
+    live, no_job = career_link(live, fields)
+    rejected += not_owner + no_job
     live, conflicts, variants = _settle(live)
     out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
            "rejected": rejected}
