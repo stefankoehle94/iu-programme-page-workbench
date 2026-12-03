@@ -405,9 +405,13 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
         return out
 
     def cited(ids):
+        def src(i):                     # the fact's own publisher and date count as backed
+            s = facts_by_id[i].get("source")
+            return s if isinstance(s, dict) else {}
         return [{"id": i, "field": facts_by_id[i]["field"], "model": facts_by_id[i].get("model"),
                  "quote": facts_by_id[i]["quote"], "authority": facts_by_id[i].get("authority"),
-                 "source_url": source_urls.get(facts_by_id[i].get("source_id"))}
+                 "source_url": source_urls.get(facts_by_id[i].get("source_id")),
+                 "publisher": src(i).get("publisher"), "data_as_of": src(i).get("data_as_of")}
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
@@ -910,17 +914,23 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             if read_target is not None and "readability" not in sc["not_run"] \
             and "readability" not in accepted else 0.0
         read_tried.append({"round": n, "score": read_score})
+        # "partly" sentences come with the judge's fix: fixable, so they get reviser rounds
+        # like a fail (reset rule 7, Control 2026-12-03); code-copied values are dropped instead
+        partly = [v["id"] for v in verdict.get("sentences") or [] if v.get("verdict") == "partly"
+                  and not str(v.get("id", "")).startswith(("box:", "table:"))]
+        rnd["partly"] = partly
         if not failed and sc["total"] >= settings["target_score"]:
-            if not kw_missing and not weak and not read_gap:
+            if not kw_missing and not weak and not read_gap and not partly:
                 return finish(this)
-            # passes, but keywords are missing, a section is weak (refinement rubric) or the
-            # page reads too hard: keep the best such round and try again while rounds remain
-            cand_rank = (kw_missing, len(weak), read_gap, -sc["total"])
-            no_progress = candidate is not None and cand_rank[:2] >= candidate[0][:2]
+            # passes, but keywords are missing, a section is weak (refinement rubric), a
+            # sentence is only partly backed or the page reads too hard: keep the best such
+            # round and try again while rounds remain
+            cand_rank = (kw_missing, len(weak), len(partly), read_gap, -sc["total"])
+            no_progress = candidate is not None and cand_rank[:3] >= candidate[0][:3]
             if candidate is None or cand_rank < candidate[0]:
                 candidate = (cand_rank, this)
             if no_progress and not read_gap:
-                # another round fixed neither a keyword nor a weak section: stop spending and
+                # another round fixed no keyword, weak section or partly sentence: stop spending and
                 # release the best candidate (code review 2026-12-02). Not while readability
                 # is below target: that runs until the rounds run out.
                 return finish(candidate[1])

@@ -87,13 +87,20 @@ def check_facts_allowed(page: dict, facts_by_id: dict, allowed: set, source_urls
     return CheckResult("facts_allowed", "gate", not issues, None, issues)
 
 
+def _fact_numbers(fact: dict | None) -> set[str]:
+    """Numbers a fact backs: its quote, plus its own source.data_as_of (the "Stand 2025" a
+    sentence must name for an outside-world fact; Control 2026-12-03, first real run)."""
+    fact = fact or {}
+    src = fact.get("source") if isinstance(fact.get("source"), dict) else {}
+    return set(NUMBER.findall(str(fact.get("quote", "")))) | set(NUMBER.findall(str(src.get("data_as_of") or "")))
+
+
 def check_numbers(page: dict, facts_by_id: dict) -> CheckResult:
     if not _sentences(page):
         return not_run("numbers_in_facts", "gate", "the page has no sentences")
     issues, hits = [], []
     for s in _sentences(page):
-        known = {n for fid in s.get("fact_ids") or []
-                 for n in NUMBER.findall(str((facts_by_id.get(fid) or {}).get("quote", "")))}
+        known = {n for fid in s.get("fact_ids") or [] for n in _fact_numbers(facts_by_id.get(fid))}
         missing = [n for n in NUMBER.findall(s["text"]) if n not in known]
         if missing:
             issues.append(f"{s['id']}: number(s) {', '.join(missing)} not in the cited facts: "
@@ -112,8 +119,7 @@ def check_numbers(page: dict, facts_by_id: dict) -> CheckResult:
                 | {row.get("fact_id") for sec in page.get("sections") or [] for row in sec.get("table") or []}
                 | set(page.get("h1_fact_ids") or [])
                 | {e.get("fact_id") for e in page.get("fact_box") or []})
-    on_page = {n for fid in page_ids
-               for n in NUMBER.findall(str((facts_by_id.get(fid) or {}).get("quote", "")))}
+    on_page = {n for fid in page_ids for n in _fact_numbers(facts_by_id.get(fid))}
     for key in ("title", "meta_description"):
         missing = [n for n in NUMBER.findall(page.get(key) or "") if n not in on_page]
         if missing:
