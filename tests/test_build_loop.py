@@ -43,14 +43,17 @@ class FakeRunner:
             over = self.verdicts[min(n, len(self.verdicts) - 1)] if self.verdicts else {}
             sents = [{"id": k, "verdict": "framing_ok", "reason": "ok"}
                      for k in ("title", "meta_description")]
-            i = 0
-            for sec in self.last_output["sections"]:
-                for s in sec["sentences"]:
-                    i += 1
-                    default = "supported" if s["type"] == "fact" else "framing_ok"
-                    sents.append({"id": f"s{i}", "verdict": over.get(i, default), "reason": "ok"})
+            # verdicts for the page the judge is GIVEN (the payload), like a real judge: the
+            # fresh check (2026-12-03) may judge an earlier, kept round, not the last output
+            items = json.loads(user).get("sentences", [])
+            for item in items:
+                sid = item["id"]
+                if sid.startswith("s") and sid[1:].isdigit():
+                    default = "supported" if item.get("type") == "fact" else "framing_ok"
+                    sents.append({"id": sid, "verdict": over.get(int(sid[1:]), default),
+                                  "reason": "ok"})
             # values the code copied into the fact box / tables: supported unless overridden by id
-            for item in json.loads(user).get("sentences", []):
+            for item in items:
                 if item["id"].startswith(("box:", "table:")):
                     sents.append({"id": item["id"], "verdict": over.get(item["id"], "supported"),
                                   "reason": "ok"})
@@ -241,7 +244,8 @@ def test_pass_in_round_one_is_auto_released_and_the_reviser_is_not_called(tmp_pa
     result = run(runner, tmp_path=tmp_path)
     assert result["status"] == "auto_released"
     assert len(result["report"]["rounds"]) == 1
-    assert (runner.count("writer"), runner.count("judge"), runner.count("reviser")) == (1, 1, 0)
+    # judge: the round's judge plus the fresh check before release (the user 2026-12-03)
+    assert (runner.count("writer"), runner.count("judge"), runner.count("reviser")) == (1, 2, 0)
     assert failed(result["report"]["rounds"][0]) == set()
 
 
