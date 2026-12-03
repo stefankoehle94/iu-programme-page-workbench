@@ -40,6 +40,8 @@
 - Read a per-field blueprint (used_in) from the page builder's own config instead of copying it, so the two can't drift.
 - Phase B Workbench: one commit id per part plus a code review per part caught a nested-expander crash, an invented-value path into the brief and a vacuous test before they shipped.
 
+- 2026-12-03: one stable id (the BERUFENET job id) opened three official tools (BERUFENET, Entgeltatlas, Job-Futuromat). Following a link the official source itself shows beat any name search, and it doubles as the proof that the source names the job.
+
 ## What went wrong
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
   position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
@@ -89,6 +91,8 @@
 - 2026-12-03: listing a field for a whole host (web.arbeitsagentur.de) would also ask unrelated pages on that host (BERUFENET) for it. Host-level allowlists need a path rule when one host serves several tools.
 - A test passed only through a KPI tile label ("0 held back"); removing the tiles exposed it. Assert on the element that carries the meaning, not on any text on the screen.
 - Editing app files while the 4-minute suite ran broke 7 tests mid-run; write tests during a run, change code only after it.
+
+- 2026-12-03: a fixture written from a browser look differed from the page the pipeline really renders (other sentence, other study link). Do one live run before calling a scraper rule done.
 
 ## Change for the real run
 - Screens show only what really works (the user, 2026-12-03): no switch for a scheduler that doesn't exist, no form the agent can ask for in the chat.

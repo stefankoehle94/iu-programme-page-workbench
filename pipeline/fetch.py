@@ -55,10 +55,11 @@ def discover_model_urls(hub_url: str, html: str):
 
 
 def source_id(url: str) -> str:
-    """Stable id from host (without www.) and path, e.g. src_iu-de_a_b."""
+    """Stable id from host (without www.), path and query, e.g. src_iu-de_a_b. The query counts
+    (2026-12-03): job-futuromat.iab.de/?job=58770 and ?job=12345 are different pages."""
     p = urlsplit(url)
     host = p.netloc.lower().removeprefix("www.")
-    parts = [host] + [s for s in p.path.lower().split("/") if s]
+    parts = [host] + [s for s in p.path.lower().split("/") if s] + ([p.query.lower()] if p.query else [])
     slug = "_".join(re.sub(r"[^a-z0-9-]+", "-", s).strip("-") for s in parts)
     return "src_" + slug
 
@@ -467,7 +468,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             else:
                 extra = {"role": page.get("role", "independent"), "for_programme": prog,
                          "render": bool(page.get("render"))}
-                for k in ("rule", "term"):           # which source rule found it (discover.py)
+                for k in ("rule", "term", "job", "job_id"):   # which rule found it, for which job
                     if page.get(k):
                         extra[k] = page[k]
                 sid = snap(page["url"], extra)
