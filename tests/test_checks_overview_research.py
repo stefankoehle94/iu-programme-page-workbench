@@ -1,0 +1,98 @@
+"""The user on the Soziale Arbeit page view (2026-12-03, via Control):
+1. "i dont see an overview of checks ran on the page and their state": every check that ran,
+   grouped, with its state, failed first, visible below the stop card (not under Read more).
+2. A create run that stopped before Write: "This page is from <time>. The last rebuild stopped
+   at <step>", never the old stop card shown as current.
+3. "find it out online the agent should be able to find anything around it": no "accept as
+   gap" recommendation for a fact research hasn't tried yet."""
+import json
+
+from app import advice, loop_view, page_checks
+from tests.test_one_card_per_gap import PID, _gap_and_stop
+from tests.test_sixth_programme import SLUG, _run, _text, root  # noqa: F401
+
+FIELDS = [{"key": "state_recognition", "label": "Staatliche Anerkennung", "authority": "external"}]
+HOSTS = {"state_recognition": ["www.hochschulkompass.de"]}
+
+
+def _gap_row():
+    return {"name": "top_facts", "status": "fail", "issues": ["top fact is a gap: state_recognition"],
+            "open": {"user_action": {"button": "upload_source"}}}
+
+
+# 1 ----------------------------------------------------------------------------------------
+def test_overview_lists_every_check_grouped_failed_first():
+    groups = [{"group": "Facts & trust", "rows": [
+        {"name": "a", "label": "Top facts on the page", "status": "fail"},
+        {"name": "b", "label": "Claims cited", "status": "pass"}]},
+        {"group": "Performance", "rows": [{"name": "c", "label": "Lighthouse", "status": "not_run"}]}]
+    h = page_checks.overview_html(groups)
+    for word in ("Facts &amp; trust", "Performance", "Top facts on the page", "Claims cited",
+                 "Lighthouse", "Failed", "Passed", "Not run"):
+        assert word in h, word
+    assert h.index("Top facts on the page") < h.index("Claims cited")
+
+
+def test_plant_overview_visible_with_a_stop_card(root):  # noqa: F811
+    _gap_and_stop(root)
+    at = _run(screen="workspace", page=SLUG, pid=PID)
+    box = [h.proto.body for h in at.html if "wb-checks-all" in h.proto.body]
+    assert box, "no check overview on the page view"
+    hidden = [h.proto.body for ex in at.expander for h in ex.get("html") if "wb-checks-all" in h.proto.body]
+    assert not hidden, "the overview sits inside an expander"
+    assert "Top facts on the page" in box[0] and "Keyword" in box[0]
+
+
+# 2 ----------------------------------------------------------------------------------------
+REP = {"built_at": "2026-12-03T10:00:00+00:00", "stop_card": {"action": {"button": "rebuild"}}}
+
+
+def test_stale_line_when_the_last_run_stopped_before_write():
+    p = {"done": True, "status": "exception", "stopped_at": "facts", "at": "2026-12-03T12:00:00+00:00"}
+    assert loop_view.stale_run(REP, p) == "facts"
+    assert loop_view.stale_line(REP, p, lambda t: "3 Dec, 11:00") == \
+        "This page is from 3 Dec, 11:00. The last rebuild stopped at Facts."
+
+
+def test_plant_no_stale_line_for_write_an_older_run_or_a_live_run():
+    assert loop_view.stale_run(REP, {"done": True, "stopped_at": "write", "at": "2026-12-03T12:00:00+00:00"}) is None
+    assert loop_view.stale_run(REP, {"done": True, "stopped_at": "facts", "at": "2026-12-03T09:00:00+00:00"}) is None
+    assert loop_view.stale_run(REP, {"round": 1, "stopped_at": "facts", "at": "2026-12-03T12:00:00+00:00"}) is None
+    assert loop_view.stale_run(REP, None) is None
+
+
+def test_plant_page_view_says_stale_instead_of_the_old_stop_card(root):  # noqa: F811
+    page = root / "data/pages" / SLUG
+    rep = json.loads((page / "report.json").read_text())
+    rep.update(stopped="rounds ran out (6)",
+               stop_card={"title": "Not released", "action": {"label": "Rebuild the page", "button": "rebuild"}})
+    (page / "report.json").write_text(json.dumps(rep))
+    (page / "progress.json").write_text(json.dumps(
+        {"done": True, "status": "exception", "stopped_at": "seo", "at": "2099-01-01T00:00:00+00:00"}))
+    at = _run(screen="workspace", page=SLUG, pid=PID)
+    t = _text(at)
+    assert "The last rebuild stopped at Keywords." in t and "This page is from" in t
+    assert not [h for h in at.html if "Not released<" in h.proto.body]
+
+
+# 3 ----------------------------------------------------------------------------------------
+def test_plant_untried_research_never_recommends_a_gap():
+    for research in (None, {"results": {}}, {"results": {"price": {"status": "found"}}}):
+        a = advice.for_check(_gap_row(), FIELDS, HOSTS, research)
+        assert "gap" not in a["recommendation"].lower() and a["button"] == "rebuild", research
+        assert "research" in a["recommendation"].lower() and "Staatliche Anerkennung" in a["recommendation"]
+
+
+def test_research_tried_and_not_found_offers_upload_or_gap():
+    a = advice.for_check(_gap_row(), FIELDS, HOSTS, {"results": {"state_recognition": {"status": "not_found"}}})
+    assert a["button"] == "upload_source" and "known gap" in a["recommendation"]
+
+
+def test_plant_gap_card_leads_with_research_when_untried(root):  # noqa: F811
+    _gap_and_stop(root, tried=False)
+    at = _run(screen="workspace", page=SLUG, pid=PID)
+    prim = [b.proto.label for b in at.button if b.proto.type == "primary"]
+    assert prim == ["Let the agents research it"], prim
+    card = next(h.proto.body for h in at.html if "wb-card-ctx" in h.proto.body)
+    rec = card.split("Recommendation")[1][:300]
+    assert "gap" not in rec.lower()

@@ -9,8 +9,16 @@ from tests.test_sixth_programme import SLUG, _run, _text, root  # noqa: F401
 PID = f"{SLUG}__overview"
 
 
-def _gap_and_stop(root, button="upload_source"):
+def _gap_and_stop(root, button="upload_source", tried=True):
+    """tried: research already looked for it and found nothing (else the gap card leads with
+    research, the user 2026-12-03)."""
     from pipeline.decisions import append_decision
+    if tried:
+        req = root / "data/requests"
+        req.mkdir(parents=True, exist_ok=True)
+        (req / f"{SLUG}__facts.result.json").write_text(json.dumps(
+            {"at": "2026-12-03T10:00:00+00:00",
+             "results": {"state_recognition": {"status": "not_found", "reason": "no page states it"}}}))
     append_decision(root / "data/decisions", SLUG, step="facts", subject="field:state_recognition",
                     action="exception", exception_kind="top_fact_gap",
                     reason="Top fact missing: Staatliche Anerkennung",

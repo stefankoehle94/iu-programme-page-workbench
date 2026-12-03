@@ -226,3 +226,29 @@ def stop_action_enabled(report: dict, open_gap: bool) -> bool:
         return any(isinstance(i, dict) and i.get("name") == act.get("for")
                    for i in (report or {}).get("open_checks") or [])
     return bool(card)
+
+
+# create steps before Write (pipeline/create.py STEP_LABEL); a stop there leaves the old page
+STEP_LABEL = {"research": "Research", "facts": "Facts", "images": "Images", "seo": "Keywords",
+              "write": "Write"}
+
+
+def stale_run(report: dict, progress) -> str | None:
+    """The step a finished create run stopped at, when it stopped before Write and after this
+    page was built: the page on screen is older than the last run. None otherwise (a live
+    run, a stop at Write, an older run, or a time not recorded)."""
+    if not isinstance(progress, dict) or not progress.get("done"):
+        return None
+    step = progress.get("stopped_at")
+    if not isinstance(step, str) or step not in STEP_LABEL or step == "write":
+        return None
+    at, built = _ts(progress.get("at")), _ts((report or {}).get("built_at"))
+    return step if at and built and at > built else None
+
+
+def stale_line(report: dict, progress, when) -> str | None:
+    step = stale_run(report, progress)
+    if not step:
+        return None
+    return (f"This page is from {when((report or {}).get('built_at'))}. "
+            f"The last rebuild stopped at {STEP_LABEL[step]}.")

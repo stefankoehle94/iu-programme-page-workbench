@@ -149,6 +149,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 .wb-group-sum{font:14px/1.4 var(--wb-font);color:var(--wb-muted)}
 .wb-checksum{display:flex;gap:16px;flex-wrap:wrap;font:16px/1.4 var(--wb-font);margin:4px 0 12px}
 .wb-checksum b{font-weight:700}
+.wb-checks-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 24px;margin:4px 0 16px}
+.wb-checks-all h4{font:700 14px/1.4 var(--wb-font);margin:0 0 4px}
+.wb-checks-all ul{list-style:none;margin:0;padding:0}
+.wb-checks-all li{font:14px/1.5 var(--wb-font);margin:2px 0}
 /* Phase B (docs/workbench_design_system.md R5): status as a word, 4 kinds, IU tokens only */
 .wb-check-line{font:16px/1.5 var(--wb-font);color:var(--wb-text);margin:8px 0 4px}
 .wb-reason{color:var(--wb-text);margin-left:8px}

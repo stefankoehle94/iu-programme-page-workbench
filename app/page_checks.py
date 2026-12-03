@@ -156,6 +156,17 @@ def summary_html(rows: list[dict]) -> str:
     return "<div class='wb-checksum'>" + "".join(parts) + "</div>"
 
 
+def overview_html(groups: list[dict]) -> str:
+    """Every check that ran, per group, with its state; failed first (grouped() sorts). The
+    user 2026-12-03: "i dont see an overview of checks ran on the page and their state"."""
+    cols = []
+    for g in groups:
+        rows = "".join(f"<li>{ui.check_tag_html(r['status'])} {_e(r.get('label') or r['name'])}</li>"
+                       for r in g["rows"])
+        cols.append(f"<div><h4>{_e(g['group'])}</h4><ul>{rows}</ul></div>")
+    return "<div class='wb-checks-all'>" + "".join(cols) + "</div>"
+
+
 _SID = re.compile(r"^(s\d+):\s*(.*)$", re.S)
 _QUOTED = re.compile(r"^(.*?):\s*'(.+)'$", re.S)
 _JUDGE = re.compile(r"^(.*?)\s*\(judge\):\s*'(.+?)'\s+[–-]\s+(.+)$", re.S)
