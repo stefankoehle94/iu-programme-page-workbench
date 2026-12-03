@@ -509,14 +509,22 @@ def _topic(programme: str, root: Path) -> str:
     return str(topics[0]) if topics else programme_names(root).get(programme, programme)
 
 
-def run(programmes: list[str], root: Path = ROOT) -> dict:
-    """Select, download, write manifests + logs + templates. Returns a summary per programme."""
+def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
+    """Select, download, write the programmes' manifests + logs. Returns a summary per
+    programme. The committed site assets (logo, fonts: data/images/_site, templates/assets.j2,
+    templates/fonts.css) are rebuilt only when missing or with site=True (`--site`), never by a
+    programme build (Control 2026-12-03)."""
     rules = load_rules(root)
     summary = {}
-    site = site_manifest(root, rules)
-    problems = _download(site["images"] + site["fonts"], root / reuse.IMAGES / SITE, rules)
-    _write_json(root / reuse.IMAGES / SITE / "manifest.json", site)
-    summary[SITE] = {"problems": problems + reuse.image_problems(site, root)}
+    site_path = root / reuse.IMAGES / SITE / "manifest.json"
+    if site or not site_path.is_file():
+        site_m = site_manifest(root, rules)
+        problems = _download(site_m["images"] + site_m["fonts"], root / reuse.IMAGES / SITE, rules)
+        _write_json(site_path, site_m)
+        reuse.write(root)
+    else:
+        site_m, problems = json.loads(site_path.read_text(encoding="utf-8")), []
+    summary[SITE] = {"problems": problems + reuse.image_problems(site_m, root)}
     for slug in programmes:
         manifest, log = select(slug, root, rules)
         if manifest.get("mode") != "none":       # the brief's "none" means no pictures at all
@@ -532,16 +540,17 @@ def run(programmes: list[str], root: Path = ROOT) -> dict:
         summary[slug] = {"slots": [e["slot"] for e in manifest["images"]],
                          "empty_slots": log["empty_slots"],
                          "problems": problems + reuse.image_problems(manifest, root)}
-    reuse.write(root)
     return summary
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    site = "--site" in args
+    args = [a for a in args if a != "--site"]
     slugs = list(programme_names().keys()) if args == ["--all"] else args
     if not slugs:
         print(__doc__)
         sys.exit(1)
-    result = run(slugs)
+    result = run(slugs, site=site)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     sys.exit(1 if any(v["problems"] for v in result.values()) else 0)

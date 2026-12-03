@@ -3,7 +3,7 @@
    Pictures, logo and fonts are embedded (templates/assets.j2, templates/fonts.css, both generated
    by `python -m pipeline.images.reuse write`): the page loads nothing from another host. #}
 {% import "assets.j2" as assets %}
-{% set pics = assets.images.get(page.programme, {}) %}
+{% set pics = pictures or {} %}
 {% set labels = {"fact_box": "Überblick", "content": "Studium", "admission": "Zulassung",
                  "cost": "Kosten", "time_model": "Zeitmodell", "recognition": "Anerkennung",
                  "career": "Karriere", "faq": "FAQ", "next_step": "Infomaterial"} %}

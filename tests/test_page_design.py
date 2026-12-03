@@ -154,9 +154,15 @@ def test_planted_font_hash_mismatch(tmp_path):
 
 def test_committed_manifests_are_clean(tmp_path):
     """The committed image manifests (today the shared logo + fonts) against the frozen
-    snapshots they name (data/sources was wiped on 2026-12-02)."""
+    snapshots they name (data/sources was wiped on 2026-12-02). Only git-tracked files: a
+    programme's untracked build output is never read by a test (Control 2026-12-03)."""
     import shutil
-    shutil.copytree(REPO / "data" / "images", tmp_path / "data" / "images")
+    import subprocess
+    tracked = subprocess.run(["git", "ls-files", "data/images"], cwd=REPO, check=True,
+                             capture_output=True, text=True).stdout.split()
+    for rel in tracked:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO / rel, tmp_path / rel)
     shutil.copytree(REPO / "tests/fixtures/real/data/sources", tmp_path / "data" / "sources")
     paths = sorted((tmp_path / "data" / "images").glob("*/manifest.json"))
     assert paths, "no committed manifest to check (never a vacuous pass)"
@@ -166,7 +172,7 @@ def test_committed_manifests_are_clean(tmp_path):
 
 
 def test_generated_assets_are_in_sync():
-    """templates/assets.j2 and templates/fonts.css are generated from data/images/."""
+    """templates/assets.j2 and templates/fonts.css are generated from data/images/_site only."""
     assert reuse.assets_template(REPO) == (REPO / "templates" / "assets.j2").read_text(encoding="utf-8")
     assert reuse.fonts_css(REPO) == (REPO / "templates" / "fonts.css").read_text(encoding="utf-8")
 
