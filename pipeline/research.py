@@ -6,8 +6,8 @@ It answers per field:
   found           a live fact exists (fact_ids given); a field already found costs no run
   not_found       allowed sources were checked, nothing matched: a gap, no user card
   needs_hand_save the source is hand-saved only: the user saves url as file (a user card)
-  needs_approval  no allowed host or source rule can prove the field, or its rule says the user
-                  must approve one: a user card
+  needs_approval  no allowed host or live source rule can prove the field, or a disabled rule
+                  for it says needs_user: true: a user card
 Only allowed hosts are used (config/sources.yaml); the normal facts step runs at most once per
 call. Its LLM extraction is cached, so unchanged pages cost nothing. Each call is logged to
 data/requests/<slug>__facts.result.json.
@@ -15,6 +15,8 @@ data/requests/<slug>__facts.result.json.
 from __future__ import annotations
 
 import json
+import os
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,13 +60,14 @@ def classify(field: dict, doc: dict, sources_cfg: dict, rules: list[dict]) -> di
     if field.get("authority") == "external":
         mine = [r for r in rules if key in (r.get("fields") or [])]
         live = [r for r in mine if r.get("kind") != "disabled"]
-        if not _hosts_for(key, sources_cfg):
+        if not _hosts_for(key, sources_cfg) and not live:
             return {"status": "needs_approval",
-                    "reason": f"no allowed official host may prove '{key}' "
+                    "reason": f"no allowed official host or source rule may prove '{key}' "
                               "(config/sources.yaml independent_fields); the user must approve one"}
-        if mine and not live and any("approv" in (r.get("reason") or "").lower() for r in mine):
+        flagged = [r for r in mine if r.get("needs_user")]     # explicit, never guessed from text
+        if flagged and not live:
             return {"status": "needs_approval",
-                    "reason": "; ".join(r.get("reason") or "" for r in mine)}
+                    "reason": "; ".join(r.get("reason") or r["id"] for r in flagged)}
         return {"status": "not_found",
                 "reason": "allowed official sources checked, no matching statement"
                           + ("; " + "; ".join(r["reason"] for r in mine if r.get("reason"))
@@ -73,12 +76,33 @@ def classify(field: dict, doc: dict, sources_cfg: dict, rules: list[dict]) -> di
             "reason": "IU's own owner pages were read again; none states it"}
 
 
-def _default_runner(slug: str) -> None:
-    """The normal facts step for one programme, with fresh IU snapshots (allowed hosts only)."""
+def _default_runner(slug: str) -> int:
+    """The normal facts step for one programme on the saved IU snapshots (the refresh loop
+    keeps them fresh; independent sources are found again by rule). Returns its exit code."""
     from argparse import Namespace
 
     from pipeline import run
-    run.cmd_facts(Namespace(programme=slug, all=False, fetch=True, dry_run=False))
+    return run.cmd_facts(Namespace(programme=slug, all=False, fetch=False, dry_run=False))
+
+
+class ResearchBusy(RuntimeError):
+    """Another research or facts run holds this programme's lock."""
+
+
+@contextmanager
+def _lock(root: Path, slug: str):
+    path = Path(root) / "data" / "requests" / f"{slug}__facts.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise ResearchBusy(f"facts research for {slug} is already running ({path})") from None
+    try:
+        os.write(fd, str(os.getpid()).encode())
+        yield
+    finally:
+        os.close(fd)
+        path.unlink(missing_ok=True)
 
 
 def research(slug: str, fields: list[str], root: Path | None = None, run_facts=None,
@@ -95,14 +119,18 @@ def research(slug: str, fields: list[str], root: Path | None = None, run_facts=N
         from pipeline.discover import load_rules
         rules = load_rules()
     doc = _doc(root, slug)
-    ran = False
+    ran, rc = False, None
     if any(not _live_ids(doc, k) for k in fields):
-        (run_facts or _default_runner)(slug)
+        with _lock(root, slug):
+            rc = (run_facts or _default_runner)(slug)
+        # 1 = some sources failed (the rest is usable); anything else non-zero = no result
+        if rc not in (None, 0, 1):
+            raise RuntimeError(f"facts step for {slug} failed (exit {rc}); nothing was classified")
         doc, ran = _doc(root, slug), True
     results = {k: classify(by_key[k], doc, sources_cfg, rules) for k in fields}
     log = root / "data" / "requests" / f"{slug}__facts.result.json"
     log.parent.mkdir(parents=True, exist_ok=True)
-    log.write_text(json.dumps({"slug": slug, "fields": list(fields), "ran_facts_step": ran,
+    log.write_text(json.dumps({"slug": slug, "fields": list(fields), "ran_facts_step": ran, "facts_exit": rc,
                                "results": results,
                                "at": datetime.now(timezone.utc).isoformat(timespec="seconds")},
                               ensure_ascii=False, indent=2), encoding="utf-8")

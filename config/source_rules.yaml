@@ -64,6 +64,7 @@ rules:
   - id: akkreditierungsrat_programme
     fields: [accreditation]
     kind: disabled
+    needs_user: true      # research hook: a user card (hand-saved page), never a silent gap
     reason: "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
   # Job statistics (Phase B, Q2/Q4 approved 2026-12-03; addresses verified by hand in a browser
   # on 2026-12-03, the user: "Yes, find addresses"). kind follow: the job the BERUFENET study page

@@ -17,7 +17,9 @@ from pipeline.research import exit_code, research
 CFG = {"tiers": {1: {"domains": ["www.iu.de"]}, 2: {"domains": ["www.kmk.org"]}},
        "independent_fields": {"www.kmk.org": ["admission_legal_basis"]}}
 RULES = [{"id": "hk", "fields": ["state_recognition"], "kind": "disabled",
-          "reason": "site down; the user must approve another host"}]
+          "reason": "site down; the user must approve another host"},
+         {"id": "acc", "fields": ["accreditation"], "kind": "disabled", "needs_user": True,
+          "reason": "only a hand-saved register page can prove it"}]
 
 
 def _write(root, facts, waiting=None):
@@ -108,12 +110,52 @@ def test_exit_codes():
     assert exit_code({"a": {"status": "needs_approval"}}) == 4
 
 
-def test_real_config_classifies_without_error(tmp_path):
-    """Default config: every real field gets one of the four statuses."""
-    from pipeline.facts import load_fields
-    keys = [f["key"] for f in load_fields()]
+def test_real_config_statuses(tmp_path):
+    """Real config, nothing found: state_recognition has a live rule (Wissenschaftsrat) and
+    career_demand an allowed host, so both are plain gaps; an IU field is not_found."""
     _write(tmp_path, [])
-    res = research("x", keys, root=tmp_path, run_facts=lambda s: None)
-    assert set(res) == set(keys)
-    assert {v["status"] for v in res.values()} <= {"found", "not_found", "needs_hand_save",
-                                                   "needs_approval"}
+    res = research("x", ["state_recognition", "career_demand", "price"], root=tmp_path,
+                   run_facts=lambda s: 0)
+    assert {k: v["status"] for k, v in res.items()} == {
+        "state_recognition": "not_found", "career_demand": "not_found", "price": "not_found"}
+
+
+def test_disabled_rule_flagged_needs_user_asks_the_user(tmp_path):
+    cfg = {**CFG, "independent_fields": {**CFG["independent_fields"],
+                                         "akkreditierungsrat.de": ["accreditation"]}}
+    _write(tmp_path, [])
+    res = research("x", ["accreditation"], root=tmp_path, run_facts=lambda s: 0,
+                   sources_cfg=cfg, rules=RULES)
+    assert res["accreditation"]["status"] == "needs_approval"
+
+
+def test_planted_failing_facts_step_is_never_a_gap(tmp_path):
+    _write(tmp_path, [])
+    with pytest.raises(RuntimeError, match="exit 2"):
+        research("x", ["nc"], root=tmp_path, run_facts=lambda s: 2, sources_cfg=CFG, rules=RULES)
+    assert not (tmp_path / "data" / "requests" / "x__facts.lock").exists()   # lock released
+
+
+def test_busy_lock_refuses_a_second_run(tmp_path):
+    from pipeline.research import ResearchBusy
+    _write(tmp_path, [])
+    lock = tmp_path / "data" / "requests" / "x__facts.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    lock.write_text("123")
+    with pytest.raises(ResearchBusy):
+        research("x", ["nc"], root=tmp_path, run_facts=lambda s: 0, sources_cfg=CFG, rules=RULES)
+
+
+def test_cli_exit_codes(monkeypatch):
+    import pipeline.research as rmod
+    from pipeline import run
+    monkeypatch.setattr(rmod, "research", lambda slug, keys: {k: {"status": "not_found"}
+                                                              for k in keys})
+    assert run.main(["research", "--programme", "x", "--fields", "nc"]) == 3
+    monkeypatch.setattr(rmod, "research", lambda slug, keys: {"nc": {"status": "needs_approval"}})
+    assert run.main(["research", "--programme", "x", "--fields", "nc"]) == 4
+
+    def boom(slug, keys):
+        raise ValueError("unknown fact fields")
+    monkeypatch.setattr(rmod, "research", boom)
+    assert run.main(["research", "--programme", "x", "--fields", "zz"]) == 2

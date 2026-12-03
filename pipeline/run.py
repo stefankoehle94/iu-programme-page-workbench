@@ -338,7 +338,7 @@ def cmd_research(a) -> int:
     from pipeline.research import exit_code, research
     try:
         res = research(a.programme, [k.strip() for k in a.fields.split(",") if k.strip()])
-    except ValueError as e:
+    except (ValueError, RuntimeError) as e:     # unknown field, failed facts step, busy lock
         print(e)
         return 2
     for key, r in res.items():
