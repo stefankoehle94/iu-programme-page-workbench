@@ -97,10 +97,11 @@ def test_page_detail_groups_checks_and_explains_each_failure(root):
     assert not any(e.proto.label[:1] in "✕○!✓" for e in at.expander)   # words, no icons (R5)
     t = _text(at)
     assert "wb-tag-needs'>Failed<" in t and "1 failed" in t and "Not run<" in t   # summary line
-    assert "Lighthouse" in t and "Outside-world framing" in t        # every check on every page
+    cat = yaml.safe_load((root / "config/build.yaml").read_text())["checks"]   # catalogue labels
+    assert cat["lighthouse"]["label"] in t and cat["external_framing"]["label"] in t   # every check
     assert "What the agents tried" in t and "What the button does" in t
     assert "<summary>Read more</summary>" in t and "What you can do" not in t   # one line + Read more
-    line = next(h.proto.body for h in at.html if "wb-check-line" in h.proto.body and "Keyword minimum" in h.proto.body)
+    line = next(h.proto.body for h in at.html if "wb-check-line" in h.proto.body and "Keywords on the page" in h.proto.body)
     assert "60 % &lt; 75 %" in line and "What the agents tried" not in line        # reason visible, detail hidden
     keys = {b.key for b in at.button} | {getattr(b, "key", None) for b in at.get("link_button")}
     for name in ("keyword_minimum", "external_framing"):                        # R10: fail and not run
