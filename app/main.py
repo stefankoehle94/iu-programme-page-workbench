@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (advice, faq_view, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -699,16 +699,6 @@ def page_detail(prog: dict, row: dict) -> None:
     if passed:
         with st.expander(f"Passed · {len(passed)}"):
             st.html(page_checks.rows_html(passed, sents))
-    st.subheader("FAQ on this page")                  # the user via Control 2026-12-03
-    try:
-        qdoc = json.loads((ROOT / "data" / "questions" / f"{slug}.json").read_text("utf-8"))
-    except (OSError, ValueError):
-        qdoc = None
-    topics = {t["key"]: t.get("label") or t["key"] for t in _cfg("config/question_topics.yaml").get("topics") or []
-              if isinstance(t, dict) and t.get("key")}
-    flabels = {f["key"]: f.get("label") or f["key"] for f in _cfg("config/fact_fields.yaml").get("fields") or []
-               if isinstance(f, dict) and f.get("key")}
-    st.html(faq_view.plan_html(rep, qdoc, exception_view.when, topics, flabels))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
