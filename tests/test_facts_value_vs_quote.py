@@ -52,7 +52,7 @@ def fields():
 @pytest.fixture
 def sources_dir(tmp_path):
     d = tmp_path / "sources"
-    prog = {"programme": "x", "role": "hub"}
+    prog = {"programme": "x", "role": "model"}   # price is read from model/variant pages (owner_pages)
     u = "https://www.iu.de/bachelor/x/"
     write_snapshot(d, u + "preise/", page(PROMO_HTML), NOW, 1, prog)
     write_snapshot(d, u + "plain/", page("<p>Vollzeit 36 Monate Preis 359 € mtl.</p>"), NOW, 1, prog)

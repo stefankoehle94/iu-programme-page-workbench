@@ -21,7 +21,7 @@ import yaml
 
 from urllib.parse import urlsplit
 
-from pipeline.fact_record import record_fields
+from pipeline.fact_record import page_role, record_fields
 from pipeline.fetch import tier_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,7 +80,6 @@ def load_rules(path: Path | None = None) -> dict:
 _RULES = load_rules()
 QUOTE_MIN_WORDS = _RULES["quote_min_words"]
 QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
-BOTH_PAGE_KINDS = set(_RULES["both_page_kinds"])        # IU rules: programme or IU-wide pages
 OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared
 YES_NO_FIELDS = set(_RULES.get("yes_no_fields", []))    # "ohne NC" vs "NC" contradicts
 IU_TIER, INDEPENDENT_TIER = 1, 2
@@ -707,17 +706,65 @@ def _fact_id(source_id: str, field: str, model, value: str) -> str:
 
 
 def scope_problems(field: dict, meta: dict, programme: str | None = None) -> list[str]:
-    """Page-kind rule (§3.2): which kind of page may back which field. Used by the gate and
-    by the workbench proof, so both always agree."""
-    out, kind = [], page_kind(meta)
-    both = field["key"] in BOTH_PAGE_KINDS
-    if not both and kind == "iu" and field["scope"] in ("programme", "model"):
-        out.append(f"scope: '{field['key']}' is a programme fact; IU-wide pages may not back it")
-    if not both and kind == "programme" and field["scope"] == "iu":
-        out.append(f"scope: '{field['key']}' is an IU-wide fact; only IU-wide pages may back it")
-    if programme and kind == "programme" and meta.get("programme") != programme:
+    """Owner-page rule (Phase B, 2026-12-03): a field is read only from the page roles in its
+    owner_pages (config/fact_fields.yaml); a programme brief may prove any IU field. Used by the
+    gate and by the workbench proof, so both always agree."""
+    out = []
+    role, owners = page_role(meta), field.get("owner_pages")
+    # "other" = a snapshot without a role (fetch always sets one); external fields: the
+    # authority gate already demands a listed independent host
+    if owners is not None and role not in ("brief", "other") and role not in owners \
+            and field.get("authority") != "external":
+        out.append(f"owner: '{field['key']}' is read only from {', '.join(owners)} pages "
+                   f"(config/fact_fields.yaml owner_pages); this is a {role} page")
+    if programme and page_kind(meta) == "programme" and meta.get("programme") != programme:
         out.append(f"page belongs to programme {meta.get('programme')!r}, not {programme!r}")
     return out
+
+
+def _fixed(f: dict) -> bool:
+    """User input that is never ranked away: the programme brief, or the user's own decision."""
+    return f.get("owner") == "brief" or f.get("decided_by") == "user" \
+        or f.get("status") in HUMAN_STATUSES
+
+
+def owner_precedence(facts: list[dict], fields: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Per field and study-model family, keep only the facts of the best owner role present
+    (owner_pages order); the rest -> rejected with the reason. (kept, rejected).
+    A fact without a model (e.g. an IU-wide rule) stands for every model, so it also competes
+    in each model family of its field. Roles outside owner_pages share the last rank, so none
+    of them is picked over another by chance. Brief and user facts are never ranked away."""
+    by_key = {f["key"]: f for f in fields}
+
+    def rank(f):
+        owners = (by_key.get(f["field"]) or {}).get("owner_pages") or []
+        return owners.index(f["owner"]) if f.get("owner") in owners else len(owners)
+
+    best: dict[tuple, tuple[int, str | None]] = {}       # key -> (rank, role)
+    ranked = [f for f in facts if not _fixed(f)]
+    for f in ranked:
+        fam = _family(f.get("model"))
+        keys = [(f["field"], fam)]
+        if fam is None:   # an all-models fact also competes in every model family
+            keys += [(f["field"], _family(g.get("model"))) for g in ranked
+                     if g["field"] == f["field"] and _family(g.get("model")) is not None]
+        for k in keys:
+            if k not in best or rank(f) < best[k][0]:
+                best[k] = (rank(f), f.get("owner"))
+    kept, rejected = [], []
+    for f in facts:
+        k = (f["field"], _family(f.get("model")))
+        if _fixed(f) or rank(f) <= best[k][0]:
+            kept.append(f)
+            continue
+        rejected.append({"raw": {x: f.get(x) for x in ("field", "value", "quote", "model",
+                                                       "source_id", "proposed_by")
+                                 if f.get(x) is not None},
+                         "problems": [f"owner: '{f['field']}' for {f.get('model') or 'all models'}"
+                                      f" is read from the {best[k][1]} page; this "
+                                      f"{f.get('owner')} page is not used "
+                                      "(docs/fact_model.md §2)"]})
+    return kept, rejected
 
 
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
@@ -1168,6 +1215,8 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
         else:
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
+    facts, not_owner = owner_precedence(facts, fields)     # one owner page per field
+    rejected += not_owner
     facts, conflicts, variants = _settle(facts)
     checked = independent_checked(programme, sources_dir, sources_cfg, selected)
     waiting = waiting_for_hand_saved(programme, sources_dir, sources_cfg)
@@ -1194,7 +1243,9 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8")) if d else {}
     if not meta.get("url"):
         return [f"source {fact.get('source_id')!r} not found; the fact cannot be proven now"]
+    fact.setdefault("owner", page_role(meta))       # facts saved before Phase B have none
     out = authority_problems(field, meta["url"], sources_cfg)
+    out += scope_problems(field, meta, fact.get("programme"))     # owner pages (Phase B)
     out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),
                           fact.get("model"), fact["source_id"], sources_dir, meta.get("model") or model_page_model(meta))
     if field["key"] == "price" and not (_euros(fact.get("value", "")) &
@@ -1261,6 +1312,8 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
         ids.add(f["id"])
     live = [f for f in facts if f.get("status") != "rejected"]
     dead = [f for f in facts if f.get("status") == "rejected"]
+    live, not_owner = owner_precedence(live, fields)     # carried-over facts too (Phase B)
+    rejected += not_owner
     live, conflicts, variants = _settle(live)
     out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
            "rejected": rejected}

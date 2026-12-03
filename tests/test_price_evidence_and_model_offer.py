@@ -31,7 +31,7 @@ def page(body):
 
 def snap(d, path, body, extra=None, url=U):
     write_snapshot(d, url + path + "/", page(body), NOW, 1,
-                   extra or {"programme": "x", "role": "hub"})
+                   extra or {"programme": "x", "role": "model"})   # owner_pages: price from model pages
     return SID + path
 
 
