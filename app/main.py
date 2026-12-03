@@ -27,7 +27,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, ui, run_text, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, run_text, fact_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -360,103 +360,6 @@ def _decide(items: list[tuple[str, dict]], choice: str, reason: str) -> None:
     for slug, kw in lines:
         decisionlog.append_decision(DECISIONS, slug, **kw)
     st.rerun()
-
-
-def _brief_inputs(key: str, prefill: dict | None, fields: list[dict]) -> dict:
-    """The programme-brief inputs (inside a form), prefilled from an existing brief."""
-    pre = prefill or {}
-    label_of = {f["key"]: f["label"] for f in fields}
-    roles = [""] + briefs.load_roles()
-    b1, b2 = st.columns(2)
-    provided_by = b1.selectbox("Provided by (role)", roles,
-                               index=roles.index(pre["provided_by"])
-                               if pre.get("provided_by") in roles else 0, key=f"{key}_by",
-                               help="A role or team at IU, never a person's name. "
-                                    "Roles: config/briefs.yaml")
-    try:
-        at = date.fromisoformat(str(pre.get("provided_at"))) if pre.get("provided_at") else None
-    except ValueError:
-        at = None
-    provided_at = b2.date_input("Provided on", value=at, format="YYYY-MM-DD", key=f"{key}_at")
-    pre_rows = [{"field": label_of.get(k, k), "study model": r.get("model") or "",
-                 "statement": r.get("text", "")}
-                for k, rows in (pre.get("fields") or {}).items() for r in rows
-                if k in label_of]
-    models = sorted({r["study model"] for r in pre_rows if r["study model"]})
-    model_text = st.text_input("Study models (comma separated)", value=", ".join(models),
-                               placeholder="e.g. fernstudium, duales-studium", key=f"{key}_models")
-    st.caption("One row per statement, written as IU states it (the pipeline quotes it word "
-               "for word). Leave the study model empty when it holds for all. Fields: "
-               + " · ".join(f["label"] + (f" ({f['hint']})" if f["hint"] else "") for f in fields))
-    cols = ["field", "study model", "statement"]
-    rows = st.data_editor(
-        pd.DataFrame(pre_rows, columns=cols) if pre_rows
-        else pd.DataFrame({c: pd.Series(dtype="str") for c in cols}),
-        num_rows="dynamic", key=f"{key}_rows", **WIDE,
-        column_config={"field": st.column_config.SelectboxColumn(
-            "field", options=list(label_of.values()), required=True)})
-    img = pre.get("images") or {}
-    mode = st.selectbox("Pictures", briefs.IMAGE_MODES,
-                        index=briefs.IMAGE_MODES.index(img.get("mode", "none"))
-                        if img.get("mode") in briefs.IMAGE_MODES else 0, key=f"{key}_mode",
-                        format_func=lambda m: {
-                            "none": "none: IU design without photos (cyan hero, icons)",
-                            "upload": "upload: IU's own photos attached to this brief",
-                            "pool": "pool: photos from other IU pages, picked by rule",
-                            "generate": "generate: AI pictures (not available yet)"}[m])
-    topics = st.text_input("Picture topics (only for pool, comma separated)",
-                           value=", ".join(img.get("topics") or []), key=f"{key}_topics",
-                           placeholder="e.g. campus, studierende, beratung")
-    photos = st.file_uploader("Photos (only for upload)", type=["jpg", "jpeg", "png", "webp"],
-                              accept_multiple_files=True, key=f"{key}_photos")
-    st.caption("One row per photo: its file name, the place on the page, who took it and when, "
-               "a German alt text that only describes the picture, and the rights.")
-    pcols = ["file name", "slot", "source", "alt", "rights"]
-    pre_photos = [{"file name": f.get("file", "").rsplit("/", 1)[-1], "slot": f.get("slot", ""),
-                   "source": f.get("source", ""), "alt": f.get("alt", ""),
-                   "rights": f.get("rights", "")} for f in img.get("files") or []]
-    photo_rows = st.data_editor(
-        pd.DataFrame(pre_photos, columns=pcols) if pre_photos
-        else pd.DataFrame({c: pd.Series(dtype="str") for c in pcols}),
-        num_rows="dynamic", key=f"{key}_photo_rows", **WIDE,
-        column_config={"slot": st.column_config.SelectboxColumn(
-            "slot", options=list(briefs.SLOTS), required=True)})
-    return {"provided_by": provided_by, "provided_at": provided_at, "models": model_text,
-            "rows": rows, "mode": mode, "topics": topics,
-            "photos": {briefs.safe_name(p.name): p.getvalue() for p in photos or []},
-            "photo_rows": photo_rows, "label_to_key": {v: k for k, v in label_of.items()}}
-
-
-def edit_brief_form(prog: dict, nested: bool = False) -> None:
-    """Improve an existing programme (2026-12-02): add or edit the brief that supplements its
-    IU page. Logged who=user; Create page uses it on the next run."""
-    slug = prog["slug"]
-    fact_fields = load_yaml("config/fact_fields.yaml")
-    fields = briefs.brief_fields(fact_fields)
-    current = briefs.load_brief(ROOT, slug)
-    folder = ROOT / "data" / "briefs" / slug
-    stored = {p.name for p in folder.glob("*") if p.is_file()} if folder.is_dir() else set()
-    title = "Edit programme brief" if current else "Add a programme brief"
-    # inside the collapsed Inputs block a second expander can't nest (R4): a toggle opens it
-    with (st.container() if nested else st.expander(title)):
-        if nested and not st.toggle(title, key=f"brief-open-{slug}"):
-            return
-        st.caption("IU-internal facts the IU page lacks, and the picture choice. Only fields IU "
-                   "itself can prove; outside-world claims need an official source.")
-        with st.form(f"brief_{slug}"):
-            raw = _brief_inputs(f"edit_{slug}", current, fields)
-            if st.form_submit_button("Save brief"):
-                brief, photos, err = briefs.collect_brief(slug, prog["name"],
-                                                          prog.get("degree", ""), raw, stored)
-                if err or not brief:
-                    st.error(err or "Fill in at least one statement.")
-                    return
-                try:
-                    briefs.edit_brief(ROOT, brief, photos=photos, fact_fields=fact_fields)
-                except ValueError as e:
-                    st.error(str(e))
-                    return
-                st.success("Brief saved and logged. Click Create page to use it.")
 
 
 # ---------- screen 2: page workspace ----------
@@ -822,13 +725,14 @@ def page_data_panel(prog: dict, nested: bool = False) -> None:
     """Sources, brief, facts and keywords of the programme behind its overview page (kept in
     the reset: 'facts and keyword panels'). No daily-check switch: nothing schedules it."""
     slug = prog["slug"]
-    t_src, t_facts, t_kw = st.tabs(["Sources & brief", "Facts", "Keywords"])
+    t_src, t_facts, t_kw = st.tabs(["Sources", "Facts", "Keywords"])
     with t_src:
         has_brief = (ROOT / "data" / "briefs" / f"{slug}.yaml").exists()
         st.write(f"iu.de page: {prog.get('hub_url') or ('— (the programme brief is the source)' if has_brief else '— (new programme, needs a brief: tell the agent in the chat)')}")
         own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug]
         st.caption(f"{len(own)} saved pages · {sum(s['status'] != 'ok' for s in own)} broken")
-        edit_brief_form(prog, nested=nested)
+        st.caption("To add or change facts IU's page lacks, tell the agent in the chat on the "
+                   "Overview (Improve a page). It asks only for what is missing.")
     with t_facts:
         decision_log_panel(prog)
     with t_kw:
@@ -1131,6 +1035,17 @@ def decision_log_panel(prog: dict) -> None:
     st.write(f"**{acc} accepted** · {sum(f.get('status') == 'rejected' for f in facts.values())} "
              f"rejected or merged · gaps: "
              f"{', '.join(g['field'] for g in doc.get('gaps', [])) or 'none'}")
+    # the fact format (docs/fact_model.md §1): statement · source · where the page uses it
+    bcfg = load_yaml("config/build.yaml")
+    shown_facts = fact_view.fact_rows(list(facts.values()), labels, bcfg.get("sections") or [],
+                                      tuple(bcfg.get("allowed_statuses") or ()))
+    st.markdown("**Facts the page may use**")
+    if shown_facts:
+        st.dataframe(pd.DataFrame(shown_facts), height=320,
+                     column_config={"Link": st.column_config.LinkColumn("Link")}, **WIDE)
+    else:
+        st.caption("None yet: no fact is accepted.")
+    st.markdown("**Decisions per fact**")
     rows, labels = [], _labels(slug)
     for subj, d in now.items():
         f = facts.get(subj, {})

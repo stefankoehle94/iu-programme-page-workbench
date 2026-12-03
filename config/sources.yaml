@@ -84,6 +84,11 @@ independent_fields:
   www.iab.de:                    [career_future]
   www.bibb.de:                   [career_future]
   www.destatis.de:               [career_pay]
+# Path-level allowlist (the user, 2026-12-03: "add a path-level rule for web.arbeitsagentur.de"):
+# "host/path/" prefix -> fields. Only Entgeltatlas pages prove pay; BERUFENET pages on the same
+# host are never asked for it.
+independent_paths:
+  web.arbeitsagentur.de/entgeltatlas/: [career_pay]
 # The pipeline never requests these hosts (their robots.txt blocks robots). Only a person saves
 # a page there; `python -m pipeline.run import-source` stores it as hand-saved (Stefan, 2026-12-02).
 hand_saved_only_hosts: [antrag.akkreditierungsrat.de, zfu.de]   # zfu.de: Q3, blocks named AI crawlers

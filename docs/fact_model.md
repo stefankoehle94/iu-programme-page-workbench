@@ -85,7 +85,7 @@ Decided by the user (2026-12-03, answered in the Control window, relayed by Cont
 - **Q4 New hosts: "Yes, all four".** Statistik der BA (Engpassanalyse), IAB, BIBB and Destatis
   may prove external career/job-market facts. Which field each host proves goes into
   config/sources.yaml `independent_fields` in Phase B.
-- **Q5 Fact count: ~28–32 per programme** is right.
+- **Q5 Fact count: ~28–32 per programme** is right. **Changed 2026-12-03 (Phase B): "Lower target to ~24–28"**, because one statement per field reaches at most 27 (Bachelor) / 26 (Master). The value is the statement; the writer makes the sentences ("No, value is enough").
 
 ## 3. Sources for external claims
 
@@ -168,7 +168,7 @@ official source from section 3. A missing one is a gap. The statements are shape
 **FAQ** — no own facts; answers reuse the facts above.
 **Dein nächster Schritt** — no own facts.
 
-Total: 28 core facts per programme, up to 32 when the optional ones exist (Q5: ~28–32 is right).
+Total: 28 core facts per programme in this list, up to 32 with the optional ones. Counted as one statement per field, a full programme reaches 27 (Bachelor) / 26 (Master), so the target is ~24–28 (the user, 2026-12-03).
 
 ## 5. Text for the style guide (Build pages merges it into docs/style_guide.md; Q1–Q4 decided)
 

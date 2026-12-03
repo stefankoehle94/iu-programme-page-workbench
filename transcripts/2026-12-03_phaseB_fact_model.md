@@ -56,3 +56,43 @@ relayed by Control: "Yes, start Phase B"). Tests first, one commit per part.
 
 ## Time
 About 3 hours, including 4 code reviews and 8 full test runs (3248 tests green).
+
+---
+
+# Follow-up (same day): target 24–28, career sources per job
+
+## The user's answers (relayed by Control)
+- Career addresses: "Yes, find addresses". Verify them, respect robots.txt, add a path-level rule
+  for web.arbeitsagentur.de, and enable only verified rules. No spend.
+- Fact count: "Lower target to ~24–28".
+- Statement: "No, value is enough". The writer makes the sentences.
+
+## What was built
+- `66e010f`: `overview_budget {24, 28}` in config, the doc and the tests. A new guard checks
+  that a full programme can still reach the target.
+- `9506c15`: career pay and future-proof facts per job, for any programme.
+  - Verified by hand in a browser:
+    - the BERUFENET study page links its job ("Psychologe/Psychologin, Hochschulberuf",
+      `beruf/58770`);
+    - the same id opens Entgeltatlas `entgeltatlas/beruf/58770` and the IAB Job-Futuromat
+      `?job=58770`.
+  - New discover kind `follow`: from the parent rule's page, take the job link, fill the
+    address, then fetch with robots.txt, allowlist and rendering as usual.
+  - `independent_paths`: only `/entgeltatlas/` on web.arbeitsagentur.de proves pay.
+  - Each rule says where its page gives the data date:
+    - Entgeltatlas: footer "Datenstand: Entgeltatlas 2025";
+    - IAB: "auf Basis der technologischen Möglichkeiten im Jahr 2022". The page's
+      "Stand: 31.12.2024" belongs to its job counts, so it is not used.
+  - Values are read by rule (no LLM). The statement names the job; the IAB fact adds
+    "keine Prognose".
+  - `source_id` now keeps the URL query: `?job=A` and `?job=B` overwrote each other before.
+- Live run (no LLM, 2026-12-03), all 5 programmes got both facts, e.g.:
+  - Psychologie: median 5.336 €, 7% of tasks automatable;
+  - BWL: 7.958 €, 50%;
+  - Soziale Arbeit: 4.997 €, 9%.
+
+## Open issues
+- `career_demand` (Engpassanalyse) stays a gap. The tool looks jobs up by KldB code in an
+  interactive filter, and no per-job text quote has been verified.
+- The pay sentence names the "Berufsgattung" (e.g. "Berufe in der klinischen Psychologie – hoch
+  komplexe Tätigkeiten"). It is long; the writer should shorten it without changing the number.

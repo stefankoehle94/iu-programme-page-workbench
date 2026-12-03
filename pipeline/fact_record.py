@@ -93,7 +93,8 @@ def owner_of(meta: dict) -> str:
 
 def record_fields(fact: dict, meta: dict, page_text: str, sources_cfg: dict,
                   title: str = "", sections: list[dict] | None = None,
-                  field: dict | None = None) -> tuple[dict, list[str]]:
+                  field: dict | None = None, rule: dict | None = None,
+                  page_html: str = "") -> tuple[dict, list[str]]:
     """(fact with statement/source/used_in/owner, problems). Problems mean: reject the fact."""
     url = fact.get("url") or meta.get("url") or ""
     retrieved = meta.get("fetched_at") or ""
@@ -106,24 +107,36 @@ def record_fields(fact: dict, meta: dict, page_text: str, sources_cfg: dict,
                             f"{urlsplit(url).netloc or url!r} in config/sources.yaml publishers")
         pub = {"publisher": urlsplit(url).netloc or url, "licence": "not listed"}
     stat = bool((field or {}).get("needs_data_as_of"))
-    # the "Stand" date must stand next to the quote, not in a footer or another table
-    as_of = data_as_of(near_quote(page_text, fact.get("quote") or "")) \
-        if external or stat else None
+    # the "Stand" date must stand next to the quote, not in a footer or another table; a source
+    # rule may instead name where its page states the data date (e.g. "Datenstand: Entgeltatlas
+    # 2025" in the footer, or the IAB study the page links), verified by hand 2026-12-03
+    if rule and rule.get("data_as_of_pattern"):
+        where = page_html if rule.get("data_as_of_in") == "html" else page_text
+        m = re.search(rule["data_as_of_pattern"], where or "")
+        as_of = m.group(1) if m else None
+    else:
+        as_of = data_as_of(near_quote(page_text, fact.get("quote") or "")) \
+            if external or stat else None
     if as_of is None and stat:
         problems.append("data_as_of: this statistic needs the date its data stands for "
                         "(\"Stand ...\") next to the quote on the source page; none found")
     if as_of is None and not external:
         as_of = retrieved[:10] or None   # IU's offer: as of the day it was read
     value = fact.get("value") or ""
+    job = meta.get("job")
+    head = f"{job}: " if job and job.lower() not in value.lower() else ""
+    note = (field or {}).get("statement_note")
     if external:           # Q1: publisher (and date, if the page gives one) inside the sentence
-        statement = f"{value} (laut {pub['publisher']}" + (f", Stand {as_of})" if as_of else ")")
+        statement = (f"{head}{value} (laut {pub['publisher']}"
+                     + (f", Stand {as_of}" if as_of else "") + (f"; {note}" if note else "") + ")")
     else:
         statement = value
     out = {**fact,
            "statement": statement,
            "source": {"url": url, "publisher": pub["publisher"], "title": title,
                       "retrieved_at": retrieved, "data_as_of": as_of,
-                      "licence": pub["licence"], "quote": fact.get("quote")},
+                      "licence": pub["licence"], "quote": fact.get("quote"),
+                      **({"about_job": job} if job else {})},
            "used_in": used_in_for(fact.get("field", ""), sections),
            "owner": owner_of(meta)}
     return out, problems

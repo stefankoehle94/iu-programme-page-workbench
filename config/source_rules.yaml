@@ -39,18 +39,38 @@ rules:
     fields: [accreditation]
     kind: disabled
     reason: "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
-  # Job statistics (Phase B, Q2/Q4 approved 2026-12-03). The job comes from BERUFENET (career_fields);
-  # these tools are browser apps whose per-job address is not verified yet, so the rules stay
-  # disabled and the fields are gaps with this reason until an address is checked.
+  # Job statistics (Phase B, Q2/Q4 approved 2026-12-03; addresses verified by hand in a browser
+  # on 2026-12-03, the user: "Yes, find addresses"). kind follow: the job the BERUFENET study page
+  # names (a "beruf/<id>" link whose entry ends with `label`) is filled into url_template; the
+  # page is fetched like any other (allowlist, robots.txt, rendered). The value is read by rule,
+  # never by the LLM; data_as_of_pattern says where the page states the date its data stands for.
   - id: entgeltatlas_occupation
     fields: [career_pay]
-    kind: disabled
-    reason: "Entgeltatlas (web.arbeitsagentur.de) is a browser app; the address per job (KldB code from the BERUFENET job page) is not verified yet"
+    kind: follow
+    from_rule: berufenet_study_subject
+    label: Hochschulberuf
+    max_jobs: 1
+    url_template: "https://web.arbeitsagentur.de/entgeltatlas/beruf/{id}"
+    render: true
+    data_as_of_pattern: "Datenstand:\\s*Entgeltatlas\\s+((?:19|20)\\d{2})"
+    extract:
+      career_pay:
+        line_pattern: "^(?P<value>Das Medianentgelt für den Beruf .{3,200}? beträgt [0-9.]+ €\\.)$"
+  - id: iab_job_futuromat_occupation
+    fields: [career_future]
+    kind: follow
+    from_rule: berufenet_study_subject
+    label: Hochschulberuf
+    max_jobs: 1
+    url_template: "https://job-futuromat.iab.de/?job={id}"
+    render: true
+    # the page states the basis of the share: "... auf Basis der technologischen Möglichkeiten
+    # im Jahr 2022" (its "Stand: 31.12.YYYY" belongs to the job counts, not to this share)
+    data_as_of_pattern: "technologischen Möglichkeiten im Jahr ((?:19|20)\\d{2})"
+    extract:
+      career_future:
+        line_pattern: "^.*?(?P<value>[0-9]+ ?% der typischen Aufgaben könnten vollständig von Maschinen ausgeführt werden\\.).*$"
   - id: ba_engpassanalyse_occupation
     fields: [career_demand]
     kind: disabled
-    reason: "Engpassanalyse (statistik.arbeitsagentur.de) is an interactive chart; no verified address per job yet"
-  - id: iab_job_futuromat_occupation
-    fields: [career_future]
-    kind: disabled
-    reason: "IAB Job-Futuromat is a browser app; no verified address per job yet (BIBB QuBe gives occupation fields, not jobs)"
+    reason: "Engpassanalyse (statistik.arbeitsagentur.de) finds jobs by KldB code through an interactive filter, not by the BERUFENET job; no verified per-job address with a text quote yet (checked 2026-12-03)"

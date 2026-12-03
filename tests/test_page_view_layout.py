@@ -46,7 +46,7 @@ def test_inputs_block_is_one_collapsed_expander_with_the_tabs(root):  # noqa: F8
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     inputs = [e for e in at.expander if e.proto.label == "Inputs"]
     assert len(inputs) == 1 and not inputs[0].proto.expanded
-    assert [t.proto.label for t in inputs[0].tabs] == ["Sources & brief", "Facts", "Keywords"]
+    assert [t.proto.label for t in inputs[0].tabs] == ["Sources", "Facts", "Keywords"]
     subs = [h.proto.body for h in at.subheader]
     assert "Sources, facts and keywords" not in subs
 
@@ -109,7 +109,11 @@ def test_not_built_page_create_is_primary_and_inputs_collapsed(root):  # noqa: F
     assert [b.key for b in prim] == ["create_zz-neu"]
     inputs = [e for e in at.expander if e.proto.label == "Inputs"]
     assert inputs and not inputs[0].proto.expanded      # the user: the brief comes via the chat
-    assert not any(t.proto.label == "Add a programme brief" and t.value for t in at.toggle)
+    # the user (2026-12-03): no brief form or toggle on the page; the brief comes via the chat
+    assert not any("brief" in t.proto.label.lower() for t in at.toggle)
+    assert not any("brief" in b.proto.label.lower() for b in at.button)
+    assert not any(e.proto.label in ("Add a programme brief", "Edit programme brief")
+                   for e in at.expander)
 
 
 def test_spend_request_renders_inside_inputs_without_a_second_primary(root):  # noqa: F811
