@@ -246,10 +246,14 @@ def generalise(question: str, runner, model: str, cfg: dict | None = None
     return list(dict.fromkeys(kept)), problems
 
 
-def _live(facts_doc: dict) -> dict[str, list[str]]:
+def _live(facts_doc: dict, sources_dir: Path | None = None,
+          sources_cfg: dict | None = None) -> dict[str, list[str]]:
+    """Live fact ids per field; a fact from a forum is never an answer (question-only host)."""
+    from pipeline.facts import from_question_only_source
     out: dict[str, list[str]] = {}
     for f in facts_doc.get("facts", []):
-        if f.get("status") in LIVE:
+        if f.get("status") in LIVE and not from_question_only_source(f, sources_dir,
+                                                                     sources_cfg or {}):
             out.setdefault(f["field"], []).append(f["id"])
     return out
 
@@ -257,7 +261,8 @@ def _live(facts_doc: dict) -> dict[str, list[str]]:
 def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None,
                     programme_name: str | None = None, now: str | None = None,
                     cfg: dict | None = None, extra: list[dict] | None = None,
-                    generalise_runner=None, model: str | None = None) -> dict:
+                    generalise_runner=None, model: str | None = None,
+                    sources_cfg: dict | None = None) -> dict:
     """The questions file for one programme (see the module docstring). extra: questions the
     user added (kind "user"), kept and filled in like every other question."""
     cfg = cfg or load_topics()
@@ -276,7 +281,9 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         src = {"kind": r["kind"], "url": r["url"], "retrieved_at": r["retrieved_at"]}
         if src not in q["sources"]:
             q["sources"].append(src)
-    live = _live(facts_doc)
+    if sources_cfg is None:
+        sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    live = _live(facts_doc, sources_dir, sources_cfg)
     for q in merged.values():
         q["topic"] = topic_for(q["question"], cfg)
         q["fields"] = fields_for(q["question"], q["topic"], cfg)
@@ -414,7 +421,8 @@ def research_questions(slug: str, root: Path | None = None, research=None,
                           programme_name=programme_name, now=stamp, cfg=cfg,
                           extra=[{"question": q["question"], **src} for q in user
                                  for src in q["sources"] if src.get("kind") == "user"],
-                          generalise_runner=generalise_runner, model=model)
+                          generalise_runner=generalise_runner, model=model,
+                          sources_cfg=sources_cfg)
     for q in doc["questions"]:
         q["first_seen"] = (old_by.get(q["id"]) or {}).get("first_seen") or stamp
     new_ids = {q["id"] for q in doc["questions"]}

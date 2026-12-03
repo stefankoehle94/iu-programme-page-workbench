@@ -194,13 +194,35 @@ def independent_fields_for(url: str, sources_cfg: dict) -> list[str]:
     return out
 
 
+def question_only_host(url: str, sources_cfg: dict) -> bool:
+    """A forum host (sources.yaml question_only_hosts): what people ask, never a fact."""
+    host = urlsplit(url or "").netloc.lower()
+    return bool(host) and host in {h.lower() for h in sources_cfg.get("question_only_hosts") or []}
+
+
+def from_question_only_source(fact: dict, sources_dir: Path | None, sources_cfg: dict) -> bool:
+    """True if a saved fact points at a forum: by its stored url or by its snapshot (url, role
+    "questions"). Used where a fact file is read (FAQ answers, research), so a forum fact that
+    slipped into a file (old run, hand edit) is never used."""
+    if question_only_host(fact.get("url") or "", sources_cfg):
+        return True
+    d = _source_dir(fact.get("source_id"), Path(sources_dir)) if sources_dir else None
+    if d is None:
+        return False
+    try:
+        meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return True          # fail closed: a snapshot we cannot read can never be an answer
+    return meta.get("role") == "questions" or question_only_host(meta.get("url") or "", sources_cfg)
+
+
 def authority_problems(field: dict, url: str, sources_cfg: dict) -> list[str]:
     """Who may prove this field (Stefan, 2026-12-02). iu fields: only IU's own pages (tier 1).
     external fields: only a tier-2 host listed for exactly this field. Tier 3 backs nothing."""
     tier = tier_for(url, sources_cfg)
     host = urlsplit(url).netloc.lower()
     key = field["key"]
-    if host in {h.lower() for h in sources_cfg.get("question_only_hosts") or []}:
+    if question_only_host(url, sources_cfg):
         return [f"authority: {host} is a question-only host (a forum): it shows what people "
                 "ask, never a fact (the user, 2026-12-03)"]
     if tier == "blocked":

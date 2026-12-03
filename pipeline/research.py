@@ -29,9 +29,15 @@ LIVE = ("auto_accepted", "approved")
 STATUSES = ("found", "not_found", "needs_hand_save", "needs_approval")
 
 
-def _doc(root: Path, slug: str) -> dict:
+def _doc(root: Path, slug: str, sources_cfg: dict | None = None) -> dict:
+    """The fact file; a fact from a forum (question-only host) is left out, never "found"."""
+    from pipeline.facts import from_question_only_source
     path = Path(root) / "data" / "facts" / f"{slug}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"facts": []}
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"facts": []}
+    src = Path(root) / "data" / "sources"
+    doc["facts"] = [f for f in doc.get("facts", [])
+                    if not from_question_only_source(f, src, sources_cfg or {})]
+    return doc
 
 
 def _live_ids(doc: dict, field: str) -> list[str]:
@@ -118,7 +124,7 @@ def research(slug: str, fields: list[str], root: Path | None = None, run_facts=N
     if rules is None:
         from pipeline.discover import load_rules
         rules = load_rules()
-    doc = _doc(root, slug)
+    doc = _doc(root, slug, sources_cfg)
     ran, rc = False, None
     if any(not _live_ids(doc, k) for k in fields):
         with _lock(root, slug):
@@ -126,7 +132,7 @@ def research(slug: str, fields: list[str], root: Path | None = None, run_facts=N
         # 1 = some sources failed (the rest is usable); anything else non-zero = no result
         if rc not in (None, 0, 1):
             raise RuntimeError(f"facts step for {slug} failed (exit {rc}); nothing was classified")
-        doc, ran = _doc(root, slug), True
+        doc, ran = _doc(root, slug, sources_cfg), True
     results = {k: classify(by_key[k], doc, sources_cfg, rules) for k in fields}
     log = root / "data" / "requests" / f"{slug}__facts.result.json"
     log.parent.mkdir(parents=True, exist_ok=True)
