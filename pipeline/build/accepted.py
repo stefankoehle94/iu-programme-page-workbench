@@ -44,9 +44,18 @@ def _acceptable(build_cfg: dict | None) -> set[str] | None:
             or any(str(a.get("button", "")).startswith("accept_") for a in fix.get("also") or [])}
 
 
+def page_text_fingerprint(text: str | None) -> str | None:
+    if not text:
+        return None
+    return "sha256:" + hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
+
+
 def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
                     prev_inputs: str | None = None, prev_built_at: str | None = None,
-                    build_cfg: dict | None = None) -> list[dict]:
+                    prev_text: str | None = None, build_cfg: dict | None = None) -> list[dict]:
+    """Entries {name, decision_id, reason, scope, fingerprint}. scope "page_text" (config
+    check_fixes accept_scope): the accept names the previous page text; the build keeps it only
+    if the new page has that same text (see loop.build_page)."""
     allowed = _acceptable(build_cfg)
     latest: dict[str, dict] = {}
     for d in decisions or []:
@@ -63,12 +72,16 @@ def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
             continue
         if allowed is not None and name not in allowed:
             continue
+        scope = (((build_cfg or {}).get("check_fixes") or {}).get(name) or {}).get(
+            "accept_scope", "inputs")
+        want = prev_text if scope == "page_text" else inputs
         if ev.get("inputs"):
-            ok = ev["inputs"] == inputs
+            ok = want is not None and ev["inputs"] == want
         else:
             at = _when(d.get("at"))
             ok = (prev_inputs == inputs and prev_at is not None and at is not None
                   and at >= prev_at)
         if ok:
-            out.append({"name": name, "decision_id": d.get("id"), "reason": d.get("reason")})
+            out.append({"name": name, "decision_id": d.get("id"), "reason": d.get("reason"),
+                        "scope": scope, "fingerprint": want})
     return out

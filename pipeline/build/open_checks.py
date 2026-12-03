@@ -59,14 +59,17 @@ def _keywords(report: dict) -> list[dict]:
 
 
 def open_checks(report: dict, build_cfg: dict, max_rounds: int, *,
-                accepted=frozenset(), inputs: str | None = None) -> list[dict]:
+                accepted=frozenset(), inputs=None) -> list[dict]:
     """accepted: checks the user accepted for these inputs (never listed as open). inputs: the
     content fingerprint; an item the user can accept offers accept_evidence to record."""
     items = [i for i in _open(report, build_cfg, max_rounds) if i["name"] not in set(accepted)]
+    fps = inputs if isinstance(inputs, dict) else {"inputs": inputs}
     for i in items:
         buttons = [i["user_action"].get("button")] + [a.get("button") for a in i["also"]]
-        if inputs and any(str(b or "").startswith("accept_") for b in buttons):
-            i["accept_evidence"] = {"check": i["name"], "inputs": inputs}
+        scope = ((build_cfg.get("check_fixes") or {}).get(i["name"]) or {}).get(
+            "accept_scope", "inputs")
+        if fps.get(scope) and any(str(b or "").startswith("accept_") for b in buttons):
+            i["accept_evidence"] = {"check": i["name"], "inputs": fps[scope]}
     return items
 
 
