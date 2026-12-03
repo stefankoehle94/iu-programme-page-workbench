@@ -152,8 +152,19 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     progress = output_dir(req, root) / "progress.json"
     from pipeline.build import faq
     questions = faq.load_questions(slug, root)
+    live: dict = {}            # the round's line plus the step running now (Workbench diagram)
+
+    def on_round(d: dict) -> None:
+        live["round"] = dict(d)
+        write_progress(progress, {**d, **({"step": live["step"]} if "step" in live else {})})
+
+    def on_step(step: str) -> None:
+        live["step"] = step
+        # write / revise: on_round follows at once with the new round and carries the step
+        if "round" in live and step not in ("write", "revise"):
+            write_progress(progress, {**live["round"], "step": step})
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
-                        on_round=lambda d: write_progress(progress, d),
+                        on_round=on_round, on_step=on_step,
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
                         build_cfg=build_cfg, models=models,
                         source_urls=source_urls(root / "data" / "sources"),

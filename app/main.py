@@ -699,7 +699,8 @@ def page_detail(prog: dict, row: dict) -> None:
     if passed:
         with st.expander(f"Passed · {len(passed)}"):
             st.html(page_checks.rows_html(passed, sents))
-    st.subheader("FAQ on this page")                  # the user via Control 2026-12-03
+    how_the_agents_work(prog_file)
+    st.subheader("FAQ on this page")                # the user via Control 2026-12-03
     try:
         qdoc = json.loads((ROOT / "data" / "questions" / f"{slug}.json").read_text("utf-8"))
     except (OSError, ValueError):
@@ -771,6 +772,19 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
                    + "".join(f"<li>{escape(x)}</li>" for x in research) + "</ul>" if research else "")
                 + f"<p class='wb-small'>{escape(loop_view.fresh_line(rep))}</p>"
                 + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>")
+
+
+def how_the_agents_work(progress) -> None:
+    """Folded diagram of the whole page pipeline (the user 2026-12-03: "Show the whole
+    pipeline"); the step of a running build is marked. Drawn locally by Streamlit."""
+    step = loop_view.running_step(progress)
+    with st.expander("How the agents work" + (" · build running" if step else "")):
+        st.caption("The whole page pipeline, read from the code and config: the create steps, "
+                   "the build loop with every check, where an open check goes, and Publish. "
+                   "Dashed arrows are decisions; grey boxes are not built. "
+                   + (f"Running now: {loop_view.loop_parts()[0][step]}." if step
+                      else "No build is running."))
+        st.graphviz_chart(loop_view.pipeline_dot(step), use_container_width=True)
 
 
 def _stop_target(rep: dict, checks: list[dict], row: dict, pid: str):

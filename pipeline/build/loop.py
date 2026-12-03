@@ -11,7 +11,8 @@ from __future__ import annotations
 import copy
 import re
 from html import escape as html_escape
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
+from typing import Callable
 
 from pipeline.build import agents
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
@@ -852,7 +853,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
-                accepted: frozenset = frozenset(), on_round=None,
+                accepted: frozenset = frozenset(), on_round=None, on_step=None,
                 questions: dict | None = None) -> dict:
     """accepted: checks the user accepted for these inputs; they don't block or get rounds.
     revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
@@ -1071,7 +1072,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             names.append("fresh_check")
         return list(dict.fromkeys(names))
 
-    for n in range(1, settings["max_rounds"] + 1):
+    # The loop's steps (Control 2026-12-03, from the LangGraph trial): the round body cut into
+    # named steps that run_plain calls. Code moved unchanged; round-local values pass from step
+    # to step in one dict, the rest stays in this function as before.
+    def write_step(n: int):
+        """Writer (round 1) or reviser (later rounds): one model call."""
         if on_round is not None:        # live progress for the Workbench (iu13, 2026-12-03)
             last = report["rounds"][-1] if report["rounds"] else None
             on_round({"round": n, "max_rounds": settings["max_rounds"],
@@ -1096,6 +1101,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
                                  "attempt": n,
                                  **({"rejected_attempt": rejected_note} if rejected_note else {})})
+        return out
+
+    def check_step(n: int, out) -> dict:
+        """The page from the answer, the judge, the code checks and the score; the round record."""
+        nonlocal best, best_progress, stale
         page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map,
                         faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
@@ -1253,6 +1263,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             best_progress, stale = progress, 0
         else:
             stale += 1
+        return {"page": page, "html": html, "verdict": verdict, "gates": gates, "kw": kw,
+                "sc": sc, "failed": failed, "rnd": rnd, "this": this, "is_best": is_best,
+                "tone_findings": tone_findings, "faq_dropped": faq_dropped,
+                "kw_missing": kw_missing, "weak": weak, "partly": partly, "read_gap": read_gap,
+                "read_score": read_score}
+
+    def decide_step(n: int, r: dict) -> dict | None:
+        """Release (fresh check agrees) or not; r["fresh_said"] for the next step."""
+        nonlocal candidate
+        this, failed, sc, kw_missing, weak, read_gap, partly = (
+            r[k] for k in ("this", "failed", "sc", "kw_missing", "weak", "read_gap", "partly"))
         if not failed and sc["total"] >= settings["target_score"]:
             fresh_said = None
             if not kw_missing and not weak and not read_gap and not partly:
@@ -1276,6 +1297,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 candidate = None
         else:
             fresh_said = None
+        r["fresh_said"] = fresh_said
+        return None
+
+    def prepare_step(n: int, r: dict) -> bool:
+        """What the reviser gets next round; True = stop (no progress)."""
+        nonlocal prev_page, prev_failures, rejected_note, best_base, base_failed
+        page, html, verdict, gates, kw, sc, failed, rnd, is_best = (
+            r[k] for k in ("page", "html", "verdict", "gates", "kw", "sc", "failed", "rnd",
+                           "is_best"))
+        tone_findings, faq_dropped, read_score, fresh_said = (
+            r[k] for k in ("tone_findings", "faq_dropped", "read_score", "fresh_said"))
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         if fresh_said is not None:
             prev_failures["fresh_check"] = fresh_said["findings"]
@@ -1334,27 +1366,82 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  "claim.")}
         if stale >= stop_after:
             report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
-            break
-    report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
+            return True
+        return False
 
-    if candidate is not None:
-        out = release(candidate[1])
-        if out:
-            return out
-    kept = report["rounds"][best[3] - 1]
-    note_readability(kept["score"])
-    decision_not_run[:] = kept["not_run"]
-    below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
-                  and g["status"] == "fail" and g.get("issues")), None)
-    reason = (f"no pass after {len(report['rounds'])} rounds ({report['stopped']}); kept round {best[3]} "
-              f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
-              f"{', '.join(kept['not_run']) or 'none'}; score "
-              f"{kept['score']['total']}, target {settings['target_score']})")
-    fc = report.get("fresh_check")
-    if fc and not fc["agree"]:
-        reason = (f"the fresh check disagreed on round {fc['round']} "
-                  f"({'; '.join(fc['findings'][:3])}); " + reason)
-    decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
-    report["kept_round"] = best[3]
-    report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
-    return {"status": "exception", "page": best[1], "html": best[2], "report": report}
+    def keep_best_step() -> dict:
+        """No release: the best round is kept and the user is asked (exception)."""
+        report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
+
+        if candidate is not None:
+            out = release(candidate[1])
+            if out:
+                return out
+        kept = report["rounds"][best[3] - 1]
+        note_readability(kept["score"])
+        decision_not_run[:] = kept["not_run"]
+        below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
+                      and g["status"] == "fail" and g.get("issues")), None)
+        reason = (f"no pass after {len(report['rounds'])} rounds ({report['stopped']}); kept round {best[3]} "
+                  f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
+                  f"{', '.join(kept['not_run']) or 'none'}; score "
+                  f"{kept['score']['total']}, target {settings['target_score']})")
+        fc = report.get("fresh_check")
+        if fc and not fc["agree"]:
+            reason = (f"the fresh check disagreed on round {fc['round']} "
+                      f"({'; '.join(fc['findings'][:3])}); " + reason)
+        decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
+        report["kept_round"] = best[3]
+        report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
+        return {"status": "exception", "page": best[1], "html": best[2], "report": report}
+
+    steps = LoopSteps(write=write_step, check=check_step, decide=decide_step,
+                      prepare=prepare_step, keep_best=keep_best_step, on_step=on_step)
+    return run_plain(steps, settings["max_rounds"])
+
+
+# ---------- the loop's steps and how it moves between them (Control 2026-12-03) ----------
+
+# The diagram reads these (pipeline/build/loop_diagram.py, Workbench "How the agents work").
+# tests/test_loop_steps.py runs the loop and fails when a step it marks, or a move from one
+# step to the next, is missing here: a step added in code must be added here too.
+LOOP_STEPS = {"write": "Writer writes", "checks": "Judge and code checks",
+              "decide": "Release or revise?", "revise": "Reviser fixes",
+              "keep_best": "Keep the best round"}
+LOOP_EDGES = (("start", "write", None), ("write", "checks", None), ("checks", "decide", None),
+              ("decide", "done", "all checks pass"), ("decide", "revise", "fix and retry"),
+              ("decide", "keep_best", "rounds used or no progress"),
+              ("revise", "checks", None), ("keep_best", "done", "best round kept"))
+
+
+@dataclass(frozen=True)
+class LoopSteps:
+    """The build loop's steps (_build_page); run_plain calls them in order."""
+    write: Callable[[int], dict]                    # n -> the writer's / reviser's answer
+    check: Callable[[int, dict], dict]              # n, answer -> this round's values
+    decide: Callable[[int, dict], dict | None]      # n, round -> released result or None
+    prepare: Callable[[int, dict], bool]            # n, round -> stop now?
+    keep_best: Callable[[], dict]                   # -> exception result with the best round
+    on_step: Callable[[str], None] | None = None    # Workbench: the step running now
+
+    def mark(self, step: str) -> None:
+        if self.on_step is not None:
+            self.on_step(step)
+
+
+def run_plain(steps: LoopSteps, max_rounds: int) -> dict:
+    """The rounds: write, checks, decide; revise until released, out of rounds or no progress.
+    Every mark() is a step in LOOP_STEPS, every move between marks an edge in LOOP_EDGES."""
+    for n in range(1, max_rounds + 1):
+        steps.mark("write" if n == 1 else "revise")
+        out = steps.write(n)
+        steps.mark("checks")
+        r = steps.check(n, out)
+        steps.mark("decide")
+        done = steps.decide(n, r)
+        if done:
+            return done
+        if steps.prepare(n, r):
+            break
+    steps.mark("keep_best")
+    return steps.keep_best()
