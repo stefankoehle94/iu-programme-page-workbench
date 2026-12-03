@@ -596,10 +596,16 @@ def test_the_readability_part_is_the_prose_score_for_the_known_good_page():
 def test_round_report_has_the_readability_block(tmp_path):
     result = good_run(tmp_path)
     r = result["report"]["rounds"][0]["readability"]
-    assert set(r) == {"prose_score", "page_score", "prose_words", "copied_words"}
-    rules = load_rules()
+    assert set(r) == {"prose_score", "prose_score_all_words", "page_score", "prose_words",
+                      "copied_words"}      # both numbers: fixed terms out / in (2026-12-03)
+    from pipeline.build.inputs import usable_facts
+    from pipeline.checks.text import fixed_terms, load_glossary
+    rules = {**load_rules(), "fixed_terms": fixed_terms(
+        fx.PROGRAMME["name"], usable_facts(fp.regular_fact_doc(), fx.ALLOWED), load_glossary())}
     assert r["page_score"] == pytest.approx(check_readability(result["html"], rules).score, abs=0.05)
     assert r["prose_score"] == pytest.approx(check_readability(prose_of(result["page"]), rules).score, abs=0.05)
+    assert r["prose_score_all_words"] == pytest.approx(
+        check_readability(prose_of(result["page"]), load_rules()).score, abs=0.05)
     assert r["prose_score"] == pytest.approx(
         100 * result["report"]["rounds"][0]["score"]["parts"]["readability"], abs=0.1)
     text = BeautifulSoup(prose_of(result["page"]), "html.parser").get_text(" ")
@@ -628,7 +634,12 @@ def test_hardest_paragraphs_come_from_the_prose_html(tmp_path):
     result = run(runner, tmp_path=tmp_path, writer=BAD_NUMBER, max_rounds=2)
     rev = payload(runner, "reviser")["failures"]["readability"]
     prose = prose_of(result["page"])            # round 1 and 2 pages are the same text
-    want = sorted((p for p in paragraph_readability(prose, load_rules()) if p["score"] is not None),
+    from pipeline.build.inputs import usable_facts
+    from pipeline.checks.text import fixed_terms, load_glossary
+    doc = fp.regular_fact_doc()
+    fixed = fixed_terms(fx.PROGRAMME["name"], usable_facts(doc, fx.ALLOWED), load_glossary())
+    want = sorted((p for p in paragraph_readability(prose, {**load_rules(), "fixed_terms": fixed})
+                   if p["score"] is not None),
                   key=lambda p: p["score"])[:3]
     assert [p["text"] for p in rev["hardest"]] == [p["text"] for p in want]
     assert rev["hardest"]

@@ -232,8 +232,36 @@ def count_syllables(word: str) -> int:
     return max(count, 1) if re.search(r"[a-zäöüß]", w) else 0
 
 
+WORDS = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+
+
+def fixed_terms(programme_name: str, facts=(), glossary: dict | None = None,
+                min_syllables: int = 3) -> set[str]:
+    """Words the writer can't avoid (the user 2026-12-03: "Leave fixed terms out"): every word
+    of the programme name, plus words of at least `min_syllables` syllables that come from a
+    fact (quote, statement, value) or the glossary (preferred and use_instead terms). Short
+    everyday words in a quote still count: they are how we write. Lower case."""
+    out = {w.lower() for w in WORDS.findall(programme_name or "")}
+    texts = [str(f.get(k) or "") for f in facts or [] for k in ("quote", "statement", "value")]
+    for key in ("preferred", "forbidden"):
+        for e in (glossary or {}).get(key) or []:
+            texts += [str(e.get("term") or ""), str(e.get("use_instead") or "")]
+    out |= {w.lower() for t in texts for w in WORDS.findall(t) if count_syllables(w) >= min_syllables}
+    return out
+
+
+def _asw(words: list[str], rules: dict) -> tuple[float, int]:
+    """Syllables per word over our own words: fixed terms (rules["fixed_terms"]) left out.
+    Returns (asw, number of fixed words left out). All fixed → every word counts."""
+    fixed = rules.get("fixed_terms") or set()
+    own = [w for w in words if w.lower() not in fixed] or words
+    return sum(count_syllables(w) for w in own) / len(own), len(words) - len(own)
+
+
 def check_readability(html: str, rules: dict) -> CheckResult:
-    """Flesch-Amstad: 180 − words/sentence − 58.5 × syllables/word, clamped 0–100."""
+    """Flesch-Amstad: 180 − words/sentence − 58.5 × syllables/word, clamped 0–100.
+    Syllables per word leave out fixed terms (rules["fixed_terms"], the user 2026-12-03);
+    words per sentence count every word. The score with every word is reported too."""
     if (rules.get("readability") or {}).get("target_min") is None:
         return not_run("readability", "score", "no readability target_min in "
                        "config/text_rules.yaml", {"target_min": None})
@@ -245,13 +273,18 @@ def check_readability(html: str, rules: dict) -> CheckResult:
     if not words:
         return not_run("readability", "score", "no text on the page", {"words": 0})
     asl = len(words) / len(sentences)
-    asw = sum(count_syllables(w) for w in words) / len(words)
+    asw, fixed_n = _asw(words, rules)
+    asw_all = sum(count_syllables(w) for w in words) / len(words)
     score = round(min(100.0, max(0.0, 180 - asl - 58.5 * asw)), 1)
+    score_all = round(min(100.0, max(0.0, 180 - asl - 58.5 * asw_all)), 1)
     target = rules["readability"]["target_min"]
     issues = [] if score >= target else [f"readability {score} below target {target}"]
     return CheckResult("readability", "score", not issues, score, issues,
-                       input={"words": len(words), "sentences": len(sentences)},
-                       checked=f"{len(words)} words in {len(sentences)} sentences")
+                       input={"words": len(words), "sentences": len(sentences),
+                              "fixed_words": fixed_n, "score_all_words": score_all},
+                       checked=f"{len(words)} words in {len(sentences)} sentences"
+                               + (f"; {fixed_n} fixed terms left out of syllables per word "
+                                  f"(with them: {score_all})" if fixed_n else ""))
 
 
 def readability_reach(html: str, rules: dict) -> dict:
@@ -269,7 +302,7 @@ def readability_reach(html: str, rules: dict) -> dict:
     if target is None or not words:
         return {"reachable": True, "reason": "not measured"}
     asl = len(words) / len(sentences)
-    asw = sum(count_syllables(w) for w in words) / len(words)
+    asw, _ = _asw(words, rules)
     needed = round(180 - target - 58.5 * asw, 1)
     return {"reachable": needed >= min_asl, "target": target, "asl": round(asl, 1),
             "asw": round(asw, 2), "asl_needed": needed, "min_asl": min_asl}
@@ -392,7 +425,7 @@ def _flesch(text: str, rules: dict) -> float | None:
     if not words:
         return None
     asl = len(words) / len(sentences)
-    asw = sum(count_syllables(w) for w in words) / len(words)
+    asw, _ = _asw(words, rules)
     return round(min(100.0, max(0.0, 180 - asl - 58.5 * asw)), 1)
 
 

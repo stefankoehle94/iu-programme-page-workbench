@@ -93,3 +93,40 @@ def test_the_three_external_career_fields_have_framing_words_ready():
     assert set(new) <= set(ext["fields"])
     for f in new:
         assert "laut" in [w.lower() for w in ext["require_any"][f]]
+
+
+# ---------- professional_recognition (Facts da38f7f, Control 2026-12-03) ----------
+
+def test_professional_recognition_is_in_the_recognition_section_framed_with_laut():
+    from pipeline.build.inputs import load_build_config
+    cfg = load_build_config()
+    rec = next(s for s in cfg["sections"] if s["key"] == "recognition")
+    assert "professional_recognition" in rec["fields"]
+    ext = cfg["external_framing"]
+    assert "professional_recognition" in ext["fields"]
+    assert "laut" in [w.lower() for w in ext["require_any"]["professional_recognition"]]
+
+
+def test_plant_missing_professional_recognition_is_a_gap_and_gives_no_text():
+    from pipeline.build.inputs import load_build_config, page_gaps, writer_input
+    cfg = load_build_config()
+    usable = usable_facts({"facts": [OLD]}, {"approved"})
+    assert "professional_recognition" in {g["field"] for g in page_gaps(usable, cfg["sections"], None)}
+    payload = writer_input({"name": "X", "slug": "x"}, usable, cfg["sections"])
+    rec = next(s for s in payload["sections"] if s["key"] == "recognition")
+    assert not [f for f in rec["facts"] if f["field"] == "professional_recognition"]
+
+
+def test_plant_professional_recognition_as_iu_promise_fails_external_framing():
+    from pipeline.build.gates import check_external_framing, status
+    from pipeline.build.inputs import load_build_config
+    fact = {"id": "f_pr", "field": "professional_recognition", "authority": "external",
+            "quote": "staatlich anerkannte/r Sozialarbeiter/-in", "status": "approved"}
+    page = {"sections": [{"key": "recognition", "sentences": [
+        {"id": "s1", "type": "fact", "fact_ids": ["f_pr"],
+         "text": "Nach dem Studium bist Du staatlich anerkannte Sozialarbeiterin."}]}]}
+    cfg = load_build_config()["external_framing"]
+    assert status(check_external_framing(page, {"f_pr": fact}, cfg)) == "fail"
+    page["sections"][0]["sentences"][0]["text"] = ("Laut Freistaat Thüringen führt der Abschluss "
+                                                   "zur staatlichen Anerkennung als Sozialarbeiter/-in.")
+    assert status(check_external_framing(page, {"f_pr": fact}, cfg)) == "pass"

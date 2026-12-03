@@ -15,7 +15,7 @@ HARD = ("Die Studienorganisation ermöglicht eine individuelle Gestaltung Deiner
 
 
 # long sentences of short words: below target but reachable by splitting sentences
-LONG = "Du lernst " + " ".join(["Themen, Fragen, Methoden und Ideen"] * 16) + " in Ruhe."
+LONG = "Du lernst " + " ".join(["Themen, Fragen, Methoden und Ideen"] * 24) + " in Ruhe."
 
 
 def long_output():
@@ -78,7 +78,7 @@ def test_plant_out_of_reach_readability_stops_after_one_try_and_reports_numbers(
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
     assert len(result["report"]["rounds"]) == 2
     reach = result["report"]["readability_out_of_reach"]
-    assert reach["asl_needed"] < reach["min_asl"] and reach["asw"] > 2
+    assert reach["asl_needed"] < reach["min_asl"] and reach["asw"] > 1.9
 
 
 def test_when_rounds_run_out_the_report_says_what_was_tried(tmp_path):
