@@ -135,3 +135,13 @@ def test_plant_overview_gap_card_leads_with_research(root):  # noqa: F811
     prim = [b.proto.label for b in at.button if b.key and b.key.startswith("ov-") and b.proto.type == "primary"]
     assert "Close as known gap" not in prim
     assert any(b.proto.label == "Let the agents research it" for b in at.button if b.key and b.key.startswith("ov-"))
+
+
+def test_plant_create_exit_1_is_a_stop_not_a_failure():
+    """Build pages 81909cd: create exits 1 when the page isn't released or stopped before Write;
+    that is a stop with reasons on the page, not a crash."""
+    from app.run_text import run_line
+    assert run_line("rebuild-x__overview", False, 1) == "Stopped: Rebuild this page (not released; the page view says why)"
+    assert run_line("create-x", False, 1) == "Stopped: Create page (not released; the page view says why)"
+    assert run_line("recheck-x__overview", False, 1) == "Failed: Re-run checks on this page (exit 1)"
+    assert run_line("rebuild-x__overview", False, 2) == "Failed: Rebuild this page (exit 2)"
