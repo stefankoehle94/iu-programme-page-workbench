@@ -172,3 +172,76 @@ def when(ts, now: datetime | None = None, tz: tzinfo | None = None) -> str:
         return f"yesterday {hm}"
     day = f"{t.day} {t.strftime('%b')}"
     return f"{day} {hm}" if t.year == now.year else f"{day} {t.year} {hm}"
+
+
+# ---------- cards explain themselves (the user on 8501, 2026-12-03; reset item 12) ----------
+# Every wait card shows (a) which page and section, (b) what the agents tried and where they
+# looked, (c) why it didn't work, (d) every real way out. Only the decision's own evidence is
+# used; a part it doesn't record says "not recorded".
+
+def _plain(name: str) -> str:
+    from app.page_checks import NAMES
+    return NAMES.get(name) or str(name).replace("_", " ").capitalize()
+
+
+def card_context(exc: dict, programme: str, sections: list[dict], fields: list[dict],
+                 sources_dir, sources_cfg: dict, source_rules: list[dict]) -> dict:
+    ev = exc.get("evidence") if isinstance(exc.get("evidence"), dict) else {}
+    kind = exc.get("exception_kind")
+    page = f"{programme} · overview page"
+    reason = str(exc.get("reason") or "").strip() or "not recorded"
+    if kind == "top_fact_gap":
+        g = gap_context(exc, sources_dir, sections, fields, sources_cfg, source_rules,
+                        blocks_release=bool(exc.get("_also_closes")))
+        key = ev.get("field") or str(exc.get("subject", "")).removeprefix("field:")
+        heading = next((s.get("heading") for s in sections if key in (s.get("fields") or [])), None)
+        tried = ([f"Read {ev['facts_checked']} facts from the saved sources; none states it."]
+                 if isinstance(ev.get("facts_checked"), int) else []) + list(g["checked"])
+        return {"about": page + (f" · section “{heading}”" if heading else ""),
+                "tried": tried or ["not recorded"],
+                "why_not": ("Only an official source outside IU may prove it, and none that the "
+                            "agents may read states it." if g["external"] else
+                            "No IU page the agents read states it."),
+                "ways": ["Add the proof: upload the official page that states it",
+                         "Close as known gap: the page says nothing about it"]}
+    if kind == "spend_approval":
+        kws = [k for k in ev.get("keywords") or [] if isinstance(k, str)]
+        return {"about": f"{programme} · keyword research for the overview page",
+                "tried": [f"Planned {len(kws)} keywords that need a paid search-volume lookup: "
+                          + ", ".join(kws[:5]) + (" …" if len(kws) > 5 else "")] if kws
+                else ["not recorded"],
+                "why_not": "Paid lookups run only after your approval (spend cap).",
+                "ways": ["Approve the paid lookup", "Decline: these keywords get no volume"]}
+    tried, whys = [], []
+    for oc in ev.get("open_checks") or []:
+        if not isinstance(oc, dict):
+            continue
+        rounds = "; ".join(f"round {t.get('round')} ({t.get('agent') or 'agents'}): "
+                           f"{t.get('status')}" + (f", {t['issues']} issue(s)" if 'issues' in t else "")
+                           for t in oc.get("tried") or [] if isinstance(t, dict))
+        tried.append(f"{_plain(oc.get('name', ''))}: {rounds or 'no round recorded'}")
+        if oc.get("why_not_fixed"):
+            whys.append(f"{_plain(oc.get('name', ''))}: {oc['why_not_fixed']}")
+    if isinstance(ev.get("why"), str) and ev["why"].strip():
+        tried += plain_why(ev["why"], sources_dir) or [ev["why"].strip()]
+    from app.pages_index import choices_for
+    ways = [f"{label}: {tip}" for c, label, tip in choices_for(exc) if c != "comment"]
+    if ev.get("open_checks"):
+        ways.append("Open the page's checks: each one has its own button")
+    return {"about": page, "tried": tried or ["not recorded"],
+            "why_not": " · ".join(whys) or reason, "ways": ways or ["Add a note"]}
+
+
+def card_html(c: dict, shown: int = 3) -> str:
+    from html import escape
+    tried = c.get("tried") or ["not recorded"]
+    more = (f"<details class='wb-more'><summary>Show {len(tried) - shown} more</summary><ul>"
+            + "".join(f"<li>{escape(t)}</li>" for t in tried[shown:]) + "</ul></details>"
+            if len(tried) > shown else "")
+    return ("<dl class='wb-check wb-card-ctx'>"
+            f"<dt>About</dt><dd>{escape(c.get('about') or 'not recorded')}</dd>"
+            "<dt>What the agents tried</dt><dd><ul>"
+            + "".join(f"<li>{escape(t)}</li>" for t in tried[:shown]) + f"</ul>{more}</dd>"
+            f"<dt>Why it didn't work</dt><dd>{escape(c.get('why_not') or 'not recorded')}</dd>"
+            "<dt>Ways out</dt><dd><ul>"
+            + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>")

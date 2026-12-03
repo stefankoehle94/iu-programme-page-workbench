@@ -307,11 +307,49 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
                   f"<p class='wb-small'>{escape(c['title'])}</p>")
         if not items:
             page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
+            text.html(exception_view.card_html({
+                "about": f"{' · '.join(c['programmes'])} · overview page",
+                "tried": ["not recorded on this card: the page lists each check and what the "
+                          "agents tried"],
+                "why_not": c["title"], "ways": ["Open this page to decide"]}))
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
                      f"{page}' target='_self'>Open this page to decide</a>")
             return False
+        slug0, e0 = items[0]
+        _card_context(text, slug0, e0, " · ".join(c["programmes"]))
         _decision_buttons(act, items, f"ov-{ident}", primary_first=lead)
+        _proof_action(act, slug0, e0, f"ov-{ident}")
         return True
+
+
+def _card_context(where, slug: str, e: dict, programme: str) -> None:
+    """(a) page and section, (b) what the agents tried, (c) why it didn't work, (d) ways out."""
+    where.html(exception_view.card_html(exception_view.card_context(
+        e, programme, load_yaml("config/build.yaml").get("sections") or [],
+        load_yaml("config/fact_fields.yaml").get("fields") or [], SOURCES,
+        load_yaml("config/sources.yaml"), load_yaml("config/source_rules.yaml").get("rules") or [])))
+
+
+def _proof_action(where, slug: str, e: dict, key: str) -> None:
+    """The 'Add the proof' way out of a missing top fact, right on the card."""
+    if e.get("exception_kind") != "top_fact_gap":
+        return
+    hosts = exception_view.gap_context(
+        e, SOURCES, load_yaml("config/build.yaml").get("sections") or [],
+        load_yaml("config/fact_fields.yaml").get("fields") or [], load_yaml("config/sources.yaml"),
+        load_yaml("config/source_rules.yaml").get("rules") or [], blocks_release=False)["proof_hosts"]
+    with where.popover("Add the proof", help="Upload the official page that states it."):
+        if hosts:
+            st.caption("Open one of these official sites, find the page that states it, save it "
+                       "as HTML (browser: File → Save page as) and upload it here: "
+                       + ", ".join(hosts))
+        else:
+            st.caption("No official site is listed for this fact yet; a page from an "
+                       "unknown site is refused until someone adds the site to the sources.")
+        url = st.text_input("The page's address", key=f"{key}-proof-url")
+        up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-proof-file")
+        if st.button("Save proof and run again", key=f"{key}-proof-go", disabled=not (url and up and hosts)):
+            _save_proof(slug, e, url, up, "", hosts)
 
 
 def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
@@ -462,7 +500,9 @@ def page_detail(prog: dict, row: dict) -> None:
             text, act = st.columns([3, 2], vertical_alignment="center")
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
                       f"{escape(e.get('reason', ''))}</p>")
+            _card_context(text, slug, e, prog.get("name") or slug)
             _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=i == 0)
+            _proof_action(act, slug, e, f"pd-{e['id']}")
     shown = overview.CARDS_SHOWN                                   # R2
     for i, e in enumerate(row["open_items"][:shown]):
         _item(i, e)
@@ -801,6 +841,8 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                         f"**{EXC_TITLE.get(e.get('exception_kind'), 'Exception')}**")
             if spend_view.show_reason(e):     # the spend card says the cost itself, once
                 st.write(e["reason"])
+            if e.get("exception_kind") != "top_fact_gap":   # gap_card explains itself below
+                _card_context(st, slug, e, prog.get("name") or slug)
             note = st.text_input("Your reason (optional)", key=f"exc_note_{e['id']}",
                                  placeholder="Why you decide this (logged)")
             if e.get("exception_kind") == "unresolved_conflict":
