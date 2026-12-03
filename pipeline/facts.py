@@ -767,6 +767,38 @@ def owner_precedence(facts: list[dict], fields: list[dict]) -> tuple[list[dict],
     return kept, rejected
 
 
+def career_link(facts: list[dict], fields: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Q2 (the user, 2026-12-03), a rule for any programme: a job statistic (fields with
+    needs_named_job: pay, demand, future) is kept only when its value names a job that a live
+    career_fields fact (BERUFENET) names; a field with value_must_contain (pay: "Median") must
+    also say that. (kept, rejected)."""
+    by_key = {f["key"]: f for f in fields}
+    # "Psychologe/Psychologin": each form counts, as a whole word ("Arzt" never "Arzthelfer")
+    jobs = [re.compile(rf"(?<!\w){re.escape(part.strip().lower())}(?!\w)")
+            for f in facts if f["field"] == "career_fields"
+            and f.get("status") not in ("rejected", "conflict") and f.get("value")
+            for part in _norm(f["value"]).split("/") if len(part.strip()) >= 3]
+    kept, rejected = [], []
+    for f in facts:
+        field = by_key.get(f["field"]) or {}
+        value = _norm(f.get("value")).lower()
+        problems = []
+        if field.get("needs_named_job") and not any(j.search(value) for j in jobs):
+            problems.append(f"career: '{f['field']}' must name a job that BERUFENET names for "
+                            "this study subject (a live career_fields fact); none is named")
+        must = field.get("value_must_contain")
+        if must and must.lower() not in value:
+            problems.append(f"career: '{f['field']}' must be framed as the market {must} "
+                            f"(\"{must} aller Vollzeitbeschäftigten im Beruf ...\")")
+        if problems and not _fixed(f):
+            rejected.append({"raw": {x: f.get(x) for x in ("field", "value", "quote", "model",
+                                                           "source_id") if f.get(x) is not None},
+                             "problems": problems})
+        else:
+            kept.append(f)
+    return kept, rejected
+
+
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
                   sources_cfg: dict, programme: str | None = None,
                   today: str | None = None) -> tuple[dict | None, list[str]]:
@@ -1011,7 +1043,7 @@ def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
             extra.append("independent proposals rejected: " + ind_rejected[0])
         if (no_source or {}).get(key):
             extra.append("no source by rule: " + "; ".join(no_source[key]))
-        elif (unfetched or {}).get(key):
+        if (unfetched or {}).get(key):
             extra.append("listed but not fetched yet: " + ", ".join(unfetched[key]))
         if iu_only:
             extra.append("only IU's own pages say it")
@@ -1034,14 +1066,14 @@ def _gap_reason(field: dict, facts: list[dict], rejected: list[dict],
 
 def gaps(programme_facts: list[dict], fields: list[dict], rejected: list[dict] | None = None,
          checked: dict | None = None, waiting: dict | None = None,
-         unfetched: dict | None = None) -> list[dict]:
+         unfetched: dict | None = None, no_source: dict | None = None) -> list[dict]:
     """Every field without a usable fact (conflicts and rejected facts do not count)."""
     present = {f["field"] for f in programme_facts
                if f.get("status") not in ("conflict", "rejected")}
     return [{"field": f["key"], "label": f["label"], "question": f["question"],
              "authority": f.get("authority", "iu"), "risk": f.get("risk"),
              "reason": _gap_reason(f, programme_facts, rejected or [], checked, waiting,
-                                   unfetched)}
+                                   unfetched, no_source)}
             for f in fields if f["key"] not in present]
 
 
@@ -1056,7 +1088,9 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
         only = (sources_cfg.get("layers") or {}).get("variant_fields")
         if meta.get("role") == "variant" and only:
             return [f for f in fields if f["key"] in set(only)]
-        return fields
+        # job statistics name a BERUFENET job and only official statistics prove them: an IU
+        # page is never asked for them (Phase B, 2026-12-03)
+        return [f for f in fields if not f.get("needs_named_job")]
     listed = (sources_cfg.get("independent_fields") or {}).get(
         urlsplit(meta.get("url", "")).netloc.lower()) or []
     by_rule = set(_rule_extract_specs().get(meta.get("rule"), {}))   # read by rule, not LLM
@@ -1216,7 +1250,8 @@ def build_fact_file(programme: str, raws: list[dict], fields: list[dict], source
             seen.add(fact["id"])
             facts.append({**fact, "programme": programme})
     facts, not_owner = owner_precedence(facts, fields)     # one owner page per field
-    rejected += not_owner
+    facts, no_job = career_link(facts, fields)             # Q2: job named by BERUFENET
+    rejected += not_owner + no_job
     facts, conflicts, variants = _settle(facts)
     checked = independent_checked(programme, sources_dir, sources_cfg, selected)
     waiting = waiting_for_hand_saved(programme, sources_dir, sources_cfg)
@@ -1313,12 +1348,14 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     live = [f for f in facts if f.get("status") != "rejected"]
     dead = [f for f in facts if f.get("status") == "rejected"]
     live, not_owner = owner_precedence(live, fields)     # carried-over facts too (Phase B)
-    rejected += not_owner
+    live, no_job = career_link(live, fields)
+    rejected += not_owner + no_job
     live, conflicts, variants = _settle(live)
     out = {**new_doc, "facts": live + dead, "conflicts": conflicts, "variants": variants,
            "rejected": rejected}
     out["gaps"] = gaps(live, fields, rejected, new_doc.get("independent_checked"),
-                       new_doc.get("waiting_for_hand_saved"), new_doc.get("independent_unfetched"))
+                       new_doc.get("waiting_for_hand_saved"), new_doc.get("independent_unfetched"),
+                       new_doc.get("discovery_none"))
     return out
 
 
@@ -1326,20 +1363,42 @@ KIND_TEXT = {"programme": "the programme's own IU page", "iu": "an IU-wide page"
              "independent": "an independent official source"}
 
 
+LIVE = ("auto_accepted", "approved")
+
+
+def fact_count(doc: dict) -> dict:
+    """Overview facts (Q5, ~28-32 per programme): one statement per field with a live fact.
+    slots = statements + gaps (what a full programme could show). Never blocks a page."""
+    budget = _RULES.get("overview_budget") or {}
+    live = [f for f in doc.get("facts", []) if f.get("status") in LIVE]
+    statements = len({f["field"] for f in live})
+    lo, hi = budget.get("min"), budget.get("max")
+    status = ("below" if lo is not None and statements < lo else
+              "above" if hi is not None and statements > hi else "in range")
+    return {"statements": statements, "values": len(live),
+            "slots": statements + len({g["field"] for g in doc.get("gaps", [])}),
+            "min": lo, "max": hi, "status": status}
+
+
 def render_report(doc: dict, open_exceptions: list[dict] | None = None) -> str:
     """The proof for a programme's facts (no sources list on the page; Stefan 2026-12-02):
     every accepted fact with its quote, page and date, every gap and rejection with its
     reason. Written to data/facts/<slug>.report.md."""
     facts = [f for f in doc.get("facts", []) if f.get("status") == "auto_accepted"]
+    c = fact_count(doc)
     lines = [f"# Fact report: {doc.get('programme')}", "",
+             f"Overview facts: {c['statements']} of {c['slots']} possible statements "
+             f"({c['values']} live values) · target {c['min']}–{c['max']} · {c['status']}", "",
              f"{len(facts)} accepted facts · {len(doc.get('gaps', []))} gaps · "
              f"{len(doc.get('conflicts', []))} unresolved conflicts · "
              f"{len(doc.get('rejected', []))} rejected proposals", "",
              "Rule: IU's own pages prove only IU's own offer; outside-world claims need an "
              "independent official source; marketing is not a fact.", "", "## Accepted facts", ""]
     for f in sorted(facts, key=lambda f: (f["field"], f.get("model") or "")):
+        pub = (f.get("source") or {}).get("publisher")
         lines.append(f"- **{f['field']}**{' (' + f['model'] + ')' if f.get('model') else ''}: "
-                     f"{f['value']}  \n  „{f['quote']}“ — {f.get('url') or f['source_id']}, "
+                     f"{f.get('statement') or f['value']}  \n  „{f['quote']}“ — "
+                     f"{(pub + ', ') if pub else ''}{f.get('url') or f['source_id']}, "
                      f"{(f.get('fetched_at') or '')[:10]}, {KIND_TEXT.get(f.get('page_kind'), '?')}")
     lines += ["", "## Gaps (stay off the page)", ""]
     lines += [f"- **{g['field']}** ({g.get('authority')}): {g['reason']}" for g in doc.get("gaps", [])]
