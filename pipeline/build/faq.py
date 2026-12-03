@@ -6,7 +6,7 @@ sources asked it), the fact fields and live fact ids that answer it, status answ
 
 Here:
 - pick(): 6–8 questions (config build.yaml `faq`). Only answerable ones with a fact usable on
-  the page. A lifestyle-fit question (job, family, time, lifestyle) is always picked when a
+  the page; scope "programme" before "general" at every step. A lifestyle-fit question (job, family, time, lifestyle) is always picked when a
   fact answers it; then the most asked question of each topic not yet covered; then the most
   asked of the rest. Every pick and every skip has a reason (report + rationale).
 - check_faq(): gate `faq_questions` (catalogue row "faq"). Fails when a picked question is
@@ -70,8 +70,11 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
                                               "(a gap, rejected or outdated fact)"})
             continue
         ready.append({**base, "topic": item.get("topic") or "other",
+                      "scope": item.get("scope") or "programme",
                       "seen": int(item.get("seen") or 1), "fact_ids": ids})
-    ready.sort(key=lambda x: (-x["seen"], x["question"]))
+    # a question about this programme before a general study-life one (Facts 2026-12-03),
+    # then the most asked
+    ready.sort(key=lambda x: (x["scope"] != "programme", -x["seen"], x["question"]))
     picked: list[dict] = []
 
     def take(x, why):

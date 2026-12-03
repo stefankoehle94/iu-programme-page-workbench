@@ -224,3 +224,12 @@ def test_plant_question_research_error_is_reported_never_a_stop(tmp_path):
 
 def test_without_the_hook_it_says_not_run(tmp_path):
     assert _create(tmp_path, None)["questions"]["status"] == "not_run"
+
+
+def test_programme_questions_are_preferred_over_general_ones():
+    """Facts (2026-12-03): scope "programme" (IU FAQ, the user, a forum question naming the
+    programme) before "general" (a study-life question from a forum)."""
+    general = {**q(1, "money", seen=9), "scope": "general"}
+    own = {**q(2, "exams", seen=2), "scope": "programme"}
+    out = faq.pick(doc(general, own), USABLE, {**CFG, "max": 1})
+    assert [p["id"] for p in out["picked"]] == ["q_2"]
