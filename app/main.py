@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (advice, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, faq_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -1515,7 +1515,7 @@ def rules_screen() -> None:
     st.header("Rules & knowledge")
     st.caption("Click Edit on any document to change it in place. Every save is logged "
                "(who, when, what changed).")
-    tabs = st.tabs(["Checks", "Style guide", "Glossary", "Word lists", "Keywords",
+    tabs = st.tabs(["Checks", "Style guide", "Glossary", "Word lists", "Keywords", "FAQ",
                     "Page blueprint", "SEO rules", "Design system", "Facts DB", "Patterns",
                     "Change log"])
     with tabs[0]:
@@ -1535,21 +1535,51 @@ def rules_screen() -> None:
     with tabs[4]:
         text_editor("keywords")
     with tabs[5]:
-        text_editor("page_blueprint", markdown=True)
+        faq_tab()
     with tabs[6]:
-        text_editor("seo_rules", markdown=True)
+        text_editor("page_blueprint", markdown=True)
     with tabs[7]:
-        text_editor("design_system", markdown=True)
+        text_editor("seo_rules", markdown=True)
     with tabs[8]:
-        facts_editor()
+        text_editor("design_system", markdown=True)
     with tabs[9]:
-        patterns()
+        facts_editor()
     with tabs[10]:
+        patterns()
+    with tabs[11]:
         logs = data.load_decisions(RULE_LOG) + data.load_decisions(FACT_LOG)
         if logs:
             st.dataframe(pd.DataFrame(logs), **WIDE)
         else:
             st.info("No changes yet.")
+
+
+def faq_tab() -> None:
+    """The user 2026-12-03: "lets have FAQs under rules and knowldege". Read-only: per
+    programme where the questions come from, which are on the page and why, which are not, what
+    changed, and the rules. Adding a question stays in the chat."""
+    qdir = ROOT / "data" / "questions"
+    slugs = sorted(p.stem for p in qdir.glob("*.json")) if qdir.is_dir() else []
+    topics = {t["key"]: t.get("label") or t["key"] for t in _cfg("config/question_topics.yaml").get("topics") or []
+              if isinstance(t, dict) and t.get("key")}
+    rules = faq_view.rules_html(_cfg("config/build.yaml").get("faq") or {}, topics)
+    if not slugs:
+        st.html("<div class='wb-faq-plan'><p class='wb-small'>No programme has researched FAQ "
+                "questions yet: Create page or Rebuild researches them.</p>" + rules + "</div>")
+        return
+    names = {p["slug"]: p.get("name") or p["slug"] for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+    slug = st.selectbox("Programme", slugs, format_func=lambda s: names.get(s, s), key="faq-prog")
+    try:
+        qdoc = json.loads((qdir / f"{slug}.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        qdoc = None
+    rep = page_picker._report(PAGES / slug) or {}
+    flabels = {f["key"]: f.get("label") or f["key"] for f in _cfg("config/fact_fields.yaml").get("fields") or []
+               if isinstance(f, dict) and f.get("key")}
+    st.html("<div class='wb-faq-plan'>" + faq_view.sources_html(qdoc) + "</div>"
+            + faq_view.plan_html(rep, qdoc, exception_view.when, topics, flabels)
+            + "<div class='wb-faq-plan'>" + rules + "</div>")
+    st.caption("To add a question, ask for it in the chat on the Overview.")
 
 
 def text_editor(key: str, markdown: bool = False, view=None) -> None:
