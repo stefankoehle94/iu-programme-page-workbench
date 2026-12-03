@@ -24,7 +24,13 @@ from app.page_checks import NAMES, check_ui, row_of
 NR = "not recorded"
 
 
+# pseudo-names in progress.json "fixing" (Build pages, 2026-12-03)
+PSEUDO = {"partly_backed": "partly backed sentences", "fresh_check": "the fresh check's findings"}
+
+
 def _label(name: str, cfg) -> str:
+    if name in PSEUDO:
+        return PSEUDO[name]
     key = row_of(cfg).get(name)
     return ((check_ui(cfg).get(key) or {}).get("name") if key else None) \
         or NAMES.get(name) or str(name).replace("_", " ").capitalize()

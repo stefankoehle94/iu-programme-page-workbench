@@ -210,3 +210,15 @@ def test_plant_disabled_stop_action_does_not_hold_the_primary(root):  # noqa: F8
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     prim = [b for b in at.button if b.proto.type == "primary" and not b.disabled]
     assert len(prim) == 1 and not prim[0].key.startswith("stop-card")
+
+
+def test_progress_pseudo_names_and_open_null():
+    """Build pages' progress.json: fixing may hold partly_backed / readability / fresh_check;
+    open is null in round 1; a done file shows no round."""
+    p = {"round": 1, "max_rounds": 6, "agent": "writer", "fixing": [], "open": None}
+    assert lv.progress_line(p, CFG) == "Round 1 of 6 · writer"
+    p = {"round": 3, "max_rounds": 6, "agent": "reviser",
+         "fixing": ["partly_backed", "readability", "fresh_check"], "open": 2}
+    assert lv.progress_line(p, CFG) == ("Round 3 of 6 · reviser fixing partly backed sentences, "
+                                        "Readability, the fresh check's findings · 2 checks still open")
+    assert lv.progress_line({"done": True, "status": "exception", "rounds": 4}, CFG) is None
