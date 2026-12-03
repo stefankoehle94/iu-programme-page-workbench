@@ -580,6 +580,14 @@ def page_detail(prog: dict, row: dict) -> None:
     # leads; else the first check that needs the user; else Rebuild this page.
     first_need = (None if items or stop_leads else
                   next((c["name"] for c in needs if _leads(c, row, pid, gmap)), None))
+    # one issue, one card (Control 2026-12-03): a stop card whose action is a top-fact gap
+    # speaks through the gap card (its ways out), which carries the stop line
+    gap_stop = bool(stop_ctx and stop and stop[0] in ("upload_source", "accept_gap")
+                    and any(e.get("exception_kind") == "top_fact_gap" for e in items))
+    if gap_stop:
+        stop_ctx, stop_leads = None, False
+        st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
+                f"{escape(loop_view.stop_sentence(rep))}: the missing fact below holds it back.</p>")
     if stop_ctx:
         _stop_card(stop_ctx, rep, row, pid, stop)
     def _item(i, e):
@@ -621,9 +629,8 @@ def page_detail(prog: dict, row: dict) -> None:
     nothing_waits = not items and not stop_leads and first_need is None   # nothing else leads
     if bar.button("Rebuild this page", key="pd-rebuild",
                   type="primary" if nothing_waits else "secondary",
-                  help="Writer + reviser run again (model calls on the Claude Code login). "
-                       "Saved sources, facts and keywords are reused."):
-        start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
+                  help=REBUILD_HELP):
+        start_run(f"rebuild-{pid}", _rebuild_argv(pid))
     if bar.button("Re-run checks on this page", key="pd-recheck",
                   help="Runs every check again on the page as it is, Lighthouse included "
                        "(about 40 s). No new text, no model call."):
@@ -635,6 +642,17 @@ def page_detail(prog: dict, row: dict) -> None:
         if (st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}")
                 or data.run_status(RUNS, kind)["running"]):
             run_panel(kind)
+
+
+REBUILD_HELP = ("Runs the whole create path for this page: saved sources are reused, facts are "
+                "read again (cached), the keyword plan comes from saved volumes (no spend), then "
+                "writer + reviser and the research for missing top facts. Model calls use the "
+                "Claude Code login.")
+
+
+def _rebuild_argv(pid: str) -> list[str]:
+    """Rebuild = the create path for one page (Control 2026-12-03; Build pages 9b163d7)."""
+    return [PY, "-m", "pipeline.run", "create", "--page", pid]
 
 
 def _open_count(row: dict, rep, checks: list[dict], pid: str) -> int:
@@ -785,8 +803,8 @@ def _check_buttons(c: dict, row: dict, pid: str, x: dict, kind: str = "secondary
         st.link_button(label, f"?screen=pages&page={quote(row['programme'], safe='')}&ask=improve",
                        help="Opens the chat about this page.", key=key, type=kind)
     elif x["button"] == "rebuild":
-        if st.button(label, key=key, type=kind, help="Writer + reviser run again on this page."):
-            start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
+        if st.button(label, key=key, type=kind, help=REBUILD_HELP):
+            start_run(f"rebuild-{pid}", _rebuild_argv(pid))
     elif x["button"] == "recheck":
         if st.button(label, key=key, type=kind, help="Runs every check again, no new text."):
             start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
@@ -826,9 +844,8 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
     says; nothing here is a link to nowhere."""
     slug = row["programme"]
     if button == "rebuild":
-        if st.button(label, key=key, type=kind, help="Writer + reviser run again on this page. Saved "
-                                          "sources, facts and keywords are reused."):
-            start_run(f"rebuild-{pid}", [PY, "-m", "pipeline.run", "build", "--page", pid])
+        if st.button(label, key=key, type=kind, help=REBUILD_HELP):
+            start_run(f"rebuild-{pid}", _rebuild_argv(pid))
     elif button == "run_lighthouse":
         if st.button(label, key=key, type=kind, help="Runs every check again on the page as it is, "
                                           "Lighthouse included (about 40 s). No new text."):
