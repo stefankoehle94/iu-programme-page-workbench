@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workbench design system v1 · before / after</title>
+<style>
+/* IU tokens (templates/page.css) */
+:root{--text:#1d1d1f;--muted:#59595e;--bg:#fff;--gray-50:#f3f3f5;--gray-200:#d9d9dd;
+  --accent:#00f9ff;--accent-light:#d2fafb;--success:#066a06;--success-light:#edf8ed;
+  --error:#c42b38;--error-light:#fff0f2;--radius-lg:.5rem;
+  --font:"Source Sans Pro",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 var(--font);color:var(--text);background:var(--gray-50)}
+.intro{max-width:80rem;margin:0 auto;padding:40px 24px 8px}
+.intro h1{font-size:36px;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);max-width:48rem}
+section.screen{max-width:80rem;margin:0 auto;padding:24px}
+section.screen>h2{font-size:24px;margin:16px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.frame{background:var(--bg);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px;min-height:100%}
+.label{font:700 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px;color:var(--muted)}
+.label.after{color:var(--text)}
+.eyebrow{font:600 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.h1{font-size:36px;font-weight:700;line-height:1.2;margin:0 0 8px}
+.sub{font-size:14px;color:var(--muted);margin:0 0 24px}
+.h2{font-size:24px;font-weight:700;margin:40px 0 16px}
+.h2:first-child{margin-top:0}
+.small{font-size:14px;color:var(--muted)}
+/* tags (R5) */
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.t-need{color:var(--error);background:var(--error-light)}
+.t-done{color:var(--success);background:var(--success-light)}
+.t-run{color:var(--text);background:var(--accent-light)}
+.t-neutral{color:var(--muted);background:var(--gray-50);border:1px solid var(--gray-200)}
+/* buttons */
+.btn{display:inline-block;font:700 14px/1 var(--font);text-transform:uppercase;padding:12px 16px;border-radius:2px;border:2px solid var(--text);background:var(--bg);color:var(--text);text-decoration:none}
+.btn.primary{background:var(--text);color:var(--bg)}
+.link{color:var(--text);font-weight:600}
+/* card (action card) */
+.card{border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px;margin:0 0 16px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.card p{margin:0}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--gray-200)}
+td{padding:8px;border-bottom:1px solid var(--gray-200);vertical-align:top}
+/* check rows (R4) */
+.group{border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin:0 0 8px}
+.group>summary,.group>.ghead{padding:8px 16px;font-weight:700;cursor:pointer;list-style:none}
+.row{padding:16px;border-top:1px solid var(--gray-200)}
+.row .line{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.row .reason{flex:1 1 16rem}
+.row details{margin-top:8px}
+.row details summary{font-size:14px;font-weight:600;cursor:pointer}
+.row dl{margin:8px 0 0;font-size:14px}
+.row dt{font-weight:700}
+.row dd{margin:0 0 8px}
+/* "before" clutter */
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.kpi{background:var(--gray-50);border-radius:var(--radius-lg);padding:8px 12px;font-size:14px}
+.kpi b{display:block;font-size:24px}
+.chat{border:2px solid var(--accent);border-radius:var(--radius-lg);padding:16px;margin:0 0 16px;font-size:14px}
+.input{border:1px solid var(--gray-200);border-radius:2px;padding:8px;color:var(--muted);font-size:14px;margin-top:8px}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.box{background:var(--gray-50);border-radius:var(--radius-lg);padding:8px 12px;font-size:14px;margin-bottom:8px}
+.oldrow{padding:8px 0;border-top:1px solid var(--gray-200);font-size:14px}
+.oldrow dl{margin:4px 0}
+.oldrow dt{font-weight:700}
+.oldrow dd{margin:0 0 4px}
+.tabs{display:flex;gap:16px;border-bottom:1px solid var(--gray-200);font-size:14px;margin:16px 0 8px}
+.tabs span{padding:4px 0}
+.tabs span:first-child{border-bottom:2px solid var(--text)}
+.preview{border:1px dashed var(--gray-200);border-radius:var(--radius-lg);padding:24px;color:var(--muted);text-align:center;font-size:14px;margin-top:16px}
+.note{font-size:14px;color:var(--muted);margin:16px 0 0;border-left:4px solid var(--accent);padding-left:8px}
+@media (max-width:60rem){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Workbench design system v1 · before / after</h1>
+  <p>Static sketch for docs/workbench_design_system.md. Left: the screens as built today. Right: the
+  same screens with the rules (one primary action, at most 5 things visible, a reason on one line +
+  Read more). Sample data is made up; "Musterfach" is not a real programme.</p>
+</div>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="screen">
+  <h2>1 · Overview</h2>
+  <div class="pair">
+    <div class="frame">
+      <p class="label">Before (today)</p>
+      <p class="eyebrow">Overview</p>
+      <p class="h1">Programmes</p>
+      <p class="sub">Agents: last activity 2 hours ago · 3 programmes · 2 overview pages built</p>
+      <p class="h2" style="font-size:20px;margin:0 0 8px">Waits for you</p>
+      <div class="box">Top fact missing · Musterfach — the sources give no regular price. <u>Accept the gap</u> · <u>Add a note</u> · <u>Upload proof</u></div>
+      <div class="box">Ready to publish (local) · Testfach — <u>Publish</u> · <u>Decline</u></div>
+      <div class="kpis">
+        <div class="kpi"><b>2</b>pages built</div><div class="kpi"><b>1</b>released</div>
+        <div class="kpi"><b>1</b>held back</div><div class="kpi"><b>2</b>exceptions open</div>
+        <div class="kpi"><b>$0.01 of $0.50</b>keyword budget</div>
+      </div>
+      <div class="chat"><b>Add a programme or improve a page</b><br>Write what you need in your own words…
+        <div class="input">e.g. “New page about &lt;subject&gt;”</div></div>
+      <div class="cols">
+        <div><b>Programmes</b>
+          <table><tr><th>Programme</th><th>Overview page</th><th>Open items</th><th>Last built</th></tr>
+            <tr><td><u>Musterfach</u> B.A.</td><td>held back · 72.0</td><td>1</td><td>2 h ago</td></tr>
+            <tr><td><u>Testfach</u> B.Sc.</td><td>released · 84.5</td><td>1</td><td>3 h ago</td></tr>
+            <tr><td><u>Beispielfach</u> M.A.</td><td>No page yet · <u>Create page</u></td><td>—</td><td>—</td></tr></table></div>
+        <div><b>Patterns across pages</b><div class="box">Keyword minimum fails on 2 pages · Proof ▸</div>
+          <b>Budget</b><div class="box">Keyword volumes (paid): $0.01 of $0.50 · 46 answers cached</div>
+          <b>Recent agent activity</b><div class="box">writer · Musterfach · round 3 …<br>judge · Testfach …</div></div>
+      </div>
+      <p class="note">Everything is at the same weight: 5 tiles, 3 side panels and the table
+        compete; two decisions sit in grey boxes among them; no single next step.</p>
+    </div>
+
+    <div class="frame">
+      <p class="label after">After (rules R1–R10)</p>
+      <p class="eyebrow">Overview</p>
+      <p class="h1">Programmes</p>
+      <p class="sub">3 programmes · 2 pages built · <b>2 wait for you</b></p>
+
+      <div class="card"><p><span class="tag t-need">Needs you</span> <b>Musterfach</b>: the sources give no regular
+        price.</p><span><a class="btn primary" href="#">Upload proof</a> <a class="btn" href="#">Accept the gap</a> <a class="link small" href="#">Add a note</a></span></div>
+      <div class="card"><p><span class="tag t-done">Ready</span> <b>Testfach</b> passed every check.</p>
+        <span><a class="btn" href="#">Publish (local)</a> <a class="btn" href="#">Decline</a> <a class="link small" href="#">Add a note</a></span></div>
+
+      <p class="h2">Add a programme or improve a page</p>
+      <div class="chat" style="border-width:1px">Write what you need in your own words. The agent asks back and never adds facts.
+        <div class="input">e.g. “New page about &lt;subject&gt;”</div></div>
+
+      <table>
+        <tr><th>Programme</th><th>Page</th><th>Open items</th><th>Last built</th></tr>
+        <tr><td><a class="link" href="#">Musterfach</a> <span class="small">B.A.</span></td><td><span class="tag t-need">Held back</span> <span class="small">score 72 (target 80)</span></td><td>1</td><td class="small">2 h ago</td></tr>
+        <tr><td><a class="link" href="#">Testfach</a> <span class="small">B.Sc.</span></td><td><span class="tag t-done">Released</span> <span class="small">score 85 (target 80)</span></td><td>1</td><td class="small">3 h ago</td></tr>
+        <tr><td><a class="link" href="#">Beispielfach</a> <span class="small">M.A.</span></td><td><span class="tag t-neutral">No page yet</span> <a class="link" href="#">Create page</a></td><td>—</td><td class="small">—</td></tr>
+      </table>
+
+      <details class="group" style="margin-top:24px"><summary>Patterns across pages · 1 pattern</summary>
+        <div class="row">Keyword minimum fails on 2 pages. Proof: Musterfach (rounds 1–3, still failing) · Testfach (round 1, fixed).</div></details>
+      <details class="group"><summary>Budget · $0.01 of $0.50 spent</summary><div class="row small">Keyword volumes (paid). Model calls run on the Claude Code login.</div></details>
+      <details class="group"><summary>Agent activity · last 2 h ago</summary><div class="row small">writer · Musterfach · round 3 …</div></details>
+      <p class="note">One primary button (the top card), decisions stay in place. Then the chat (full
+        width), then the table. Status is a word plus a number with its target. Patterns (with
+        proof), budget and activity are one line each, open on click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE VIEW ================= -->
+<section class="screen">
+  <h2>2 · Page view</h2>
+  <div class="pair">
+    <div class="frame">
+      <p class="label">Before (today)</p>
+      <p class="eyebrow">Musterfach › Overview page</p>
+      <p class="h1">Musterfach (B.A.)</p>
+      <p class="small" style="margin:0">Page heading: Musterfach studieren · Bachelor · B.A.</p>
+      <p class="small" style="margin:0">held back · score 72.0 · built 2 h ago by the agents</p>
+      <p class="small" style="margin:0 0 16px">Re-checked 1 h ago.</p>
+      <p><a class="btn" href="#">Rebuild this page</a> <a class="btn" href="#">Re-run checks on this page</a> <a class="btn" href="#">Improve with the agent</a></p>
+      <p class="h2" style="font-size:20px">Checks on this page</p>
+      <p class="small">✕ 2 failed · ○ 1 not run · ✓ 21 passed</p>
+      <div class="group"><div class="ghead">✕ Facts &amp; trust · 1 failed · 7 passed</div>
+        <div class="oldrow" style="padding:8px 16px"><b>✕ Top facts</b><dl>
+          <dt>What the agents tried</dt><dd>round 1 (writer): fail, 1 issue(s); round 2 (reviser): fail, 1 issue(s); round 3 (reviser): fail, 1 issue(s). Change: 1 → 1 → 1 issue(s) over 3 round(s).</dd>
+          <dt>Why it still fails</dt><dd>The sources give no usable fact for: price</dd>
+          <dt>What you can do</dt><dd>Upload the IU page that shows the price</dd></dl>
+          <a class="btn" href="#">Upload the IU page…</a> <a class="btn" href="#">Accept as gap</a>
+          <table style="margin-top:8px;font-size:14px"><tr><td>✓ Claims cited</td><td>every sentence has a fact</td></tr><tr><td>✓ Facts allowed</td><td>…</td></tr><tr><td>✓ … 5 more rows</td><td></td></tr></table></div></div>
+      <div class="group"><div class="ghead">✕ SEO &amp; keywords · 1 failed · 4 passed</div>
+        <div class="oldrow" style="padding:8px 16px"><b>✕ Keyword minimum</b><dl><dt>What the agents tried</dt><dd>round 1 …; round 2 …; round 3 …</dd><dt>Why it still fails</dt><dd>some keywords could not be placed: 62 % &lt; 75 %</dd><dt>What you can do</dt><dd>Accept the missing keywords as skipped</dd></dl>Missing keywords: … (…) · … (…)</div></div>
+      <div class="group"><div class="ghead">○ Performance · 1 not run</div></div>
+      <div class="tabs"><span>Sources &amp; brief</span><span>Facts</span><span>Keywords</span></div>
+      <p class="small">iu.de page: https://www.iu.de/… · 4 saved pages · 0 broken · Check sources daily ◯ · Edit brief ▸</p>
+      <div class="preview">Preview (Our page ▾)</div>
+      <p class="note">Four grey status lines, three equal buttons, every explanation fully open,
+        passed checks listed inside the failed group, tabs always on screen.</p>
+    </div>
+
+    <div class="frame">
+      <p class="label after">After (rules R1–R10)</p>
+      <p class="eyebrow">Musterfach › Overview page</p>
+      <p class="h1">Musterfach (B.A.)</p>
+      <p class="sub"><span class="tag t-need">Held back</span> 2 checks need you · built 2 h ago</p>
+
+      <div class="group"><div class="ghead">Facts &amp; trust · <span class="tag t-need">1 needs you</span> · 7 passed</div>
+        <div class="row"><div class="line"><b>Top facts</b><span class="reason">No source states the regular price.</span>
+          <a class="btn primary" href="#">Upload price page</a> <a class="link" href="#">Accept as gap</a></div>
+          <details><summary>Read more</summary><dl>
+            <dt>What the agents tried</dt><dd>3 rounds of writing and revising; the issue stayed (1 → 1 → 1).</dd>
+            <dt>Why they couldn't fix it</dt><dd>A price can only come from an IU page that states it. None of the 4 saved pages does.</dd>
+            <dt>What the button does</dt><dd>You upload the IU page that shows the price; the page is built again with it.</dd></dl></details></div></div>
+
+      <div class="group"><div class="ghead">SEO &amp; keywords · <span class="tag t-need">1 needs you</span> · 4 passed</div>
+        <div class="row"><div class="line"><b>Keyword minimum</b><span class="reason">62 % of the keywords are on the page; the target is 75 %.</span>
+          <a class="btn" href="#">Accept as skipped</a></div>
+          <details><summary>Read more</summary><dl>
+            <dt>What the agents tried</dt><dd>3 rounds; coverage went 50 % → 58 % → 62 %.</dd>
+            <dt>Why they couldn't fix it</dt><dd>2 keywords don't fit the page's facts without inventing content.</dd>
+            <dt>Missing keywords</dt><dd>keyword a (no matching fact) · keyword b (skipped by the plan)</dd></dl></details></div></div>
+
+      <div class="group"><div class="ghead">Performance · <span class="tag t-neutral">1 not run</span> <a class="link small" href="#">Run Lighthouse</a></div></div>
+      <div class="group"><div class="ghead">Tone &amp; voice · Readability · Structure &amp; next step · <span class="tag t-done">all passed</span></div></div>
+
+      <p style="margin-top:16px"><a class="btn" href="#" title="Writer + reviser run again; saved sources, facts and keywords are reused.">Rebuild this page</a> <a class="btn" href="#" title="Runs every check again on the page as it is, Lighthouse included. No new text.">Re-run checks on this page</a> <a class="link" href="#">Improve with the agent</a></p>
+      <details class="group"><summary>Sources, facts and keywords</summary><div class="row small">Tabs: Sources &amp; brief (Check sources daily, Edit brief) · Facts · Keywords</div></details>
+      <div class="preview">Preview, full width, always shown: Our page · Before (iu.de) · Side by side</div>
+      <p class="note">One primary (the first thing that needs you). Each check: one line + its
+        button; the 3 explanation lines move under Read more. Passed groups collapse to one line.
+        Rebuild and Re-run stay buttons with tooltips (secondary). Data tabs sit in one collapsed
+        block; the preview stays open.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
