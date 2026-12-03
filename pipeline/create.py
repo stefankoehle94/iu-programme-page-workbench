@@ -152,7 +152,9 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
                {"report_status": status, "not_run": decision.get("not_run", []),
                 "top_fact_gaps": decision.get("top_fact_gaps", []),
                 # per open check: what was tried, why not fixed, the user's one action
-                "open_checks": rep.get("open_checks") or []})
+                "open_checks": rep.get("open_checks") or [],
+                # ONE card: each round, why the loop stopped, one action (plan 2026-12-03)
+                "stop_card": rep.get("stop_card")})
     return {"status": "exception", "stopped_at": "write", "outputs": outputs}
 
 
