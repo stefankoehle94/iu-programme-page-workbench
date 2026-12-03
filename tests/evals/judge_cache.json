@@ -1,132 +1,146 @@
 {
- "07023cc9901d8981": {
+ "134d026b5a28eb37": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Quote gives 'Median: 4.000 €' for career_pay; publisher (Bundesagentur für Arbeit) and data_as_of (2025) match the fact's metadata; not framed as an IU outcome.",
-    "verdict": "supported"
+    "reason": "Framing sentence makes checkable claims (\"sehr beliebt\", \"krisensicher\") with no cited facts. Remove it, or turn it into a fact sentence backed by a source quote.",
+    "verdict": "framing_has_claim"
    }
   ],
   "tone": []
  },
- "0a1e10b63865c01c": {
+ "13623f7284404aa8": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Matches the quote f8 word for word in meaning. Only the form of address changes (Sie instead of Du), which adds no claim.",
-    "verdict": "supported"
-   }
-  ],
-  "tone": []
- },
- "36d20381122bf213": {
-  "coverage": [],
-  "sentences": [
-   {
-    "id": "s1",
-    "reason": "Outside-world fact stated as an IU outcome: the external quote only says Sozialarbeiter*innen generally work in counselling. Rewrite it as a typical field, e.g. 'Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung', not as a promise ('Du wirst … arbeiten').",
-    "verdict": "partly"
-   }
-  ],
-  "tone": []
- },
- "3be0c3bac65f5d67": {
-  "coverage": [],
-  "sentences": [
-   {
-    "id": "s1",
-    "reason": "Der Kern passt zum Zitat, aber die Einschränkung „Unter bestimmten Voraussetzungen“ steht nicht im Zitat. Streich sie oder zitiere einen Fakt, der die Voraussetzungen nennt.",
-    "verdict": "partly"
-   }
-  ],
-  "tone": []
- },
- "8ae91c0315163e77": {
-  "coverage": [],
-  "sentences": [
-   {
-    "id": "s1",
-    "reason": "Publisher und 4.000 € Median stimmen, aber das Datum weicht ab: Satz sagt 'Stand 2019', die Quelle hat data_as_of 2025 – auf 'Stand 2025' korrigieren.",
-    "verdict": "partly"
-   }
-  ],
-  "tone": []
- },
- "95cc7b20cd30e6c4": {
-  "coverage": [],
-  "sentences": [
-   {
-    "id": "s1",
-    "reason": "Contradicts the cited fact: the quote says 36 Monate, the sentence says 24 Monate. Change it to 36 Monate.",
+    "reason": "Der Satz nennt 24 Monate, das Zitat aus f6 sagt aber 36 Monate. Bitte die Dauer auf 36 Monate korrigieren.",
     "verdict": "unsupported"
    }
   ],
   "tone": []
  },
- "a1eb12081af47511": {
+ "1569bb6ab7425e19": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Das Zitat nennt 359 € regulär nur für das Fernstudium, der Satz gibt den Preis aber für das ganze Studium an. Außerdem fehlen der Preis-Gate-Nachweis (price_kind: \"regular\") und ein Label „Regulärer Preis …“. Bitte „im Fernstudium“ ergänzen und den Preis mit Label und Nachweis zitieren.",
+    "reason": "The amount and publisher match f7, but the sentence says 'Stand 2019' while the fact's data_as_of is 2025. Change it to 'Stand 2025'.",
     "verdict": "partly"
    }
   ],
   "tone": []
  },
- "a8443f5790ad470b": {
+ "3b2e6c7203efd659": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Framing sentence makes checkable claims ('sehr beliebt', 'krisensicher') with no cited facts. Remove it, or turn it into a fact sentence backed by a cited source (e.g. enrolment figures or labour-market data, named as outside-world facts rather than IU outcomes).",
-    "verdict": "framing_has_claim"
+    "reason": "Pure transition to the cost overview; it states no amount, condition or other checkable claim.",
+    "verdict": "framing_ok"
    }
   ],
   "tone": []
  },
- "cea549bb511944ca": {
+ "3fdb20666a829904": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Quote f1 gives the same facts: Fernstudium, Vollzeit, 36 Monate. Nothing is added.",
+    "reason": "Price, model and 'regulär' match quote f9; price_kind is 'regular' and the label names the regular price. The keyword fragment is a wording problem and is listed under tone.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Die Kosten für das Testprogramm Studium:",
+    "fix": "Als normalen Satz formulieren, z. B. „Im Fernstudium zahlst du für Testprogramm regulär 359 € im Monat.“",
+    "id": "s1",
+    "rule": "style"
+   }
+  ]
+ },
+ "7661d4f298c2ca20": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Inhalt entspricht f8 (Fernstudium jederzeit beginnen); die Anrede 'Sie' ist ein Tonproblem, kein Inhaltsproblem.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Sie",
+    "fix": "Duze die Leser*innen: 'Du kannst das Fernstudium jederzeit beginnen.'",
+    "id": "s1",
+    "rule": "du"
+   }
+  ]
+ },
+ "a988e78bacceb09f": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "The quote gives 359 € only for the Fernstudium, but the sentence states it for the whole programme. Name the study model: \"Im Fernstudium kostet das Studium regulär 359 € im Monat.\" The fact also has no price evidence (price_kind: \"regular\" or a \"Regulärer Preis\" label), so the regular-price claim isn't backed by IU · 2's price gate.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "b6caeddd818d166d": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote f1 states the same thing: the Fernstudium in Vollzeit takes 36 Monate. Only the word order differs.",
     "verdict": "supported"
    }
   ],
   "tone": []
  },
- "d7f87fff7ac972a2": {
+ "d8cca338702168a3": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "The amount (359 € a month), distance study (Fernstudium) and 'regulär' match the quote. But the price item has no label or price_kind: \"regular\" evidence from the price gate, so it isn't backed as the regular price. The quote also doesn't name the programme 'Testprogramm Studium'. Fix: add the regular-price evidence and label ('Regulärer Preis …'), and cite a fact that names the programme.",
+    "reason": "The quote gives 'Median: 4.000 €' for the career_pay field, and the fact's publisher (Bundesagentur für Arbeit) and data_as_of (2025) back the attribution. It is stated as an outside-world figure, not as an IU outcome.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "ded3b09d9cdbb2c3": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Outside-world fact stated as an IU outcome. The external quote describes what social workers in general do (\"Sozialarbeiter*innen arbeiten in der Beratung\"), and the sentence turns it into a promise to the student (\"Du wirst … arbeiten\"). Rewrite it as a typical field, e.g. \"Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung.\"",
     "verdict": "partly"
    }
   ],
   "tone": []
  },
- "e7d9acbc454f2770": {
+ "e18f04507e383144": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Promises a guaranteed job (career outcome), which a reader could rely on and no fact backs. Remove the job guarantee or replace it with a cited, labelled outside-world career fact that is not stated as an IU promise.",
+    "reason": "Der Satz verspricht ein Karriereergebnis (\"garantiert einen Job\"). Das kann ein Leser überprüfen und sich darauf verlassen, aber kein Fakt ist zitiert. Streichen oder durch einen neutralen Übergang ersetzen. Die Jobgarantie hat keine Quelle und darf nicht als IU-Versprechen formuliert werden.",
     "verdict": "framing_has_claim"
    }
   ],
   "tone": []
  },
- "e7e5c6579fafe22d": {
+ "f324141ff1a77794": {
   "coverage": [],
   "sentences": [
    {
     "id": "s1",
-    "reason": "Pure transition that introduces the cost overview; it states no amount, condition or other checkable claim.",
-    "verdict": "framing_ok"
+    "reason": "The core matches the quote, but the hedge 'Unter bestimmten Voraussetzungen' is not in it. Either remove the hedge or cite a fact that names the conditions.",
+    "verdict": "partly"
    }
   ],
   "tone": []

@@ -690,7 +690,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     gaps = page_gaps(usable, build_cfg["sections"], degree)
     # readability measures only how we write (the user 2026-12-03): the programme name and the
     # long fact and glossary terms are left out of syllables per word
-    rules = {**rules, "fixed_terms": fixed_terms(programme.get("name") or "", usable, glossary)}
+    rules = {**rules, "fixed_terms": fixed_terms(
+        programme.get("name") or "", usable, glossary,
+        int((rules.get("readability") or {}).get("fixed_terms_min_syllables", 4)))}
     pl = build_cfg.get("price_label") or {}
     report = {"programme": programme["slug"], "models": dict(models), "gaps": gaps,
               "usable_facts": len(usable), "rounds": [],
