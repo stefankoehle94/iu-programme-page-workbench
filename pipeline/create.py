@@ -143,8 +143,10 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
     rounds = rep.get("rounds") or []
     kept = next((r for r in rounds if r.get("round") == rep.get("kept_round")),
                 rounds[-1] if rounds else {})
-    kind = "hard_fail_3x" if rounds and len(rounds) >= _max_rounds() and kept.get("failed") \
-        else "release_blocked"
+    # the loop gave up with gates still failing: rounds ran out, or it stopped after rounds
+    # without progress (the user 2026-12-03: stop early after 2 such rounds)
+    gave_up = len(rounds) >= _max_rounds() or "no progress" in str(rep.get("stopped") or "")
+    kind = "hard_fail_3x" if rounds and gave_up and kept.get("failed") else "release_blocked"
     _exception(decisions_dir, slug, "write", kind,
                f"Not released: {reason or 'the build reported an exception'}",
                {"report_status": status, "not_run": decision.get("not_run", []),
