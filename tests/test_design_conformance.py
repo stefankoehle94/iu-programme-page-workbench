@@ -144,3 +144,12 @@ def test_plant_disabled_chat_create_does_not_take_the_lead(root):  # noqa: F811
     at.run()
     prim = [b for b in at.button if b.proto.type == "primary" and not b.disabled]
     assert len(prim) == 1 and prim[0].key.startswith("ov-")
+
+
+def test_where_you_are_marker_is_not_cyan():
+    """The user, 2026-12-03: keep cyan for the primary button; the current-place marker gets
+    its own treatment (bold + a dark 4 px bar), never the accent colour."""
+    for sel in (r"\.wb-nav a\.wb-nav-on", r"\.wb-tnode-on"):
+        rule = re.search(sel + r"\{([^}]*)\}", theme.RULES).group(1)
+        assert "accent" not in rule and "font-weight:700" in rule
+        assert "4px 0 0 var(--wb-text)" in rule

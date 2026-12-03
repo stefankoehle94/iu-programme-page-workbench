@@ -56,7 +56,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--wb-text);
   text-decoration:none;font:16px/1.3 var(--wb-font)}
 .wb-nav a:hover{background:var(--wb-bg)}
-.wb-nav a.wb-nav-on{background:var(--wb-bg);font-weight:700;box-shadow:inset 4px 0 0 var(--wb-accent)}
+.wb-nav a.wb-nav-on{background:var(--wb-bg);font-weight:700;box-shadow:inset 4px 0 0 var(--wb-text)}
 .wb-eyebrow{font:600 12px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
   color:var(--wb-muted);margin:0 0 8px}
 [data-testid=stBaseButton-primary]{background:var(--wb-accent);color:var(--wb-text);
@@ -124,7 +124,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   text-decoration:none;overflow-wrap:anywhere}
 .wb-tprog span,.wb-tnode span{display:block}
 .wb-tprog{font-weight:700;margin-top:6px}
-.wb-tnode-on{background:var(--wb-accent-light);font-weight:700}
+.wb-tnode-on{background:var(--wb-gray-50);font-weight:700;box-shadow:inset 4px 0 0 var(--wb-text)}
 .wb-tprog:hover,.wb-tnode:hover{background:var(--wb-gray-50)}
 .wb-tprog span:last-child,.wb-tnode span:last-child{font-size:12px;font-weight:400;white-space:nowrap}
 .wb-tadd{display:block;padding:3px 8px;font-size:14px;color:var(--wb-muted);text-decoration:none}
