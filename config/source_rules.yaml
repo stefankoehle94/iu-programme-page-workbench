@@ -34,10 +34,37 @@ rules:
   - id: hochschulkompass_institution
     fields: [state_recognition]
     kind: disabled
-    reason: "www.hochschulkompass.de answers 503 to robots; no verifiable search address"
+    # Research 2026-12-03 (first real run left this top fact a gap). Logged here so the gap says it:
+    reason: "tried 2026-12-03: www.hochschulkompass.de is down for maintenance (503 'Wartungsarbeiten' to every client); landesrecht.thueringen.de blocks all bots except search engines; the KMK pages hold no list. The Wissenschaftsrat rule below proves it instead (approved by the user 2026-12-03); if that fails, save the PDF statement by hand"
+  # IU's state recognition (the user approved 2026-12-03 in Control's question card: "Approve
+  # both"): the Wissenschaftsrat statement Drs. 8813-21 (PDF, read with pypdf). Same for every
+  # programme. Its date: "Der Wissenschaftsrat hat die Stellungnahme am 22 Januar 2021 ...".
+  - id: wissenschaftsrat_institution
+    fields: [state_recognition]
+    kind: topic
+    urls: ["https://www.wissenschaftsrat.de/download/2021/8813-21.pdf?__blob=publicationFile&v=8"]
+    data_as_of_pattern: "Stellungnahme am ([0-9]{1,2}\\.? [A-ZÄÖÜ][a-zäöü]+ (?:19|20)[0-9]{2})"
+    extract:
+      state_recognition:
+        # a PDF heading may run into the sentence ("Kenngrößen Die IUBH ..."): value = the sentence
+        line_pattern: "^.{0,40}?(?P<value>Die [A-Z][^.]{2,80} ist seit [0-9]{4} staatlich anerkannt[^.]{0,60}\\.)$"
+  # Professional title by state law (the user approved 2026-12-03: new host verwaltung.bund.de,
+  # a separate field shown only for programmes the entry names). Thüringen = IU's seat.
+  - id: bundesportal_sozialberufe_th
+    fields: [professional_recognition]
+    kind: topic
+    urls: ["https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99018095016000/herausgeber/TH-355328/region/160000000000"]
+    data_as_of_pattern: "Veröffentlichungsdatum\\s+([0-9]{1,2}\\. [A-ZÄÖÜ][a-zäöü]+ (?:19|20)[0-9]{2})"
+    extract:
+      professional_recognition:
+        join_next: 2
+        needs_programme_name: true
+        degrees: [bachelor]            # the entry is about Bachelor degrees
+        line_pattern: "^(?P<value>Erfolgreicher Abschluss eines Bachelor-Studiengangs .{10,400}? absolviert wurde, als: staatlich anerkannte[^,]{3,60}, staatlich anerkannte[^,]{3,60}),$"
   - id: akkreditierungsrat_programme
     fields: [accreditation]
     kind: disabled
+    needs_user: true      # research hook: a user card (hand-saved page), never a silent gap
     reason: "the Akkreditierungsrat database blocks robots (robots.txt); only a hand-saved page can prove it"
   # Job statistics (Phase B, Q2/Q4 approved 2026-12-03; addresses verified by hand in a browser
   # on 2026-12-03, the user: "Yes, find addresses"). kind follow: the job the BERUFENET study page

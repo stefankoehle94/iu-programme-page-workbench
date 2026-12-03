@@ -29,6 +29,8 @@ tiers:
       - www.iab.de                     # IAB
       - www.bibb.de                    # BIBB-IAB QuBe projections
       - www.destatis.de                # Destatis (dl-de/by-2-0); robots blocks /SiteGlobals/
+      # approved by the user 2026-12-03 in Control's question card ("Approve"), relayed by Control
+      - verwaltung.bund.de             # Bundesportal: official service entries of the Länder (robots allows)
   3:
     label: Research (only when a claim needs it; backs no field yet)
     domains: []
@@ -69,6 +71,7 @@ publishers:
   www.iab.de:                    {publisher: "Institut für Arbeitsmarkt- und Berufsforschung (IAB)", licence: "Zitat mit Quellenangabe"}
   www.bibb.de:                   {publisher: "Bundesinstitut für Berufsbildung (BIBB)", licence: "Zitat mit Quellenangabe"}
   www.destatis.de:               {publisher: "Statistisches Bundesamt (Destatis)", licence: "dl-de/by-2-0"}
+  verwaltung.bund.de:            {publisher: "Freistaat Thüringen im Bundesportal", licence: "Zitat mit Quellenangabe"}
 # Which external field each independent domain may prove. A domain proves nothing else.
 independent_fields:
   akkreditierungsrat.de:         [accreditation]
@@ -77,13 +80,14 @@ independent_fields:
   www.xn--bafg-7qa.de:           [public_funding]
   web.arbeitsagentur.de:         [career_fields, next_degree]   # NOT career_pay: BERUFENET pages are on this host too; Entgeltatlas pay needs a path-level rule once its address is verified (2026-12-03)   # next_degree: the user, 2026-12-02 ("Yes, allow it"); general info about the subject only
   www.kmk.org:                   [next_degree, state_recognition, admission_legal_basis]
-  www.wissenschaftsrat.de:       [accreditation]
+  www.wissenschaftsrat.de:       [accreditation, state_recognition]   # state_recognition: the user approved 2026-12-03 in Control's question card ("Approve both")
   www.hochschulkompass.de:       [state_recognition]
   statistik.arbeitsagentur.de:   [career_demand]
   job-futuromat.iab.de:          [career_future]
   www.iab.de:                    [career_future]
   www.bibb.de:                   [career_future]
   www.destatis.de:               [career_pay]
+  verwaltung.bund.de:            [professional_recognition]   # the user approved 2026-12-03 (Control's question card)
 # Path-level allowlist (the user, 2026-12-03: "add a path-level rule for web.arbeitsagentur.de"):
 # "host/path/" prefix -> fields. Only Entgeltatlas pages prove pay; BERUFENET pages on the same
 # host are never asked for it.

@@ -200,7 +200,9 @@ def _facts_one(slug: str, args) -> int:
         from pipeline.brief_source import BRIEFS_DIR
         raws += brief_raws(slug, BRIEFS_DIR, brief_id)
     from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
-    raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources))
+    raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources),
+                              programme_name=programme.get("name"),
+                              degree=programme.get("degree", ""))
     doc = build_fact_file(slug, raws, fields, SOURCES_DIR, _load("sources.yaml"),
                           selected=selected)
     doc["failed_sources"] = failed
@@ -332,6 +334,18 @@ def cmd_add(a) -> int:
     return 0
 
 
+def cmd_research(a) -> int:
+    from pipeline.research import exit_code, research
+    try:
+        res = research(a.programme, [k.strip() for k in a.fields.split(",") if k.strip()])
+    except (ValueError, RuntimeError) as e:     # unknown field, failed facts step, busy lock
+        print(e)
+        return 2
+    for key, r in res.items():
+        print(f"  {key}: {r['status']}" + (f" — {r['reason']}" if r.get("reason") else ""))
+    return exit_code(res)
+
+
 def cmd_create(a) -> int:
     from pipeline import create
     if a.all:
@@ -384,6 +398,11 @@ def main(argv=None) -> int:
     c.add_argument("--refresh", action="store_true",
                    help="fetch every page again (default: reuse intact saved snapshots)")
     c.set_defaults(func=cmd_create)
+    rs = sub.add_parser("research", help="research missing facts for some fields (Build pages' "
+                        "loop): exit 0 all found, 3 some gaps, 4 needs the user")
+    rs.add_argument("--programme", required=True)
+    rs.add_argument("--fields", required=True, help="comma-separated keys from fact_fields.yaml")
+    rs.set_defaults(func=cmd_research)
     b = sub.add_parser("build", help="write, check and render one programme page")
     b.add_argument("--programme")
     b.add_argument("--page", help="rebuild ONE page by its registry id (request_id)")
