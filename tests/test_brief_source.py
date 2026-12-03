@@ -194,7 +194,7 @@ def test_conflict_with_iu_page_lists_both_ids(tmp_path, fields):
     sid, _ = bs().snapshot_brief("x", b, s, ROLES)
     write_snapshot(s, "https://www.iu.de/bachelor/x/",
                    "<html><body><p>Das Studium dauert 48 Monate.</p></body></html>",
-                   "2026-12-01T10:00:00Z", 1, {"programme": "x", "role": "hub"})
+                   "2026-12-01T10:00:00Z", 1, {"programme": "x", "role": "model"})  # owner_pages
     page = {"field": "duration", "model": None, "source_id": "src_iu-de_bachelor_x",
             "value": "Das Studium dauert 48 Monate.", "quote": "Das Studium dauert 48 Monate."}
     doc = build_fact_file("x", [page] + bs().brief_raws("x", b, sid), fields, s, CFG)

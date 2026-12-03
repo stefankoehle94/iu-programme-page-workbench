@@ -60,9 +60,10 @@ def test_other_fields_apply_to_every_degree():
             assert "degrees" not in f, f["key"]
 
 
-def test_first_degree_in_both_page_kinds_and_degree_levels():
+def test_first_degree_owner_pages_and_degree_levels():
     cfg = yaml.safe_load(CFG_PATH.read_text(encoding="utf-8"))
-    assert "admission_first_degree" in cfg["rules"]["both_page_kinds"]
+    f = next(f for f in cfg["fields"] if f["key"] == "admission_first_degree")
+    assert set(f["owner_pages"]) == {"hub", "iu_wide"}     # programme page or IU-wide rule
     assert cfg["degree_levels"] == {"bachelor": ["B."], "master": ["M."]}
 
 
