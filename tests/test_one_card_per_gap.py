@@ -52,12 +52,34 @@ def test_stop_card_on_another_check_still_shows(root):  # noqa: F811
     assert [h for h in at.html if "Not released<" in h.proto.body]
 
 
-def test_plant_rebuild_runs_the_create_path_for_the_page(root, monkeypatch):  # noqa: F811
+def test_plant_rebuild_runs_the_create_path_for_the_page(root):  # noqa: F811
     import app.main as m
-    calls = []
-    monkeypatch.setattr(m.data, "start_run", lambda runs, kind, argv, *a, **k: calls.append(argv) or True)
+    assert m._rebuild_argv(PID) == [m.PY, "-m", "pipeline.run", "create", "--page", PID]
     src = open(m.__file__, encoding="utf-8").read()
     assert '"build", "--page"' not in src
     at = _run(screen="workspace", page=SLUG, pid=PID)
     b = next(b for b in at.button if b.proto.label == "Rebuild this page")
-    assert "create" in b.proto.help.lower() or "whole" in b.proto.help.lower()
+    assert "create path" in b.proto.help
+
+
+def test_plant_the_named_gap_leads_even_after_another_card(root):  # noqa: F811
+    """Review: another open decision logged first must not take the primary or push the gap
+    card into "Show more"; exactly one primary on the screen (R1)."""
+    from pipeline.decisions import append_decision
+    for i in range(3):
+        append_decision(root / "data/decisions", SLUG, step="facts", subject=f"field:other{i}",
+                        action="exception", exception_kind="unresolved_conflict",
+                        reason=f"Conflict {i}", evidence={"field": f"other{i}"})
+    _gap_and_stop(root)
+    at = _run(screen="workspace", page=SLUG, pid=PID)
+    prim = [b for b in at.button if b.proto.type == "primary"]
+    assert len(prim) == 1 and prim[0].proto.label == "Close as known gap", [b.proto.label for b in prim]
+    first = next(h.proto.body for h in at.html if "wb-card-ctx" in h.proto.body)
+    assert "Staatliche Anerkennung" in first
+
+
+def test_stop_line_reads_as_one_sentence(root):  # noqa: F811
+    _gap_and_stop(root)
+    t = _text(_run(screen="workspace", page=SLUG, pid=PID))
+    assert "Stopped: 6 rounds used. The missing fact below holds it back." in t
+    assert ": the missing fact" not in t

@@ -586,8 +586,18 @@ def page_detail(prog: dict, row: dict) -> None:
                     and any(e.get("exception_kind") == "top_fact_gap" for e in items))
     if gap_stop:
         stop_ctx, stop_leads = None, False
+        gate = [i for x in (rep.get("rounds") or [{}])[-1:] for g in x.get("gates") or []
+                if isinstance(g, dict) and g.get("name") == stop[1]["name"] for i in g.get("issues") or []]
+        named = advice._fields_of({"issues": gate, "why": (rep["stop_card"].get("action") or {}).get("why")})
+
+        def _field(e):
+            return (e.get("evidence") or {}).get("field") or str(e.get("subject", "")).removeprefix("field:")
+        # the gap the stop card names leads (first card, the screen's primary, never in "Show more")
+        items.sort(key=lambda e: (e.get("exception_kind") != "top_fact_gap",
+                                  _field(e) not in named))
         st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
-                f"{escape(loop_view.stop_sentence(rep))}: the missing fact below holds it back.</p>")
+                f"{escape(loop_view.stop_sentence(rep).rstrip('.'))}. "
+                "The missing fact below holds it back.</p>")
     if stop_ctx:
         _stop_card(stop_ctx, rep, row, pid, stop)
     def _item(i, e):
@@ -644,10 +654,9 @@ def page_detail(prog: dict, row: dict) -> None:
             run_panel(kind)
 
 
-REBUILD_HELP = ("Runs the whole create path for this page: saved sources are reused, facts are "
-                "read again (cached), the keyword plan comes from saved volumes (no spend), then "
-                "writer + reviser and the research for missing top facts. Model calls use the "
-                "Claude Code login.")
+REBUILD_HELP = ("Runs the whole create path for this page: sources reused, facts re-read, gaps "
+                "researched, keyword plan re-made from cached volumes; no spend. Model calls use "
+                "the Claude Code login.")
 
 
 def _rebuild_argv(pid: str) -> list[str]:
