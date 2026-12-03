@@ -7,3 +7,4 @@ streamlit>=1.40
 pydantic>=2
 watchdog>=4             # lets the workbench reload changed helper files
 playwright>=1.49            # renders script-built official pages (BERUFENET); then: python -m playwright install chromium
+pypdf>=5                   # reads official PDF statements (Wissenschaftsrat); the user approved 2026-12-03

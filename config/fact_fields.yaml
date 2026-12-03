@@ -123,6 +123,9 @@ fields:
   # 4 Is it recognised?
   - {key: state_recognition,     question: recognition, authority: external, risk: high, scope: iu,        label: "Staatliche Anerkennung", about: institution, owner_pages: [independent]}
   - {key: accreditation,         question: recognition, authority: external, risk: high, scope: programme, label: "Akkreditierung", about: institution, owner_pages: [independent]}
+  # Professional title by state law (e.g. "staatlich anerkannte/r Sozialarbeiter/-in"): the user
+  # approved 2026-12-03 in Control's question card. Only for a programme the official entry names.
+  - {key: professional_recognition, question: recognition, authority: external, risk: high, scope: programme, label: "Staatliche Anerkennung im Beruf", hint: "Berufsbezeichnung mit staatlicher Anerkennung nach Landesrecht (z. B. Sozialarbeiter/in)", about: subject, overview_max: 1, owner_pages: [independent]}
   - {key: degree,                question: recognition, authority: iu,       risk: high, scope: programme, label: "Abschluss", hint: "Abschluss (Titel, z. B. B.A.)", owner_pages: [hub, model]}
   - {key: ects,                  question: recognition, authority: iu,       risk: high, scope: model,     label: "ECTS-Punkte", owner_pages: [variant, model]}
   # 5 Where does it lead?

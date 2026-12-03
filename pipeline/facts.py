@@ -1135,37 +1135,75 @@ def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
     return {r["id"]: r.get("extract") or {} for r in rules}
 
 
+def _programme(slug: str) -> dict:
+    path = ROOT / "config" / "programmes.yaml"
+    progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
+        if path.exists() else []
+    return next((p for p in progs if p.get("slug") == slug), {})
+
+
+def _programme_name(slug: str) -> str | None:
+    return _programme(slug).get("name")
+
+
+def _programme_degree(slug: str) -> str | None:
+    return _programme(slug).get("degree")
+
+
 def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | None = None,
-                      source_ids=None) -> list[dict]:
-    """Proposals read by rule from independent pages a source rule found for this programme:
-    one per line matching the rule's line_pattern (quote = the whole line, word for word)."""
+                      source_ids=None, programme_name: str | None = None,
+                      degree: str | None = None) -> list[dict]:
+    """Proposals read by rule from independent pages a source rule found for this programme, or
+    from shared official pages (for every programme): one per line matching the rule's
+    line_pattern (quote = the whole line, word for word). Spec options (2026-12-03):
+    join_next: n -> the line plus the next n lines, joined by a space (a list on the page);
+    needs_programme_name: true -> only if the matched value names the programme (its name
+    without a bracketed suffix such as "(dual)"); degrees: [bachelor] -> only for programmes of
+    that level (config degree_levels)."""
     specs, out = _rule_extract_specs(rules), []
     base = Path(sources_dir)
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", programme_name or _programme_name(programme) or "")
+    if degree is None:
+        degree = _programme_degree(programme)
     for d in sorted(base.iterdir()) if base.exists() else []:
         meta_path = d / "meta.json"
         if not meta_path.exists() or (source_ids is not None and d.name not in source_ids):
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if meta.get("role") != "independent" or meta.get("for_programme") != programme:
+        if meta.get("role") != "independent" or meta.get("for_programme") not in (None, programme):
             continue
         lines = [re.sub(r"\s+", " ", ln).strip()
                  for ln in (visible_text(d.name, base) or "").splitlines()]
+        lines = [ln for ln in lines if ln]
         for key, spec in specs.get(meta.get("rule"), {}).items():
+            if spec.get("degrees") and degree_level(degree) not in spec["degrees"]:
+                continue
             pattern = re.compile(spec["line_pattern"])
-            for ln in lines:
+            n = int(spec.get("join_next") or 0)
+            for i in range(len(lines)):
+                ln = " ".join(lines[i:i + 1 + n])
                 m = pattern.match(ln)
-                if m:
-                    out.append({"field": key, "value": m.group("value").strip(), "quote": ln,
-                                "model": None, "source_id": d.name,
-                                "proposed_by": f"rule:{meta.get('rule')}"})
+                if not m:
+                    continue
+                value = m.group("value").strip()
+                if spec.get("needs_programme_name") and not (
+                        name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", value, re.I)):
+                    continue
+                out.append({"field": key, "value": value, "quote": ln, "model": None,
+                            "source_id": d.name, "proposed_by": f"rule:{meta.get('rule')}"})
     return out
 
 
 def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
-                        selected: set[str] | None = None) -> dict:
+                        selected: set[str] | None = None, rules: dict | None = None) -> dict:
     """{field: [source ids]} of the independent snapshots that could prove it for this
     programme (host listed for the field; page for all programmes or this one). With
-    `selected`, only pages this run's discovery chose (hand-saved pages always count)."""
+    `selected`, only pages this run's discovery chose (hand-saved pages always count).
+    A page counts only for the fields of the rule that found it, or the fields its hand-saved
+    entry names (2026-12-03: the KMK admission page was shown as "checked" for
+    state_recognition)."""
+    if rules is None:
+        rules = _rules_by_id()
     out: dict[str, list[str]] = {}
     for d in sorted(Path(sources_dir).iterdir()) if Path(sources_dir).exists() else []:
         m = d / "meta.json"
@@ -1177,7 +1215,12 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
         if (selected is not None and meta.get("fetch_method") != "hand-saved"
                 and meta.get("url") not in selected):
             continue
-        for key in independent_fields_for(meta.get("url", ""), sources_cfg):
+        keys = independent_fields_for(meta.get("url", ""), sources_cfg)
+        about = (rules.get(meta["rule"]) or {}).get("fields") if meta.get("rule") else \
+            meta.get("fields")
+        if about is not None:
+            keys = [k for k in keys if k in set(about)]
+        for key in keys:
             out.setdefault(key, []).append(d.name)
     return out
 

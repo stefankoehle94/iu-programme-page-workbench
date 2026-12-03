@@ -126,6 +126,31 @@ def _hash(html: str) -> str:
     return "sha256:" + hashlib.sha256(html.encode("utf-8")).hexdigest()
 
 
+_FOOTNOTE = re.compile(r"\s*\|\s*\d{1,3}\s+")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ„\"(])")
+
+
+def pdf_text_to_html(text: str) -> str:
+    """Text taken from a PDF -> simple HTML, one sentence per paragraph, so quotes and rule
+    patterns work as on any web page: a hyphen at a line end joins the word ("verab-\n
+    schiedet"), footnote markers ("|3") go, whitespace collapses. The words stay as printed."""
+    import html as htmllib
+    t = re.sub(r"(\w)-\s*\n\s*(?=[a-zäöüß])", r"\1", text or "")
+    t = _FOOTNOTE.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return "<html><body>" + "".join(f"<p>{htmllib.escape(s)}</p>"
+                                    for s in _SENTENCE_END.split(t) if s.strip()) + \
+        "</body></html>"
+
+
+def pdf_to_html(data: bytes) -> str:
+    """A PDF file (bytes) -> HTML via pdf_text_to_html (pypdf; approved by the user 2026-12-03)."""
+    import io
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(data))
+    return pdf_text_to_html("\n".join((page.extract_text() or "") for page in reader.pages))
+
+
 def write_snapshot(base_dir: Path, url: str, html: str, fetched_at: str, tier,
                    extra: dict | None = None) -> Path:
     """Write snapshot.html, text.txt and meta.json into base_dir/<source_id>/."""
@@ -153,6 +178,12 @@ def verify_snapshot(d: Path) -> list[str]:
             problems.append(f"meta.{key} missing or empty")
     if not ISO_DATE.match(str(meta.get("fetched_at") or "")):
         problems.append("meta.fetched_at is not an ISO date")
+    if meta.get("pdf_hash"):                       # the original PDF kept as proof
+        pdf = d / "source.pdf"
+        if not pdf.exists():
+            problems.append("missing source.pdf")
+        elif "sha256:" + hashlib.sha256(pdf.read_bytes()).hexdigest() != meta["pdf_hash"]:
+            problems.append("hash does not match source.pdf")
     if (d / "snapshot.html").exists() and meta.get("hash"):
         raw = (d / "snapshot.html").read_bytes()
         if "sha256:" + hashlib.sha256(raw).hexdigest() != meta["hash"]:
@@ -401,11 +432,25 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                     return fail(url, f"network error: {e}")
                 if r.status_code != 200:
                     return fail(url, f"HTTP {r.status_code}")
-                html = r.text
                 info = {**extra, "http_status": r.status_code, "fetch_method": "httpx"}
+                pdf = None
+                if "pdf" in r.headers.get("content-type", "").lower() or \
+                        r.content[:5] == b"%PDF-":
+                    try:
+                        html, pdf = pdf_to_html(r.content), r.content
+                    except Exception as e:  # noqa: BLE001 - broken PDFs fail in many ways
+                        return fail(url, f"PDF could not be read: {e}")
+                    if "<p>" not in html:            # scanned PDF: no text layer, no proof
+                        return fail(url, "PDF has no text layer (scanned?); save its text by hand")
+                    info["content_type"] = "application/pdf"
+                    info["pdf_hash"] = "sha256:" + hashlib.sha256(pdf).hexdigest()
+                else:
+                    html = r.text
             if _clean(final) != _clean(url):
                 info["redirected_to"] = final
             d = write_snapshot(out_dir, url, html, _now(), tier, info)
+            if not render and pdf is not None:
+                (d / "source.pdf").write_bytes(pdf)          # the original, kept as proof
             if old_hash and old_hash != _hash(html):
                 manifest["changed"].append(d.name)
             ids[sid] = url
