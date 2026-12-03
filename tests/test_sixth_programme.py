@@ -158,16 +158,49 @@ def test_accept_keyword_skip_writes_a_user_decision(root):
     assert d and d[-1]["who"] == "user" and d[-1]["subject"] == "check:keyword_minimum"
 
 
-def test_plant_accept_without_a_reader_says_so_before_the_click_and_logs_once(root):
-    """PLANT (review 2026-12-03): no button may promise more than it does."""
+def test_plant_accept_records_the_report_fingerprint_once(root):
+    """Control 2026-12-03: the build honours an accept made for these inputs
+    (pipeline/build/accepted.py); the decision carries the report's accept_evidence."""
     _with_open_checks(root, [
         {"name": "keyword_minimum", "status": "fail", "owner": "keywords", "tried": [],
          "why_not_fixed": "x", "also": [],
+         "accept_evidence": {"check": "keyword_minimum", "inputs": "sha256:abc"},
          "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"}}])
     at = _run(screen="workspace", page=SLUG)
-    assert "the build does not read it yet" in _text(at)
+    assert "does not read it yet" not in _text(at)
     btn = lambda: next(b for b in at.button if b.proto.label == "Accept the missing keywords as skipped")
     btn().click().run()
     assert btn().disabled                                   # a second click can't log it twice
     from pipeline.decisions import load_decisions
-    assert len([x for x in load_decisions(root / "data/decisions", SLUG) if x.get("action") == "accept"]) == 1
+    acc = [x for x in load_decisions(root / "data/decisions", SLUG) if x.get("action") == "accept"]
+    assert len(acc) == 1
+    assert acc[0]["evidence"] == {"check": "keyword_minimum", "inputs": "sha256:abc",
+                                  "page": f"{SLUG}__overview"}
+
+
+def test_an_accept_for_older_inputs_does_not_block_a_new_one(root):
+    _with_open_checks(root, [
+        {"name": "keyword_minimum", "status": "fail", "owner": "keywords", "tried": [],
+         "why_not_fixed": "x", "also": [],
+         "accept_evidence": {"check": "keyword_minimum", "inputs": "sha256:new"},
+         "user_action": {"label": "Accept the missing keywords as skipped", "button": "accept_keyword_skip"}}])
+    from pipeline.decisions import append_decision
+    append_decision(root / "data/decisions", SLUG, step="seo", subject="check:keyword_minimum",
+                    action="accept", who="user", reason="old",
+                    evidence={"check": "keyword_minimum", "inputs": "sha256:old", "page": f"{SLUG}__overview"})
+    at = _run(screen="workspace", page=SLUG)
+    assert not next(b for b in at.button if b.proto.label == "Accept the missing keywords as skipped").disabled
+
+
+def test_report_bug_logs_it_and_shows_the_text_to_copy(root):
+    _with_open_checks(root, [
+        {"name": "no_proof_on_page", "status": "fail", "owner": "pipeline", "tried": [],
+         "why_not_fixed": "a source line is on the page", "also": [],
+         "user_action": {"label": "Report it to the pipeline team", "button": "report_bug"}}])
+    at = _run(screen="workspace", page=SLUG)
+    next(b for b in at.button if b.proto.label == "Report it to the pipeline team").click().run()
+    from pipeline.decisions import load_decisions
+    d = [x for x in load_decisions(root / "data/decisions", SLUG) if x.get("action") == "report_bug"]
+    assert d and d[-1]["who"] == "user" and d[-1]["subject"] == "check:no_proof_on_page"
+    code = " ".join(c.proto.code_text for c in at.code)
+    assert "no_proof_on_page" in code and f"{SLUG}__overview" in code and "source line is on the page" in code

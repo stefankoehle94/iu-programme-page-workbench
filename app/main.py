@@ -698,19 +698,34 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
                 _user_resolves(slug, e, "gap accepted by the user",
                                also_closes=e.get("_also_closes") or [])
     elif button in ("accept_keyword_skip", "accept_readability"):
-        st.caption("Recorded in the decision log only: the build does not read it yet, so the "
-                   "check stays open.")
+        item = c.get("open") if isinstance(c.get("open"), dict) else {}
+        ev = {**(item.get("accept_evidence") if isinstance(item.get("accept_evidence"), dict)
+                 else {"check": c["name"]}), "page": pid}
         done = any(d.get("action") == "accept" and d.get("who") == "user"
-                   and d.get("subject") == f"check:{c['name']}"
-                   and (d.get("evidence") or {}).get("page") == pid
+                   and d.get("subject") == f"check:{c['name']}" and d.get("evidence") == ev
                    for d in decisionlog.load_decisions_safe(DECISIONS, slug)[0] or [])
         if st.button(label, key=key, disabled=done,
-                     help="Already recorded." if done else "Saves your decision in the decision log."):
+                     help="Already accepted for this version of the facts and keywords." if done
+                     else "The build keeps this check open-but-accepted until the facts or "
+                          "keywords change."):
             decisionlog.append_decision(
                 DECISIONS, slug, step="seo" if button == "accept_keyword_skip" else "write",
                 subject=f"check:{c['name']}", action="accept", who="user",
-                reason=f"{label} (the user, page view)", evidence={"check": c["name"], "page": pid})
+                reason=f"{label} (the user, page view)", evidence=ev)
             st.rerun()
+    elif button == "report_bug":
+        item = c.get("open") if isinstance(c.get("open"), dict) else {"name": c["name"]}
+        text = page_checks.bug_text(item, pid)
+        if st.button(label, key=key, help="Logs it and shows the text to send to the "
+                                          "pipeline team."):
+            decisionlog.append_decision(DECISIONS, slug, step="write",
+                                        subject=f"check:{c['name']}", action="report_bug",
+                                        who="user", reason=f"{label} (the user, page view)",
+                                        evidence={"check": c["name"], "page": pid})
+            st.session_state[f"{key}-shown"] = True
+        if st.session_state.get(f"{key}-shown"):
+            st.caption("Logged. Copy this and send it to the pipeline team:")
+            st.code(text, language=None)
     else:                                     # explain_open never lets one through
         st.caption("No action is known for this check.")
 

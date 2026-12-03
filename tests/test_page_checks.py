@@ -247,7 +247,7 @@ def test_open_check_gives_the_three_lines_and_its_own_button():
 def test_every_report_button_is_known():
     from app.page_checks import ACTIONS
     for b in ("upload_source", "accept_gap", "accept_keyword_skip", "accept_readability",
-              "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts"):
+              "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts", "report_bug"):
         assert b in ACTIONS
 
 

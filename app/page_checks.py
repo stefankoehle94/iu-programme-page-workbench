@@ -233,7 +233,7 @@ def explain_failure(r: dict, open_items: bool) -> dict:
 # The report's open_checks name the action per check (config/build.yaml check_fixes); the app
 # only renders it. Every button here has a handler in app/main.py (_open_action).
 ACTIONS = {"upload_source", "accept_gap", "accept_keyword_skip", "accept_readability",
-           "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts"}
+           "rebuild", "edit_rule", "run_keywords", "run_lighthouse", "open_facts", "report_bug"}
 
 
 def explain_open(item: dict) -> dict:
@@ -297,3 +297,10 @@ def heading_line(report) -> str | None:
         return None
     sub = h.get("subline") or (report or {}).get("h1_subline")
     return f"{h['h1']} · {sub}" if sub else str(h["h1"])
+
+
+def bug_text(item: dict, page_id: str) -> str:
+    """The issue for the pipeline team, from the report alone (the user copies it)."""
+    x = explain_open(item)
+    return (f"Page: {page_id}\nCheck: {item.get('name')} ({item.get('status')})\n"
+            f"Owner: {item.get('owner')}\nTried: {x['tried']}\nWhy it still fails: {x['why']}")

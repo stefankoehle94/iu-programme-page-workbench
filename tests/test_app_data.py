@@ -402,9 +402,18 @@ def test_second_start_while_running_is_refused(tmp_path):
 
 
 def test_failed_run_keeps_its_exit_code(tmp_path):
+    """Robust under a busy full run (flaked once, Control 2026-12-03): wait for the runner's
+    exit file itself, with room for a slow machine, then read the result the app reads."""
     import sys
-    data.start_run(tmp_path, "create-x", [sys.executable, "-c", "import sys; sys.exit(3)"])
-    assert _wait(tmp_path, "create-x")["exit_code"] == 3
+    import time
+    assert data.start_run(tmp_path, "create-x", [sys.executable, "-c", "import sys; sys.exit(3)"])
+    end = time.time() + 120
+    while not (tmp_path / "create-x.exit").exists() and time.time() < end:
+        time.sleep(0.1)
+    assert (tmp_path / "create-x.exit").exists(), "the runner never wrote its exit code"
+    s = _wait(tmp_path, "create-x", seconds=60)
+    assert s["exit_code"] == 3
+    assert data.last_run(tmp_path, "create-x")["exit_code"] == 3
 
 
 def test_plant_killed_run_is_reported_failed_not_polled_forever(tmp_path):
