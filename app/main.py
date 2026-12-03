@@ -27,7 +27,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, ui, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (briefs, page_checks, pages_index, data, ui, run_text, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -90,8 +90,9 @@ def run_panel(kind: str) -> None:
     s = data.run_status(RUNS, kind)
     watching = st.session_state.get(f"_watch_{kind}")
     if s["running"]:
-        st.info(f"{kind} is running. You can switch screens; it keeps going.")
-        st.code(s["log"][-8000:] or "starting…")
+        st.info(f"{run_text.run_line(kind, True)}. You can switch screens; it keeps going.")
+        with st.expander("Show log"):                         # part 10: raw log on demand
+            st.code(s["log"][-8000:] or "starting…")
         st.session_state[f"_watch_{kind}"] = True
     elif watching and s["exit_code"] is not None:
         st.session_state[f"_watch_{kind}"] = False
@@ -101,8 +102,7 @@ def run_panel(kind: str) -> None:
     done = st.session_state.get(f"_done_{kind}")
     if done and not s["running"]:
         code, tail = done
-        (st.success if code == 0 else st.error)(
-            f"{kind}: {tail}" if code == 0 else f"{kind}: failed (exit {code}) · {tail}")
+        (st.success if code == 0 else st.error)(f"{run_text.run_line(kind, False, code)} · {tail}")
 
 
 def all_checks(html: str, slug: str) -> list:
@@ -265,15 +265,18 @@ def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
         st.write("Nothing waits for you: the agents decided everything so far.")
     by_id = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
     SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
-    for c in cards[:SHOWN]:
-        _wait_card(c, by_id)
+    from app import request_agent
+    chat = st.session_state.get("chat")                  # R1: a ready chat confirmation leads
+    talking = bool(chat and request_agent.ready(chat.draft) and not st.session_state.get("ask-hold"))
+    for i, c in enumerate(cards[:SHOWN]):
+        _wait_card(c, by_id, lead=i == 0 and not talking)  # else the top card's button leads
     if len(cards) > SHOWN:
         with st.expander(f"Show {len(cards) - SHOWN} more"):
             for c in cards[SHOWN:]:
                 _wait_card(c, by_id)
 
 
-def _wait_card(c: dict, by_id: dict) -> None:
+def _wait_card(c: dict, by_id: dict, lead: bool = False) -> None:
     items = [by_id[x] for x in c["ids"] if x in by_id]
     ident = c["ids"][0] if c["ids"] else f"{c['slugs'][0]}-{c.get('page', '')}"
     with st.container(key=f"wb-exc-ov-{ident}"):
@@ -285,7 +288,7 @@ def _wait_card(c: dict, by_id: dict) -> None:
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
                      f"{page}' target='_self'>Open this page to decide</a>")
             return
-        _decision_buttons(act, items, f"ov-{ident}")
+        _decision_buttons(act, items, f"ov-{ident}", primary_first=lead)
 
 
 def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
@@ -530,9 +533,12 @@ def workspace_screen() -> None:
             st.caption("Each programme has one overview page. Pick one on the left.")
             return
         page_detail(progs[slug], rows[slug])
-    if slug and rows[slug]["built"]:          # full content width
+    if slug and rows[slug]["built"]:          # full content width; R3: preview, then detail
         st.subheader("The page")
         page_preview(progs[slug], rows[slug])
+        why_this_page(slug)
+        with st.expander("Inputs"):                                      # decision 5
+            page_data_panel(progs[slug], nested=True)
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -597,12 +603,19 @@ def page_detail(prog: dict, row: dict) -> None:
     # that needs the user; else Rebuild this page.
     first_need = (None if row["open_items"] else
                   next((c["name"] for c in needs if _leads(c, row, pid, gmap)), None))
-    for i, e in enumerate(row["open_items"]):
+    def _item(i, e):
         with st.container(key=f"wb-exc-pd-{e['id']}"):
             text, act = st.columns([3, 2], vertical_alignment="center")
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
                       f"{escape(e.get('reason', ''))}</p>")
             _decision_buttons(act, [(slug, e)], f"pd-{e['id']}", primary_first=i == 0)
+    shown = overview.CARDS_SHOWN                                   # R2
+    for i, e in enumerate(row["open_items"][:shown]):
+        _item(i, e)
+    if len(row["open_items"]) > shown:
+        with st.expander(f"Show {len(row['open_items']) - shown} more"):
+            for i, e in enumerate(row["open_items"][shown:], shown):
+                _item(i, e)
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
     for g in groups:
@@ -636,9 +649,6 @@ def page_detail(prog: dict, row: dict) -> None:
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
         if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
             run_panel(kind)
-    why_this_page(slug)
-    with st.expander("Inputs"):                                          # decision 5
-        page_data_panel(prog, nested=True)
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,

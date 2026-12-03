@@ -51,7 +51,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp li,.stApp label{font-family:var(--wb-font)}
 .stApp h1{font-weight:700}
 [data-testid=stSidebar]{background:var(--wb-gray-50)}
-.wb-brand{font:700 18px/1 var(--wb-font);margin:4px 0 20px}
+.wb-brand{font:700 16px/1 var(--wb-font);margin:4px 0 20px}
 .wb-brand span{background:var(--wb-accent);padding:1px 6px;border-radius:4px;margin-right:4px}
 .wb-nav a{display:block;padding:10px 12px;margin:2px 0;border-radius:8px;color:var(--wb-text);
   text-decoration:none;font:16px/1.3 var(--wb-font)}
@@ -68,10 +68,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   letter-spacing:.02em;font-size:14px}
 [data-testid=stBaseButton-secondary],[data-testid=stBaseButton-secondaryFormSubmit]{
   background:var(--wb-bg);color:var(--wb-text);border:2px solid var(--wb-text);border-radius:9999px}
-[class*=st-key-wb-card],[class*=st-key-wb-exc],[class*=st-key-wb-why]{border-radius:16px;
-  padding:20px 24px;background:var(--wb-gray-50)}
-[class*=st-key-wb-exc]{background:var(--wb-error-light)}
-[class*=st-key-wb-why]{background:var(--wb-accent-light)}
+[class*=st-key-wb-card],[class*=st-key-wb-exc],[class*=st-key-wb-why]{border-radius:8px;padding:16px;border:1px solid var(--wb-gray-200);background:var(--wb-bg)}
 .wb-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0 8px}
 .wb-chip{display:block;border:2px solid transparent;border-radius:12px;padding:12px;
   background:var(--wb-gray-50);color:var(--wb-text);text-decoration:none;font:14px/1.35 var(--wb-font)}
@@ -85,7 +82,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:28px 0 8px}
 .wb-box{position:relative;border-radius:16px;padding:24px 20px 20px;background:var(--wb-gray-50);
   min-height:180px;font:16px/1.45 var(--wb-font);color:var(--wb-text)}
-.wb-box h3{margin:0 0 8px;font:700 20px/1.25 var(--wb-font)}
+.wb-box h3{margin:0 0 8px;font:700 16px/1.25 var(--wb-font)}
 .wb-box p{margin:0}
 .wb-box .wb-steps{font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;
   color:var(--wb-muted);margin:4px 0 8px}
@@ -107,7 +104,6 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-pages a{font-weight:700;color:var(--wb-text)}
 .wb-step{cursor:help;text-decoration:underline dotted;white-space:nowrap}
 .wb-notrun{color:var(--wb-muted)}
-.wb-pages td[class^=wb-st-]{white-space:nowrap}.wb-st-waits{color:var(--wb-error);font-weight:700}.wb-st-ready{font-weight:700}
 .wb-checked{color:var(--wb-muted);font-size:14px}
 .wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
 .wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
@@ -115,8 +111,8 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   font:14px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-feed{list-style:none;padding:0;margin:0;font:14px/1.7 var(--wb-font);color:var(--wb-text)}
 .wb-feed span{color:var(--wb-muted);margin-right:8px}
-[class*=st-key-wb-ask]{border:2px solid var(--wb-text);border-radius:16px;padding:16px 20px;
-  background:var(--wb-accent-light)}
+[class*=st-key-wb-ask]{border:1px solid var(--wb-gray-200);border-radius:8px;padding:16px;
+  background:var(--wb-bg)}
 .wb-pchips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
 .wb-pchip{border:2px solid var(--wb-gray-200);border-radius:9999px;padding:4px 12px;
   font:14px/1.4 var(--wb-font);color:var(--wb-text);text-decoration:none}
@@ -138,7 +134,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 /* design-system audit 2026-12-02 (docs/design_system.md 1.4-1.6) */
 .stApp h1{font-size:30px;line-height:1.2;text-transform:uppercase;letter-spacing:-0.6px}
 .stApp h2{font-size:24px;line-height:1.25;font-weight:700}
-.stApp h3{font-size:20px;line-height:1.3;font-weight:700}
+.stApp h3{font-size:16px;line-height:1.3;font-weight:700}
 [data-testid=stBaseButton-primary] p,[data-testid=stBaseButton-secondary] p,
 [data-testid=stBaseButton-secondaryFormSubmit] p,[data-testid=stBaseLinkButton-secondary] p{
   white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}

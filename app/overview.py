@@ -325,8 +325,7 @@ def programme_table_html(rows: list[dict], target: float | None = None) -> str:
         else:
             page = tag + (f" <span class='wb-checked'>{_e(score_text(r['score'], target))}</span>"
                           if isinstance(r.get("score"), (int, float)) else "")
-        items = ("<span class='wb-st-waits'>log can't be read</span>" if r["log_broken"]
-                 else f"<span class='wb-st-waits'>{n}</span>" if n else "—")
+        items = ("log can't be read" if r["log_broken"] else str(n) if n else "—")   # R9: no red text
         out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "
                    f"<span class='wb-checked'>{_e(r.get('degree') or '')}</span></td>"
                    f"<td>{page}</td><td>{items}</td><td>{_e(_when(r.get('built_at')) if r.get('built_at') else '—')}</td></tr>")
