@@ -14,7 +14,7 @@ from pipeline.build.inputs import load_build_config, page_gaps, usable_facts, wr
 from tests.planted_errors.build import fixtures as fx
 
 ROOT = Path(__file__).resolve().parent.parent
-SECTION_KEYS = ["hero", "cost", "admission", "time_model", "recognition", "content", "career", "faq", "next_step"]
+SECTION_KEYS = ["hero", "cost", "admission", "time_model", "models", "recognition", "content", "career", "faq", "next_step"]
 
 
 @pytest.fixture

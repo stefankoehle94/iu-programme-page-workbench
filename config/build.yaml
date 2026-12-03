@@ -22,6 +22,9 @@ sections:
   - {key: cost,        heading: "Was kostet das Studium?",          heading_template: "Welche Kosten hat das Studium {programme}?",    question: true,  fields: [price, trial_month, funding]}
   - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree, nc]}
   - {key: time_model,  heading: "Passt das Studium in mein Leben?", heading_template: "Passt das Studium {programme} in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
+  # one block per study model (what it is, who it suits, its time model), only from that
+  # model's own facts, each ending with its live iu.de page (the user, 2026-12-03)
+  - {key: models,      heading: "Welches Studienmodell passt zu Dir?", question: false, models_only: true, fields: [study_models, learning_method, study_start, duration, funding, practice]}
   - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, degree, ects, professional_recognition]}   # professional_recognition: Facts 2026-12-03, Bundesportal, only where the entry names the programme
   - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
   - {key: career,      heading: "Was kann ich danach machen?",      heading_template: "Was kann ich mit {programme} danach machen?",   question: true,  fields: [career_fields, next_degree, career_pay, career_demand, career_future]}   # pay/demand/future: Facts 2026-12-03, gaps until their sources are verified
@@ -33,7 +36,7 @@ sections:
 # heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
 # question_words: a deciding-question heading must start with one of these (gate "headings").
 heading_words: [welche, hat, in, mit, das, der, die]
-question_words: [was, wie, welche, kann, ist, passt, wann, wo, wer, gibt, hat]
+question_words: [was, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]
 
 # Outside-world facts (authority external, e.g. BERUFENET careers, bafög.de) are said as such,
 # never as an IU outcome or a promise to IU students (Control 2026-12-02). Gate

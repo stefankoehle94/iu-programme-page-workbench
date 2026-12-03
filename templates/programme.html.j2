@@ -66,7 +66,7 @@
 <h2>{{ s.heading }}</h2>{% endif %}
 {% if s.key == "fact_box" %}
 <dl>
-{% for row in s.box %}<div class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{{ icons[icon_of.get(row.field, "info")] | safe }}</svg><dt>{{ row.label }}</dt>{% for e in row["values"] %}<dd data-fact-ids="{{ e.fact_id }}">{% if e.model %}<span class="model">{{ e.model }}: </span>{% endif %}{{ e.value }}</dd>{% endfor %}</div>
+{% for row in s.box %}<div class="tile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{{ icons[icon_of.get(row.field, "info")] | safe }}</svg><dt>{{ row.label }}</dt>{% for e in row["values"] %}<dd data-fact-ids="{{ e.fact_id }}">{% if e.model %}<span class="model">{{ e.model }}: </span>{% endif %}{% set mlink = (page.model_links or {}).get(e.model) if row.field == "study_models" else None %}{% if mlink %}<a href="{{ mlink }}" data-model-link>{{ e.value }}</a>{% else %}{{ e.value }}{% endif %}</dd>{% endfor %}</div>
 {% endfor %}</dl>
 {% elif s.key == "faq" %}
 <div class="measure">
@@ -74,6 +74,14 @@
 <summary><h3>{{ item.question }}</h3></summary>
 <p>{% for c in item.answer %}<span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}"{% endif %}>{{ c.text }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
 </details>
+{% endfor %}</div>
+{% elif s.blocks %}
+{# One block per study model, each ending with its live iu.de page (the user, 2026-12-03). #}
+<div class="measure">
+{% for b in s.blocks %}{% set bs = s.sentences | selectattr("id", "in", b.sentence_ids) | list %}
+{% if b.model %}<h3>{{ b.model }}</h3>{% endif %}
+{% if bs %}{{ para(bs) }}{% endif %}
+{% if b.url %}<p><a href="{{ b.url }}" data-model-link>Mehr zum {{ b.model }} auf iu.de</a></p>{% endif %}
 {% endfor %}</div>
 {% else %}
 <div class="measure{% if s.key == cta_section %} box{% endif %}">

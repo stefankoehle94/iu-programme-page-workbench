@@ -170,6 +170,43 @@ def study_models(fact_box: list[dict], model_gaps: list[dict] | None = None,
     return [out[m] for m in names]
 
 
+def model_links(facts: list[dict]) -> dict[str, str]:
+    """Study model -> IU's live page for it (the user 2026-12-03: "Link to live iu.de pages"):
+    the URL of that model's own facts (layer study_model) on an iu.de host. Never hard-coded;
+    later our own model pages (parked since the reset)."""
+    from urllib.parse import urlsplit
+    out: dict[str, str] = {}
+    for f in sorted(facts or [], key=lambda f: f.get("id") or ""):
+        url, model = f.get("url") or "", f.get("model")
+        host = urlsplit(url).netloc.lower()
+        if (model and f.get("layer") == "study_model" and f.get("authority", "iu") == "iu"
+                and (host == "iu.de" or host.endswith(".iu.de"))):
+            out.setdefault(model, url)
+    return out
+
+
+def model_family(model: str | None, links: dict) -> str | None:
+    """The linked model a (variant) model belongs to: itself, or the shortest linked name it
+    starts with ("Fernstudium Vollzeit" -> "Fernstudium")."""
+    if not model:
+        return None
+    hits = [k for k in links if model == k or model.startswith(k + " ")]
+    return min(hits, key=len) if hits else None
+
+
+def _model_blocks(sentences: list[dict], by_id: dict, links: dict) -> list[dict]:
+    """One block per model, in order of appearance; sentences citing no model fact form the
+    intro block (model None) first. A block's url is that model's live iu.de page."""
+    blocks: dict = {}
+    for s in sentences:
+        models = [by_id[i].get("model") for i in s.get("fact_ids") or [] if i in by_id]
+        fam = next((model_family(m, links) for m in models if model_family(m, links)), None)
+        blocks.setdefault(fam, []).append(s["id"])
+    order = ([None] if None in blocks else []) + [m for m in blocks if m is not None]
+    return [{"model": m, "url": links.get(m) if m else None, "sentence_ids": blocks[m]}
+            for m in order]
+
+
 def eyebrow(fact_box: list[dict], facts_by_id: dict | None = None,
             marker: str | None = None) -> dict | None:
     """Hero eyebrow: the judged study_models values in fact-box order; None when none is left.
@@ -338,6 +375,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     by_key = {s["key"]: s for s in out["sections"]}
     labels = model_fields()
     faq_kept, faq_dropped = _faq_items(out, keyword_map, faq_plan)
+    links = model_links(usable)
     sections, n = [], 0
 
     def numbered(raw):
@@ -361,7 +399,10 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             entry["table"] = []
         else:
             entry["sentences"] = numbered((by_key.get(sec["key"]) or {}).get("sentences") or [])
-            entry["table"] = _tables(sec, usable, labels, build_cfg)
+            entry["table"] = [] if sec.get("models_only") else _tables(sec, usable, labels, build_cfg)
+            if sec.get("models_only"):
+                entry["blocks"] = _model_blocks(entry["sentences"], {f["id"]: f for f in usable},
+                                                links)
         sections.append(entry)
     head = h1_heading(programme, keyword_map, build_cfg,
                       [f for f in usable if f["field"] == "degree"])
@@ -370,6 +411,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             "h1_subline": head["subline"], "h1_fact_ids": head["fact_ids"],
             "fact_box": fact_box(usable, build_cfg, field_labels()),
             "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
+            "model_links": links,
             # the picked questions (None = no questions file): gate faq_questions reads them
             **({"faq_plan": [{k: p[k] for k in ("id", "question", "fact_ids")} for p in faq_plan]}
                if faq_plan is not None else {})}
