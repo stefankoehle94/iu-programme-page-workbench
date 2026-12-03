@@ -177,7 +177,8 @@ def visible_text(html: str) -> str:
     return " ".join(" ".join(parts).split())
 
 
-from pipeline.build.keyword_match import count as kw_count, matches as kw_matches, stems as kw_stems
+from pipeline.build.keyword_match import (count as kw_count, matches as kw_matches, stems as kw_stems,
+                                         split_matches as kw_split_matches)
 
 WORD = re.compile(r"[a-zäöüß0-9]+")
 
@@ -276,6 +277,11 @@ def _fit(html: str, keyword_map: dict, skipped) -> tuple[list, list, list]:
                     and (k is variant or k is primary):         # either-or H1 slot, both ways
                 other = primary if k is variant else variant
                 ok = kw_matches(other["keyword"], t["h1"])
+            if not ok and where in t["sections"] and where != "hero" \
+                    and k.get("target") not in ("heading", "cta"):
+                # the section's question heading already names the programme: the text needs
+                # only the remaining words, in a natural sentence (Control 2026-12-03)
+                ok = kw_split_matches(kw, t["headings"][where], t["sections"][where])
             if ok:
                 continue
             missing.append(f"keyword '{kw}' missing at {where}")

@@ -200,10 +200,10 @@ def test_real_page_hero_holds_duales_studium_despite_inflection_and_filler():
     page, html, km = real()
     r = check_keyword_fit(page, html, km)
     assert not any("duales studium" in i for i in r.issues), r.issues
-    # the window also catches an old false pass: "soziale arbeit studium start" has its words
-    # spread over the whole time_model section ("Studium Soziale Arbeit" … "Start jederzeit"),
-    # never together; the word-set check passed it (executor 4–5, 2026-12-02)
-    assert r.issues == ["keyword 'soziale arbeit studium start' missing at time_model"], r.issues
+    # "soziale arbeit studium start": the section heading names "Studium Soziale Arbeit", the
+    # text says "Start jederzeit". Since 2026-12-03 (Control: natural German, keyword vs tone)
+    # that counts: the heading carries the programme, the text the rest (split_matches).
+    assert r.issues == [], r.issues
 
 
 def test_real_page_faq_word_order_keywords_are_found():
