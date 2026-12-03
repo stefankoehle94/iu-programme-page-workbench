@@ -777,6 +777,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     invented_gates = (build_cfg.get("release_worthy") or {}).get("nothing_invented") or []
     stop_after = int((build_cfg.get("loop") or {}).get("stop_after_no_progress") or 2)
     best_progress, stale, best_base = None, 0, None
+    rejected_note = None
     read_tried: list[dict] = []
     kw_cfg = build_cfg.get("keywords") or {}
 
@@ -896,9 +897,13 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         elif n == 1:
             out = agents.write(runner, models["writer"], given)
         else:
+            # every attempt differs (attempt number, and why the last one was rejected), so a
+            # retry is a new model call, never the cached answer to the same prompt
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(prev_page),
-                                 "failures": prev_failures, "facts": writer_facts})
+                                 "failures": prev_failures, "facts": writer_facts,
+                                 "attempt": n,
+                                 **({"rejected_attempt": rejected_note} if rejected_note else {})})
         page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map)
         faq_dropped = page.pop("faq_dropped", [])
         for d in faq_dropped:                       # every question dropped in any round
@@ -1065,10 +1070,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                             "below_target": read_score < read_target,
                                             "hardest": hard}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
+        rejected_note = None
         if is_best:
             best_base = (page, prev_failures)
         elif rnd["rejected"] and best_base is not None:
             prev_page, prev_failures = best_base
+            rejected_note = {"round": n, "why": rnd["rejected"],
+                             "issues": [{"check": g.name, "issues": g.issues[:5]} for g in gates
+                                        if status(g) == "fail" and g.name in invented_gates],
+                             "instruction": "Your last attempt added a claim no cited fact "
+                                            "backs. Revise the page below again; fix its "
+                                            "failures without adding any claim."}
         if stale >= stop_after:
             report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
             break

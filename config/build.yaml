@@ -43,9 +43,11 @@ question_words: [was, wie, welche, kann, ist, passt, wann, wo, wer, gibt, hat]
 external_framing:
   fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition]
   require_any:                       # per field (code review 2026-12-02: a BAföG fact reads
-    career_fields: [typisch]         # naturally with "BAföG" itself, not with "typisch")
-    public_funding: [typisch, BAföG]
-    next_degree: [typisch, weiterführend, möglich]   # BERUFENET proves it (Stefan, 2026-12-02)
+    # "laut <publisher>" names the outside source, which frames it (Q1, style guide 6a;
+    # first real Rebuild 2026-12-03)
+    career_fields: [typisch, laut]   # naturally with "BAföG" itself, not with "typisch")
+    public_funding: [typisch, BAföG, laut]
+    next_degree: [typisch, weiterführend, möglich, laut]   # BERUFENET proves it (Stefan, 2026-12-02)
     # Entgeltatlas / Engpassanalyse / IAB or BIBB (Facts, 2026-12-03): the sentence names its
     # publisher ("laut Bundesagentur für Arbeit, Stand 2025"), style guide 6a, fact_model Q1.
     career_pay: [laut]
@@ -116,7 +118,9 @@ release_worthy:
   gates: all
   score: target
   top_facts: present_or_accepted_gap
-  nothing_invented: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, external_framing, price_label]
+  # framing rules (external_framing, price_label) are wording: such a round is revised, never
+  # rejected as inventing (first real Rebuild 2026-12-03)
+  nothing_invented: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported]
 
 # The loop (the user 2026-12-03): run until release-worthy; stop early when this many rounds in
 # a row make no progress (fewer invented claims, failed gates, missing keywords, weak or
