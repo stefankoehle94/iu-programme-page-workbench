@@ -244,13 +244,36 @@ def money_line(b: dict) -> str:
     return f"${spent:.4f}"
 
 
-def kpis_html(t: dict, b: dict) -> str:
-    money = money_line(b)
-    tiles = [(t["built"], "pages built"), (t["released"], "released"), (t["held"], "held back"),
-             (t["exceptions"], "exceptions open"), (money, "keyword budget")]
-    return "<div class='wb-kpis'>" + "".join(
-        f"<div class='wb-kpi'><b>{_e(str(v))}</b>{_e(k)}</div>" for v, k in tiles) + "</div>"
+CARDS_SHOWN = 3                       # R2: at most 3 action cards, then "Show N more"
 
+
+def _n(k: int, one: str, many: str) -> str:
+    return f"{k} {one if k == 1 else many}"
+
+
+def header_sentence(t: dict, waits: int, unreadable: int = 0) -> str:
+    """The user's decision 3 (2026-12-03): one sentence instead of the KPI tiles. A programme
+    that can't be read is said, and then "nothing waits" is never claimed."""
+    w = (f"{waits} {'waits' if waits == 1 else 'wait'} for you" if waits else
+         "" if unreadable else "nothing waits for you")
+    parts = [_n(t["programmes"], "programme", "programmes"),
+             _n(t["built"], "page built", "pages built"), w,
+             f"{unreadable} can't be read" if unreadable else ""]
+    return " · ".join(p for p in parts if p)
+
+
+def patterns_line(pats: list) -> str:
+    return f"Patterns across pages · {len(pats)} found" if pats else "Patterns across pages · none yet"
+
+
+def budget_line(b: dict) -> str:
+    return f"Budget · keyword volumes {money_line(b)}"
+
+
+def activity_line(last, broken: bool = False) -> str:
+    if broken:
+        return "Agent activity · unknown (a log can't be read)"
+    return f"Agent activity · last {_when(last)}" if last else "Agent activity · none yet"
 
 
 def patterns_html(pats: list[dict]) -> str:

@@ -116,9 +116,10 @@ def all_checks(html: str, slug: str) -> list:
 # ---------- screen 1: pages ----------
 
 def overview_screen() -> None:
-    """Overview (reset 2026-12-02): what waits for the user on top, counts, the request chat,
-    one row per programme (its overview page or 'No page yet · Create page'), patterns with
-    proof, budget, activity. Nothing pre-listed beyond the programmes in config."""
+    """Overview (docs/workbench_design_system.md R3): header sentence, what waits for the user
+    (3 cards visible), the request chat full width, one row per programme, then patterns (with
+    proof), budget and activity collapsed to one line each. Nothing pre-listed beyond the
+    programmes in config."""
     progs = programmes()
     summaries = []
     for p in progs:
@@ -129,38 +130,37 @@ def overview_screen() -> None:
     readable = [p for p in progs if p["slug"] in {s["slug"] for s in summaries}]
     t = overview.totals(summaries)
     last = max((s["last_run"] for s in summaries if s["last_run"]), default=None)
+    cards = overview.waits_across(summaries)
     st.html("<p class='wb-eyebrow'>Overview</p>")
     st.title("Programmes")
-    st.caption(f"Agents: last activity {exception_view.when(last) if last else 'none yet'} · "
-               f"{t['programmes']} programmes · {t['built']} overview pages built")
-    waits_panel(summaries)
-    budget = overview.budget(ROOT)
-    st.html(overview.kpis_html(t, budget))
-    request_chat_panel(readable)
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        st.subheader("Programmes")
-        st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT),
-                                               target=_target_score()))
-    with right:
-        st.subheader("Patterns across pages")
-        pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
+    st.caption(overview.header_sentence(t, len(cards), unreadable=len(progs) - len(summaries)))
+    waits_panel(summaries, cards)
+    request_chat_panel(readable)                                 # full width (item 16)
+    st.subheader("Programmes")
+    st.html(overview.programme_table_html(pages_index.programme_rows(readable, ROOT),
+                                           target=_target_score()))
+    # decision 2: one collapsed line each under the table; proof is in the open line
+    pats = patterndb.diagnosis_patterns(ROOT, slugs=[s["slug"] for s in summaries])
+    with st.expander(overview.patterns_line(pats)):
         if not pats:
             st.html("<p class='wb-notrun'>No pattern across pages yet.</p>")
         for pat in pats:
             st.html(overview.patterns_html([pat]))
-            with st.expander(f"Proof: {pat['pages']} pages"):
-                st.caption(pat["why"])
-                st.dataframe(pd.DataFrame([{
-                    "Programme": x["programme"], "Page": x["label"],
-                    "Rounds with it": ", ".join(map(str, x["rounds"])),
-                    "Now": "still failing" if x["still_failing"] else "fixed",
-                    "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
-        st.subheader("Budget")
-        st.write("Keyword volumes (paid): " + overview.money_line(budget))
+            st.caption(f"Proof: {pat['pages']} pages. {pat['why']}")
+            st.dataframe(pd.DataFrame([{
+                "Programme": x["programme"], "Page": x["label"],
+                "Rounds with it": ", ".join(map(str, x["rounds"])),
+                "Now": "still failing" if x["still_failing"] else "fixed",
+                "Example": x["cause"]} for x in pat["proof"]]), **WIDE)
+    budget = overview.budget(ROOT)
+    with st.expander(overview.budget_line(budget)):
         st.caption(f"Model calls run on the Claude Code login: no API bill. "
                    f"{budget['cached_answers']} answers cached; repeat runs reuse them.")
-        st.subheader("Recent agent activity")
+    broken = any(s.get("log_broken") for s in summaries)
+    with st.expander(overview.activity_line(last, broken=broken)):
+        if broken:
+            st.html("<p class='wb-notrun'>A decision log can't be read; its activity is missing "
+                    "here until it is repaired.</p>")
         st.html(overview.activity_html(overview.activity(readable, ROOT)))
 
 
@@ -256,15 +256,15 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     st.rerun()
 
 
-def waits_panel(summaries: list[dict]) -> None:
+def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
     """At the top of the Overview (the user 2026-12-02). Plain buttons on each card; a reason is
     optional and sits in a small 'Add a note' field; a comment needs text."""
-    cards = overview.waits_across(summaries)
+    cards = overview.waits_across(summaries) if cards is None else cards
     st.subheader(f"Waits for you ({len(cards)})" if cards else "Waits for you")
     if not cards:
         st.write("Nothing waits for you: the agents decided everything so far.")
     by_id = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
-    SHOWN = 4                                     # the rest one click away: the screen stays short
+    SHOWN = overview.CARDS_SHOWN                  # R2: the rest one click away
     for c in cards[:SHOWN]:
         _wait_card(c, by_id)
     if len(cards) > SHOWN:

@@ -111,10 +111,6 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-checked{color:var(--wb-muted);font-size:14px}
 .wb-dot-user{background:var(--wb-accent-light)}.wb-dot-agent{background:var(--wb-gray-50)}
 .wb-dot-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
-.wb-kpis{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
-.wb-kpi{background:var(--wb-gray-50);border-radius:12px;padding:12px 16px;min-width:112px;
-  font:14px/1.3 var(--wb-font);color:var(--wb-text)}
-.wb-kpi b{display:block;font-size:24px}
 .wb-pattern{border:2px dashed var(--wb-muted);border-radius:14px;padding:12px 16px;margin:0 0 10px;
   font:14px/1.45 var(--wb-font);color:var(--wb-text)}
 .wb-feed{list-style:none;padding:0;margin:0;font:14px/1.7 var(--wb-font);color:var(--wb-text)}
