@@ -34,7 +34,8 @@ rules:
   - id: hochschulkompass_institution
     fields: [state_recognition]
     kind: disabled
-    reason: "www.hochschulkompass.de answers 503 to robots; no verifiable search address"
+    # Research 2026-12-03 (first real run left this top fact a gap). Logged here so the gap says it:
+    reason: "tried 2026-12-03: www.hochschulkompass.de is down for maintenance (503 'Wartungsarbeiten' to every client); landesrecht.thueringen.de blocks all bots except search engines; the KMK pages hold no list. Proof found: Wissenschaftsrat Drs. 8813-21 (PDF, Jan 2021) says IU 'ist seit 1999 staatlich anerkannt, seit 2009 unbefristet'. To use it, the user must approve www.wissenschaftsrat.de for state_recognition and a PDF reader (pypdf)"
   - id: akkreditierungsrat_programme
     fields: [accreditation]
     kind: disabled

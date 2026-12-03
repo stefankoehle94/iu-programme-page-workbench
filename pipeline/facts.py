@@ -1162,10 +1162,15 @@ def rule_extract_raws(programme: str, sources_dir: Path, rules: list[dict] | Non
 
 
 def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
-                        selected: set[str] | None = None) -> dict:
+                        selected: set[str] | None = None, rules: dict | None = None) -> dict:
     """{field: [source ids]} of the independent snapshots that could prove it for this
     programme (host listed for the field; page for all programmes or this one). With
-    `selected`, only pages this run's discovery chose (hand-saved pages always count)."""
+    `selected`, only pages this run's discovery chose (hand-saved pages always count).
+    A page counts only for the fields of the rule that found it, or the fields its hand-saved
+    entry names (2026-12-03: the KMK admission page was shown as "checked" for
+    state_recognition)."""
+    if rules is None:
+        rules = _rules_by_id()
     out: dict[str, list[str]] = {}
     for d in sorted(Path(sources_dir).iterdir()) if Path(sources_dir).exists() else []:
         m = d / "meta.json"
@@ -1177,7 +1182,12 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
         if (selected is not None and meta.get("fetch_method") != "hand-saved"
                 and meta.get("url") not in selected):
             continue
-        for key in independent_fields_for(meta.get("url", ""), sources_cfg):
+        keys = independent_fields_for(meta.get("url", ""), sources_cfg)
+        about = (rules.get(meta["rule"]) or {}).get("fields") if meta.get("rule") else \
+            meta.get("fields")
+        if about is not None:
+            keys = [k for k in keys if k in set(about)]
+        for key in keys:
             out.setdefault(key, []).append(d.name)
     return out
 
