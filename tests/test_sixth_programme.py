@@ -86,26 +86,32 @@ def test_overview_lists_the_new_programmes_page(root):
 
 
 def test_page_detail_groups_checks_and_explains_each_failure(root):
-    """Reset checklist 15: six groups in a fixed order, a failed group opens, each failed check
-    has its three lines and one action."""
+    """The user after Rebuild (2026-12-03): only the user's decisions show as Needs you; the
+    rest sits under "The agents handle these" (collapsed), passed checks under "Passed"."""
+    import json
+    page = root / "data/pages" / SLUG
+    rep = json.loads((page / "report.json").read_text())
+    rep["open_checks"] = [{"name": "keyword_minimum", "status": "fail", "owner": "keywords",
+                           "why_not_fixed": "2 keywords have no backing fact",
+                           "accept_evidence": {"check": "keyword_minimum", "inputs": "fp"},
+                           "user_action": {"label": "Accept the missing keywords as skipped",
+                                           "button": "accept_keyword_skip"}}]
+    (page / "report.json").write_text(json.dumps(rep))
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
-    from app.page_checks import GROUP_ORDER
-    groups = [e for e in at.expander if e.proto.label.split(" · ")[0] in GROUP_ORDER]
-    seo = next(e for e in groups if "SEO & keywords" in e.proto.label)
-    assert "1 failed" in seo.proto.label and seo.proto.expanded
-    assert all(not e.proto.expanded for e in groups if "failed" not in e.proto.label)
     assert not any(e.proto.label[:1] in "✕○!✓" for e in at.expander)   # words, no icons (R5)
     t = _text(at)
     assert "wb-tag-needs'>Failed<" in t and "1 failed" in t and "Not run<" in t   # summary line
-    cat = yaml.safe_load((root / "config/build.yaml").read_text())["checks"]   # catalogue labels
-    assert cat["lighthouse"]["label"] in t and cat["external_framing"]["label"] in t   # every check
-    assert "What the agents tried" in t and "What the button does" in t
-    assert "<summary>Read more</summary>" in t and "What you can do" not in t   # one line + Read more
     line = next(h.proto.body for h in at.html if "wb-check-line" in h.proto.body and "Keywords on the page" in h.proto.body)
-    assert "60 % &lt; 75 %" in line and "What the agents tried" not in line        # reason visible, detail hidden
+    assert "Needs you" in line
+    assert "<b>Recommendation:</b>" in t and "<b>What's missing:</b>" in t
+    agents = next(e for e in at.expander if e.proto.label.startswith("The agents handle these"))
+    assert not agents.proto.expanded
+    cat = yaml.safe_load((root / "config/build.yaml").read_text())["checks"]
+    assert cat["lighthouse"]["label"] in t and cat["external_framing"]["label"] in t   # every check
+    assert "What the agents tried" in t and "<summary>Read more</summary>" in t
     keys = {b.key for b in at.button} | {getattr(b, "key", None) for b in at.get("link_button")}
-    for name in ("keyword_minimum", "external_framing"):                        # R10: fail and not run
-        assert f"fc-{name}" in keys, name
+    assert "fc-keyword_minimum" in keys                    # R10: a user decision has its button
+    assert "fc-external_framing" not in keys               # not run: the agents' work, no button
 
 
 

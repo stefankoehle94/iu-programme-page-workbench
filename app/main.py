@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -149,7 +149,7 @@ def overview_screen() -> None:
     readable = [p for p in progs if p["slug"] in {s["slug"] for s in summaries}]
     t = overview.totals(summaries)
     last = max((s["last_run"] for s in summaries if s["last_run"]), default=None)
-    cards = overview.waits_across(summaries)
+    cards = _current_cards(overview.waits_across(summaries), summaries)
     st.html("<p class='wb-eyebrow'>Overview</p>")
     st.title("Programmes")
     st.caption(overview.header_sentence(t, len(cards), unreadable=len(progs) - len(summaries)))
@@ -288,6 +288,30 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     del st.session_state["chat"]
     st.session_state.update(page=slug, pid=f"{slug}__overview", screen="workspace")
     st.rerun()
+
+
+def _current_cards(cards: list[dict], summaries: list[dict]) -> list[dict]:
+    """Only the latest run speaks (the user after Rebuild, 2026-12-03): run cards older than a
+    page's report are superseded; a report's stop card is one link card ("Not released: …")
+    in place of that page's run and held-back cards."""
+    reps = {s["slug"]: page_picker._report(PAGES / s["slug"]) or {} for s in summaries}
+    exc = {e["id"]: (s["slug"], e) for s in summaries for e in s["exceptions"]}
+    out, stopped = [], set()
+    for c in cards:
+        items = [exc[i] for i in c.get("ids") or [] if i in exc]
+        if items and all(loop_view.superseded(e, reps.get(sl) or {}) for sl, e in items):
+            continue
+        if c.get("kind") == "held_back" and (reps.get(c["slugs"][0]) or {}).get("stop_card"):
+            continue
+        out.append(c)
+    for s in summaries:
+        rep = reps.get(s["slug"]) or {}
+        if isinstance(rep.get("stop_card"), dict) and s["slug"] not in stopped:
+            stopped.add(s["slug"])
+            out.append({"kind": "stop_card", "programmes": [s["name"]], "slugs": [s["slug"]],
+                        "ids": [], "page": "overview",
+                        "title": f"Not released: {loop_view.stop_sentence(rep)}"})
+    return out
 
 
 def waits_panel(summaries: list[dict], cards: list[dict] | None = None) -> None:
@@ -517,7 +541,7 @@ def page_detail(prog: dict, row: dict) -> None:
     gmap = page_checks.group_map(bcfg)
     checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
     groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
-    needs = [c for g in groups for c in g["rows"] if c["status"] in ("fail", "not_run")]
+    needs = [c for g in groups for c in g["rows"] if advice.needs_user(c)]   # the user's decisions only
     built = rep.get("built_at") if isinstance(rep, dict) else None
     # one header sentence; the rest under "Read more about this page" (design doc §2)
     st.html(page_checks.page_sentence(row["status"], len(row["open_items"]), len(needs),
@@ -543,8 +567,7 @@ def page_detail(prog: dict, row: dict) -> None:
     what_the_agents_did(slug, rep, bcfg)
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
-    items = [e for e in row["open_items"]
-             if not (stop_ctx and loop_view.replaced_by_stop_card(e, rep))]
+    items = [e for e in row["open_items"] if not loop_view.superseded(e, rep)]
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
     stop_leads = bool(stop and stop[2])
     # R1: one primary per screen. The stop card's (enabled) action or something that waits
@@ -573,18 +596,18 @@ def page_detail(prog: dict, row: dict) -> None:
                 _item(i, e)
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
-    for g in groups:
-        head = (f"{g['group']} · " + " · ".join(
-            f"{n} {w}" for n, w in ((g["failed"], "failed"), (g["not_run"], "not run"),
-                                    (g["notes"], "notes"), (g["passed"], "passed")) if n))
-        with st.expander(head, expanded=bool(g["failed"])):
-            for c in g["rows"]:
-                if c["status"] in ("fail", "not_run"):
-                    _failed_check(c, row, pid, gmap,
-                                  "primary" if c["name"] == first_need else "secondary", sents)
-            rest = [c for c in g["rows"] if c["status"] not in ("fail", "not_run")]
-            if rest:
-                st.html(page_checks.rows_html(rest, sents))
+    ordered = [c for g in groups for c in g["rows"]]
+    for c in needs:                                   # NEEDS YOU: only the user's decisions
+        _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents)
+    agents = [c for c in ordered if c["status"] in ("fail", "not_run", "note") and c not in needs]
+    if agents:                                        # the user 2026-12-03: not the user's work
+        with st.expander(f"The agents handle these · {len(agents)}"):
+            st.caption("Not your work: Rebuild runs the reviser and the checks again on these.")
+            st.html(page_checks.rows_html(agents, sents))
+    passed = [c for c in ordered if c["status"] == "pass"]
+    if passed:
+        with st.expander(f"Passed · {len(passed)}"):
+            st.html(page_checks.rows_html(passed, sents))
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -659,6 +682,13 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
     be clicked; an accept without the check's open item stays disabled)."""
     button, c, enabled = stop
     act = rep["stop_card"].get("action") if isinstance(rep["stop_card"].get("action"), dict) else {}
+    fields = _cfg("config/fact_fields.yaml").get("fields") or []
+    if c.get("open"):                                  # the agents' recommendation, plain words
+        a = _advice_for({**c, "issues": c.get("issues") or [c["open"].get("why_not_fixed") or ""]},
+                        row["programme"])
+        ctx = {**ctx, "recommendation": a["recommendation"], "missing": a["missing"]}
+    ctx = {**ctx, "why_lines": advice.why_lines(ctx["why_not"], fields) or ["not recorded"],
+           "tried": [advice.plain(t, fields) for t in ctx["tried"]]}
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
@@ -685,13 +715,40 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
         x = page_checks.explain_failure(c, open_items=page_checks.fact_items(row["open_items"]),
                                         group_of=group_of)
     sents = sents or {}
-    st.html(f"<div class='wb-check-line'>{ui.check_tag_html(c['status'])} <b>{escape(c['label'])}</b>"
-            f" <span class='wb-reason'>{escape(page_checks.reason(page_checks.first_fix(c, sents) or x['why']))}</span></div>")
+    a = _advice_for(c, row["programme"])
+    if a["button"] == x.get("button") and "label" in x:
+        x = {**x, "label": a["label"], "do": a["label"]}   # the field's own wording
+    st.html(f"<div class='wb-check-line'>{ui.tag_html('needs', 'Needs you')} <b>{escape(c['label'])}</b></div>"
+            f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
+            f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>")
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row
         _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
     st.html(page_checks.read_more_html(c, x, keywords=kws, sentences=sents))
+
+
+def _research(slug: str):
+    try:
+        return json.loads((ROOT / "data" / "requests" / f"{slug}__facts.result.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _field_hosts(key: str) -> list[str]:
+    """Who may prove a field: an external fact the official sites listed for it, an IU fact
+    the IU pages (tier 1)."""
+    spec = next((f for f in _cfg("config/fact_fields.yaml").get("fields") or [] if f.get("key") == key), {})
+    if spec.get("authority") == "external":
+        return _proof_hosts({"exception_kind": "top_fact_gap", "subject": f"field:{key}",
+                             "evidence": {"field": key, "authority": "external"}})
+    return list(((_cfg("config/sources.yaml").get("tiers") or {}).get(1) or {}).get("domains") or [])
+
+
+def _advice_for(c: dict, slug: str) -> dict:
+    keys = advice._fields_of(c)
+    return advice.for_check(c, _cfg("config/fact_fields.yaml").get("fields") or [],
+                            {k: _field_hosts(k) for k in keys}, _research(slug))
 
 
 def _check_buttons(c: dict, row: dict, pid: str, x: dict, kind: str = "secondary") -> None:
@@ -774,11 +831,13 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
                                            for f in facts]), **WIDE)
                 st.caption("To change one, use the Facts tab below.")
     elif button == "upload_source":
-        hosts = list(((load_yaml("config/sources.yaml").get("tiers") or {}).get(1) or {})
-                     .get("domains") or [])
+        keys = advice._fields_of(c)
+        hosts = _field_hosts(keys[0]) if keys else list(
+            ((_cfg("config/sources.yaml").get("tiers") or {}).get(1) or {}).get("domains") or [])
         with st.popover(label, key=key, type=kind):
-            st.caption("Open the iu.de page that states it, save it as HTML (browser: File → "
-                       "Save page as) and upload it here. The page then runs again with it.")
+            st.caption("Open the page that states it on one of these sites: "
+                       + (", ".join(hosts) or "none listed yet") + ". Save it as HTML (browser: "
+                       "File → Save page as) and upload it here. The page then runs again with it.")
             url = st.text_input("The page's address", key=f"{key}-url",
                                 placeholder=f"https://{hosts[0]}/…" if hosts else "https://…")
             up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-file")

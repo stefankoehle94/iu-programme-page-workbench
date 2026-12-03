@@ -100,6 +100,26 @@ def test_plant_ways_out_name_only_buttons_that_exist(root):  # noqa: F811
         drawn = buttons | {pop for pop, btn in inside.items() if btn in buttons} \
             | {"Open this page to decide"}       # popovers: AppTest sees their inner button
         for body in (h.proto.body for h in at.html if "wb-card-ctx" in h.proto.body):
-            ways = body.split("<dt>Ways out</dt>")[1]
+            ways = body.split("<dt>Ways out</dt>")[1].split("</dd>")[0]
             for li in re.findall(r"<li>(.*?)</li>", ways):
                 assert unescape(li).split(":")[0] in drawn, (qp, li, drawn)
+
+
+def test_cards_lead_with_recommendation_and_missing_in_plain_words():
+    c = ctx(GAP)
+    assert c["recommendation"].startswith("Upload the official page that states Staatliche Anerkennung")
+    assert c["missing"] == "Staatliche Anerkennung has no source the page may use."
+    h = card_html(c)
+    assert h.index("Recommendation") < h.index("What's missing") < h.index("About")
+    assert "state_recognition" not in h and "s31" not in h
+
+
+def test_plant_why_is_three_short_lines_with_details_under_read_more():
+    long_why = "; ".join(f"s{i}: number(s) 20{i} not in the cited facts: 'x' see docs/style_guide.md" for i in range(10, 16))
+    c = ctx({**RUN, "evidence": {**RUN["evidence"], "open_checks": [
+        {**RUN["evidence"]["open_checks"][0], "why_not_fixed": long_why}]}})
+    h = card_html(c)
+    visible = h.split("<details")[0]
+    why = visible.split("<dt>Why it didn't work</dt>")[1].split("</dd>")[0]
+    assert why.count("<li>") <= 3 and "docs/" not in why and "s10" not in why
+    assert "What the agents tried" in h.split("<details")[1]

@@ -193,6 +193,13 @@ def test_page_view_uses_the_catalogue_rows(root):  # noqa: F811
                                           "ui_line": "Enough planned keywords made it onto the page.",
                                           "threshold": "at least 75 % of the planned keywords"}}
     (root / "config/build.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True))
+    import json
+    page = root / "data/pages" / SLUG
+    rep = json.loads((page / "report.json").read_text())
+    rep["open_checks"] = [{"name": "keyword_minimum", "status": "fail", "owner": "keywords",
+                           "user_action": {"label": "Accept the missing keywords as skipped",
+                                           "button": "accept_keyword_skip"}}]
+    (page / "report.json").write_text(json.dumps(rep))
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     t = _text(at)
     assert "<b>Keywords on the page</b>" in t and "at least 75 % of the planned keywords" in t

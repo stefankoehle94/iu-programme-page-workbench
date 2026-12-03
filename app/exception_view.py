@@ -189,7 +189,51 @@ def card_context(exc: dict, programme: str, sections: list[dict], fields: list[d
                  ways: list[str] | None = None) -> dict:
     """ways: the buttons the caller really draws on this card (else the kind's own buttons)."""
     c = _card_context(exc, programme, sections, fields, sources_dir, sources_cfg, source_rules)
+    c = {**c, **_advice(exc, fields, sources_cfg, c)}
+    c["why_lines"] = _why_lines(c["why_not"], fields)
+    c["tried"] = [_plain_text(t, fields) for t in c["tried"]]
     return {**c, "ways": ways} if ways else c
+
+
+def _plain_text(t, fields):
+    from app.advice import plain
+    return plain(t, fields) or "not recorded"
+
+
+def _why_lines(text, fields):
+    from app.advice import why_lines
+    return why_lines(text, fields) or ["not recorded"]
+
+
+def _advice(exc: dict, fields, sources_cfg: dict, c: dict) -> dict:
+    """Recommendation + what's missing, one plain sentence each (the user after Rebuild)."""
+    from app import advice
+    ev = exc.get("evidence") if isinstance(exc.get("evidence"), dict) else {}
+    kind = exc.get("exception_kind")
+    if kind == "top_fact_gap":
+        key = ev.get("field") or str(exc.get("subject", "")).removeprefix("field:")
+        hosts = {key: [h for h, fs in (sources_cfg.get("independent_fields") or {}).items()
+                       if key in (fs or []) and not h.endswith("iu.de")]}
+        a = advice.for_check({"name": "top_facts", "status": "fail", "issues": [f"top fact is a gap: {key}"],
+                              "open": {"user_action": {"button": "upload_source"}}},
+                             fields, hosts, research=None)
+        return {"recommendation": a["recommendation"], "missing": a["missing"]}
+    if kind == "spend_approval":
+        n = len([k for k in ev.get("keywords") or [] if isinstance(k, str)])
+        cost = ev.get("estimate_usd")
+        return {"recommendation": f"Approve the paid lookup ({'$' + format(cost, '.4f') if isinstance(cost, (int, float)) else 'cost not recorded'}) "
+                                  "if the keywords matter, or decline it.",
+                "missing": f"Search volumes for {n} keyword{'s' if n != 1 else ''}." if n else "not recorded"}
+    oc = [o for o in ev.get("open_checks") or [] if isinstance(o, dict)]
+    if oc:
+        return {"recommendation": "Nothing to decide here: click Rebuild and the reviser works on it.",
+                "missing": "; ".join(dict.fromkeys(_plain_text(_name(o), fields) for o in oc)) + " still fail."}
+    return {"recommendation": "Decide with the buttons below; your reason is logged.",
+            "missing": _plain_text(exc.get("reason") or "not recorded", fields)}
+
+
+def _name(o):
+    return _plain(o.get("name", ""))
 
 
 def _card_context(exc: dict, programme: str, sections: list[dict], fields: list[dict],
@@ -241,15 +285,21 @@ def _card_context(exc: dict, programme: str, sections: list[dict], fields: list[
 
 
 def card_html(c: dict, shown: int = 3) -> str:
+    """Recommendation and what's missing first; About, why (at most 3 short lines) and the ways
+    out visible; what the agents tried and the full why under Read more."""
     from html import escape
     tried = c.get("tried") or ["not recorded"]
-    more = (f"<details class='wb-more'><summary>Show {len(tried) - shown} more</summary><ul>"
-            + "".join(f"<li>{escape(t)}</li>" for t in tried[shown:]) + "</ul></details>"
-            if len(tried) > shown else "")
+    why = c.get("why_lines") or [c.get("why_not") or "not recorded"]
     return ("<dl class='wb-check wb-card-ctx'>"
-            f"<dt>About</dt><dd>{escape(c.get('about') or 'not recorded')}</dd>"
-            "<dt>What the agents tried</dt><dd><ul>"
-            + "".join(f"<li>{escape(t)}</li>" for t in tried[:shown]) + f"</ul>{more}</dd>"
-            f"<dt>Why it didn't work</dt><dd>{escape(c.get('why_not') or 'not recorded')}</dd>"
+            + (f"<dt>Recommendation</dt><dd><b>{escape(c['recommendation'])}</b></dd>"
+               if c.get("recommendation") else "")
+            + (f"<dt>What's missing</dt><dd>{escape(c['missing'])}</dd>" if c.get("missing") else "")
+            + f"<dt>About</dt><dd>{escape(c.get('about') or 'not recorded')}</dd>"
+            "<dt>Why it didn't work</dt><dd><ul>"
+            + "".join(f"<li>{escape(t)}</li>" for t in why[:shown]) + "</ul></dd>"
             "<dt>Ways out</dt><dd><ul>"
-            + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>")
+            + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>"
+            "<details class='wb-more'><summary>Read more</summary><dl class='wb-check'>"
+            "<dt>What the agents tried</dt><dd><ul>"
+            + "".join(f"<li>{escape(t)}</li>" for t in tried) + "</ul></dd>"
+            f"<dt>Why, in full</dt><dd>{escape(c.get('why_not') or 'not recorded')}</dd></dl></details>")

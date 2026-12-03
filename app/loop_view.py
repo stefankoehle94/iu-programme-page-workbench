@@ -200,3 +200,14 @@ def replaced_by_stop_card(exc: dict, report: dict) -> bool:
         return False
     at, built = _ts(exc.get("at")), _ts((report or {}).get("built_at"))
     return bool(at and built and at >= built)
+
+
+def superseded(exc: dict, report: dict) -> bool:
+    """A run card (hard_fail_3x / release_blocked) stops speaking once a report exists: an
+    older one is superseded by the newer run, this run's gives way to report.stop_card."""
+    if exc.get("step") != "write" or exc.get("exception_kind") not in RUN_KINDS:
+        return False
+    at, built = _ts(exc.get("at")), _ts((report or {}).get("built_at"))
+    if not (at and built):
+        return False
+    return at < built or bool((report or {}).get("stop_card"))

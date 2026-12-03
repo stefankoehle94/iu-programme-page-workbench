@@ -75,4 +75,4 @@ def test_r1_one_primary_on_the_demo_page_view(demo, monkeypatch):
     at = _run(demo, monkeypatch, screen="workspace", page=_slug(demo))
     prim = [b for b in at.button if b.proto.type == "primary"] + \
            [b for b in at.get("link_button") if getattr(b.proto, "type", "") == "primary"]
-    assert len(prim) == 1 and prim[0].key != "pd-rebuild"     # a check needs the user: it leads
+    assert len(prim) == 1
