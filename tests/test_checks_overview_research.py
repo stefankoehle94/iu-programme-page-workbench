@@ -96,3 +96,42 @@ def test_plant_gap_card_leads_with_research_when_untried(root):  # noqa: F811
     card = next(h.proto.body for h in at.html if "wb-card-ctx" in h.proto.body)
     rec = card.split("Recommendation")[1][:300]
     assert "gap" not in rec.lower()
+
+
+def test_stale_line_uses_build_pages_page_from():
+    """Build pages' shape (2026-12-03): page_from = when the page on screen was made."""
+    p = {"done": True, "status": "exception", "stopped_at": "images", "at": "2026-12-03T12:00:00+00:00",
+         "page_from": "2026-12-03T09:30:00+00:00",
+         "message": "Stopped at Images; the page shown is from 2026-12-03T09:30:00+00:00."}
+    assert loop_view.stale_line(REP, p, lambda t: t) == \
+        "This page is from 2026-12-03T09:30:00+00:00. The last rebuild stopped at Images."
+
+
+def test_plant_mixed_timezones_never_crash():
+    """Review: 'Z' vs a naive time must compare, not raise."""
+    rep = {"built_at": "2026-12-03T14:00:00"}
+    assert loop_view.stale_run(rep, {"done": True, "stopped_at": "facts", "at": "2026-12-03T15:00:00Z"}) == "facts"
+
+
+def test_plant_failed_check_button_matches_the_research_recommendation(root):  # noqa: F811
+    """Review: an untried gap's check row says research, so its button researches (no accept)."""
+    _gap_and_stop(root, tried=False)
+    page = root / "data/pages" / SLUG
+    rep = json.loads((page / "report.json").read_text())
+    rep["open_checks"] = [{"name": "top_facts", "status": "fail", "owner": "facts",
+                           "user_action": {"label": "Upload the IU page that shows the state_recognition",
+                                           "button": "upload_source"},
+                           "also": [{"label": "Accept as gap", "button": "accept_gap"}]}]
+    (page / "report.json").write_text(json.dumps(rep))
+    at = _run(screen="workspace", page=SLUG, pid=PID)
+    row = [b for b in at.button if b.key and b.key.startswith("fc-top_facts")]
+    assert row and row[0].proto.label == "Let the agents research it", [b.proto.label for b in row]
+    assert not [b for b in row if "gap" in b.proto.label.lower()]
+
+
+def test_plant_overview_gap_card_leads_with_research(root):  # noqa: F811
+    _gap_and_stop(root, tried=False)
+    at = _run(screen="pages")
+    prim = [b.proto.label for b in at.button if b.key and b.key.startswith("ov-") and b.proto.type == "primary"]
+    assert "Close as known gap" not in prim
+    assert any(b.proto.label == "Let the agents research it" for b in at.button if b.key and b.key.startswith("ov-"))

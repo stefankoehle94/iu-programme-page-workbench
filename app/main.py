@@ -361,10 +361,10 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
             return False
         slug0, e0 = items[0]
         proof = len(items) == 1 and _proof_hosts(e0)          # one page: proof can go there
-        first = len(items) == 1 and _untried_gap(slug0, e0)
-        _card_context(text, slug0, e0, " · ".join(c["programmes"]), _button_ways(e0, proof, first))
+        first = next(((sl, e) for sl, e in items if _untried_gap(sl, e)), None)   # any folded gap
+        _card_context(text, slug0, e0, " · ".join(c["programmes"]), _button_ways(e0, proof, bool(first)))
         if first:
-            _research_way(act, slug0, e0, f"ov-{ident}", "primary" if lead else "secondary")
+            _research_way(act, first[0], first[1], f"ov-{ident}", "primary" if lead else "secondary")
         _decision_buttons(act, items, f"ov-{ident}", primary_first=lead and not first)
         if proof:
             _proof_action(act, slug0, e0, f"ov-{ident}", proof)
@@ -602,8 +602,7 @@ def page_detail(prog: dict, row: dict) -> None:
         prog_file = None
     stale = loop_view.stale_line(rep, prog_file, exception_view.when)
     if stale:            # the old stop card isn't this run's: say so instead (the user 2026-12-03)
-        st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)} "
-                "The run's reason is in the decisions below.</p>")
+        st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)}</p>")
         stop_ctx = None
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
     stop_leads = bool(stop and stop[2])
@@ -775,8 +774,7 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
         button, act = "accept_gap", {**act, "label": "Accept as gap"}   # nothing may be uploaded
     elif a["button"] == "rebuild" and button in ("upload_source", "accept_gap"):
         button, act = "rebuild", {**act, "label": a["label"]}  # research hasn't tried it yet
-    ctx["ways"] = [act["label"] if (a["button"] == button and i == 0) else advice.plain(w, fields)
-                   for i, w in enumerate(ctx.get("ways") or [])]
+    ctx["ways"] = [act.get("label") or advice.plain(w, fields) for w in (ctx.get("ways") or [])[:1]]
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
@@ -806,6 +804,9 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
     a = _advice_for(c, row["programme"])
     if a["button"] == x.get("button") and "label" in x:
         x = {**x, "label": a["label"], "do": a["label"]}   # the field's own wording
+    elif a["button"] == "rebuild" and x.get("button") in ("upload_source", "accept_gap"):
+        # research hasn't tried this fact: the button does what the recommendation says
+        x = {**x, "button": "rebuild", "label": a["label"], "do": a["label"], "also": []}
     st.html(f"<div class='wb-check-line'>{ui.tag_html('needs', 'Needs you')} <b>{escape(c['label'])}</b></div>"
             f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
             f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>")

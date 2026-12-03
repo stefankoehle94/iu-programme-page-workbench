@@ -187,10 +187,12 @@ RUN_KINDS = {"hard_fail_3x", "release_blocked"}
 
 def _ts(x):
     from datetime import datetime
+    from datetime import timezone
     try:
-        return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+        t = datetime.fromisoformat(str(x).replace("Z", "+00:00"))
     except (TypeError, ValueError):
         return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)     # naive = UTC, never a crash
 
 
 def replaced_by_stop_card(exc: dict, report: dict) -> bool:
@@ -250,5 +252,6 @@ def stale_line(report: dict, progress, when) -> str | None:
     step = stale_run(report, progress)
     if not step:
         return None
-    return (f"This page is from {when((report or {}).get('built_at'))}. "
+    made = progress.get("page_from") or (report or {}).get("built_at")   # Build pages' page_from
+    return (f"This page is from {when(made)}. "
             f"The last rebuild stopped at {STEP_LABEL[step]}.")
