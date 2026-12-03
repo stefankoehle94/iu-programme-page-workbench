@@ -128,3 +128,15 @@ def test_spend_request_renders_inside_inputs_without_a_second_primary(root):  # 
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     assert len(_primaries(at)) == 1
     assert "kw a" in _text(at)
+
+
+def test_running_rebuild_shows_after_switching_screens(root):  # noqa: F811
+    """The user (2026-12-03): "clicking rebuilding and then switching the screen stopped it i
+    think". The run went on, but a fresh visit (no session state) showed nothing. A live run
+    must show on the page view whether or not this browser session started it."""
+    import os
+    runs = root / "data" / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    (runs / f"rebuild-{SLUG}__overview.lock").write_text(str(os.getpid()))   # alive process
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    assert "keeps going" in "\n".join(i.proto.body for i in at.info)

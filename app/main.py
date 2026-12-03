@@ -602,7 +602,9 @@ def page_detail(prog: dict, row: dict) -> None:
     bar.link_button("Improve with the agent", f"?screen=pages&page={quote(slug, safe='')}&ask=improve",
                     help="Opens the chat on the Overview about this page.")
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
-        if st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}"):
+        # a run started from another screen or browser tab still shows (the user 2026-12-03)
+        if (st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}")
+                or data.run_status(RUNS, kind)["running"]):
             run_panel(kind)
 
 
