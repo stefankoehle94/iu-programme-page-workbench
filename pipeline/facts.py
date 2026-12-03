@@ -1105,8 +1105,8 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
     external fields its host is listed for; a variant page only sources.yaml
     layers.variant_fields (reset 2026-12-02: the overview takes price, duration, ECTS and trial
     month from one variant page per study model, nothing else); every other page all fields."""
-    if meta.get("role") in ("brief", "baseline"):   # brief: by rule; baseline: never a source
-        return []
+    if meta.get("role") in ("brief", "baseline", "questions"):
+        return []   # brief: by rule; baseline and question-only forums: never a source
     if page_kind(meta) != "independent":
         only = (sources_cfg.get("layers") or {}).get("variant_fields")
         if meta.get("role") == "variant" and only:

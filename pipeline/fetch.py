@@ -75,6 +75,8 @@ def tier_for(url: str, sources_cfg: dict):
         return "baseline"                    # SEA pages: saved for comparison, never proof
     if host in (sources_cfg.get("blocked", {}).get("domains") or []):
         return "blocked"
+    if host in [h.lower() for h in sources_cfg.get("question_only_hosts") or []]:
+        return "questions"                   # forums: what people ask, never proof (2026-12-03)
     for tier, entry in (sources_cfg.get("tiers") or {}).items():
         if host in (entry.get("domains") or []):
             return int(tier)
@@ -506,7 +508,10 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             if only and prog not in (None, only):
                 continue
             t = tier_for(page["url"], sources_cfg)
-            if t != 2:
+            if t == "questions" and page.get("role") != "questions":
+                fail(page["url"], "question-only host: fetched only as a question page")
+                sid = None
+            elif t != 2 and not (t == "questions" and page.get("role") == "questions"):
                 fail(page["url"], "host not allowed in config/sources.yaml" if t == "blocked"
                      else "independent pages must be on a tier-2 host (config/sources.yaml)")
                 sid = None

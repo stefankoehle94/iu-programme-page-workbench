@@ -59,11 +59,55 @@ def fields_for(question: str, topic: str, cfg: dict) -> list[str]:
 
 
 def relevant(question: str, programme_name: str | None, cfg: dict | None = None) -> bool:
-    """A forum question naming another university or school is about another provider."""
+    """False when a forum question names another university, school or provider (after IU's
+    own names are taken out): "IU oder AKAD Hochschule?" is about another provider too. Short
+    names in capitals ("HFH", "SRH") count as providers unless listed in known_acronyms."""
     cfg = cfg or load_topics()
-    names_other = _any([rf"\b{w}\b" for w in cfg.get("institution_words") or []], question)
-    names_iu = _any([rf"\b{w}\b" for w in cfg.get("own_institution_words") or []], question)
-    return names_iu or not names_other
+    rest = question
+    for w in sorted(cfg.get("own_institution_words") or [], key=len, reverse=True):
+        rest = re.sub(rf"\b{w}\b(\s+internationale\s+hochschule)?", " ", rest, flags=re.I)
+    if _any(cfg.get("institution_words") or [], rest):
+        return False
+    known = {a.upper() for a in cfg.get("known_acronyms") or []}
+    return not [c for c in re.findall(r"\b[A-ZÄÖÜ]{2,7}\b", rest) if c.upper() not in known]
+
+
+def about_programme(question: str, programme_name: str | None, cfg: dict) -> bool:
+    """A forum question counts for a programme if it names it, or if it is a general study
+    question (study_words) on a known topic."""
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", programme_name or "")
+    if name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", question, re.I):
+        return True
+    if not _any(cfg.get("study_words") or [], question):
+        return False
+    if any(_names(question, other) for other in _programme_names() if other != programme_name):
+        return False                     # names another programme: not general, not ours
+    if topic_for(question, cfg) not in set(cfg.get("general_topics") or []):
+        return False
+    return not any(re.search(m, question) for m in cfg.get("specific_markers") or [])
+
+
+@lru_cache(maxsize=1)
+def _programme_names_cached() -> tuple:
+    path = ROOT / "config" / "programmes.yaml"
+    progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
+        if path.exists() else []
+    return tuple(p.get("name") for p in progs if p.get("name"))
+
+
+def _programme_names() -> list[str]:
+    return list(_programme_names_cached())
+
+
+def _names(question: str, programme_name: str | None) -> bool:
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", programme_name or "")
+    return bool(name) and bool(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", question, re.I))
+
+
+def question_id(text: str) -> str:
+    """Same formula as Build pages (pipeline.build.faq.question_id): a chat-added question and
+    the researched copy get the same id."""
+    return "q_" + hashlib.sha256(" ".join((text or "").split()).lower().encode()).hexdigest()[:12]
 
 
 def _clean(text: str) -> str:
@@ -130,9 +174,10 @@ def forum_questions(slug: str, sources_dir: Path, programme_name: str | None,
         if meta.get("role") != "questions" or meta.get("for_programme") not in (None, slug):
             continue
         for q in _questions_in((d / "snapshot.html").read_text(encoding="utf-8")):
-            if relevant(q, programme_name, cfg):
+            if relevant(q, programme_name, cfg) and about_programme(q, programme_name, cfg):
                 out.append({"question": q, "kind": "forum", "url": meta.get("url"),
-                            "retrieved_at": meta.get("fetched_at")})
+                            "retrieved_at": meta.get("fetched_at"),
+                            "names_programme": _names(q, programme_name)})
     return out
 
 
@@ -146,17 +191,22 @@ def _live(facts_doc: dict) -> dict[str, list[str]]:
 
 def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None,
                     programme_name: str | None = None, now: str | None = None,
-                    cfg: dict | None = None) -> dict:
-    """The questions file for one programme (see the module docstring)."""
+                    cfg: dict | None = None, extra: list[dict] | None = None) -> dict:
+    """The questions file for one programme (see the module docstring). extra: questions the
+    user added (kind "user"), kept and filled in like every other question."""
     cfg = cfg or load_topics()
     raw = iu_questions(slug, sources_dir) + forum_questions(slug, sources_dir, programme_name, cfg)
+    raw += [{"question": e["question"], "kind": e.get("kind", "user"), "url": e.get("url"),
+             "retrieved_at": e.get("retrieved_at")} for e in extra or []]
     skip = cfg.get("skip_patterns") or []
     merged: dict[str, dict] = {}
     for r in raw:
-        if _any(skip, r["question"]):                     # page prompts, not student questions
+        if r["kind"] != "user" and _any(skip, r["question"]):   # page prompts, not student questions
             continue
         k = _key(r["question"])
-        q = merged.setdefault(k, {"question": r["question"], "sources": []})
+        q = merged.setdefault(k, {"question": r["question"], "sources": [], "general": True})
+        if r["kind"] != "forum" or r.get("names_programme"):
+            q["general"] = False         # IU's own, the user's, or a forum question naming it
         src = {"kind": r["kind"], "url": r["url"], "retrieved_at": r["retrieved_at"]}
         if src not in q["sources"]:
             q["sources"].append(src)
@@ -184,9 +234,10 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         if not ids:
             reason = ("no fact field answers this question" if not q["fields"] else
                       "; ".join(f"{f} {why.get(f, 'not researched')}" for f in q["fields"]))
-        questions.append({"id": "q_" + hashlib.sha1(k.encode()).hexdigest()[:10],
+        questions.append({"id": question_id(q["question"]),
                           "question": q["question"], "topic": q["topic"],
                           "sources": q["sources"], "seen": len(q["sources"]),
+                          "scope": "general" if q["general"] else "programme",
                           "fields": q["fields"], "fact_ids": ids,
                           "status": "answerable" if ids else "gap", "gap_reason": reason})
     questions.sort(key=lambda q: (q["status"] != "answerable", -q["seen"], q["topic"]))
@@ -203,3 +254,80 @@ def write_questions(doc: dict, root: Path | None = None) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
+
+
+def _fetch_question_sources(root: Path, sources_cfg: dict, cfg: dict, transport=None,
+                            now: datetime | None = None) -> None:
+    """Fetch the forum question pages again when missing or older than refresh_days."""
+    from pipeline.fetch import DEFAULT_USER_AGENT, fetch_all, source_id
+    out_dir = Path(root) / "data" / "sources"
+    now = now or datetime.now(timezone.utc)
+    due = []
+    for src in cfg.get("question_sources") or []:
+        for url in src.get("urls") or []:
+            meta = out_dir / source_id(url) / "meta.json"
+            if meta.exists():
+                at = json.loads(meta.read_text(encoding="utf-8")).get("fetched_at") or ""
+                try:
+                    age = (now - datetime.fromisoformat(at.replace("Z", "+00:00"))).days
+                except ValueError:
+                    age = 10 ** 6
+                if age < int(cfg.get("refresh_days") or 30):
+                    continue
+            due.append({"url": url, "programme": None, "role": "questions", "rule": src["id"]})
+    if due:
+        settings = (yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+                    or {}).get("fetch", {})
+        kw = {"transport": transport} if transport is not None else {}
+        fetch_all([], [], sources_cfg, out_dir, independent=due, pause_seconds=0 if transport
+                  else settings.get("pause_seconds", 1.0),
+                  user_agent=settings.get("user_agent", DEFAULT_USER_AGENT), **kw)
+
+
+def research_questions(slug: str, root: Path | None = None, research=None,
+                       programme_name: str | None = None, transport=None,
+                       now: str | None = None) -> dict:
+    """Build pages' hook (agreed 2026-12-03): refresh the forum pages (cache-first), rebuild
+    data/questions/<slug>.json, keep the user's own questions (sources kind "user") and fill in
+    their topic, fields and facts, keep each question's first_seen, and log added/removed
+    questions to data/questions/<slug>.changes.jsonl (by: research)."""
+    root = Path(root or ROOT)
+    cfg = load_topics()
+    sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    if programme_name is None:
+        progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+        programme_name = next((p.get("name") for p in progs.get("programmes") or []
+                               if p.get("slug") == slug), None)
+    if research is None:
+        from pipeline.research import research as research_fn
+        research = lambda s, f: research_fn(s, f, root=root)  # noqa: E731
+    stamp = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    _fetch_question_sources(root, sources_cfg, cfg, transport,
+                            datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+    qpath = root / "data" / "questions" / f"{slug}.json"
+    old = json.loads(qpath.read_text(encoding="utf-8")) if qpath.exists() else {"questions": []}
+    old_by = {q["id"]: q for q in old.get("questions", [])}
+    fpath = root / "data" / "facts" / f"{slug}.json"
+    facts_doc = json.loads(fpath.read_text(encoding="utf-8")) if fpath.exists() else {"facts": []}
+    user = [q for q in old.get("questions", [])
+            if any(src.get("kind") == "user" for src in q.get("sources", []))]
+    doc = build_questions(slug, root / "data" / "sources", facts_doc, research=research,
+                          programme_name=programme_name, now=stamp, cfg=cfg,
+                          extra=[{"question": q["question"], **src} for q in user
+                                 for src in q["sources"] if src.get("kind") == "user"])
+    for q in doc["questions"]:
+        q["first_seen"] = (old_by.get(q["id"]) or {}).get("first_seen") or stamp
+    new_ids = {q["id"] for q in doc["questions"]}
+    changes = [{"at": stamp, "change": "added", "id": q["id"], "question": q["question"],
+                "by": "research", "reason": "new in " + ", ".join(sorted({s["kind"] for s in q["sources"]}))}
+               for q in doc["questions"] if q["id"] not in old_by]
+    changes += [{"at": stamp, "change": "removed", "id": q["id"], "question": q["question"],
+                 "by": "research", "reason": "no longer on any source page"}
+                for q in old.get("questions", []) if q["id"] not in new_ids]
+    write_questions(doc, root)
+    if changes:
+        log = qpath.with_suffix(".changes.jsonl")
+        with log.open("a", encoding="utf-8") as fh:
+            for c in changes:
+                fh.write(json.dumps(c, ensure_ascii=False) + "\n")
+    return doc

@@ -15,11 +15,13 @@ topics:
     fields: [duration, learning_method, exam_format, study_start]
   - key: family
     label: "Familie"
-    words: ["kind", "kinder", "familie", "eltern", "elternzeit", "schwanger", "mutter", "vater", "pflege von"]
+    words: ["\\bkind(er|ern|es)?\\b", "familie", "\\beltern", "schwanger", "\\bmutter\\b",
+            "\\bvater\\b", "pflege von"]
     fields: [duration, learning_method]
   - key: job
     label: "Arbeitgeber und Job"
-    words: ["arbeitgeber", "bildungsurlaub", "freistellung", "praxispartner", "chef", "betrieb", "firma"]
+    words: ["arbeitgeber", "bildungsurlaub", "freistellung", "praxispartner", "\\bchef(in)?\\b",
+            "\\bbetrieb\\b", "\\bfirma\\b"]
     fields: [funding, practice]
   - key: time_per_week
     label: "Zeitaufwand"
@@ -78,6 +80,30 @@ field_words:
 skip_patterns: ["^du hast", "^deine? ", "fragen\\?$", "^wie möchtest du", "^noch fragen"]
 # Words that name a university or school: a FORUM question naming one is about another
 # provider and is dropped, unless it also names IU. (IU's own FAQ is always about IU.)
-institution_words: ["hochschule", "universität", "uni", "university", "fh", "akademie",
-                    "fernschule", "college"]
+institution_words: ["hochschul", "fernuni", "universit", "\\buni\\b", "\\bfh\\b", "akademie",
+                    "fernschule", "college", "\\banbieter"]
 own_institution_words: ["iu", "iubh"]
+# Question-only forums (the user approved www.fernstudi.net on 2026-12-03, Control's question
+# card). Its question board lists the newest questions for all subjects; robots.txt allows it.
+# A forum question is kept if it names the programme, or if it is a general study question
+# (study_words) on a known topic; never if it names another university or school.
+question_sources:
+  - id: fernstudi_hilfe
+    urls: ["https://www.fernstudi.net/hilfe", "https://www.fernstudi.net/hilfe?limitstart=40",
+           "https://www.fernstudi.net/hilfe?limitstart=80"]
+study_words: ["fernstudium", "studium", "studieren", "studiengang", "bachelor", "\\bmaster",
+              "semester", "hochschulabschluss"]
+# A general forum question (one that does not name the programme) counts only on these topics;
+# career and content questions are subject-specific, so they must name the programme.
+general_topics: [lifestyle, family, job, time_per_week, money, exams, admission]
+# ... and only if it names no other subject: "Bachelor in X", "Master im X", "X-Studium",
+# "Fernstudium Tourismus" (a capitalised subject after it), or an MBA.
+# (?i:...) = any case for the study word; the subject after it must start with a capital.
+specific_markers: ["(?i:\\b(bachelor|master|mba|studium|fernstudium|weiterbildung|fortbildung))\\s+(?i:in|im|der|zum|zur)\\s+[A-ZÄÖÜ]",
+                   "\\b(?!IU\\b|IUBH\\b)\\w+-(?i:(fern)?studium)", "(?i:\\bmba\\b)",
+                   "(?i:studium|studiengang|bachelor|master)\\s+[A-ZÄÖÜ][a-zäöü]{3,}",
+                   "(?i:(fach)?abitur|hauptschulabschluss|realschulabschluss).{0,60}(?i:nachholen)",
+                   "\\bich\\s+[A-ZÄÖÜ][a-zäöü]{5,}\\s+(berufsbegleitend|studieren|nachholen)"]
+# Short names in capitals name a provider ("HFH", "AKAD"), except these common terms.
+known_acronyms: [ECTS, BAFÖG, NC, IU, IUBH, IHK, DQR, EU, KI, IT, BA, MA, BSC, MSC, FAQ, ABI]
+refresh_days: 30             # forum pages older than this are fetched again

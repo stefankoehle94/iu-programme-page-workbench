@@ -150,6 +150,7 @@ def test_build_marks_answerable_and_gaps_after_research(tmp_path):
     assert doc["topics"]["money"] >= 1 and doc["slug"] == "soziale-arbeit"
     for q in doc["questions"]:
         assert q["id"].startswith("q_") and q["seen"] == len(q["sources"]) >= 1
+        assert q["scope"] == "programme"                     # IU's own questions
 
 
 def test_same_question_from_two_pages_is_one_entry(tmp_path):
@@ -190,3 +191,158 @@ def test_repo_question_only_hosts_prove_nothing():
     for host in cfg.get("question_only_hosts") or []:
         assert not (cfg.get("independent_fields") or {}).get(host), host
         assert host not in (cfg["tiers"][1].get("domains") or [])
+
+
+# ---------------- forum host (the user approved www.fernstudi.net, question-only, 2026-12-03) ----
+# ---------------- and Build pages' hooks (agreed 2026-12-03) ----------------
+import hashlib  # noqa: E402
+
+import httpx  # noqa: E402
+
+from pipeline.facts import fields_for_source  # noqa: E402
+from pipeline.questions import forum_questions, question_id, research_questions  # noqa: E402
+
+FORUM = "https://www.fernstudi.net/hilfe"
+FORUM_HTML = _page("".join(f'<a href="https://www.fernstudi.net/hilfe/{i}">{t}</a>' for i, t in enumerate([
+    "Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?",
+    "Kann ich ein Fernstudium pausieren (Urlaubssemester/Beurlaubung)?",
+    "AKAD oder Apollon Hochschule – welche Fernhochschule ist besser für Psychologie?",
+    "Wie bereitet man sich am besten auf die Heilpraktikerprüfung vor?",
+])) + "<p>Antwort: Ja, das geht immer.</p>")
+
+
+def test_real_sources_config_lists_the_approved_forum_only():
+    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    assert cfg["question_only_hosts"] == ["www.fernstudi.net"]
+    assert "www.fernstudi.net" not in (cfg.get("independent_fields") or {})
+    src = load_topics()["question_sources"]
+    assert all(u.startswith("https://www.fernstudi.net/hilfe") for s in src for u in s["urls"])
+
+
+def test_forum_questions_keep_programme_and_general_study_questions(tmp_path):
+    write_snapshot(tmp_path, FORUM, FORUM_HTML, NOW, "questions",
+                   {"role": "questions", "for_programme": None})
+    qs = {q["question"] for q in forum_questions("soziale-arbeit", tmp_path, "Soziale Arbeit")}
+    assert "Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?" in qs
+    assert "Kann ich ein Fernstudium pausieren (Urlaubssemester/Beurlaubung)?" in qs
+    assert not any("Apollon" in q for q in qs)                    # another provider
+    assert not any("Heilpraktiker" in q for q in qs)              # not about studying
+
+
+def test_forum_page_is_never_given_to_an_extractor():
+    meta = {"role": "questions", "url": FORUM}
+    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    assert fields_for_source(meta, load_fields(), cfg) == []
+
+
+def test_question_id_matches_build_pages_formula():
+    t = "  Was kostet   das Studium? "
+    assert question_id(t) == "q_" + hashlib.sha256(" ".join(t.split()).lower().encode()
+                                                   ).hexdigest()[:12]
+
+
+def _fake_fetch(pages):
+    def handler(req):
+        url = str(req.url)
+        if url.endswith("/robots.txt"):
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        return httpx.Response(200, text=pages.get(url.split("?")[0], "<html></html>"))
+    return httpx.MockTransport(handler)
+
+
+def _rq(root, transport, now, research=None):
+    return research_questions("soziale-arbeit", root=root, transport=transport, now=now,
+                              research=research or (lambda s, f: {k: {"status": "not_found",
+                                                                       "reason": "x"} for k in f}),
+                              programme_name="Soziale Arbeit")
+
+
+def test_research_questions_fetches_forum_keeps_user_questions_and_logs_changes(tmp_path):
+    root = tmp_path
+    _sources(root / "data" / "sources")
+    (root / "data" / "facts").mkdir(parents=True)
+    (root / "data" / "facts" / "soziale-arbeit.json").write_text(json.dumps(_facts("price")))
+    qdir = root / "data" / "questions"
+    qdir.mkdir(parents=True)
+    user_q = "Kann ich im Fernstudium Soziale Arbeit Prüfungen online schreiben?"
+    (qdir / "soziale-arbeit.json").write_text(json.dumps({"slug": "soziale-arbeit",
+        "generated_at": "2026-11-01T00:00:00Z", "topics": {}, "questions": [
+            {"id": question_id(user_q), "question": user_q, "topic": "other",
+             "sources": [{"kind": "user", "url": None, "retrieved_at": "2026-11-02T00:00:00Z"}],
+             "seen": 1, "first_seen": "2026-11-02T00:00:00Z", "fields": [], "fact_ids": [],
+             "status": "gap", "gap_reason": "new: waits for Facts' question research"},
+            {"id": "q_old", "question": "Eine alte Frage?", "topic": "other",
+             "sources": [{"kind": "iu_faq", "url": "https://www.iu.de/x", "retrieved_at": "x"}],
+             "seen": 1, "first_seen": "2026-10-01T00:00:00Z", "fields": [], "fact_ids": [],
+             "status": "gap", "gap_reason": "x"}]}))
+    doc = _rq(root, _fake_fetch({FORUM: FORUM_HTML}), "2026-12-03T10:00:00Z")
+    by = {q["question"]: q for q in doc["questions"]}
+    u = by[user_q]                                      # kept and now filled in
+    assert u["sources"][0]["kind"] == "user" and u["topic"] == "exams"
+    assert "exam_format" in u["fields"] and u["first_seen"] == "2026-11-02T00:00:00Z"
+    assert "Kann ich ein Fernstudium pausieren (Urlaubssemester/Beurlaubung)?" in by
+    assert by["Was kostet das Studium?"]["first_seen"] == "2026-12-03T10:00:00Z"
+    assert all(q["id"] == question_id(q["question"]) for q in doc["questions"])
+    assert "Eine alte Frage?" not in by
+    log = [json.loads(ln) for ln in (qdir / "soziale-arbeit.changes.jsonl").read_text().splitlines()]
+    assert {(c["change"], c["by"]) for c in log} == {("added", "research"), ("removed", "research")}
+    assert any(c["question"] == "Eine alte Frage?" and c["change"] == "removed" for c in log)
+    assert not any(c["id"] == question_id(user_q) for c in log)          # the user's stays
+    saved = json.loads((qdir / "soziale-arbeit.json").read_text())
+    assert saved["generated_at"] == "2026-12-03T10:00:00Z"
+    assert "Antwort" not in json.dumps(saved)                             # no answer text kept
+
+
+def test_planted_fact_from_the_forum_snapshot_is_rejected(tmp_path):
+    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    sid = write_snapshot(tmp_path, FORUM, FORUM_HTML, NOW, "questions",
+                         {"role": "questions", "for_programme": None}).name
+    raw = {"field": "trial_month", "value": "Ja, das geht immer",
+           "quote": "Antwort: Ja, das geht immer.", "source_id": sid}
+    fact, problems = validate_fact(raw, load_fields(), tmp_path, cfg, programme="soziale-arbeit")
+    assert fact is None and any("question-only" in p for p in problems)
+
+
+@pytest.mark.parametrize("q,not_topic", [("Wie werde ich Kindergärtner?", "family"),
+                                         ("Was lerne ich in Betriebswirtschaftslehre?", "job"),
+                                         ("Ist Kindheitspädagogik schwer?", "family")])
+def test_planted_substring_traps(q, not_topic):
+    assert topic_for(q, load_topics()) != not_topic
+
+
+def test_naming_iu_does_not_excuse_another_provider():
+    assert not relevant("IU oder Euro-FH Hochschule – welche ist besser?", "Soziale Arbeit")
+    assert relevant("Wie gut ist die IU Internationale Hochschule für Soziale Arbeit?", "Soziale Arbeit")
+
+
+@pytest.mark.parametrize("q,keep", [                      # real fernstudi.net titles, 2026-12-03
+    ("Was bedeutet berufsbegleitendes Studium?", True),
+    ("Wie sind die Erfahrungen mit Online-Prüfungen im Fernstudium?", True),
+    ("Kann ich ein Fernstudium pausieren (Urlaubssemester/Beurlaubung)?", True),
+    ("Welche Berufsperspektiven habe ich mit einem Bachelor in Sozialwissenschaften in Österreich?", False),
+    ("Wie hoch ist der Anteil wirtschaftlicher und juristischer Fächer im Sozialmanagement-Studium?", False),
+    ("Bietet die HFH wirklich einen Master in Berufspädagogik an?", False),
+    ("MBA-Fernstudium mit 90 ECTS: Kann ich mir bis zu 30 ECTS aus Berufserfahrung anrechnen lassen?", False),
+    ("Fernstudium Psychologie: Gibt es Anbieter mit echten Vorlesungen?", False),
+    ("Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?", True),
+    ("Mit 47: Macht ein Fernstudium in Sozialmanagement an der IU noch Sinn?", False),
+    ("Wie kann ich Bauingenieurwesen berufsbegleitend ohne Matura/Abitur studieren?", False),
+    ("Präsenzpflicht im Master an der FernUni Hagen – was ist verpflichtend?", False),
+    ("Welche Fernhochschule ist für den Bachelor Soziale Arbeit am flexibelsten?", False),
+    ("Wie hoch ist der Zeitaufwand im Fernstudium Soziale Arbeit (an der SRH)?", False),
+    ("IU-Fernstudium: Welche Webcam empfiehlt sich für die Online-Prüfung?", True),
+    ("Warum kann ich den Bachelor Kulturwissenschaften im Bewerbungsportal nicht auswählen?", False),
+    ("Onlinestudium Technik aus dem Ausland: Welche Studiengänge gibt es?", False),
+    ("Kann ich als Luxemburgerin das Abitur online per Fernstudium nachholen?", False),
+    ("Studium ohne Abitur: Muss meine Berufsausbildung zum Studiengang passen?", True),
+])
+def test_forum_filter_on_real_titles(q, keep):
+    from pipeline.questions import about_programme
+    cfg = load_topics()
+    assert (relevant(q, "Soziale Arbeit", cfg) and about_programme(q, "Soziale Arbeit", cfg)) is keep
+
+
+def test_general_question_naming_another_programme_is_not_general():
+    from pipeline.questions import about_programme
+    q = "Psychologie im Fernstudium mit 47: Lohnt sich das?"
+    assert not about_programme(q, "Soziale Arbeit", load_topics())
