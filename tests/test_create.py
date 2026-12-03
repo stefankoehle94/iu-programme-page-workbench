@@ -187,7 +187,7 @@ def test_facts_and_keyword_exceptions_survive_a_run(tmp_path):
 def test_main_exit_code_zero_for_clean_stop(monkeypatch, tmp_path):
     """A stop for an exception is the run working as designed: exit 0. Only a crash is non-zero."""
     import pipeline.create as c
-    monkeypatch.setattr(c, "create_page", lambda slug, log: {"status": "exception",
+    monkeypatch.setattr(c, "create_page", lambda slug, log, **kw: {"status": "exception",
                                                              "stopped_at": "write", "outputs": {}})
     assert c.main("x") == 0
 

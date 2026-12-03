@@ -95,11 +95,35 @@ def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
                            evidence=evidence)
 
 
+# Which fact fields an open check needs (the stop card routes it to facts_research).
+FACT_FIELDS_OF = {"price_label": ["price"]}
+
+
+def facts_to_research(rep: dict) -> list[str]:
+    """Fact fields the stop card routes to Facts research (the user's plan 2026-12-03, item 3):
+    the top-fact gaps, plus the fields named in FACT_FIELDS_OF."""
+    routes = (rep.get("stop_card") or {}).get("routes") or {}
+    fields: list[str] = []
+    for check, to in routes.items():
+        if to != "facts_research":
+            continue
+        new = (list((rep.get("decision") or {}).get("top_fact_gaps") or [])
+               if check == "top_facts" else FACT_FIELDS_OF.get(check, []))
+        fields += [f for f in new if f not in fields]
+    return fields
+
+
+def default_research(slug: str, fields: list[str]) -> dict:
+    """Facts' hook (pipeline/research.py, agreed 2026-12-03): allowed sources only, cached."""
+    from pipeline.research import research
+    return research(slug, fields)
+
+
 def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = None,
                 decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
                 log=lambda line: None,
                 volume: str | None = None, approve_usd: float | None = None,
-                refresh: bool = False) -> dict:
+                refresh: bool = False, research_fn=None) -> dict:
     """Run the whole process for one page. Returns {status, stopped_at, outputs}.
     status: 'ready_to_publish' (released, waits for the user to publish) or 'exception'."""
     built = built if built is not None else built_steps()
@@ -134,6 +158,30 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
     rep = json.loads(path.read_text(encoding="utf-8"))
     decision = rep.get("decision") or {}
     status, reason = rep.get("status") or decision.get("status"), decision.get("reason", "")
+    research = {"research": None, "research_needs_user": [], "research_error": None}
+    fields = facts_to_research(rep) if status != "auto_released" and research_fn else []
+    if fields:
+        # a missing fact goes to Facts research first, never straight to the user
+        log(f"▶ Facts research: {', '.join(fields)}")
+        try:
+            got = research_fn(slug, fields)
+        except Exception as e:                   # an error is reported, never taken as a gap
+            got, research["research_error"] = None, f"{type(e).__name__}: {e}"
+        research["research"] = got
+        research["research_needs_user"] = [
+            {"field": f, "status": r["status"], **({"reason": r["reason"]} if r.get("reason") else {}),
+             **{k: r[k] for k in ("url", "file") if r.get(k)}}
+            for f, r in (got or {}).items() if r.get("status") in ("needs_hand_save", "needs_approval")]
+        if any(r.get("status") == "found" for r in (got or {}).values()):
+            log("▶ Write again with the new facts")
+            write_started = time.time()
+            code, out = runner("write", step_args("write", slug, volume, approve_usd, refresh))
+            outputs["write_after_research"] = {"code": code, "output": out[-4000:]}
+            if code in OK_CODES["write"] and path.exists() and path.stat().st_mtime >= write_started - 1:
+                rep = json.loads(path.read_text(encoding="utf-8"))
+                decision = rep.get("decision") or {}
+                status, reason = (rep.get("status") or decision.get("status"),
+                                  decision.get("reason", ""))
     if status == "auto_released":
         _exception(decisions_dir, slug, "write", "ready_to_publish",
                    f"The page passed every check and was released ({reason}). Publish it?",
@@ -154,7 +202,9 @@ def create_page(slug: str, *, runner=subprocess_runner, built: dict | None = Non
                 # per open check: what was tried, why not fixed, the user's one action
                 "open_checks": rep.get("open_checks") or [],
                 # ONE card: each round, why the loop stopped, one action (plan 2026-12-03)
-                "stop_card": rep.get("stop_card")})
+                "stop_card": rep.get("stop_card"),
+                # Facts research for the missing facts: found / not_found / needs the user
+                **{k: v for k, v in research.items() if v}})
     return {"status": "exception", "stopped_at": "write", "outputs": outputs}
 
 
@@ -195,7 +245,7 @@ def create_all(slugs: list[str], *, create=create_page, runs_dir: Path = RUNS_DI
 def main_all(volume: str | None = None, approve_usd: float | None = None,
              refresh: bool = False) -> int:
     s = create_all(programme_slugs(), log=print, volume=volume, approve_usd=approve_usd,
-                   refresh=refresh)
+                   refresh=refresh, research_fn=default_research)
     for p in s["programmes"]:
         print(f"{p['slug']}: {p['status']}" + (f" (stopped at {p['stopped_at']})"
                                                if p["stopped_at"] else ""))
@@ -203,7 +253,7 @@ def main_all(volume: str | None = None, approve_usd: float | None = None,
 
 
 def main(slug: str) -> int:
-    out = create_page(slug, log=print)
+    out = create_page(slug, log=print, research_fn=default_research)
     print(f"Create page {slug}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
     # a stop for an exception is the run working as designed; crashes raise instead
