@@ -32,8 +32,10 @@ def test_page_section_reader_is_gone():
 
 
 def test_career_roles_field_and_section_rules_are_gone():
-    keys = {f["key"] for f in load_fields()}
-    assert "career_roles" not in keys
+    """career_roles came back on 2026-12-04 (overview basics, approved by the user) as a
+    structured field read by rule only, never by the LLM extractor; page_sections stay gone."""
+    roles = next(f for f in load_fields() if f["key"] == "career_roles")
+    assert roles["value_shape"] == "role" and roles["authority"] == "iu"
     cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
     assert not cfg.get("page_sections")
 

@@ -1,0 +1,47 @@
+# Overview-page basics (the user approved design and plan 2026-12-04): how pipeline/basics.py
+# reads career roles, study locations, contact channels, brochure contents, trial month, ratings
+# and awards from the STRUCTURE of a programme's iu.de pages. Words only, the same for every
+# programme; no programme name belongs here. Regular expressions, case-insensitive unless noted.
+
+# Career block: an h2 with one of these words; each h3 under it (until the next h2) is a role
+# card, its text up to the next heading the description. A card without text is dropped.
+career_headings: ["zukunft", "karriere", "beruflich", "berufsperspektive"]
+role_min_description_chars: 40
+
+# Study locations: a heading with one of these words; in its block, the place names listed
+# after a colon ("... Studienorten ...: Aachen, Augsburg, ... oder am Virtuellen Campus").
+# A place name starts with a capital letter and has at most 4 words; the list stops at the first
+# item that is not one. virtual_campus = true when the block names the virtual campus.
+location_headings: ["in welcher stadt", "studienort", "standort"]
+place_name: "^[A-ZÄÖÜ][\\wäöüß.-]*(?: (?:am|an der|im|[A-ZÄÖÜ][\\wäöüß.-]*)){0,3}$"
+virtual_campus_words: ["virtuellen campus", "virtueller campus", "virtuell dual"]
+min_places: 2
+
+# Contact channels: links and buttons whose text (or link target) matches; label = their text
+# without icon names. advice = the Studienberatung link.
+contact_kinds:
+  callback: {text: "rückruf"}
+  email: {href: "^mailto:", text: "e-?mail"}
+  phone: {href: "^tel:", text: "anrufen"}
+  whatsapp: {href: "wa\\.me|whatsapp", text: "whatsapp"}
+  advice: {text: "^studienberatung$"}
+icon_words: ["add", "subtract", "calendar", "mail", "phone", "messaging-whatsapp",
+             "messages-bubble-question-1"]
+
+# Brochure box: the list right after this heading.
+brochure_headings: ["das erhältst du kostenlos"]
+
+# Trial month: a line on a study-model page that offers it for a number of months.
+trial_month_line: "\\b(test|probe)\\w*\\b.{0,30}\\b(1|ein|einen|[2-9])\\s+Monat\\w*\\b"
+
+# Ratings: an overall score with its scale, e.g. "4,6 von 5 Sternen bei FernstudiumCheck".
+# A score inside a testimonial (a card quoting one person) is not a rating.
+rating_pattern: "(?P<score>[1-5][,.][0-9])\\s*(?:von|/)\\s*(?P<scale>5|10)\\b(?:\\s+[^|\\s]+){0,8}"
+rating_needs_words: ["stern", "bewertung", "check", "studycheck", "kununu", "google"]
+testimonial_markers: ["double-quote"]   # inside a card (role="article"): a quote icon
+testimonial_tags: [blockquote, q, figure]
+
+# Awards: an image whose alt text has one of these words (a seal of recognition or
+# accreditation is not an award). year = a 4-digit year in the alt text, else none.
+award_words: ["award", "auszeichnung", "testsieger", "\\b[0-9]+\\. platz\\b"]
+not_award_words: ["siegel", "akkredit", "anerkannt", "zfu", "wissenschaftsrat", "logo"]

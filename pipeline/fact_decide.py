@@ -83,6 +83,19 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     """The coded checks behind a fact, re-run now against the saved page: check, passed, detail."""
     from pipeline.facts import MODEL_NAMES, numbers_missing
     meta = _meta(fact.get("source_id"), sources_dir)
+    from pipeline.facts import load_fields as _lf
+    shaped = next((f for f in _lf() if f["key"] == fact.get("field") and f.get("value_shape")),
+                  None)
+    if shaped is not None:                  # structured basics value: its own gates
+        import yaml
+        from pipeline.facts import ROOT, _source_dir, structured_problems
+        cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+        bad = structured_problems(shaped, fact.get("value"), fact.get("quote", ""),
+                                  _source_dir(fact.get("source_id"), sources_dir), meta, cfg,
+                                  fact.get("exception"), programme=fact.get("programme"))
+        return [{"check": "structured", "passed": not bad,
+                 "detail": "; ".join(bad) or "shape, quote on the page, every value word in "
+                 "the quote, who may prove it: all pass"}]
     url = meta.get("url", "?")
     found = quote_context(fact.get("quote", ""), fact.get("source_id"), sources_dir) is not None
     missing = numbers_missing(fact.get("value", ""), fact.get("quote", ""))
@@ -210,6 +223,32 @@ def _user_fact(f: dict) -> bool:
     return bool(f.get("decided_by")) and f.get("status") in ACCEPTED
 
 
+def _decide_structured(f: dict, field: dict, sources_dir: Path, decisions: dict) -> None:
+    """A structured basics fact (career roles, locations, contact, brochure, rating, award):
+    its gates (shape, quote on the page, every value word in the quote, authority or the named
+    exception) are re-run on the saved page; pass -> accepted with the reason, else rejected."""
+    import yaml
+    from pipeline.facts import ROOT, _source_dir, load_exceptions, structured_problems
+    d = _source_dir(f.get("source_id"), sources_dir)
+    meta = _meta(f.get("source_id"), sources_dir)
+    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    problems = structured_problems(field, f.get("value"), f.get("quote", ""), d, meta, cfg,
+                                   f.get("exception"), programme=f.get("programme"))
+    ev = {"quote": f.get("quote"), "url": meta.get("url"), "value": f.get("value"),
+          **({"exception": f["exception"]} if f.get("exception") else {})}
+    if problems:
+        f["status"] = "rejected"
+        decisions[f["id"]] = _dec(f["id"], "reject", "Rejected: " + "; ".join(problems), ev)
+        return
+    f["status"] = "auto_accepted"
+    exc = load_exceptions().get(f.get("exception") or "")
+    reason = (f"Accepted by the named exception {f['exception']}: {exc['reason']}. The value is "
+              "shown as the page shows it; quote word for word on the page." if exc else
+              "All checks pass: value in its quote, quote word for word on IU's own page, "
+              "valid shape.")
+    decisions[f["id"]] = _dec(f["id"], "accept", reason, ev)
+
+
 def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                 top_facts: list[str]) -> tuple[dict, list[dict]]:
     """Decide every undecided fact. Returns (doc with new statuses, decisions to log).
@@ -231,7 +270,11 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
     facts = doc.get("facts", [])
     decisions: dict[str, dict] = {}
     mine = {f["id"]: f for f in facts if not f.get("decided_by")}
+    shapes = {fl["key"]: fl for fl in fields if fl.get("value_shape")}
     for f in mine.values():
+        if f["field"] in shapes:            # structured basics value (the user 2026-12-04)
+            _decide_structured(f, shapes[f["field"]], sources_dir, decisions)
+            continue
         ctx = _context(f, sources_dir)
         checks = proof(f, sources_dir)
         ev = _evidence(f, checks, sources_dir)

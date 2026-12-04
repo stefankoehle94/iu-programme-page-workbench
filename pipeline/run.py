@@ -199,6 +199,8 @@ def _facts_one(slug: str, args) -> int:
     if brief_id:                               # one proposal per brief sentence (by rule)
         from pipeline.brief_source import BRIEFS_DIR
         raws += brief_raws(slug, BRIEFS_DIR, brief_id)
+    from pipeline.basics import basics_raws        # overview basics read by rule (2026-12-04)
+    raws += basics_raws(slug, SOURCES_DIR, source_ids=set(sources))
     from pipeline.facts import rule_extract_raws   # list items read by rule (source_rules)
     raws += rule_extract_raws(slug, SOURCES_DIR, source_ids=set(sources),
                               programme_name=programme.get("name"),

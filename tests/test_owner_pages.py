@@ -55,8 +55,13 @@ def test_planted_field_without_owner_is_caught():
 
 
 def test_external_fields_are_owned_only_by_independent_pages():
+    """Except the fields of a named, approved exception (proof_badge_from_iu: rating and award
+    as shown on iu.de, the user 2026-12-04); every other external field: independent only."""
+    from pipeline.facts import load_exceptions
+    excepted = {k for e in load_exceptions().values() for k in e.get("fields") or []}
+    assert excepted == {"rating", "award"}
     for f in load_fields():
-        if f.get("authority") == "external":
+        if f.get("authority") == "external" and f["key"] not in excepted:
             assert f["owner_pages"] == ["independent"], f["key"]
 
 

@@ -18,6 +18,7 @@ import re
 from pathlib import Path
 
 import yaml
+from bs4 import BeautifulSoup
 
 from urllib.parse import urlsplit
 
@@ -268,7 +269,9 @@ def external_claim_problems(field: dict, value: str) -> list[str]:
     return []
 
 
-def _norm(text: str) -> str:
+def _norm(text) -> str:
+    if text is not None and not isinstance(text, str):
+        text = value_text(text)            # a structured basics value: its plain text form
     return re.sub(r"\s+", " ", text or "").strip()
 
 
@@ -840,6 +843,136 @@ def career_link(facts: list[dict], fields: list[dict]) -> tuple[list[dict], list
     return kept, rejected
 
 
+# ---------------- structured values (overview-page basics, the user 2026-12-04) ----------------
+# Contract: docs/superpowers/plans/2026-12-04-overview-page-basics.md "Shared contracts".
+CONTACT_KINDS = ("callback", "phone", "whatsapp", "email", "advice")
+
+
+def shape_problems(shape: str, value) -> list[str]:
+    """The value has exactly the contract's shape (config/fact_fields.yaml value_shape)."""
+    def text(x):
+        return isinstance(x, str) and x.strip() != ""
+
+    def keys(x, need):
+        return isinstance(x, dict) and set(x) == set(need)
+    ok = {
+        "list": lambda v: isinstance(v, list) and v != [] and all(text(x) for x in v),
+        "role": lambda v: keys(v, ("role", "description")) and text(v["role"])
+        and text(v["description"]),
+        "channels": lambda v: isinstance(v, list) and v != [] and all(
+            keys(c, ("kind", "label")) and c["kind"] in CONTACT_KINDS and text(c["label"])
+            for c in v),
+        "rating": lambda v: keys(v, ("score", "scale", "label")) and all(text(v[k]) for k in v),
+        "award": lambda v: keys(v, ("name", "year")) and text(v["name"])
+        and (v["year"] is None or text(v["year"])),
+    }.get(shape)
+    if ok is None:
+        return [f"shape: unknown value_shape {shape!r}"]
+    return [] if ok(value) else [f"shape: the value is not a valid {shape!r} value: {value!r}"]
+
+
+def value_text(value) -> str:
+    """A plain text form of a structured value (fact statement, ids, views)."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return ", ".join(value_text(v) for v in value)
+    if isinstance(value, dict):
+        if "role" in value:
+            return f"{value['role']}: {value['description']}"
+        if "kind" in value:
+            return value["label"]
+        if "score" in value:
+            return value["label"]
+        if "name" in value:
+            return value["name"]
+    return str(value)
+
+
+def _leaves(value) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [x for v in value for x in _leaves(v)]
+    if isinstance(value, dict):
+        return [x for k, v in value.items() if k != "kind" and v is not None
+                for x in _leaves(v)]
+    return []
+
+
+def _img_alts(d: Path) -> list[str]:
+    html = (Path(d) / "snapshot.html")
+    if not html.exists():
+        return []
+    soup = BeautifulSoup(html.read_text(encoding="utf-8"), "html.parser")
+    return [_match_norm(i.get("alt") or "") for i in soup.find_all("img") if i.get("alt")]
+
+
+def load_exceptions() -> dict:
+    """Named exceptions to the source rule (config/source_rules.yaml `exceptions`)."""
+    path = ROOT / "config" / "source_rules.yaml"
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("exceptions") or {}
+
+
+def exception_problems(field: dict, url: str, name: str | None,
+                       exceptions: dict | None = None) -> list[str] | None:
+    """None = no exception asked (normal rules apply); [] = the named exception covers this
+    fact; problems = it was asked but does not apply (wrong field or host)."""
+    if not name:
+        return None
+    exc = (exceptions if exceptions is not None else load_exceptions()).get(name)
+    if exc is None:
+        return [f"exception: {name!r} is not an approved exception (config/source_rules.yaml)"]
+    host = urlsplit(url or "").netloc.lower()
+    out = []
+    if field["key"] not in (exc.get("fields") or []):
+        out.append(f"exception: {name} covers only {exc.get('fields')}, not '{field['key']}'")
+    if host not in [h.lower() for h in exc.get("hosts") or []]:
+        out.append(f"exception: {name} covers only pages on {exc.get('hosts')}, not {host!r}")
+    return out
+
+
+def structured_problems(field: dict, value, quote: str, d: Path | None, meta: dict,
+                        sources_cfg: dict, exception: str | None = None,
+                        exceptions: dict | None = None,
+                        programme: str | None = None) -> list[str]:
+    """Gates for a structured basics fact: shape; every quote part (" | ") word for word on the
+    page, or for an award the page's image alt; every value word inside the quote; who may prove
+    it (the normal authority rule, or the named exception for proof badges)."""
+    shape = shape_problems(field["value_shape"], value)
+    problems = list(shape)
+    if d is None:
+        return problems + ["source not found"]
+    url = meta.get("url", "")
+    parts = [p for p in (_match_norm(x) for x in (quote or "").split(" | ")) if p]
+    if not parts:
+        problems.append("quote is empty")
+    page = _match_norm(visible_text(Path(d).name, Path(d).parent) or "")
+    alts = _img_alts(d) if field["value_shape"] == "award" else []
+    for p in parts:
+        on_page = re.search(rf"(?<!\w){re.escape(p)}(?!\w)", page) is not None
+        if not on_page and p not in alts:
+            problems.append(f"quote not found word for word in the cited source: {p[:80]!r}")
+    whole = " | ".join(parts)
+    for leaf in [] if shape else _leaves(value):      # whole words: "Bonn" is not in "Bonner"
+        if not re.search(rf"(?<!\w){re.escape(_match_norm(leaf))}(?!\w)", whole):
+            problems.append(f"value says more than its quote: {leaf[:80]!r} is not in the quote")
+    if not shape and field["value_shape"] == "channels":
+        from pipeline.basics import channel_fits
+        problems += [f"contact kind: {c['label']!r} does not show a {c['kind']!r} channel"
+                     for c in value if not channel_fits(c["kind"], c["label"])]
+    if programme is not None:
+        problems += scope_problems(field, meta, programme)
+    exc = exception_problems(field, url, exception, exceptions)
+    if exc is None:
+        problems += authority_problems(field, url, sources_cfg)
+    else:
+        if question_only_host(url, sources_cfg):
+            problems += authority_problems(field, url, sources_cfg)
+        problems += exc
+    return problems
+
+
 def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
                   sources_cfg: dict, programme: str | None = None,
                   today: str | None = None) -> tuple[dict | None, list[str]]:
@@ -849,6 +982,8 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     field = by_key.get(raw.get("field"))
     if field is None:
         problems.append(f"unknown field: {raw.get('field')!r}")
+    elif field.get("value_shape"):
+        return _validate_structured(raw, field, sources_dir, sources_cfg, programme, today)
     value, quote = _norm(raw.get("value")), _norm(raw.get("quote"))
     if not value:
         problems.append("value is empty")
@@ -888,6 +1023,8 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
         if field:
             problems += scope_problems(field, meta, programme)
             problems += authority_problems(field, url, sources_cfg)
+            # a named exception only ever covers its own fields and hosts (proof badges)
+            problems += exception_problems(field, url, raw.get("exception")) or []
         elif tier == "blocked":
             problems.append(f"source not allowed (blocked/unknown host): {url}")
         if kind == "independent" and programme and meta.get("for_programme") not in (None, programme):
@@ -934,6 +1071,42 @@ def validate_fact(raw: dict, fields: list[dict], sources_dir: Path,
     if expired:                                            # fail closed: already over
         return None, expired
     return fact, []
+
+
+def _validate_structured(raw: dict, field: dict, sources_dir: Path, sources_cfg: dict,
+                         programme: str | None, today: str | None) -> tuple[dict | None, list[str]]:
+    """validate_fact for a field with value_shape (structured basics value)."""
+    value, quote, sid = raw.get("value"), _norm(raw.get("quote")), raw.get("source_id")
+    model = canonical_model(raw.get("model"))
+    problems = [] if model != "" else [f"unknown study model: {raw.get('model')!r}"]
+    d = _source_dir(sid, sources_dir)
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8")) if d else {}
+    problems += structured_problems(field, value, quote, d, meta, sources_cfg,
+                                    raw.get("exception"), programme=programme)
+    if problems:
+        return None, problems
+    text = value_text(value)
+    fact = {"id": _fact_id(sid, field["key"], model, json.dumps(value, ensure_ascii=False,
+                                                               sort_keys=True)),
+            "field": field["key"], "value": value, "quote": quote, "source_id": sid,
+            "model": model, "risk": field["risk"], "tier": tier_for(meta.get("url", ""), sources_cfg),
+            "authority": field.get("authority", "iu"), "page_kind": page_kind(meta),
+            "url": meta.get("url"), "fetched_at": meta.get("fetched_at"), "hash": meta.get("hash")}
+    for k in ("proposed_by", "virtual_campus", "exception"):
+        if k in raw:
+            fact[k] = raw[k]
+    fact["layer"], fact["scope"] = page_layer(meta)
+    if meta.get("variant"):
+        fact["variant"] = meta["variant"]
+    # the record (statement, source, used_in, owner) is built on the text form; a proof badge
+    # is shown as iu.de shows it, never "laut <publisher>" (no source names on the page)
+    badge = fact.get("exception") == "proof_badge_from_iu"
+    rec, record_problems = record_fields(
+        {**fact, "value": text, **({"authority": "iu"} if badge else {})}, meta,
+        visible_text(sid, sources_dir) or "", sources_cfg, title=_page_title(d), field=field)
+    if record_problems:
+        return None, record_problems
+    return {**rec, "value": value, "authority": fact["authority"]}, []
 
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
@@ -1129,6 +1302,7 @@ def fields_for_source(meta: dict, fields: list[dict], sources_cfg: dict) -> list
     month from one variant page per study model, nothing else); every other page all fields."""
     if meta.get("role") in ("brief", "baseline", "questions"):
         return []   # brief: by rule; baseline and question-only forums: never a source
+    fields = [f for f in fields if not f.get("value_shape")]   # basics: read by rule only
     if page_kind(meta) != "independent":
         only = (sources_cfg.get("layers") or {}).get("variant_fields")
         if meta.get("role") == "variant" and only:
@@ -1376,6 +1550,10 @@ def _regate(fact: dict, by_key: dict, sources_cfg: dict, sources_dir: Path) -> l
     if not meta.get("url"):
         return [f"source {fact.get('source_id')!r} not found; the fact cannot be proven now"]
     fact.setdefault("owner", page_role(meta))       # facts saved before Phase B have none
+    if field.get("value_shape"):
+        return structured_problems(field, fact.get("value"), fact.get("quote", ""), d, meta,
+                                   sources_cfg, fact.get("exception"),
+                                   programme=fact.get("programme"))
     out = authority_problems(field, meta["url"], sources_cfg)
     out += scope_problems(field, meta, fact.get("programme"))     # owner pages (Phase B)
     out += value_problems(field, fact.get("value", ""), fact.get("quote", ""),

@@ -101,3 +101,13 @@ rules:
     fields: [career_demand]
     kind: disabled
     reason: "Engpassanalyse (statistik.arbeitsagentur.de) finds jobs by KldB code through an interactive filter, not by the BERUFENET job; no verified per-job address with a text quote yet (checked 2026-12-03)"
+
+# Named exceptions to the independent-source rule (each approved by the user, logged by name).
+# proof_badge_from_iu (the user 2026-12-04: ratings/awards "fine for now taking what's already
+# on the pages"): a rating or award shown on iu.de is shown as iu.de shows it, quoted with its
+# page. Only these fields, only these hosts; any other field or host -> the normal rule.
+exceptions:
+  proof_badge_from_iu:
+    fields: [rating, award]
+    hosts: [www.iu.de]
+    reason: "proof badge as shown on iu.de (the user 2026-12-04)"

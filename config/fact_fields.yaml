@@ -41,7 +41,8 @@ rules:
   # both_page_kinds was replaced by owner_pages per field (Phase B, 2026-12-03).
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
-  option_list_fields: [admission_ohne_abitur, exam_format, funding, career_fields, next_degree, study_models,
+  option_list_fields: [career_roles, locations, contact_channels, brochure_contents, rating, award,
+                       admission_ohne_abitur, exam_format, funding, career_fields, next_degree, study_models,
                        contents, specialisations, modules_per_semester, learning_method,
                        admission_legal_basis, public_funding]
   # Marketing is not a fact (Stefan, 2026-12-02). A fact whose value or quote contains one
@@ -144,5 +145,18 @@ fields:
   - {key: practice,              question: content,     authority: iu,       risk: high, scope: model,     label: "Praxis / Praktikum", owner_pages: [model, hub]}
   - {key: learning_method,       question: content,     authority: iu,       risk: low,  scope: model,     label: "Lernmethode", overview_max: 2, owner_pages: [model, iu_wide, hub]}
   - {key: semester_abroad,       question: content,     authority: iu,       risk: high, scope: model,     label: "Auslandssemester", owner_pages: [model, hub]}
+  # Overview-page basics (the user approved design and plan 2026-12-04; contract in
+  # docs/superpowers/plans/2026-12-04-overview-page-basics.md). value_shape = a structured value
+  # read by rule from the page structure (pipeline/basics.py), never by the LLM extractor:
+  #   role {role, description} · list [str] · channels [{kind, label}] · rating {score, scale,
+  #   label} · award {name, year}. Every value word must stand in its quote.
+  # rating/award are outside-world claims shown as IU shows them: only through the exception
+  # proof_badge_from_iu (config/source_rules.yaml exceptions), www.iu.de only.
+  - {key: career_roles,          question: career,      authority: iu,       risk: low,  scope: programme, label: "Typische Tätigkeiten laut IU", value_shape: role, overview_max: 3, owner_pages: [hub, model]}
+  - {key: locations,             question: basics,      authority: iu,       risk: low,  scope: model,     label: "Studienorte", value_shape: list, overview_max: 1, owner_pages: [hub, model]}
+  - {key: contact_channels,      question: basics,      authority: iu,       risk: low,  scope: iu,        label: "Kontaktwege", value_shape: channels, overview_max: 1, owner_pages: [hub, model, iu_wide]}
+  - {key: brochure_contents,     question: basics,      authority: iu,       risk: low,  scope: programme, label: "Inhalt der Studienbroschüre", value_shape: list, overview_max: 1, owner_pages: [hub, model]}
+  - {key: rating,                question: basics,      authority: external, risk: high, scope: iu,        label: "Bewertung (wie auf iu.de)", value_shape: rating, overview_max: 2, owner_pages: [hub, model, iu_wide]}
+  - {key: award,                 question: basics,      authority: external, risk: high, scope: iu,        label: "Auszeichnung (wie auf iu.de)", value_shape: award, overview_max: 3, owner_pages: [hub, model, iu_wide]}
   # Basics
   - {key: study_models,          question: basics,      authority: iu,       risk: low,  scope: programme, label: "Angebotene Studienmodelle", overview_max: 6, owner_pages: [model, hub]}

@@ -15,11 +15,13 @@ def test_independent_page_gets_only_its_listed_fields():
 
 
 def test_iu_page_gets_every_field():
-    """An IU hub page: the LLM extractor gets every field (no rule-only fields since the reset,
-    2026-12-02) except the job statistics, which only official statistics prove (Phase B)."""
+    """An IU hub page: the LLM extractor gets every field except the job statistics, which only
+    official statistics prove (Phase B), and the structured basics fields (value_shape), which
+    are read by rule only (pipeline/basics.py, 2026-12-04)."""
     meta = {"url": "https://www.iu.de/bachelor/x/", "programme": "x"}
     got = [f["key"] for f in fields_for_source(meta, FIELDS, CFG)]
-    assert got == [f["key"] for f in FIELDS if not f.get("needs_named_job")]
+    assert got == [f["key"] for f in FIELDS
+                   if not f.get("needs_named_job") and not f.get("value_shape")]
 
 
 def test_independent_prompt_exists_and_names_the_rules():
