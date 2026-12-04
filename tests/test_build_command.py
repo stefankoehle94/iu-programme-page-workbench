@@ -22,7 +22,7 @@ def root(tmp_path, monkeypatch):
     (tmp_path / "config/programmes.yaml").write_text(
         yaml.safe_dump({"programmes": [fx.PROGRAMME]}), encoding="utf-8")
     models = yaml.safe_load((ROOT / "config/models.yaml").read_text(encoding="utf-8"))
-    models["agents"].update(fx.MODELS)          # so the fake runner can tell the agents apart
+    models["agents"].update({**fx.MODELS, "fresh_check": fx.MODELS["judge"]})          # so the fake runner can tell the agents apart
     (tmp_path / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     fx.make_sources(tmp_path / "data" / "sources")
     (tmp_path / "data/facts").mkdir(parents=True)
@@ -52,7 +52,7 @@ def test_good_build_writes_page_html_and_traceable_report(root):
     assert page["sections"][0]["sentences"][0]["fact_ids"] == ["f_deg"]
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
     assert report["status"] == "auto_released"
-    assert report["models"] == fx.MODELS
+    assert report["models"] == {**fx.MODELS, "fresh_check": fx.MODELS["judge"]}   # fresh check on its own model (2026-12-04)
     assert report["inputs"]["facts"]["sha256"]
     assert all(report["inputs"][p] for p in INPUT_FILES)
 

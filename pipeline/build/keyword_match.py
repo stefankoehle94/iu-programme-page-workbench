@@ -67,6 +67,14 @@ def stems(text: str | None) -> list[str]:
     return [stem(t) for t in normalize(text)]
 
 
+@lru_cache(maxsize=1)
+def compound_heads() -> frozenset:
+    """Stems a compound may END in and still count for (config keywords.compound_heads):
+    "Fernstudium" is a Studium (Control 2026-12-04); "Fachabitur" stays not "Abitur"."""
+    cfg = yaml.safe_load(BUILD_YAML.read_text(encoding="utf-8")) or {}
+    return frozenset(stem(w) for w in (cfg.get("keywords") or {}).get("compound_heads") or [])
+
+
 def _split_compounds(toks: list[str], want: set[str]) -> list[str]:
     """A token holding two or more wanted stems (each at least MIN_STEM long) stands for each
     of them, in their order inside the word; any other token stays as it is."""
@@ -81,6 +89,12 @@ def _split_compounds(toks: list[str], want: set[str]) -> list[str]:
                 end = pos + len(w)
         # a wanted word stays whole ("fachabitur" is not "abitur"); only an unwanted compound
         # that holds two or more wanted stems is split
+        if tok not in want and len(hits) < 2:
+            head = next((h for h in compound_heads() & want
+                         if tok.endswith(h) and len(tok) > len(h)), None)
+            if head is not None:            # "fernstud" (Fernstudium) counts as "stud"
+                out.append(head)
+                continue
         out += [tok] if tok in want or len(hits) < 2 else hits
     return out
 

@@ -311,9 +311,9 @@ NOT_BUILT = {   # cut in the reset (git e657b47, 2026-12-02); not rebuilt on thi
 # models"). Boxes not listed are code only.
 AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
               "judge": "checks", "reviser": "revise", "fresh_check": "done"}
-# the model a call really gets: pipeline/build/command.py hands the loop only writer, judge and
-# reviser, so the fresh check falls back to the judge's model (loop.py fresh())
-EFFECTIVE = {"fresh_check": "judge"}
+# the model a call really gets when it differs from its own entry: none since command.py passes
+# fresh_check to the loop (Control 2026-12-04)
+EFFECTIVE: dict = {}
 
 
 def model_name(model_id: str) -> str:
