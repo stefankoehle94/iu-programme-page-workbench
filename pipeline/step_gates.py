@@ -63,7 +63,7 @@ def research_gate(slug: str, root: Path = ROOT) -> dict:
 
 def facts_gate(slug: str, root: Path = ROOT) -> dict:
     from pipeline.build.inputs import usable_facts
-    from pipeline.build.loop import accepted_gaps
+    from pipeline.build.loop import accepted_gaps, with_present     # the loop's own rule
     from pipeline.decisions import load_decisions
     from pipeline.facts import load_fields, top_facts_for
     root = Path(root)
@@ -79,8 +79,7 @@ def facts_gate(slug: str, root: Path = ROOT) -> dict:
     # top_facts_if_present (Build B1, 2026-12-04): a top fact only when the programme's facts
     # contain that field at all (any status); a programme without it isn't failed for it
     seen = {f.get("field") for f in doc.get("facts") or [] if isinstance(f, dict)}
-    top += [k for k in _yaml(root, "settings.yaml").get("top_facts_if_present") or []
-            if k in seen and k not in top]
+    top = with_present(top, _yaml(root, "settings.yaml").get("top_facts_if_present"), seen) or []
     allowed = set(_yaml(root, "build.yaml").get("allowed_statuses") or [])
     have = {f.get("field") for f in usable_facts(doc, allowed)}
     gaps = [k for k in top if k not in have]
