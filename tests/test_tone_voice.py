@@ -158,7 +158,9 @@ def test_every_round_reports_its_groups(tmp_path):
     rnd = run(FakeRunner(), tmp_path=tmp_path)["report"]["rounds"][0]
     assert [g["label"] for g in rnd["groups"]][:2] == ["Facts & trust", "Tone & voice"]
     tone = next(g for g in rnd["groups"] if g["key"] == "tone_voice")
-    assert [c["name"] for c in tone["checks"]] == ["tone_voice", "hook_framing"]   # hook_framing: overview basics 2026-12-04
+    # hook_framing: overview basics; C5, C6, C7, C9: guideline update (2026-12-04)
+    assert [c["name"] for c in tone["checks"]] == ["tone_voice", "hook_framing", "hard_fact_first",
+                                                   "fact_density", "vague_filler", "tradeoff_numbers"]
 
 
 # ---------- review fixes: evidence matching ----------

@@ -89,3 +89,9 @@ seo:
   meta_description_max_chars: 155
   # link texts that don't say where a link goes (check internal_links); compared whole
   vague_anchors: [hier, mehr, "hier klicken", "klick hier", "mehr erfahren", "mehr lesen", weiter, weiterlesen, link, "zum link"]
+
+# Guideline update 2026-12-04 (C7, C9; pipeline/build/guide_checks.py). Matched at a word start
+# ("vielfältig" hits "vielfältige"), case-insensitive.
+vague_filler: [vielfältig, zahlreich, diverse, spannend, optimal, individuell, "Türen offen", "Türen öffnen", abwechslungsreich, einzigartig, ideale]
+# a sentence with one of these words also needs a number (hours, months, euros)
+tradeoff_words: [flexibel, flexible, flexiblen, flexibler, flexibles, Flexibilität]

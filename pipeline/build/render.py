@@ -127,4 +127,15 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
                                                         ld_json=seo_ld_json(page, build_cfg),
                                                         pictures=picture_slots(page.get("programme"),
                                                                                ROOT))
-    return html
+    return html.replace("<!--STAND-->", _stand_line(page, html, build_cfg))
+
+
+def _stand_line(page: dict, html: str, build_cfg: dict) -> str:
+    """S3 (guideline update 2026-12-04): „Stand der Angaben: <Monat Jahr> · IU“ from the newest
+    check date of the facts this page cites; nothing when none is dated."""
+    from html import escape
+    from pipeline.build.guide_checks import cited_ids, stand_text
+    dates = ((page.get("seo") or {}).get("dates") or {})
+    text = stand_text([dates.get(i) for i in cited_ids(html)],
+                      (build_cfg.get("institution") or {}).get("name") or "")
+    return f'<p class="stand" data-stand>{escape(text)}</p>' if text else ""

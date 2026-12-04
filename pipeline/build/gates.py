@@ -771,7 +771,14 @@ def _seo_gates(page, facts_by_id, cfg, html, rules, source_urls, sources_cfg) ->
     """SEO checks the agents fix themselves (2026-12-04; pipeline/build/seo.py)."""
     from pipeline.build import seo
     rules = rules if rules is not None else load_rules()
-    return [seo.check_internal_links(html, page, source_urls or {}, rules),
+    from pipeline.build import guide_checks as g
+    guide = [g.check_stand_line(html, facts_by_id, cfg), g.check_finder_text(html),
+             g.check_lead_form(html, cfg), g.check_deciding_open(html, cfg), g.check_continue_cue(html),
+             g.check_model_equal_weight(html, cfg), g.check_sticky_bars(html, cfg),
+             g.check_finder_rules(html, cfg), g.check_hard_fact_first(page, cfg),
+             g.check_fact_density(page, cfg), g.check_vague_filler(page, rules),
+             g.check_hook_chips(html), g.check_tradeoff_numbers(page, rules), g.check_cta_roles(html)]
+    return guide + [seo.check_internal_links(html, page, source_urls or {}, rules),
             seo.check_heading_order(html), seo.check_title_meta_length(page, rules),
             seo.check_structured_data(html, facts_by_id, cfg, sources_cfg or {}),
             seo.check_image_alt(html)]

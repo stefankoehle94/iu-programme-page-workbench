@@ -127,6 +127,9 @@ cta:
     label: "Studienbroschüre anfordern"
     href: "#"
     places: [hero, lead]
+  # K4 (guideline update 2026-12-04): a mobile sticky bar with the primary CTA is an A/B idea,
+  # not a default (docs/experiment_plan.md). Off; the page renders none while false.
+  sticky_bar: false
 
 # "Kurz und knapp" fact box right after the hero (Phase 4b step 2): built by code from usable
 # facts only, never by a model. A field without a usable fact is left out (it's a gap).
@@ -208,11 +211,11 @@ faq:
 # Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,
 # in this order. The report shows each round's groups (status = worst member).
 check_groups:
-  - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest]}
-  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing]}
+  - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest, stand_line, finder_text]}
+  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing, hard_fact_first, fact_density, vague_filler, tradeoff_numbers]}
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing, internal_links, heading_order, title_meta_length, structured_data, image_alt]}
-  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged]}
+  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged, lead_form, deciding_open, continue_cue, model_equal_weight, sticky_bars, finder_rules, hook_chips, cta_roles]}
   - {key: performance, label: "Performance", checks: [lighthouse]}
 
 # Check catalogue (the user via Control, 2026-12-03: "Yes, 13 checks" = docs/checks.md Part 2,
@@ -220,7 +223,7 @@ check_groups:
 # owner from here. members = the code checks behind a row (they keep running, and every gate
 # still blocks on its own); the row's status is its worst member, a missing member = not run.
 # hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
-# as a pipeline error. Count: 29 rows, 25 visible (faq 2026-12-03; overview basics, SEO 2026-12-04).
+# as a pipeline error. Count: 43 rows, 29 visible (faq 2026-12-03; overview basics, SEO, guideline update 2026-12-04).
 # seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
 checks:
   claims_backed:
@@ -377,6 +380,142 @@ checks:
     pass_example: "alt „Frau lernt zu Hause am Laptop“."
     fail_example: "A picture with no alt attribute."
     owner: code
+  stand_line:
+    label: "Date of the facts shown"
+    group: facts_trust
+    members: [stand_line]
+    ui_line: "The page says when its facts were last checked, with IU as publisher and no person names."
+    threshold: "One line „Stand der Angaben: <Monat Jahr> · IU Internationale Hochschule“ from the newest check date of the cited facts"
+    pass_example: "„Stand der Angaben: November 2026 · IU Internationale Hochschule“"
+    fail_example: "No line, a wrong month, or a person's name"
+    owner: code
+    hidden_unless_fail: true
+  finder_text:
+    label: "Finder facts are page text too"
+    group: facts_trust
+    members: [finder_text]
+    ui_line: "Every fact the finder uses also shows outside it (cards, table, text)."
+    threshold: "Each fact id inside the finder also cited outside it"
+    pass_example: "The finder's „online“ answer is also on the Fernstudium card."
+    fail_example: "A fact only inside the finder."
+    owner: code
+    hidden_unless_fail: true
+  lead_form:
+    label: "Short, clear brochure form"
+    group: structure
+    members: [lead_form]
+    ui_line: "The brochure form asks only what it needs and helps while you type."
+    threshold: "≤ 4 required fields (config guide.lead_max_required), email type=email, one column, messages after leaving a field"
+    pass_example: "Interest, name and email; phone optional."
+    fail_example: "A required phone field, or errors while still typing."
+    owner: code
+    hidden_unless_fail: true
+  deciding_open:
+    label: "Deciding answers are open"
+    group: structure
+    members: [deciding_open]
+    ui_line: "Cost, admission, duration, recognition and career answers are never hidden in a closed box."
+    threshold: "No closed <details> in config guide.deciding_sections, except extra detail (job role details)"
+    pass_example: "The cost table is open; a job role's details fold out."
+    fail_example: "The cost table inside a closed box."
+    owner: code
+    hidden_unless_fail: true
+  continue_cue:
+    label: "The page shows it goes on"
+    group: structure
+    members: [continue_cue]
+    ui_line: "Right after the hero, the section links show there is more."
+    threshold: "A cue linking to the next section follows the hero; the hero isn't full screen height"
+    pass_example: "The section nav under the hero."
+    fail_example: "A full-screen hero with nothing under it."
+    owner: code
+    hidden_unless_fail: true
+  model_equal_weight:
+    label: "Study models with equal weight"
+    group: structure
+    members: [model_equal_weight]
+    ui_line: "Every study model card looks the same; no badge pushes one."
+    threshold: "One card style, one link style, no word from config guide.badge_words"
+    pass_example: "Two cards, same style."
+    fail_example: "„Beliebt“ on one card."
+    owner: code
+    hidden_unless_fail: true
+  sticky_bars:
+    label: "At most one sticky bar"
+    group: structure
+    members: [sticky_bars]
+    ui_line: "Only one bar stays on screen while scrolling; the mobile CTA bar is off."
+    threshold: "≤ config guide.max_sticky_bars sticky/fixed bars; a sticky CTA only when cta.sticky_bar is on"
+    pass_example: "The section nav only."
+    fail_example: "The nav and a CTA bar."
+    owner: code
+    hidden_unless_fail: true
+  finder_rules:
+    label: "Finder asks little, answers at once"
+    group: structure
+    members: [finder_rules]
+    ui_line: "The finder asks at most 4 questions, shows the answer at once and never asks for a name or email."
+    threshold: "≤ config guide.finder_max_questions questions; result on the page; no personal data"
+    pass_example: "2 questions, answer under them."
+    fail_example: "An email field in the finder."
+    owner: code
+    hidden_unless_fail: true
+  hard_fact_first:
+    label: "Hard fact first"
+    group: tone_voice
+    members: [hard_fact_first]
+    ui_line: "Each section starts with its most decisive fact, then what it means for you."
+    threshold: "The first sentence of each section in config guide.hard_fact_sections cites a fact"
+    pass_example: "„Das Fernstudium kostet regulär ab 259 € im Monat; …“"
+    fail_example: "A section starting „Der Weg ins Studium ist einfach.“"
+    owner: writer
+  fact_density:
+    label: "A fact in every paragraph"
+    group: tone_voice
+    members: [fact_density]
+    ui_line: "Every paragraph says at least one hard fact (number, date, name, place)."
+    threshold: "Each prose paragraph in config guide.density_sections cites a fact; a table or block counts as its section's fact; lead and contact exempt"
+    pass_example: "Two sentences, one with the duration."
+    fail_example: "A paragraph of framing only."
+    owner: writer
+  vague_filler:
+    label: "No vague filler"
+    group: tone_voice
+    members: [vague_filler]
+    ui_line: "No empty words like „vielfältig“ or „spannend“: the fact instead."
+    threshold: "No word from config text_rules.yaml vague_filler"
+    pass_example: "„Du berätst Familien und Schulen.“"
+    fail_example: "„Dich erwarten vielfältige Aufgaben.“"
+    owner: writer
+  hook_chips:
+    label: "Hook with its facts"
+    group: structure
+    members: [hook_chips]
+    ui_line: "The hook line always comes with the 3 fact chips right under it."
+    threshold: "The hook is followed directly by the chips"
+    pass_example: "Hook, then Abschluss, Dauer, Kosten."
+    fail_example: "A hook line alone."
+    owner: code
+    hidden_unless_fail: true
+  tradeoff_numbers:
+    label: "Trade-offs in numbers"
+    group: tone_voice
+    members: [tradeoff_numbers]
+    ui_line: "„Flexibel“ always comes with the number that shows it."
+    threshold: "A sentence with a word from text_rules.yaml tradeoff_words has a number"
+    pass_example: "„flexibel: in Teilzeit 15 Stunden pro Woche“"
+    fail_example: "„Du studierst flexibel.“"
+    owner: writer
+  cta_roles:
+    label: "Buttons in their roles"
+    group: structure
+    members: [cta_roles]
+    ui_line: "One filled button type (Studienplatz sichern), the brochure as outline; cards, finder and contact use links or the form."
+    threshold: "Only data-cta primary/secondary; secondary outline; no two filled side by side; no button inside model cards, finder or contact"
+    pass_example: "Hero: filled primary, outline brochure."
+    fail_example: "A third „Beratung“ button, or a button on a model card."
+    owner: code
+    hidden_unless_fail: true
   one_primary_cta:
     label: "One clear next step"
     group: structure
@@ -537,6 +676,21 @@ check_fixes:
   title_meta_length: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   structured_data:   {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   image_alt:         {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  # guideline update A–E (2026-12-04): code-built parts are a pipeline bug when they fail; copy is the writer's
+  stand_line: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  finder_text: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  lead_form: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  deciding_open: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  continue_cue: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  model_equal_weight: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  sticky_bars: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  finder_rules: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  hard_fact_first: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  fact_density: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  vague_filler: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  hook_chips: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  tradeoff_numbers: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  cta_roles: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
 # Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.
@@ -689,3 +843,16 @@ structured_data:
   types: [EducationalOccupationalProgram, BreadcrumbList, FAQPage]
   faq_page: true
   breadcrumb_home: {name: "Startseite", url: "https://www.iu.de/"}
+
+# Guideline update A–E (the user 2026-12-04: "Yes, send all"; docs/reviews/2026-12-04_guideline-
+# update-proposal.md; checks pipeline/build/guide_checks.py). Lists and limits only; no code.
+guide:
+  deciding_sections: [why, admission, cost_time, recognition]   # U3: never collapsed (config/page_types.yaml deciding_questions)
+  hard_fact_sections: [why, why_iu, admission, cost_time, content, recognition]   # C5: first sentence cites a fact
+  # C6 (Control's call 2026-12-04): prose paragraphs of these sections each cite a fact; a code-built
+  # table/block counts as its section's hard fact; lead and contact are exempt
+  density_sections: [why, why_iu, admission, content, recognition, faq]
+  badge_words: [Beliebt, Beliebteste, Empfohlen, Empfehlung, Bestseller, Top, Favorit]   # D3
+  max_sticky_bars: 1          # D7: at most one sticky/fixed bar (the section nav)
+  finder_max_questions: 4     # D10
+  lead_max_required: 4        # U1: interest, first name, last name, email (phone optional)

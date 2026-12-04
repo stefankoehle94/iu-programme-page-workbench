@@ -36,7 +36,8 @@ def check_fact_once(page: dict) -> CheckResult:
         if sec["key"] in SKIP_ONCE:
             continue
         table_values = {r.get("fact_id"): str(r.get("value") or "") for r in sec.get("table") or []}
-        for s in sec["sentences"]:
+        for k, s in enumerate(sec["sentences"]):
+            repeats = []
             for fid in s.get("fact_ids") or []:
                 where.setdefault(fid, [])
                 if sec["key"] not in where[fid]:
@@ -44,8 +45,14 @@ def check_fact_once(page: dict) -> CheckResult:
                 shown = table_values.get(fid)
                 nums = set(NUMBER.findall(shown or ""))
                 if nums and nums <= set(NUMBER.findall(s.get("text") or "")):   # the whole value again
-                    issues.append(f"{s['id']}: repeats the table's value „{shown}“ ({fid}) in "
-                                  f"{sec['key']}: say the trade-off, not the number again")
+                    repeats.append((fid, shown))
+            # C5 (Control's call 2026-12-04): the lead sentence may repeat exactly ONE value of
+            # its own section's table, the most decisive one; any further repeat fails
+            allowed = 1 if k == 0 else 0
+            for fid, shown in repeats[allowed:]:
+                issues.append(f"{s['id']}: repeats the table's value „{shown}“ ({fid}) in "
+                              f"{sec['key']}: say the trade-off, not the number again"
+                              + (" (the lead sentence may repeat one value only)" if k == 0 else ""))
     issues += [f"{fid} is said in {len(keys)} sections ({', '.join(keys)}): say it once"
                for fid, keys in where.items() if len(keys) > 1]
     return CheckResult("fact_once", "gate", not issues, None, issues,

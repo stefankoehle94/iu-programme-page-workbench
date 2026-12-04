@@ -124,12 +124,12 @@
 </div>
 </section>
 {% if s.key == "hero" %}
-<nav class="subnav" aria-label="Abschnitte"><div class="container"><ul>
+<nav class="subnav" aria-label="Abschnitte" data-continue-cue><div class="container"><ul>
 {% for t in sections if t.key != "hero" and t.heading %}<li><a href="#{{ t.key }}">{{ labels.get(t.key, t.heading) }}</a></li>
 {% endfor %}</ul></div></nav>
 {% endif %}
 {% endfor %}
 </main>
-<footer class="site-footer"><div class="container">{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}</div></footer>
+<footer class="site-footer"><div class="container"><!--STAND-->{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}</div></footer>
 </body>
 </html>
