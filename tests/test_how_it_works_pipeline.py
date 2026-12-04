@@ -1,6 +1,10 @@
 """Sidebar "How it works" shows the whole page pipeline (the user 2026-12-04: "Yes, replace it").
 The old 4-box picture is gone; the page view keeps one line that links here."""
 import json
+import re
+from pathlib import Path
+
+import yaml
 
 from app import loop_view, theme, workflow
 from tests.test_sixth_programme import MAIN, SLUG, NAME, _run, _text, root  # noqa: F401
@@ -89,3 +93,62 @@ def test_every_workflow_step_is_in_the_diagram():
         node = s["key"] if s["key"] == "define" else f"step:{s['key']}"
         assert f'"{node}" [' in dot, s["key"]
 
+
+
+# ---------- models under each agent's box (the user 2026-12-04: "Yes, show models") ----------
+
+REPO = Path(__file__).resolve().parents[1]
+MODELS = yaml.safe_load((REPO / "config/models.yaml").read_text(encoding="utf-8"))["agents"]
+# the box each agent runs in, written out once so a wrong mapping fails
+EXPECTED_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
+                 "judge": "checks", "reviser": "revise", "fresh_check": "done"}
+CALL = re.compile(r'\["agents"\]\["([a-z_]+)"\]|\bmodels(?:\[|\.get\()\s*"([a-z_]+)"')
+
+
+def _line(dot, node):
+    return next(x for x in dot.splitlines() if x.strip().startswith(f'"{node}" ['))
+
+
+def test_short_model_name_comes_from_the_id():
+    assert loop_view.model_name("claude-sonnet-5-5") == "Sonnet 5.5"
+    assert loop_view.model_name("claude-opus-5-5") == "Opus 5.5"
+    assert loop_view.model_name("fake-writer") == "fake-writer"        # unknown shape: as is
+
+
+def test_plant_changing_a_model_changes_the_label():
+    dot = loop_view.pipeline_dot(None, models={**MODELS, "writer": "claude-haiku-9-1"})
+    assert "writer: Haiku 9.1" in _line(dot, "write")
+    assert "writer: Haiku 9.1" not in loop_view.pipeline_dot(None, models=MODELS)
+
+
+def test_plant_a_quote_in_a_model_id_keeps_the_dot_valid():
+    dot = loop_view.pipeline_dot(None, models={**MODELS, "judge": 'x"y'})
+    assert 'judge: x\\"y' in _line(dot, "checks")
+
+
+def test_every_agent_the_pipeline_calls_is_drawn_with_its_model():
+    src = "\n".join(f.read_text(encoding="utf-8")
+                    for d in ("pipeline", "app") for f in (REPO / d).rglob("*.py"))
+    used = {a or b for a, b in CALL.findall(src)} & set(MODELS)
+    assert {"extractor", "writer", "reviser", "judge", "request_agent", "fresh_check"} <= used
+    assert loop_view.AGENT_NODE == EXPECTED_NODE
+    dot = loop_view.pipeline_dot(None, models=MODELS)
+    for a in used:
+        assert a in EXPECTED_NODE, f"{a} calls a model but has no box in the diagram"
+        want = loop_view.model_name(MODELS[loop_view.EFFECTIVE.get(a, a)])
+        assert f"{a}: {want}" in _line(dot, EXPECTED_NODE[a]), a
+
+
+def test_fresh_check_fallback_note_goes_when_build_passes_its_model():
+    """command.py hands the loop only writer/judge/reviser, so the fresh check runs on the
+    judge's model. When Build passes fresh_check, delete loop_view.EFFECTIVE["fresh_check"]."""
+    src = (REPO / "pipeline/build/command.py").read_text(encoding="utf-8")
+    passed = re.search(r"models = \{k: agents\[k\] for k in \(([^)]*)\)\}", src)
+    assert passed, "command.py changed how it picks models: re-check loop_view.EFFECTIVE"
+    assert ("fresh_check" in passed.group(1)) is ("fresh_check" not in loop_view.EFFECTIVE)
+
+
+def test_code_only_steps_show_no_model():
+    dot = loop_view.pipeline_dot(None, models=MODELS)
+    for node in ("step:research", "step:images", "step:seo", "decide", "keep_best", "publish"):
+        assert ": Sonnet" not in _line(dot, node) and ": Opus" not in _line(dot, node), node

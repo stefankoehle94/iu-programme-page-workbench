@@ -307,26 +307,55 @@ NOT_BUILT = {   # cut in the reset (git e657b47, 2026-12-02); not rebuilt on thi
 }
 
 
+# the agent each box runs, its model from config/models.yaml (the user 2026-12-04: "Yes, show
+# models"). Boxes not listed are code only.
+AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
+              "judge": "checks", "reviser": "revise", "fresh_check": "done"}
+# the model a call really gets: pipeline/build/command.py hands the loop only writer, judge and
+# reviser, so the fresh check falls back to the judge's model (loop.py fresh())
+EFFECTIVE = {"fresh_check": "judge"}
+
+
+def model_name(model_id: str) -> str:
+    """claude-sonnet-5-5 -> Sonnet 5.5; any other id as it is."""
+    m = re.fullmatch(r"claude-([a-z]+)-(\d+)-(\d+)", str(model_id))
+    return f"{m.group(1).capitalize()} {m.group(2)}.{m.group(3)}" if m else str(model_id)
+
+
+def _agent_lines(name: str, models: dict) -> str:
+    out = []
+    for agent, node in AGENT_NODE.items():
+        mid = models.get(EFFECTIVE.get(agent, agent))
+        if node == name and mid:
+            note = f" ({EFFECTIVE[agent]}'s model)" if agent in EFFECTIVE else ""
+            out.append("\\n" + _q(f"{agent}: {model_name(mid)}{note}"))
+    return "".join(out)
+
+
 def _q(text: str) -> str:
     return str(text).replace('"', '\\"')
 
 
-def pipeline_dot(step: str | set[str] | None, build_cfg: dict | None = None) -> str:
+def pipeline_dot(step: str | set[str] | None, build_cfg: dict | None = None,
+                 models: dict | None = None) -> str:
     """The whole page pipeline as Graphviz DOT, the running build-loop step(s) marked: one
     step name, a set of them (several programmes building), or None."""
     import yaml
     from pathlib import Path
     from pipeline.create import STEP_LABEL, STEP_ORDER
+    root = Path(__file__).resolve().parents[1]
     if build_cfg is None:
-        root = Path(__file__).resolve().parents[1]
         build_cfg = yaml.safe_load((root / "config/build.yaml").read_text(encoding="utf-8"))
+    if models is None:
+        models = (yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
+                  or {}).get("agents") or {}
     running = {step} if isinstance(step, str) else set(step or ())
     out = ["digraph pipeline {", "  rankdir=TB; compound=true; newrank=true;",
            '  node [shape=box, style="rounded,filled", fillcolor="#f2f0ff", fontname="Helvetica", fontsize=11];',
            '  edge [fontname="Helvetica", fontsize=9];']
 
     def node(name, label, extra=""):
-        out.append(f'  "{name}" [label="{_q(label)}"{extra}];')
+        out.append(f'  "{name}" [label="{_q(label)}{_agent_lines(name, models)}"{extra}];')
 
     def edge(a, b, label=None, dashed=False, back=False):
         attrs = ([f'label="{_q(label)}"'] if label else []) + (["style=dashed"] if dashed else [])
