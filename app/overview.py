@@ -101,7 +101,11 @@ def waits_across(summaries: list[dict]) -> list[dict]:
             cards.append({"kind": "log_broken", "programmes": [s["name"]], "slugs": [s["slug"]],
                           "ids": [], "title": "The decision log can't be read; open exceptions "
                           "are unknown until it is repaired."})
+        from app.missing_facts import covered_fields, folded
+        covered = covered_fields(s["exceptions"])
         for e in s["exceptions"]:
+            if folded(e, covered):            # asked in the programme's missing-facts card
+                continue
             if e.get("exception_kind") == "top_fact_gap":
                 field = (e.get("evidence") or {}).get("field") or e.get("subject")
                 card = gaps.get(field)

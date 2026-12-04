@@ -49,23 +49,24 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["reply", "language", "draft"]}
 
 SYSTEM = (
-    "You help the user of a page workbench in a short, friendly conversation. There are two "
-    "kinds of request: (1) a NEW programme: the pipeline will build its overview page; you need "
-    "its name, its degree (e.g. B.A., B.Sc., M.A., M.Sc., MBA) and, if one exists, the address "
-    "of its page on www.iu.de, which becomes the source; (2) IMPROVE the overview page of an "
-    "existing programme: you need which programme and what should change. Infer what you can: "
-    "'a new page about X' means a new programme X unless X is in the list of existing "
-    "programmes, then it is an improvement. When the user asks a question people may have "
-    "about a programme, or wants a question added to its FAQ, that is an improvement too: put "
-    "the question, in the user's own words, into 'question'. Ask for everything that is still missing in one "
-    "message, in plain words, in the user's language, and never ask about anything else (no "
-    "page types, no markets, no goals). Never add facts: no prices, dates, durations or numbers "
-    "of your own. Keep 'draft' up to date with what you know so far; 'language' is the user's "
-    "language. When the draft is complete, say so briefly; the app shows the confirmation. "
-    "If a NEW programme has no page on www.iu.de, ask only for the missing top facts listed "
-    "below, all in one message, in plain words; put the user's own words into 'brief' "
-    "(field key -> text) and never write a value the user didn't say. Anything the user "
-    "doesn't know stays missing: the page says nothing about it.")
+    "You help the user of a page workbench in a short, friendly conversation. Always reply in "
+    "English, whatever language the user writes in. There are two kinds of request: (1) a NEW "
+    "programme: the pipeline builds its overview page; you need only its name and its degree "
+    "(e.g. B.A., B.Sc., M.A., M.Sc., MBA). Never ask for a link or for facts: the agents look "
+    "for the programme's page on www.iu.de and for every fact themselves, and ask the user "
+    "later only for what they can't find. If the user gives a www.iu.de address anyway, put "
+    "it into 'source_url'; if the user states facts anyway, put the user's own words into "
+    "'brief' (field key -> text) and never write a value the user didn't say. (2) IMPROVE the "
+    "overview page of an existing programme: you need which programme and what should change. "
+    "Infer what you can: 'a new page about X' means a new programme X unless X is in the list "
+    "of existing programmes, then it is an improvement. When the user asks a question people "
+    "may have about a programme, or wants a question added to its FAQ, that is an improvement "
+    "too: put the question, in the user's own words, into 'question'. Ask for what is still "
+    "missing in one short message and never ask about anything else (no page types, no "
+    "markets, no goals). Never repeat a question you already asked in this conversation. "
+    "Never add facts: no prices, dates, durations or numbers of your own. Keep 'draft' up to "
+    "date with what you know so far. When the draft is complete, say so in one short line; "
+    "the app shows the confirmation.")
 
 DEGREE = re.compile(r"^(B|M)\.?\s?(A|Sc|Eng|Ed|BA|Mus|Ed\.)\.?$|^MBA$|^LL\.?\s?[BM]\.?$", re.I)
 _FACTLIKE = re.compile(r"\d|€|%|\beuro\b", re.I)
@@ -160,71 +161,68 @@ def validate(draft, progs: list[dict], hosts: list[str],
         else:
             notes.append(f"I can only use pages on {', '.join(hosts)} as the source. Is there "
                          "one there?")
-    raw = draft.get("brief")
-    if isinstance(raw, dict) and raw:
-        # A brief holds only the user's own words (the model can't invent a fact): each value
-        # must appear in what the user wrote. IU fields only; no markup.
-        allowed, heard = set(brief_fields or []), _norm(said)
-        kept, outside, unheard = {}, False, False
-        for k, v in raw.items():
-            v = " ".join(str(v).split()) if isinstance(v, str) else ""
-            if k not in allowed or not v or len(v) > 300 or _MARKUP.search(v):
-                outside = True
-            elif said is None or _norm(v) not in heard:
-                unheard = True
-            else:
-                kept[k] = v
-        if outside:
-            notes.append("A brief can only hold facts IU itself states (like price, duration "
-                         "or admission), in plain words; outside-world claims need an official "
-                         "source.")
-        if unheard:
-            notes.append("I can only save facts in your own words. Please write them as you "
-                         "want them on the page.")
-        if kept:
-            d["brief"] = kept
+    kept = {k: v for k, (v, _) in brief_status(draft.get("brief"), brief_fields, said).items() if v}
+    if kept:
+        d["brief"] = kept
     return d, notes
+
+
+def brief_status(raw, brief_fields: list[str] | None, said: str | None) -> dict:
+    """{field: (kept text or None, why not)} for the facts the user stated. A brief holds only
+    the user's own words (the model can't invent a fact), IU fields only, no markup. Never a
+    reason to block the request: each fact gets its own line (the user 2026-12-04)."""
+    out = {}
+    if not isinstance(raw, dict):
+        return out
+    allowed, heard = set(brief_fields or []), _norm(said)
+    for k, v in raw.items():
+        v = " ".join(str(v).split()) if isinstance(v, str) else ""
+        if not v:
+            continue
+        if k not in allowed:
+            out[k] = (None, "an outside-world claim: the agents research it on official sources")
+        elif len(v) > 300 or _MARKUP.search(v):
+            out[k] = (None, "it needs to be plain words (no markup, at most 300 characters)")
+        elif said is None or _norm(v) not in heard:
+            out[k] = (None, "not in your own words: please write it as you want it on the page")
+        else:
+            out[k] = (v, "")
+    return out
+
+
+def fact_lines(status: dict, labels: dict | None = None) -> list[str]:
+    """One line per fact: saved with the brief, or not saved and why."""
+    labels = labels or {}
+    return [f"✓ {labels.get(k, k)}: “{v}” (saved with the brief)" if v else
+            f"✗ {labels.get(k, k)}: not saved, {why}" for k, (v, why) in status.items()]
 
 
 def ready(d: dict) -> bool:
     if d.get("kind") == "improve":
         return bool(d.get("programme") and (d.get("change") or d.get("question")))
-    return (d.get("kind") == "new" and bool(d.get("name") and d.get("degree"))
-            and bool(d.get("source_url") or d.get("brief")))
+    # name + degree are enough: the agents look for the page and the facts (the user 2026-12-04)
+    return d.get("kind") == "new" and bool(d.get("name") and d.get("degree"))
 
 
 def confirmation(d: dict, language: str = "en", top_facts: list[str] | None = None) -> str:
-    de = language == "de"
+    """The one confirmation line, always in English (the user 2026-12-04)."""
     if d.get("kind") == "improve":
         name = d.get("programme_name", d["programme"])
         if not d.get("change"):
-            return (f"Ich nehme für {name} die Frage „{d['question']}“ in die FAQ-Liste auf. "
-                    "Der nächste Neubau recherchiert sie; auf die Seite kommt sie, sobald ein "
-                    "Fakt sie beantwortet." if de else
-                    f"I'll add the question “{d['question']}” to the FAQ list for {name}. The "
+            return (f"I'll add the question “{d['question']}” to the FAQ list for {name}. The "
                     "next Rebuild researches it; it goes on the page once a fact answers it.")
-        line = (f"Ich speichere für {name}: „{d['change']}“ und baue die Übersichtsseite neu."
-                if de else
-                f"I'll save for {name}: “{d['change']}” and build the overview page again.")
+        line = f"I'll save for {name}: “{d['change']}” and build the overview page again."
         if d.get("question"):
-            line += (f" Dazu kommt die Frage „{d['question']}“ in die FAQ-Liste." if de else
-                     f" The question “{d['question']}” also goes into the FAQ list.")
+            line += f" The question “{d['question']}” also goes into the FAQ list."
         return line
     src = d.get("source_url")
     short = re.sub(r"^https?://(www\.)?", "", src or "")
-    given = list((d.get("brief") or {}))
     shown = "; ".join(f"{k}: {v}" for k, v in (d.get("brief") or {}).items())
-    missing = [f for f in (top_facts if top_facts is not None else _settings_top_facts())
-               if f not in given]
-    if de:
-        brief = (f"Steckbrief: {shown}"
-                 + (f" · bleibt offen (Lücke): {', '.join(missing)}" if missing else "")) if given else ""
-        return (f"Ich lege an: {d['name']} ({d['degree']}) · Übersichtsseite · "
-                + " · ".join(x for x in (f"Quelle: {short}" if src else "", brief) if x))
-    brief = (f"brief: {shown}"
-             + (f" · still open (a gap): {', '.join(missing)}" if missing else "")) if given else ""
     return (f"I'll create: {d['name']} ({d['degree']}) · overview page · "
-            + " · ".join(x for x in (f"source: {short}" if src else "", brief) if x))
+            + " · ".join(x for x in (f"source: {short}" if src else "",
+                                     f"brief: {shown}" if shown else "") if x)
+            + (" · " if src or shown else "")
+            + "the agents look for the rest and ask you only for what they can't find.")
 
 
 def brief_from_draft(d: dict, slug: str, provided_by: str, provided_at: str) -> dict:
@@ -243,16 +241,16 @@ class Chat:
         self.top_facts = list(top_facts) if top_facts is not None else _settings_top_facts()
         self.history: list[tuple[str, str]] = []          # (who, text), who = user | agent
         self.draft: dict = {}
-        self.language = "en"
+        self.language = "en"          # always English (the user 2026-12-04)
         self.blocked = False          # something was refused this turn: no confirm button
+        self.labels: dict = {}        # field key -> plain label, for the per-fact lines
+        self.reported: dict = {}      # fact lines already said: never repeated
 
     def _prompt(self) -> str:
         known = "; ".join(f"{p.get('name', p['slug'])} ({p.get('degree', '')})" for p in self.progs)
         talk = "\n".join(f"{'User' if w == 'user' else 'You'}: {t}" for w, t in self.history)
-        missing = [f for f in self.top_facts if f not in (self.draft.get("brief") or {})]
         return (f"Existing programmes: {known or 'none'}\nDraft so far: {self.draft}\n"
-                f"Top facts still missing (ask only for these, only without an iu.de page): "
-                f"{', '.join(missing) or 'none'}\nConversation:\n{talk}")
+                f"Conversation:\n{talk}")
 
     def say(self, text: str) -> str:
         self.history.append(("user", text))
@@ -263,7 +261,6 @@ class Chat:
             self.history.append(("agent", reply))
             return reply
         out = out if isinstance(out, dict) else {}
-        self.language = out.get("language") if out.get("language") in ("de", "en") else self.language
         merged = {**self.draft, **{k: v for k, v in (out.get("draft") or {}).items() if v}} \
             if isinstance(out.get("draft"), dict) else self.draft
         if merged.get("kind") != self.draft.get("kind") and self.draft:
@@ -274,6 +271,13 @@ class Chat:
         self.draft, notes = validate(merged, self.progs, self.hosts, self.brief_fields, said)
         self.blocked = bool(notes)    # a refused part never leaves the rest to confirm alone
         reply = " ".join(notes) if notes else str(out.get("reply") or "").strip()
+        status = {k: v for k, v in brief_status((out.get("draft") or {}).get("brief")
+                                                if isinstance(out.get("draft"), dict) else None,
+                                                self.brief_fields, said).items()
+                  if self.reported.get(k) != v}
+        if status:                    # one line per fact the user gave: saved, or why not
+            self.reported.update(status)
+            reply = (reply + "\n\n" if reply else "") + "\n".join(fact_lines(status, self.labels))
         if not notes and ready(self.draft):
             reply = (reply + "\n\n" if reply else "") + confirmation(self.draft, self.language,
                                                                      self.top_facts)

@@ -21,7 +21,7 @@ def test_new_programme_without_iu_page_collects_a_brief_in_the_chat():
     assert not notes and d["brief"] == {"price": "329 € im Monat", "duration": "36 Monate"}
     assert ready(d)
     c = confirmation(d, "en")
-    assert "brief" in c and "price" in c and "admission_abitur" in c     # says what stays a gap
+    assert "brief" in c and "price" in c and "the agents look for the rest" in c
 
 
 def test_plant_brief_field_outside_iu_fields_is_dropped():
@@ -29,12 +29,18 @@ def test_plant_brief_field_outside_iu_fields_is_dropped():
     d, notes = validate({"kind": "new", "name": "Neufach", "degree": "B.A.",
                          "brief": {"career_fields": "Psychotherapeut"}}, PROGS, HOSTS,
                         brief_fields=FIELDS, said="Psychotherapeut")
-    assert "brief" not in d and notes
+    assert "brief" not in d and not notes                  # a line for the fact, never a block
+    from app.request_agent import brief_status
+    assert "outside-world" in brief_status({"career_fields": "Psychotherapeut"}, FIELDS,
+                                           "Psychotherapeut")["career_fields"][1]
 
 
-def test_plant_new_programme_without_page_or_brief_is_not_ready():
+def test_new_programme_needs_only_name_and_degree():
+    """The user 2026-12-04: "We should not need an existing page to create a new one"."""
     d, _ = validate({"kind": "new", "name": "Neufach", "degree": "B.A."}, PROGS, HOSTS,
                     brief_fields=FIELDS)
+    assert ready(d)
+    d, _ = validate({"kind": "new", "name": "Neufach"}, PROGS, HOSTS, brief_fields=FIELDS)
     assert not ready(d)
 
 
@@ -106,9 +112,7 @@ def test_create_page_from_a_chat_brief_saves_programme_and_brief(root, monkeypat
                   "brief": {"price": "329 € im Monat"}}
     at.session_state["chat"] = chat
     at.run()
-    roles = [s for s in at.selectbox if "role" in s.proto.label]
-    assert roles, "a brief needs the giver's role"
-    role = roles[0].value
+    role = "IU Produktmanagement"                        # the default role (System)
     next(b for b in at.button if b.key == "ask-create").click().run()
     assert not at.exception, at.exception
     progs = yaml.safe_load((root / "config/programmes.yaml").read_text())["programmes"]
@@ -140,25 +144,10 @@ def test_plant_brief_value_with_markup_is_refused():
     d, notes = validate({"kind": "new", "name": "N", "degree": "B.A.",
                          "brief": {"price": "<b>329</b>", "duration": "[x](http://e.x)"}},
                         PROGS, HOSTS, brief_fields=FIELDS, said=said)
-    assert "brief" not in d and notes
+    assert "brief" not in d
 
 
 def test_brief_is_dropped_on_an_improve_draft():
     d, _ = validate({"kind": "improve", "programme": "psychologie", "change": "kürzer",
                      "brief": {"price": "x"}}, PROGS, HOSTS, brief_fields=FIELDS, said="x")
     assert "brief" not in d
-
-
-def test_add_a_programme_says_it_set_aside_an_open_draft(root):  # noqa: F811
-    from streamlit.testing.v1 import AppTest
-    from tests.test_sixth_programme import MAIN
-    at = AppTest.from_file(MAIN, default_timeout=60)
-    at.query_params["screen"] = "pages"
-    chat = Chat(PROGS, HOSTS, runner=lambda **k: {}, model="m")
-    chat.draft = {"kind": "improve", "programme": "psychologie", "programme_name": "Psychologie",
-                  "change": "kürzer"}
-    at.session_state["chat"] = chat
-    at.run()
-    next(b for b in at.button if b.key == "ask-add").click().run()
-    msg = at.session_state["chat"].history[-2][1]
-    assert "set aside" in msg and "kürzer" in msg

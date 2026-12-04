@@ -30,7 +30,8 @@ STEP_LABEL = {"research": "Research", "facts": "Facts", "images": "Images", "seo
 OK_CODES = {"research": {0}, "facts": {0, 1}, "images": {0}, "seo": {0}, "write": {0, 1}}
 # Rule-based image selection, owned by Design system (on main since 6073bec):
 # python -m pipeline.images.select <slug>; exit 1 = image problems (listed in its output).
-RUN_KINDS = ("step_failed", "not_built", "release_blocked", "hard_fail_3x", "ready_to_publish")
+RUN_KINDS = ("step_failed", "not_built", "release_blocked", "hard_fail_3x", "ready_to_publish",
+             "missing_facts")
 
 
 def step_args(step: str, slug: str, volume: str | None = None,
@@ -119,9 +120,8 @@ def default_research(slug: str, fields: list[str]) -> dict:
     return research(slug, fields)
 
 
-# a failed exit is re-run only where a second try can help without cost: picture downloads.
-# Research (fetching) and Facts (model calls) stop at once, as before the gates.
-RERUN_ON_EXIT = {"images"}
+# a failed exit is never re-run: the same input gives the same result.
+RERUN_ON_EXIT: set = set()       # the user 2026-12-04: never re-run with the same input
 
 
 def _run_gate(step, slug, gate, code, out, log, research_fn, tried, run_again, pre=None):
@@ -270,9 +270,25 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
             outputs[step] = {"code": code, "output": out[-4000:]}
             gate_log.append(gate)
             _save_gates(pages_dir, slug, gate_log)
-        if code in OK_CODES[step] and gate and not gate["ok"] and step != "facts":
-            # still not good enough after the tries: stop before Write (a top-fact gap goes on
-            # to Write instead, where it becomes the user's gap card as before)
+        asks = []
+        if code in OK_CODES[step] and gate and not gate["ok"] and step == "facts":
+            from pipeline.step_gates import missing_fact_fields
+            asks = missing_fact_fields(gate["missing"])
+        # the card stops the run only while the user can answer something (an IU fact); an
+        # outside-world fact alone goes on to Write and stays a gap the agents keep researching
+        if any(f["authority"] != "external" for f in asks) and gates[step].get("blocking", True):
+            # top facts still missing after research: ONE card asks the user for each, before
+            # any writing (the user 2026-12-04); answers become brief facts, then the run goes on
+            fields = asks
+            _exception(decisions_dir, slug, step, "missing_facts",
+                       "Missing facts before writing: " + ", ".join(f["label"] for f in fields),
+                       {"step": step, "fields": fields, "gate": gate,
+                        **({"research": pre["results"]} if pre["results"] else {}),
+                        **({"research_error": pre["error"]} if pre["error"] else {})})
+            return _stopped(pages_dir, slug, step, outputs)
+        if code in OK_CODES[step] and gate and not gate["ok"] and step != "facts" \
+                and gates[step].get("blocking", True):
+            # still not good enough: stop before Write
             _exception(decisions_dir, slug, step, "step_failed",
                        f"{STEP_LABEL[step]} is not good enough to go on: {gate['reason']}"
                        + (f" ({', '.join(gate['missing'][:5])})" if gate["missing"] else ""),

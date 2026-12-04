@@ -288,20 +288,34 @@ def _card_context(exc: dict, programme: str, sections: list[dict], fields: list[
             "why_not": " · ".join(whys) or reason, "ways": ways or ["Add a note"]}
 
 
-def card_html(c: dict, shown: int = 3) -> str:
+def _same(a, b) -> bool:
+    """The same sentence (case, spaces and a final full stop aside)."""
+    def n(t):
+        return " ".join(str(t or "").lower().split()).rstrip(". ")
+    return bool(n(a)) and n(a) == n(b)
+
+
+def card_html(c: dict, shown: int = 3, title: str | None = None) -> str:
     """Recommendation and what's missing first; About, why (at most 3 short lines) and the ways
-    out visible; what the agents tried and the full why under Read more."""
+    out visible; what the agents tried and the full why under Read more. title = the card's
+    headline above it: a line that only repeats it (or each other) is left out (the user
+    2026-12-04: the same sentence 3 times on one card)."""
     from html import escape
     tried = c.get("tried") or ["not recorded"]
     why = c.get("why_lines") or [c.get("why_not") or "not recorded"]
+    missing = c.get("missing")
+    if missing and title and _same(missing, title):
+        missing = None
+    why = [t for t in why if not (title and _same(t, title)) and not (missing and _same(t, missing))]
     return ("<dl class='wb-check wb-card-ctx'>"
             + (f"<dt>Recommendation</dt><dd><b>{escape(c['recommendation'])}</b></dd>"
                if c.get("recommendation") else "")
-            + (f"<dt>What's missing</dt><dd>{escape(c['missing'])}</dd>" if c.get("missing") else "")
+            + (f"<dt>What's missing</dt><dd>{escape(missing)}</dd>" if missing else "")
             + f"<dt>About</dt><dd>{escape(c.get('about') or 'not recorded')}</dd>"
-            "<dt>Why it didn't work</dt><dd><ul>"
-            + "".join(f"<li>{escape(t)}</li>" for t in why[:shown]) + "</ul></dd>"
-            "<dt>Ways out</dt><dd><ul>"
+            + "<dt>Why it didn't work</dt><dd><ul>"
+            + ("".join(f"<li>{escape(t)}</li>" for t in why[:shown]) if why else
+               "<li>The line above is all the pipeline recorded.</li>") + "</ul></dd>"
+            +             "<dt>Ways out</dt><dd><ul>"
             + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>"
             "<details class='wb-more'><summary>Read more</summary><dl class='wb-check'>"
             "<dt>What the agents tried</dt><dd><ul>"

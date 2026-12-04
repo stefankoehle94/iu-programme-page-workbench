@@ -139,7 +139,8 @@ def test_plant_disabled_chat_create_does_not_take_the_lead(root):  # noqa: F811
     at = AppTest.from_file(MAIN, default_timeout=60)
     at.query_params["screen"] = "pages"
     chat = Chat([], ["www.iu.de"], runner=lambda **k: {}, model="m")
-    chat.draft = {"kind": "new", "name": "Neufach", "degree": "B.A."}       # no iu.de page
+    chat.draft = {"kind": "new", "name": "Neufach"}      # not ready yet: no degree (2026-12-04:
+    #                                                    name + degree are enough to create)
     at.session_state["chat"] = chat
     at.run()
     prim = [b for b in at.button if b.proto.type == "primary" and not b.disabled]

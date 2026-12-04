@@ -21,12 +21,14 @@ top_facts_if_present: [professional_recognition]
 # leaves the computer. port: the local test server (python -m pipeline.run serve), 127.0.0.1 only.
 leads: {adapter: mock, path: data/leads, port: 8520}
 # Step gates (the user 2026-12-04): after each step before Write, a coded "good enough?" check
-# (pipeline/step_gates.py). A failed gate re-runs only its own step, only for what is missing;
-# tries = how many re-runs. 0 = no re-run (the same inputs give the same result): stop at once.
-# Still failing: research / images / keywords stop before Write (an exception for the user);
-# facts goes on to Write, and the missing top facts become gap cards as before.
+# (pipeline/step_gates.py). A step runs again only after something changed (the user
+# 2026-12-04: retrying with the same input is not allowed): only Facts, whose research brings
+# new sources. tries = re-runs. non_blocking = recorded, never a stop (research: a programme needs
+# no iu.de page). Facts still missing after research: the run stops before Write with ONE
+# missing-facts card that asks the user for each fact.
 step_gates:
-  tries: {research: 1, facts: 1, images: 1, seo: 0}
+  tries: {research: 0, facts: 1, images: 0, seo: 0}
+  non_blocking: [research]
   # each gate in a few words, for the Workbench's How it works picture (pipeline/step_gates.py)
   labels: {research: "hub page saved intact", facts: "every top fact found",
            images: "picture list written", seo: "a main keyword"}

@@ -18,6 +18,8 @@ EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready
                    # Create-page run (2026-12-02): a step crashed, a step isn't built yet,
                    # or the build could not release the page (e.g. a required check not run)
                    "step_failed", "not_built", "release_blocked",
+                   # top facts still missing before Write: ONE card asking for each (2026-12-04)
+                   "missing_facts",
                    # keyword research: a paid volume call would exceed the budget cap
                    "budget_cap",
                    # refresh loop (IU · 7): volumes older than 30 days without approval,

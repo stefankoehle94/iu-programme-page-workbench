@@ -394,3 +394,42 @@ def add_instruction(root: Path, slug: str, text: str, scope: str, role: str,
                     action="add_wish", reason=text, who="user",
                     evidence={"request_id": request_id, "scope": scope, "provided_by": role})
     return entry
+
+
+# ---------- the default role (the user 2026-12-04: set once under System) ----------
+
+SETTINGS_FILE = Path("data") / "workbench_settings.json"
+
+
+def default_role(root: Path = ROOT) -> str:
+    """The role brief facts typed in the Workbench are saved under: the user's choice under
+    System, else config/briefs.yaml default_provided_by, else the first role."""
+    import json
+    root = Path(root)
+    roles = load_roles(root / "config" / "briefs.yaml")
+    try:
+        chosen = json.loads((root / SETTINGS_FILE).read_text(encoding="utf-8")).get("provided_by")
+    except (OSError, ValueError, AttributeError):
+        chosen = None
+    if chosen in roles:
+        return chosen
+    cfg = yaml.safe_load((root / "config" / "briefs.yaml").read_text(encoding="utf-8")) or {}
+    return cfg.get("default_provided_by") if cfg.get("default_provided_by") in roles else roles[0]
+
+
+def set_default_role(root: Path, role: str) -> None:
+    """Under System: one of config/briefs.yaml provided_by_roles, never a person's name."""
+    import json
+    root = Path(root)
+    if role not in load_roles(root / "config" / "briefs.yaml"):
+        raise ValueError(f"{role!r} is not a role in config/briefs.yaml")
+    f = root / SETTINGS_FILE
+    f.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        cur = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cur = {}
+    cur = cur if isinstance(cur, dict) else {}
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps({**cur, "provided_by": role}, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(f)
