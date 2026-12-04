@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (advice, briefs, faq_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -713,6 +713,11 @@ def page_detail(prog: dict, row: dict) -> None:
                   help="Runs every check again on the page as it is, Lighthouse included "
                        "(about 40 s). No new text, no model call."):
         start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
+    port = _serve_port()
+    if leads_view.server_up(port):              # the user 2026-12-04: "Yes, add both"
+        bar.link_button("Open the page locally (test form)", leads_view.page_url(port, slug),
+                        help="The built page on the local test server, with the mock lead form. "
+                             "Nothing leaves this computer; test entries only.")
     bar.link_button("Improve with the agent", f"?screen=pages&page={quote(slug, safe='')}&ask=improve",
                     help="Opens the chat on the Overview about this page.")
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
@@ -725,6 +730,11 @@ def page_detail(prog: dict, row: dict) -> None:
 REBUILD_HELP = ("Runs the whole create path for this page: sources reused, facts re-read, gaps "
                 "researched, keyword plan re-made from cached volumes; no spend. Model calls use "
                 "the Claude Code login.")
+
+
+def _serve_port() -> int:
+    """config/settings.yaml leads.port: the local page server (python -m pipeline.run serve)."""
+    return int((load_yaml("config/settings.yaml").get("leads") or {}).get("port", 8520))
 
 
 def _rebuild_argv(pid: str) -> list[str]:
@@ -1775,6 +1785,23 @@ def system_screen() -> None:
         if st.button(label, key=f"btn_{kind}"):
             start_run(kind, args)
         run_panel(kind)
+    st.subheader("Local page server")
+    port = _serve_port()
+    if leads_view.server_up(port):
+        st.write(f"**Local page server:** running at http://127.0.0.1:{port}/ (this computer "
+                 "only). The page view links each page's local copy with the test form.")
+    else:
+        st.write("**Local page server:** not running. It shows built pages with the mock lead "
+                 "form on this computer only.")
+        if st.button("Start local page server", key="btn_serve",
+                     help="Runs `python -m pipeline.run serve` (127.0.0.1 only). Nothing leaves "
+                          "this computer; test entries only."):
+            start_run("serve", [PY, "-m", "pipeline.run", "serve"])
+    run_panel("serve")
+    st.subheader("Leads (mock)")
+    names = {p["slug"]: p.get("name") or p["slug"]
+             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+    st.html(leads_view.html(leads_view.load(ROOT), names))
     st.subheader("Review decisions")
     rows = data.load_decisions(REVIEWS)
     if rows:

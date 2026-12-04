@@ -395,6 +395,23 @@ def cmd_create(a) -> int:
     return 1 if out["stopped_at"] not in (None, "write") else 0
 
 
+def cmd_serve(a) -> int:
+    """The local test server for the mock lead form (127.0.0.1 only; plan W1)."""
+    from pipeline.serve.server import make_server
+    port = a.port if a.port is not None else int((_load("settings.yaml").get("leads") or {})
+                                                  .get("port", 8520))
+    srv = make_server(root=ROOT, port=port)
+    print(f"Local test server: http://127.0.0.1:{port}/p/<slug>/ (Ctrl+C stops it). "
+          "Nothing leaves this computer; test entries only.", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -423,6 +440,10 @@ def main(argv=None) -> int:
     ad.add_argument("--hub-url", help="the programme's existing iu.de page")
     ad.add_argument("--brief", help="a brief yaml (format: app/briefs.py); photos next to it")
     ad.set_defaults(func=cmd_add)
+    sv = sub.add_parser("serve", help="local test server for built pages and the mock lead form "
+                        "(127.0.0.1 only)")
+    sv.add_argument("--port", type=int, default=None, help="default: settings.yaml leads.port")
+    sv.set_defaults(func=cmd_serve)
     c = sub.add_parser("create", help="the whole process for one page: research, facts, "
                        "keywords, write + checks, release decision (stops only for exceptions)")
     target = c.add_mutually_exclusive_group(required=True)
