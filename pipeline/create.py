@@ -82,12 +82,13 @@ def _close_run_exceptions(decisions_dir: Path, slug: str, keep: tuple = ()) -> N
                             evidence={}, overrules=e["id"])
 
 
-def _exception(decisions_dir, slug, step, kind, reason, evidence) -> dict:
+def _exception(decisions_dir, slug, step, kind, reason, evidence, keep: tuple = ()) -> dict:
     """Log this run's outcome. Older run outcomes are closed; the same one already open is kept
-    (re-runs don't duplicate). Images is part of Workbench step 'write'."""
+    (re-runs don't duplicate). Images is part of Workbench step 'write'. keep: other cards of
+    this same run that stay open (the feedback's missing-facts card)."""
     step = {"images": "write"}.get(step, step)
     key = (f"run:{step}", kind, reason)
-    _close_run_exceptions(decisions_dir, slug, keep=(key,))
+    _close_run_exceptions(decisions_dir, slug, keep=(key, *keep))
     for e in open_exceptions(load_decisions(decisions_dir, slug)):
         if (e["subject"], e.get("exception_kind"), e["reason"]) == key:
             return e
@@ -118,6 +119,55 @@ def default_research(slug: str, fields: list[str]) -> dict:
     """Facts' hook (pipeline/research.py, agreed 2026-12-03): allowed sources only, cached."""
     from pipeline.research import research
     return research(slug, fields)
+
+
+def _research_requested(slug, pages_dir, decisions_dir, research_fn, tried, log) -> dict:
+    """Facts the user asked for in "Improve with the agent" (pipeline/build/feedback): Facts
+    research looks for them before Write (a field already found costs no run), so the writer
+    can use them. Never a value from the chat. Returns {field: result}; {} = nothing asked."""
+    from pipeline.build.feedback import requested_fields
+    from pipeline.build.loop import accepted_gaps
+    from pipeline.decisions import load_decisions
+    fields = [f for f in requested_fields(pages_dir, slug) if f not in tried]
+    if fields:            # a field the user accepted as a gap is never asked again
+        done = {a["field"] for a in accepted_gaps(load_decisions(decisions_dir, slug), slug, fields)}
+        fields = [f for f in fields if f not in done]
+    if not fields:
+        return {}
+    if not research_fn:                       # a missing input is "not run", never a gap
+        log(f"▶ Facts research not run (no research step): {', '.join(fields)}")
+        return {f: {"status": "not_run", "reason": "no research step in this run"} for f in fields}
+    log(f"▶ Facts research (asked for in the feedback): {', '.join(fields)}")
+    tried.update(fields)
+    try:
+        got = research_fn(slug, fields) or {}
+    except Exception as e:                    # an error is reported, never taken as a gap
+        log(f"   research error: {type(e).__name__}: {e}")
+        return {f: {"status": "error", "reason": f"{type(e).__name__}: {e}"} for f in fields}
+    out = {f: got.get(f) if isinstance(got.get(f), dict) else {"status": "not_found"}
+           for f in fields}
+    from pipeline.build.feedback import mark_done
+    mark_done(pages_dir, slug, [f for f, r in out.items() if r.get("status") == "found"])
+    return out
+
+
+def _requested_card(slug, decisions_dir, asked: dict) -> tuple:
+    """A requested IU fact research didn't find: the missing-facts card asks the user (it
+    doesn't stop the run: the wording feedback still goes on the page). An outside-world fact
+    stays with research; it is never typed in."""
+    from pipeline.step_gates import missing_fact_fields
+    # only what research really looked for and didn't find; an error or a research that
+    # didn't run is reported in the log, never shown as "the sources don't state it"
+    left = [f for f, r in asked.items()
+            if (r or {}).get("status") not in ("found", "error", "not_run")]
+    fields = [f for f in missing_fact_fields(left) if f["authority"] != "external"]
+    if not fields:
+        return ()
+    e = _exception(decisions_dir, slug, "facts", "missing_facts",
+                   "Facts you asked for that the sources don't state: "
+                   + ", ".join(f["label"] for f in fields),
+                   {"step": "feedback", "fields": fields, "research": asked})
+    return ((e["subject"], e["exception_kind"], e["reason"]),)   # the run's outcome keeps it
 
 
 # a failed exit is never re-run: the same input gives the same result.
@@ -245,6 +295,7 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
     gate_log: list[dict] = []
     tried: set[str] = set()            # fact fields Facts research already tried in this run
     pre: dict = {"results": {}, "error": None}     # the facts gate's research, for the card
+    asked: dict = {}                   # facts the user asked for in the feedback chat
     if gates:                          # never show the last run's gate results as this run's
         (Path(pages_dir) / slug / "step_gates.json").unlink(missing_ok=True)
     for step in STEP_ORDER:
@@ -255,6 +306,7 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
             return _stopped(pages_dir, slug, step, outputs)
         log(f"▶ {STEP_LABEL[step]}")
         if step == "write":
+            asked = _research_requested(slug, pages_dir, decisions_dir, research_fn, tried, log)
             before_write()
             write_started = time.time()
         code, out = runner(step, step_args(step, slug, volume, approve_usd, refresh))
@@ -309,6 +361,7 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
                    "The build wrote no new report, so there is nothing to release.", {})
         return {"status": "exception", "stopped_at": "write", "outputs": outputs}
     rep = json.loads(path.read_text(encoding="utf-8"))
+    fb_keep = _requested_card(slug, decisions_dir, asked)
     decision = rep.get("decision") or {}
     status, reason = rep.get("status") or decision.get("status"), decision.get("reason", "")
     research = {"research": None, "research_needs_user": [], "research_error": None}
@@ -348,7 +401,7 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
         _exception(decisions_dir, slug, "write", "ready_to_publish",
                    f"The page passed every check and was released ({reason}). Publish it?",
                    {"report": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
-                    else str(path), "open_checks": rep.get("open_checks") or []})
+                    else str(path), "open_checks": rep.get("open_checks") or []}, keep=fb_keep)
         return {"status": "ready_to_publish", "stopped_at": None, "outputs": outputs}
     rounds = rep.get("rounds") or []
     kept = next((r for r in rounds if r.get("round") == rep.get("kept_round")),
@@ -366,7 +419,7 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
                 # ONE card: each round, why the loop stopped, one action (plan 2026-12-03)
                 "stop_card": rep.get("stop_card"),
                 # Facts research for the missing facts: found / not_found / needs the user
-                **{k: v for k, v in research.items() if v}})
+                **{k: v for k, v in research.items() if v}}, keep=fb_keep)
     return {"status": "exception", "stopped_at": "write", "outputs": outputs}
 
 

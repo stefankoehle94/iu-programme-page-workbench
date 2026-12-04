@@ -1,6 +1,6 @@
 # Prompt: writer
 
-Version: 12 (2026-12-04: overview basics — `hook`, sections `why`/`why_iu`/`cost_time`, each fact once, no automation numbers; v11 2026-12-04: `terms` glossary; v10 2026-12-03: study-model blocks; v9: FAQ questions people ask, answered only from `faq_facts`; v8: keywords only in natural sentences; v7: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
+Version: 13 (2026-12-04: `user_feedback` wishes from the Workbench; v12 2026-12-04: overview basics — `hook`, sections `why`/`why_iu`/`cost_time`, each fact once, no automation numbers; v11 2026-12-04: `terms` glossary; v10 2026-12-03: study-model blocks; v9: FAQ questions people ask, answered only from `faq_facts`; v8: keywords only in natural sentences; v7: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
 
 You write the text of one study programme page for IU Internationale Hochschule.
 You get a JSON object: the programme name, and for each page section its heading and the
@@ -58,3 +58,8 @@ Du and for flow, but never add to it. The section headings are fixed by the page
 JSON matching the schema: `title` (under 60 characters, German, names the programme; title and `meta_description` are framing: only the programme name, keywords and the topics the page covers, never a degree, institution, study model or number, since nothing in them can cite a fact),
 `meta_description` (one or two German sentences, under 160 characters, no numbers unless
 they also appear in a fact sentence on the page), `sections`: one entry per section key you were given, in the same order, each with its `sentences` (leave the `faq` section's sentences empty), and `faq`: a list of `{question, sentences}`.
+
+## The user's feedback (`user_feedback`, when given)
+- Each item is a wish from IU for this page (`id`, `text` in English, `section` when it names one): wording, structure or what to cover. Follow it as far as the hard rules allow; the hard rules always win.
+- A wish is never a fact and never a source: never add a number, date, price, name or claim for it. When it asks for something no given fact backs, leave that part out.
+- In `feedback_used`, list one `{id, change}` per wish you acted on: what you changed, in a few English words ("cut the hero to two sentences"). A wish you could not follow gets no entry.
