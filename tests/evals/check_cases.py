@@ -54,15 +54,22 @@ def good_page():
     from pipeline.build.loop import model_links
     links = model_links(list(good_facts().values()))
     page["model_cards"] = build_model_cards(list(good_facts().values()), links)
+    page["model_links"] = links                     # the cards link each study model page (internal_links)
     page["images"] = [{"slot": "hero", "source_url": "https://res.cloudinary.com/iugroup/hero.jpg",
                        "logged": True, "why": "the hub page's hero picture"}]
     keys = [s["key"] for s in page["sections"]]
     page["sections"].insert(keys.index("next_step"), {"key": "lead", "heading": "Hol Dir die Broschüre",
                                                       "sentences": [], "table": []})
+    page["sections"].insert(1, {"key": "models", "heading": "Deine Studienmodelle", "table": [],
+                                "sentences": [{"id": "s95", "text": "Du wählst, wie Du studierst.",
+                                               "type": "framing", "fact_ids": []}]})
     # R1 (fact_once): the cost table shows the price, so the sentence doesn't repeat it
     page = fx.edit_sentence(page, "s3", text="Die Preise je Studienmodell siehst Du in der Tabelle.",
                             fact_ids=[], type="framing")
-    return with_faq(page)
+    page = with_faq(page)
+    from pipeline.build.seo import set_seo          # SEO checks 2026-12-04: JSON-LD, internal links
+    set_seo(page, list(good_facts().values()), fx.PROGRAMME, fx.legacy_build_cfg())
+    return page
 
 
 def _lighthouse(name="good.json"):
@@ -241,6 +248,44 @@ def bad_images_logged():
     page["images"].append({"slot": "role:1", "source_url": "https://res.cloudinary.com/iugroup/x.jpg",
                            "logged": False, "why": None})
     return inputs(page=page)
+
+
+def bad_internal_links():
+    """Planted: a study model link that says only „hier"."""
+    def vague(soup):
+        a = next(a for a in soup.find_all("a", href=True) if a["href"].startswith("https://"))
+        a.string = "hier"
+    return _html_edit(vague)
+
+
+def bad_heading_order():
+    """Planted: an h2 followed by an h4."""
+    def jump(soup):
+        h = soup.find("h3")
+        h.name = "h4"
+    return _html_edit(jump)
+
+
+def bad_title_meta_length():
+    """Planted: a 70-character title."""
+    page = good_page()
+    page["title"] = (page["title"] + " – alles zu Kosten, Dauer und Zulassung im Überblick")[:70].ljust(70, ".")
+    return inputs(page=page)
+
+
+def bad_structured_data():
+    """Planted: Course markup (Google's course markup excludes degree overview pages)."""
+    def course(soup):
+        s = soup.find("script", attrs={"type": "application/ld+json"})
+        s.string = s.string.replace('"EducationalOccupationalProgram"', '"Course"')
+    return _html_edit(course)
+
+
+def bad_image_alt():
+    """Planted: a picture without an alt attribute."""
+    def no_alt(soup):
+        del soup.find("img")["alt"]
+    return _html_edit(no_alt)
 
 
 def bad_lighthouse():

@@ -83,3 +83,9 @@ seo:
   points_per_item: 20   # DRAFT: 5 items x 20 = 100
   german_stopwords: [der, die, das, und, ist, du, dein, deine, dich, dir, mit, für, im, in, zu, ein, eine, den, dem, von, auf, nicht, studium, studiere]
   english_stopwords: [the, and, for, of, to, your, you, with, in, on, is, are, study]
+  # SEO checks (Control 2026-12-04, the user: "Yes"; docs/seo_rules.md). House limits, not
+  # Google rules (Google truncates; it sets no limit): change them here, no code change.
+  title_max_chars: 60
+  meta_description_max_chars: 155
+  # link texts that don't say where a link goes (check internal_links); compared whole
+  vague_anchors: [hier, mehr, "hier klicken", "klick hier", "mehr erfahren", "mehr lesen", weiter, weiterlesen, link, "zum link"]

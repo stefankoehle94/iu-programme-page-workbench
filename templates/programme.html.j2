@@ -29,6 +29,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.meta_description }}">
+{% for j in ld_json or [] %}<script type="application/ld+json">{{ j | safe }}</script>
+{% endfor %}
 <style>
 {% include "fonts.css" %}
 {{ css | safe }}
@@ -60,7 +62,7 @@
 {# The brochure: a visible secondary outline button next to the primary (the user, 2026-12-03). #}
 {% if page.cta.secondary and "hero" in page.cta.secondary.places %}<a class="cta cta-secondary" data-cta="secondary" href="{{ page.cta.secondary.href }}">{{ page.cta.secondary.label }}</a>{% endif %}
 </div>
-{% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
+{% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt or '' }}"{% if pic.decorative %} data-decorative{% endif %} width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
 {% else %}{# No photo (brief images.mode none, or none passed the rules): IU's frame in cyan with an icon. #}
 <div class="frame no-photo" aria-hidden="true"><div class="fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{{ icons["cap"] | safe }}</svg></div></div>{% endif %}
 {% else %}
@@ -82,7 +84,7 @@
 {% elif page.hero is defined and s.key in ("why", "models", "cost_time", "lead", "contact") %}
 {# overview basics (2026-12-04): the section's sentences, then its code-built block #}
 <div class="measure{% if s.key == cta_section %} box{% endif %}">
-{% if s.sentences %}{{ para(s.sentences) }}{% endif %}
+{% if s.sentences %}{{ para(s.sentences) }}{% endif %}{{ basics.more_links(page, s.key) }}
 {% if s.key == "why" %}{{ basics.role_cards(page, pics) }}
 {% elif s.key == "models" %}{{ basics.model_cards(page, pics, (page.interactive or {}).kind) }}{{ basics.interactive(page) }}
 {% elif s.key == "cost_time" %}{{ basics.cost_time_table(page) }}
@@ -101,7 +103,7 @@
 {% endfor %}</div>
 {% else %}
 <div class="measure{% if s.key == cta_section %} box{% endif %}">
-{% if s.sentences %}{{ para(s.sentences) }}{% endif %}
+{% if s.sentences %}{{ para(s.sentences) }}{% endif %}{% if page.hero is defined %}{{ basics.more_links(page, s.key) }}{% endif %}
 {% if s.table %}
 <div class="table-scroll"><table>
 <thead><tr><th>Studienmodell</th>{% for col in s.columns %}<th>{{ col.label }}</th>{% endfor %}</tr></thead>
@@ -116,7 +118,7 @@
 </div>
 {% endif %}
 </div>
-{% if pic %}<div class="picture"><img src="{{ pic.src }}" alt="{{ pic.alt }}" width="1220" height="610" loading="lazy">{% if pic.ai %}<span class="ai-label">KI-generiert</span>{% endif %}</div>{% endif %}
+{% if pic %}<div class="picture"><img src="{{ pic.src }}" alt="{{ pic.alt or '' }}"{% if pic.decorative %} data-decorative{% endif %} width="1220" height="610" loading="lazy">{% if pic.ai %}<span class="ai-label">KI-generiert</span>{% endif %}</div>{% endif %}
 </div>
 {% endif %}
 </div>
