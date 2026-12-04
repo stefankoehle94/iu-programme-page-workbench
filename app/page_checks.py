@@ -33,7 +33,12 @@ NAMES = {"keyword_minimum": "Keyword minimum", "keyword_fit": "Keyword fit", "re
          "keyword_placement": "Keyword placement", "page_design": "Page design",
          "headings": "Headings", "external_framing": "Outside-world framing",
          "price_label": "Price label", "links": "Links", "top_facts": "Top facts",
-         "build_checks": "Build checks", "seo": "Basic SEO items", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
+         "build_checks": "Build checks",
+         # overview page basics (contract 2026-12-04); config/build.yaml labels win when present
+         "fact_once": "Each fact said once", "hook_framing": "Hook without numbers",
+         "layer_cards": "A card for every study model", "faq_answer_first": "FAQ answers first",
+         "mock_honest": "Mock form says it's a test", "no_risk_stats": "No automation-risk numbers",
+         "images_logged": "Every picture logged", "seo": "Basic SEO items", "lighthouse": "Lighthouse (speed, accessibility, SEO)"}
 
 
 def _rounds(rep) -> list[dict]:
@@ -266,14 +271,17 @@ GROUP_ORDER = ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
                "Structure & next step", "Performance"]
 GROUP_OF = {
     **dict.fromkeys(["claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-                     "no_proof_on_page", "top_facts", "price_label", "external_framing", "support"], "Facts & trust"),
-    **dict.fromkeys(["du", "no_pressure", "glossary", "tone_voice", "style_guide_fit"],
+                     "no_proof_on_page", "top_facts", "price_label", "external_framing", "support",
+                     "fact_once", "mock_honest", "no_risk_stats"], "Facts & trust"),
+    **dict.fromkeys(["du", "no_pressure", "glossary", "tone_voice", "style_guide_fit",
+                     "hook_framing"],
                     "Tone & voice"),
     **dict.fromkeys(["readability", "refinement"], "Readability"),
     **dict.fromkeys(["keyword_minimum", "keyword_fit", "keyword_placement",
                      "no_keyword_stuffing", "seo", "keywords"], "SEO & keywords"),
     **dict.fromkeys(["headings", "one_primary_cta", "page_design", "links", "coverage",
-                     "sections"], "Structure & next step"),
+                     "sections", "layer_cards", "faq_answer_first", "images_logged"],
+                    "Structure & next step"),
     "lighthouse": "Performance",
 }
 

@@ -1,0 +1,116 @@
+"""Local test server (rebuilt minimal after the reset e657b47; plan W1, Control OK 2026-12-04).
+Standard library only, bound to 127.0.0.1 and nothing else.
+
+GET  /p/<slug>/   the built page, data/pages/<slug>/default.html, exactly as built
+GET  /danke       the thank-you page after the mock lead form
+POST /lead        one form entry -> pipeline/serve/leads.save_lead -> 303 /danke (400 if refused)
+
+Never sets a cookie; never logs or stores the client's address (principle 5). No tracking: that
+project is deferred.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs
+
+from pipeline.serve import leads, pages
+
+ROOT = Path(__file__).resolve().parents[2]
+MAX_BODY = 8192
+MAX_FINDER_JSON = 2048
+ROUTE = re.compile(r"^/p/([a-z0-9]+(?:-[a-z0-9]+)*)/$")
+LOCAL = "127.0.0.1"
+
+
+def make_handler(root: Path):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "local-test"
+        sys_version = ""
+        timeout = 5   # per read; a client trickling bytes can hold one thread, but the server
+        #               is 127.0.0.1 only and the body is capped at MAX_BODY
+
+        def log_message(self, fmt, *args):
+            """Method, path without query, status: no client address, no form data."""
+            path = (getattr(self, "path", "") or "").split("?", 1)[0]
+            # log_request passes (requestline, code, size); log_error passes (code, message)
+            # with client text in the message: keep only the status number
+            code = next((a for a in args if isinstance(a, int)), "")
+            code = code or next((a for a in args[1:2] if isinstance(a, str) and a.isdigit()), "")
+            sys.stderr.write(f"[serve] {getattr(self, 'command', '') or ''} {path} {code}\n")
+
+        def _send(self, status: int, body: str = "", headers: dict | None = None):
+            data = body.encode("utf-8")
+            self.send_response(status)
+            if data:
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Robots-Tag", "noindex")
+            self.send_header("Referrer-Policy", "no-referrer")
+            for k, v in (headers or {}).items():
+                self.send_header(k, v)
+            self.end_headers()
+            if data:
+                self.wfile.write(data)
+
+        def do_GET(self):
+            path = self.path.split("?", 1)[0].split("#", 1)[0]
+            if path == pages.THANKS_PATH:
+                return self._send(200, pages.thanks_page())
+            m = ROUTE.match(path)
+            if m and m.group(1) in leads._slugs(root):
+                f = root / "data" / "pages" / m.group(1) / "default.html"
+                if f.is_file():
+                    return self._send(200, f.read_text("utf-8"))
+            return self._send(404, "<h1>Nicht gefunden</h1>")
+
+        def do_POST(self):
+            if self.path.split("?", 1)[0] != "/lead":
+                return self._send(404)
+            origin = self.headers.get("Origin")
+            own = f"http://{LOCAL}:{self.server.server_address[1]}"
+            if origin is not None and origin != own:   # another web page posting here
+                return self._send(403)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._send(400)
+            if length < 0:
+                return self._send(400)
+            if length > MAX_BODY:
+                return self._send(413)
+            try:
+                form = parse_qs(self.rfile.read(length).decode("utf-8"), max_num_fields=20)
+                entry = {k: v[0] for k, v in form.items() if v}
+                if entry.get("finder_answers"):
+                    if len(entry["finder_answers"]) > MAX_FINDER_JSON:
+                        raise ValueError("finder answers too long")
+                    entry["finder_answers"] = json.loads(entry["finder_answers"])
+                leads.save_lead(entry.pop("programme", ""), entry, root=root)
+            except leads.LeadRejected as e:
+                return self._send(400, pages.refused_page(str(e)))
+            except (ValueError, UnicodeDecodeError, RecursionError):
+                return self._send(400, pages.refused_page("Ungültige Eingabe."))
+            except OSError:                       # e.g. disk full: plain answer, no trace
+                return self._send(500)
+            return self._send(303, headers={"Location": pages.THANKS_PATH})
+
+    return Handler
+
+
+class LocalServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        """The default prints the client address; print only the error."""
+        sys.stderr.write(f"[serve] error: {sys.exc_info()[1]!r}\n")
+
+
+def make_server(*, root: Path = ROOT, port: int = 0, host: str = LOCAL) -> ThreadingHTTPServer:
+    if host != LOCAL:
+        raise ValueError("the test server only runs on 127.0.0.1")
+    return LocalServer((LOCAL, port), make_handler(Path(root)))

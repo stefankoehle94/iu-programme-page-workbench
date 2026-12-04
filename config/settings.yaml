@@ -13,3 +13,7 @@ fetch:
 # Plain list of field keys from config/fact_fields.yaml. Read by the exception inbox and the
 # page builder. Test: tests/test_top_facts.py.
 top_facts: [admission_abitur, price, duration, state_recognition, degree]
+# Mock lead capture (overview basics, spec §4.7; the user 2026-12-04: "we can mock some things for
+# now"). One adapter; "mock" writes data/leads/<programme>.jsonl with "mock": true and nothing
+# leaves the computer. port: the local test server (python -m pipeline.run serve), 127.0.0.1 only.
+leads: {adapter: mock, path: data/leads, port: 8520}
