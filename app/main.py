@@ -203,22 +203,21 @@ def request_chat_panel(progs: list[dict]) -> None:
     chat.progs = progs
     if not getattr(chat, "brief_fields", None):          # fields IU itself can state
         chat.brief_fields = [f["key"] for f in briefs.brief_fields(load_yaml("config/fact_fields.yaml"))]
+    if not getattr(chat, "labels", None):                 # plain labels for the per-fact lines
+        chat.labels = {f["key"]: f.get("label") or f["key"]
+                       for f in load_yaml("config/fact_fields.yaml").get("fields") or []}
     with st.container(key="wb-ask"):
         head, add = st.columns([4, 1], vertical_alignment="center")
         head.markdown("**Add a programme or improve a page**")
         if add.button("Add a programme", key="ask-add",
-                      help="The agent asks for the name, the degree and the iu.de page if "
-                           "there is one; without a page, only for the missing top facts."):
-            if chat.draft:                         # never drop an open request silently
-                what = (chat.draft.get("change") or chat.draft.get("question") or chat.draft.get("name")
-                        or chat.draft.get("kind"))
-                chat.history.append(("agent", f"I set aside the open request ({what}). Tell "
-                                              "me if you want it back."))
-            chat.draft = {"kind": "new"}
+                      help="The agent asks for the name and the degree; the agents look for "
+                           "the iu.de page and the facts themselves."):
+            chat.draft = {"kind": "new"}            # the user 2026-12-04: no "set aside" line
             st.session_state["ask-hold"] = False
-            chat.history.append(("agent", "Which programme do you want to add? Tell me its "
-                                          "name, its degree (e.g. B.Sc.) and its page on "
-                                          "www.iu.de if there is one."))
+            opening = ("Which programme do you want to add? Its name and degree are enough: the "
+                       "agents look for its iu.de page and the facts themselves.")
+            if not (chat.history and chat.history[-1] == ("agent", opening)):   # never twice
+                chat.history.append(("agent", opening))
             st.rerun()
         st.caption("Write what you need in your own words. The agent asks back when something "
                    "is missing and never adds facts: those come only from sources and from "
@@ -241,11 +240,8 @@ def _chat_confirm(chat, progs: list[dict]) -> None:
     """The one confirmation, as buttons under the last message."""
     d = chat.draft
     only_q = d["kind"] == "improve" and d.get("question") and not d.get("change")
-    needs_role = (d["kind"] == "improve" and not only_q) or (d["kind"] == "new" and d.get("brief"))
-    role = (st.selectbox("Asked by (a role, never a name)" if d["kind"] == "improve" else
-                         "Who at IU gave these facts (a role, never a name)",
-                         briefs.load_roles(ROOT / "config" / "briefs.yaml"), key="ask-role")
-            if needs_role else None)
+    # the role is set once under System and filled in (the user 2026-12-04): no question here
+    role = briefs.default_role(ROOT)
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -376,6 +372,11 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
     """Draws one card; True if it drew decision buttons (so it took the lead if offered)."""
     items = [by_id[x] for x in c["ids"] if x in by_id]
     ident = c["ids"][0] if c["ids"] else f"{c['slugs'][0]}-{c.get('page', '')}"
+    if items and items[0][1].get("exception_kind") == "missing_facts":
+        with st.container(key=f"wb-exc-ov-{ident}"):
+            st.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>")
+            _missing_facts_form(items[0][0], items[0][1], f"ov-{ident}", lead)
+        return True
     with st.container(key=f"wb-exc-ov-{ident}"):
         text, act = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>"
@@ -386,7 +387,7 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
                 "about": f"{' · '.join(c['programmes'])} · overview page",
                 "tried": ["not recorded on this card: the page lists each check and what the "
                           "agents tried"],
-                "why_not": c["title"], "ways": ["Open this page to decide"]}))
+                "why_not": c["title"], "ways": ["Open this page to decide"]}, title=c["title"]))
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
                      f"{page}' target='_self'>Open this page to decide</a>")
             return False
@@ -400,6 +401,41 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
         if proof:
             _proof_action(act, slug0, e0, f"ov-{ident}", proof)
         return True
+
+
+def _missing_facts_form(slug: str, e: dict, key: str, lead: bool) -> None:
+    """ONE card for the top facts still missing before Write (the user 2026-12-04): each as a
+    question with its own answer field. Saving writes the answers as brief facts under the
+    default role (System), leaves the rest as gaps and starts the build again."""
+    from app import missing_facts
+    fields = missing_facts.fields_of(e)
+    st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
+            "<b>The agents couldn't find these facts.</b> Answer what you know; it is saved in "
+            "your words as a brief fact. Saving with a field left empty builds the page without "
+            "that fact (it says nothing about it).</p>")
+    with st.form(key=f"mf-{key}", border=False):
+        answers = {}
+        for f in fields:
+            if f.get("authority") == "external":
+                st.markdown(f"**{f['question']}**  \n:gray[An outside-world fact: only an "
+                            "official source can prove it, so it can't be typed in here. The "
+                            "agents keep looking; until they find it the page says nothing "
+                            "about it.]")
+            else:
+                answers[f["key"]] = st.text_input(f["question"], key=f"mf-{key}-{f['key']}",
+                                                  max_chars=missing_facts.MAX_LEN,
+                                                  help=f"{f['label']} · saved under "
+                                                       f"{missing_facts.role_for(ROOT, slug)}")
+        go = st.form_submit_button("Save and build", type="primary" if lead else "secondary")
+    if not go:
+        return
+    try:
+        missing_facts.apply(ROOT, slug, e, answers, who="user")       # the user's click
+    except (ValueError, OSError) as err:
+        st.error(f"Nothing saved: {err}")
+        return
+    start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
+    st.rerun()
 
 
 def _button_ways(e: dict, proof, research_first: bool = False) -> list[str]:
@@ -442,7 +478,7 @@ def _card_context(where, slug: str, e: dict, programme: str,
         e, programme, _cfg("config/build.yaml").get("sections") or [],
         _cfg("config/fact_fields.yaml").get("fields") or [], SOURCES,
         _cfg("config/sources.yaml"), _cfg("config/source_rules.yaml").get("rules") or [], ways,
-        _research(slug))))
+        _research(slug)), title=e.get("reason")))
 
 
 def _untried_gap(slug: str, e: dict) -> bool:
@@ -637,8 +673,10 @@ def page_detail(prog: dict, row: dict) -> None:
         stop_ctx = None
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
     stop_leads = bool(stop and stop[2])
+    from app.missing_facts import covered_fields, folded
+    covered = covered_fields(row["open_items"])        # single gap cards folded into the one card
     items = [e for e in row["open_items"]
-             if not loop_view.superseded(e, rep, stop_enabled=stop_leads)]
+             if not loop_view.superseded(e, rep, stop_enabled=stop_leads) and not folded(e, covered)]
     # R1: one primary per screen. The stop card's (enabled) action or something that waits
     # leads; else the first check that needs the user; else Rebuild this page.
     first_need = (None if items or stop_leads else
@@ -664,6 +702,10 @@ def page_detail(prog: dict, row: dict) -> None:
     if stop_ctx:
         _stop_card(stop_ctx, rep, row, pid, stop)
     def _item(i, e):
+        if e.get("exception_kind") == "missing_facts":
+            with st.container(key=f"wb-exc-pd-{e['id']}"):
+                _missing_facts_form(slug, e, f"pd-{e['id']}", i == 0 and not stop_leads)
+            return
         with st.container(key=f"wb-exc-pd-{e['id']}"):
             text, act = st.columns([3, 2], vertical_alignment="center")
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
@@ -1129,7 +1171,7 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "release_blocked": "Page not released", "step_failed": "A step failed",
              "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
              "stale_data": "Data out of date",
-             "spend_approval": "Approve spend"}
+             "spend_approval": "Approve spend", "missing_facts": "Missing facts"}
 
 
 def _segments() -> dict:
@@ -1499,10 +1541,11 @@ def how_it_works_screen() -> None:
     marked = {s for _, s in runs}
     st.subheader("1 · The whole pipeline")
     st.caption("Each step runs once. After each step before Write, a coded check asks: is this "
-               "good enough to go on? If not, only that step runs again (Facts: research looks "
-               "only for the missing facts), as often as config/settings.yaml step_gates allows. "
-               "Still not good enough: the run stops before Write with a card for the user; a "
-               "missing top fact goes on to Write and becomes a gap card.")
+               "good enough to go on? A step runs again only after something changed: Facts, "
+               "whose research looks only for the missing facts on new sources. Research never "
+               "stops a run: a programme needs no iu.de page. Top facts still missing: the run "
+               "stops before Write with ONE card that asks you for each; your answers become "
+               "brief facts, empty ones stay gaps, and the build goes on.")
     with st.container(key="wb-pipeline"):
         st.graphviz_chart(loop_view.overview_dot(marked))
     st.markdown("**Last run's checks**")
@@ -1807,6 +1850,14 @@ def system_screen() -> None:
         if st.button(label, key=f"btn_{kind}"):
             start_run(kind, args)
         run_panel(kind)
+    st.subheader("Who gives the facts you type in")
+    roles = briefs.load_roles(ROOT / "config" / "briefs.yaml")
+    current = briefs.default_role(ROOT)
+    pick = st.selectbox("Role saved with facts typed in the chat or the missing-facts card "
+                        "(a role, never a name)", roles, index=roles.index(current), key="sys-role")
+    if st.button("Save the role", key="sys-role-save", disabled=pick == current):
+        briefs.set_default_role(ROOT, pick)
+        st.rerun()
     st.subheader("Local page server")
     port = _serve_port()
     if leads_view.server_up(port):

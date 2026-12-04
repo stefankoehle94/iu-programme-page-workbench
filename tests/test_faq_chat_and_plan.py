@@ -102,18 +102,6 @@ def test_plant_refused_change_blocks_the_question_confirm():
     assert chat.blocked and "numbers" in reply and "Is there part-time?" not in reply
 
 
-def test_set_aside_names_the_open_question(root):  # noqa: F811
-    from streamlit.testing.v1 import AppTest
-    at = AppTest.from_file(MAIN, default_timeout=60)
-    at.query_params["screen"] = "pages"
-    chat = Chat(PROGS, HOSTS, runner=lambda **k: {}, model="m")
-    chat.draft = {"kind": "improve", "programme": "psychologie", "programme_name": "Psychologie", "question": Q}
-    at.session_state["chat"] = chat
-    at.run()
-    next(b for b in at.button if b.key == "ask-add").click().run()
-    assert Q in at.session_state["chat"].history[-2][1]
-
-
 # page view -------------------------------------------------------------------------------
 def test_plant_page_view_has_no_faq_section(root):  # noqa: F811
     """The user (2026-12-03): "This is not needed on this page I thing we see whats on the page
