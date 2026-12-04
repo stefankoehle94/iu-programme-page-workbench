@@ -30,6 +30,30 @@ code and this page disagree, the code wins and this page gets fixed.
 
 (The exact order and headings come from `config/page_types.yaml` and `config/build.yaml`.)
 
+## Part 3 — Overview basics (approved by the user 2026-12-04, built)
+
+Spec: `docs/superpowers/specs/2026-12-04-overview-page-basics-design.md`. Replaces Part 2's
+section order. Config: `config/page_types.yaml` overview.sections, `config/build.yaml` sections.
+Primary CTA „Studienplatz sichern", secondary „Studienbroschüre anfordern".
+
+| # | Key | Heading (the visitor's question) | Built by | CTA |
+|---|---|---|---|---|
+| 1 | `hero` | H1 = keyword | hook (writer), 3 fact chips + proof strip + picture (code) | ⬛ + brochure |
+| 2 | `why` | „Was machst Du mit {Programme}?" | role cards (code, career_roles) + 2–3 sentences | — |
+| 3 | `why_iu` | „Warum {Programme} an der IU?" | 3–5 sentences, one offer fact each | — |
+| 4 | `models` | „Welches Studienmodell passt zu Dir?" | a card per study model with its iu.de link + interactive slot (finder default) | — |
+| 5 | `cost_time` | „Was kostet {Programme} und wie lange dauert es?" | ONE table (code) + 2–3 trade-off sentences | ⬛ |
+| 6 | `admission` | „Kann ich {Programme} studieren?" | sentences | — |
+| 7 | `content` | „Was lernst Du in {Programme}?" | sentences | — |
+| 8 | `recognition` | „Ist der Abschluss … anerkannt?" | sentences; ECTS only here; professional recognition when the facts have it | — |
+| 9 | `lead` | „Hol Dir die Broschüre" | what you get (brochure_contents) + 2-step form, mock | brochure |
+| 10 | `faq` | „Häufige Fragen" | 6–8 questions people ask; yes/no answered Ja/Nein first | — |
+| 11 | `contact` | „Noch Fragen?" | Studienberatung and channels (contact_channels) | ⬛ |
+
+The „Kurz und knapp" fact box is gone (its facts are the chips and the table). Checks:
+`fact_once`, `hook_framing`, `layer_cards`, `faq_answer_first`, `mock_honest`, `no_risk_stats`,
+`images_logged` (style guide rule 15).
+
 ## Part 2 — Overview blueprint with CTA positions (approved 2026-12-03, built)
 
 Rules: `docs/style_guide.md` Part 1 (copy) and Part 2 (CTA). Journey stage: **exploring**

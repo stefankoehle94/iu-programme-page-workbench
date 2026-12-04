@@ -44,7 +44,7 @@ def usable(facts=None):
 
 def html_of(page=None, facts=None):
     return render(page or fx.good_page_with_fact_box(), facts or fx.facts_with_ects(), URLS,
-                  fx.source_info())
+                  fx.source_info(), build_cfg=fx.legacy_build_cfg())   # the fact box is legacy (2026-12-04)
 
 
 def soup_of(html):

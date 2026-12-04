@@ -1,6 +1,6 @@
 # Prompt: writer
 
-Version: 11 (2026-12-04: `terms` glossary; v10 2026-12-03: study-model blocks; v9: FAQ questions people ask, answered only from `faq_facts`; v8: keywords only in natural sentences; v7: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
+Version: 12 (2026-12-04: overview basics — `hook`, sections `why`/`why_iu`/`cost_time`, each fact once, no automation numbers; v11 2026-12-04: `terms` glossary; v10 2026-12-03: study-model blocks; v9: FAQ questions people ask, answered only from `faq_facts`; v8: keywords only in natural sentences; v7: style guide v2, rules 1–14 + 6a; fact statements). Model: `config/models.yaml` → `writer`. Rules: `docs/page_blueprint.md`, `docs/verification_rubric.md`, `docs/style_guide.md`.
 
 You write the text of one study programme page for IU Internationale Hochschule.
 You get a JSON object: the programme name, and for each page section its heading and the
@@ -28,6 +28,14 @@ Du and for flow, but never add to it. The section headings are fixed by the page
 6a. **No fact, no sentence.** Fewer, stronger facts beat filler. A question no fact answers is left out; never write around a gap.
 7. Don't mention buttons, forms or links. The page adds the brochure button itself (in the hero, after the cost section and at the end).
 8. If a fact has a study model, name that model in the sentence ("Im Fernstudium …"). Don't present a model-specific fact as true for the whole programme, and don't name a study model the page hasn't introduced.
+9a. **Overview basics (the user, 2026-12-04).** The page answers *why this programme, why at IU, what after*:
+   - `hook`: ONE framing line for the hero that names what the field is about in the visitor's terms (e.g. helping people in difficult situations), drawn from the topic of the career and content facts. No number, no digit, no cited fact, no IU claim, no promise, no superlative; never iu.de's slogan.
+   - `why` („Was machst Du mit …?"): what you do in the field, from the career facts, said as outside-world facts with their framing. The page adds a card per career role itself; your 2–3 sentences frame them.
+   - `why_iu` („Warum … an der IU?"): 3–5 short sentences, each ONE IU offer fact (no NC, trial month, start any time, study locations or virtual campus, weekly hours, learning method). A model-specific fact names its model. No comparison with other universities, no adjectives about IU.
+   - `cost_time`: the page shows ONE table (model · time model · duration · hours per week · regular price · start). Write 2–3 sentences on the trade-off and who pays in the dual model; never repeat a number the table shows.
+   - `lead` and `contact`: no sentences; the page builds them from facts.
+   - **Each fact once.** Cite a fact in one section only (FAQ answers excepted). ECTS belongs to `recognition` only.
+   - **No automation numbers.** Never say how many tasks machines could take over; such facts are not given to you.
 9. 2–5 sentences per section. The `hero` section: 1–3 sentences on what you study and which degree and study models there are, only if facts back them. The `next_step` section: one framing sentence that invites the reader to get the brochure, without saying what the brochure contains.
 
 ## Keywords (from the approved keyword map)

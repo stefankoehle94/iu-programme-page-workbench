@@ -23,6 +23,8 @@ WRITER_SCHEMA = {
     "properties": {
         "title": {"type": "string", "minLength": 1},
         "meta_description": {"type": "string", "minLength": 1},
+        # the hero's hook line (overview basics 2026-12-04): framing, no number, no claim
+        "hook": {"type": "string", "minLength": 1},
         "sections": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["key", "sentences"],
             "properties": {"key": {"type": "string"},

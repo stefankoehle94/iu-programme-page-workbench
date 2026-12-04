@@ -66,8 +66,11 @@ def refinement(page: dict, build_cfg: dict) -> dict:
                 failed.append("concrete_fact")
             out[sec["key"]] = {"score": round(100 * (4 - len(failed)) / 4),
                                "failed": [c for c in QUESTION_CHECKS if c in failed]}
-        elif sec["key"] == "next_step":
-            clear = len(sents) == 1 and sents[0].get("type") == "framing"
+        elif sec["key"] == (build_cfg.get("end_section") or "next_step"):
+            # the closing section: one framing sentence (contact, 2026-12-04: or none, its
+            # block comes from facts)
+            clear = (len(sents) == 1 or (build_cfg.get("basics") and not sents)) and all(
+                s.get("type") == "framing" for s in sents)
             out[sec["key"]] = {"score": 100 if clear else 0,
                                "failed": [] if clear else ["cta_clarity"]}
     scores = [v["score"] for v in out.values()]

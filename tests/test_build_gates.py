@@ -33,7 +33,7 @@ def allowed(page, env):
 
 def gates(page, env, html=None, judge="ok", glossary=None):
     if html is None:
-        html = render(page, env["facts"], env["source_urls"])
+        html = render(page, env["facts"], env["source_urls"], build_cfg=fx.legacy_build_cfg())
     judge = fx.judge_ok(page) if judge == "ok" else judge
     return {g.name: g for g in run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"],
                                          fx.SOURCES_CFG, **fx.gate_cfg(), judge=judge,
@@ -56,7 +56,7 @@ def test_every_gate_is_kind_gate(env):
 
 def test_known_good_passes_with_the_real_glossary_and_rules(env):
     page = fx.good_page()
-    html = render(page, env["facts"], env["source_urls"])
+    html = render(page, env["facts"], env["source_urls"], build_cfg=fx.legacy_build_cfg())
     results = run_gates(page, html, env["facts"], fx.ALLOWED, env["source_urls"], fx.SOURCES_CFG, **fx.gate_cfg(),
                         judge=fx.judge_ok(page), keyword_map=fx.keyword_map_primary())
     assert [g.name for g in results if fx.counts(g)] == []
@@ -91,7 +91,7 @@ def test_planted_error_files_exist_with_header_and_cover_the_handover_list():
 def test_planted_error_fails_its_gate(plant, env):
     ns = runpy.run_path(str(plant))
     page = ns["PAGE"]
-    html = render(ns.get("RENDER_PAGE", page), env["facts"], env["source_urls"])
+    html = render(ns.get("RENDER_PAGE", page), env["facts"], env["source_urls"], build_cfg=fx.legacy_build_cfg())
     if "tamper" in ns:
         html = ns["tamper"](html)
     results = gates(page, env, html=html, judge=ns.get("JUDGE", fx.judge_ok(page)),

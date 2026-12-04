@@ -143,7 +143,7 @@ def test_each_section_row_names_its_facts_keywords_and_guidelines(tmp_path):
     from tests.test_build_loop import FakeRunner, run
     result = run(FakeRunner(), tmp_path=tmp_path)
     r = build_rationale("testprogramm", result["report"], result["page"], fx.fact_doc(),
-                        fx.keyword_map_primary(), [], fx.real_build_cfg(), fx.settings())
+                        fx.keyword_map_primary(), [], fx.legacy_build_cfg(), fx.settings())
     rows = {x["section"]: x for x in r["sections"] if isinstance(x, dict)}
     adm = rows["admission"]
     assert adm["chosen"]["facts"] and all(f["quote"] for f in adm["chosen"]["facts"])

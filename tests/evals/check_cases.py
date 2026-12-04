@@ -20,6 +20,10 @@ def good_facts():
     outside-world career fact (so external_framing runs instead of being not_run)."""
     facts = fx.facts_with_ects()
     facts[fx.EXT_FACT_ID] = fx.external_fact()
+    # one study model with its iu.de page (overview basics: layer_cards runs)
+    facts["f_sm_fern"] = {**facts["f_deg"], "id": "f_sm_fern", "field": "study_models", "model": "Fernstudium",
+                          "value": "Fernstudium", "quote": "Fernstudium", "layer": "study_model",
+                          "url": "https://www.iu.de/bachelor/testprogramm/fernstudium/"}
     return facts
 
 
@@ -30,7 +34,7 @@ def with_faq(page, answered=True):
     """The FAQ section (pipeline/build/faq.py): one picked question, answered from its fact."""
     page = copy.deepcopy(page)
     sec = {"key": "faq", "heading": "Häufige Fragen", "table": [],
-           "sentences": [{"id": "s90", "text": "Du kannst mit Abitur oder Fachabitur studieren.",
+           "sentences": [{"id": "s90", "text": "Ja, Du kannst mit Abitur oder Fachabitur studieren.",
                           "type": "fact", "fact_ids": ["f_abitur"]}] if answered else [],
            "faq": [{"question": FAQ_Q, "sentence_ids": ["s90"]}] if answered else []}
     keys = [s["key"] for s in page["sections"]]
@@ -39,9 +43,25 @@ def with_faq(page, answered=True):
     return page
 
 
+HOOK = "Du begleitest Menschen in schwierigen Lagen."
+
+
 def good_page():
     page = fx.edit_sentence(fx.good_page_with_fact_box(), "s7", text=fx.GOOD_EXTERNAL_SENTENCE,
                             fact_ids=[fx.EXT_FACT_ID])
+    page["hero"] = {"hook": {"text": HOOK}, "chips": [], "proof": []}   # overview basics 2026-12-04
+    from pipeline.build.blocks import build_model_cards
+    from pipeline.build.loop import model_links
+    links = model_links(list(good_facts().values()))
+    page["model_cards"] = build_model_cards(list(good_facts().values()), links)
+    page["images"] = [{"slot": "hero", "source_url": "https://res.cloudinary.com/iugroup/hero.jpg",
+                       "logged": True, "why": "the hub page's hero picture"}]
+    keys = [s["key"] for s in page["sections"]]
+    page["sections"].insert(keys.index("next_step"), {"key": "lead", "heading": "Hol Dir die Broschüre",
+                                                      "sentences": [], "table": []})
+    # R1 (fact_once): the cost table shows the price, so the sentence doesn't repeat it
+    page = fx.edit_sentence(page, "s3", text="Die Preise je Studienmodell siehst Du in der Tabelle.",
+                            fact_ids=[], type="framing")
     return with_faq(page)
 
 
@@ -94,7 +114,7 @@ def bad_facts_allowed():
 
 
 def bad_numbers_in_facts():
-    return inputs(page=_edit("s3", text="Regulär kostet das Fernstudium 299 € im Monat."))
+    return inputs(page=_edit("s3", text="Regulär kostet das Fernstudium 299 € im Monat.", fact_ids=["f_price_fern"], type="fact"))
 
 
 def bad_external_framing():
@@ -102,7 +122,7 @@ def bad_external_framing():
 
 
 def bad_price_label():
-    return inputs(page=_edit("s3", text="Das Fernstudium kostet 359 € im Monat."))
+    return inputs(page=_edit("s3", text="Das Fernstudium kostet 359 € im Monat.", fact_ids=["f_price_fern"], type="fact"))
 
 
 def bad_top_facts():
@@ -168,6 +188,59 @@ def bad_faq():
     page = fx.edit_sentence(fx.good_page_with_fact_box(), "s7", text=fx.GOOD_EXTERNAL_SENTENCE,
                             fact_ids=[fx.EXT_FACT_ID])
     return inputs(page=with_faq(page, answered=False))
+
+
+def bad_fact_once():
+    """Planted: the admission fact said again in the recognition section."""
+    page = good_page()
+    adm = next(s for s in page["sections"] if s["key"] == "admission")["sentences"][0]
+    rec = next(s for s in page["sections"] if s["key"] == "recognition")
+    rec["sentences"].append({**adm, "id": "s91"})
+    return inputs(page=page)
+
+
+def bad_hook_framing():
+    page = good_page()
+    page["hero"]["hook"]["text"] = "Mit 180 ECTS garantiert in den Job."
+    return inputs(page=page)
+
+
+def bad_faq_answer_first():
+    page = good_page()
+    next(s for s in page["sections"] if s["key"] == "faq")["sentences"][0]["text"] = \
+        "Du kannst mit Abitur oder Fachabitur studieren."
+    return inputs(page=page)
+
+
+def bad_no_risk_stats():
+    facts = good_facts()
+    facts["f_auto"] = {**fx.external_fact(), "id": "f_auto", "field": "career_future",
+                       "quote": "9% der typischen Aufgaben könnten vollständig von Maschinen ausgeführt werden."}
+    page = _edit("s7", text="Laut IAB könnten 9 % der Aufgaben von Maschinen erledigt werden.",
+                 fact_ids=["f_auto"])
+    return inputs(page=page, facts=facts)
+
+
+def bad_layer_cards():
+    """Planted: the study model has no card."""
+    page = good_page()
+    page["model_cards"] = []
+    return inputs(page=page)
+
+
+def bad_mock_honest():
+    """Planted: the form claims a real transfer while it is a mock."""
+    def claim(soup):
+        soup.find(attrs={"data-mock-note": True}).string = "Deine Daten werden sicher übertragen."
+    return _html_edit(claim)
+
+
+def bad_images_logged():
+    """Planted: a picture without a selection-log entry."""
+    page = good_page()
+    page["images"].append({"slot": "role:1", "source_url": "https://res.cloudinary.com/iugroup/x.jpg",
+                           "logged": False, "why": None})
+    return inputs(page=page)
 
 
 def bad_lighthouse():

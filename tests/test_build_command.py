@@ -21,6 +21,9 @@ def root(tmp_path, monkeypatch):
         shutil.copy(ROOT / rel, tmp_path / rel)
     (tmp_path / "config/programmes.yaml").write_text(
         yaml.safe_dump({"programmes": [fx.PROGRAMME]}), encoding="utf-8")
+    # the fake writer writes the legacy sections (fixtures.legacy_cfg; basics 2026-12-04)
+    (tmp_path / "config/build.yaml").write_text(
+        yaml.safe_dump(fx.legacy_build_cfg(), allow_unicode=True, sort_keys=False), encoding="utf-8")
     models = yaml.safe_load((ROOT / "config/models.yaml").read_text(encoding="utf-8"))
     models["agents"].update({**fx.MODELS, "fresh_check": fx.MODELS["judge"]})          # so the fake runner can tell the agents apart
     (tmp_path / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")

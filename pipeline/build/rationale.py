@@ -165,7 +165,7 @@ def _sections(report, page, build_cfg, derived, fact_doc=None, keyword_map=None)
                    f"facts. Picked: {picks}" if picks else
                    "questions come from the keyword map (target faq), answered from facts"
                    + (f"; {fp['note']}" if fp.get("note") else ""))
-        elif key == "next_step":
+        elif key == ((build_cfg or {}).get("end_section") or "next_step"):
             why = f"holds the one primary CTA: {(page.get('cta') or {}).get('label', 'none')}"
         else:
             why = "section listed in config/build.yaml"

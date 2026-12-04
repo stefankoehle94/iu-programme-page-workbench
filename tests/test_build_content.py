@@ -34,7 +34,7 @@ def content_writer_output():
 
 
 def run_real(tmp_path, doc, out):
-    cfg = fx.real_build_cfg()
+    cfg = fx.legacy_build_cfg()
     runner = FakeRunner(writer_outputs=[out], reviser_outputs=[out])
     return build_page(fx.PROGRAMME, doc, runner, settings=fx.settings(), build_cfg=cfg,
                       models=fx.MODELS, source_urls=fx.make_sources(tmp_path),
@@ -44,7 +44,7 @@ def run_real(tmp_path, doc, out):
 
 def test_config_has_the_content_section_after_the_deciding_questions():
     """Order since 2026-12-03 (the user): content after recognition, before career."""
-    secs = fx.real_build_cfg()["sections"]
+    secs = fx.legacy_build_cfg()["sections"]
     keys = [s["key"] for s in secs]
     assert keys.index("content") == keys.index("recognition") + 1 == keys.index("career") - 1
     content = secs[keys.index("content")]
@@ -53,7 +53,7 @@ def test_config_has_the_content_section_after_the_deciding_questions():
 
 
 def test_writer_gets_the_content_facts_in_the_content_section():
-    cfg = fx.real_build_cfg()
+    cfg = fx.legacy_build_cfg()
     usable = usable_facts(content_doc(), fx.ALLOWED)
     payload = writer_input(fx.PROGRAMME, usable, cfg["sections"])
     content = next(s for s in payload["sections"] if s["key"] == "content")

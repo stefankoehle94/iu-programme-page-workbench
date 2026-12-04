@@ -14,19 +14,28 @@ allowed_hosts: [res.cloudinary.com, www.iu.de, images.pexels.com]   # pexels: fa
 # deterministic and needs no API (Stefan via Control, 2026-12-02). Without it such pictures drop out.
 alt_model: false
 
-# Slots on our page, in fill order. hero comes only from the hub page's hero area.
-slots: [hero, content, time_model, career]
+# Slots on our page, in fill order (overview basics, 2026-12-04, spec §5). hero comes only from the
+# hub page's hero area; role:<n> = the job-role cards (pictures from IU's career section, in rank
+# order); one slot model:<study model> per study model the facts link (its own iu.de page's
+# picture, added by pipeline/images/select.py); a slot without a match stays empty.
+slots: [hero, "role:1", "role:2", "role:3", why_iu, content, lead]
 
 # Which IU section feeds which slot: section id first, then heading keywords. Unmatched → spare.
 slot_from_section:
-  career:
+  role:
     ids: [karriere]
     heading_words: [Zukunft, Karriere, beruflich]
+  lead:
+    ids: [broschuere, infomaterial]
+    heading_words: [Broschüre, Infomaterial]
+  why_iu:
+    ids: [vorteile, warum-iu]
+    heading_words: [Vorteile, Warum]
   content:
     ids: [intro, details, usps, inhalte, studienmodell, studienmodelle, studienprogramme]
     heading_words: [studieren, Inhalte, Studium, Studienmodell]
 # A slot still empty after mapping is filled with the next spare picture, in rank order.
-spare_fills: [content, time_model, career]
+spare_fills: [content, why_iu]
 
 # IU files pictures in folders per degree level ("…/Bachelor/…", "…/MBA/…"). A picture from another
 # level's folder belongs to another programme. The programme's own level = first path segment of

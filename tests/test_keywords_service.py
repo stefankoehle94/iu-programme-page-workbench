@@ -16,14 +16,14 @@ from pipeline.keywords.service import run_keywords, validate_keyword_file
 from pipeline.keywords.volume import NoVolumeProvider, apply_volumes
 
 ALLOWED = ["approved", "auto_accepted"]
-SECTION_KEYS = {"hero", "admission", "cost", "time_model", "recognition", "career", "next_step"}
+SECTION_KEYS = {"hero", "why", "why_iu", "models", "admission", "cost_time", "recognition", "content", "lead", "contact"}   # overview basics 2026-12-04
 PROG = {"slug": "x", "name": "X-Kurs", "degree": "B.A."}
 NOW = "2026-12-02T10:00:00Z"
 
 TEMPLATES = {
     "topics": {
         "admission": {"section": "admission", "hints": ["abitur", "nc", "zulassung"]},
-        "cost": {"section": "cost", "hints": ["kosten", "gebühr"]},
+        "cost": {"section": "cost_time", "hints": ["kosten", "gebühr"]},
         "basics": {"section": "hero", "hints": []},
     },
     "templates": [
@@ -203,9 +203,10 @@ def test_build_candidates_faq_from_own_snapshot_only(sources):
     assert "wie lange dauert der x-kurs?" not in kws          # no topic matches
     faq = next(c for c in cands if c["keyword"].startswith("Wie hoch"))
     assert (faq["target"], faq["search_intent"], faq["topic"], faq["section"]) == (
-        "faq", "informational", "cost", "cost")
+        "faq", "informational", "cost", "cost_time")
     assert faq["needs_mode"] == "any"
-    assert {n["field"] for n in faq["needs"]} == {"price", "trial_month", "funding"}
+    # cost_time also holds time fields: only the cost topic's fields answer a cost question
+    assert {n["field"] for n in faq["needs"]} == {"price", "funding", "public_funding"}
     assert faq["source"].startswith("src_")
 
 
@@ -457,9 +458,9 @@ def test_run_unbacked_template_is_gap_decision_not_in_file(tmp_path, sources, fa
 def test_run_faq_from_own_snapshot_picked_other_programme_ignored(tmp_path, sources, facts_path):
     d = run(tmp_path, sources, facts_path)
     kws = {k["keyword"].lower(): k for k in d["keywords"]}
-    q = kws["wie hoch ist die gebühr im x-kurs?"]       # backed by trial_month (any-mode)
-    assert q["target"] == "faq" and q["search_intent"] == "informational"
-    assert q["source"].startswith("src_")
+    # since 2026-12-04 the trial month is a why_iu fact, not a cost fact: no cost fact of the
+    # fixture answers „Gebühr" (no price fact), so the own-snapshot question isn't picked
+    assert "wie hoch ist die gebühr im x-kurs?" not in kws
     assert "welche zulassung hat y-kurs?" not in kws
     assert all("y-kurs" not in x["subject"].lower() for x in load_decisions(tmp_path / "dec", "x"))
 

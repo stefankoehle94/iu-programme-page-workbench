@@ -33,8 +33,8 @@ def gaps_of(r):
 def test_real_build_yaml_admission_fields():
     cfg = yaml.safe_load((fx.ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
     adm = next(s for s in cfg["sections"] if s["key"] == "admission")
-    assert adm["fields"] == ["admission_abitur", "admission_ohne_abitur",
-                             "admission_first_degree", "nc"]
+    # nc moved to why_iu (overview basics 2026-12-04: each field in one section)
+    assert adm["fields"] == ["admission_abitur", "admission_ohne_abitur", "admission_first_degree"]
 
 
 # ---- 1. top facts ----

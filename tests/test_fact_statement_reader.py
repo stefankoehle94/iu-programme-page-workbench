@@ -68,7 +68,7 @@ NEW_CAREER = ["career_pay", "career_demand", "career_future"]
 
 def test_the_three_external_career_fields_are_in_the_career_section():
     from pipeline.build.inputs import load_build_config
-    career = next(s for s in load_build_config()["sections"] if s["key"] == "career")
+    career = next(s for s in load_build_config()["sections"] if s["key"] == "why")   # career → why (2026-12-04)
     assert set(NEW_CAREER) <= set(career["fields"])
 
 
@@ -81,7 +81,7 @@ def test_plant_missing_career_stats_are_gaps_and_the_writer_gets_nothing_for_the
     gaps = {g["field"] for g in page_gaps(usable, cfg["sections"], None)}
     assert set(NEW_CAREER) <= gaps
     payload = writer_input({"name": "X", "slug": "x"}, usable, cfg["sections"])
-    career = next(s for s in payload["sections"] if s["key"] == "career")
+    career = next(s for s in payload["sections"] if s["key"] == "why")
     assert {f["field"] for f in career["facts"]} == {"career_fields"}
 
 
