@@ -12,8 +12,8 @@ Generated from `pipeline/build/loop.py` (`LOOP_STEPS`, `LOOP_EDGES`) by
 - **keep_best**: no release after the rounds ran out or 2 rounds without progress: the
   best round is kept and the stop card routes the open checks (keywords, facts …).
 
-The whole page pipeline around this loop is drawn in the Workbench page view,
-folded under the checks: **How the agents work**.
+The whole page pipeline around this loop is drawn on the Workbench sidebar screen
+**How it works** (the page view links there and names the step a running build is on).
 
 ```mermaid
 flowchart TD

@@ -311,14 +311,16 @@ def _q(text: str) -> str:
     return str(text).replace('"', '\\"')
 
 
-def pipeline_dot(step: str | None, build_cfg: dict | None = None) -> str:
-    """The whole page pipeline as Graphviz DOT, the running build-loop step marked."""
+def pipeline_dot(step: str | set[str] | None, build_cfg: dict | None = None) -> str:
+    """The whole page pipeline as Graphviz DOT, the running build-loop step(s) marked: one
+    step name, a set of them (several programmes building), or None."""
     import yaml
     from pathlib import Path
     from pipeline.create import STEP_LABEL, STEP_ORDER
     if build_cfg is None:
         root = Path(__file__).resolve().parents[1]
         build_cfg = yaml.safe_load((root / "config/build.yaml").read_text(encoding="utf-8"))
+    running = {step} if isinstance(step, str) else set(step or ())
     out = ["digraph pipeline {", "  rankdir=TB; compound=true; newrank=true;",
            '  node [shape=box, style="rounded,filled", fillcolor="#f2f0ff", fontname="Helvetica", fontsize=11];',
            '  edge [fontname="Helvetica", fontsize=9];']
@@ -348,7 +350,7 @@ def pipeline_dot(step: str | None, build_cfg: dict | None = None) -> str:
         label = ("Release decision\\nreleased, or a top-fact gap for the user"
                  if name == "done" else loop_steps[name])
         extra = ""
-        if name == step:
+        if name in running:
             label += "\\n(running now)"
             extra = ', fillcolor="#ffd54f", penwidth=2'
         node(name, label, extra)
