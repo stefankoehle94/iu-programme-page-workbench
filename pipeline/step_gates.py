@@ -5,7 +5,8 @@
            (the same inputs give the same keyword plan): then the run stops without a re-run.
 pipeline/create.py runs the gates; config/settings.yaml step_gates.tries says how often.
 
-research  every page of this programme has an intact snapshot, and there is a hub page
+research  the hub page is saved intact, or the programme has brief facts. Never stops the run
+          (non_blocking): a programme needs no iu.de page (the user 2026-12-04)
 facts     every top fact (config/settings.yaml top_facts, per degree, plus top_facts_if_present
           when the programme has such a fact) has a usable fact or a gap the user accepted
 images    the picture manifest was written. Slots are not listed here: an empty slot with a
@@ -56,9 +57,21 @@ def research_gate(slug: str, root: Path = ROOT) -> dict:
             (broken_hub if is_hub else broken_other).append(d.name)
         elif is_hub:
             hub = True
-    if hub:
-        return _result([], "", True, broken_other)
-    return _result(broken_hub, "the programme's hub page is not saved intact", True, broken_other)
+    if hub or _brief_fields(slug, root):
+        return _result([], "", False, broken_other)
+    # never a reason to stop on its own (the user 2026-12-04: "We should not need an existing
+    # page to create a new one"): Facts then asks for what is missing
+    return _result(broken_hub, "no iu.de page and no brief facts yet", False, broken_other)
+
+
+def _brief_fields(slug: str, root: Path) -> list[str]:
+    """Fields the programme's brief (data/briefs/<slug>.yaml) states, in the user's words."""
+    try:
+        b = yaml.safe_load((Path(root) / "data" / "briefs" / f"{slug}.yaml").read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return []
+    fields = b.get("fields") if isinstance(b, dict) else None
+    return [k for k, v in (fields or {}).items() if v] if isinstance(fields, dict) else []
 
 
 def facts_gate(slug: str, root: Path = ROOT) -> dict:
@@ -70,7 +83,7 @@ def facts_gate(slug: str, root: Path = ROOT) -> dict:
     try:
         doc = json.loads((root / "data" / "facts" / f"{slug}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return _result([], "no fact file was written", False)
+        doc = {}                 # no facts at all (no page, no brief): every top fact is missing
     prog = next((p for p in _yaml(root, "programmes.yaml").get("programmes") or []
                  if p.get("slug") == slug), {})
     top = top_facts_for(_yaml(root, "settings.yaml").get("top_facts") or [],
@@ -95,7 +108,7 @@ def images_gate(slug: str, root: Path = ROOT) -> dict:
         ok = isinstance(json.loads(f.read_text(encoding="utf-8")), dict)
     except (OSError, ValueError):
         ok = False
-    return _result([], "" if ok else "no picture manifest was written", True)
+    return _result([], "" if ok else "no picture manifest was written", False)
 
 
 def keywords_gate(slug: str, root: Path = ROOT) -> dict:
@@ -117,7 +130,25 @@ CHECKS = {"research": research_gate, "facts": facts_gate, "images": images_gate,
 
 
 def gates_for(root: Path = ROOT) -> dict:
-    """{step: {"check": fn(slug, root), "tries": n}} with tries from config/settings.yaml."""
-    tries = (_yaml(root, "settings.yaml").get("step_gates") or {}).get("tries") or {}
+    """{step: {"check": fn(slug, root), "tries": n, "blocking": bool}} from config/settings.yaml
+    step_gates. A non-blocking gate is recorded but never stops the run (research)."""
+    cfg = _yaml(root, "settings.yaml").get("step_gates") or {}
+    tries, loose = cfg.get("tries") or {}, set(cfg.get("non_blocking") or [])
     return {step: {"check": (lambda fn: lambda slug, r=Path(root): fn(slug, r))(fn),
-                   "tries": int(tries.get(step, 0))} for step, fn in CHECKS.items()}
+                   "tries": int(tries.get(step, 0)), "blocking": step not in loose}
+            for step, fn in CHECKS.items()}
+
+
+def missing_fact_fields(keys: list[str], root: Path = ROOT) -> list[dict]:
+    """The missing-facts card's rows: key, label, authority and the question to ask
+    (config/briefs.yaml questions; else the field's label as a question)."""
+    from pipeline.facts import load_fields
+    by_key = {f["key"]: f for f in load_fields()}
+    asks = _yaml(root, "briefs.yaml").get("questions") or {}
+    out = []
+    for k in keys:
+        f = by_key.get(k) or {}
+        label = str(f.get("label") or k)
+        out.append({"key": k, "label": label, "authority": f.get("authority") or "iu",
+                    "question": str(asks.get(k) or f"{label}?")})
+    return out

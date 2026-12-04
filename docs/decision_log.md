@@ -34,6 +34,7 @@ The pipeline decides by itself and writes down why. The user only gets exception
 | `release_blocked` | the build could not release the page (e.g. score below target, a required check not run) |
 | `budget_cap` | a paid search-volume call would go over the approved budget |
 | `spend_approval` | a paid search-volume call is estimated and waits for the user's approval in the Workbench (amount, keywords) |
+| `missing_facts` | top facts an IU source could state are still missing after research, before Write: ONE card asks the user for each; answers become brief facts, empty ones accepted gaps (2026-12-04) |
 | `stale_data` | search volumes older than 30 days without approval to refresh, or a fetch that keeps failing |
 
 **User answers to a missing top fact** (Workbench, 2026-12-02), all `who: user`, `step: facts`:

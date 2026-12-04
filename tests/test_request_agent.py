@@ -41,14 +41,15 @@ def test_the_model_sees_the_whole_conversation_every_turn():
     assert "Neue Seite über Informatik" in calls[1] and "Bachelor" in calls[1] and "a" in calls[1]
 
 
-def test_complete_new_draft_ends_with_one_confirmation_in_the_users_language():
+def test_complete_new_draft_ends_with_one_confirmation_always_in_english():
     chat, _ = _chat([{"reply": "ok", "language": "de", "draft": {
         "kind": "new", "name": "Informatik", "degree": "B.Sc.",
         "source_url": "https://www.iu.de/bachelor/informatik/"}}])
     reply = chat.say("Bachelor, Seite: https://www.iu.de/bachelor/informatik/")
     assert ready(chat.draft)
     assert reply.endswith(confirmation(chat.draft, "de"))
-    assert "Informatik (B.Sc.)" in reply and "Übersichtsseite" in reply and "iu.de/bachelor/informatik" in reply
+    assert "Informatik (B.Sc.)" in reply and "overview page" in reply and "iu.de/bachelor/informatik" in reply
+    assert "Übersichtsseite" not in reply                # the user 2026-12-04: always English
 
 
 def test_improve_needs_programme_and_change_only():
