@@ -455,6 +455,8 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
         from pipeline.build.blocks import attach_images, image_log, set_blocks
         set_blocks(page, usable, build_cfg, interactive_kind(build_cfg))
         attach_images(page, image_log(programme["slug"], _root()))
+        from pipeline.build.seo import set_seo
+        set_seo(page, usable, programme, build_cfg)
     return page
 
 

@@ -75,6 +75,11 @@ def _has_block(page: dict, key: str) -> bool:
             "contact": bool(page.get("contact"))}.get(key, False)
 
 
+def seo_ld_json(page: dict, build_cfg: dict) -> list[str]:
+    from pipeline.build.seo import ld_json
+    return ld_json(page, build_cfg)
+
+
 def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None = None,
            source_info: dict | None = None, build_cfg: dict | None = None) -> str:
     """facts_by_id / source_urls / source_info are kept in the signature for callers; the page
@@ -119,6 +124,7 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
                                                         cta_places=[p for p in places if p != "hero"],
                                                         cta_in_hero="hero" in places,
                                                         mock_note=_mock_note(),
+                                                        ld_json=seo_ld_json(page, build_cfg),
                                                         pictures=picture_slots(page.get("programme"),
                                                                                ROOT))
     return html

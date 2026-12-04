@@ -13,7 +13,23 @@ Each rule says where it comes from. "Ours" = a house rule, not a Google requirem
 | Exactly one H1 holding the main title | Ours. Google has no "one H1" rule; heading order and count don't matter to Google (https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | 2026-12-01 |
 | `<html lang="de">` | Ours (accessibility, screen readers). Google does **not** use `lang` to detect language (https://developers.google.com/search/docs/specialty/international/localized-versions) | 2026-12-01 |
 
-Scoring: 5 items × 20 points (`seo.points_per_item`, DRAFT). Not checked yet (later phases): near-duplicates, schema matches visible text, internal links.
+Scoring: 5 items × 20 points (`seo.points_per_item`, DRAFT). Not checked yet (later phases): near-duplicates.
+
+## SEO checks the agents fix themselves (2026-12-04)
+
+Approved by the user 2026-12-04 ("Yes"), via Control. Code: `pipeline/build/seo.py`; catalogue group "SEO & keywords". Limits live in `config/text_rules.yaml` `seo` and `config/build.yaml` (`internal_links`, `structured_data`), so a later research round can change them without code.
+
+| Rule | Source | Check | Last checked |
+|---|---|---|---|
+| A link to every study model page and to the IU pages our facts come from (admission without Abitur, financing, trial month). Only URLs that are a fact's own source or a model link, never invented | Ours. Google: links help find pages and understand them (https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | `internal_links` (code) | 2026-12-04 |
+| Link text says where the link goes, never „hier" or „mehr" (`seo.vague_anchors`) | Google: anchor text (same page as above) | `internal_links` | 2026-12-04 |
+| No broken links: every target is a saved source page or a known study model page | Ours | `internal_links` | 2026-12-04 |
+| Exactly one H1; headings go H2 → H3 without skipping a level | Ours (accessibility, clear structure). Google has no heading-order rule | `heading_order` (code) | 2026-12-04 |
+| Title at most 60 characters, meta description at most 155 (`seo.title_max_chars`, `seo.meta_description_max_chars`) | Ours. Google sets no length limit; it truncates in results (title-link, snippet docs above) | `title_meta_length` (writer; the reviser shortens) | 2026-12-04 |
+| JSON-LD built in code from facts: EducationalOccupationalProgram (name, provider, educationalCredentialAwarded, timeToComplete, programPrerequisites from admission facts, offers only from regular price facts) and BreadcrumbList. No Course markup: Google's course info markup excludes degree overview pages | Google: https://developers.google.com/search/docs/appearance/structured-data/course-info; schema.org/EducationalOccupationalProgram | `structured_data` (code) | 2026-12-04 |
+| FAQPage only word for word from the visible FAQ (`structured_data.faq_page`); optional, since FAQ rich results stopped. Nothing in the markup promises a rich result | Google changelog (above) | `structured_data` | 2026-12-04 |
+| Every value in the structured data equals a fact the page cites (or the visible FAQ, the H1, the institution in config); no other property | Google: structured data must match the visible content (https://developers.google.com/search/docs/appearance/structured-data/sd-policies) | `structured_data` | 2026-12-04 |
+| Every picture has alt text: IU's own alt when there is one; a picture without it is marked decorative with alt="" | Google: https://developers.google.com/search/docs/appearance/google-images (alt text); WCAG 1.1.1 | `image_alt` (code) | 2026-12-04 |
 
 ## Content structure for search and AI answers (SEO + AIEO)
 

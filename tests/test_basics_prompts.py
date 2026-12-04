@@ -56,6 +56,8 @@ def basics_page(facts, kind="finder") -> dict:
             "h1_subline": None, "h1_fact_ids": [], "fact_box": [], "sections": secs, "cta": dict(cfg["cta"]),
             "model_links": links, "hero": {"hook": {"text": HOOK}}}
     set_blocks(page, facts, cfg, kind)
+    from pipeline.build.seo import set_seo
+    set_seo(page, facts, {**fx.PROGRAMME, "hub_url": "https://www.iu.de/bachelor/x/"}, cfg)
     return page
 
 
