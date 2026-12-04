@@ -463,11 +463,29 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             if only and prog["slug"] != only:
                 continue
             slug, hub = prog["slug"], prog.get("hub_url") or ""
+            search = None
+            if not hub:
+                # no hub_url (the user 2026-12-04: a new programme needs no page of ours): find
+                # IU's own page in iu.de's navigation by name and degree level; never a guess
+                from pipeline.hub_finder import find_hub
+                for nav in sources_cfg.get("navigation_pages") or []:   # read first; once per run
+                    before = len(manifest["failures"])
+                    snap(nav, {"role": "navigation"})
+                    # a navigation page that fails is no source failure: the search falls back
+                    # to other saved iu.de pages, and a brief-only programme needs none
+                    manifest.setdefault("navigation_failures", []).extend(
+                        manifest["failures"][before:])
+                    del manifest["failures"][before:]
+                search = find_hub(prog, out_dir)
+                hub = search["url"] or ""
             if not hub:                      # brief-only programme: no iu.de page to fetch
-                manifest["programmes"][slug] = {"hub": None, "models": {}, "dropped_links": {}}
+                manifest["programmes"][slug] = {"hub": None, "models": {}, "dropped_links": {},
+                                                **({"hub_search": search} if search else {})}
                 continue
-            hub_id = snap(hub, {"programme": slug, "role": "hub"})
-            entry = {"hub": hub_id, "models": {}, "dropped_links": {}}
+            hub_id = snap(hub, {"programme": slug, "role": "hub",
+                                **({"found_by": "navigation"} if search else {})})
+            entry = {"hub": hub_id, "models": {}, "dropped_links": {},
+                     **({"hub_search": search} if search else {})}
             if hub_id and max_depth >= 2:
                 html = (out_dir / hub_id / "snapshot.html").read_text(encoding="utf-8")
                 kept, dropped = discover_model_urls(hub, html)
@@ -498,10 +516,12 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                     manifest["baseline_missing"] += missing
             manifest["programmes"][slug] = entry
 
-        if not only:
-            for page in iu_wide:
-                sid = snap(page["url"], {"role": "iu_wide", "question": page.get("question")})
-                manifest["iu_wide"].append({"url": page["url"], "id": sid})
+        # IU-wide pages hold the rules for every programme (no NC, trial month, start, admission
+        # without Abitur): fetched for a single programme too, so a programme without its own
+        # page still gets them (the user 2026-12-04)
+        for page in iu_wide:
+            sid = snap(page["url"], {"role": "iu_wide", "question": page.get("question")})
+            manifest["iu_wide"].append({"url": page["url"], "id": sid})
 
         for page in independent or []:
             prog = page.get("programme")

@@ -107,3 +107,8 @@ independent_pages: []
 # later, add an entry: {url: <exact register page>, programme: <slug>, file: data/hand_saved/<name>.html,
 # fields: [accreditation]}.
 hand_saved_pages: []
+
+# iu.de's navigation (the user 2026-12-04: "We should not need an existing page to create a new
+# one"): when a programme has no hub_url, its own page is looked up in the programme links of
+# these pages (pipeline/hub_finder.py). Saved with role "navigation": never a fact source.
+navigation_pages: ["https://www.iu.de/"]

@@ -18,6 +18,22 @@ def _load(name: str) -> dict:
     return yaml.safe_load((CONFIG / name).read_text(encoding="utf-8")) or {}
 
 
+def _log_hub_search(slug: str, search: dict) -> None:
+    """The pick (or no pick) of the programme's iu.de page, with every candidate, logged once
+    per change (decision log, step research)."""
+    from pipeline.decisions import DECISIONS_DIR, append_decision, latest, load_decisions
+    action = "pick" if search["url"] else "none"
+    reason = (f"iu.de page {search['url']}: " if search["url"] else "") + search["reason"] + "."
+    print(f"  hub search: {reason} Candidates: "
+          + (", ".join(c["url"] for c in search["candidates"]) or "none"))
+    prev = latest(load_decisions(DECISIONS_DIR, slug)).get("source:hub")
+    if prev and prev["action"] == action and prev["reason"] == reason:
+        return
+    append_decision(DECISIONS_DIR, slug, step="research", subject="source:hub", action=action,
+                    reason=reason, evidence={"url": search["url"],
+                                             "candidates": search["candidates"]})
+
+
 def cmd_fetch(args) -> int:
     programmes = _load("programmes.yaml")["programmes"]
     if args.programme and args.programme not in {p["slug"] for p in programmes}:
@@ -40,8 +56,12 @@ def cmd_fetch(args) -> int:
                          pause_seconds=settings.get("pause_seconds", 1.0),
                          reuse=args.reuse)
     for slug, entry in manifest["programmes"].items():
-        print(f"{slug}: hub={'ok' if entry['hub'] else 'FAILED'} "
-              f"models={sorted(entry['models']) or 'none found'}")
+        search = entry.get("hub_search")
+        if search:
+            _log_hub_search(slug, search)
+        hub = "ok" if entry["hub"] else ("none on iu.de (IU-wide pages and brief only)"
+                                         if search and search["url"] is None else "FAILED")
+        print(f"{slug}: hub={hub} models={sorted(entry['models']) or 'none found'}")
     print(f"IU-wide pages: {sum(1 for p in manifest['iu_wide'] if p['id'])}"
           f"/{len(manifest['iu_wide'])}")
     print(f"Independent pages: {sum(1 for p in manifest['independent'] if p['id'])}"
