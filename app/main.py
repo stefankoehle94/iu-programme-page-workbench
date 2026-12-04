@@ -611,6 +611,9 @@ def page_detail(prog: dict, row: dict) -> None:
         with st.expander("Inputs"):                                      # decision 5
             page_data_panel(prog, nested=True)
         return
+    # the user 2026-12-04: "move those buttons to the top of the page": filled at the end of
+    # this function (which button leads depends on what waits), shown right under the title
+    top = st.container(key="wb-pd-actions")
     rep = page_picker._report(row["path"].parent)
     from pipeline.checks.lighthouse import load_result
     lh = load_result(row["path"].parent)
@@ -742,11 +745,16 @@ def page_detail(prog: dict, row: dict) -> None:
         with st.expander(f"Passed · {len(passed)}"):
             st.html(page_checks.rows_html(passed, sents))
     how_the_agents_work(prog_file)
+    with top:
+        _page_actions(prog, row, pid, slug, not items and not stop_leads and first_need is None)
+
+
+def _page_actions(prog: dict, row: dict, pid: str, slug: str, nothing_waits: bool) -> None:
+    """The page's buttons, then the Improve chat and the live run log, under the title."""
     try:
         bar = st.container(horizontal=True)
     except TypeError:
         bar = st.container()
-    nothing_waits = not items and not stop_leads and first_need is None   # nothing else leads
     if bar.button("Rebuild this page", key="pd-rebuild",
                   type="primary" if nothing_waits else "secondary",
                   help=REBUILD_HELP):
@@ -760,13 +768,75 @@ def page_detail(prog: dict, row: dict) -> None:
         bar.link_button("Open the page locally (test form)", leads_view.page_url(port, slug),
                         help="The built page on the local test server, with the mock lead form. "
                              "Nothing leaves this computer; test entries only.")
-    bar.link_button("Improve with the agent", f"?screen=pages&page={quote(slug, safe='')}&ask=improve",
-                    help="Opens the chat on the Overview about this page.")
+    open_key = f"_fb_open_{slug}"
+    if bar.button("Improve with the agent", key="pd-improve",
+                  help="Opens a small chat here: tell the agent what's wrong with this page. It "
+                       "says what it will do, then rebuilds the page; every check runs again."):
+        st.session_state[open_key] = not st.session_state.get(open_key)
+    if st.session_state.get(open_key):
+        _feedback_chat(prog, pid)
     for kind in (f"create-{slug}", f"rebuild-{pid}", f"recheck-{pid}"):
         # a run started from another screen or browser tab still shows (the user 2026-12-03)
         if (st.session_state.get(f"_watch_{kind}") or st.session_state.get(f"_done_{kind}")
                 or data.run_status(RUNS, kind)["running"]):
             run_panel(kind)
+
+
+def _feedback_chat(prog: dict, pid: str) -> None:
+    """Improve with the agent: the user says what's wrong; the agent says what it will do, one
+    line each; one confirm button rebuilds the page through the normal create path."""
+    from app import page_feedback
+    from pipeline.llm import claude_code_runner
+    slug = prog["slug"]
+    key = f"_fb_chat_{slug}"
+    chat = st.session_state.get(key)
+    if chat is None:
+        bcfg = load_yaml("config/build.yaml")
+        fields = {f["key"]: f.get("label") or f["key"]
+                  for f in load_yaml("config/fact_fields.yaml").get("fields") or []}
+        chat = st.session_state[key] = page_feedback.FeedbackChat(
+            ROOT, slug, prog.get("name") or slug, claude_code_runner,
+            load_yaml("config/models.yaml")["agents"]["request_agent"],
+            sections=[{"key": s["key"], "heading": s.get("heading")}
+                      for s in bcfg.get("sections") or []], fields=fields)
+    with st.container(key="wb-pd-feedback", border=True):
+        st.caption("Tell the agent what's wrong with this page, in your own words. It asks back "
+                   "once if it's unclear, says what it will do, and never adds facts: a fact "
+                   "you ask for is looked up on the sources or asked from you.")
+        for who, text in chat.history:
+            st.chat_message("user" if who == "user" else "assistant").write(text)
+        if chat.needs_scope():
+            row_ = st.container(horizontal=True)
+            if row_.button("Only this page", key="pd-fb-page"):
+                chat.set_scope("page")
+                st.rerun()
+            if row_.button("Every page", key="pd-fb-every",
+                           help="Saved as a rule proposal for the style guide or blueprint, "
+                                "for review. Never applied without approval."):
+                chat.set_scope("every")
+                st.rerun()
+        elif chat.ready() and st.button("Improve the page", type="primary", key="pd-fb-go",
+                                        help="Saves the wishes for the writer (never a fact) "
+                                             "and rebuilds this page; every check runs again."):
+            out = page_feedback.apply(ROOT, slug, chat.items, chat.scope,
+                                      role=briefs.default_role(ROOT))
+            line = page_feedback.summary(out)
+            if out["wishes"] or out["facts"]:
+                if data.run_status(RUNS, f"rebuild-{pid}")["running"]:
+                    line += (" A rebuild is already running; your wishes are used at the "
+                             "next Rebuild.")
+                elif start_run(f"rebuild-{pid}", _rebuild_argv(pid)):
+                    line += " The page is being rebuilt; its log is below."
+                else:
+                    line += " The rebuild didn't start; use “Rebuild this page”."
+            chat.done(line)
+            st.rerun()
+        text = st.chat_input("e.g. “The cost part reads stiff” or “Put the FAQ higher up”",
+                             key="pd-fb-input")
+        if text:
+            with st.spinner("The agent is reading…"):
+                chat.say(text)
+            st.rerun()
 
 
 REBUILD_HELP = ("Runs the whole create path for this page: sources reused, facts re-read, gaps "

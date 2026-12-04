@@ -114,6 +114,7 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     """The programme's overview page in data/pages/<slug>/ (the only page type since the scope
     reduction of 2026-12-02). Returns (exit code, one-line summary): 0 = auto_released,
     1 = exception, 2 = bad input. revise_from: start with the reviser on that page."""
+    from pipeline.build.feedback import wishes as page_wishes
     from pipeline.build.request import make_request, output_dir
     programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
     if slug not in programmes:
@@ -184,7 +185,8 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
                         sources_cfg=sources_cfg, terms=usable_terms, research=research,
-                        revise_from=revise_from, questions=questions)
+                        revise_from=revise_from, questions=questions,
+                        feedback=page_wishes(root, slug))
     result["report"]["term_gaps"] = term_gaps
     # every FAQ change since the last build, with its reason (data/questions/<slug>.changes.jsonl)
     fp = result["report"].get("faq_plan") or {}

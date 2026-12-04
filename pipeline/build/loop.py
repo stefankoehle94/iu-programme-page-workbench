@@ -978,8 +978,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
                 accepted: frozenset = frozenset(), on_round=None, on_step=None,
                 questions: dict | None = None, terms: list | None = None,
-                research=None) -> dict:
-    """terms: the usable glossary terms (pipeline/build/terms.py), citable as "term:<id>".
+                research=None, feedback: list[dict] | None = None) -> dict:
+    """feedback: the user's wishes for this page (pipeline/build/feedback.wishes), given to the
+    writer and reviser as `user_feedback`; never a fact (the user 2026-12-04).
+    terms: the usable glossary terms (pipeline/build/terms.py), citable as "term:<id>".
     research: term research (pipeline/build/term_research.Researcher): a term the judge asks to
     explain without a glossary entry is looked up on approved hosts; a found entry is usable
     in the same build (2026-12-04).
@@ -1119,6 +1121,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                          faq_plan=faq_plan)
     if agent_terms:
         given["terms"] = agent_terms
+    # the user's feedback from "Improve with the agent": wording / structure wishes, never a
+    # fact; each wish's change as the writer or reviser reported it goes to the rationale
+    from pipeline.build.feedback import applied as _fb_applied
+    fb_given = [dict(w) for w in feedback or []]
+    fb_extra = {"user_feedback": fb_given} if fb_given else {}
+    given.update(fb_extra)
+    if fb_given:
+        report["user_feedback"] = _fb_applied(fb_given, {})
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}
@@ -1266,7 +1276,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                 {"page": _page_for_reviser(revise_from["page"]),
                                  "failures": revise_from["failures"], "facts": writer_facts,
                                  **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
-                                 **({"terms": agent_terms} if agent_terms else {})})
+                                 **({"terms": agent_terms} if agent_terms else {}), **fb_extra})
         elif n == 1:
             out = agents.write(runner, models["writer"], given)
         else:
@@ -1277,8 +1287,13 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  "failures": prev_failures, "facts": writer_facts,
                                  **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
                                  **({"terms": agent_terms} if agent_terms else {}),
-                                 "attempt": n,
+                                 "attempt": n, **fb_extra,
                                  **({"rejected_attempt": rejected_note} if rejected_note else {})})
+        used = {str(u.get("id")): str(u.get("change") or "").strip()
+                for u in (out.get("feedback_used") or []) if isinstance(u, dict)}
+        for row in report.get("user_feedback") or []:
+            if used.get(row["id"]):
+                row["change"] = used[row["id"]]
         return out
 
     def check_step(n: int, out) -> dict:

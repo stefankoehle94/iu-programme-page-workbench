@@ -32,7 +32,12 @@ WRITER_SCHEMA = {
         "faq": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["question", "sentences"],
             "properties": {"question": {"type": "string", "minLength": 1},
-                           "sentences": {"type": "array", "items": _SENTENCE}}}}},
+                           "sentences": {"type": "array", "items": _SENTENCE}}}},
+        # per `user_feedback` wish: what was changed for it, in a few English words (the user
+        # 2026-12-04: the rationale names the feedback behind each change)
+        "feedback_used": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["id", "change"],
+            "properties": {"id": {"type": "string"}, "change": {"type": "string"}}}}},
 }
 
 JUDGE_SCHEMA = {

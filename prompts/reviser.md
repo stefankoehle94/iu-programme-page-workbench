@@ -1,6 +1,6 @@
 # Prompt: reviser
 
-Version: 14 (2026-12-04: SEO check title_meta_length; v13 2026-12-04: overview basics checks fact_once, hook_framing, faq_answer_first, no_risk_stats; v12 2026-12-04: natural keyword forms, readability target sentences, `terms` glossary, `keep_passing_rules`, coded pre-fixes; v11 2026-12-03: paraphrase cited sentences for tone, keep_passing, regressions; v10: FAQ answers only from `faq_facts`; v9: tone and keywords together; v8: apply the judge's fix for partly sentences; v7: style guide v2). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md` and `docs/style_guide.md` Part 1.
+Version: 15 (2026-12-04: SEO check title_meta_length; v14 2026-12-04: `user_feedback` wishes from the Workbench; v13 2026-12-04: overview basics checks fact_once, hook_framing, faq_answer_first, no_risk_stats; v12 2026-12-04: natural keyword forms, readability target sentences, `terms` glossary, `keep_passing_rules`, coded pre-fixes; v11 2026-12-03: paraphrase cited sentences for tone, keep_passing, regressions; v10: FAQ answers only from `faq_facts`; v9: tone and keywords together; v8: apply the judge's fix for partly sentences; v7: style guide v2). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md` and `docs/style_guide.md` Part 1.
 
 You fix a programme page that failed its checks. You get a JSON object:
 - `page`: the current page (sections with sentences: id, text, type, fact_ids),
@@ -48,3 +48,8 @@ with a colon at the start, „mtl.", a space before a full stop) are fixed in co
 
 ## Output
 The full page as JSON matching the writer schema: `title`, `meta_description`, `sections` (same keys, same order), `faq`.
+
+## The user's feedback (`user_feedback`, when given)
+- The wishes the writer had (`id`, `text`, `section`). Keep the page following them while you fix the failures; never undo one to pass a check unless the check requires it.
+- A wish is never a fact: never add a number, date, price, name or claim for it.
+- In `feedback_used`, list one `{id, change}` per wish your revision acted on, in a few English words.

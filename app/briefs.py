@@ -359,7 +359,7 @@ _FACT_WORDS = _re.compile(
 
 def add_instruction(root: Path, slug: str, text: str, scope: str, role: str,
                     roles: list[str], fact_fields: dict, today: str | None = None,
-                    request_id: str | None = None) -> dict:
+                    request_id: str | None = None, feedback_id: str | None = None) -> dict:
     """Append {text, scope?, provided_by, provided_at} to data/briefs/<slug>.yaml `instructions:`
     (contract agreed 2026-12-02), keeping every other key. A wish is never a fact: a number,
     price, date or outside-world word is refused (ValueError), and nothing is written."""
@@ -382,7 +382,9 @@ def add_instruction(root: Path, slug: str, text: str, scope: str, role: str,
     if brief is None:
         raise ValueError(f"{path.name} can't be read; not changed")
     entry = {"text": text, **({"scope": scope} if scope else {}),
-             "provided_by": role, "provided_at": today or _date.today().isoformat()}
+             "provided_by": role, "provided_at": today or _date.today().isoformat(),
+             # the chat line it came from (Improve with the agent): the rationale names it
+             **({"feedback_id": feedback_id} if feedback_id else {})}
     brief["instructions"] = list(brief.get("instructions") or []) + [entry]
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.tmp")

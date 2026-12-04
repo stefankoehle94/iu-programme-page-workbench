@@ -328,7 +328,17 @@ def build_rationale(slug, report, page, fact_doc, keyword_map, decisions, build_
             "facts": _facts(report, fact_doc, decisions, build_cfg),
             "decisions": _decisions(slug, report, decisions, derived),
             "checks": _checks(report, rnd, build_cfg, settings, derived),
+            "feedback": _feedback(report),
             "derived": derived}
+
+
+def _feedback(report: dict) -> list[dict]:
+    """The user's feedback behind the changes (Improve with the agent, the user 2026-12-04):
+    per wish, the change the writer or reviser reported for it, as logged in report.json."""
+    return [{"feedback": str(w.get("text") or ""), "section": str(w.get("section") or ""),
+             "change": str(w.get("change") or "") or
+             "no change reported for it by the writer or reviser"}
+            for w in report.get("user_feedback") or [] if isinstance(w, dict)]
 
 
 def _numbers(text: str) -> set[float]:
@@ -378,7 +388,7 @@ def _md_cell(v) -> str:
 def _markdown(r: dict) -> str:
     out = [f"# Why this page: {r.get('slug', '')}", "", "## TL;DR", ""]
     out += [f"- {line}" for line in r.get("tldr") or []]
-    for part in ("keywords", "sections", "facts", "decisions", "checks", "derived"):
+    for part in ("keywords", "sections", "facts", "decisions", "checks", "feedback", "derived"):
         out += ["", f"## {part.capitalize()}", ""]
         rows = r.get(part) or []
         dict_rows = [x for x in rows if isinstance(x, dict)]
