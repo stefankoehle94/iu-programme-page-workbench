@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "draft": {
+   "change": "Make the page clearer about part-time study",
+   "degree": "B.A.",
+   "kind": "improve",
+   "programme": "Soziale Arbeit"
+  },
+  "language": "en",
+  "reply": "Got it: I'll improve the Soziale Arbeit (B.A.) page so part-time study is clearer. The draft is complete."
+ },
+ "model": "claude-sonnet-5-5"
+}

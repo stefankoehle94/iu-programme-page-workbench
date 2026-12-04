@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "clear": true,
+  "items": [
+   {
+    "every_page": false,
+    "field": "",
+    "kind": "wording",
+    "section": "cost_time",
+    "text": "The cost section reads stiff, make it friendlier."
+   }
+  ],
+  "question": ""
+ },
+ "model": "claude-sonnet-5-5"
+}

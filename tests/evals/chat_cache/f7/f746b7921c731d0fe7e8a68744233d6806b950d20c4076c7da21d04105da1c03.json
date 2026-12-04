@@ -1,0 +1,12 @@
+{
+ "answer": {
+  "draft": {
+   "kind": "new",
+   "name": "Wirtschaftsinformatik",
+   "programme": "Wirtschaftsinformatik"
+  },
+  "language": "en",
+  "reply": "Great, a new page for Wirtschaftsinformatik. Which degree is it (e.g. B.A., B.Sc., M.A., M.Sc., MBA)?"
+ },
+ "model": "claude-sonnet-5-5"
+}

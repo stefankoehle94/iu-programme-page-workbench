@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "clear": true,
+  "items": [
+   {
+    "every_page": false,
+    "field": "price",
+    "kind": "fact",
+    "section": "cost_time",
+    "text": "Add that it costs 329 € a month"
+   }
+  ],
+  "question": ""
+ },
+ "model": "claude-sonnet-5-5"
+}

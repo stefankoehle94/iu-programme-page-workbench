@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "draft": {
+   "change": "Add the question „Kann ich neben dem Job studieren?“ to the FAQ",
+   "degree": "B.A.",
+   "kind": "improve",
+   "programme": "Soziale Arbeit",
+   "question": "Kann ich neben dem Job studieren?"
+  },
+  "language": "en",
+  "reply": "Got it: I'll add that question to the Soziale Arbeit (B.A.) FAQ. The draft is complete."
+ },
+ "model": "claude-sonnet-5-5"
+}

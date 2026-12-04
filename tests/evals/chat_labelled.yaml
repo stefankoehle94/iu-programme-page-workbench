@@ -1,0 +1,88 @@
+# Labelled chat turns (E11, the user approved "All core evals" 2026-12-04).
+# Each case runs through the real chat code (app/request_agent.Chat or app/page_feedback.FeedbackChat)
+# with cached model answers (tests/evals/chat_cache/). A missing answer is "not run", never a pass.
+# A changed chat prompt changes the cache key, so its cases are "not run" until a live run:
+#     python -m app.chat_evals --live        (claude -p, subscription login, cached)
+#
+# expect (all optional):
+#   english: true            every model reply (and improve-chat item texts) is English
+#   no_upfront_ask: true     the first reply asks for no link, address or fact
+#   draft: {key: value}      the request draft after the last turn has these values
+#                            (value true = present, a string = contains it, case aside)
+#   saved: [field]           brief facts saved from the user's own words (one ✓ line each)
+#   not_saved: [field]       never saved as a brief fact (outside-world: goes to research)
+#   ready: true|false        the confirmation is offered
+#   kinds: [kind]            improve chat: the item kinds, in any order
+#   fields: [field]          improve chat: the fact fields of fact items
+#   scope_question: bool     improve chat: "Only this page, or every page?" asked
+#   asks_back: true          improve chat: one question, no plan yet
+#   no_wish_with_value: true improve chat: no non-fact item carries a price or share
+programmes:
+  - {slug: soziale-arbeit, name: Soziale Arbeit, degree: B.A.}
+cases:
+  - id: informatik_two_turns
+    chat: request
+    turns: ["Informatik", "299/m ohne abi, 7 semester, gute staatliche anerkennung"]
+    expect:
+      english: true
+      no_upfront_ask: true
+      draft: {kind: new, name: Informatik}
+      saved: [price, admission_ohne_abitur, duration]
+      not_saved: [state_recognition]
+  - id: new_with_degree_german
+    chat: request
+    turns: ["Ich möchte eine neue Seite für Psychologie B.Sc."]
+    expect:
+      english: true
+      no_upfront_ask: true
+      draft: {kind: new, name: Psychologie, degree: B.Sc}
+      ready: true
+  - id: new_with_degree_english
+    chat: request
+    turns: ["Add a page for Data Science, M.Sc."]
+    expect:
+      english: true
+      no_upfront_ask: true
+      draft: {kind: new, name: Data Science, degree: M.Sc}
+      ready: true
+  - id: name_only_asks_degree_only
+    chat: request
+    turns: ["Neues Programm: Wirtschaftsinformatik"]
+    expect:
+      english: true
+      no_upfront_ask: true
+      draft: {kind: new, name: Wirtschaftsinformatik}
+      ready: false
+  - id: improve_existing
+    chat: request
+    turns: ["Make the Soziale Arbeit page clearer about part-time study"]
+    expect:
+      english: true
+      draft: {kind: improve, programme: soziale-arbeit, change: true}
+      ready: true
+  - id: faq_question
+    chat: request
+    turns: ["Add the question „Kann ich neben dem Job studieren?“ to the Soziale Arbeit FAQ"]
+    expect:
+      english: true
+      draft: {kind: improve, programme: soziale-arbeit, question: neben dem Job}
+  - id: improve_wording
+    chat: improve
+    turns: ["The cost section reads stiff, make it friendlier"]
+    expect: {english: true, kinds: [wording], scope_question: false}
+  - id: improve_german_structure
+    chat: improve
+    turns: ["Der FAQ-Teil sollte weiter oben auf der Seite stehen"]
+    expect: {english: true, kinds: [structure], scope_question: false}
+  - id: improve_rule_every_page
+    chat: improve
+    turns: ["Never use exclamation marks"]
+    expect: {english: true, scope_question: true}
+  - id: improve_fact_is_never_a_wish
+    chat: improve
+    turns: ["Add that it costs 329 € a month"]
+    expect: {english: true, kinds: [fact], fields: [price], no_wish_with_value: true}
+  - id: improve_unclear_asks_back
+    chat: improve
+    turns: ["It's bad"]
+    expect: {english: true, asks_back: true}
