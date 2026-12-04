@@ -1,6 +1,6 @@
 # Style guide: how an IU overview page talks
 
-Status: **Version 2, approved by the user (2026-12-03, "Yes, start Phase B").** Parts 1 and 2 are
+Status: **Version 2, approved by the user (2026-12-03, "Yes, start Phase B"); rule 15 added 2026-12-04 (overview basics, approved).** Parts 1 and 2 are
 in the writer and reviser prompts (v7) and the CTA gate. Part 3 stays a draft. Word lists still
 live in `config/text_rules.yaml`.
 If this page and the code disagree, the code wins and this page gets fixed.
@@ -117,6 +117,29 @@ Each rule: one line, why (source), a good and a bad German example.
 **Why:** Generic labels have poor information scent and fail screen-reader users (R-NNG-LINKS, R-WCAG).
 - Gut: „Studienbroschüre anfordern"
 - Schlecht: „Mehr erfahren"
+
+### 15. Overview basics (the user, approved 2026-12-04; spec `docs/superpowers/specs/2026-12-04-overview-page-basics-design.md`)
+- **R1 Each fact said once (gate `fact_once`).** A fact is cited by sentences in one section only;
+  the FAQ is excepted (a different job). Code summaries (hero chips, the cost & time table, the
+  proof strip) are exempt, but a sentence never repeats a value its own section's table shows.
+  ECTS belongs to „Ist der Abschluss anerkannt?" only.
+- **R2 The hook is framing (gate `hook_framing`, and the judge).** The hero's first line names
+  what the field is about in the visitor's terms. No digit, no cited fact, no claim, promise or
+  superlative (config `hook_claim_words`); never iu.de's slogan.
+- **R3 A card per study model (gate `layer_cards`).** Every study model the facts name has a card
+  with its live iu.de page; time models (Vollzeit, Teilzeit) are bullets inside the card.
+- **R6 The form never claims a real transfer while it is a test (gate `mock_honest`).** It says
+  „Testformular: Deine Angaben bleiben auf diesem Rechner." and posts only to the local `/lead`.
+- **R8 Pictures only from IU, each with its reason (gate `images_logged`).** A slot without a
+  matching IU picture stays empty.
+- **R5 FAQ answer first (gate `faq_answer_first`).** A yes/no question is answered „Ja …" or
+  „Nein …" first; the detail follows.
+- **R7 No automation-risk numbers (gate `no_risk_stats`).** They read as a warning and don't help
+  decide; such facts are held back from the writer.
+- **Role cards** (`why`): a role and what you do there, from career facts only; outside-world
+  roles framed „typisch …", IU's career fields as „Mögliche Berufsfelder", never an outcome.
+- **Why at IU** (`why_iu`): 3–5 IU offer facts, one per sentence, the model named where the fact
+  is model-specific; no comparison with other universities, no adjectives about IU.
 
 ## Part 2 — Calls to action (CTA)
 

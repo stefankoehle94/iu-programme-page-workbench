@@ -436,23 +436,59 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
             entry["table"] = []
         else:
             entry["sentences"] = numbered((by_key.get(sec["key"]) or {}).get("sentences") or [])
-            entry["table"] = [] if sec.get("models_only") else _tables(sec, usable, labels, build_cfg)
+            if build_cfg.get("basics"):
+                # overview basics: ONE table on the page, the cost & time table (spec §4.5)
+                from pipeline.build.blocks import build_cost_time, table_rows
+                entry["table"] = (table_rows(build_cost_time(usable, links))
+                                  if sec["key"] == "cost_time" else [])
+            else:
+                entry["table"] = [] if sec.get("models_only") else _tables(sec, usable, labels, build_cfg)
             if sec.get("models_only"):
                 entry["blocks"] = _model_blocks(entry["sentences"], {f["id"]: f for f in usable},
                                                 links)
         sections.append(entry)
     head = h1_heading(programme, keyword_map, build_cfg,
                       [f for f in usable if f["field"] == "degree"])
+    page = _assembled(out, programme, usable, build_cfg, head, sections, links, faq_dropped,
+                      faq_filled, faq_unanswered, faq_plan)
+    if build_cfg.get("basics"):
+        from pipeline.build.blocks import attach_images, image_log, set_blocks
+        set_blocks(page, usable, build_cfg, interactive_kind(build_cfg))
+        attach_images(page, image_log(programme["slug"], _root()))
+    return page
+
+
+def _root():
+    from pipeline.build.render import ROOT
+    return ROOT
+
+
+def interactive_kind(build_cfg: dict) -> str:
+    """config/page_types.yaml overview.interactive (finder | calculator | boxes; later A/B)."""
+    if build_cfg.get("interactive"):
+        return build_cfg["interactive"]
+    from pipeline.build.request import load_page_types
+    return (load_page_types()["page_types"]["overview"].get("interactive") or "finder")
+
+
+def _assembled(out, programme, usable, build_cfg, head, sections, links, faq_dropped, faq_filled,
+               faq_unanswered, faq_plan) -> dict:
     return {"programme": programme["slug"], "title": out["title"],
             "meta_description": out["meta_description"], "h1": head["h1"],
             "h1_subline": head["subline"], "h1_fact_ids": head["fact_ids"],
+            # judged and gated like before; the overview no longer SHOWS it (spec §4.5, render):
+            # the study-model tiles and the eyebrow read only these judged values
             "fact_box": fact_box(usable, build_cfg, field_labels()),
             "sections": sections, "cta": dict(build_cfg["cta"]), "faq_dropped": faq_dropped,
             "faq_filled": faq_filled, "faq_unanswered": faq_unanswered,
             "model_links": links,
             # the picked questions (None = no questions file): gate faq_questions reads them
             **({"faq_plan": [{k: p[k] for k in ("id", "question", "fact_ids")} for p in faq_plan]}
-               if faq_plan is not None else {})}
+               if faq_plan is not None else {}),
+            # overview basics (2026-12-04): the hero block; code fills chips and proof
+            **({"hero": {**({"hook": {"text": out["hook"].strip()}}
+                            if str(out.get("hook") or "").strip() else {}),
+                         "chips": [], "proof": []}} if build_cfg.get("basics") else {})}
 
 
 def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
@@ -460,6 +496,9 @@ def _copied_values(page: dict) -> list[tuple[str, str, dict]]:
     out = [(f"box:{e['fact_id']}", "fact_box", e) for e in page.get("fact_box") or []]
     out += [(f"table:{r['fact_id']}", sec["key"], r)
             for sec in page["sections"] for r in sec.get("table") or []]
+    if "hero" in page:            # overview basics: chips, proof, cards, lead, contact (2026-12-04)
+        from pipeline.build.blocks import block_values
+        out += block_values(page)
     return out
 
 
@@ -480,6 +519,9 @@ def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict],
     page["fact_box"] = [e for e in page.get("fact_box") or [] if e["fact_id"] not in rejected]
     for sec in page["sections"]:
         sec["table"] = [r for r in sec.get("table") or [] if r["fact_id"] not in rejected]
+    if "hero" in page:
+        from pipeline.build.blocks import drop_rejected
+        drop_rejected(page, rejected)
     gone = {vid for vid, _, e in copied if e["fact_id"] in rejected}
     judge = {**judge, "sentences": [v for v in judge["sentences"] if v["id"] not in gone]}
     return page, dropped, judge
@@ -622,6 +664,10 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
+    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
+    if hook:                 # the hero hook is framing: the judge checks it for claims and hype
+        head.append({"id": "hook", "section": "hero", "text": hook, "type": "framing",
+                     "cited_facts": []})
     question_of = {sid: q["question"] for sec in page["sections"] for q in sec.get("faq") or []
                    for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
@@ -705,6 +751,8 @@ def _complete_judge(judge: dict, page: dict) -> dict:
     becomes the failing verdict (fact → unsupported, framing/title/meta → framing_has_claim)."""
     given = {v["id"]: v for v in judge["sentences"]}
     items = [(k, "framing") for k in ("title", "meta_description")]
+    if ((page.get("hero") or {}).get("hook") or {}).get("text"):
+        items.append(("hook", "framing"))
     items += [(s["id"], s["type"]) for sec in page["sections"] for s in sec["sentences"]]
     items += [(vid, "fact") for vid, _, _ in _copied_values(page)]
     out = []
@@ -750,7 +798,9 @@ def _failures(gates: list, judge: dict) -> dict:
 
 
 def _page_for_reviser(page: dict) -> dict:
+    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
     return {"title": page["title"], "meta_description": page["meta_description"],
+            **({"hook": hook} if hook else {}),
             "sections": [{"key": s["key"], "sentences": s["sentences"]} for s in page["sections"]]}
 
 
@@ -781,7 +831,8 @@ def _trace(page: dict, judge: dict, facts_by_id: dict, source_urls: dict,
                    "facts": facts(s["fact_ids"])} for s in sec["sentences"]]
         items += [{"id": f"table:{r['fact_id']}", "where": sec["key"], "type": "fact",
                    "text": r["value"], "facts": facts([r["fact_id"]])} for r in sec.get("table") or []]
-    items.append({"id": "cta", "where": "next_step", "type": "framing",
+    items.append({"id": "cta", "where": "contact" if any(s["key"] == "contact" for s in page["sections"])
+                  else "next_step", "type": "framing",
                   "text": f"{page['cta']['label']} → {page['cta']['href']}", "facts": []})
     for it in items:
         v = verdicts.get(it["id"])
@@ -825,6 +876,31 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
                            for f in (g.input or {}).get("findings") or []]}
              if g.name == "tone_voice" and isinstance(g.input, dict) else {})
     return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1], **extra}
+
+
+def alias_keyword_sections(keyword_map: dict | None, aliases: dict | None) -> dict | None:
+    """A keyword map saved before the 2026-12-04 sections names old keys (cost, career …):
+    its section and target go through config section_aliases."""
+    if not keyword_map or not aliases:
+        return keyword_map
+    kws = [{**k, **{f: aliases.get(k.get(f), k.get(f)) for f in ("section", "target")
+                    if k.get(f) in aliases}} for k in keyword_map.get("keywords") or []]
+    return {**keyword_map, "keywords": kws}
+
+
+def with_present(top, if_present, all_fields: set) -> list | None:
+    """top_facts plus each top_facts_if_present field the programme's facts contain (any status)."""
+    if top is None and not if_present:
+        return top
+    return list(top or []) + [f for f in if_present or [] if f in all_fields and f not in (top or [])]
+
+
+def top_facts_check(top, top_if_present, usable_fields: set, all_fields: set) -> CheckResult:
+    """Gate top_facts on its own (the loop adds accepted gaps): every top fact, and every
+    top_facts_if_present field the facts contain, must be usable."""
+    want = with_present(top, top_if_present, all_fields) or []
+    gaps = sorted(set(want) - set(usable_fields))
+    return CheckResult("top_facts", "gate", not gaps, None, [f"top fact is a gap: {f}" for f in gaps])
 
 
 def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
@@ -930,6 +1006,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         # Abitur (config/fact_fields.yaml); an empty filtered list stays not_run, never a pass
         from pipeline.facts import load_fields, top_facts_for
         top = top_facts_for(top, degree or "", load_fields())
+    # top_facts_if_present (spec §10a.3): a top fact only when the programme's facts contain it
+    top = with_present(top, settings.get("top_facts_if_present"),
+                       {f.get("field") for f in fact_doc.get("facts") or []})
     all_top_gaps = sorted(set(top or []) - {f["field"] for f in usable})  # independent of sections
     report["accepted_gaps"] = accepted_gaps(decisions, programme["slug"], all_top_gaps, None)
     top_gaps = [g for g in all_top_gaps
@@ -964,6 +1043,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         return {"status": "exception", "page": None, "html": None, "report": report}
 
     facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
+    keyword_map = alias_keyword_sections(keyword_map, build_cfg.get("section_aliases"))
     terms = list(terms or [])
     if terms:       # glossary terms are citable like facts, on their approved host (2026-12-04)
         t_facts, t_urls = glossary_terms.term_facts(terms)
@@ -999,6 +1079,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     # The writer and reviser never see a price fact that isn't the regular price (review
     # 2026-12-02): it can't be told apart from a promo amount, so it can't be said either.
     writable = [f for f in usable if _price_rule(build_cfg, f)[0]]
+    if build_cfg.get("basics"):     # R7: an automation-risk number never reaches the writer
+        from pipeline.build.basics_checks import is_risk_fact
+        report["risk_facts_held_back"] = [f["id"] for f in writable if is_risk_fact(f, build_cfg)]
+        writable = [f for f in writable if not is_risk_fact(f, build_cfg)]
     # the FAQ from the questions people ask (pipeline/build/faq.py); None = no questions
     # file, so gate faq_questions is "not run" (never a pass)
     from pipeline.build.faq import pick as pick_questions

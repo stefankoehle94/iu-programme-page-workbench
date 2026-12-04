@@ -708,7 +708,7 @@ def test_a_stuffed_page_fails_no_keyword_stuffing_in_a_build(tmp_path):
 def test_real_config_has_the_faq_section_and_requires_no_keyword_stuffing():
     cfg = fx.real_build_cfg()
     keys = [s["key"] for s in cfg["sections"]]
-    assert keys.index("faq") == keys.index("next_step") - 1
+    assert keys.index("faq") == keys.index("contact") - 1          # basics 2026-12-04: contact closes
     faq = cfg["sections"][keys.index("faq")]
     assert (faq["heading"], faq["question"], faq["fields"]) == ("Häufige Fragen", False, [])
     assert "no_keyword_stuffing" in cfg["required_checks"]

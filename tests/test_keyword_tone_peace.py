@@ -74,7 +74,7 @@ def test_study_model_keywords_are_planned_for_the_study_model_section():
     sec = {k: v["section"] for k, v in t["topics"].items()}
     for p in ("{name} duales studium", "{name} fernstudium", "{name} online studieren"):
         tpl = next(x for x in t["templates"] if x["pattern"] == p)
-        assert sec[tpl["topic"]] == "time_model", p
+        assert sec[tpl["topic"]] == "models", p      # the study-model section (basics 2026-12-04)
 
 
 # ---------- prompts ----------

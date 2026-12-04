@@ -86,15 +86,15 @@ def test_kept_pictures_fill_the_slots(root):
     slots = {e["slot"]: e for e in manifest["images"]}
     assert slots["hero"]["source_url"].endswith("Hero-Bachelor-Testprogramm.webp")
     assert slots["content"]["source_url"].endswith("content-photo.jpg")
-    assert slots["career"]["source_url"].endswith("career-photo.jpg")
-    assert slots["time_model"]["source_url"].endswith("spare-photo.jpg")      # spare fills the gap
+    assert slots["role:1"]["source_url"].endswith("career-photo.jpg")
+    assert slots["why_iu"]["source_url"].endswith("spare-photo.jpg")      # spare fills the gap
 
 
 def test_alt_comes_from_iu_cleaned_and_ai_label_from_iu(root):
     manifest, _ = run(root)
     slots = {e["slot"]: e for e in manifest["images"]}
     assert slots["hero"]["alt"] == "Frau am Laptop" and slots["hero"]["ai_generated"] is True
-    assert slots["career"]["alt"] == "Team plant ein Projekt" and slots["career"]["ai_generated"] is False
+    assert slots["role:1"]["alt"] == "Team plant ein Projekt" and slots["role:1"]["ai_generated"] is False
     for e in manifest["images"]:
         assert e["alt_source"] == "iu"
 

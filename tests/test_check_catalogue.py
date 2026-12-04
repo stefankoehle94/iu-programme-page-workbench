@@ -47,8 +47,9 @@ def test_merges_1_to_4():
 
 
 def test_visible_count():
-    """docs/checks.md said 13; 14 after merges 1–4, 15 with the FAQ row (2026-12-03)."""
-    assert sum(1 for c in CAT.values() if not c.get("hidden_unless_fail")) == 15
+    """docs/checks.md said 13; 14 after merges 1–4, 15 with the FAQ row (2026-12-03); 20 with
+    the overview basics rows (2026-12-04; mock_honest and images_logged show only on a fail)."""
+    assert sum(1 for c in CAT.values() if not c.get("hidden_unless_fail")) == 20
 
 
 def test_merged_row_is_the_worst_member():

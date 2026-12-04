@@ -20,6 +20,13 @@ def load_build_config(path: Path | None = None) -> dict:
     return yaml.safe_load(Path(path or BUILD_CFG).read_text(encoding="utf-8"))
 
 
+def section_key(key: str | None, aliases: dict | None = None) -> str | None:
+    """A section key after config section_aliases (old keyword maps name old sections)."""
+    if aliases is None:
+        aliases = load_build_config().get("section_aliases") or {}
+    return aliases.get(key, key)
+
+
 def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:
     """Facts whose status is allowed on a page (approved / auto_accepted by default). A
     statistic without data_as_of is rejected by the Facts gate at extraction, not here

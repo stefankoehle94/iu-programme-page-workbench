@@ -12,7 +12,7 @@
 # "Master" is left out on purpose: these are Bachelor pages.
 # Equal scores are broken alphabetically (primary: "{name} studieren" before "{name} studium").
 
-topics:   # topic -> page section (config/build.yaml key)
+topics:   # topic -> page section (config/build.yaml key; overview basics sections 2026-12-04)
   # hints: words that put an FAQ question found on IU's pages into this topic, each with the
   # fact field(s) that can answer it. The question is kept only if one of those facts is usable.
   basics:       {section: hero, hints: {}}
@@ -20,7 +20,7 @@ topics:   # topic -> page section (config/build.yaml key)
   # A study-model search ("… duales studium") wants to compare models: the section where the
   # models are compared (durations and weekly time per model), never the hero (Control
   # 2026-12-03, first real run: the hero can't carry it naturally).
-  study_model:  {section: time_model, hints: {}}
+  study_model:  {section: models, hints: {}}
   admission:
     section: admission
     # Fields that don't apply to the programme's degree (fact_fields.yaml `degrees`) are dropped.
@@ -29,17 +29,17 @@ topics:   # topic -> page section (config/build.yaml key)
             voraussetzung: [admission_abitur, admission_ohne_abitur, admission_first_degree],
             erststudium: [admission_first_degree], hochschulabschluss: [admission_first_degree]}
   cost:
-    section: cost
+    section: cost_time
     hints: {kosten: [price], kostet: [price], gebühr: [price], preis: [price], bafög: [funding], finanz: [funding]}
   time_model:
-    section: time_model
+    section: cost_time
     hints: {dauer: [duration], dauert: [duration], lange: [duration], teilzeit: [study_models],
             start: [study_start], beginn: [study_start], prüfung: [exam_format]}
   recognition:
     section: recognition
     hints: {anerkannt: [state_recognition], anerkennung: [state_recognition], akkredit: [accreditation], ects: [ects]}
   career:
-    section: career
+    section: why
     hints: {beruf: [career_fields], karriere: [career_fields], job: [career_fields], arbeiten: [career_fields], danach: [career_fields]}
 
 templates:

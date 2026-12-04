@@ -10,7 +10,7 @@ from pipeline.build import gates as gates_mod
 from tests.evals.check_cases import BAD, good
 from tests.planted_errors.build import fixtures as fx
 
-CFG = fx.real_build_cfg()
+CFG = fx.legacy_build_cfg()   # the eval page has the legacy sections; the catalogue rows are the real ones
 
 
 def test_every_workbench_check_has_an_eval():

@@ -13,6 +13,9 @@ fetch:
 # Plain list of field keys from config/fact_fields.yaml. Read by the exception inbox and the
 # page builder. Test: tests/test_top_facts.py.
 top_facts: [admission_abitur, price, duration, state_recognition, degree]
+# a top fact only when the programme's facts contain it (spec §10a.3): a programme without a
+# professional recognition isn't failed for it
+top_facts_if_present: [professional_recognition]
 # Mock lead capture (overview basics, spec §4.7; the user 2026-12-04: "we can mock some things for
 # now"). One adapter; "mock" writes data/leads/<programme>.jsonl with "mock": true and nothing
 # leaves the computer. port: the local test server (python -m pipeline.run serve), 127.0.0.1 only.

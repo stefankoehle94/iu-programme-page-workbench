@@ -49,7 +49,14 @@ def sha256(data: bytes) -> str:
 def slots() -> set[str]:
     """Pictures attach to page sections; the keys come from config/build.yaml."""
     from pipeline.build.inputs import load_build_config
-    return {s["key"] for s in load_build_config().get("sections") or []}
+    cfg = load_build_config()
+    # manifests saved before the overview basics (2026-12-04) name old sections (career,
+    # time_model): still valid until the images step runs again
+    return ({s["key"] for s in cfg.get("sections") or []}
+            | set((cfg.get("section_aliases") or {}).keys()))
+
+
+SLOT_PREFIXES = ("role:", "model:")      # per-card slots (overview basics contract, 2026-12-04)
 
 
 def load_manifest(programme: str, root: Path = ROOT) -> dict | None:
@@ -87,7 +94,7 @@ def entry_problems(e: dict, refs: set[str], folder: Path, known: set[str]) -> li
     upload = origin in ("upload", "generated")           # our own file: no host, no snapshot
     problems = [f"{name}: missing {key}" + (" (alt text)" if key == "alt" else "")
                 for key in (UPLOAD_REQUIRED if upload else REQUIRED) if not e.get(key)]
-    if e.get("slot") and e["slot"] not in known:
+    if e.get("slot") and e["slot"] not in known and not str(e["slot"]).startswith(SLOT_PREFIXES):
         problems.append(f"{name}: unknown slot {e['slot']!r}")
     url = e.get("source_url") or ""
     hosts = STOCK_HOSTS if origin == "pexels" else ALLOWED_HOSTS

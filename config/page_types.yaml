@@ -24,7 +24,7 @@ request_defaults:
   audience_intent: default
   journey_stage: exploring
   entry_channel: seo
-  deciding_questions: [admission, cost, time_model, recognition, career]
+  deciding_questions: [admission, cost_time, recognition, why]
   sections: {include: [], exclude: []}
   length: standard
   personalisation: "off"
@@ -43,5 +43,6 @@ next_steps:
 page_types:
   overview:
     goal: help_decide
-    sections: [hero, cost, admission, time_model, models, recognition, content, career, faq, next_step]   # order: the user, 2026-12-03
+    sections: [hero, why, why_iu, models, cost_time, admission, content, recognition, lead, faq, contact]   # overview basics, the user 2026-12-04
+    interactive: finder        # finder | calculator | boxes: the one interactive slot (later A/B)
     next_step: {exploring: secure_place, comparing: advisor, deciding: apply}

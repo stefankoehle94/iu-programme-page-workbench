@@ -86,7 +86,7 @@ def pick_keywords(candidates, facts, templates, allowed_statuses):
 
     best_per_section = {}
     for c in backed:
-        if (c["keyword"] not in used and c["section"] not in ("head", "next_step")
+        if (c["keyword"] not in used and c["section"] not in ("head", "next_step", "contact")
                 and c["target"] not in ("faq", "cta")):
             best_per_section.setdefault(c["section"], c)
     for c in list(best_per_section.values())[:limits["max_secondary"]]:

@@ -215,7 +215,7 @@ def _apply_overrules(cands, picked, facts, templates, allowed_statuses, overrule
         c = by_kw[kw]
         fields = list(dict.fromkeys(field_of[i] for i in ids))
         extra = {"target": "title", "section": "head"} if want == "primary" else {}
-        if want == "secondary" and c["section"] in ("head", "next_step"):
+        if want == "secondary" and c["section"] in ("head", "next_step", "contact"):
             extra = {}
         picked.append({**c, **extra, "fact_ids": ids, "priority": want, "must_appear": True,
                        "score": pick_score(c, len(ids), templates["intent_weight"]),

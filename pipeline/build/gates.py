@@ -210,6 +210,8 @@ def _targets(html: str) -> dict:
     faq = soup.find("section", attrs={"data-section": "faq"})
     t["faq"] = " ".join(h.get_text(" ") for h in faq.find_all("h3")) if faq else ""
     t["cta"] = " ".join(a.get_text(" ") for a in soup.find_all(attrs={"data-cta": "primary"}))
+    # the page's closing section holds the primary CTA (next_step before 2026-12-04, contact now)
+    t["end"] = list(t["sections"])[-1] if t["sections"] else None
     return t
 
 
@@ -228,10 +230,10 @@ def _keyword_text(entry: dict, t: dict) -> tuple[str, str] | None:
     if target == "faq":
         return "faq questions", t["faq"]
     if target == "cta":
-        sec = sec or "next_step"
+        sec = sec or t["end"]
         if sec not in t["sections"]:
             return None
-        text = t["sections"][sec] + (" " + t["cta"] if sec == "next_step" else "")
+        text = t["sections"][sec] + (" " + t["cta"] if sec == t["end"] else "")
         return f"cta ({sec})", text
     if target in ("section", "heading"):
         if not sec or sec not in t["sections"]:
@@ -745,7 +747,20 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
                                   min_fit)] + (
         # FAQ from the questions file: only a page built with one has a plan; without it the
         # catalogue row "faq" has no member result and shows "not run" (never a pass)
-        [_check_faq(page)] if "faq_plan" in page else [])
+        [_check_faq(page)] if "faq_plan" in page else []) + _basics_gates(page, facts_by_id, build_cfg, html)
+
+
+def _basics_gates(page: dict, facts_by_id: dict, build_cfg: dict | None, html: str = "") -> list:
+    """The overview basics checks (2026-12-04), on a page built with the basics blocks (it has
+    a "hero" block). A page without them keeps its catalogue rows "not run"."""
+    if "hero" not in page:
+        return []
+    from pipeline.build import basics_checks as b
+    cfg = build_cfg or {}
+    return [b.check_fact_once(page), b.check_hook_framing(page, cfg),
+            b.check_faq_answer_first(page, cfg), b.check_no_risk_stats(page, facts_by_id, cfg),
+            b.check_layer_cards(page, facts_by_id, cfg), b.check_mock_honest(html, cfg),
+            b.check_images_logged(page, facts_by_id, cfg)]
 
 
 def _check_faq(page: dict) -> CheckResult:

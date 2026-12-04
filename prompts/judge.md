@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 12 (2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 13 (2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -74,6 +74,12 @@ plainer words is `supported`; plain words are not an added claim.
 The CTA buttons („Studienplatz sichern", „Studienbroschüre anfordern") are fixed by the user
 (2026-12-03): never list a button label as pressure or any other tone finding. A sentence
 that adds urgency around them („jetzt schnell", a deadline) still is one.
+
+## Overview basics (2026-12-04)
+The `hook` (when the payload has one, as sentence id `hook`) is a framing line: it must carry no
+claim, number or promise; a hook that does is `framing_has_claim`. An FAQ answer to a yes/no
+question that doesn't open with „Ja" or „Nein" is a `style` tone finding (evidence: its first
+words); the code checks it too.
 
 ## Output
 JSON matching the schema: `sentences` (every sentence id exactly once), `coverage` and `tone`.

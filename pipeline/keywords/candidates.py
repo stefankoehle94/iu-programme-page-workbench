@@ -65,11 +65,20 @@ def placeable_target(target: str, section: str, keyword: str, prog_words: set[st
     return target
 
 
+def _end_section() -> str:
+    """The section that closes the page with the primary CTA (config/build.yaml end_section)."""
+    from pipeline.build.inputs import load_build_config
+    return load_build_config().get("end_section") or "next_step"
+
+
+END_SECTION = _end_section()
+
+
 def _section(topic_cfg: dict, target: str) -> str:
     if target in HEAD_TARGETS:
         return "head"
     if target == "cta":
-        return "next_step"
+        return END_SECTION
     return topic_cfg["section"]
 
 
@@ -101,6 +110,12 @@ def _template_applies(t: dict, level: str | None, excluded: set[str]) -> bool:
     return not any(n["field"] in excluded for n in t["needs"])
 
 
+def _field_topics() -> dict:
+    """fact field -> its deciding question topic (config/fact_fields.yaml)."""
+    data = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8")) or {}
+    return {f["key"]: f.get("question") for f in data.get("fields") or [] if isinstance(f, dict)}
+
+
 def _match_topic(question: str, topics: dict, sections: dict, excluded: set[str] = frozenset()):
     """First topic with a hint in the question -> (topic, fact fields that can answer it).
 
@@ -113,7 +128,11 @@ def _match_topic(question: str, topics: dict, sections: dict, excluded: set[str]
         if isinstance(hints, dict):
             fields = [f for h, fs in hints.items() if _has_word(h, q) for f in fs]
         else:
-            fields = sections.get(cfg["section"], []) if any(_has_word(h, q) for h in hints) else []
+            # a section can hold several topics (cost_time: cost and time, 2026-12-04): only
+            # the section's fields of THIS topic (config/fact_fields.yaml `question`) answer it
+            topic_of = _field_topics()
+            fields = [f for f in sections.get(cfg["section"], []) if topic_of.get(f) == topic] \
+                if any(_has_word(h, q) for h in hints) else []
         fields = [f for f in fields if f not in excluded]     # only fields of this degree
         if fields:
             return topic, list(dict.fromkeys(fields))
