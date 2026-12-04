@@ -211,7 +211,7 @@ check_groups:
   - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest]}
   - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing]}
   - {key: readability, label: "Readability", checks: [readability]}
-  - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing]}
+  - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing, internal_links, heading_order, title_meta_length, structured_data, image_alt]}
   - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged]}
   - {key: performance, label: "Performance", checks: [lighthouse]}
 
@@ -220,7 +220,7 @@ check_groups:
 # owner from here. members = the code checks behind a row (they keep running, and every gate
 # still blocks on its own); the row's status is its worst member, a missing member = not run.
 # hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
-# as a pipeline error. Count: 24 rows, 20 visible (faq 2026-12-03; overview basics 2026-12-04).
+# as a pipeline error. Count: 29 rows, 25 visible (faq 2026-12-03; overview basics, SEO 2026-12-04).
 # seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
 checks:
   claims_backed:
@@ -332,6 +332,51 @@ checks:
     pass_example: "1–2 times in a section."
     fail_example: "5 times in one section."
     owner: writer
+  internal_links:
+    label: "Links to the right IU pages"
+    group: seo_keywords
+    members: [internal_links]
+    ui_line: "Every study model page and the IU pages our facts come from are linked, with link text that says where it goes."
+    threshold: "A link to each study model page and each IU page named in build.yaml internal_links; no link text from text_rules.yaml seo.vague_anchors; every target a saved source or study model page"
+    pass_example: "„Mehr zum Fernstudium“, „Studieren ohne Abitur an der IU“."
+    fail_example: "„hier“, or a link to a page we never saved."
+    owner: code
+  heading_order:
+    label: "Headings in order"
+    group: seo_keywords
+    members: [heading_order]
+    ui_line: "One H1, then H2 → H3 without skipping a level."
+    threshold: "Exactly one h1 and it comes first; no skipped level"
+    pass_example: "H1, an H2 per section, H3 for cards."
+    fail_example: "An H2 followed by an H4."
+    owner: code
+  title_meta_length:
+    label: "Title and meta description fit"
+    group: seo_keywords
+    members: [title_meta_length]
+    ui_line: "Title and meta description are short enough to show in full."
+    threshold: "Title ≤ 60, meta description ≤ 155 characters (config text_rules.yaml seo)"
+    pass_example: "A 52-character title."
+    fail_example: "A 72-character title."
+    owner: writer
+  structured_data:
+    label: "Structured data from facts"
+    group: seo_keywords
+    members: [structured_data]
+    ui_line: "The page's JSON-LD (study programme, breadcrumb, FAQ) says only what the page shows, each value a fact."
+    threshold: "Valid JSON-LD of the types in build.yaml structured_data.types; every value equals a fact on the page or the visible FAQ word for word"
+    pass_example: "EducationalOccupationalProgram with the degree, the shortest duration and the regular prices from the table."
+    fail_example: "Course markup, or a price no fact on the page gives."
+    owner: code
+  image_alt:
+    label: "Pictures have alt text"
+    group: seo_keywords
+    members: [image_alt]
+    ui_line: "Every picture has IU's alt text, or is marked decorative with an empty alt."
+    threshold: "Every img has alt; empty alt only on a picture marked decorative"
+    pass_example: "alt „Frau lernt zu Hause am Laptop“."
+    fail_example: "A picture with no alt attribute."
+    owner: code
   one_primary_cta:
     label: "One clear next step"
     group: structure
@@ -485,6 +530,13 @@ check_fixes:
   layer_cards:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   mock_honest:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   images_logged:     {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  # SEO checks (2026-12-04): links, JSON-LD, alt and heading order are built by code (a fail is a
+  # pipeline bug); title and meta length are the writer's (the reviser shortens them)
+  internal_links:    {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  heading_order:     {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  title_meta_length: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  structured_data:   {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  image_alt:         {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
 # Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.
@@ -618,3 +670,22 @@ lighthouse_fix:
 term_research:
   sitemaps: ["https://www.iu.de/sitemap.xml", "https://www.kmk.org/sitemap.xml"]
   max_pages: 3
+
+# Internal links (SEO check internal_links, 2026-12-04): a link to the IU page a fact comes from,
+# for these fields only, with this link text (says where it goes). Never an invented URL: only a
+# fact's own iu.de source; the study model pages come from model_links (the model cards).
+internal_links:
+  fact_fields: [admission_ohne_abitur, funding, trial_month]
+  anchors:
+    admission_ohne_abitur: "Studieren ohne Abitur an der IU"
+    funding: "Finanzierung des Studiums an der IU"
+    trial_month: "Probemonat an der IU"
+
+# Structured data (SEO check structured_data, 2026-12-04; Control's research: Google's course
+# markup excludes degree overview pages, so no Course). JSON-LD built in code from the page's
+# facts (pipeline/build/seo.py). FAQPage is optional (FAQ rich results stopped in 2026) and only
+# word for word from the visible FAQ. Nothing here promises a rich result.
+structured_data:
+  types: [EducationalOccupationalProgram, BreadcrumbList, FAQPage]
+  faq_page: true
+  breadcrumb_home: {name: "Startseite", url: "https://www.iu.de/"}

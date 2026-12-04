@@ -747,10 +747,13 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
                                   min_fit)] + (
         # FAQ from the questions file: only a page built with one has a plan; without it the
         # catalogue row "faq" has no member result and shows "not run" (never a pass)
-        [_check_faq(page)] if "faq_plan" in page else []) + _basics_gates(page, facts_by_id, build_cfg, html)
+        [_check_faq(page)] if "faq_plan" in page else []) + _basics_gates(page, facts_by_id, build_cfg, html, rules=rules, source_urls=source_urls,
+                        sources_cfg=sources_cfg)
 
 
-def _basics_gates(page: dict, facts_by_id: dict, build_cfg: dict | None, html: str = "") -> list:
+def _basics_gates(page: dict, facts_by_id: dict, build_cfg: dict | None, html: str = "", *,
+                  rules: dict | None = None, source_urls: dict | None = None,
+                  sources_cfg: dict | None = None) -> list:
     """The overview basics checks (2026-12-04), on a page built with the basics blocks (it has
     a "hero" block). A page without them keeps its catalogue rows "not run"."""
     if "hero" not in page:
@@ -760,7 +763,18 @@ def _basics_gates(page: dict, facts_by_id: dict, build_cfg: dict | None, html: s
     return [b.check_fact_once(page), b.check_hook_framing(page, cfg),
             b.check_faq_answer_first(page, cfg), b.check_no_risk_stats(page, facts_by_id, cfg),
             b.check_layer_cards(page, facts_by_id, cfg), b.check_mock_honest(html, cfg),
-            b.check_images_logged(page, facts_by_id, cfg)]
+            b.check_images_logged(page, facts_by_id, cfg)] + _seo_gates(page, facts_by_id, cfg, html,
+                                                                       rules, source_urls, sources_cfg)
+
+
+def _seo_gates(page, facts_by_id, cfg, html, rules, source_urls, sources_cfg) -> list:
+    """SEO checks the agents fix themselves (2026-12-04; pipeline/build/seo.py)."""
+    from pipeline.build import seo
+    rules = rules if rules is not None else load_rules()
+    return [seo.check_internal_links(html, page, source_urls or {}, rules),
+            seo.check_heading_order(html), seo.check_title_meta_length(page, rules),
+            seo.check_structured_data(html, facts_by_id, cfg, sources_cfg or {}),
+            seo.check_image_alt(html)]
 
 
 def _check_faq(page: dict) -> CheckResult:

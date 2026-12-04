@@ -11,7 +11,9 @@
 {% if h.proof %}<ul class="proof" data-proof>{% for p in h.proof %}<li data-kind="{{ p.kind }}" data-fact-ids="{{ p.fact_id }}">{{ p.label }}</li>{% endfor %}</ul>{% endif %}
 {% endmacro %}
 
-{% macro img(pic, w=640, h=360) %}{% if pic and pic.src %}<img src="{{ pic.src }}" alt="{{ pic.alt }}" width="{{ w }}" height="{{ h }}" loading="lazy">{% if pic.ai %}<span class="ai-label">KI-generiert</span>{% endif %}{% endif %}{% endmacro %}
+{% macro more_links(page, key) %}{% for l in page.internal_links or [] if l.section == key %}<p class="more-link"><a href="{{ l.url }}" data-internal-link data-fact-ids="{{ l.fact_id }}">{{ l.anchor }}</a></p>{% endfor %}{% endmacro %}
+
+{% macro img(pic, w=640, h=360) %}{% if pic and pic.src %}<img src="{{ pic.src }}" alt="{{ pic.alt or '' }}"{% if pic.decorative %} data-decorative{% endif %} width="{{ w }}" height="{{ h }}" loading="lazy">{% if pic.ai %}<span class="ai-label">KI-generiert</span>{% endif %}{% endif %}{% endmacro %}
 
 {% macro role_cards(page, pics) %}
 {% if page.role_cards %}<ul class="cards roles" data-role-cards>
