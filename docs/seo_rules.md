@@ -15,6 +15,16 @@ Each rule says where it comes from. "Ours" = a house rule, not a Google requirem
 
 Scoring: 5 items × 20 points (`seo.points_per_item`, DRAFT). Not checked yet (later phases): near-duplicates.
 
+## Guideline update A (2026-12-04, approved "Yes, send all")
+
+| Rule | Source | Check | Last checked |
+|---|---|---|---|
+| S1 Links are real `<a href>` with text that says where they go; study model pages and the IU pages for admission, financing and trial month are linked from the section that talks about them | Google link best practices | `internal_links` | 2026-12-04 |
+| S3 A visible line „Stand der Angaben: <Monat Jahr> · IU Internationale Hochschule" from the newest check date of the facts the page cites; publisher IU, no person names | Google: creating helpful, people-first content („Who"): https://developers.google.com/search/docs/fundamentals/creating-helpful-content | `stand_line` (code) | 2026-12-04 |
+| S4 An outside-world number keeps its publisher and „Stand" in the sentence | GEO paper (KDD 2024), effect disputed | writer rule 5g, `external_framing` | 2026-12-04 |
+| S6 Important content is text: every fact the finder uses also shows outside it (cards, table, text) | Google AI features docs | `finder_text` (code) | 2026-12-04 |
+| S2, S5 | see the SEO checks below | `structured_data`, `heading_order`, `title_meta_length` | 2026-12-04 |
+
 ## SEO checks the agents fix themselves (2026-12-04)
 
 Approved by the user 2026-12-04 ("Yes"), via Control. Code: `pipeline/build/seo.py`; catalogue group "SEO & keywords". Limits live in `config/text_rules.yaml` `seo` and `config/build.yaml` (`internal_links`, `structured_data`), so a later research round can change them without code.

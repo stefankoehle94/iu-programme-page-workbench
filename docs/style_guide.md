@@ -141,6 +141,17 @@ Each rule: one line, why (source), a good and a bad German example.
 - **Why at IU** (`why_iu`): 3–5 IU offer facts, one per sentence, the model named where the fact
   is model-specific; no comparison with other universities, no adjectives about IU.
 
+### 16. Hard-fact copy (guideline update, the user approved 2026-12-04: "Yes, send all")
+Source: `docs/reviews/2026-12-04_guideline-update-proposal.md` (sections C and E). Checks: `pipeline/build/guide_checks.py`.
+- **C5 Hard fact first** (check `hard_fact_first`): each section's first sentence carries its most decisive fact, then what it means for the reader. *Control's call 2026-12-04:* in a section with a table or block, that lead sentence may repeat exactly ONE of its values; `fact_once` still fails any further repeat.
+- **C6 A fact in every paragraph** (check `fact_density`): prose paragraphs in why, why_iu, admission, content, recognition and FAQ answers each cite a fact. A code-built table or block counts as its section's hard fact; lead and contact are exempt.
+- **C7 No vague filler** (check `vague_filler`, list in `config/text_rules.yaml` `vague_filler`).
+- **C8 Hook and chips together** (check `hook_chips`): the hook line, then the 3 chips directly under it; never a slogan alone.
+- **C9 Trade-offs in numbers** (check `tradeoff_numbers`, words in `tradeoff_words`): „flexibel" only with the hours, months or euros a fact gives.
+- **C1 Front-load**, **C2 what the fact means for you**, **C4 microcopy only from facts**: wording rules for the writer and reviser; the judge reports them as `style` findings.
+- Gut: „Das Fernstudium kostet regulär ab 259 € im Monat; im Dualen Studium zahlst Du 0 €. So planst Du Deine Kosten genau."
+- Schlecht: „Dich erwarten vielfältige Möglichkeiten und ein flexibles Studium."
+
 ## Part 2 — Calls to action (CTA)
 
 ### Which CTA per journey stage
@@ -172,13 +183,26 @@ Gate `one_primary_cta` (approved 2026-12-03, "Yes, same CTA up to 3×"): the but
 - Gut: three identical „Studienplatz sichern" buttons (hero, after cost, end), with „Studienbroschüre anfordern" as an outline button beside it in the hero and at the end.
 - Schlecht: „Studienplatz sichern", „Studienbroschüre anfordern" and „Beratung buchen" as three equal primary buttons.
 
+### Primary vs secondary (table E, approved 2026-12-04; check `cta_roles`)
+| | Primary | Secondary |
+|---|---|---|
+| Label | „Studienplatz sichern" | „Studienbroschüre anfordern" |
+| Look | filled button | outline button, never more prominent than the primary |
+| Where | hero, after cost & time, end (max 3) | hero (next to the primary) and the lead/brochure section |
+| For whom | visitors who have decided | visitors still exploring |
+- Never two filled buttons side by side; no third button type (advice, apply).
+- **K2/K3:** model cards, the finder result and contact (Studienberatung) use text links or the form, never a button; the finder result pre-fills the form.
+- **K4:** the mobile sticky bar (primary only, after the hero leaves the screen, hidden while a form field has focus) is an A/B idea, off by default (`config/build.yaml` `cta.sticky_bar: false`, check `sticky_bars`). Swapping primary and secondary is an A/B idea too (`docs/experiment_plan.md`).
+
 ### The CTA's own words
 - Verb + object, the result is clear: „Studienplatz sichern", „Studienbroschüre anfordern". Under the button one line: what you get and that it is free and without obligation (only if IU's form confirms it).
 - No urgency („jetzt sofort"), no price promise next to the button (rule 7; R-UCPD).
 
-## Part 3 — DRAFT design and interaction rules (proposal 2026-12-02, NOT approved, unchanged)
+## Part 3 — Design and interaction rules (proposal 2026-12-02; D1, D2, D3, D6, D7, D10 approved by the user 2026-12-04)
 
-> Status: **DRAFT, waiting for Stefan's approval.** Not enforced by any check yet. Not added through the rule-improvement loop (§3.5); if Stefan wants these rules, they go through that loop like any other change. Numbers marked *(ours)* are our own proposals, not taken from a source. Evidence, source keys (R-…) and strength ratings are in `docs/design_system.md` (Parts 2–3). If approved, rules that can be counted should move to `config/` and get a planted-error test.
+> **Approved 2026-12-04** ("Yes, send all", guideline update U3 = D2, U5 = D1, D3, D6, D7, D10). Checks: D2 → `deciding_open`; D3 → `model_equal_weight`; D6 → the Lighthouse accessibility audit (contrast, target size) and `image_alt`; D7 → `sticky_bars`; D10 → `finder_rules`. **D1 is not counted:** it needs a browser to measure screens, and in the approved section order admission is section 6 (raised to Control 2026-12-04). New from the update: **U1** lead form (≤ 4 required fields, one column, `required`/`type=email`, inline validation after leaving a field, errors clear when fixed; check `lead_form`); **U4** the hero shows the page continues (the section nav follows it; check `continue_cue`). U2 (2-step vs 1-step form) is an A/B idea (`docs/experiment_plan.md`).
+>
+> The other drafts (D4, D5, D8, D9, D11, D12) stay **DRAFT, waiting for Stefan's approval.** Not enforced by any check yet. Not added through the rule-improvement loop (§3.5); if Stefan wants these rules, they go through that loop like any other change. Numbers marked *(ours)* are our own proposals, not taken from a source. Evidence, source keys (R-…) and strength ratings are in `docs/design_system.md` (Parts 2–3). If approved, rules that can be counted should move to `config/` and get a planted-error test.
 
 Layout and content order
 - D1. The 5 deciding facts (admission, cost, time model/duration, recognition, career) are visible in the first two screens *(ours, based on NN/g's 74 % viewing-time figure)*, as text, not inside a brochure. (G1, G3; R-NNG-SCROLL, R-RNL-2025)

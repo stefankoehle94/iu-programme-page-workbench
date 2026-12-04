@@ -44,7 +44,9 @@ def test_fact_once_chip_plus_sentence_other_section_passes():
 
 
 def test_fact_once_sentence_repeats_table_value_same_section_fails():
-    page = _page(cost_time=[_s("s1", "Das Fernstudium kostet regulär 399 € im Monat.", ["f_price"])])
+    # C5 (Control's call 2026-12-04): the LEAD sentence may repeat one table value; a later one may not
+    page = _page(cost_time=[_s("s1", "Im Dualen Studium zahlt der Praxispartner.", ["f_fund"]),
+                            _s("s2", "Das Fernstudium kostet regulär 399 € im Monat.", ["f_price"])])
     page["sections"][0]["table"] = [{"model": "Fernstudium", "field": "price", "value": "399 € im Monat",
                                     "fact_id": "f_price"}]
     r = check_fact_once(page)

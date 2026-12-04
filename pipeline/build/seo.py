@@ -102,7 +102,10 @@ def check_internal_links(html: str, page: dict, known_urls: dict, rules: dict) -
 def set_seo(page: dict, facts, programme: dict, build_cfg: dict) -> None:
     """What the code-built SEO parts read (in place): the programme name, the admission facts
     for programPrerequisites, the internal links."""
+    from pipeline.build.guide_checks import fact_date
     page["seo"] = {"name": programme.get("name") or "",
+                   # S3: each fact's check date, for the „Stand der Angaben“ line (render)
+                   "dates": {f["id"]: fact_date(f) for f in facts or [] if fact_date(f)},
                    "admission": [{"value": str(f["value"]), "fact_id": f["id"]}
                                  for f in sorted(facts or [], key=lambda x: x["id"])
                                  if str(f.get("field") or "").startswith("admission")

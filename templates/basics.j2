@@ -17,7 +17,7 @@
 
 {% macro role_cards(page, pics) %}
 {% if page.role_cards %}<ul class="cards roles" data-role-cards>
-{% for r in page.role_cards %}<li class="card" data-fact-ids="{{ r.fact_ids | join(' ') }}">{% if r.image %}{{ img(pics.get(r.image)) }}{% endif %}<details><summary><h3>{{ r.role }}</h3></summary><p>{{ r.text }}</p></details></li>
+{% for r in page.role_cards %}<li class="card" data-fact-ids="{{ r.fact_ids | join(' ') }}">{% if r.image %}{{ img(pics.get(r.image)) }}{% endif %}<details data-extra><summary><h3>{{ r.role }}</h3></summary><p>{{ r.text }}</p></details></li>
 {% endfor %}</ul>{% endif %}
 {% endmacro %}
 
@@ -118,17 +118,17 @@
 
 {% macro lead_form(page, pics, mock_note) %}
 <div class="lead-grid">
-<form class="lead" data-lead method="post" action="/lead">
+<form class="lead" data-lead method="post" action="/lead" data-inline-validation="blur">
 <input type="hidden" name="programme" value="{{ page.programme }}">
 <input type="hidden" name="finder_answers" value="">
 <fieldset data-step="1"><legend>Schritt 1 von 2</legend>
 <label>Studienmodell, das Dich interessiert <input name="interest" type="text"></label>
-<label>Vorname <input name="first_name" type="text" autocomplete="given-name" required></label>
-<label>Nachname <input name="last_name" type="text" autocomplete="family-name" required></label>
+<label>Vorname <input name="first_name" type="text" autocomplete="given-name" required></label><span class="field-error" data-error-for="first_name" aria-live="polite"></span>
+<label>Nachname <input name="last_name" type="text" autocomplete="family-name" required></label><span class="field-error" data-error-for="last_name" aria-live="polite"></span>
 <button type="button" class="btn" data-next>Weiter</button>
 </fieldset>
 <fieldset data-step="2"><legend>Schritt 2 von 2</legend>
-<label>E-Mail <input name="email" type="email" autocomplete="email" required></label>
+<label>E-Mail <input name="email" type="email" autocomplete="email" required></label><span class="field-error" data-error-for="email" aria-live="polite"></span>
 <label>Telefon (optional) <input name="phone" type="tel" autocomplete="tel"></label>
 <label><input name="consent" type="checkbox" required> Ich bin einverstanden, dass meine Angaben für die Broschüre gespeichert werden.</label>
 <button type="submit" class="btn">Broschüre anfordern</button>
@@ -141,15 +141,35 @@
   var f = document.querySelector("[data-lead]");
   if (!f) return;
   var s1 = f.querySelector('[data-step="1"]'), s2 = f.querySelector('[data-step="2"]');
-  s2.hidden = true;
+  // a hidden step's fields are disabled, so Enter in step 1 isn't blocked by a hidden required field
+  function step2(open) {
+    s2.hidden = !open;
+    s2.querySelectorAll("input, button").forEach(function (i) { i.disabled = !open; });
+  }
+  step2(false);
   function step1Ok() {
     var ok = true;
     s1.querySelectorAll("input").forEach(function (i) { if (ok && !i.reportValidity()) ok = false; });
     return ok;
   }
-  f.querySelector("[data-next]").addEventListener("click", function () { if (step1Ok()) s2.hidden = false; });
+  // U1 inline validation: a message only after a field is left (blur); it clears as soon as
+  // the entry is fixed; a good entry is confirmed quietly (aria-invalid=false)
+  function slot(i) { return f.querySelector('[data-error-for="' + i.name + '"]'); }
+  function show(i) {
+    var s = slot(i); if (!s) return;
+    var ok = i.checkValidity();
+    i.setAttribute("aria-invalid", ok ? "false" : "true");
+    s.textContent = ok ? "" : (i.type === "email" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Bitte fülle dieses Feld aus.");
+  }
+  f.querySelectorAll("input[required]").forEach(function (i) {
+    i.addEventListener("blur", function () { if (i.value) show(i); });
+    i.addEventListener("input", function () { if (i.getAttribute("aria-invalid") === "true") show(i); });
+  });
+  f.querySelector("[data-next]").addEventListener("click", function () { if (step1Ok()) step2(true); });
   f.addEventListener("submit", function (e) {
-    if (s2.hidden) { e.preventDefault(); if (step1Ok()) s2.hidden = false; }
+    if (s2.hidden) { e.preventDefault(); if (step1Ok()) step2(true); return; }
+    var bad = Array.prototype.filter.call(f.querySelectorAll("input[required]"), function (i) { return !i.checkValidity(); });
+    if (bad.length) { e.preventDefault(); bad.forEach(show); bad[0].focus(); }
   });
 })();
 </script>

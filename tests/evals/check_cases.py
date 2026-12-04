@@ -24,6 +24,8 @@ def good_facts():
     facts["f_sm_fern"] = {**facts["f_deg"], "id": "f_sm_fern", "field": "study_models", "model": "Fernstudium",
                           "value": "Fernstudium", "quote": "Fernstudium", "layer": "study_model",
                           "url": "https://www.iu.de/bachelor/testprogramm/fernstudium/"}
+    for f in facts.values():          # S3: each source's check date (the Stand line)
+        f.setdefault("source", {})["retrieved_at"] = "2026-11-20T10:00:00Z"
     return facts
 
 
@@ -49,7 +51,13 @@ HOOK = "Du begleitest Menschen in schwierigen Lagen."
 def good_page():
     page = fx.edit_sentence(fx.good_page_with_fact_box(), "s7", text=fx.GOOD_EXTERNAL_SENTENCE,
                             fact_ids=[fx.EXT_FACT_ID])
-    page["hero"] = {"hook": {"text": HOOK}, "chips": [], "proof": []}   # overview basics 2026-12-04
+    # overview basics 2026-12-04; C8: the hook with its chips
+    page["hero"] = {"hook": {"text": HOOK}, "proof": [],
+                    "chips": [{"label": "Abschluss", "value": "B.A.", "fact_ids": ["f_deg"]}]}
+    # the finder (D10, S6): one question from a fact the page also shows as text
+    page["interactive"] = {"kind": "finder", "questions": [
+        {"id": "time", "text": "Wie viel Zeit hast Du?", "fact_ids": ["f_dur"],
+         "options": [{"label": "Viel", "models": ["Fernstudium"]}, {"label": "Wenig", "models": ["Fernstudium"]}]}]}
     from pipeline.build.blocks import build_model_cards
     from pipeline.build.loop import model_links
     links = model_links(list(good_facts().values()))
@@ -69,6 +77,8 @@ def good_page():
     page = with_faq(page)
     from pipeline.build.seo import set_seo          # SEO checks 2026-12-04: JSON-LD, internal links
     set_seo(page, list(good_facts().values()), fx.PROGRAMME, fx.legacy_build_cfg())
+    # C9: a trade-off word with its number
+    page = fx.edit_sentence(page, "s5", text="Du planst flexibel: Das Studium dauert 36, 48 oder 72 Monate.")
     return page
 
 
@@ -286,6 +296,105 @@ def bad_image_alt():
     def no_alt(soup):
         del soup.find("img")["alt"]
     return _html_edit(no_alt)
+
+
+def bad_stand_line():
+    """Planted: the Stand line names a person."""
+    def person(soup):
+        soup.find(attrs={"data-stand": True}).string = "Stand der Angaben: November 2026 · geprüft von Max Muster"
+    return _html_edit(person)
+
+
+def bad_finder_text():
+    """Planted: the finder's fact is nowhere else on the page."""
+    page = good_page()
+    page["interactive"]["questions"][0]["fact_ids"] = ["f_nc"]
+    return inputs(page=page)
+
+
+def bad_lead_form():
+    """Planted: the phone number is required too (5 required fields)."""
+    def phone(soup):
+        soup.find(attrs={"name": "phone"})["required"] = ""
+    return _html_edit(phone)
+
+
+def bad_deciding_open():
+    """Planted: the admission answer in a closed box."""
+    def close(soup):
+        sec = soup.find("section", attrs={"data-section": "admission"}) or soup.find("section", attrs={"data-section": "recognition"})
+        sec.find("p").wrap(soup.new_tag("details"))
+    return _html_edit(close)
+
+
+def bad_continue_cue():
+    """Planted: nothing after the hero shows the page goes on."""
+    def drop(soup):
+        soup.find(attrs={"data-continue-cue": True}).decompose()
+    return _html_edit(drop)
+
+
+def bad_model_equal_weight():
+    """Planted: a „Beliebt" badge on one model."""
+    def badge(soup):
+        soup.find(attrs={"data-model-cards": True}).find("li").append(" Beliebt")
+    return _html_edit(badge)
+
+
+def bad_sticky_bars():
+    """Planted: a second sticky bar (a mobile CTA bar while the flag is off)."""
+    def bar(soup):
+        soup.find("main").append(BeautifulSoup('<div data-sticky-cta></div>', "html.parser"))
+    return _html_edit(bar)
+
+
+def bad_finder_rules():
+    """Planted: the finder asks for an email to show a result."""
+    def email(soup):
+        soup.find(attrs={"data-interactive": "finder"}).append(
+            BeautifulSoup('<input type="email" name="email">', "html.parser"))
+    return _html_edit(email)
+
+
+def bad_hard_fact_first():
+    """Planted: admission starts with framing."""
+    page = good_page()
+    sec = next(s for s in page["sections"] if s["key"] == "admission")
+    sec["sentences"].insert(0, {"id": "s96", "text": "Der Einstieg ist gut zu schaffen.", "type": "framing", "fact_ids": []})
+    return inputs(page=page)
+
+
+def bad_fact_density():
+    """Planted: a recognition paragraph of framing only."""
+    page = good_page()
+    sec = next(s for s in page["sections"] if s["key"] == "recognition")
+    sec["sentences"] += [{"id": "s97", "text": "Das ist gut zu wissen.", "type": "framing", "fact_ids": []},
+                         {"id": "s98", "text": "So kannst Du gut planen.", "type": "framing", "fact_ids": []}]
+    return inputs(page=page)
+
+
+def bad_vague_filler():
+    """Planted: „vielfältige" in a sentence."""
+    return inputs(page=_edit("s8", text="Lies in Ruhe nach, welche vielfältigen Wege zu Dir passen."))
+
+
+def bad_hook_chips():
+    """Planted: the hook without its chips."""
+    page = good_page()
+    page["hero"]["chips"] = []
+    return inputs(page=page)
+
+
+def bad_tradeoff_numbers():
+    """Planted: „flexibel" with no number."""
+    return inputs(page=_edit("s8", text="Du studierst flexibel und liest in Ruhe nach."))
+
+
+def bad_cta_roles():
+    """Planted: a third button type."""
+    def third(soup):
+        soup.find("main").append(BeautifulSoup('<a class="cta" data-cta="advice" href="#">Beratung buchen</a>', "html.parser"))
+    return _html_edit(third)
 
 
 def bad_lighthouse():

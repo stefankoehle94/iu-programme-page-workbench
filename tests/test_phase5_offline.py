@@ -53,9 +53,11 @@ class EchoRunner:
             if sec["key"] in ("next_step", "contact"):
                 sents = [{"text": "Lies in Ruhe nach, was zu Dir passt.", "type": "framing",
                           "fact_ids": []}]
-            elif sec["key"] == "cost_time":      # the table shows the numbers (fact_once, 2026-12-04)
+            elif sec["key"] == "cost_time" and not facts:   # the table shows the numbers (fact_once)
                 sents = [{"text": "Hier siehst Du Kosten und Dauer im Überblick.", "type": "framing",
                           "fact_ids": []}]
+            elif sec["key"] == "cost_time":      # C5: lead with ONE fact (Control's call 2026-12-04)
+                sents = [{"text": facts[0]["quote"], "type": "fact", "fact_ids": [facts[0]["id"]]}]
             elif facts and sec["key"] != "faq":
                 sents = [{"text": facts[0]["quote"], "type": "fact", "fact_ids": [facts[0]["id"]]}]
             else:
