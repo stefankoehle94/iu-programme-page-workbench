@@ -64,6 +64,12 @@ def classify(field: dict, doc: dict, sources_cfg: dict, rules: list[dict]) -> di
                 "reason": f"save {wait[0]['url']} by hand as {wait[0]['file']}, then run "
                           "the facts step again"}
     if field.get("authority") == "external":
+        from pipeline.facts import load_exceptions
+        exc = [n for n, e in load_exceptions().items() if key in (e.get("fields") or [])]
+        if exc:                 # an approved exception says which pages may show it
+            return {"status": "not_found",
+                    "reason": f"the pages the exception {exc[0]} allows were read again; "
+                              "none shows it"}
         mine = [r for r in rules if key in (r.get("fields") or [])]
         live = [r for r in mine if r.get("kind") != "disabled"]
         if not _hosts_for(key, sources_cfg) and not live:

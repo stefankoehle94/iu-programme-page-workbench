@@ -159,3 +159,13 @@ def test_cli_exit_codes(monkeypatch):
         raise ValueError("unknown fact fields")
     monkeypatch.setattr(rmod, "research", boom)
     assert run.main(["research", "--programme", "x", "--fields", "zz"]) == 2
+
+
+def test_proof_badge_field_missing_is_a_plain_gap(tmp_path):
+    """rating/award are covered by the approved exception proof_badge_from_iu (the user
+    2026-12-04): when iu.de shows none it is a gap, never a new approval card."""
+    _write(tmp_path, [])
+    res = research("x", ["rating", "award"], root=tmp_path, run_facts=lambda s: 0)
+    assert {k: v["status"] for k, v in res.items()} == {"rating": "not_found",
+                                                       "award": "not_found"}
+    assert "proof_badge_from_iu" in res["rating"]["reason"]
