@@ -608,3 +608,13 @@ framing_never: [kostenlos, gratis, günstig, ohne, nc, staatlich, anerkannt, akk
 # page is thrown away. 0 = audit only.
 lighthouse_fix:
   rounds: 1
+
+# Term research during a build (Control 2026-12-04, the user: "Yes"; pipeline/build/term_research.py).
+# A term the judge asks to explain without a glossary entry is looked up on approved hosts only:
+# saved snapshots first, then these sitemaps (hosts already approved in config/sources.yaml; no
+# host is added here). An approved page whose address holds every word of the term is fetched
+# through fetch_all (allowlist, robots.txt, hash) into data/glossary/sources; at most max_pages
+# per term. A sitemap index is followed one level, same host.
+term_research:
+  sitemaps: ["https://www.iu.de/sitemap.xml", "https://www.kmk.org/sitemap.xml"]
+  max_pages: 3

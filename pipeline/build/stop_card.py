@@ -51,8 +51,19 @@ def stop_card(report: dict, cfg: dict) -> dict | None:
     if first:
         action["for"] = first["name"]
         action["why"] = first.get("why_not_fixed")
-    return {"title": "Not released",
+    card = {"title": "Not released",
             "stopped": report.get("stopped") or (report.get("decision") or {}).get("reason"),
             "rounds": _rounds(report),
             "routes": {i["name"]: route(i, cfg) for i in items},
             "action": action}
+    # term research (2026-12-04): a host only the user can approve, or a term no approved host
+    # defines (the reviser used a plainer word meanwhile)
+    tr = report.get("term_research") or []
+    approvals = [{"host": h, "term": t["term"], "question": f"Approve {h} as a source?"}
+                 for t in tr if t.get("result") == "unapproved_host" for h in t.get("hosts") or []]
+    gaps = [{"term": t["term"], "why": t.get("why")} for t in tr if t.get("result") == "not_found"]
+    if approvals:
+        card["approvals"] = approvals
+    if gaps:
+        card["term_gaps"] = gaps
+    return card
