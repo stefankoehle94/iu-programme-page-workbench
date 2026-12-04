@@ -137,6 +137,18 @@ def run_gate(root: Path, runner, models: dict, *, min_rate: float, run_judge=Non
     return decision
 
 
+def summary(gate: dict) -> dict:
+    """What report.json keeps (the page's 'What the agents did' line): the decision and the
+    passed/total counts per eval, never the full results."""
+    out = {k: gate.get(k) for k in ("status", "use", "reason", "changed")}
+    counts = {name: {"passed": r.get("passed"), "total": r.get("total")}
+              for name, r in (gate.get("results") or {}).items()
+              if isinstance(r, dict) and "passed" in r and "total" in r}
+    if counts:
+        out["counts"] = counts
+    return out
+
+
 def _evaluate(changed, runner, models, min_rate, run_judge, run_loop, results) -> str | None:
     """E2 when the judge prompt changed, then E1. The reason a set fails, or None."""
     if JUDGE in changed:

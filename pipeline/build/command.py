@@ -221,7 +221,7 @@ def _build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = N
                         feedback=page_wishes(root, slug), rules=gate_rules)
     result["report"]["term_gaps"] = term_gaps
     if gate is not None:
-        result["report"]["prompt_gate"] = {k: gate.get(k) for k in ("status", "use", "reason", "changed")}
+        result["report"]["prompt_gate"] = prompt_gate.summary(gate)
     # every FAQ change since the last build, with its reason (data/questions/<slug>.changes.jsonl)
     fp = result["report"].get("faq_plan") or {}
     if questions is not None:

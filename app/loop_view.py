@@ -495,3 +495,104 @@ def gate_results_html(runs: dict) -> str:
         return "<p class='wb-small'>No run has gate results yet: the next Create page or Rebuild writes them.</p>"
     return ("<table class='wb-pages'><thead><tr><th>Programme</th><th>Step</th><th>Result</th>"
             "<th>Why</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
+# ---------- 'What the agents did': two short lines (Control 2026-12-04, the user: "easy to read
+# and the section should be quite short") ----------
+
+def _count(c) -> tuple[int, int] | None:
+    if isinstance(c, dict) and isinstance(c.get("passed"), int) and isinstance(c.get("total"), int):
+        return c["passed"], c["total"]
+    return None
+
+
+def _gate_reason(gate: dict) -> str:
+    """The rejection in a few words: from the counts, else from the logged reason."""
+    counts = gate.get("counts") if isinstance(gate.get("counts"), dict) else {}
+    reason = str(gate.get("reason") or "")
+    j = _count(counts.get("judge"))
+    m = re.search(r"judge eval (\d+)/(\d+)", reason)
+    if reason.startswith("judge eval") and (j or m):
+        p, t = j or (int(m.group(1)), int(m.group(2)))
+        need = re.search(r"below (\d+%)", reason)
+        return f"{p}/{t} judge cases passed" + (f", {need.group(1)} needed" if need else "")
+    if reason.startswith("loop regression"):
+        lo = _count(counts.get("loop"))
+        if lo:
+            return f"{lo[1] - lo[0]} of {lo[1]} repair cases failed"
+        n = len(reason.split(" — ")[0].split(": ", 1)[-1].split("; "))
+        return f"{n} repair case{'s' if n != 1 else ''} failed"
+    return "see the prompt gate log"
+
+
+def prompt_gate_line(gate) -> str | None:
+    """report.prompt_gate in one line, or None (no gate ran for this build)."""
+    if not isinstance(gate, dict):
+        return None
+    status = gate.get("status")
+    used = ("the last good version was used" if gate.get("use") == "active"
+            else "no earlier good version, so the new one was used")
+    if status == "unchanged":
+        return "Prompt tests: no change since the last build"
+    if status == "accepted":
+        counts = gate.get("counts") if isinstance(gate.get("counts"), dict) else {}
+        parts = [f"{c[0]}/{c[1]} {label} cases" for key, label in (("judge", "judge"), ("loop", "repair"))
+                 if (c := _count(counts.get(key)))]
+        return "Prompt tests: passed" + (f" ({', '.join(parts)})" if parts else "")
+    if status == "rejected":
+        return f"Prompt tests: new prompt rejected ({_gate_reason(gate)}); {used}"
+    if status == "not_run":
+        return f"Prompt tests: not run (the tests didn't finish); {used}"
+    return None
+
+
+_FIT = {"image_fit_other_page": "from another programme's page",
+        "image_fit_other_programme": "names another programme"}
+
+
+def picture_skips(sel_log) -> dict | None:
+    """The image fit (E6) in one line plus details for the fold, or None. Counted: distinct
+    pictures left out for coming from another programme's page or naming another programme.
+    A slot misfit (fit entries) is only a try for one spot, the picture may sit in another:
+    it shows in the fold, never in the count. Seals, logos and SVGs were always left out."""
+    if not isinstance(sel_log, dict):
+        return None
+    rows = [r for key in ("candidates", "fit")
+            for r in (sel_log.get(key) if isinstance(sel_log.get(key), list) else [])
+            if isinstance(r, dict) and isinstance(r.get("rule"), str)]
+    skipped, seen = [], set()
+    for r in rows:
+        if r["rule"] in _FIT and not r.get("kept") and (r.get("image_id"), r["rule"]) not in seen:
+            seen.add((r.get("image_id"), r["rule"]))
+            skipped.append(r)
+    tries = [r for r in rows if r["rule"] == "image_fit_slot"]
+    if skipped:
+        by: dict = {}
+        for r in skipped:
+            by[r["rule"]] = by.get(r["rule"], 0) + 1
+        why = (_FIT[next(iter(by))] if len(by) == 1
+               else ", ".join(f"{n} {_FIT[k]}" for k, n in by.items()))
+        details = [str(r.get("reason") or r["rule"]) for r in skipped] + \
+            [f"Tried for the {r.get('slot') or 'a'} spot, not used there: {r.get('reason') or 'no reason logged'}"
+             for r in tries]
+        return {"line": f"Pictures: {len(skipped)} skipped ({why})", "details": details}
+    if any(r["rule"] == "image_fit_hub_unknown" for r in rows):
+        return {"line": "Pictures: page check not run (this programme's own page is unknown)", "details": []}
+    return None
+
+
+def agents_did_extra_html(gate, sel_log) -> str:
+    """At most two short lines for 'What the agents did'; the picture details in a fold.
+    Empty when there's nothing to say."""
+    from html import escape
+    out = []
+    line = prompt_gate_line(gate)
+    if line:
+        out.append(f"<p class='wb-small'>{escape(line)}</p>")
+    pics = picture_skips(sel_log)
+    if pics:
+        out.append(f"<p class='wb-small'>{escape(pics['line'])}</p>")
+        if pics["details"]:
+            out.append("<details class='wb-small'><summary>Which pictures and why</summary><ul>"
+                       + "".join(f"<li>{escape(d)}</li>" for d in pics["details"]) + "</ul></details>")
+    return "".join(out)

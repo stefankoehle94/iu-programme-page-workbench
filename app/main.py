@@ -892,6 +892,11 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
     research = loop_view.research_lines(res, labels)
     kept = loop_view.kept_round(rep)              # None: never another round's numbers
     target = (_cfg("config/text_rules.yaml").get("readability") or {}).get("target_min")
+    try:      # the image fit (E6): pictures skipped, read only
+        sel = json.loads((ROOT / "data" / "images" / slug / "selection_log.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        sel = None
+    extra = loop_view.agents_did_extra_html(rep.get("prompt_gate"), sel)
     with st.expander(f"What the agents did · {loop_view.stop_sentence(rep)}"):
         st.html("<ul class='wb-findings'>" + "".join(f"<li>{escape(x)}</li>" for x in lines)
                 + "</ul>"
@@ -900,7 +905,8 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
                    + "</b></p><ul class='wb-findings'>"
                    + "".join(f"<li>{escape(x)}</li>" for x in research) + "</ul>" if research else "")
                 + f"<p class='wb-small'>{escape(loop_view.fresh_line(rep))}</p>"
-                + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>")
+                + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>"
+                + extra)
 
 
 def how_the_agents_work(progress) -> None:
