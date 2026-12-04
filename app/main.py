@@ -803,6 +803,23 @@ def _feedback_chat(prog: dict, pid: str) -> None:
         st.caption("Tell the agent what's wrong with this page, in your own words. It asks back "
                    "once if it's unclear, says what it will do, and never adds facts: a fact "
                    "you ask for is looked up on the sources or asked from you.")
+        from pipeline.build.feedback import retire, wishes
+        active = wishes(ROOT, slug)
+        if active:            # the user 2026-12-04: "Yes, list with Remove"
+            st.html("<p class='wb-eyebrow'>Wishes the writer gets on every rebuild</p>")
+            for w in active:
+                line, rm = st.columns([5, 1], vertical_alignment="center")
+                line.html(f"<p class='wb-small'>“{escape(w['text'])}”"
+                          + (f" · {escape(w['section'])}" if w["section"] else "") + "</p>")
+                if rm.button("Remove", key=f"pd-fb-rm-{w['id']}",
+                             help="The writer no longer gets this wish from the next rebuild "
+                                  "on. It stays in the page's history."):
+                    try:
+                        retire(ROOT, slug, w["id"])
+                    except ValueError as err:
+                        st.error(f"Not removed: {err}.")
+                    else:
+                        st.rerun()
         for who, text in chat.history:
             st.chat_message("user" if who == "user" else "assistant").write(text)
         if chat.needs_scope():

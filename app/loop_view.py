@@ -167,7 +167,12 @@ def stop_card_context(report, programme: str, cfg) -> dict | None:
             "tried": round_lines(report, cfg) or [NR],
             "why_not": why,
             "ways": [f"{act.get('label') or 'Rebuild the page'}"
-                     + (f": for {_label(act['for'], cfg)}" if act.get("for") else "")]}
+                     + (f": for {_label(act['for'], cfg)}" if act.get("for") else "")],
+            # term research (Control 2026-12-04): listed only, no button until the user says
+            # which approval flow a host goes to
+            "approvals": [a for a in card.get("approvals") or []
+                          if isinstance(a, dict) and a.get("host")],
+            "term_gaps": [g for g in card.get("term_gaps") or [] if isinstance(g, dict)]}
 
 
 def kept_round(report) -> dict | None:
