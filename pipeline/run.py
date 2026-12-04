@@ -382,10 +382,11 @@ def cmd_create(a) -> int:
         except ValueError as e:
             print(e)
             return 2
+    from pipeline.step_gates import gates_for
     out = create.create_page(slug, log=print, volume=a.volume, approve_usd=a.approve_usd,
                              research_fn=create.default_research,
                              questions_fn=create.default_question_research,
-                             refresh=a.refresh)
+                             refresh=a.refresh, gates=gates_for(ROOT))
     if a.page:
         from pipeline.build import command
         command._log_built(slug, entry["request"], a.page, True, ROOT)

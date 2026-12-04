@@ -1,0 +1,395 @@
+"""A "good enough?" gate after every step before Write (the user 2026-12-04: "This needs to be
+build in asap ... the loops need to be efficient no need to go through all when only one might
+not have a satisfying result"). A failed gate re-runs only its own step, only for what is
+missing; the other steps never run twice."""
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+import yaml
+
+from pipeline import step_gates
+from pipeline.decisions import append_decision, load_decisions, open_exceptions
+from tests.test_create import ALL_BUILT, FakeRunner, go as _go, report
+
+REPO = Path(__file__).resolve().parents[1]
+ALL = {**ALL_BUILT, "images": True}
+
+
+# ---------- the gates themselves ----------
+
+@pytest.fixture
+def root(tmp_path):
+    (tmp_path / "config").mkdir()
+    for f in ("settings.yaml", "fact_fields.yaml", "build.yaml"):
+        shutil.copy(REPO / "config" / f, tmp_path / "config" / f)
+    (tmp_path / "config/programmes.yaml").write_text(yaml.safe_dump(
+        {"programmes": [{"slug": "zz", "name": "Z", "degree": "B.A.",
+                         "hub_url": "https://www.iu.de/bachelor/zz/"}]}), "utf-8")
+    return tmp_path
+
+
+def _snapshot(root, sid, url=None, **meta):
+    d = root / "data/sources" / sid
+    d.mkdir(parents=True)
+    (d / "snapshot.html").write_text("<html></html>", "utf-8")
+    import hashlib
+    (d / "text.txt").write_text("x", "utf-8")
+    m = {"url": url or f"https://www.iu.de/{sid}/", "fetched_at": "2026-12-04T10:00:00Z",
+         "hash": "sha256:" + hashlib.sha256(b"<html></html>").hexdigest(), "tier": 1, "fetch_method": "http", "status": 200, **meta}
+    (d / "meta.json").write_text(json.dumps(m), "utf-8")
+    from pipeline.fetch import verify_snapshot
+    assert verify_snapshot(d) == [], verify_snapshot(d)          # the fixture itself is good
+    return d
+
+
+def test_research_gate_passes_with_the_programmes_own_pages(root):
+    _snapshot(root, "hub", programme="zz", role="hub")
+    _snapshot(root, "other", programme="else", role="hub")
+    assert step_gates.research_gate("zz", root)["ok"] is True
+
+
+def test_plant_research_gate_fails_on_a_broken_hub_page(root):
+    (_snapshot(root, "hub", programme="zz", role="hub") / "text.txt").unlink()
+    g = step_gates.research_gate("zz", root)
+    assert g["ok"] is False and g["missing"] == ["hub"] and g["retry"] is True
+
+
+def test_plant_research_gate_fails_without_a_hub_page(root):
+    _snapshot(root, "model", programme="zz", role="model")
+    g = step_gates.research_gate("zz", root)
+    assert g["ok"] is False and "hub" in g["reason"]
+
+
+def _facts(root, rows):
+    (root / "data/facts").mkdir(parents=True, exist_ok=True)
+    (root / "data/facts/zz.json").write_text(json.dumps(
+        {"facts": [{"id": f"f{i}", "field": f, "status": s} for i, (f, s) in enumerate(rows)]}),
+        "utf-8")
+
+
+def _top(root):
+    from pipeline.facts import load_fields, top_facts_for
+    s = yaml.safe_load((root / "config/settings.yaml").read_text("utf-8"))
+    return top_facts_for(s["top_facts"], "B.A.", load_fields())
+
+
+def test_facts_gate_passes_when_every_top_fact_is_usable(root):
+    _facts(root, [(f, "approved") for f in _top(root)])
+    assert step_gates.facts_gate("zz", root)["ok"] is True
+
+
+def test_plant_facts_gate_names_the_missing_top_facts(root):
+    top = _top(root)
+    _facts(root, [(f, "approved") for f in top[1:]] + [(top[0], "rejected")])
+    g = step_gates.facts_gate("zz", root)
+    assert g["ok"] is False and g["missing"] == [top[0]] and g["retry"] is True
+
+
+def test_facts_gate_counts_a_gap_the_user_accepted(root):
+    top = _top(root)
+    _facts(root, [(f, "approved") for f in top[1:]])
+    dec = root / "data/decisions"
+    e = append_decision(dec, "zz", step="facts", subject=f"field:{top[0]}", action="exception",
+                        exception_kind="top_fact_gap", reason="gap", evidence={"field": top[0]})
+    append_decision(dec, "zz", step="facts", subject=f"field:{top[0]}", action="resolve",
+                    reason="publish without it", evidence={}, overrules=e["id"], who="user")
+    assert step_gates.facts_gate("zz", root)["ok"] is True
+
+
+def test_plant_facts_gate_without_a_fact_file(root):
+    g = step_gates.facts_gate("zz", root)
+    assert g["ok"] is False and g["retry"] is False
+
+
+def _keywords(root, doc):
+    (root / "data/keywords").mkdir(parents=True, exist_ok=True)
+    (root / "data/keywords/zz.json").write_text(json.dumps(doc), "utf-8")
+
+
+def test_keywords_gate_needs_a_primary_keyword(root):
+    _keywords(root, {"programme": "zz", "keywords": [{"keyword": "zz studieren", "priority": "primary"}]})
+    assert step_gates.keywords_gate("zz", root)["ok"] is True
+
+
+@pytest.mark.parametrize("doc", [None, [], {"keywords": []},
+                                 {"keywords": [{"keyword": "a", "priority": "secondary"}]}])
+def test_plant_keywords_gate_fails_without_a_usable_plan(root, doc):
+    if doc is not None:
+        _keywords(root, doc)
+    g = step_gates.keywords_gate("zz", root)
+    assert g["ok"] is False and g["retry"] is False          # the same inputs give the same plan
+
+
+def test_images_gate_needs_the_manifest(root):
+    assert step_gates.images_gate("zz", root)["ok"] is False
+    d = root / "data/images/zz"
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"images": []}), "utf-8")
+    assert step_gates.images_gate("zz", root)["ok"] is True
+
+
+def test_tries_come_from_settings():
+    s = yaml.safe_load((REPO / "config/settings.yaml").read_text("utf-8"))
+    assert set(s["step_gates"]["tries"]) == {"research", "facts", "images", "seo"}
+    gates = step_gates.gates_for(REPO)
+    assert {k: v["tries"] for k, v in gates.items()} == s["step_gates"]["tries"]
+
+
+# ---------- the create run: efficient retries ----------
+
+def gate(results):
+    """A fake gate that answers from a list, one per call; records the calls."""
+    seq = list(results)
+    calls = []
+
+    def g(slug, root=None):
+        calls.append(slug)
+        return seq.pop(0) if len(seq) > 1 else seq[0]
+    g.calls = calls
+    return g
+
+
+OK = {"ok": True, "missing": [], "reason": "", "retry": True}
+
+
+def bad(missing=("x",), retry=True, reason="not good enough"):
+    return {"ok": False, "missing": list(missing), "reason": reason, "retry": retry}
+
+
+def run(tmp_path, runner, gates, research=None):
+    report(tmp_path, "auto_released")
+
+    def wrap(step, args):
+        nxt = tmp_path / "next_report.json"
+        if step == "write" and nxt.exists():
+            d = tmp_path / "pages" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "report.json").write_text(nxt.read_text("utf-8"), "utf-8")
+        return runner(step, args)
+    from pipeline.create import create_page
+    return create_page("x", runner=wrap, built=ALL, decisions_dir=tmp_path / "dec",
+                       pages_dir=tmp_path / "pages", research_fn=research, gates=gates)
+
+
+def all_ok(**over):
+    g = {s: {"check": gate([OK]), "tries": 1} for s in ("research", "facts", "images", "seo")}
+    g.update(over)
+    return g
+
+
+def test_plant_a_failed_gate_reruns_only_its_own_step(tmp_path):
+    r = FakeRunner()
+    out = run(tmp_path, r, all_ok(research={"check": gate([bad(["model"]), OK]), "tries": 2}))
+    assert r.calls == ["research", "research", "facts", "images", "seo", "write"]
+    assert out["status"] == "ready_to_publish"
+
+
+def test_plant_facts_gate_researches_only_the_missing_fields_before_write(tmp_path):
+    asked, order = [], []
+    r = FakeRunner()
+
+    def research(slug, fields):
+        asked.append(fields)
+        order.append(len(r.calls))
+        return {f: {"status": "found"} for f in fields}
+    run(tmp_path, r, all_ok(facts={"check": gate([bad(["price"]), OK]), "tries": 1}), research)
+    assert asked == [["price"]]
+    assert r.calls == ["research", "facts", "images", "seo", "write"]     # facts never re-run
+    assert order == [2]                                                    # before images/write
+
+
+def test_plant_gate_still_failing_stops_before_write(tmp_path):
+    r = FakeRunner()
+    out = run(tmp_path, r, all_ok(seo={"check": gate([bad(retry=False, reason="no primary keyword")]),
+                                       "tries": 2}))
+    assert r.calls == ["research", "facts", "images", "seo"]               # no retry, no write
+    assert out["status"] == "exception" and out["stopped_at"] == "seo"
+    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert ex["exception_kind"] == "step_failed" and "no primary keyword" in ex["reason"]
+    assert ex["evidence"]["gate"]["ok"] is False
+
+
+def test_retries_stop_at_the_configured_tries(tmp_path):
+    r = FakeRunner()
+    out = run(tmp_path, r, all_ok(images={"check": gate([bad()]), "tries": 2}))
+    assert r.calls == ["research", "facts", "images", "images", "images"]
+    assert out["stopped_at"] == "images"
+
+
+def test_images_exit_1_is_retried_before_it_stops(tmp_path):
+    class Flaky(FakeRunner):
+        def __call__(self, step, args):
+            self.calls.append(step)
+            return (1 if step == "images" and self.calls.count("images") == 1 else 0), "x"
+    r = Flaky()
+    out = run(tmp_path, r, all_ok(images={"check": gate([OK]), "tries": 1}))
+    assert r.calls == ["research", "facts", "images", "images", "seo", "write"]
+    assert out["status"] == "ready_to_publish"
+
+
+def test_facts_gaps_still_go_on_to_write_and_are_not_researched_twice(tmp_path):
+    asked = []
+
+    def research(slug, fields):
+        asked.append(fields)
+        return {f: {"status": "not_found", "reason": "none"} for f in fields}
+    card = {"title": "x", "stopped": "x", "rounds": [], "action": {"button": "upload_source"},
+            "routes": {"top_facts": "facts_research"}}
+    report(tmp_path, "exception", "top facts are gaps", stop_card=card,
+           rounds=[{"round": 1, "failed": []}])
+    (tmp_path / "next_report.json").write_text(json.dumps(
+        {"status": "exception", "decision": {"status": "exception", "reason": "gaps",
+                                             "top_fact_gaps": ["price"]},
+         "stop_card": card, "rounds": [{"round": 1, "failed": []}]}), "utf-8")
+    r = FakeRunner({"write": 1})
+
+    def wrap(step, args):
+        if step == "write":
+            d = tmp_path / "pages" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "report.json").write_text((tmp_path / "next_report.json").read_text("utf-8"), "utf-8")
+        return r(step, args)
+    from pipeline.create import create_page
+    create_page("x", runner=wrap, built=ALL, decisions_dir=tmp_path / "dec",
+                pages_dir=tmp_path / "pages", research_fn=research,
+                gates=all_ok(facts={"check": gate([bad(["price"])]), "tries": 1}))
+    assert asked == [["price"]] and r.calls.count("write") == 1
+
+
+def test_gate_results_are_saved_for_the_workbench(tmp_path):
+    run(tmp_path, FakeRunner(), all_ok(research={"check": gate([bad(["model"]), OK]), "tries": 2}))
+    doc = json.loads((tmp_path / "pages/x/step_gates.json").read_text("utf-8"))
+    assert [g["step"] for g in doc["gates"]] == ["research", "facts", "images", "seo"]
+    assert doc["gates"][0]["tries_used"] == 1 and doc["gates"][0]["ok"] is True
+    assert doc["gates"][0]["history"][0]["missing"] == ["model"]
+
+
+def test_no_gates_keeps_the_old_flow(tmp_path):
+    report(tmp_path, "auto_released")
+    r = FakeRunner()
+    _go(tmp_path, r, built=ALL)
+    assert r.calls == ["research", "facts", "images", "seo", "write"]
+
+
+def test_real_runs_use_the_gates(monkeypatch):
+    """Create page, Rebuild (create --page) and create --all all pass the configured gates."""
+    from pipeline import create, run as cli
+    seen = []
+    monkeypatch.setattr(create, "create_page",
+                        lambda slug, **kw: seen.append(kw.get("gates")) or
+                        {"status": "ready_to_publish", "stopped_at": None})
+    monkeypatch.setattr(create, "create_all",
+                        lambda slugs, **kw: seen.append(kw.get("gates")) or {"programmes": []})
+    slug = yaml.safe_load((REPO / "config/programmes.yaml").read_text("utf-8"))["programmes"][0]["slug"]
+    cli.main(["create", "--programme", slug])
+    create.main(slug)
+    create.main_all()
+    assert len(seen) == 3 and all(g and set(g) == {"research", "facts", "images", "seo"} for g in seen)
+
+
+def _if_present(root, fields):
+    f = root / "config/settings.yaml"
+    s = yaml.safe_load(f.read_text("utf-8"))
+    s["top_facts_if_present"] = fields
+    f.write_text(yaml.safe_dump(s), "utf-8")
+
+
+def test_top_fact_if_present_is_not_needed_when_the_programme_has_no_such_fact(root):
+    _if_present(root, ["professional_recognition"])
+    _facts(root, [(f, "approved") for f in _top(root)])
+    assert step_gates.facts_gate("zz", root)["ok"] is True
+
+
+def test_plant_top_fact_if_present_is_needed_once_the_programme_has_it(root):
+    _if_present(root, ["professional_recognition"])
+    _facts(root, [(f, "approved") for f in _top(root)] + [("professional_recognition", "rejected")])
+    g = step_gates.facts_gate("zz", root)
+    assert g["ok"] is False and g["missing"] == ["professional_recognition"]
+
+
+# ---------- review fixes ----------
+
+def test_plant_gate_research_needs_the_user_reaches_the_card(tmp_path):
+    card = {"title": "x", "stopped": "x", "rounds": [], "action": {"button": "upload_source"},
+            "routes": {"top_facts": "facts_research"}}
+    (tmp_path / "next_report.json").write_text(json.dumps(
+        {"status": "exception", "decision": {"status": "exception", "reason": "gaps",
+                                             "top_fact_gaps": ["price"]},
+         "stop_card": card, "rounds": [{"round": 1, "failed": []}]}), "utf-8")
+    r = FakeRunner({"write": 1})
+
+    def wrap(step, args):
+        if step == "write":
+            d = tmp_path / "pages" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "report.json").write_text((tmp_path / "next_report.json").read_text("utf-8"), "utf-8")
+        return r(step, args)
+    from pipeline.create import create_page
+    create_page("x", runner=wrap, built=ALL, decisions_dir=tmp_path / "dec",
+                pages_dir=tmp_path / "pages",
+                research_fn=lambda s, f: {"price": {"status": "needs_hand_save", "url": "https://x.test/"}},
+                gates=all_ok(facts={"check": gate([bad(["price"])]), "tries": 1}))
+    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert ex["evidence"]["research"]["price"]["status"] == "needs_hand_save"
+    assert ex["evidence"]["research_needs_user"][0]["field"] == "price"
+
+
+def test_plant_gate_research_error_is_retried_after_write(tmp_path):
+    asked = []
+
+    def research(slug, fields):
+        asked.append(fields)
+        if len(asked) == 1:
+            raise RuntimeError("offline")
+        return {f: {"status": "not_found", "reason": "none"} for f in fields}
+    card = {"title": "x", "stopped": "x", "rounds": [], "action": {"button": "upload_source"},
+            "routes": {"top_facts": "facts_research"}}
+    (tmp_path / "next_report.json").write_text(json.dumps(
+        {"status": "exception", "decision": {"status": "exception", "reason": "gaps",
+                                             "top_fact_gaps": ["price"]},
+         "stop_card": card, "rounds": [{"round": 1, "failed": []}]}), "utf-8")
+    r = FakeRunner({"write": 1})
+
+    def wrap(step, args):
+        if step == "write":
+            d = tmp_path / "pages" / "x"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "report.json").write_text((tmp_path / "next_report.json").read_text("utf-8"), "utf-8")
+        return r(step, args)
+    from pipeline.create import create_page
+    create_page("x", runner=wrap, built=ALL, decisions_dir=tmp_path / "dec",
+                pages_dir=tmp_path / "pages", research_fn=research,
+                gates=all_ok(facts={"check": gate([bad(["price"])]), "tries": 1}))
+    assert asked == [["price"], ["price"]]
+
+
+def test_research_exit_failure_is_not_rerun_and_keeps_the_gate(tmp_path):
+    r = FakeRunner({"research": 1})
+    out = run(tmp_path, r, all_ok(research={"check": gate([OK]), "tries": 2}))
+    assert r.calls == ["research"] and out["stopped_at"] == "research"
+    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert ex["evidence"]["gate"]["step"] == "research"
+
+
+def test_research_gate_finds_a_hub_by_its_url(root):
+    _snapshot(root, "saved", url="https://www.iu.de/bachelor/zz/", fetch_method="hand-saved")
+    assert step_gates.research_gate("zz", root)["ok"] is True
+
+
+def test_broken_model_page_is_a_warning_not_a_stop(root):
+    _snapshot(root, "hub", programme="zz", role="hub")
+    (_snapshot(root, "model", programme="zz", role="model") / "text.txt").unlink()
+    g = step_gates.research_gate("zz", root)
+    assert g["ok"] is True and g["warnings"] == ["model"]
+
+
+def test_stale_gate_file_is_removed_at_the_start(tmp_path):
+    d = tmp_path / "pages/x"
+    d.mkdir(parents=True)
+    (d / "step_gates.json").write_text('{"gates": [{"step": "old"}]}', "utf-8")
+    from pipeline.create import create_page
+    create_page("x", runner=FakeRunner(), built={**ALL, "research": False},
+                decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages", gates=all_ok())
+    assert not (d / "step_gates.json").exists()
