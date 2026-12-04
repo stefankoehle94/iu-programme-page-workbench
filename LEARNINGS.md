@@ -1,6 +1,7 @@
 # Learnings: test run
 
 ## What worked
+- Overview basics F1 (2026-12-04): reading facts from page STRUCTURE (headings, card bounds, image alts) instead of the LLM gave exact lists (24 cities, 3 roles) on two programmes with one rule set; a second programme's real page in the fixtures proved no subject-specific code.
 - A suite-wide conftest that strips API keys makes "no paid call in tests" a guarantee, not a habit.
 - Part 1 (2026-12-02): rendering every screen against a made-up programme in a temporary data folder (WORKBENCH_ROOT) caught paths that only worked for the real programmes.
 - Workbench v2: asking for the owner's job-to-be-done (8 steps) gave a better UI than building from the file structure. Ask for the JTBD before the first screen.
@@ -47,6 +48,7 @@
   A test that runs the loop and checks its moves against the diagram keeps the picture true.
 
 ## What went wrong
+- Overview basics F1 (2026-12-04): the first extractor read the city list, the virtual campus and role texts from the whole block, not the quote: the last role absorbed the footer and "virtual campus" was claimed outside its quote. A reviewer found it; bound every reading to its own card/quote and plant that case.
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
   position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
 - A doc's check count (13) was arithmetic on a miscount; count from config in a test instead.
