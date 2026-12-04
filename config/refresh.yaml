@@ -27,3 +27,19 @@ volume_retry_days: 7     # after a paid attempt, wait this long before trying ag
 
 state_file: data/refresh/last_checked.json
 runs_dir: data/runs
+
+# E9 change significance (the user approved "All core evals" 2026-12-04). A changed page is
+# compared with the text kept from before (previous_text.txt). After removing what matches
+# these patterns, no difference = cosmetic = no rebuild. A fact quote from this page that is
+# gone = fact_changed = rebuild. Any other text change = content_changed = rebuild (new text may
+# hold new facts). No earlier text kept = rebuild. Every call is logged. Edit freely.
+change_significance:
+  ignore_patterns:
+    # (a plain date like a start date is NOT ignored: only dates in "Stand:"-type phrases,
+    # timestamps and copyright lines are)
+    - '\b\d{4}-\d{2}-\d{2}T[\d:.]+Z?'                         # ISO timestamps
+    - '\b\d{1,2}:\d{2}(:\d{2})?\s?(Uhr)?\b'                  # times
+    - '(©|\(c\)|Copyright)\s*\d{4}(\s*[-–]\s*\d{4})?'       # copyright years
+    - '\b(Stand|Zuletzt aktualisiert|Last updated|Aktualisiert)\s*:?\s*\S+'
+    - '\b(utm_[a-z]+|gclid|fbclid|_ga|sessionid|sid)=[\w.-]+'   # tracking ids
+    - '\b[0-9a-f]{16,}\b'                                    # hashes, cache busters

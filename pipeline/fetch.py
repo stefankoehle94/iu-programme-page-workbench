@@ -263,7 +263,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
               pause_seconds: float = 1.0, transport=None,
               independent: list[dict] | None = None, renderer=None, retries: int = 2,
               backoff_seconds: float = 2.0, manifest_name: str | None = None,
-              reuse: bool = False) -> dict:
+              reuse: bool = False, quality: dict | None = None) -> dict:
     """Fetch hubs, discovered model pages, IU-wide pages and independent official pages;
     write snapshots + manifest.
 
@@ -404,6 +404,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             time.sleep(pause_seconds)
             render = extra.pop("render", False)
             host = urlsplit(url).netloc.lower()
+            pdf = None
             if render:
                 if renderer is None:
                     return fail(url, "needs a browser renderer (pip install playwright)")
@@ -448,9 +449,42 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                     info["pdf_hash"] = "sha256:" + hashlib.sha256(pdf).hexdigest()
                 else:
                     html = r.text
+            if quality and pdf is None:
+                # E5 (the user approved "All core evals" 2026-12-04): a cookie wall, error
+                # page, too-short page or page without main content does not count. Once more
+                # with the browser; still bad -> not saved, the earlier snapshot stays.
+                from pipeline.snapshot_quality import describe, quality_problems
+                exempt = {h.lower() for h in quality.get("exempt_hosts") or []}
+                bad = [] if host in exempt else quality_problems(html, quality)
+                if bad and not render and renderer is not None:
+                    def same_host(h: str) -> bool:
+                        return same_site(host, h) and h.lower() not in hand_only
+                    try:
+                        out = renderer(url, user_agent, same_host)
+                        r_final, r_html, r_status = (*out, 200) if len(out) == 2 else out
+                    except Exception as e:  # noqa: BLE001 - browser errors are many kinds
+                        r_status, r_final, r_html = None, url, ""
+                        info["quality_browser_error"] = str(e)
+                    if r_status == 200 and urlsplit(r_final).netloc.lower() == host:
+                        first = [p["check"] for p in bad]
+                        bad = quality_problems(r_html, quality)   # judge the browser's page
+                        if not bad:
+                            final, html = r_final, r_html
+                            info = {**extra, "fetch_method": "browser",
+                                    "quality_refetch": first}
+                if bad:
+                    return fail(url, "snapshot quality: " + describe(bad) +
+                                (" (also with the browser)" if renderer is not None and not render
+                                 else ""))
             if _clean(final) != _clean(url):
                 info["redirected_to"] = final
+            old_text = None
+            if old_hash and old_hash != _hash(html) and (saved / "text.txt").exists():
+                old_text = (saved / "text.txt").read_text(encoding="utf-8")
             d = write_snapshot(out_dir, url, html, _now(), tier, info)
+            if old_text is not None:
+                # E9: the text before the change, so refresh can tell cosmetic from real changes
+                (d / "previous_text.txt").write_text(old_text, encoding="utf-8")
             if not render and pdf is not None:
                 (d / "source.pdf").write_bytes(pdf)          # the original, kept as proof
             if old_hash and old_hash != _hash(html):

@@ -9,6 +9,7 @@ import yaml
 
 from pipeline.browser import playwright_renderer
 from pipeline.fetch import DEFAULT_USER_AGENT, fetch_all, import_hand_saved, verify_snapshot
+from pipeline.snapshot_quality import load_quality
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -59,7 +60,7 @@ def cmd_fetch(args) -> int:
                          backoff_seconds=settings.get("backoff_seconds", 2.0),
                          user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
                          pause_seconds=settings.get("pause_seconds", 1.0),
-                         reuse=args.reuse)
+                         reuse=args.reuse, quality=load_quality())
     for slug, entry in manifest["programmes"].items():
         search = entry.get("hub_search")
         if search:
@@ -469,6 +470,34 @@ def cmd_source_evals(args) -> int:
     return 0 if entry["status"] == "approved" else 3
 
 
+def cmd_extractor_evals(args) -> int:
+    """E4: run the real extractor on the labelled fixture pages and record the run (the test
+    suite re-scores it offline). Exit 0 = the prompt is cleared, 3 = below the thresholds."""
+    from pipeline import extractor_evals as ee
+    from pipeline.extract import Extractor
+    from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
+    cfg = ee.load_config()
+    model = _load("models.yaml")["agents"]["extractor"]
+    ex = Extractor(cached_runner(claude_code_runner), model,
+                   ROOT / "data" / "cache" / "extractor_evals")
+    try:
+        record = ee.run_evals(ex, cfg, sources_cfg=_load("sources.yaml"))
+    except ClaudeUnavailable as e:
+        print(f"STOPPED: {e}")
+        return 2
+    path = ROOT / cfg["record"]
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    s = record["scores"]
+    for cid, c in s["cases"].items():
+        print(f"  {cid}: precision {c['precision']}, recall {c['recall']}"
+              + (f", wrong {c['wrong']}" if c["wrong"] else "")
+              + (f", missed {[m['field'] for m in c['missed']]}" if c["missed"] else ""))
+    problems = ee.gate(record, cfg)
+    print(f"overall: precision {s['precision']}, recall {s['recall']} -> "
+          + ("cleared" if not problems else "BLOCKED: " + "; ".join(problems)))
+    return 0 if not problems else 3
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -538,6 +567,9 @@ def main(argv=None) -> int:
     rc.add_argument("--page", required=True, help="the page's registry id (request_id)")
     rc.add_argument("--no-lighthouse", action="store_true")
     rc.set_defaults(func=cmd_recheck)
+    xe = sub.add_parser("extractor-evals", help="E4: score the extractor on labelled pages "
+                        "(run after every extractor prompt change)")
+    xe.set_defaults(func=cmd_extractor_evals)
     se_ = sub.add_parser("source-evals", help="approve a new source host by the six source "
                          "evals; --list shows the results, --refresh re-runs changed ones")
     se_.add_argument("--page", help="the page on the new host that would be used")

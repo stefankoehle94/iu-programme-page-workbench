@@ -1,0 +1,31 @@
+# E4 extractor evals: labelled expected facts (the user approved "All core evals" 2026-12-04).
+# Each label is a fact a careful reader finds on the saved page; `must` = words its value must
+# contain (every word is on the page: test_labels_are_on_the_page). Scoring counts only the
+# labelled fields of each case, so a field left out here is never counted against the model.
+cases:
+  - id: soziale-arbeit_fernstudium
+    fixture: basics/sa_fernstudium.html.gz
+    meta: {programme: soziale-arbeit, role: model, model: fernstudium,
+           url: "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/"}
+    labels:
+      - {field: degree, must: ["B.A."]}
+      - {field: ects, must: ["180"]}
+      # one label per time model: a value may name one of them or all of them
+      - {field: duration, must: ["36"]}
+      - {field: duration, must: ["48"]}
+      - {field: duration, must: ["72"]}
+      - {field: price, must: ["351"]}
+      - {field: price, must: ["308"]}
+      - {field: price, must: ["235"]}
+      - {field: trial_month, must: ["Monat"]}
+      - {field: nc, must: ["NC"]}
+      - {field: admission_ohne_abitur, must: ["Berufserfahrung"]}
+      - {field: study_start, must: ["jederzeit"]}
+  - id: psychologie_hub
+    fixture: basics/psy_hub.html.gz
+    meta: {programme: psychologie, role: hub,
+           url: "https://www.iu.de/bachelor/psychologie/"}
+    labels:
+      - {field: degree, must: ["B.Sc."]}
+      - {field: nc, must: ["NC"]}
+      - {field: admission_ohne_abitur, must: ["Berufserfahrung"]}

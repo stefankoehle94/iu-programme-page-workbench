@@ -1,0 +1,24 @@
+# E5 snapshot quality (the user approved "All core evals" 2026-12-04). A saved page counts only
+# when none of these problems is found; otherwise it is fetched once more with the browser
+# (playwright) and, still bad, NOT saved (the earlier snapshot stays) and logged. Edit freely.
+checks:
+  - id: error_page
+    description: "The page is an error page (404, access denied, server error)."
+  - id: cookie_wall
+    description: "Only a cookie/consent banner is there; the real text is hidden behind it."
+  - id: too_short
+    description: "The page has too little text to be a real content page."
+  - id: no_main_content
+    description: "The page has no main part (no <main>, <article> or <h1>)."
+# words in the <title> or first heading that mark an error page
+# (a status number counts only at the very start of the title or heading: "Über 500 Partner" is fine)
+error_markers: '^\s*(Fehler|Error)?\s*(404|403|500|503)\b|Seite nicht gefunden|Page not found|\bNot Found\b|Zugriff verweigert|Access denied|\bForbidden\b|Fehler beim Laden|Service Unavailable|Internal Server Error'
+# id/class of cookie/consent layers (their text is not page content)
+# matched against each id/class word from its start; <html>, <body> and any element holding
+# most of the page text are never treated as a consent layer
+consent_selector: '^(cookie|consent|cmp-|cmpbox|usercentrics|onetrust|didomi|borlabs|privacy-banner)'
+consent_words: 'Cookie|Einwilligung|Datenschutzeinstellungen|Consent|Zustimmen|Akzeptieren'
+min_text_chars: 400           # visible text outside consent layers
+main_content: [main, article, h1]
+# hosts whose real pages are legitimately short or plain (none so far); listed = not checked
+exempt_hosts: []

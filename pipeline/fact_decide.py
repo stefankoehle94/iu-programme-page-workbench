@@ -221,6 +221,75 @@ def _trim_blocked(f: dict, sources_dir: Path) -> list[str]:
         + apply_valid_until({**f, "value": f.get("quote", "")})   # trimmed value already over
 
 
+def _day(f: dict, sources_dir: Path) -> str:
+    return (f.get("fetched_at") or _meta(f.get("source_id"), sources_dir).get("fetched_at")
+            or "")
+
+
+def _settle(group: list[dict], c: dict, sources_dir: Path):
+    """Apply config conflict_rules in order until the remaining facts agree.
+    -> (facts left, [(lost fact, reason)], [(fact set aside, model)])."""
+    from pipeline.facts import detect_conflicts
+    left, lost, yielded = list(group), [], []
+    tier_rank = {int(t): i for i, t in enumerate(_rules().get("conflict_tier_order") or [1, 2, 3])}
+
+    def keep(best: list[dict], rule: str, why) -> None:
+        nonlocal left
+        if not best or len(best) == len(left):
+            return
+        for f in left:
+            if f not in best:
+                lost.append((f, f"Lost a conflict by rule {rule}: {why(f, best[0])}"))
+        left = best
+
+    for rule in _rules().get("conflict_rules") or []:
+        if not detect_conflicts(left):
+            break
+        if rule == "same_page_newer":
+            newest = {}
+            for f in left:
+                u = f.get("url") or f.get("source_id")
+                newest[u] = max(newest.get(u, ""), _day(f, sources_dir))
+            keep([f for f in left if _day(f, sources_dir) == newest[f.get("url") or f.get("source_id")]],
+                 rule, lambda f, w: f"a newer snapshot of the same page ({_day(w, sources_dir)[:10]}) "
+                                    f"says {w['value']!r}; this one is from {_day(f, sources_dir)[:10]}.")
+        elif rule == "model_specific":
+            specific = [f for f in left if f.get("model")]
+            if specific and len(specific) < len(left):
+                for f in left:
+                    if not f.get("model"):
+                        yielded.append((f, c.get("model")))
+                left = specific
+        elif rule == "page_order":
+            rank = {f["id"]: KIND_RANK.get(_kind(f, sources_dir), 9) for f in left}
+            best = min(rank.values())
+            keep([f for f in left if rank[f["id"]] == best], rule,
+                 lambda f, w: f"{w['value']!r} comes from a stronger source "
+                              f"({_kind(w, sources_dir)} page beats {_kind(f, sources_dir)} page).")
+        elif rule == "tier_order":
+            def tier(f):
+                try:
+                    return int(f.get("tier"))
+                except (TypeError, ValueError):
+                    return None
+            if any(tier(f) not in tier_rank for f in left):
+                continue                  # an unknown tier can't be ranked: no guess
+            rank = {f["id"]: tier_rank[tier(f)] for f in left}
+            best = min(rank.values())
+            keep([f for f in left if rank[f["id"]] == best], rule,
+                 lambda f, w: f"{w['value']!r} comes from tier {w.get('tier')}, this one from "
+                              f"tier {f.get('tier')} (config conflict_tier_order).")
+        elif rule == "newer_date":
+            days = {f["id"]: _day(f, sources_dir)[:10] for f in left}
+            if not all(days.values()):
+                continue                  # a fact without a date: can't tell which is newer
+            best = max(days.values())
+            keep([f for f in left if days[f["id"]] == best], rule,
+                 lambda f, w: f"{w['value']!r} was read on {days[w['id']]}, this one on "
+                              f"{days[f['id']]} (the newer page wins).")
+    return left, lost, yielded
+
+
 def _user_fact(f: dict) -> bool:
     return bool(f.get("decided_by")) and f.get("status") in ACCEPTED
 
@@ -312,6 +381,8 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
 
     # 2. conflicts, recomputed on what is live now (trimmed values, the user's facts)
     live = [f for f in facts if f.get("status") in ACCEPTED]
+    for f in live:
+        f.pop("superseded_for", None)             # recomputed on every run
     outcome: dict[str, set] = {}
     note: dict[str, str] = {}
     held_groups = []
@@ -337,23 +408,37 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                     note[f["id"]] = (f"Lost a conflict by rule: {pref['decided']} "
                                      f"(kept {liked[0]['value']!r}).")
             continue
-        rank = {f["id"]: KIND_RANK.get(_kind(f, sources_dir), 9) for f in group}
-        best = min(rank.values())
-        winners = [f for f in group if rank[f["id"]] == best]
-        if len(winners) == 1:
-            w = winners[0]
-            for f in group:
-                if f is w:
-                    outcome.setdefault(f["id"], set()).add("won")
-                else:
-                    outcome.setdefault(f["id"], set()).add("lost")
-                    note[f["id"]] = (f"Lost a conflict: {w['value']!r} comes from a stronger "
-                                     f"source ({_kind(w, sources_dir)} page beats "
-                                     f"{_kind(f, sources_dir)} page).")
-        else:
-            for f in group:
+        # E3 (the user approved "All core evals" 2026-12-04): settle by the rules in
+        # config conflict_rules, in order; only what no rule settles reaches the user
+        left, lost, yielded = _settle(group, c, sources_dir)
+        for f, why in lost:
+            outcome.setdefault(f["id"], set()).add("lost")
+            note[f["id"]] = why
+        for f, model in yielded:
+            if model and model not in f.setdefault("superseded_for", []):
+                f["superseded_for"].append(model)
+            if f["id"] in decisions:
+                decisions[f["id"]].setdefault("evidence", {})["superseded_for"] = \
+                    f["superseded_for"]
+                decisions[f["id"]]["reason"] += (f" For {model} a model-specific value wins "
+                                                 "(rule model_specific); kept for the others.")
+        if detect_conflicts(left):
+            for f in left:
                 outcome.setdefault(f["id"], set()).add("held")
             held_groups.append(c)
+        else:
+            for f in left:
+                outcome.setdefault(f["id"], set()).add("won")
+    # a general fact that every model of its field replaces with its own value says nothing
+    # that is still true for any model: rejected (rule model_specific); otherwise it stays for
+    # the models without their own value, marked superseded_for the others
+    for f in live:
+        if f.get("superseded_for") and f["id"] in mine:
+            models = {g.get("model") for g in live if g["field"] == f["field"] and g.get("model")}
+            if models and models <= set(f["superseded_for"]):
+                outcome.setdefault(f["id"], set()).add("lost")
+                note[f["id"]] = ("Lost a conflict by rule model_specific: every study model "
+                                 f"({', '.join(sorted(models))}) has its own value.")
     unresolved = set()
     for fid, outs in outcome.items():
         f = mine[fid]

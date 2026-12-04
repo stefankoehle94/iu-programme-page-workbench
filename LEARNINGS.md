@@ -50,6 +50,9 @@
 - 2026-12-04 Source evals: approving hosts by fixed evals (Impressum, kind, trust chain, clean page, robots, quote) replaces per-host user approvals; each eval has its own planted failure, so a broken eval shows up alone.
 - Pure core + thin fetch runner made the evals testable without network; the runner allows the candidate host for its own fetch only and saves outside data/sources.
 
+- 2026-12-04 Core evals (E3/E4/E5/E9): every eval reads its rules from config and has a switch-off test, so a rule removed in yaml visibly changes the outcome.
+- Extractor evals: a low first score came from too-narrow labels (one label for three time models), not the model. Label each true page fact separately before judging the extractor.
+
 ## What went wrong
 - Overview basics F1 (2026-12-04): the first extractor read the city list, the virtual campus and role texts from the whole block, not the quote: the last role absorbed the footer and "virtual campus" was claimed outside its quote. A reviewer found it; bound every reading to its own card/quote and plant that case.
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
