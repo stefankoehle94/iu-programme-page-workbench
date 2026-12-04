@@ -295,6 +295,26 @@ def _same(a, b) -> bool:
     return bool(n(a)) and n(a) == n(b)
 
 
+def _term_research_html(c: dict) -> str:
+    """Hosts waiting for the user's approval (a list, no button yet) and terms no approved host
+    defines (the reviser used a plainer word)."""
+    from html import escape
+    out = ""
+    apps = c.get("approvals") or []
+    if apps:
+        # the user 2026-12-04: "I dont want to approve much": source evals decide; until
+        # they report, a new host is listed as not used, never as a question to the user
+        out += ("<dt>New sources</dt><dd><ul>" + "".join(
+            f"<li>{escape(str(a['host']))}: not used yet, waiting for the source checks. It "
+            f"could explain “{escape(str(a.get('term') or ''))}”.</li>" for a in apps)
+            + "</ul></dd>")
+    gaps = [str(g.get("term")) for g in c.get("term_gaps") or [] if g.get("term")]
+    if gaps:
+        out += ("<dt>Terms</dt><dd>No definition found for: " + escape(", ".join(gaps))
+                + ". The reviser used a plainer word instead.</dd>")
+    return out
+
+
 def card_html(c: dict, shown: int = 3, title: str | None = None) -> str:
     """Recommendation and what's missing first; About, why (at most 3 short lines) and the ways
     out visible; what the agents tried and the full why under Read more. title = the card's
@@ -316,7 +336,8 @@ def card_html(c: dict, shown: int = 3, title: str | None = None) -> str:
             + ("".join(f"<li>{escape(t)}</li>" for t in why[:shown]) if why else
                "<li>The line above is all the pipeline recorded.</li>") + "</ul></dd>"
             +             "<dt>Ways out</dt><dd><ul>"
-            + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>"
+            + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd>"
+            + _term_research_html(c) + "</dl>"
             "<details class='wb-more'><summary>Read more</summary><dl class='wb-check'>"
             "<dt>What the agents tried</dt><dd><ul>"
             + "".join(f"<li>{escape(t)}</li>" for t in tried) + "</ul></dd>"

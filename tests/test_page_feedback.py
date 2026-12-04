@@ -448,3 +448,72 @@ def test_the_feedback_card_survives_the_runs_outcome_card(tmp_path):
     _create(tmp_path, {})
     kinds = sorted(e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x")))
     assert kinds == ["missing_facts", "release_blocked"]
+
+
+# ---------- active wishes with Remove (the user 2026-12-04: "Yes, list with Remove") ----------
+
+def _two_wishes(tmp_path):
+    (tmp_path / "data/briefs").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "data/briefs/x.yaml").write_text(yaml.safe_dump({"programme": "x", "instructions": [
+        {"text": "Shorter hero", "scope": "hero", "feedback_id": "fb_ab12"},
+        {"text": "Friendlier", "feedback_id": "fb_cd34"}]}))
+
+
+def test_retiring_a_wish_keeps_history_and_takes_it_from_the_writer(tmp_path):
+    from pipeline.build.feedback import retire, wishes
+    _two_wishes(tmp_path)
+    before = (tmp_path / "data/briefs/x.yaml").read_text()
+    retire(tmp_path, "x", "fb_ab12")
+    assert [w["id"] for w in wishes(tmp_path, "x")] == ["fb_cd34"]
+    assert (tmp_path / "data/briefs/x.yaml").read_text() == before        # never deleted
+    log = [json.loads(x) for x in (tmp_path / "data/pages/x/feedback.jsonl").read_text().splitlines()]
+    assert log[-1]["kind"] == "wish_retired" and log[-1]["wish_id"] == "fb_ab12"
+    from pipeline.decisions import load_decisions
+    assert any(d["action"] == "retire_wish" and d["who"] == "user"
+               for d in load_decisions(tmp_path / "data/decisions", "x"))
+
+
+def test_plant_a_retired_wish_still_in_the_writer_payload_is_caught(tmp_path):
+    """PLANT: without the retired filter, the wish would still reach the writer."""
+    from pipeline.build import feedback
+    _two_wishes(tmp_path)
+    feedback.retire(tmp_path, "x", "fb_ab12")
+    assert "fb_ab12" in {w["id"] for w in feedback.wishes(tmp_path, "x", include_retired=True)}
+    assert "fb_ab12" not in {w["id"] for w in feedback.wishes(tmp_path, "x")}
+
+
+def test_retire_an_unknown_wish_is_refused(tmp_path):
+    import pytest
+    from pipeline.build.feedback import retire
+    _two_wishes(tmp_path)
+    with pytest.raises(ValueError):
+        retire(tmp_path, "x", "fb_nope")
+
+
+def test_the_chat_lists_active_wishes_with_remove(root):  # noqa: F811
+    from tests.test_sixth_programme import REPO  # noqa: F401
+    (root / "data/briefs").mkdir(parents=True, exist_ok=True)
+    (root / "data/briefs" / f"{SLUG}.yaml").write_text(yaml.safe_dump({
+        "programme": SLUG, "instructions": [{"text": "Shorter hero", "feedback_id": "fb_ab12"}]}))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    at.button(key="pd-improve").click().run()
+    assert [b for b in at.button if b.key == "pd-fb-rm-fb_ab12"]
+    at.button(key="pd-fb-rm-fb_ab12").click().run()
+    assert not at.exception
+    assert not [b for b in at.button if b.key == "pd-fb-rm-fb_ab12"]
+
+
+def test_two_identical_wishes_are_one_and_the_chat_does_not_crash(root):  # noqa: F811
+    (root / "data/briefs").mkdir(parents=True, exist_ok=True)
+    (root / "data/briefs" / f"{SLUG}.yaml").write_text(yaml.safe_dump({
+        "programme": SLUG, "instructions": [{"text": "Friendlier"}, {"text": "Friendlier"}]}))
+    from pipeline.build.feedback import wishes
+    assert len(wishes(root, SLUG)) == 1
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    at.button(key="pd-improve").click().run()
+    assert not at.exception
+    rm = [b for b in at.button if b.key.startswith("pd-fb-rm-")]
+    assert len(rm) == 1
+    rm[0].click().run()
+    from pipeline.decisions import load_decisions
+    assert any(d["action"] == "retire_wish" for d in load_decisions(root / "data/decisions", SLUG))

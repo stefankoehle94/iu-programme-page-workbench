@@ -21,7 +21,31 @@ import yaml
 FEEDBACK_FILE = "feedback.jsonl"
 
 
-def wishes(root: Path, slug: str) -> list[dict]:
+def retired_ids(root: Path, slug: str) -> set[str]:
+    return {str(r.get("wish_id")) for r in read_log(Path(root) / "data" / "pages", slug)
+            if r.get("kind") == "wish_retired"}
+
+
+def retire(root: Path, slug: str, wish_id: str) -> None:
+    """The user's Remove: the wish is retired in the page's log and the decision log; the
+    brief keeps it (history is never deleted), but the writer no longer gets it."""
+    if wish_id not in {w["id"] for w in wishes(root, slug)}:
+        raise ValueError(f"no active wish {wish_id} for {slug}")
+    from datetime import datetime, timezone
+    from pipeline.decisions import append_decision
+    path = Path(root) / "data" / "pages" / slug / FEEDBACK_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "who": "user", "kind": "wish_retired", "wish_id": wish_id,
+                             "text": "removed in the Workbench"}, ensure_ascii=False) + "\n")
+    append_decision(Path(root) / "data" / "decisions", slug, step="write",
+                    subject=f"wish:{wish_id}", action="retire_wish",
+                    reason="removed in the Workbench", who="user", evidence={"wish_id": wish_id})
+
+
+def wishes(root: Path, slug: str, include_retired: bool = False) -> list[dict]:
+    """The page's active wishes (retired ones only with include_retired)."""
     path = Path(root) / "data" / "briefs" / f"{slug}.yaml"
     try:
         brief = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -34,6 +58,13 @@ def wishes(root: Path, slug: str) -> list[dict]:
             out.append({"id": str(w.get("feedback_id") or "wish_" + hashlib.sha256(
                 str(w["text"]).strip().encode("utf-8")).hexdigest()[:8]),
                         "text": str(w["text"]).strip(), "section": str(w.get("scope") or "")})
+    seen: set = set()             # two identical hand-written wishes are one wish (one id)
+    out = [w for w in out if not (w["id"] in seen or seen.add(w["id"]))]
+    if not include_retired:
+        # a retired id stays retired: a wish re-added by hand with the same text needs a new
+        # feedback_id (a chat wish always gets one)
+        gone = retired_ids(root, slug)
+        out = [w for w in out if w["id"] not in gone]
     return out
 
 
