@@ -343,3 +343,67 @@ def test_rerun_rechecks_scope(tmp_path):
            "rejected": []}
     merged = merge_with_previous(new, old, load_fields(), sources_cfg=CFG, sources_dir=tmp_path)
     assert not merged["facts"]
+
+
+# ---------------- the shared contract, written out here on its own (Control 2026-12-04) ------
+# docs/superpowers/plans/2026-12-04-overview-page-basics.md "Shared contracts": Build pages
+# renders from exactly these shapes (tests/test_basics_images_lead.py). Independent of
+# shape_problems on purpose, so a change there cannot hide a contract break.
+
+def _str(x):
+    return isinstance(x, str) and x.strip() != ""
+
+
+CONTRACT = {
+    "career_roles": lambda v: isinstance(v, dict) and set(v) == {"role", "description"}
+    and _str(v["role"]) and _str(v["description"]),
+    "contact_channels": lambda v: isinstance(v, list) and v and all(
+        isinstance(c, dict) and set(c) == {"kind", "label"} and _str(c["label"])
+        and c["kind"] in {"callback", "phone", "whatsapp", "email", "advice"} for c in v),
+    "brochure_contents": lambda v: isinstance(v, list) and v and all(_str(x) for x in v),
+    "rating": lambda v: isinstance(v, dict) and set(v) == {"score", "scale", "label"}
+    and all(_str(v[k]) for k in v),
+    "award": lambda v: isinstance(v, dict) and set(v) == {"name", "year"} and _str(v["name"])
+    and (v["year"] is None or _str(v["year"])),
+    "locations": lambda v: isinstance(v, list) and v and all(_str(x) for x in v),
+    "trial_month": _str,
+}
+
+
+def _contract_ok(f):
+    ok = CONTRACT[f["field"]](f["value"])
+    if f["field"] == "locations":
+        ok = ok and isinstance(f.get("virtual_campus"), bool)
+    return ok
+
+
+@pytest.mark.parametrize("prog", ["sa", "psy"])
+def test_extracted_facts_match_the_shared_contract(prog, request, tmp_path):
+    """Every accepted basics fact from the real pages (two programmes) has the contract shape;
+    the rating shape is checked on a page that has an overall score."""
+    from pipeline.fact_decide import auto_decide
+    base, raws = request.getfixturevalue(prog)
+    slug = {"sa": "soziale-arbeit", "psy": "psychologie"}[prog]
+    doc = build_fact_file(slug, raws, load_fields(), base, CFG)
+    doc, _ = auto_decide(doc, load_fields(), base, "B.Sc.", [])
+    live = [f for f in doc["facts"] if f["field"] in CONTRACT and f["status"] == "auto_accepted"]
+    assert {f["field"] for f in live} >= {"career_roles", "contact_channels", "brochure_contents",
+                                          "award"}
+    bad = [(f["field"], f["value"]) for f in live if not _contract_ok(f)]
+    assert bad == []
+
+    _snap(tmp_path, "https://www.iu.de/bachelor/x/",
+          _page("<p>4,6 von 5 Sternen bei FernstudiumCheck</p>"), "x")
+    rdoc = build_fact_file("x", basics_raws("x", tmp_path), load_fields(), tmp_path, CFG)
+    assert [f for f in rdoc["facts"] if f["field"] == "rating" and _contract_ok(f)]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("career_roles", {"role": "x", "description": "y", "extra": "z"}),
+    ("contact_channels", [{"kind": "fax", "label": "Fax"}]),
+    ("brochure_contents", "Infos"), ("rating", {"score": 4.6, "scale": "5", "label": "x"}),
+    ("award", {"name": "Award"}), ("locations", ["Berlin", ""])])
+def test_planted_contract_breaks_fail_both_checks(field, value):
+    """The contract test and the pipeline's own shape gate agree on planted breaks."""
+    shape = next(f["value_shape"] for f in load_fields() if f["key"] == field)
+    assert not CONTRACT[field](value) and shape_problems(shape, value)
