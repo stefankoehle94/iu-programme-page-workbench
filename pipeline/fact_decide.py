@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+from pipeline.source_evals import sources_config   # + eval-approved hosts
+
 from pipeline.facts import (_match_norm, apply_valid_until, load_rules, model_page_model,
                             visible_text)
 
@@ -89,7 +91,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     if shaped is not None:                  # structured basics value: its own gates
         import yaml
         from pipeline.facts import ROOT, _source_dir, structured_problems
-        cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+        cfg = sources_config()
         bad = structured_problems(shaped, fact.get("value"), fact.get("quote", ""),
                                   _source_dir(fact.get("source_id"), sources_dir), meta, cfg,
                                   fact.get("exception"), programme=fact.get("programme"))
@@ -112,7 +114,7 @@ def proof(fact: dict, sources_dir: Path) -> list[dict]:
     from pipeline.facts import (ROOT, authority_problems, external_claim_problems,
                                 marketing_problems, model_claim_problems, price_problems,
                                 institution_problems, time_limit_problems)
-    sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    sources_cfg = sources_config()
     authority_bad = (authority_problems(field, url, sources_cfg) if url != "?" else
                      ["source page not found"]) if field else []
     authority_bad += external_claim_problems(field, fact.get("value", "")) if field else []
@@ -231,7 +233,7 @@ def _decide_structured(f: dict, field: dict, sources_dir: Path, decisions: dict)
     from pipeline.facts import ROOT, _source_dir, load_exceptions, structured_problems
     d = _source_dir(f.get("source_id"), sources_dir)
     meta = _meta(f.get("source_id"), sources_dir)
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = sources_config()
     problems = structured_problems(field, f.get("value"), f.get("quote", ""), d, meta, cfg,
                                    f.get("exception"), programme=f.get("programme"))
     ev = {"quote": f.get("quote"), "url": meta.get("url"), "value": f.get("value"),

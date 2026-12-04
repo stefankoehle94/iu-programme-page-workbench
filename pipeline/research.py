@@ -23,6 +23,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.facts import load_fields
+from pipeline.source_evals import sources_config   # + eval-approved hosts
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = ("auto_accepted", "approved")
@@ -126,7 +127,7 @@ def research(slug: str, fields: list[str], root: Path | None = None, run_facts=N
     if unknown:
         raise ValueError(f"unknown fact fields: {unknown} (config/fact_fields.yaml)")
     if sources_cfg is None:
-        sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+        sources_cfg = sources_config()
     if rules is None:
         from pipeline.discover import load_rules
         rules = load_rules()

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import yaml
@@ -15,7 +16,11 @@ SOURCES_DIR = ROOT / "data" / "sources"
 
 
 def _load(name: str) -> dict:
-    return yaml.safe_load((CONFIG / name).read_text(encoding="utf-8")) or {}
+    cfg = yaml.safe_load((CONFIG / name).read_text(encoding="utf-8")) or {}
+    if name == "sources.yaml":            # + hosts approved by the source evals (2026-12-04)
+        from pipeline.source_evals import with_approved_hosts
+        cfg = with_approved_hosts(cfg)
+    return cfg
 
 
 def _log_hub_search(slug: str, search: dict) -> None:
@@ -433,6 +438,37 @@ def cmd_serve(a) -> int:
     return 0
 
 
+def cmd_source_evals(args) -> int:
+    """Source evals (the user 2026-12-04): evaluate one new host, list results, refresh, or
+    record the user's overrule. Exit 0 = approved / done, 3 = rejected."""
+    from pipeline import source_evals as se
+    if args.list:
+        print(json.dumps(se.results(), ensure_ascii=False, indent=2))
+        return 0
+    if args.refresh:
+        redone = se.refresh_all(sources_cfg=_load("sources.yaml"))
+        print("re-evaluated (Impressum changed): " + (", ".join(redone) or "none"))
+        return 0
+    if args.overrule:
+        e = se.overrule(args.overrule, args.approve, args.reason or "the user's call")
+        print(f"{args.overrule}: {'approved' if args.approve else 'rejected'} by the user")
+        return 0 if e else 1
+    if not args.page or not (args.field or args.term):
+        print("source-evals needs --page and --field or --term (or --list / --refresh)")
+        return 2
+    need = ({"kind": "field", "key": args.field} if args.field else
+            {"kind": "term", "key": args.term})
+    need["quote"] = args.quote or ""
+    entry = se.evaluate_new_host(args.page, need, args.referrer or [],
+                                 sources_cfg=_load("sources.yaml"))
+    for e in entry["evals"]:
+        print(f"  {'pass' if e['passed'] else 'FAIL'}  {e['eval']}: "
+              f"{json.dumps(e['evidence'], ensure_ascii=False)}")
+    print(f"{entry['host']}: {entry['status']}"
+          + (f" (failed: {', '.join(entry['failed'])})" if entry["failed"] else ""))
+    return 0 if entry["status"] == "approved" else 3
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -502,6 +538,20 @@ def main(argv=None) -> int:
     rc.add_argument("--page", required=True, help="the page's registry id (request_id)")
     rc.add_argument("--no-lighthouse", action="store_true")
     rc.set_defaults(func=cmd_recheck)
+    se_ = sub.add_parser("source-evals", help="approve a new source host by the six source "
+                         "evals; --list shows the results, --refresh re-runs changed ones")
+    se_.add_argument("--page", help="the page on the new host that would be used")
+    se_.add_argument("--field", help="the outside-world field it should prove")
+    se_.add_argument("--term", help="or: the term it should define")
+    se_.add_argument("--quote", help="the sentence on the page (word for word)")
+    se_.add_argument("--referrer", action="append",
+                     help="a page on an approved host that links or names it (repeatable)")
+    se_.add_argument("--list", action="store_true")
+    se_.add_argument("--refresh", action="store_true")
+    se_.add_argument("--overrule", metavar="HOST")
+    se_.add_argument("--approve", action="store_true", help="with --overrule: approve")
+    se_.add_argument("--reason")
+    se_.set_defaults(func=cmd_source_evals)
     args = parser.parse_args(argv)
     if args.command == "facts" and not (args.all or args.programme):
         parser.error("facts needs --programme <slug> or --all")

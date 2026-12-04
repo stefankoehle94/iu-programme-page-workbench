@@ -19,6 +19,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.fetch import fetch_all, source_id
+from pipeline.source_evals import sources_config   # + eval-approved hosts
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "config" / "source_rules.yaml"
@@ -30,7 +31,7 @@ def load_rules(path: Path | None = None) -> list[dict]:
     rules = yaml.safe_load(Path(path or RULES_PATH).read_text(encoding="utf-8"))["rules"]
     fields = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
     external = {f["key"] for f in fields["fields"] if f.get("authority") == "external"}
-    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    sources = sources_config()
     listed = {h.lower(): set(v or []) for h, v in (sources.get("independent_fields") or {}).items()}
     paths = {k.lower(): set(v or []) for k, v in (sources.get("independent_paths") or {}).items()}
 
