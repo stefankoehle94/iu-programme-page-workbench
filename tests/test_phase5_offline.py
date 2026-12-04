@@ -70,7 +70,7 @@ def make_root(tmp_path: Path, slugs, extra_programme=None) -> Path:
     root = tmp_path / "root"
     shutil.copytree(ROOT / "config", root / "config")
     models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
-    models["agents"].update(FAKE)
+    models["agents"].update({**FAKE, "fresh_check": FAKE["judge"]})   # the fresh check is a judge call
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     for sub in ("facts", "keywords", "decisions"):
         (root / "data" / sub).mkdir(parents=True)

@@ -126,7 +126,8 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     if max_rounds is not None:
         settings = {**settings, "max_rounds": max_rounds}
     agents = _yaml(root / "config/models.yaml")["agents"]
-    models = {k: agents[k] for k in ("writer", "judge", "reviser")}
+    # fresh_check: the final fresh read before release runs on its own model (Control 2026-12-04)
+    models = {k: agents[k] for k in ("writer", "judge", "reviser", "fresh_check")}
     kw_path = root / "data" / "keywords" / f"{slug}.json"
     keyword_map = json.loads(kw_path.read_text(encoding="utf-8")) if kw_path.exists() else None
     if not isinstance(keyword_map, dict):        # other files in data/keywords are lists
