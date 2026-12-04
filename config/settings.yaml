@@ -17,3 +17,10 @@ top_facts: [admission_abitur, price, duration, state_recognition, degree]
 # now"). One adapter; "mock" writes data/leads/<programme>.jsonl with "mock": true and nothing
 # leaves the computer. port: the local test server (python -m pipeline.run serve), 127.0.0.1 only.
 leads: {adapter: mock, path: data/leads, port: 8520}
+# Step gates (the user 2026-12-04): after each step before Write, a coded "good enough?" check
+# (pipeline/step_gates.py). A failed gate re-runs only its own step, only for what is missing;
+# tries = how many re-runs. 0 = no re-run (the same inputs give the same result): stop at once.
+# Still failing: research / images / keywords stop before Write (an exception for the user);
+# facts goes on to Write, and the missing top facts become gap cards as before.
+step_gates:
+  tries: {research: 1, facts: 1, images: 1, seo: 0}

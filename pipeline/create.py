@@ -119,6 +119,59 @@ def default_research(slug: str, fields: list[str]) -> dict:
     return research(slug, fields)
 
 
+# a failed exit is re-run only where a second try can help without cost: picture downloads.
+# Research (fetching) and Facts (model calls) stop at once, as before the gates.
+RERUN_ON_EXIT = {"images"}
+
+
+def _run_gate(step, slug, gate, code, out, log, research_fn, tried, run_again, pre=None):
+    """Check the step's result; while it isn't good enough and tries are left, re-run only this
+    step (Facts: research only the missing fields). Returns (code, out, gate record).
+    pre collects the facts research results and error for the card after Write."""
+    pre = pre if pre is not None else {"results": {}, "error": None}
+    history, used = [], 0
+    while True:
+        if code in OK_CODES[step]:
+            res = gate["check"](slug)
+        else:
+            res = {"ok": False, "missing": [], "retry": step in RERUN_ON_EXIT,
+                   "reason": f"the step ended with exit {code}"}
+        history.append({k: res.get(k) for k in ("ok", "missing", "reason")})
+        if res["ok"] or used >= int(gate.get("tries", 0)) or not res.get("retry"):
+            break
+        if step == "facts":
+            todo = [f for f in res.get("missing") or [] if f not in tried]
+            if not research_fn or not todo:
+                break
+            used += 1
+            log(f"▶ Facts research before Write: {', '.join(todo)}")
+            try:
+                got = research_fn(slug, todo)
+            except Exception as e:          # an error is reported, never taken as a gap; the
+                err = f"{type(e).__name__}: {e}"[:300]     # research after Write tries again
+                history[-1]["research_error"] = pre["error"] = err
+                break
+            tried.update(todo)
+            pre["results"].update(got or {})
+            continue
+        used += 1
+        log(f"▶ {STEP_LABEL[step]} again, only this step: {res.get('reason') or 'not good enough'}")
+        code, out = run_again()
+    return code, out, {"step": step, "ok": bool(res["ok"]), "tries_used": used,
+                       "reason": res.get("reason") or "", "missing": res.get("missing") or [],
+                       "history": history}
+
+
+def _save_gates(pages_dir: Path, slug: str, gate_log: list[dict]) -> None:
+    """data/pages/<slug>/step_gates.json: this run's gate results, for the Workbench."""
+    folder = Path(pages_dir) / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    tmp = folder / "step_gates.json.tmp"
+    tmp.write_text(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                               "gates": gate_log}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(folder / "step_gates.json")
+
+
 def _stopped(pages_dir: Path, slug: str, step: str, outputs: dict) -> dict:
     """A stop before Write (Control 2026-12-03): progress.json says where the run stopped and
     how old the page on screen is, so the Workbench never shows an old page as current."""
@@ -181,11 +234,19 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
                  decisions_dir: Path = DECISIONS_DIR, pages_dir: Path = PAGES_DIR,
                  log=lambda line: None,
                  volume: str | None = None, approve_usd: float | None = None,
-                 refresh: bool = False, research_fn=None, before_write=lambda: None) -> dict:
+                 refresh: bool = False, research_fn=None, before_write=lambda: None,
+                 gates: dict | None = None) -> dict:
+    """gates: {step: {"check": fn(slug), "tries": n}} (pipeline/step_gates.gates_for); None =
+    no gates (the run checks only exit codes, as before 2026-12-04)."""
     built = built if built is not None else built_steps()
     built = {"images": built.get("write", False), **built}
     outputs = {}
     write_started = None
+    gate_log: list[dict] = []
+    tried: set[str] = set()            # fact fields Facts research already tried in this run
+    pre: dict = {"results": {}, "error": None}     # the facts gate's research, for the card
+    if gates:                          # never show the last run's gate results as this run's
+        (Path(pages_dir) / slug / "step_gates.json").unlink(missing_ok=True)
     for step in STEP_ORDER:
         if not built.get(step):
             _exception(decisions_dir, slug, step, "not_built",
@@ -200,11 +261,28 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
         outputs[step] = {"code": code, "output": out[-4000:]}
         for line in out.splitlines()[-15:]:
             log(f"   {line}")
+        gate = None
+        if gates and step in gates:
+            code, out, gate = _run_gate(step, slug, gates[step], code, out, log, research_fn, tried,
+                                        lambda s=step: runner(s, step_args(s, slug, volume,
+                                                                           approve_usd, refresh)),
+                                        pre)
+            outputs[step] = {"code": code, "output": out[-4000:]}
+            gate_log.append(gate)
+            _save_gates(pages_dir, slug, gate_log)
+        if code in OK_CODES[step] and gate and not gate["ok"] and step != "facts":
+            # still not good enough after the tries: stop before Write (a top-fact gap goes on
+            # to Write instead, where it becomes the user's gap card as before)
+            _exception(decisions_dir, slug, step, "step_failed",
+                       f"{STEP_LABEL[step]} is not good enough to go on: {gate['reason']}"
+                       + (f" ({', '.join(gate['missing'][:5])})" if gate["missing"] else ""),
+                       {"step": step, "gate": gate})
+            return _stopped(pages_dir, slug, step, outputs)
         if code not in OK_CODES[step]:
             _exception(decisions_dir, slug, step, "step_failed",
                        f"{STEP_LABEL[step]} failed (exit {code}): "
                        f"{(out.strip().splitlines() or ['no output'])[-1][:200]}",
-                       {"step": step, "exit_code": code})
+                       {"step": step, "exit_code": code, **({"gate": gate} if gate else {})})
             if step == "write":
                 return {"status": "exception", "stopped_at": step, "outputs": outputs}
             return _stopped(pages_dir, slug, step, outputs)
@@ -218,7 +296,9 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
     decision = rep.get("decision") or {}
     status, reason = rep.get("status") or decision.get("status"), decision.get("reason", "")
     research = {"research": None, "research_needs_user": [], "research_error": None}
-    fields = facts_to_research(rep) if status != "auto_released" and research_fn else []
+    fields = ([f for f in facts_to_research(rep) if f not in tried]
+              if status != "auto_released" and research_fn else [])
+    got = None
     if fields:
         # a missing fact goes to Facts research first, never straight to the user
         log(f"▶ Facts research: {', '.join(fields)}")
@@ -226,11 +306,18 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
             got = research_fn(slug, fields)
         except Exception as e:                   # an error is reported, never taken as a gap
             got, research["research_error"] = None, f"{type(e).__name__}: {e}"
-        research["research"] = got
+    elif pre["error"] and not pre["results"]:
+        research["research_error"] = pre["error"]
+    if status != "auto_released":
+        # the facts gate's research before Write and this one together, for the card
+        merged = {**pre["results"], **(got or {})}
+        research["research"] = merged or None
         research["research_needs_user"] = [
             {"field": f, "status": r["status"], **({"reason": r["reason"]} if r.get("reason") else {}),
              **{k: r[k] for k in ("url", "file") if r.get(k)}}
-            for f, r in (got or {}).items() if r.get("status") in ("needs_hand_save", "needs_approval")]
+            for f, r in merged.items()
+            if isinstance(r, dict) and r.get("status") in ("needs_hand_save", "needs_approval")]
+    if fields:
         if any(r.get("status") == "found" for r in (got or {}).values()):
             log("▶ Write again with the new facts")
             write_started = time.time()
@@ -303,9 +390,10 @@ def create_all(slugs: list[str], *, create=create_page, runs_dir: Path = RUNS_DI
 
 def main_all(volume: str | None = None, approve_usd: float | None = None,
              refresh: bool = False) -> int:
+    from pipeline.step_gates import gates_for
     s = create_all(programme_slugs(), log=print, volume=volume, approve_usd=approve_usd,
                    refresh=refresh, research_fn=default_research,
-                questions_fn=default_question_research)
+                   questions_fn=default_question_research, gates=gates_for(ROOT))
     for p in s["programmes"]:
         print(f"{p['slug']}: {p['status']}" + (f" (stopped at {p['stopped_at']})"
                                                if p["stopped_at"] else ""))
@@ -313,8 +401,9 @@ def main_all(volume: str | None = None, approve_usd: float | None = None,
 
 
 def main(slug: str) -> int:
+    from pipeline.step_gates import gates_for
     out = create_page(slug, log=print, research_fn=default_research,
-                      questions_fn=default_question_research)
+                      questions_fn=default_question_research, gates=gates_for(ROOT))
     print(f"Create page {slug}: {out['status']}"
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
     # a stop for an exception is the run working as designed; crashes raise instead
