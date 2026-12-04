@@ -122,3 +122,54 @@ def test_the_finder_posts_nothing():
     soup = BeautifulSoup(render(basics_page(two_model_facts(), "finder")), "html.parser")
     finder = soup.find(attrs={"data-interactive": "finder"})
     assert finder.name == "form" and not finder.get("action") and not finder.get("method")
+
+
+def contract_facts():
+    """Every field in the Facts contract (shared plan §Facts, value shapes exactly as written there)."""
+    from tests.test_basics_blocks import f
+    return two_model_facts() + [
+        f("cr1", "career_roles", {"role": "Berater:in", "description": "Du berätst Familien."}, authority="external"),
+        f("cr2", "career_roles", {"role": "Fallmanager:in", "description": "Du begleitest Fälle."}, authority="external"),
+        f("loc", "locations", ["Berlin", "Hamburg"], "Duales Studium", virtual_campus=True),
+        f("tm", "trial_month", "4 Wochen kostenlos testen", "Fernstudium"),
+        f("cc", "contact_channels", [{"kind": "phone", "label": "+49 30 000 00 00"},
+                                     {"kind": "email", "label": "beratung@example.org"}]),
+        f("bc", "brochure_contents", ["Alle Inhalte", "Kosten im Überblick"]),
+        f("rt", "rating", {"score": "4,6", "scale": "5", "label": "Bewertungsportal"}),
+        f("aw", "award", {"name": "Testpreis", "year": "2025"}),
+        f("wh_fv", "weekly_hours", "40 Stunden", "Fernstudium Vollzeit"),
+        f("wh_ft", "weekly_hours", "30 Stunden", "Fernstudium Teilzeit I"),
+        f("pr", "professional_recognition", "staatliche Anerkennung als Testberuf"),
+    ]
+
+
+def test_all_contract_fields_render_every_block():
+    """Control 2026-12-04: when Facts delivers the missing fields, every block fills without code
+    changes. One fixture with every contract field; each block must render with its fact."""
+    soup = BeautifulSoup(render(basics_page(contract_facts())), "html.parser")
+    assert soup.select_one("[data-hook]")
+    assert len(soup.select("[data-chips] li")) == 3                               # Abschluss, Dauer, Kosten
+    assert [li["data-kind"] for li in soup.select("[data-proof] li")] == ["recognition", "rating", "award"]
+    assert [li["data-model"] for li in soup.select("[data-model-cards] > li")] == ["Duales Studium", "Fernstudium"]
+    assert soup.select_one('[data-interactive="finder"] fieldset')
+    heads = [th.get_text() for th in soup.select("[data-cost-time] thead th")]
+    assert "Stunden pro Woche" in heads
+    assert {td.get("data-fact-ids") for td in soup.select("[data-cost-time] td")} >= {"wh_fv", "wh_ft"}
+    assert [h.get_text() for h in soup.select("[data-role-cards] h3")] == ["Berater:in", "Fallmanager:in"]
+    assert [li["data-kind"] for li in soup.select("[data-contact] li")] == ["phone", "email"]
+    assert [li.get_text() for li in soup.select("[data-lead-contents] li")] == ["Alle Inhalte", "Kosten im Überblick"]
+    assert soup.find("form", attrs={"data-lead": True})["action"] == "/lead"
+
+
+def test_plant_each_missing_contract_field_drops_only_its_block():
+    full = contract_facts()
+    cases = {"career_roles": "[data-role-cards]", "contact_channels": "[data-contact]",
+             "brochure_contents": "[data-lead-contents]"}
+    for field, sel in cases.items():
+        soup = BeautifulSoup(render(basics_page([x for x in full if x["field"] != field])), "html.parser")
+        assert soup.select_one(sel) is None, field
+        assert soup.select_one("[data-model-cards]") and soup.select_one("[data-chips]")
+    soup = BeautifulSoup(render(basics_page([x for x in full if x["field"] not in ("rating", "award")])), "html.parser")
+    assert [li["data-kind"] for li in soup.select("[data-proof] li")] == ["recognition"]
+    soup = BeautifulSoup(render(basics_page([x for x in full if x["field"] != "weekly_hours"])), "html.parser")
+    assert "Stunden pro Woche" not in [th.get_text() for th in soup.select("[data-cost-time] thead th")]
