@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 11 (2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 12 (2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -43,7 +43,16 @@ what fits. List only what does NOT fit, one finding per problem:
 - `id`: the sentence id (`title`, `meta_description`, `s3`, …).
 - `evidence`: the exact words from that sentence that break the rule, copied character for
   character. A finding without evidence that is on the page is thrown away.
-- `fix`: one line telling the writer what to write instead, in plain German.
+- `fix`: one line telling the writer what to write instead, in plain German. A term the reader
+  may not know: ask to explain it only when `terms` has it (the explanation is its definition);
+  for any other term ask for a plainer word or to drop it, never for an explanation. Never
+  suggest the word „Quelle" in a fix.
+`tone_scope` (from round 2 on): the page was revised. Judge tone only in the sentences
+`changed_ids` names, plus formal address (`du`) and pressure (`no_pressure`) anywhere. For each
+of `earlier_findings` (shown with the id its sentence has now; no id = the sentence was
+rewritten) list it again if it is still on the page; a fixed one is not listed. Don't look for
+new findings in sentences outside `changed_ids`: they were judged before and keep that verdict.
+Sentence verdicts and coverage are judged on the whole page as always.
 An empty list means the page fits the style guide. Don't list a fact problem here: that belongs
 in the sentence verdicts. Always list these, even when the code also checks them:
 - formal address: every "Sie", "Ihr", "Ihnen", "Ihre" that addresses the reader is a `du` finding
@@ -51,6 +60,9 @@ in the sentence verdicts. Always list these, even when the code also checks them
 - a keyword fragment: a search phrase stuck into a sentence as a label or a run of nouns
   instead of normal German ("Die Kosten für das X Studium:", "Dein X Studium:", "Der X Studium
   Start") is a `style` finding (evidence: the fragment).
+A keyword in its natural form is normal German and never a finding: „Studium der Sozialen
+Arbeit", „Angewandte Ethik studieren", „Fernstudium in Angewandter Ethik" (inflected name, genitive,
+other word order). Only the bare noun chain („das Studium Angewandte Ethik") is a `style` finding.
 Support and tone are judged apart: the address form, the wording and a keyword fragment are
 never a reason for `partly`; if the content matches the quotes, the verdict is `supported` and
 the wording problem goes here. The programme's own name in a sentence is not a claim the quote

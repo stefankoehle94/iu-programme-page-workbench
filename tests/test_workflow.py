@@ -273,8 +273,4 @@ def test_research_line_counts_shared_sources():
 
 def test_reset_workflow_has_steps_1_to_5_only():
     """Reset 2026-12-02 (approved deletion list): Variants, Personalise and Track are gone."""
-    from app.workflow import how_it_works_html
     assert [s["key"] for s in load_steps()] == ["define", "research", "facts", "seo", "write"]
-    html = how_it_works_html({}, {"target_score": 80, "max_rounds": 3}, {})
-    for word in ("Variants", "Personalise", "Track", "Learning loop"):
-        assert word not in html

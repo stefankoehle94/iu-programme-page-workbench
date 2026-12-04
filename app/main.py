@@ -699,6 +699,7 @@ def page_detail(prog: dict, row: dict) -> None:
     if passed:
         with st.expander(f"Passed · {len(passed)}"):
             st.html(page_checks.rows_html(passed, sents))
+    how_the_agents_work(prog_file)
     try:
         bar = st.container(horizontal=True)
     except TypeError:
@@ -761,6 +762,14 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
                    + "".join(f"<li>{escape(x)}</li>" for x in research) + "</ul>" if research else "")
                 + f"<p class='wb-small'>{escape(loop_view.fresh_line(rep))}</p>"
                 + f"<p class='wb-small'>{escape(loop_view.readability_line(kept, target))}</p>")
+
+
+def how_the_agents_work(progress) -> None:
+    """One line: the step a running build is on, and a link to the whole pipeline on the How it
+    works screen (the user 2026-12-04: the diagram was too small to read in the page fold)."""
+    step = loop_view.running_step(progress)
+    st.markdown((f"Running now: {loop_view.loop_parts()[0][step]}." if step else "No build is running.")
+                + " [How the agents work: the whole pipeline](?screen=how)")
 
 
 def _stop_target(rep: dict, checks: list[dict], row: dict, pid: str):
@@ -839,8 +848,7 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
         # research hasn't tried this fact: the button does what the recommendation says
         x = {**x, "button": "rebuild", "label": a["label"], "do": a["label"], "also": []}
     st.html(f"<div class='wb-check-line'>{ui.tag_html('needs', 'Needs you')} <b>{escape(c['label'])}</b></div>"
-            f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
-            f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>")
+            + advice.lines_html(a))
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row
@@ -1439,12 +1447,51 @@ def decision_log_panel(prog: dict) -> None:
         rejected_panel(doc)
 
 
+EXCEPTIONS = ("Exceptions go to the user: a top fact is missing, a conflict the rules can't "
+              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or 2 "
+              "rounds without progress), or a step failed or isn't "
+              "built. Everything else is decided by the pipeline and logged with its reason; the "
+              "user can overrule any decision.")
+
+
+def running_builds() -> list[tuple[str, str]]:
+    """(programme name, loop step) for every programme whose progress.json says a build is
+    running. Every programme, not only the one in the workspace: the How it works screen is
+    opened from the sidebar without a page, and a build anywhere is what it should show."""
+    names = {p["slug"]: p.get("name") or p["slug"]
+             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+    out = []
+    for f in sorted(PAGES.glob("*/progress.json")):
+        try:
+            step = loop_view.running_step(json.loads(f.read_text("utf-8")))
+        except (OSError, ValueError):
+            continue
+        if step:
+            out.append((names.get(f.parent.name, f.parent.name), step))
+    return out
+
+
+def create_max_rounds() -> int:
+    """The round cap the pipeline itself uses (one reader of settings.yaml, one default)."""
+    from pipeline.create import _max_rounds
+    return _max_rounds()
+
+
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
     st.title("The user defines the page and marks it live. Agents do the rest, log why, "
              "and stop only for exceptions.")
     st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
-    st.html(workflow.how_it_works_html(load_yaml("config/models.yaml")["agents"]))
+    runs = running_builds()
+    labels = loop_view.loop_parts()[0]
+    st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
+               if runs else "No build is running.")
+    st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
+    st.caption("The whole page pipeline, read from the code and config: the create steps, the "
+               "build loop with every check, where an open check goes, and Publish. Dashed arrows "
+               "are decisions; grey boxes are not built. Scroll to see all of it.")
+    with st.container(key="wb-pipeline"):
+        st.graphviz_chart(loop_view.pipeline_dot({s for _, s in runs}))
 
 
 def rejected_panel(doc: dict) -> None:

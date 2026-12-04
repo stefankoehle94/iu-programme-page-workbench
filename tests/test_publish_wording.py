@@ -6,7 +6,6 @@ from pathlib import Path
 import yaml
 
 from app.refresh_view import LOCAL_PUBLISH
-from app.workflow import how_it_works_html
 
 ROOT = Path(__file__).parent.parent
 
@@ -15,11 +14,6 @@ def test_local_publish_note_says_what_happens_and_what_does_not():
     assert "live" in LOCAL_PUBLISH and "Workbench" in LOCAL_PUBLISH
     assert "archived" in LOCAL_PUBLISH and "logged" in LOCAL_PUBLISH
     assert "iu.de" in LOCAL_PUBLISH and "CMS" in LOCAL_PUBLISH and "Nothing" in LOCAL_PUBLISH
-
-
-def test_how_it_works_publish_box_says_local_only():
-    box = how_it_works_html({}).split("wb-box")[-1]
-    assert "Publish" in box and "iu.de" in box and "CMS" in box
 
 
 def test_plant_no_screen_text_promises_real_publishing():

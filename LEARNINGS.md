@@ -42,6 +42,10 @@
 
 - 2026-12-03: one stable id (the BERUFENET job id) opened three official tools (BERUFENET, Entgeltatlas, Job-Futuromat). Following a link the official source itself shows beat any name search, and it doubles as the proof that the source names the job.
 
+- Cutting a long loop into named steps (write, checks, decide, revise, keep_best) made it
+  drawable and testable; the framework (LangGraph) added nothing the steps didn't already give.
+  A test that runs the loop and checks its moves against the diagram keeps the picture true.
+
 ## What went wrong
 - Moving one section shifted every sentence id (s2→s4 …) in ~30 tests. Fixtures that key on
   position break on any reorder; key test data on the section, not the index (Phase B, 2026-12-03).
@@ -95,6 +99,9 @@
 - 2026-12-03: a fixture written from a browser look differed from the page the pipeline really renders (other sentence, other study link). Do one live run before calling a scraper rule done.
 
 - 2026-12-03: a "checked" source in a gap reason must be checked FOR THAT FIELD. A host listed for two fields made an admission page look like a failed recognition search, which hid the real causes (site in maintenance, law portal blocking bots).
+
+- A diagram of one part (the build loop) read as "the flow": the user missed research, facts,
+  checks, A/B and personalisation. Show the whole pipeline and mark what is not built.
 
 ## Change for the real run
 - Screens show only what really works (the user, 2026-12-03): no switch for a scheduler that doesn't exist, no form the agent can ask for in the chat.

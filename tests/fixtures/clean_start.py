@@ -49,7 +49,7 @@ def make_root(dest) -> Path:
     shutil.copytree(REPO / "config", root / "config")
     shutil.copytree(REPO / "templates", root / "templates")   # code-side: the page templates
     models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
-    models["agents"].update(demo.FAKE_MODELS)
+    models["agents"].update({**demo.FAKE_MODELS, "fresh_check": demo.FAKE_MODELS["judge"]})
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     (root / "config/programmes.yaml").write_text(yaml.safe_dump(
         {"programmes": [{"slug": SLUG, "name": demo.NAME, "degree": demo.DEGREE,

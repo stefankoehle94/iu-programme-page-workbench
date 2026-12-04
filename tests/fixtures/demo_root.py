@@ -110,7 +110,7 @@ def build_demo_root(dest, runner=None, build: bool = True) -> Path:
     shutil.copytree(REPO / "config", root / "config")
     shutil.copytree(REPO / "docs", root / "docs")      # the rule docs (Workbench Rules screen)
     models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
-    models["agents"].update(FAKE_MODELS)
+    models["agents"].update({**FAKE_MODELS, "fresh_check": FAKE_MODELS["judge"]})
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     (root / "config/programmes.yaml").write_text(yaml.safe_dump(
         {"programmes": [{"slug": SLUG, "name": NAME, "degree": DEGREE, "hub_url": None}]},

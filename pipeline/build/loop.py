@@ -11,7 +11,8 @@ from __future__ import annotations
 import copy
 import re
 from html import escape as html_escape
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
+from typing import Callable
 
 from pipeline.build import agents
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
@@ -22,6 +23,8 @@ from pipeline.build.guidelines import rules_for
 from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, keyword_plan, model_fields, not_for_degree, page_gaps, usable_facts,
                                    writer_input)
 from pipeline.build.render import render
+from pipeline.build import sticky, terms as glossary_terms
+from pipeline.build.tone_prefix import prefix_page
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, fixed_terms, load_glossary, load_rules, readability_reach
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
@@ -89,6 +92,20 @@ def prose_html(page: dict) -> str:
     order. What readability is scored on (page builder's decision, 2026-12-02)."""
     return "".join("<p>" + html_escape(" ".join(s["text"] for s in sec["sentences"])) + "</p>"
                    for sec in page["sections"] if sec.get("sentences"))
+
+
+def hardest_sentences(page: dict, rules: dict, k: int = 3) -> list[dict]:
+    """The k sentences that pull the prose readability down most (lowest Flesch-Amstad first;
+    5+ words), with id, text and score: the reviser's readability targets (Control 2026-12-04)."""
+    scored = []
+    for sec in page.get("sections") or []:
+        for s in sec.get("sentences") or []:
+            got = paragraph_readability("<p>" + html_escape(s.get("text") or "") + "</p>", rules)
+            if got and got[0]["score"] is not None:
+                scored.append({"id": s["id"], "text": s["text"], "score": round(got[0]["score"], 1),
+                               "words": len((s.get("text") or "").split())})
+    scored.sort(key=lambda x: (x["score"], -x["words"]))
+    return [{k_: v for k_, v in x.items() if k_ != "words"} for x in scored[:k]]
 
 
 def _tables(section: dict, usable: list[dict], labels: dict,
@@ -573,7 +590,8 @@ def _regular_label() -> str | None:
 def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                    question_sections: list[dict] | None = None,
                    regular_label: str | None = None, tone_rubric: dict | None = None,
-                   institution: dict | None = None) -> dict:
+                   institution: dict | None = None, terms: list | None = None,
+                   tone_scope: dict | None = None) -> dict:
     """What the judge sees. Each sentence also carries "facts": the facts it cites with id,
     quote and, for a price, IU · 2's price_kind and the regular label (check-quality
     audit 2026-12-02: the judge rejected "regulär" when only box items had that evidence)."""
@@ -621,6 +639,11 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
             **({"institution": {"name": institution.get("name"),
                                 "old_names": list(institution.get("old_names") or [])}}
                if institution else {}),
+            # the glossary (config/terms.yaml): the only terms a fix may ask to explain
+            **({"terms": [{"term": t["term"], "definition": t["definition"]} for t in terms]}
+               if terms else {}),
+            # sticky judging (Control 2026-12-04): round 2+ judges tone only where text changed
+            **({"tone_scope": tone_scope} if tone_scope is not None else {}),
             "sentences": head + [{"id": s["id"], "section": sec["key"], "text": s["text"],
                                   "type": s["type"], "cited_facts": cited(s["fact_ids"]),
                                   "facts": facts(s["fact_ids"]),
@@ -698,6 +721,25 @@ def _complete_judge(judge: dict, page: dict) -> dict:
             out.append(copy.deepcopy(v))
     return {"sentences": out, "coverage": copy.deepcopy(judge["coverage"]),
             **({"tone": copy.deepcopy(judge["tone"])} if "tone" in judge else {})}
+
+
+def keep_passing_rules(passing, build_cfg: dict) -> dict:
+    """Plain rules of the passing checks a tone rewrite is most likely to break."""
+    out = {}
+    if "no_proof_on_page" in passing:
+        out["no_proof_on_page"] = ("Never write the word „Quelle“ (also not „laut Quelle“), no "
+                                   "source list, footnote or link to a source. Name an outside "
+                                   "source only by its publisher („laut Bundesagentur für Arbeit“).")
+    ef = build_cfg.get("external_framing") or {}
+    if "external_framing" in passing and ef:
+        need = "; ".join(f"{k}: {', '.join(v)}" for k, v in (ef.get("require_any") or {}).items())
+        out["external_framing"] = (
+            "A sentence citing an outside-world fact keeps one of its field's framing words "
+            f"({need}), with the publisher after „laut“; it never uses: "
+            + ", ".join(ef.get("forbid") or []) + ".")
+    if "price_label" in passing:
+        out["price_label"] = ("A price sentence keeps „regulär“ / the regular-price label.")
+    return out
 
 
 def _failures(gates: list, judge: dict) -> dict:
@@ -852,9 +894,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
-                accepted: frozenset = frozenset(), on_round=None,
-                questions: dict | None = None) -> dict:
-    """accepted: checks the user accepted for these inputs; they don't block or get rounds.
+                accepted: frozenset = frozenset(), on_round=None, on_step=None,
+                questions: dict | None = None, terms: list | None = None) -> dict:
+    """terms: the usable glossary terms (pipeline/build/terms.py), citable as "term:<id>".
+    accepted: checks the user accepted for these inputs; they don't block or get rounds.
     revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
     loop, gates and max_rounds as any build."""
@@ -921,6 +964,16 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         return {"status": "exception", "page": None, "html": None, "report": report}
 
     facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
+    terms = list(terms or [])
+    if terms:       # glossary terms are citable like facts, on their approved host (2026-12-04)
+        t_facts, t_urls = glossary_terms.term_facts(terms)
+        facts_by_id = {**facts_by_id, **t_facts}
+        source_urls = {**source_urls, **t_urls}
+        allowed = allowed | {glossary_terms.STATUS}
+        report["terms"] = [glossary_terms.fact_id(t) for t in terms]
+    agent_terms = glossary_terms.for_agents(terms)
+    tone_cfg = build_cfg.get("tone_voice") or {}
+    hard_rules = tuple(tone_cfg.get("hard_rules") or ("du", "no_pressure"))
     plan = (keyword_plan(keyword_map, usable, build_cfg["sections"],
                          all_facts=fact_doc.get("facts") or [], decisions=decisions)
             if keyword_map is not None else None)
@@ -955,6 +1008,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     faq_fails: dict = {}            # question id -> rounds its answer failed support
     given = writer_input(programme, writable, build_cfg["sections"], keyword_plan=plan,
                          faq_plan=faq_plan)
+    if agent_terms:
+        given["terms"] = agent_terms
     writer_facts = [f for s in given["sections"] for f in s["facts"]]
     cfg = {**build_cfg, **settings}
     question_sections = [{"key": s["key"], "heading": s.get("heading")}
@@ -970,9 +1025,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     rejected_note = None
     read_tried: list[dict] = []
     kw_cfg = build_cfg.get("keywords") or {}
+    tone_base = None                # what the judge found on the page this round revises
+    best_base_tone = None
 
-    def note_readability(sc: dict) -> None:
-        """The kept round still reads too hard after every round: say what was tried."""
+    def note_readability(sc: dict, page: dict | None = None, failed=()) -> None:
+        """The kept round still reads too hard after every round: say what was tried, the 3
+        sentences that pull it down most, and whether tone was still open (2026-12-04)."""
         score = round(100 * sc["parts"]["readability"], 1)
         if read_target is None or "readability" in sc["not_run"] or score >= read_target:
             return
@@ -981,13 +1039,15 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         report[key] = {
             "score": score, "target": read_target, "tried": list(read_tried),
             "why": f"{len(read_tried)} round(s) of rewriting (docs/style_guide.md: short "
-                   "sentences, plain words) did not reach the target"}
+                   "sentences, plain words) did not reach the target",
+            "hardest": hardest_sentences(page, rules) if page else [],
+            "tone_open": "tone_voice" in set(failed or ())}
 
     def finish(r: dict) -> dict:
         """Release decision for a round that passed every gate and the score."""
         page, html, verdict, n, sc, checks = (r[k] for k in ("page", "html", "verdict", "n",
                                                                "sc", "checks"))
-        note_readability(sc)
+        note_readability(sc, page)
         report["passed_round"] = n
         decision_not_run[:] = r["not_run"]
         report["trace"] = _trace(page, verdict, facts_by_id, source_urls, source_info or {})
@@ -1046,10 +1106,18 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                     if x["verdict"] in ("unsupported", "framing_has_claim")]
         tone = check_tone_voice(r["html"], rules, glossary, v,
                                 (build_cfg.get("tone_voice") or {}).get("judge_rules")
-                                or TONE_JUDGE_RULES)
-        if status(tone) == "fail":
-            findings += tone.issues
-        fc = {"round": r["n"], "agree": not findings, "findings": findings,
+                                or TONE_JUDGE_RULES, programme.get("name"))
+        # only a hard rule blocks here (Control 2026-12-04): every sentence was already judged
+        # in full when it was written or changed; a soft finding of this second read is a note
+        notes = []
+        for f in (tone.input or {}).get("findings") or [] if status(tone) == "fail" else []:
+            line = f"tone {f['rule']} ({f['source']}): '{f['evidence']}'" + (
+                f" – {f['fix']}" if f.get("fix") else "")
+            if f["source"] == "code" or f["rule"] in hard_rules:
+                findings.append(line)
+            else:
+                notes.append(line)
+        fc = {"round": r["n"], "agree": not findings, "findings": findings, "notes": notes,
               "partly": [x["id"] for x in v["sentences"] if x["verdict"] == "partly"]}
         report.setdefault("fresh_checks", []).append(fc)
         report["fresh_check"] = fc
@@ -1071,7 +1139,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             names.append("fresh_check")
         return list(dict.fromkeys(names))
 
-    for n in range(1, settings["max_rounds"] + 1):
+    # The loop's steps (Control 2026-12-03, from the LangGraph trial): the round body cut into
+    # named steps that run_plain calls. Code moved unchanged; round-local values pass from step
+    # to step in one dict, the rest stays in this function as before.
+    def write_step(n: int):
+        """Writer (round 1) or reviser (later rounds): one model call."""
         if on_round is not None:        # live progress for the Workbench (iu13, 2026-12-03)
             last = report["rounds"][-1] if report["rounds"] else None
             on_round({"round": n, "max_rounds": settings["max_rounds"],
@@ -1084,7 +1156,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             out = agents.revise(runner, models["reviser"],
                                 {"page": _page_for_reviser(revise_from["page"]),
                                  "failures": revise_from["failures"], "facts": writer_facts,
-                                 **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {})})
+                                 **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
+                                 **({"terms": agent_terms} if agent_terms else {})})
         elif n == 1:
             out = agents.write(runner, models["writer"], given)
         else:
@@ -1094,8 +1167,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                 {"page": _page_for_reviser(prev_page),
                                  "failures": prev_failures, "facts": writer_facts,
                                  **({"faq_facts": given["faq_facts"]} if given.get("faq_facts") else {}),
+                                 **({"terms": agent_terms} if agent_terms else {}),
                                  "attempt": n,
                                  **({"rejected_attempt": rejected_note} if rejected_note else {})})
+        return out
+
+    def check_step(n: int, out) -> dict:
+        """The page from the answer, the judge, the code checks and the score; the round record."""
+        nonlocal best, best_progress, stale
         page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map,
                         faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
@@ -1105,6 +1184,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page, renamed = rename_institution(page, build_cfg.get("institution"))
         if renamed:
             report.setdefault("institution_renamed", []).append({"round": n, "ids": renamed})
+        page, prefixed = prefix_page(page)       # mechanical slips, fixed in code (2026-12-04)
+        for e in prefixed:
+            report.setdefault("prefixes", []).append({"round": n, **e})
+        scope = sticky.scope(page, tone_base) if tone_base is not None else None
         for d in faq_dropped:                       # every question dropped in any round
             if d not in report["faq_dropped"]:
                 report["faq_dropped"].append(d)
@@ -1115,9 +1198,16 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                                               .get("regular"),
                                                               (build_cfg.get("tone_voice") or {})
                                                               .get("rubric"),
-                                                              build_cfg.get("institution"))), page)
+                                                              build_cfg.get("institution"),
+                                                              agent_terms, scope)), page)
         verdict, overruled = _overrule_framing(verdict, page, programme, keyword_map, usable,
                                                build_cfg)
+        # "explain X" only with a glossary definition, else a plainer word (2026-12-04)
+        verdict["tone"], explain_log = glossary_terms.rewrite_explain_fixes(
+            verdict.get("tone") or [], terms)
+        sticky_log = None
+        if tone_base is not None:
+            verdict["tone"], sticky_log = sticky.apply(verdict["tone"], page, tone_base, hard_rules)
         page, dropped, verdict = _drop_unsupported_values(page, verdict)
         page, verdict, routed = route_tone_cells(page, verdict, plain_cells)
         if faq_plan:
@@ -1187,6 +1277,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  "failed": failed, "not_run": list(round_not_run),
                                  "score": sc, "judge": verdict, "judge_overruled": overruled})
         rnd = report["rounds"][-1]
+        if prefixed:
+            rnd["prefixes"] = prefixed
+        if explain_log:
+            rnd["tone_fix_rewritten"] = explain_log
+        if sticky_log is not None:
+            rnd["tone_sticky"] = sticky_log
         for g in rnd["gates"]:
             if g["name"] in accepted:
                 g["accepted"] = True              # shown as it is, but the user accepted it
@@ -1253,6 +1349,19 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             best_progress, stale = progress, 0
         else:
             stale += 1
+        tone_memory = sticky.remember(tone_findings, page)
+        return {"page": page, "html": html, "verdict": verdict, "gates": gates, "kw": kw,
+                "tone_memory": tone_memory,
+                "sc": sc, "failed": failed, "rnd": rnd, "this": this, "is_best": is_best,
+                "tone_findings": tone_findings, "faq_dropped": faq_dropped,
+                "kw_missing": kw_missing, "weak": weak, "partly": partly, "read_gap": read_gap,
+                "read_score": read_score}
+
+    def decide_step(n: int, r: dict) -> dict | None:
+        """Release (fresh check agrees) or not; r["fresh_said"] for the next step."""
+        nonlocal candidate
+        this, failed, sc, kw_missing, weak, read_gap, partly = (
+            r[k] for k in ("this", "failed", "sc", "kw_missing", "weak", "read_gap", "partly"))
         if not failed and sc["total"] >= settings["target_score"]:
             fresh_said = None
             if not kw_missing and not weak and not read_gap and not partly:
@@ -1276,6 +1385,18 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 candidate = None
         else:
             fresh_said = None
+        r["fresh_said"] = fresh_said
+        return None
+
+    def prepare_step(n: int, r: dict) -> bool:
+        """What the reviser gets next round; True = stop (no progress)."""
+        nonlocal prev_page, prev_failures, rejected_note, best_base, base_failed
+        nonlocal tone_base, best_base_tone
+        page, html, verdict, gates, kw, sc, failed, rnd, is_best = (
+            r[k] for k in ("page", "html", "verdict", "gates", "kw", "sc", "failed", "rnd",
+                           "is_best"))
+        tone_findings, faq_dropped, read_score, fresh_said = (
+            r[k] for k in ("tone_findings", "faq_dropped", "read_score", "fresh_said"))
         prev_page, prev_failures = page, _failures(gates + [kw], verdict)
         if fresh_said is not None:
             prev_failures["fresh_check"] = fresh_said["findings"]
@@ -1286,6 +1407,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             prev_failures["keywords_skipped_for_tone"] = tone_skipped
         rewrites = [{"id": f.get("id"), "evidence": f["evidence"], "rewrite": f["fix"]}
                     for f in tone_findings if f.get("fix")]
+        tone_g = next((g for g in gates if g.name == "tone_voice"), None)
+        rewrites += [{"id": None, "evidence": f["evidence"], "rewrite": f["fix"]}
+                     for f in ((tone_g.input or {}).get("findings") or [] if tone_g else [])
+                     if f.get("rule") == "keyword_chain"]
         if rewrites:
             prev_failures["tone_rewrites"] = rewrites
         # The reviser gets only what it can change: checks on code-built parts (config
@@ -1308,18 +1433,27 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                           key=lambda p: p["score"])[:3]
             prev_failures["readability"] = {"score": read_score, "target": read_target,
                                             "below_target": read_score < read_target,
-                                            "hardest": hard}
+                                            "hardest": hard,
+                                            # the 3 sentences to rewrite first (2026-12-04)
+                                            "sentences": hardest_sentences(page, rules)}
         prev_failures["score"] = {"total": sc["total"], "target": settings["target_score"]}
         # what this page already passes: a revision must keep it passing
         prev_failures["keep_passing"] = sorted(g.name for g in gates if status(g) == "pass")
+        # and the rules of those checks, so a tone fix doesn't break them (2026-12-04: "Laut
+        # Quelle" broke no_proof_on_page, a reworded career sentence external_framing)
+        prev_failures["keep_passing_rules"] = keep_passing_rules(prev_failures["keep_passing"],
+                                                                 build_cfg)
         rejected_note = None
         this_failed = set(failed)
         if is_best:
             best_base = (page, prev_failures, this_failed)
+            best_base_tone = r["tone_memory"]
         if not rnd["rejected"]:
             base_failed = this_failed
+            tone_base = r["tone_memory"]
         elif best_base is not None:
             prev_page, prev_failures, base_failed = best_base
+            tone_base = best_base_tone
             names = set(rnd.get("broke") or []) or set(invented_gates)
             rejected_note = {"round": n, "why": rnd["rejected"],
                              "issues": [{"check": g.name, "issues": g.issues[:5]} for g in gates
@@ -1334,27 +1468,82 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                  "claim.")}
         if stale >= stop_after:
             report["stopped"] = f"no progress in {stop_after} rounds after round {n - stop_after}"
-            break
-    report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
+            return True
+        return False
 
-    if candidate is not None:
-        out = release(candidate[1])
-        if out:
-            return out
-    kept = report["rounds"][best[3] - 1]
-    note_readability(kept["score"])
-    decision_not_run[:] = kept["not_run"]
-    below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
-                  and g["status"] == "fail" and g.get("issues")), None)
-    reason = (f"no pass after {len(report['rounds'])} rounds ({report['stopped']}); kept round {best[3]} "
-              f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
-              f"{', '.join(kept['not_run']) or 'none'}; score "
-              f"{kept['score']['total']}, target {settings['target_score']})")
-    fc = report.get("fresh_check")
-    if fc and not fc["agree"]:
-        reason = (f"the fresh check disagreed on round {fc['round']} "
-                  f"({'; '.join(fc['findings'][:3])}); " + reason)
-    decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
-    report["kept_round"] = best[3]
-    report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
-    return {"status": "exception", "page": best[1], "html": best[2], "report": report}
+    def keep_best_step() -> dict:
+        """No release: the best round is kept and the user is asked (exception)."""
+        report.setdefault("stopped", f"rounds ran out ({settings['max_rounds']})")
+
+        if candidate is not None:
+            out = release(candidate[1])
+            if out:
+                return out
+        kept = report["rounds"][best[3] - 1]
+        note_readability(kept["score"], best[1], kept["failed"])
+        decision_not_run[:] = kept["not_run"]
+        below = next((g["issues"][0] for g in kept["gates"] if g["name"] == "keyword_minimum"
+                      and g["status"] == "fail" and g.get("issues")), None)
+        reason = (f"no pass after {len(report['rounds'])} rounds ({report['stopped']}); kept round {best[3]} "
+                  f"(failed gates: {', '.join(kept['failed']) or 'none'}; not run: "
+                  f"{', '.join(kept['not_run']) or 'none'}; score "
+                  f"{kept['score']['total']}, target {settings['target_score']})")
+        fc = report.get("fresh_check")
+        if fc and not fc["agree"]:
+            reason = (f"the fresh check disagreed on round {fc['round']} "
+                      f"({'; '.join(fc['findings'][:3])}); " + reason)
+        decide("exception", f"{below}; {reason}" if below else reason, kept.get("diagnosis"))
+        report["kept_round"] = best[3]
+        report["trace"] = _trace(best[1], best[4], facts_by_id, source_urls, source_info or {})
+        return {"status": "exception", "page": best[1], "html": best[2], "report": report}
+
+    steps = LoopSteps(write=write_step, check=check_step, decide=decide_step,
+                      prepare=prepare_step, keep_best=keep_best_step, on_step=on_step)
+    return run_plain(steps, settings["max_rounds"])
+
+
+# ---------- the loop's steps and how it moves between them (Control 2026-12-03) ----------
+
+# The diagram reads these (pipeline/build/loop_diagram.py, Workbench "How the agents work").
+# tests/test_loop_steps.py runs the loop and fails when a step it marks, or a move from one
+# step to the next, is missing here: a step added in code must be added here too.
+LOOP_STEPS = {"write": "Writer writes", "checks": "Judge and code checks",
+              "decide": "Release or revise?", "revise": "Reviser fixes",
+              "keep_best": "Keep the best round"}
+LOOP_EDGES = (("start", "write", None), ("write", "checks", None), ("checks", "decide", None),
+              ("decide", "done", "all checks pass"), ("decide", "revise", "fix and retry"),
+              ("decide", "keep_best", "rounds used or no progress"),
+              ("revise", "checks", None), ("keep_best", "done", "best round kept"))
+
+
+@dataclass(frozen=True)
+class LoopSteps:
+    """The build loop's steps (_build_page); run_plain calls them in order."""
+    write: Callable[[int], dict]                    # n -> the writer's / reviser's answer
+    check: Callable[[int, dict], dict]              # n, answer -> this round's values
+    decide: Callable[[int, dict], dict | None]      # n, round -> released result or None
+    prepare: Callable[[int, dict], bool]            # n, round -> stop now?
+    keep_best: Callable[[], dict]                   # -> exception result with the best round
+    on_step: Callable[[str], None] | None = None    # Workbench: the step running now
+
+    def mark(self, step: str) -> None:
+        if self.on_step is not None:
+            self.on_step(step)
+
+
+def run_plain(steps: LoopSteps, max_rounds: int) -> dict:
+    """The rounds: write, checks, decide; revise until released, out of rounds or no progress.
+    Every mark() is a step in LOOP_STEPS, every move between marks an edge in LOOP_EDGES."""
+    for n in range(1, max_rounds + 1):
+        steps.mark("write" if n == 1 else "revise")
+        out = steps.write(n)
+        steps.mark("checks")
+        r = steps.check(n, out)
+        steps.mark("decide")
+        done = steps.decide(n, r)
+        if done:
+            return done
+        if steps.prepare(n, r):
+            break
+    steps.mark("keep_best")
+    return steps.keep_best()

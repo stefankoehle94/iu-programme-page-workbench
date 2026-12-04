@@ -96,7 +96,7 @@ def _missing(row, fields) -> str:
     if m:
         return f"A number on the page ({m.group(1).strip()}) is not in the cited facts."
     first = re.sub(r":\s*'.*'$", "", first)
-    return _short(plain(first, fields)) or "not recorded"
+    return _short(plain(first, fields))       # "" = nothing missing: the card leaves the line out
 
 
 def for_check(row: dict, fields, hosts: dict, research) -> dict:
@@ -139,3 +139,12 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
                 "missing": missing, "label": plain(label, fields) or "Report it", "button": "report_bug"}
     return {"recommendation": "Nothing to decide: click Rebuild and the reviser fixes it.",
             "missing": missing, "label": "Rebuild this page", "button": "rebuild"}
+
+
+def lines_html(a: dict) -> str:
+    """A Needs-you card's recommendation, then what's missing; no missing line when nothing is
+    missing (the user 2026-12-04: never "What's missing: not recorded")."""
+    from html import escape
+    return (f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
+            + (f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>"
+               if a.get("missing") else ""))

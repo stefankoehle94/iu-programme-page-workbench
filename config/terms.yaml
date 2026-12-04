@@ -1,0 +1,46 @@
+# Glossary of standard terms (Control 2026-12-04; pipeline/build/terms.py).
+# A term the tone judge wants explained may be explained on a page only with the definition
+# here, and a sentence that does so cites "term:<id>" like a fact. Each definition says no more
+# than its quote; the quote is copied word for word from `url`, a page on a host that
+# config/sources.yaml already approves. Hosts are never added here (only the user approves one).
+# An outside-world definition (authority: external) names its publisher („Laut …“), like any
+# external fact (config/build.yaml external_framing: term). IU's own terms come from iu.de.
+# No approved source = a gap (`needs` says what is missing): the judge's "explain it" then
+# becomes "use a plainer word or drop it".
+# Re-check every quote against its source: python -m pipeline.build.terms verify
+terms:
+  - id: ects
+    term: ECTS
+    aliases: [ECTS-Punkte, ECTS-Punkt, ECTS-Punkten, Leistungspunkte, Leistungspunkt]
+    definition: "Laut Kultusministerkonferenz rechnet man für einen Leistungspunkt (ECTS-Punkt) mit 25 bis 30 Stunden Arbeit."
+    authority: external
+    url: https://www.kmk.org/fileadmin/Dateien/pdf/Themen/Hochschule/2003_10_10-Laendergemeinsame-Strukturvorgaben.pdf
+    publisher: Kultusministerkonferenz
+    quote: "In der Regel werden pro Studienjahr 60 Leistungspunkte vergeben, d.h. 30 pro Semester. Dabei wird für einen Leistungspunkt eine Arbeitsbelastung (work load) des Studierenden im Präsenz- und Selbststudium von 25 – max. 30 Stunden angenommen"
+    # the same document counts the Bachelor in "ECTS-Punkte" ("Für den Bachelorabschluss sind
+    # nicht weniger als 180 ECTS-Punkte nachzuweisen.") and the work load per "Leistungspunkt"
+    checked: 2026-12-04
+  - id: median
+    term: Median
+    aliases: [Medianentgelt, Medianentgelte, Median-Entgelt, mittleres Entgelt, mittlere Entgelt]
+    definition: "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr."
+    authority: external
+    url: https://web.arbeitsagentur.de/entgeltatlas/beruf/58775
+    publisher: Bundesagentur für Arbeit
+    quote: "Basierend auf einer aufsteigenden Sortierung der Entgelte aller Beschäftigten einer interessierenden Gruppe wird der jeweilige Median (50% haben ein geringeres Entgelt), das jeweilige 25%-Quantil (25% haben ein geringeres Entgelt) und das jeweilige 75%-Quantil (75% haben ein geringeres Entgelt) ermittelt."
+    checked: 2026-12-04
+  # ---- gaps: no approved source defines these yet ----
+  - id: qualifikationsrahmen_fach
+    term: Qualifikationsrahmen (eines Fachs)
+    needs: "a subject's framework is defined by its Fachbereichstag (fbts-ev.de for one programme), not an approved host; the KMK's Qualifikationsrahmen is a different framework"
+  - id: duales_mystudium
+    term: Duales myStudium
+    aliases: [Dualen myStudium, Duale myStudium, myStudium]
+    needs: "iu.de (approved) explains it only on a programme's own page (\"dem dualen Fernstudium der IU\"); a glossary entry must not name a programme. Plainer words: duales Fernstudium"
+  - id: wahlpflichtbereich
+    term: Wahlpflichtbereich
+    needs: "iu.de names the areas per programme but defines no general term; plainer word: Wahlmodule"
+  - id: comfort_start
+    term: Comfort Start
+    aliases: [Gasthörer:in]
+    needs: "iu.de (approved) names it but no saved page explains it"

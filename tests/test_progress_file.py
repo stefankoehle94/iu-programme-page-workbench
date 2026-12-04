@@ -42,3 +42,22 @@ def test_build_command_writes_progress_and_marks_done(root):  # noqa: F811
     assert seen[0]["round"] == 1 and seen[0]["agent"] == "writer"
     final = json.loads((root / "data/pages/testprogramm/progress.json").read_text())
     assert final["done"] is True and final["status"] in ("auto_released", "exception")
+
+
+def test_progress_file_names_the_step_running_now(root):  # noqa: F811
+    seen = []
+    orig = command.write_progress
+
+    def spy(path, data):
+        seen.append(dict(data))
+        orig(path, data)
+    command.write_progress = spy
+    try:
+        command.build("testprogramm", FakeRunner(), root=root)
+    finally:
+        command.write_progress = orig
+    steps = [s.get("step") for s in seen if not s.get("done")]
+    assert steps[:3] == ["write", "checks", "decide"]
+    assert all(s.get("round") == 1 for s in seen[:3])
+    # never an old round's line with the next step: a revise step comes with its own round
+    assert all(s["round"] >= 2 for s in seen if s.get("step") == "revise")

@@ -5,7 +5,6 @@ import re
 import pytest
 
 from app.theme import load_tokens, nav_html, workbench_css
-from app.workflow import how_it_works_html
 
 CSS = """:root {
   --text: #111111;   /* gray-1000 */
@@ -81,57 +80,7 @@ def test_nav_links_keep_the_page_and_escape_it():
     assert "?screen=workspace&amp;page=a%26b" in out
 
 
-# ---- How it works: automated flow ----
-
-def test_diagram_has_four_boxes_user_at_start_and_publish():
-    out = how_it_works_html({"writer": "sonnet-x", "judge": "opus-y"})
-    boxes = out.split("wb-box")[1:]
-    assert len(boxes) == 4
-    assert "The user" in boxes[0] and "The user" in boxes[-1]
-    assert "Agents" in boxes[1] and "Agents" in boxes[2]
-
-
-def test_every_box_names_only_steps_that_exist():
-    """Control 2026-12-02: each box names the real strip steps, and only those."""
-    from app.workflow import FLOW, load_steps
-    keys = {s["key"] for s in load_steps()}
-    used = [k for box in FLOW for k in box["steps"]]
-    assert set(used) <= keys
-    assert sorted(used) == sorted(keys)                  # every step appears exactly once
-
-
-def test_box_titles_use_the_strip_short_names():
-    from app.workflow import FLOW, load_steps
-    short = {s["key"]: s["short"] for s in load_steps()}
-    out = how_it_works_html({})
-    for box in FLOW:
-        for k in box["steps"]:
-            assert short[k] in out
-
-
-def test_box_one_is_define_or_find_not_one_click():
-    """PLANT (Stefan): 'Nothing else is needed to start' was false."""
-    out = how_it_works_html({})
-    first = out.split("wb-box")[1]
-    assert "Nothing else is needed" not in out
-    assert "existing" in first and "new one" in first and "Create page" in first
-
-
-def test_numbers_come_from_settings_and_unbuilt_steps_say_so():
-    out = how_it_works_html({}, {"target_score": 77, "max_rounds": 5})
-    assert "77" in out and "5 rounds" in out
-    assert "not built" not in out                         # steps 6–8 are gone (reset)
-
-
-@pytest.mark.parametrize("pages,shown", [([], False),
-                                         ([{"url": "https://x.test/", "fields": ["a"]}], True)])
-def test_hand_saved_sentence_only_when_pages_need_it(pages, shown):
-    """Control 2026-12-02: the sentence is true only while hand_saved_pages is non-empty."""
-    out = how_it_works_html({}, sources={"hand_saved_pages": pages})
-    assert ("saved by hand" in out) is shown
-
-
-
+# ---- workflow steps ----
 
 def test_built_flags_match_the_code():
     """A step marked built has its code; a step whose code is missing is not built."""
@@ -143,18 +92,6 @@ def test_built_flags_match_the_code():
     for s in load_steps():
         if s["key"] in code:
             assert s["built"] == (root / code[s["key"]]).exists(), s["key"]
-
-
-def test_diagram_shows_exceptions_and_logging_without_a_loop():
-    out = how_it_works_html({})
-    assert "Exceptions go to the user" in out and "logged with its reason" in out
-    assert "overrule" in out and "Learning loop" not in out   # steps 6–8 removed (reset)
-    assert "Stefan" not in out
-
-
-def test_diagram_names_the_models_from_config():
-    out = how_it_works_html({"writer": "sonnet-x", "judge": "opus-y", "extractor": "s-z"})
-    assert "sonnet-x" in out and "opus-y" in out and "s-z" in out
 
 
 # ---- navigation from the URL (review 2026-12-02) ----
