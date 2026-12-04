@@ -1,0 +1,11 @@
+# E4 extractor evals (the user approved "All core evals" 2026-12-04). The extractor prompt
+# (prompts/extractor.md) may change only together with a fresh eval run
+# (`python -m pipeline.run extractor-evals`) that reaches these scores; the test suite blocks
+# anything else. Labels: tests/fixtures/extractor_evals/labels.yaml.
+min_precision: 0.8     # share of proposals (in labelled fields) that match a label
+min_recall: 0.8        # share of labels the extractor found
+# everything that goes into the extractor request: a change to any of them needs a fresh run
+prompt_files: [prompts/extractor.md]
+include_field_list: true      # the field keys, hints and scopes of config/fact_fields.yaml
+include_model: true           # config/models.yaml agents.extractor
+record: tests/fixtures/extractor_evals/last_run.json

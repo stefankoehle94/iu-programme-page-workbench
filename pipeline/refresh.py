@@ -260,6 +260,7 @@ def run_refresh(*, cfg: dict, root: Path, runner, now: datetime, slugs: list[str
              if (_parse(state["sources"].get(sid)) is None
                  or now - _parse(state["sources"][sid]) > timedelta(hours=max_hours))]
     fetched, changed, failed, fetch_exit = False, [], [], None
+    result_changes: dict = {}
     if targets and (only is not None or force or stale):
         args = ["-m", "pipeline.run", "fetch"] + (["--programme", only] if only else [])
         fetch_exit, out = runner(args)
@@ -268,9 +269,29 @@ def run_refresh(*, cfg: dict, root: Path, runner, now: datetime, slugs: list[str
         log(f"fetch exit {fetch_exit}: {len(changed)} changed, {len(failed)} failed")
         # A change is remembered per programme (also switched-off ones) until a rebuild
         # succeeds: fetch reports CHANGED only once, so it must not get lost.
+        # E9 (the user approved "All core evals" 2026-12-04): a cosmetic change (dates, times,
+        # tracking ids) never triggers a rebuild; a lost fact quote or other new text does.
+        from pipeline.change_significance import judge_source, load_rules as change_rules
+        rules = change_rules(Path(root) / "config" / "refresh.yaml") \
+            if (Path(root) / "config" / "refresh.yaml").exists() else change_rules()
+        result_changes = {}
         for sid in changed:
             owner = sources.get(sid, {}).get("programme")
             for slug in ([owner] if owner else slugs):
+                facts = (_read_json(root / "data" / "facts" / f"{slug}.json", {}) or {}).get(
+                    "facts") or []
+                judged = judge_source(root, sid, facts, rules)
+                result_changes.setdefault(sid, {})[slug] = judged["kind"]
+                # every judgement is logged: its own decision when it could be judged; an
+                # "unknown" one goes into the refresh decision's evidence (change_kinds)
+                if judged["kind"] != "unknown":
+                    append_decision(decisions_dir, slug, step=STEP, subject=f"change:{sid}",
+                                    action="rebuild" if judged["rebuild"] else "ignore",
+                                    evidence={"kind": judged["kind"], **judged["evidence"]},
+                                    at=now_s, reason=("Page change: " + judged["why"] + (
+                                        "; no rebuild." if not judged["rebuild"] else "; rebuild.")))
+                if not judged["rebuild"]:
+                    continue
                 pend = state["pending"].setdefault(slug, [])
                 if sid not in pend:
                     pend.append(sid)
@@ -289,6 +310,7 @@ def run_refresh(*, cfg: dict, root: Path, runner, now: datetime, slugs: list[str
     result = {"at": now_s, "fetched": fetched, "fetch_exit": fetch_exit, "changed": changed,
               "failed": failed, "rebuilt": [], "skipped": [], "exceptions": [],
               "new_versions": [], "thresholds": thresholds,
+              "change_kinds": result_changes if fetched else {},
               "mode": f"manual:{only}" if only else "scheduled"}
 
     # Switched-off programmes: noted only in the run file, not in the decision log
@@ -307,6 +329,9 @@ def run_refresh(*, cfg: dict, root: Path, runner, now: datetime, slugs: list[str
         evidence = {"changed_sources": why_sources, "expired_facts": expired,
                     "stale_volumes": old_volumes, "thresholds": thresholds,
                     "fetched": fetched}
+        kinds = {sid: by[slug] for sid, by in result_changes.items() if slug in by}
+        if kinds:
+            evidence["change_kinds"] = kinds
 
         if old_volumes and not volume_ok:
             if _volume_exception(decisions_dir, slug, old_volumes, max_days, thresholds, now_s):

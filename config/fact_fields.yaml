@@ -26,6 +26,14 @@ rules:
   # Conflict between equally reliable sources: this page kind wins first (2026-12-02).
   # independent = independent official source (only ever backs external fields).
   conflict_page_order: [independent, programme, iu, external]
+  # E3 (the user approved "All core evals" 2026-12-04): a conflict is settled by these rules,
+  # in this order, before anyone is asked. same_page_newer = an older snapshot of the same page
+  # loses; model_specific = a model's own value beats an all-models value for that model (the
+  # all-models fact stays for the others); page_order = conflict_page_order; tier_order =
+  # conflict_tier_order; newer_date = the page read on the newer day wins. Only same tier, same
+  # day and a real contradiction reach the user. Remove a rule to switch it off.
+  conflict_rules: [same_page_newer, model_specific, page_order, tier_order, newer_date]
+  conflict_tier_order: [1, 2, 3]
   # Yes/no fields: here 'ohne/kein' vs a plain value is a contradiction (2026-12-02).
   # A conflict the user decided once, as a rule (never per-page clicks): in a conflict on this
   # field, facts whose value matches `prefer` win; the others are rejected with `decided` as

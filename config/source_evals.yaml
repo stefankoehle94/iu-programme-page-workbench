@@ -1,0 +1,139 @@
+# Source evals (the user 2026-12-04: "I dont want to approve much, build in a list of evals
+# that approve it"; "track the checks somewhere so they can be reviewed and maybe edited").
+# A new host is approved only when EVERY eval below passes; the user sees the result list
+# (data/sources/host_evals.json) and can overrule. pipeline/source_evals.py only READS this file:
+# every word list, block list and required item lives here and may be edited. Patterns are
+# regular expressions (a "|" means "or"). Never a host name here.
+#
+# The evals, in the order they run. Remove an id to switch that eval off (the test suite
+# checks that each one still catches its planted error).
+evals:
+  - id: publisher
+    description: "The site's Impressum names who publishes it, with a postal address and a legal form."
+  - id: kind
+    description: "The publisher is a public body, a state university or a registered professional/academic association in the field - not a company, rating site, forum, blog, news site, lead seller or private university."
+  - id: trust_chain
+    description: "A page on a source we already trust links to the site or names it."
+  - id: no_user_content
+    description: "The page we use has no comments, forum posts, ads or affiliate links."
+  - id: technical
+    description: "The page loads over https, robots.txt lets us read it, and it fetched cleanly."
+  - id: fit
+    description: "The page states exactly what we need: our quote appears on it word for word."
+
+# what an approval gives the host
+approval:
+  tier: 2                                 # independent official source
+  licence: "Zitat mit Quellenangabe"      # safe default: a short quote with the publisher named
+
+# hosts listed here in config/sources.yaml can never be approved, whatever the evals say
+never_approve_lists: [question_only_hosts, baseline_only_hosts]
+
+impressum:
+  link_words: ["Impressum", "Imprint", "Legal Notice", "Anbieterkennzeichnung"]
+  paths: ["/impressum/", "/impressum", "/de/impressum/", "/impressum.html"]
+
+publisher:
+  required: [publisher, address, legal_form]
+  # the publisher is looked for after one of these lines, when the Impressum has one
+  anchors: ['Angaben gemäß', 'Herausgeber', 'Anbieter', 'Betreiber', 'Diensteanbieter']
+  # a postcode and a town: "53113 Bonn", "D-90478 Nürnberg"
+  address: '(?<!\d)(?:D-)?\d{5}\s+[A-ZÄÖÜ][\wäöüß.-]+'
+  # lines that may name the publisher (an organisation word or a legal form)
+  organisation: '(Verein|e\.\s?V\.|Konferenz|Rat\b|rat\b|Agentur|Ministerium|Amt\b|amt\b|Anstalt|Stiftung|Institut|Hochschule|Universität|Gesellschaft|GmbH|GbR|\bAG\b|\bUG\b|Fachbereichstag|Verband|Sekretariat|Geschäftsstelle|Bundes\w+|Landes\w+|Portal|Magazin|Verlag)'
+  # the publisher block ends before credits for designers, hosts or photos (their GmbH is not
+  # the publisher's legal form)
+  block_lines: 14
+  block_stop: 'Gestaltung|Umsetzung|Hosting|Webdesign|Realisierung|Bildnachweis|Fotos|Haftung|Datenschutz'
+  legal_forms:
+    - 'eingetragener Verein'
+    - 'e\.\s?V\.'
+    - 'Vereinsregister'
+    - 'Körperschaft des öffentlichen Rechts'
+    - 'Anstalt des öffentlichen Rechts'
+    - 'Stiftung des öffentlichen Rechts'
+    - 'Stiftung bürgerlichen Rechts'
+    - 'rechtsfähige\w* \w+ Körperschaft'
+    - 'Bundesbehörde|Bundesoberbehörde|Landesbehörde|oberste\w* \w*behörde'
+    - 'Bundesministerium|Landesministerium|Ministerium'
+    - 'gemeinnützige GmbH|gGmbH|GmbH|\bAG\b|\bUG\b|GmbH & Co\. KG|\bKG\b'
+    - 'Gremium der Länder|Zusammenschluss der \w+ Länder|Einrichtung der Länder|von Bund und Ländern'
+
+# publisher: all of these must be found in the Impressum's publisher block
+#   required: [publisher, address, legal_form]
+  # the publisher is looked for after one of these lines, when the Impressum has one
+  anchors: ['Angaben gemäß', 'Herausgeber', 'Anbieter', 'Betreiber', 'Diensteanbieter']
+# kind: what the host IS comes from the Impressum's publisher block only (the page title is
+# written by the host itself). Reject markers are also looked for in the whole Impressum, the
+# page title and the meta description.
+#   allowed: public (any match passes) or association (needs an association_field word too)
+#   reject: every entry is a blocked kind; ANY match fails, even when an allowed word is there.
+#           Add a line to block another kind.
+kind:
+  public:
+    - 'Körperschaft des öffentlichen Rechts'
+    - 'Anstalt des öffentlichen Rechts'
+    - 'Stiftung des öffentlichen Rechts'
+    - 'rechtsfähige\w* \w+ Körperschaft'
+    - 'Bundesbehörde|Bundesoberbehörde|Landesbehörde|oberste\w* \w*behörde'
+    - 'Bundesministerium|Landesministerium'
+    - 'Bundesagentur|Bundesanstalt|Bundesamt|Bundesinstitut|Landesamt'
+    - 'Gremium der Länder|Zusammenschluss der \w+ Länder|Einrichtung der Länder|von Bund und Ländern'
+    - 'staatliche Hochschule|staatliche Universität'
+  association:
+    - 'eingetragener Verein'
+    - 'e\.\s?V\.'
+    - 'Vereinsregister'
+  # an association counts only when it is a professional or academic one in a study field
+  association_field:
+    - 'Fachbereichstag|Fachverband|Berufsverband|Fachgesellschaft|Fakultätentag|Hochschulverband'
+    - 'Zusammenschluss der Hochschulen|Vereinigung der Hochschulen|wissenschaftliche Gesellschaft'
+  reject:
+    commercial: '(?<!gemeinnützige )\b(GmbH|AG|UG|KG|GbR|OHG|KGaA|SE|Ltd|Inc|LLC|e\.\s?K\.|S\.à r\.l\.)(?!\w)|Handelsregister'
+    rating: 'Bewertungsportal|Vergleichsportal|Erfahrungsberichte|Bewertungen von Studierenden|Hochschulbewertung|Ranking-Portal'
+    forum: '\bForum\b|Community|Thema erstellen|Beitrag verfassen|Antworten \(\d+\)|Frage stellen'
+    blog: '\bBlog\b|Blogger|Gastbeitrag'
+    news: 'Chefredakteur|Chefredaktion|Verlagsgruppe|Medienhaus|Nachrichtenportal'
+    lead_gen: 'Infomaterial anfordern|kostenlos Infomaterial|Partnerhochschulen|Studienberatung gratis|Leads'
+    private_university: 'private Hochschule|Privathochschule|private Universität|staatlich anerkannte\w* (?:\w+ )?(?:Hochschule|Universität|Fachhochschule)'
+
+# markers in the HTML of the page that is used
+no_user_content:
+  user_content:
+    - '<textarea[^>]*name="[^"]*(comment|kommentar|reply|antwort|beitrag)'
+    - 'class="[^"]*\b(comment|comments|kommentar|user-post|forum-post|reply)\b'
+    - 'Kommentar schreiben|Kommentare \(\d+\)|Antworten \(\d+\)|Neuen Beitrag'
+  ads:
+    - 'googlesyndication|doubleclick\.net|adservice\.google|amazon-adsystem|adnxs\.com|taboola|outbrain'
+    - 'rel="[^"]*sponsored'
+    - '\b(awin1|tradedoubler|partnerprogramm|affiliate)\b'
+    - 'class="[^"]*\b(ad-slot|advert|adsbygoogle|sponsored)\b'
+    - '>\s*(Anzeige|Werbung|Sponsored)\s*<'
+
+trust_chain:
+  # only pages on hosts of these tiers (config/sources.yaml) may vouch; tier 1 = IU's own pages
+  # do not vouch for outside hosts
+  vouching_tiers: [2]
+  ways: [links, names]                    # a link to the host, or its name in the page text
+
+technical:
+  require_https: true
+  require_fetched: true                   # fetched through fetch_all: allowlist, robots.txt, redirects
+
+fit:
+  # a field must have one of these authorities in config/fact_fields.yaml (IU's own offer is
+  # proved only by iu.de); a term must be named in the quote
+  field_authorities: [external]
+  term_must_be_in_quote: true
+  # the quote must be about the field: one of these words (a field missing here never fits)
+  field_words:
+    next_degree: 'Master|weiterführend|Promotion|Aufbaustudium'
+    accreditation: 'akkreditier|Akkreditierung'
+    state_recognition: 'staatlich anerkannt|staatliche Anerkennung|Anerkennung'
+    admission_legal_basis: 'Hochschulzugang|Zugang|Zulassung|beruflich Qualifizierte'
+    career_fields: 'beraten|betreuen|arbeiten|tätig|Berufsfeld|Aufgaben|Einsatz'
+    career_pay: 'Median|Entgelt|Gehalt|Bruttomonatsentgelt|verdien'
+    career_demand: 'Engpass|Fachkräfte|Bedarf'
+    career_future: 'Substituierbarkeit|Kerntätigkeiten|Projektion|Zukunft'
+    public_funding: 'BAföG|Förderung|gefördert'
+    professional_recognition: 'staatliche Anerkennung|staatlich anerkannte|Berufsbezeichnung'

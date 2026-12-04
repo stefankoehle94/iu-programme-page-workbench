@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from pipeline.fact_record import page_role, record_fields
 from pipeline.fetch import tier_for
+from pipeline.source_evals import sources_config   # + eval-approved hosts
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS_PATH = ROOT / "config" / "fact_fields.yaml"
@@ -1584,7 +1585,7 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
     fields = fields if fields is not None else load_fields()
     by_key = {f["key"]: f for f in fields}
     if sources_cfg is None:
-        sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+        sources_cfg = sources_config()
     sources_dir = Path(sources_dir or ROOT / "data" / "sources")
     failed = set(failed_sources or [])
     old_facts = old_doc.get("facts", [])

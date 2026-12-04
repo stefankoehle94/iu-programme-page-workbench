@@ -25,6 +25,8 @@ from pathlib import Path
 import yaml
 from bs4 import BeautifulSoup
 
+from pipeline.source_evals import sources_config   # + eval-approved hosts
+
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS_PATH = ROOT / "config" / "question_topics.yaml"
 LIVE = ("auto_accepted", "approved")
@@ -282,7 +284,7 @@ def build_questions(slug: str, sources_dir: Path, facts_doc: dict, research=None
         if src not in q["sources"]:
             q["sources"].append(src)
     if sources_cfg is None:
-        sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+        sources_cfg = sources_config()
     live = _live(facts_doc, sources_dir, sources_cfg)
     for q in merged.values():
         q["topic"] = topic_for(q["question"], cfg)
@@ -394,7 +396,7 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     questions to data/questions/<slug>.changes.jsonl (by: research)."""
     root = Path(root or ROOT)
     cfg = load_topics()
-    sources_cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    sources_cfg = sources_config()
     if programme_name is None:
         progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
         programme_name = next((p.get("name") for p in progs.get("programmes") or []

@@ -1,0 +1,269 @@
+{
+  "prompt_hash": "0ebc768b05a34445",
+  "model": "claude-sonnet-5-5",
+  "run_at": "2026-12-04T15:18:47Z",
+  "cases": {
+    "soziale-arbeit_fernstudium": [
+      {
+        "field": "admission_abitur",
+        "value": "Direkter Einstieg mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife (schulischer und praktischer Teil)",
+        "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen",
+        "model": null
+      },
+      {
+        "field": "admission_ohne_abitur",
+        "value": "Meisterbrief, Aufstiegsfortbildung oder mind. 2-jährige Berufsausbildung plus mind. 3 Jahre Berufserfahrung (Vollzeit)",
+        "quote": "Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)",
+        "model": null
+      },
+      {
+        "field": "nc",
+        "value": "ohne NC",
+        "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+        "model": null
+      },
+      {
+        "field": "price",
+        "value": "351 € 399 € mtl.",
+        "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+        "model": "Fernstudium Vollzeit"
+      },
+      {
+        "field": "price",
+        "value": "308 € 344 € mtl.",
+        "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+        "model": "Fernstudium Teilzeit I"
+      },
+      {
+        "field": "price",
+        "value": "235 € 259 € mtl.",
+        "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+        "model": "Fernstudium Teilzeit II"
+      },
+      {
+        "field": "trial_month",
+        "value": "Probemonat; Gebühren nur bei Fortführung des Studiums",
+        "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
+        "model": null
+      },
+      {
+        "field": "duration",
+        "value": "36 Monate (Vollzeit)",
+        "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+        "model": "Fernstudium Vollzeit"
+      },
+      {
+        "field": "duration",
+        "value": "48 Monate (Teilzeit I)",
+        "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+        "model": "Fernstudium Teilzeit I"
+      },
+      {
+        "field": "duration",
+        "value": "72 Monate (Teilzeit II)",
+        "quote": "in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+        "model": "Fernstudium Teilzeit II"
+      },
+      {
+        "field": "study_start",
+        "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+        "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+        "model": null
+      },
+      {
+        "field": "exam_format",
+        "value": "je nach Modul online oder an einem Prüfungszentrum",
+        "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+        "model": null
+      },
+      {
+        "field": "state_recognition",
+        "value": "Staatlich anerkannt (ZFU: 169216)",
+        "quote": "Akkreditierung: Staatlich anerkannt ZFU: 169216",
+        "model": null
+      },
+      {
+        "field": "accreditation",
+        "value": "akkreditiert, AR-Siegel (DE), ZFU: 169216",
+        "quote": "180 ECTS - DE: AR-Siegel, ZFU: 169216",
+        "model": null
+      },
+      {
+        "field": "professional_recognition",
+        "value": "Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in möglich",
+        "quote": "Du kannst im Rahmen Deines Studiums den Titel Staatlich anerkannte:r Sozialarbeiter:in beziehungsweise Sozialpädagog:in erhalten",
+        "model": null
+      },
+      {
+        "field": "degree",
+        "value": "B.A.",
+        "quote": "Studienmodell & Abschluss B.A., 180 ECTS-Punkte",
+        "model": null
+      },
+      {
+        "field": "ects",
+        "value": "180 ECTS",
+        "quote": "Dauer: 6 Semester・180 ECTS",
+        "model": null
+      },
+      {
+        "field": "career_fields",
+        "value": "Einrichtungen der Sozialen Arbeit, öffentlicher Dienst, Unternehmen, Krankenhäuser, Schulen, ambulanter Dienst",
+        "quote": "Ob in Einrichtungen der Sozialen Arbeit, im öffentlichen Dienst, in Unternehmen, Krankenhäusern, Schulen oder im ambulanten Dienst",
+        "model": null
+      },
+      {
+        "field": "career_fields",
+        "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen",
+        "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen",
+        "model": null
+      },
+      {
+        "field": "contents",
+        "value": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften (u. a. Psychologie, Methodenlehre, Soziologie)",
+        "quote": "widmest Du Dich den Theorien, Konzepten und Methoden der Sozialen Arbeit, sowie theoretischen Inhalten ihrer Bezugswissenschaften, wie unter anderem Psychologie, Methodenlehre",
+        "model": null
+      },
+      {
+        "field": "specialisations",
+        "value": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+        "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
+        "model": null
+      },
+      {
+        "field": "practice",
+        "value": "Für die staatliche Anerkennung Praktikum von 100 Tagen notwendig",
+        "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+        "model": null
+      },
+      {
+        "field": "practice",
+        "value": "Wahl zwischen Praktikum (mit Praxisreflexion) oder Modulen des Wahlpflichtbereichs D",
+        "quote": "Entscheide Dich zu Beginn zwischen einem Praktikum bei einem Unternehmen oder Modulen des Wahlpflichtbereichs D.",
+        "model": null
+      },
+      {
+        "field": "learning_method",
+        "value": "Online-Studium mit digitalen Lernmaterialien, Fallanalysen, reflexiven Aufgaben und praxisbezogenen Projekten",
+        "quote": "Im Online-Studium Soziale Arbeit arbeitest Du mit digitalen Lernmaterialien, Fallanalysen, reflexiven Aufgaben und praxisbezogenen Projekten",
+        "model": null
+      },
+      {
+        "field": "study_models",
+        "value": "Fernstudium in Vollzeit, Teilzeit I, Teilzeit II",
+        "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate . In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+        "model": null
+      }
+    ],
+    "psychologie_hub": [
+      {
+        "field": "study_models",
+        "value": "Fernstudium",
+        "quote": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+        "model": null
+      },
+      {
+        "field": "degree",
+        "value": "Bachelor of Science (B.Sc.) Psychologie",
+        "quote": "Mit Deinen erworbenen Fachkenntnissen bist Du nach dem Bachelor of Science Psychologie in der Lage",
+        "model": null
+      },
+      {
+        "field": "duration",
+        "value": "36, 48 oder 72 Monate (je nach Zeitmodell)",
+        "quote": "Der Psychologie Bachelor im Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+        "model": "Fernstudium"
+      },
+      {
+        "field": "study_start",
+        "value": "jederzeit (ab heute oder zum Wunschtermin)",
+        "quote": "Jederzeit starten: Ab heute oder zum Wunschtermin.",
+        "model": "Fernstudium"
+      },
+      {
+        "field": "nc",
+        "value": "ohne NC",
+        "quote": "denn keiner unserer Studiengänge ist mit NC belegt.",
+        "model": null
+      },
+      {
+        "field": "admission_abitur",
+        "value": "Zugang mit Abitur oder Fachabitur",
+        "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+        "model": null
+      },
+      {
+        "field": "admission_ohne_abitur",
+        "value": "Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+        "quote": "Psychologie kannst Du ohne Abitur studieren, wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+        "model": null
+      },
+      {
+        "field": "professional_recognition",
+        "value": "keine Approbation als Psychotherapeut:in, auch nicht nach entsprechendem Master",
+        "quote": "Das Studium Psychologie ermöglicht Dir keine Approbation als Psychotherapeut:in, – auch nicht, wenn danach ein entsprechender Masterstudiengang erfolgreich absolviert wird.",
+        "model": null
+      },
+      {
+        "field": "contents",
+        "value": "orientiert an Empfehlungen der DGP; Fokus auf methodische Kompetenzen und empirisch-wissenschaftliches Forschen",
+        "quote": "Inhaltlich orientiert sich unser Psychologie Bachelor of Science an den Empfehlungen der Deutschen Gesellschaft für Psychologie (DGP).",
+        "model": null
+      },
+      {
+        "field": "specialisations",
+        "value": "Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie, Pädagogische Psychologie",
+        "quote": "Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie , Klinische Psychologie und Pädagogische Psychologie spezialisieren.",
+        "model": null
+      },
+      {
+        "field": "practice",
+        "value": "berufsbezogenes Praktikum gegen Ende des Studiums",
+        "quote": "Für einen erfolgreichen Abschluss in Psychologie absolvierst Du zum Ende hin ein berufsbezogenes Praktikum",
+        "model": null
+      },
+      {
+        "field": "career_fields",
+        "value": "Personalwesen, Unternehmensberatung und Consulting",
+        "quote": "Du kannst im Personalwesen oder im Bereich Unternehmensberatung und Consulting arbeiten.",
+        "model": null
+      },
+      {
+        "field": "career_fields",
+        "value": "psychologische Assistenz im klinischen Bereich",
+        "quote": "Im klinischen Bereich kannst Du als psychologische Assistenz bei der Behandlung und Betreuung von Patient:innen",
+        "model": null
+      },
+      {
+        "field": "learning_method",
+        "value": "virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen",
+        "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen",
+        "model": "Fernstudium"
+      }
+    ]
+  },
+  "scores": {
+    "cases": {
+      "soziale-arbeit_fernstudium": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missed": []
+      },
+      "psychologie_hub": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "wrong": [],
+        "missed": []
+      }
+    },
+    "precision": 1.0,
+    "recall": 1.0
+  }
+}
