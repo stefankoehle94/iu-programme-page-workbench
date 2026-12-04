@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "clear": true,
+  "items": [
+   {
+    "every_page": true,
+    "field": "",
+    "kind": "wording",
+    "section": "",
+    "text": "Never use exclamation marks."
+   }
+  ],
+  "question": ""
+ },
+ "model": "claude-sonnet-5-5"
+}

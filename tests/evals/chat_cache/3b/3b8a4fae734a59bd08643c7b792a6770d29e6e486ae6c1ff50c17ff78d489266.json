@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "draft": {
+   "kind": "new",
+   "name": "Informatik"
+  },
+  "language": "en",
+  "reply": "Informatik isn't among the existing programmes, so I'll set it up as a new overview page. Which degree is it (e.g. B.Sc. or M.Sc.)?"
+ },
+ "model": "claude-sonnet-5-5"
+}

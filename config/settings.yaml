@@ -36,3 +36,9 @@ step_gates:
 # pipeline/build/prompt_gate.py): before a real build, a changed writer/reviser/judge prompt or
 # rule config runs the judge set and the loop regression cases (claude -p, cached, no spend).
 evals: {gate_on_change: true, judge_min_pass_rate: 0.9}
+
+# E11 chat evals (the user approved "All core evals" 2026-12-04): share of labelled chat
+# cases that must pass; a chat-prompt change below it is blocked (app/chat_evals.py).
+# 0.9: with 11 cases one may fail (10/11 = 0.91); "not run" never passes.
+chat_evals:
+  pass_rate: 0.9

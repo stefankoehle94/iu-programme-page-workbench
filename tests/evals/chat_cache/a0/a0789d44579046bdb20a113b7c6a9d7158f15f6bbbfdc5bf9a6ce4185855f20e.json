@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "clear": true,
+  "items": [
+   {
+    "every_page": false,
+    "field": "",
+    "kind": "structure",
+    "section": "faq",
+    "text": "Move the FAQ section higher up on the page."
+   }
+  ],
+  "question": ""
+ },
+ "model": "claude-sonnet-5-5"
+}

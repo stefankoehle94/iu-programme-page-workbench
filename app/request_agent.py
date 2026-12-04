@@ -250,7 +250,20 @@ class Chat:
         known = "; ".join(f"{p.get('name', p['slug'])} ({p.get('degree', '')})" for p in self.progs)
         talk = "\n".join(f"{'User' if w == 'user' else 'You'}: {t}" for w, t in self.history)
         return (f"Existing programmes: {known or 'none'}\nDraft so far: {self.draft}\n"
-                f"Conversation:\n{talk}")
+                + self._fields_line() + f"Conversation:\n{talk}")
+
+    def _fields_line(self) -> str:
+        """The 'brief' keys the model must use (E11 eval 2026-12-04: without them it guessed
+        'admission' for admission_ohne_abitur and the user's fact was lost). IU fields first;
+        outside-world fields only so a claim lands under its own key and goes to research."""
+        if not self.brief_fields:
+            return ""
+        lab = self.labels or {}
+        iu = "; ".join(f"{k} ({lab.get(k, k)})" for k in self.brief_fields)
+        ext = "; ".join(f"{k} ({v})" for k, v in lab.items() if k not in set(self.brief_fields))
+        return (f"Fact field keys for 'brief' (use exactly these keys): {iu}\n"
+                + (f"Outside-world fields (never saved, the agents research them; still use the "
+                   f"key if the user states one): {ext}\n" if ext else ""))
 
     def say(self, text: str) -> str:
         self.history.append(("user", text))

@@ -1,0 +1,12 @@
+{
+ "answer": {
+  "draft": {
+   "degree": "B.Sc.",
+   "kind": "new",
+   "name": "Psychologie"
+  },
+  "language": "en",
+  "reply": "Got it: a new overview page for Psychologie (B.Sc.). The draft is complete."
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "draft": {
+   "degree": "M.Sc.",
+   "kind": "new",
+   "name": "Data Science",
+   "programme": "Data Science"
+  },
+  "language": "en",
+  "reply": "Got it: a new overview page for Data Science (M.Sc.). The draft is complete."
+ },
+ "model": "claude-sonnet-5-5"
+}

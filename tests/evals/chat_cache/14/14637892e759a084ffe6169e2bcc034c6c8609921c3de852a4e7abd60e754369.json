@@ -1,0 +1,17 @@
+{
+ "answer": {
+  "draft": {
+   "brief": {
+    "admission_ohne_abitur": "ohne abi",
+    "duration": "7 semester",
+    "price": "299/m",
+    "state_recognition": "gute staatliche anerkennung"
+   },
+   "kind": "new",
+   "name": "Informatik"
+  },
+  "language": "en",
+  "reply": "I've noted your points on price, admission without Abitur, duration and state recognition in your words. State recognition won't be saved from your note, as the agents research that themselves. The draft only needs the degree to be complete."
+ },
+ "model": "claude-sonnet-5-5"
+}
