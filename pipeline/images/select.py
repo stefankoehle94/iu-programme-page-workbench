@@ -125,6 +125,7 @@ def candidates(programme: str, root: Path) -> tuple[list[dict], set[str]]:
             sec = tag.find_parent("section")
             found.append({
                 "image_id": image_id, "source_url": url, "source_id": snap["id"],
+                "page_url": snap.get("url"),
                 "page_role": snap.get("role"), "rank": (rank, i),
                 "position": "hero" if sec is None and snap.get("role") == "hub" else "section",
                 "section_id": sec.get("id") if sec else None, "heading": _heading(sec),
@@ -242,13 +243,27 @@ def _profession_problem(alt: str, facts: list[dict], rules: dict, statuses: set[
     return None
 
 
+def _hint_fits(hint: str | None, slot: str) -> bool:
+    """A hint fills its own slot, and "role" fills role:1, role:2 … in rank order."""
+    return bool(hint) and (hint == slot or slot.startswith(hint + ":"))
+
+
+def with_model_slots(rules: dict, facts: list[dict]) -> tuple[dict, dict]:
+    """One slot model:<study model> per study model linked in the facts (overview basics,
+    2026-12-04), and page url -> that slot (the model's own iu.de page feeds it)."""
+    from pipeline.build.loop import model_links
+    links = model_links(facts or [])
+    by_url = {u.rstrip("/"): f"model:{m}" for m, u in links.items()}
+    return {**rules, "slots": list(rules["slots"]) + [f"model:{m}" for m in links]}, by_url
+
+
 def _assign(kept: list[dict], rules: dict, any_hero: bool = False) -> dict[str, dict]:
     """Slots in rules order: by slot hint (rank order), then spare pictures fill the gaps.
     any_hero: without a hero-position picture the best-ranked picture becomes the hero."""
     chosen: dict[str, dict] = {}
     for slot in rules["slots"]:
         for k in kept:
-            if k["slot_hint"] == slot and slot not in chosen and k not in chosen.values():
+            if _hint_fits(k["slot_hint"], slot) and slot not in chosen and k not in chosen.values():
                 chosen[slot] = k
                 break
     if any_hero and "hero" not in chosen and kept:
@@ -302,6 +317,7 @@ def _judge(c: dict, rules: dict, name: str, menu: set[str], facts: list[dict],
 
 def _select_snapshots(programme, root, rules, facts, name, level, statuses):
     cands, menu = candidates(programme, root)
+    rules, model_slot = with_model_slots(rules, facts)
     log, kept = [], []
     for c in cands:
         entry, why = _judge(c, rules, name, menu, facts, statuses, level)
@@ -309,7 +325,11 @@ def _select_snapshots(programme, root, rules, facts, name, level, statuses):
             log.append({**entry, "kept": False, "rule": why[0], "reason": why[1]})
             continue
         alt, ai = clean_alt(c["iu_alt"], rules)
-        kept.append({**c, "alt": alt, "ai": ai, "slot_hint": _slot_of(c, rules)})
+        page = str(c.get("page_url") or "").split("?")[0].rstrip("/")
+        # a picture from a study model's own page fills only that model's slot, nothing else
+        hint = model_slot.get(page) if page in model_slot else (
+            None if c.get("page_role") == "model" else _slot_of(c, rules))
+        kept.append({**c, "alt": alt, "ai": ai, "slot_hint": hint})
         log.append({**entry, "kept": True, "rule": None, "reason": None, "slot_hint": kept[-1]["slot_hint"]})
     return _finish(programme, "snapshots", _assign(kept, rules), log, rules, "snapshot")
 

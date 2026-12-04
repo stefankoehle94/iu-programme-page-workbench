@@ -15,28 +15,63 @@ h1_short: "{short} studieren: {name}"
 h1_subline: "{level} · {degree}"
 h1_nouns: [Studium, Fernstudium, Bachelor, Master, Abitur, Vollzeit, Teilzeit, Duales]
 
-# Section order (the user via Control, 2026-12-03, "Yes"; docs/page_blueprint.md Part 2): cost first,
-# then the deciding questions, then content and career. Headings are fixed text. question: true = decision coverage.
+# Section order: overview page basics (the user approved 2026-12-04; spec
+# docs/superpowers/specs/2026-12-04-overview-page-basics-design.md §4). Each section has one job,
+# the visitor's question; each fact is said once (gate fact_once). Code-built blocks (hero chips,
+# proof strip, model cards, the cost & time table, role cards, lead, contact) come from
+# pipeline/build/blocks.py, never from a model. question: true = decision coverage.
 sections:
   - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
-  - {key: cost,        heading: "Was kostet das Studium?",          heading_template: "Welche Kosten hat das Studium {programme}?",    question: true,  fields: [price, trial_month, funding]}
-  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree, nc]}
-  - {key: time_model,  heading: "Passt das Studium in mein Leben?", heading_template: "Passt das Studium {programme} in mein Leben?", question: true,  fields: [duration, study_start, exam_format]}
-  # one block per study model (what it is, who it suits, its time model), only from that
-  # model's own facts, each ending with its live iu.de page (the user, 2026-12-03)
-  - {key: models,      heading: "Welches Studienmodell passt zu Dir?", question: false, models_only: true, fields: [study_models, learning_method, study_start, duration, funding, practice]}
-  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, degree, ects, professional_recognition]}   # professional_recognition: Facts 2026-12-03, Bundesportal, only where the entry names the programme
-  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, practice, learning_method, semester_abroad]}   # Phase 4b step 3, Stefan 2026-12-02
-  - {key: career,      heading: "Was kann ich danach machen?",      heading_template: "Was kann ich mit {programme} danach machen?",   question: true,  fields: [career_fields, next_degree, career_pay, career_demand, career_future]}   # pay/demand/future: Facts 2026-12-03, gaps until their sources are verified
+  - {key: why,         heading: "Was machst Du danach?",            heading_template: "Was machst Du mit {programme}?",               question: true,  fields: [career_roles, career_fields, next_degree, career_pay, career_demand, career_future]}   # automation-risk numbers never reach the writer (no_risk_stats)
+  - {key: why_iu,      heading: "Warum an der IU?",                 heading_template: "Warum {programme} an der IU?",                 question: true,  fields: [nc, trial_month, study_start, locations]}   # 3–5 offer facts, one per sentence; each field in ONE section (fact_once)
+  # one card per study model (code) plus a short block per model, only from that model's own
+  # facts, each ending with its live iu.de page (the user, 2026-12-03); the interactive slot below
+  - {key: models,      heading: "Welches Studienmodell passt zu Dir?", question: false, models_only: true, fields: [study_models, learning_method, practice]}
+  - {key: cost_time,   heading: "Was kostet es und wie lange dauert es?", heading_template: "Was kostet {programme} und wie lange dauert es?", question: true, fields: [price, duration, weekly_hours, funding, public_funding, exam_format]}   # ONE table (code; it also shows each model's start) + 2–3 sentences
+  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree]}   # nc: why_iu
+  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, semester_abroad]}   # practice: models
+  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, ects, professional_recognition]}   # ECTS only here (R1); the degree is the hero's
+  - {key: lead,        heading: "Hol Dir die Broschüre",            question: false, fields: []}   # what you get (brochure_contents) + 2-step form, mock (code)
   - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # questions people ask (data/questions, `faq` below) + faq keywords; answers only from facts
-  - {key: next_step,   heading: "Dein nächster Schritt",            question: false, fields: []}
+  - {key: contact,     heading: "Noch Fragen?",                     question: false, fields: []}   # Studienberatung and channels from contact_channels (code)
+
+# The overview basics blocks (pipeline/build/blocks.py) and their checks (basics_checks.py).
+basics: true
+# The study-model finder (spec §4.4): each option names the fact fields and words that put a
+# study model into it. A model enters an option only through such a fact; a question is asked only
+# when every study model is in some option and the options split them (a gap is never a „no").
+finder:
+  questions:
+    - id: work
+      text: "Willst Du während des Studiums in einem Unternehmen arbeiten?"
+      options:
+        - {label: "Ja", fields: [funding, practice], words: [Praxispartner]}
+        - {label: "Nein", fields: [learning_method], words: [online, "wann und wo"]}
+    - id: hours
+      text: "Wie viel Zeit hast Du pro Woche?"
+      from_values: weekly_hours
+# R2: the hero hook is framing; these words make it a claim or promise (style guide rules 4, 7)
+hook_claim_words: [garantiert, sicher, beste, bester, bestes, einzigartig, nummer 1, top, jetzt, sofort, versprochen]
+# R5: a FAQ question that starts with one of these is a yes/no question (answer: Ja / Nein first)
+faq_yes_no_openers: [kann, können, ist, sind, gibt, brauche, brauchst, brauchen, benötige, muss, musst, müssen, darf, darfst, dürfen, hat, habe, hast, haben, bekomme, bekommst, bekommen, werde, wird, werden, lohnt, zahlt, zählt, bin, geht, gilt, reicht, eignet, lässt, bietet]   # a question with „oder" is a choice, not yes/no
+# R7: no automation-risk statistic on an overview page (spec §4.2): facts of these fields, or a
+# career_* fact whose quote says this (the IAB Job-Futuromat number sits in career_future today)
+no_risk_stats_fields: [automation_risk]
+no_risk_stats_words: [von maschinen, automatisier, substituierbar, ersetzbar, ersetzt werden]
+# R6: while the lead adapter is a mock, the page never claims a real transfer
+mock_honest_words: [sicher übertragen, verschlüsselt übertragen, gesendet, übermittelt, an die IU geschickt]
+
+# Keyword maps saved before 2026-12-04 name the old sections: they map to the new ones.
+section_aliases: {cost: cost_time, time_model: cost_time, career: why, next_step: contact}
+# The section that always renders and closes the page with the primary CTA.
+end_section: contact
 
 # Headings with the programme name (Stefan: "Yes, option A", 2026-12-02). A question section's
 # heading_template is used only when every word of it (besides {programme}) is in its plain
 # heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
 # question_words: a deciding-question heading must start with one of these (gate "headings").
 heading_words: [welche, hat, in, mit, das, der, die]
-question_words: [was, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]
+question_words: [was, warum, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]
 
 # Outside-world facts (authority external, e.g. BERUFENET careers, bafög.de) are said as such,
 # never as an IU outcome or a promise to IU students (Control 2026-12-02). Gate
@@ -87,15 +122,18 @@ study_models:
 cta:
   label: "Studienplatz sichern"
   href: "#"
-  places: [hero, cost, next_step]
+  places: [hero, cost_time, contact]
   secondary:
     label: "Studienbroschüre anfordern"
     href: "#"
-    places: [hero, next_step]
+    places: [hero, lead]
 
 # "Kurz und knapp" fact box right after the hero (Phase 4b step 2): built by code from usable
 # facts only, never by a model. A field without a usable fact is left out (it's a gap).
+# Removed from the overview (spec §4.5, 2026-12-04): its facts are the hero chips and the cost &
+# time table. show: false = page.json keeps no fact box; the fields stay for the study-model tiles.
 fact_box:
+  show: false
   heading: "Kurz und knapp"
   fields: [degree, study_models, duration, price, ects]
 
@@ -170,11 +208,11 @@ faq:
 # Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,
 # in this order. The report shows each round's groups (status = worst member).
 check_groups:
-  - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page]}
-  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice]}
+  - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest]}
+  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing]}
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing]}
-  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq]}
+  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged]}
   - {key: performance, label: "Performance", checks: [lighthouse]}
 
 # Check catalogue (the user via Control, 2026-12-03: "Yes, 13 checks" = docs/checks.md Part 2,
@@ -182,7 +220,7 @@ check_groups:
 # owner from here. members = the code checks behind a row (they keep running, and every gate
 # still blocks on its own); the row's status is its worst member, a missing member = not run.
 # hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
-# as a pipeline error. Count: 17 rows, 15 visible (faq added 2026-12-03; docs/checks.md said 13).
+# as a pipeline error. Count: 24 rows, 20 visible (faq 2026-12-03; overview basics 2026-12-04).
 # seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
 checks:
   claims_backed:
@@ -322,6 +360,71 @@ checks:
     pass_example: "Banner, logo and an outline header button."
     fail_example: "Logo without the banner."
     owner: pipeline
+  fact_once:
+    label: "Each fact said once"
+    group: structure
+    members: [fact_once]
+    ui_line: "Each fact is said in one section; tables and chips replace repeated sentences."
+    threshold: "0 facts cited by sentences in more than one section (FAQ excepted); no sentence repeats its own section's table value"
+    pass_example: "ECTS only under „Ist der Abschluss anerkannt?“."
+    fail_example: "180 ECTS in the hero, the models and the recognition section."
+    owner: writer
+  hook_framing:
+    label: "Hero hook is framing"
+    group: tone_voice
+    members: [hook_framing]
+    ui_line: "The hero's first line names what the field is about, with no number, claim or promise."
+    threshold: "No digit, no cited fact, no word from config build.yaml hook_claim_words"
+    pass_example: "„Du begleitest Menschen in schwierigen Lagen.“"
+    fail_example: "„Mit 180 ECTS garantiert in den Job.“"
+    owner: writer
+  faq_answer_first:
+    label: "FAQ answers come first"
+    group: structure
+    members: [faq_answer_first]
+    ui_line: "A yes/no question is answered with Ja or Nein first."
+    threshold: "Every FAQ question starting with a yes/no verb (build.yaml faq_yes_no_openers) is answered „Ja …“ or „Nein …“"
+    pass_example: "„Kann ich BAföG bekommen?“ – „Ja, …“"
+    fail_example: "„Kann ich BAföG bekommen?“ – „Das Studium ist …“"
+    owner: writer
+  no_risk_stats:
+    label: "No automation-risk numbers"
+    group: facts_trust
+    members: [no_risk_stats]
+    ui_line: "The overview page shows no automation-risk statistic: it reads as a warning and doesn't help decide."
+    threshold: "0 sentences citing a no_risk_stats_fields fact or a career fact about machines taking over tasks"
+    pass_example: "Pay and demand, framed with their publisher."
+    fail_example: "„Laut IAB könnten 9 % der Aufgaben von Maschinen erledigt werden.“"
+    owner: writer
+  layer_cards:
+    label: "A card for every study model"
+    group: structure
+    members: [layer_cards]
+    ui_line: "Every study model of the programme has a card with a link to its iu.de page."
+    threshold: "Cards on the page = study models in the facts, each with a link"
+    pass_example: "Fernstudium and Duales Studium, each a card with „Mehr zum …“."
+    fail_example: "Two study models, one card."
+    owner: code
+  mock_honest:
+    label: "The form says it is a test"
+    group: facts_trust
+    members: [mock_honest]
+    ui_line: "While the brochure form is a mock, the page never says data is sent or transferred securely."
+    threshold: "No word from build.yaml mock_honest_words while settings leads.adapter is mock"
+    pass_example: "„Testformular: Deine Angaben bleiben auf diesem Rechner.“"
+    fail_example: "„Deine Daten werden sicher übertragen.“"
+    owner: code
+    hidden_unless_fail: true
+  images_logged:
+    label: "Every picture has its reason"
+    group: structure
+    members: [images_logged]
+    ui_line: "Every picture on the page is an IU picture with an entry in the selection log saying why."
+    threshold: "Each picture slot used on the page has a manifest entry with source and reason"
+    pass_example: "Hero picture from the programme's iu.de page, reason logged."
+    fail_example: "A picture with no selection-log entry."
+    owner: code
+    hidden_unless_fail: true
   faq:
     label: "FAQ answers the questions people ask"
     group: structure
@@ -375,6 +478,13 @@ check_fixes:
   headings:          {owner: code, action: {label: "Edit the heading template", button: edit_rule}}
   page_design:       {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
   faq_questions:     {owner: writer, action: {label: "Add or check the questions in the Workbench chat", button: rebuild}}
+  fact_once:         {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  hook_framing:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  faq_answer_first:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_risk_stats:     {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  layer_cards:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  mock_honest:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  images_logged:     {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
 # Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.
@@ -397,7 +507,7 @@ rationale_guidelines:
   question: [answer_first, short_sentences]
   hero: [keyword_placement]
   faq: [keywords]
-  next_step: [cta_clarity]
+  contact: [cta_clarity]
 
 # Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
 # section (DRAFT, docs/seo_rules.md). FAQ questions don't count.

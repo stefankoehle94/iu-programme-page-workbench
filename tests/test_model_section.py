@@ -47,15 +47,16 @@ def test_a_variant_belongs_to_its_models_link():
     assert model_family("Unbekannt", links) is None
 
 
-def test_config_has_the_section_right_after_time_model():
+def test_config_has_the_section_right_after_why_iu():
+    """Overview basics (2026-12-04): models after why / why_iu, before cost & time."""
     keys = [s["key"] for s in BUILD["sections"]]
-    assert keys.index("models") == keys.index("time_model") + 1
+    assert keys.index("models") == keys.index("why_iu") + 1 == keys.index("cost_time") - 1
     sec = next(s for s in BUILD["sections"] if s["key"] == "models")
     assert sec["heading"] == "Welches Studienmodell passt zu Dir?" and sec.get("models_only")
     assert "welches" in BUILD["question_words"]
     types = yaml.safe_load((REPO / "config/page_types.yaml").read_text(encoding="utf-8"))
     order = types["page_types"]["overview"]["sections"]
-    assert order.index("models") == order.index("time_model") + 1
+    assert order.index("models") == order.index("why_iu") + 1
 
 
 def test_the_writer_gets_only_model_facts_for_the_section():

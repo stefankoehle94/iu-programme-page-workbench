@@ -1,0 +1,163 @@
+{# Overview basics blocks (spec docs/superpowers/specs/2026-12-04-overview-page-basics-design.md §4).
+   Every block comes from page.json (pipeline/build/blocks.py), built from facts only; an empty
+   block renders nothing. Pictures only where IU has one for the slot (images manifest).
+   The page makes no network call: the finder and calculator run in the page, the lead form is a
+   plain POST to the local /lead endpoint (mock, nothing leaves the machine). #}
+
+{% macro hero_extra(page) %}
+{% set h = page.hero or {} %}
+{% if h.hook and h.hook.text %}<p class="hook" data-hook>{{ h.hook.text }}</p>{% endif %}
+{% if h.chips %}<ul class="chips" data-chips>{% for c in h.chips %}<li data-fact-ids="{{ c.fact_ids | join(' ') }}"><span class="chip-label">{{ c.label }}</span> <b>{{ c.value }}</b></li>{% endfor %}</ul>{% endif %}
+{% if h.proof %}<ul class="proof" data-proof>{% for p in h.proof %}<li data-kind="{{ p.kind }}" data-fact-ids="{{ p.fact_id }}">{{ p.label }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{% macro img(pic, w=640, h=360) %}{% if pic and pic.src %}<img src="{{ pic.src }}" alt="{{ pic.alt }}" width="{{ w }}" height="{{ h }}" loading="lazy">{% if pic.ai %}<span class="ai-label">KI-generiert</span>{% endif %}{% endif %}{% endmacro %}
+
+{% macro role_cards(page, pics) %}
+{% if page.role_cards %}<ul class="cards roles" data-role-cards>
+{% for r in page.role_cards %}<li class="card" data-fact-ids="{{ r.fact_ids | join(' ') }}">{% if r.image %}{{ img(pics.get(r.image)) }}{% endif %}<details><summary><h3>{{ r.role }}</h3></summary><p>{{ r.text }}</p></details></li>
+{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{% macro model_cards(page, pics, kind) %}
+{% if page.model_cards %}<ul class="cards models" data-model-cards>
+{% for c in page.model_cards %}<li class="card" data-model="{{ c.model }}" data-fact-ids="{{ c.fact_ids | join(' ') }}">{% if c.image %}{{ img(pics.get(c.image)) }}{% endif %}
+{% if kind == "boxes" %}<details><summary><h3>{{ c.model }}</h3></summary>{% else %}<h3>{{ c.model }}</h3>{% endif %}
+{% if c.what %}<p>{{ c.what }}</p>{% endif %}{% if c.who %}<p>{{ c.who }}</p>{% endif %}
+{% if c.bullets %}<ul>{% for b in c.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+{% if kind == "boxes" %}</details>{% endif %}
+{% if c.href %}<a href="{{ c.href }}" data-model-link>Mehr zum {{ c.model }}</a>{% endif %}</li>
+{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{% macro interactive(page) %}
+{% set it = page.interactive or {} %}
+{% if it.kind == "finder" and it.questions %}
+<form class="finder" data-interactive="finder" onsubmit="return false">
+<h3>Welches Studienmodell passt zu Dir?</h3>
+{% for q in it.questions %}<fieldset data-question="{{ q.id }}" data-fact-ids="{{ q.fact_ids | join(' ') }}"><legend>{{ q.text }}</legend>
+{% for o in q.options %}<label><input type="radio" name="{{ q.id }}" value="{{ o.models | join('|') }}" data-label="{{ o.label }}"> {{ o.label }}</label>
+{% endfor %}</fieldset>
+{% endfor %}<p class="finder-result" data-finder-result aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var form = document.querySelector('[data-interactive="finder"]');
+  if (!form) return;
+  form.addEventListener("change", function () {
+    var all = Array.prototype.map.call(document.querySelectorAll("[data-model-cards] [data-model]"),
+                                       function (c) { return c.getAttribute("data-model"); });
+    var keep = all.slice(), answers = [], picked = {};
+    form.querySelectorAll("input:checked").forEach(function (i) {
+      var ok = i.value.split("|");
+      keep = keep.filter(function (m) { return ok.indexOf(m) >= 0; });
+      answers.push(i.name + "=" + i.getAttribute("data-label"));
+      picked[i.name] = i.getAttribute("data-label");
+    });
+    document.querySelectorAll("[data-model-cards] [data-model]").forEach(function (c) {
+      c.classList.toggle("match", keep.indexOf(c.getAttribute("data-model")) >= 0 && answers.length > 0);
+    });
+    form.querySelector("[data-finder-result]").textContent =
+      answers.length ? (keep.length ? "Passt zu Dir: " + keep.join(", ") : "Kein Studienmodell passt zu allen Antworten.") : "";
+    var lead = document.querySelector("[data-lead]");
+    if (lead) {
+      lead.querySelector('[name="finder_answers"]').value = JSON.stringify(picked);   // the /lead contract: a JSON string
+      if (keep.length) lead.querySelector('[name="interest"]').value = keep.join(", ");
+    }
+  });
+})();
+</script>
+{% elif it.kind == "calculator" and it.rows %}
+<form class="calculator" data-interactive="calculator" onsubmit="return false">
+<h3>Was kostet Dein Studium insgesamt?</h3>
+<label>Studienmodell <select name="row">{% for r in it.rows %}<option value="{{ loop.index0 }}" data-price="{{ r.price }}" data-months="{{ r.months }}" data-fact-ids="{{ r.fact_ids | join(' ') }}">{{ r.label }}</option>{% endfor %}</select></label>
+<label>Start <input type="month" name="start"></label>
+<p class="calc-result" data-calc-result aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var form = document.querySelector('[data-interactive="calculator"]');
+  if (!form) return;
+  function show() {
+    var o = form.row.options[form.row.selectedIndex];
+    var price = parseFloat(o.getAttribute("data-price")), months = parseInt(o.getAttribute("data-months"), 10);
+    if (isNaN(price) || isNaN(months)) { form.querySelector("[data-calc-result]").textContent = ""; return; }
+    var total = Math.round(price * months * 100) / 100;
+    var text = "Regulär insgesamt " + total.toLocaleString("de-DE") + " € in " + months + " Monaten";
+    var p = (form.start.value || "").split("-"), d = new Date(+p[0], +p[1] - 1 + months, 1);
+    if (p.length === 2 && !isNaN(d.getTime())) {
+      text += ", Ende etwa " + d.toLocaleDateString("de-DE", {month: "long", year: "numeric"});
+    }
+    form.querySelector("[data-calc-result]").textContent = text + ".";
+  }
+  form.addEventListener("change", show);
+  show();
+})();
+</script>
+{% elif it.kind == "boxes" %}
+<div data-interactive="boxes"></div>
+{% endif %}
+{% endmacro %}
+
+{% macro cost_time_table(page) %}
+{% set rows = (page.cost_time or {}).rows or [] %}
+{% if rows %}
+{% set cols = [] %}
+{% for key, label in [("duration", "Dauer"), ("weekly_hours", "Stunden pro Woche"), ("price", "Regulärer Preis pro Monat"), ("start", "Start")] %}{% if rows | selectattr(key) | list %}{% set _ = cols.append((key, label)) %}{% endif %}{% endfor %}
+{% set any_tm = rows | selectattr("time_model") | list %}
+<div class="table-scroll"><table data-cost-time>
+<thead><tr><th>Studienmodell</th>{% if any_tm %}<th>Zeitmodell</th>{% endif %}{% for k, l in cols %}<th>{{ l }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for r in rows %}<tr data-fact-ids="{{ r.fact_ids | join(' ') }}"><th scope="row">{{ r.model }}</th>{% if any_tm %}<td>{{ r.time_model }}</td>{% endif %}{% for k, l in cols %}{% set c = r[k] %}<td{% if c %} data-fact-ids="{{ c.fact_id }}"{% endif %}>{% if c %}{{ c.value }}{% endif %}</td>{% endfor %}</tr>
+{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endmacro %}
+
+{% macro lead_form(page, pics, mock_note) %}
+<div class="lead-grid">
+<form class="lead" data-lead method="post" action="/lead">
+<input type="hidden" name="programme" value="{{ page.programme }}">
+<input type="hidden" name="finder_answers" value="">
+<fieldset data-step="1"><legend>Schritt 1 von 2</legend>
+<label>Studienmodell, das Dich interessiert <input name="interest" type="text"></label>
+<label>Vorname <input name="first_name" type="text" autocomplete="given-name" required></label>
+<label>Nachname <input name="last_name" type="text" autocomplete="family-name" required></label>
+<button type="button" class="btn" data-next>Weiter</button>
+</fieldset>
+<fieldset data-step="2"><legend>Schritt 2 von 2</legend>
+<label>E-Mail <input name="email" type="email" autocomplete="email" required></label>
+<label>Telefon (optional) <input name="phone" type="tel" autocomplete="tel"></label>
+<label><input name="consent" type="checkbox" required> Ich bin einverstanden, dass meine Angaben für die Broschüre gespeichert werden.</label>
+<button type="submit" class="btn">Broschüre anfordern</button>
+</fieldset>
+<p class="mock-note" data-mock-note>{{ mock_note }}</p>
+</form>
+<script>
+(function () {
+  // without JS both steps show; with JS step 2 opens after step 1 is valid
+  var f = document.querySelector("[data-lead]");
+  if (!f) return;
+  var s1 = f.querySelector('[data-step="1"]'), s2 = f.querySelector('[data-step="2"]');
+  s2.hidden = true;
+  function step1Ok() {
+    var ok = true;
+    s1.querySelectorAll("input").forEach(function (i) { if (ok && !i.reportValidity()) ok = false; });
+    return ok;
+  }
+  f.querySelector("[data-next]").addEventListener("click", function () { if (step1Ok()) s2.hidden = false; });
+  f.addEventListener("submit", function (e) {
+    if (s2.hidden) { e.preventDefault(); if (step1Ok()) s2.hidden = false; }
+  });
+})();
+</script>
+<div class="lead-side">{{ img(pics.get('lead')) }}
+{% if page.lead and page.lead.contents %}<h3>Das erhältst Du kostenlos</h3><ul data-lead-contents data-fact-ids="{{ page.lead.fact_ids | join(' ') }}">{% for x in page.lead.contents %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+</div>
+</div>
+{% endmacro %}
+
+{% macro contact_block(page) %}
+{% if page.contact and page.contact.channels %}<ul class="contact" data-contact data-fact-ids="{{ page.contact.fact_ids | join(' ') }}">
+{% for c in page.contact.channels %}<li data-kind="{{ c.kind }}">{{ c.label }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}

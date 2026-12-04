@@ -19,17 +19,19 @@ PRIMARY, SECONDARY = "Studienplatz sichern", "Studienbroschüre anfordern"
 def _html():
     from pipeline.build.render import render
     page = fx.good_page()
-    page["cta"] = dict(BUILD["cta"])
-    cfg = {**fx.build_cfg(), "cta": dict(BUILD["cta"])}
+    legacy = fx.legacy_build_cfg()          # the fixture page has the legacy sections
+    cfg = {**legacy, "cta": {**BUILD["cta"], "places": legacy["cta"]["places"],
+                             "secondary": legacy["cta"]["secondary"]}}
+    page["cta"] = dict(cfg["cta"])
     return render(page, fx.facts_by_id(), {s: m["url"] for s, m in fx.SOURCE_META.items()},
                   fx.source_info(), cfg)
 
 
 def test_config_primary_is_secure_place_and_brochure_is_secondary():
     assert BUILD["cta"]["label"] == PRIMARY and BUILD["cta"]["href"] == "#"
-    assert BUILD["cta"]["places"] == ["hero", "cost", "next_step"]
+    assert BUILD["cta"]["places"] == ["hero", "cost_time", "contact"]       # overview basics 2026-12-04
     sec = BUILD["cta"]["secondary"]
-    assert sec["label"] == SECONDARY and sec["places"] == ["hero", "next_step"]
+    assert sec["label"] == SECONDARY and sec["places"] == ["hero", "lead"]
     assert TYPES["next_steps"]["secure_place"]["label"] == PRIMARY
 
 

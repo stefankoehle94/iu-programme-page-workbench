@@ -13,7 +13,9 @@ SOURCE_URLS = {fx.GOOD_SRC: fx.SOURCE_META[fx.GOOD_SRC]["url"],
 
 
 def build(page=None, facts=None):
-    return render(page or fx.good_page(), facts or fx.facts_by_id(), SOURCE_URLS)
+    # the fixture page has the legacy sections: render it with their config (CTA places, end)
+    return render(page or fx.good_page(), facts or fx.facts_by_id(), SOURCE_URLS,
+                  build_cfg=fx.legacy_build_cfg())
 
 
 @pytest.fixture
@@ -50,7 +52,7 @@ def test_no_cost_section_means_no_cost_cta():
 
 def test_places_come_from_config():
     from pipeline.build.inputs import load_build_config
-    assert load_build_config()["cta"]["places"] == ["hero", "cost", "next_step"]
+    assert load_build_config()["cta"]["places"] == ["hero", "cost_time", "contact"]   # basics 2026-12-04
 
 
 def test_every_sentence_has_its_own_element_with_id_and_text(soup):

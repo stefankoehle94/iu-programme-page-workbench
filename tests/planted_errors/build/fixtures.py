@@ -89,10 +89,33 @@ def real_build_cfg() -> dict:
     return yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
 
 
+def legacy_cfg() -> dict:
+    """The overview sections before the basics redesign (2026-12-04), frozen in
+    legacy_sections.yaml: the loop is config-driven, so the long-standing loop tests keep this
+    set and test the loop; the new set has its own tests (tests/test_basics_*.py)."""
+    return yaml.safe_load((Path(__file__).parent / "legacy_sections.yaml").read_text(encoding="utf-8"))
+
+
+def legacy_build_cfg() -> dict:
+    """config/build.yaml with the legacy section set, CTA places, end section and fact box."""
+    cfg, old = real_build_cfg(), legacy_cfg()
+    cfg["sections"] = old["sections"]
+    cfg["cta"] = {**cfg["cta"], "places": old["cta_places"],
+                  "secondary": {**cfg["cta"]["secondary"], "places": old["cta_secondary_places"]}}
+    cfg["end_section"] = "next_step"
+    cfg["section_aliases"] = {}
+    cfg["fact_box"] = {**cfg.get("fact_box", {}), "show": True}
+    cfg["basics"] = False
+    rg = dict(cfg.get("rationale_guidelines") or {})
+    rg["next_step"] = rg.pop("contact", rg.get("next_step"))
+    cfg["rationale_guidelines"] = rg
+    return cfg
+
+
 def build_cfg() -> dict:
-    """config/build.yaml without the "content" section (Phase 4b step 3). The fixture page was
+    """The legacy config without the "content" section (Phase 4b step 3). The fixture page was
     written for the 5 original questions; step 3 has its own tests on real_build_cfg()."""
-    cfg = real_build_cfg()
+    cfg = legacy_build_cfg()
     cfg["sections"] = [s for s in cfg["sections"] if s["key"] != "content"]
     return cfg
 

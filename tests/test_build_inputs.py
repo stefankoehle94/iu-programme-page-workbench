@@ -14,12 +14,14 @@ from pipeline.build.inputs import load_build_config, page_gaps, usable_facts, wr
 from tests.planted_errors.build import fixtures as fx
 
 ROOT = Path(__file__).resolve().parent.parent
-SECTION_KEYS = ["hero", "cost", "admission", "time_model", "models", "recognition", "content", "career", "faq", "next_step"]
+SECTION_KEYS = ["hero", "why", "why_iu", "models", "cost_time", "admission", "content", "recognition",
+                "lead", "faq", "contact"]   # overview basics, the user 2026-12-04
 
 
 @pytest.fixture
 def cfg():
-    return load_build_config()
+    """The fixture facts were written for the legacy sections (fixtures.legacy_cfg)."""
+    return fx.legacy_build_cfg()
 
 
 @pytest.fixture
@@ -29,8 +31,8 @@ def usable(cfg):
 
 # ---------- load_build_config ----------
 
-def test_config_default_path_has_sections_in_order(cfg):
-    assert [s["key"] for s in cfg["sections"]] == SECTION_KEYS
+def test_config_default_path_has_sections_in_order():
+    assert [s["key"] for s in load_build_config()["sections"]] == SECTION_KEYS
 
 
 def test_config_has_cta_statuses_and_weights(cfg):
