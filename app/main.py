@@ -848,8 +848,7 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
         # research hasn't tried this fact: the button does what the recommendation says
         x = {**x, "button": "rebuild", "label": a["label"], "do": a["label"], "also": []}
     st.html(f"<div class='wb-check-line'>{ui.tag_html('needs', 'Needs you')} <b>{escape(c['label'])}</b></div>"
-            f"<p class='wb-small'><b>Recommendation:</b> {escape(a['recommendation'])}</p>"
-            f"<p class='wb-small'><b>What's missing:</b> {escape(a['missing'])}</p>")
+            + advice.lines_html(a))
     kws = (c.get("open") or {}).get("keywords") if isinstance(c.get("open"), dict) else None
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row

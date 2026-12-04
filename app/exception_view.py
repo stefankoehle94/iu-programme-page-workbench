@@ -227,13 +227,13 @@ def _advice(exc: dict, fields, sources_cfg: dict, c: dict, research=None) -> dic
         cost = ev.get("estimate_usd")
         return {"recommendation": f"Approve the paid lookup ({'$' + format(cost, '.4f') if isinstance(cost, (int, float)) else 'cost not recorded'}) "
                                   "if the keywords matter, or decline it.",
-                "missing": f"Search volumes for {n} keyword{'s' if n != 1 else ''}." if n else "not recorded"}
+                "missing": f"Search volumes for {n} keyword{'s' if n != 1 else ''}." if n else ""}
     oc = [o for o in ev.get("open_checks") or [] if isinstance(o, dict)]
     if oc:
         return {"recommendation": "Nothing to decide here: click Rebuild and the reviser works on it.",
                 "missing": "; ".join(dict.fromkeys(_plain_text(_name(o), fields) for o in oc)) + " still fail."}
     return {"recommendation": "Decide with the buttons below; your reason is logged.",
-            "missing": _plain_text(exc.get("reason") or "not recorded", fields)}
+            "missing": _plain_text(exc["reason"], fields) if exc.get("reason") else ""}
 
 
 def _name(o):
