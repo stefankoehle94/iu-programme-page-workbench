@@ -589,7 +589,34 @@ def check_no_keyword_stuffing(page: dict, html: str, keyword_map: dict | None,
 # ---------- Tone & voice (the user, 2026-12-02: one check, not Du / pressure / glossary apart) ----------
 
 TONE_LABELS = {"du": "Du, never Sie", "no_pressure": "No pressure", "plain_words": "Plain words",
-               "jargon": "No jargon", "style": "Style guide", "style_fit": "Style-guide fit (judge)"}
+               "jargon": "No jargon", "style": "Style guide", "style_fit": "Style-guide fit (judge)",
+               "keyword_chain": "Keywords as normal German"}
+
+
+def keyword_chains(html: str, programme_name: str | None) -> list[str]:
+    """The bare noun chain a keyword turns into when it is forced into a sentence (Control
+    2026-12-04): the programme's name, uninflected, right next to "…studium"/"Studiengang"
+    ("das Studium Angewandte Ethik", "Dein Fernstudium Angewandte Ethik", "Das Angewandte Ethik
+    Fernstudium"). Natural forms are fine: "Studium der Angewandten Ethik", "Angewandte Ethik
+    studieren", "Fernstudium in Angewandter Ethik". Body sentences and the meta description only;
+    a title or heading may be a keyword phrase."""
+    name = " ".join(str(programme_name or "").split())
+    if not name:
+        return []
+    soup = BeautifulSoup(html, "html.parser")
+    texts = [p.get_text(" ") for p in (soup.body or soup).find_all(["p", "li"])]
+    meta = soup.find("meta", attrs={"name": "description"})
+    if meta and meta.get("content"):
+        texts.append(meta["content"])
+    noun = r"\w*(?:[Ss]tudium|[Ss]tudiengang)"
+    n = re.escape(name).replace(r"\ ", r"\s+")
+    pat = re.compile(rf"(?<!\w)(?:{noun}\s+{n}|{n}\s+{noun})(?!\w)")
+    out = []
+    for t in texts:
+        for m in pat.finditer(" ".join(t.split())):
+            if m.group(0) not in out:
+                out.append(m.group(0))
+    return out
 TONE_JUDGE_RULES = ("du", "no_pressure", "plain_words", "jargon", "style")
 
 
@@ -613,7 +640,7 @@ def _evidence_on_page(evidence: str, page_text: str) -> bool:
 
 
 def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
-                     judge_rules=TONE_JUDGE_RULES) -> CheckResult:
+                     judge_rules=TONE_JUDGE_RULES, programme_name: str | None = None) -> CheckResult:
     """One gate for tone and voice (docs/style_guide.md). Code rules run as before and stay
     enforceable: du (formal address), no_pressure (phrase lists), plain_words (glossary). The
     judge's rubric findings (judge["tone"]) count only with evidence that is on the page and a
@@ -637,6 +664,18 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
                 findings.append({"rule": name, "source": "code", "evidence": evidence,
                                  "issue": issue, "fix": None})
                 issues.append(f"{TONE_LABELS[name]}: {issue}")
+    if programme_name:
+        chains = keyword_chains(html, programme_name)
+        subs.append({"rule": "keyword_chain", "label": TONE_LABELS["keyword_chain"],
+                     "status": "fail" if chains else "pass", "source": "code",
+                     "checked": f"{len(chains)} bare noun chain(s) with „{programme_name}“"})
+        for c in chains:
+            fix = (f"Schreib es als normales Deutsch und behalte die Wörter: „Studium der …“, "
+                   f"„{programme_name} studieren“ oder „Fernstudium in …“ (Name gebeugt).")
+            findings.append({"rule": "keyword_chain", "source": "code", "evidence": c,
+                             "issue": f"'{c}'", "fix": fix})
+            issues.append(f"{TONE_LABELS['keyword_chain']}: '{c}' – {fix}")
+            hits.append(c)
     if not isinstance(judge, dict) or not isinstance(judge.get("tone"), list):
         subs.append({"rule": "style_fit", "label": TONE_LABELS["style_fit"], "status": "not_run",
                      "source": "judge", "checked": "the judge gave no tone answer"})
@@ -692,7 +731,7 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             check_no_proof_on_page(html),
             check_tone_voice(html, rules, glossary, judge,
                              ((build_cfg or {}).get("tone_voice") or {}).get("judge_rules")
-                             or TONE_JUDGE_RULES),
+                             or TONE_JUDGE_RULES, programme_name),
             check_one_primary_cta(html, rules),
             check_no_keyword_stuffing(page, html, keyword_map, stuffing_max),
             check_keyword_placement(page, html, keyword_map),

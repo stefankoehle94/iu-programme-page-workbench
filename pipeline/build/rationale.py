@@ -228,6 +228,10 @@ def _decisions(slug, report, decisions, derived) -> list:
                 rows.append({"subject": f"routine {action} decisions", "action": action,
                              "reason": f"{n} routine {action} decisions, not listed one by one",
                              "step": "summary"})
+    for f in report.get("prefixes") or []:      # coded pre-fixes before the judge (2026-12-04)
+        rows.append({"subject": f.get("id"), "action": f"pre-fix {f.get('rule')}",
+                     "reason": f"„{f.get('before')}“ → „{f.get('after')}“ (round {f.get('round')})",
+                     "step": "build"})
     for a in report.get("accepted_gaps") or []:
         rows.append({"subject": a["field"], "action": "gap accepted",
                      "reason": a.get("reason") or "", "step": "facts"})

@@ -15,6 +15,9 @@ from __future__ import annotations
 UNGROUPED = "Not in a group"
 
 
+# a readability gap smaller than this is never offered as "accept" (Control 2026-12-04)
+READABILITY_NEAR = 2.0
+
 def _final_round(report: dict) -> dict | None:
     rounds = report.get("rounds") or []
     n = report.get("passed_round") or report.get("kept_round") or len(rounds)
@@ -149,12 +152,29 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
         fix = fixes.get("readability") or {}
         act, also = _action(fix, [])
         scores = [t["score"] for t in unmet.get("tried") or []]
-        items.append({"name": "readability", "group": _group_of("readability", build_cfg),
-                      "status": "fail", "owner": fix.get("owner", "writer"),
-                      "tried": [{"round": t["round"], "score": t["score"]}
-                                for t in unmet.get("tried") or []],
-                      "changed": " → ".join(_fmt(s) for s in scores)
-                                 + f" (target {_fmt(unmet['target'])})",
-                      "why_not_fixed": unmet.get("why") or "the rounds ran out",
-                      "user_action": act, "also": also})
+        hardest = list(unmet.get("hardest") or [])
+        gap = float(unmet["target"]) - float(unmet["score"])
+        why = unmet.get("why") or "the rounds ran out"
+        near = gap < READABILITY_NEAR
+        if near or unmet.get("tone_open"):
+            # never "accept" a score that is almost there, or one tone rewrites are still moving
+            # (Control 2026-12-04): say how far off and which sentences pull it down
+            act, also = {"label": "Rebuild the page (the reviser rewrites the hardest sentences)",
+                         "button": "rebuild"}, []
+            why = (f"{_fmt(unmet['score'])} of {_fmt(unmet['target'])}"
+                   + (f", {_fmt(round(gap, 1))} points short" if near else "")
+                   + ("; tone & voice was still open in that round" if unmet.get("tone_open") else "")
+                   + ("; the sentences that pull it down most: "
+                      + "; ".join(f"{s['id']} „{s['text']}“ ({_fmt(s['score'])})" for s in hardest)
+                      if hardest else ""))
+        item = {"name": "readability", "group": _group_of("readability", build_cfg),
+                "status": "fail", "owner": fix.get("owner", "writer"),
+                "tried": [{"round": t["round"], "score": t["score"]}
+                          for t in unmet.get("tried") or []],
+                "changed": " → ".join(_fmt(s) for s in scores)
+                           + f" (target {_fmt(unmet['target'])})",
+                "why_not_fixed": why, "user_action": act, "also": also}
+        if hardest:
+            item["sentences"] = hardest
+        items.append(item)
     return items

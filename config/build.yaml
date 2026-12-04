@@ -44,7 +44,7 @@ question_words: [was, wie, welche, welches, kann, ist, passt, wann, wo, wer, gib
 # phrase (case-insensitive, matched from a word start). Not required: not_run without such a
 # sentence; a failing one still blocks the release.
 external_framing:
-  fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition]
+  fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition, term]
   require_any:                       # per field (code review 2026-12-02: a BAföG fact reads
     # "laut <publisher>" names the outside source, which frames it (Q1, style guide 6a;
     # first real Rebuild 2026-12-03)
@@ -57,6 +57,7 @@ external_framing:
     career_demand: [laut]
     career_future: [laut]
     professional_recognition: [laut]   # "laut Freistaat Thüringen …" (Facts 2026-12-03)
+    term: [laut]                       # a glossary definition from KMK / BA (config/terms.yaml, 2026-12-04)
   forbid: [IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach]
 
 # Prices (Stefan: "Regular price, labelled", 2026-12-02): a price is shown only when IU · 2's
@@ -111,11 +112,15 @@ required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported,
 # judge_rules: the rubric's rule names the judge may use; anything else is dropped.
 tone_voice:
   judge_rules: [du, no_pressure, plain_words, jargon, style]
+  # Sticky judging (Control 2026-12-04): from round 2 on a judge finding counts only in a
+  # sentence that changed, except these hard rules, which count anywhere; the fresh check
+  # before release blocks only on them (soft findings there are notes in the report).
+  hard_rules: [du, no_pressure]
   rubric:
     du: "Du/Dein, never Sie/Ihr (also not in a quote the page repeats)."
-    no_pressure: "No urgency, scarcity or promises a source can't back (Jetzt!, nur heute, garantiert)."
-    plain_words: "Everyday German words; a term the reader may not know is explained once."
-    jargon: "No insider or marketing jargon (Kompetenzen, ganzheitlich, innovativ, Synergien)."
+    no_pressure: "No urgency, scarcity, promises a source can't back or sales words (Jetzt!, nur heute, garantiert, einzigartig, unschlagbar)."
+    plain_words: "Everyday German words. A term the reader may not know: explain it only with its definition from `terms`; a term not in `terms` gets a plainer word or is dropped, never an explanation."
+    jargon: "No insider jargon (Kompetenzen, ganzheitlich, innovativ, Synergien)."
     style: "Short, concrete sentences that say what the reader can do; no empty filler."
 
 # Release-worthy (the user 2026-12-03: "run loops until its release worthy without inventing
@@ -405,6 +410,10 @@ keywords:
   # filler tokens allowed between keyword words (a degree, "im", an article); brackets
   # like "(B.A.)" don't count. pipeline/build/keyword_match.py (check-quality audit 2026-12-02)
   max_gap: 3
+  # a compound that ENDS in one of these counts for it: "Fernstudium", "Teilzeitstudium" are a
+  # Studium, so "Fernstudium in Angewandter Ethik" hits "angewandte ethik studium" (Control
+  # 2026-12-04). Only head nouns listed here: "Fachabitur" is still not "Abitur".
+  compound_heads: [studium]
 
 # Guideline rows the reviser gets per failing check, quoted word for word from the rule docs
 # (pipeline/build/guidelines.py). A row that can't be found is sent as "not run: …".

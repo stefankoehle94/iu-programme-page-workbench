@@ -59,7 +59,7 @@ class EchoRunner:
                 sents = []
             sections.append({"key": sec["key"], "sentences": sents})
         self.out = {"title": f"{data['programme']} studieren",
-                    "meta_description": f"Infos zum Studium {data['programme']}.",
+                    "meta_description": f"Infos, wenn Du {data['programme']} studieren willst.",
                     "sections": sections, "faq": []}
         return json.loads(json.dumps(self.out))
 
