@@ -1,0 +1,2609 @@
+{
+ "cases": [
+  {
+   "id": "loop_tone_voice",
+   "target": "tone_voice",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Sie können mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop_readability",
+   "target": "readability",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Die im Rahmen der vorliegenden Studiengangsbeschreibung ausdrücklich dargestellten Tätigkeitsfelder umfassen insbesondere Beratungstätigkeiten, Betreuungsverantwortlichkeiten sowie Leitungsfunktionen in unterschiedlichsten sozialwirtschaftlichen Einrichtungsformen einschließlich ambulanter, teilstationärer und stationärer Organisationsstrukturen.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Die Zugangsberechtigung zum Studium ergibt sich grundsätzlich aus dem Nachweis der allgemeinen Hochschulreife beziehungsweise der Fachhochschulreife entsprechend den einschlägigen hochschulrechtlichen Zulassungsbestimmungen.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop_keyword_placement",
+   "target": "keyword_placement",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Alles Wichtige im Überblick",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop_fact_once",
+   "target": "fact_once",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       },
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop_hook_framing",
+   "target": "hook_framing",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "In 36 Monaten zu Deinem Abschluss.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop_title_meta_length",
+   "target": "title_meta_length",
+   "programme": {
+    "slug": "testprogramm",
+    "name": "Testprogramm",
+    "degree": "B.A."
+   },
+   "fact_doc": {
+    "programme": "testprogramm",
+    "facts": [
+     {
+      "id": "f_deg",
+      "field": "degree",
+      "value": "B.A.",
+      "quote": "Du schließt Dein Studium mit dem Bachelor of Arts (B.A.) ab.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_abitur",
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "quote": "Zugang mit Abitur oder Fachabitur.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_price_fern",
+      "field": "price",
+      "value": "359 €",
+      "quote": "Regulär kostet das Fernstudium 359 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "auto_accepted",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>359 €</s>"
+      }
+     },
+     {
+      "id": "f_price_dual",
+      "field": "price",
+      "value": "699 €",
+      "quote": "Im Dualen Studium zahlst Du 699 € im Monat.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Duales Studium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved",
+      "evidence": {
+       "price_kind": "regular",
+       "markup": "<s>699 €</s>"
+      }
+     },
+     {
+      "id": "f_dur",
+      "field": "duration",
+      "value": "36, 48 oder 72 Monate",
+      "quote": "Das Studium dauert 36, 48 oder 72 Monate.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": "Fernstudium",
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_recog",
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "quote": "Der Abschluss ist staatlich anerkannt.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_career",
+      "field": "career_fields",
+      "value": "Beratung, Betreuung und Leitung in sozialen Einrichtungen",
+      "quote": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     },
+     {
+      "id": "f_nc",
+      "field": "nc",
+      "value": "ohne NC",
+      "quote": "Es gibt keinen NC.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "needs_review"
+     },
+     {
+      "id": "f_conflict",
+      "field": "trial_month",
+      "value": "1 Monat",
+      "quote": "Du testest 1 Monat lang.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "conflict"
+     },
+     {
+      "id": "f_rejected",
+      "field": "ects",
+      "value": "180 ECTS",
+      "quote": "Das Studium umfasst 180 ECTS.",
+      "source_id": "src_iu-de_bachelor_testprogramm",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "rejected"
+     },
+     {
+      "id": "f_blocked",
+      "field": "accreditation",
+      "value": "akkreditiert",
+      "quote": "Der Studiengang ist akkreditiert.",
+      "source_id": "src_blog-example_x",
+      "model": null,
+      "risk": "high",
+      "tier": 1,
+      "programme": "testprogramm",
+      "status": "approved"
+     }
+    ]
+   },
+   "keyword_map": {
+    "programme": "testprogramm",
+    "decided_at": "2026-12-02",
+    "keywords": [
+     {
+      "keyword": "Testprogramm",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Zugang",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "head",
+      "section": null,
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Abitur",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "admission",
+      "section": "admission",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "fernstudium",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "cost",
+      "section": "cost",
+      "priority": 1,
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm studieren",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     },
+     {
+      "keyword": "Testprogramm Bachelor",
+      "topic": "test",
+      "search_intent": "informational",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "test",
+      "must_appear": true,
+      "volume": null,
+      "volume_source": null,
+      "decision_id": "d_test"
+     }
+    ]
+   },
+   "source_urls": {
+    "src_iu-de_bachelor_testprogramm": "https://www.iu.de/bachelor/testprogramm/",
+    "src_blog-example_x": "https://blog.example/x/"
+   },
+   "sources_cfg": {
+    "tiers": {
+     "1": {
+      "domains": [
+       "www.iu.de"
+      ]
+     },
+     "2": {
+      "domains": []
+     },
+     "3": {
+      "domains": []
+     }
+    },
+    "blocked": {
+     "domains": [
+      "blog.example"
+     ]
+    }
+   },
+   "skip_sections": [
+    "content"
+   ],
+   "planted_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer, Abschluss und Berufsfelder im Überblick",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   },
+   "fixed_output": {
+    "title": "Testprogramm studieren: Zugang, Kosten, Dauer",
+    "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+    "hook": "Du begleitest Menschen, die Unterstützung brauchen.",
+    "sections": [
+     {
+      "key": "hero",
+      "sentences": [
+       {
+        "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+        "type": "fact",
+        "fact_ids": [
+         "f_deg"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "why",
+      "sentences": [
+       {
+        "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_career"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "cost_time",
+      "sentences": [
+       {
+        "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+        "type": "fact",
+        "fact_ids": [
+         "f_price_fern"
+        ]
+       },
+       {
+        "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+        "type": "fact",
+        "fact_ids": [
+         "f_dur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "admission",
+      "sentences": [
+       {
+        "text": "Du kannst mit Abitur oder Fachabitur starten.",
+        "type": "fact",
+        "fact_ids": [
+         "f_abitur"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "recognition",
+      "sentences": [
+       {
+        "text": "Der Abschluss ist staatlich anerkannt.",
+        "type": "fact",
+        "fact_ids": [
+         "f_recog"
+        ]
+       }
+      ]
+     },
+     {
+      "key": "contact",
+      "sentences": [
+       {
+        "text": "Lies in Ruhe nach, was zu Dir passt.",
+        "type": "framing",
+        "fact_ids": []
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

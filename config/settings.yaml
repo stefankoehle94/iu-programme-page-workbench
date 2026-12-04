@@ -32,3 +32,7 @@ step_gates:
   # each gate in a few words, for the Workbench's How it works picture (pipeline/step_gates.py)
   labels: {research: "hub page saved intact", facts: "every top fact found",
            images: "picture list written", seo: "a main keyword"}
+# E1/E2 prompt & rule gate (Control 2026-12-04, the user: "All core evals";
+# pipeline/build/prompt_gate.py): before a real build, a changed writer/reviser/judge prompt or
+# rule config runs the judge set and the loop regression cases (claude -p, cached, no spend).
+evals: {gate_on_change: true, judge_min_pass_rate: 0.9}

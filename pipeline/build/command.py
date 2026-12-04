@@ -69,11 +69,11 @@ def _log_diagnoses(slug: str, report: dict, root: Path, request_id: str = "") ->
                         who="pipeline")
 
 
-def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out) -> None:
+def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out, build_cfg=None) -> None:
     """'Why this page' (rationale.json + .md), also for an exception. Its guard's result goes
     into the rationale's checks and into report["rationale_check"]."""
     decisions = load_decisions(root / "data" / "decisions", slug)
-    build_cfg = load_build_config(root / "config/build.yaml")
+    build_cfg = build_cfg or load_build_config(root / "config/build.yaml")   # the gate's effective set
     r = build_rationale(slug, report, page, fact_doc, keyword_map, decisions, build_cfg, settings)
     inputs_text = "\n".join(json.dumps(x, ensure_ascii=False, sort_keys=True, default=str)
                             for x in (report, page, fact_doc, keyword_map, decisions,
@@ -109,8 +109,25 @@ def write_progress(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
+def gate_applies(root: Path, settings: dict) -> bool:
+    """The prompt & rule gate runs only for real builds: the real root, and switched on in
+    config settings.yaml evals.gate_on_change. A test's own folder never runs it."""
+    return Path(root).resolve() == ROOT.resolve() and bool((settings.get("evals") or {}).get("gate_on_change"))
+
+
 def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = None,
           max_rounds: int | None = None) -> tuple[int, str]:
+    """See _build. The prompt gate's active prompts hold for every agent call of this build
+    and are reset when it returns, also on an error."""
+    from pipeline.build import agents as agent_mod
+    try:
+        return _build(slug, runner, root=root, revise_from=revise_from, max_rounds=max_rounds)
+    finally:
+        agent_mod.ACTIVE_PROMPTS = {}
+
+
+def _build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = None,
+           max_rounds: int | None = None) -> tuple[int, str]:
     """The programme's overview page in data/pages/<slug>/ (the only page type since the scope
     reduction of 2026-12-02). Returns (exit code, one-line summary): 0 = auto_released,
     1 = exception, 2 = bad input. revise_from: start with the reviser on that page."""
@@ -135,6 +152,18 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
         keyword_map = None
     decisions = load_decisions(root / "data" / "decisions", slug)
     build_cfg = load_build_config(root / "config/build.yaml")
+    # E1/E2 prompt & rule gate (2026-12-04): a changed prompt or rule set is evaluated before a
+    # real build; a rejected change leaves the last passing set in use. Real root only: tests
+    # build in their own folders and never run it.
+    gate, gate_rules, gate_prompts = None, None, {}
+    if gate_applies(root, settings):
+        from pipeline.build import prompt_gate
+        from pipeline.checks.text import load_rules as _load_rules
+        gate = prompt_gate.run_gate(root, runner, models,
+                                    min_rate=float(settings["evals"].get("judge_min_pass_rate", 0.9)))
+        eff = prompt_gate.effective(root, gate)
+        build_cfg = load_build_config(eff["build_yaml"])
+        gate_rules, gate_prompts = _load_rules(eff["text_rules"]), eff["prompts"]
     page_types = _page_types(root)
     build_doc = fact_doc
     req = make_request(slug, page_types=page_types)
@@ -177,6 +206,9 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
         research = Researcher(root, sources_cfg, build_cfg["term_research"],
                               programme_name=programmes[slug].get("name") or "",
                               known_ids=[t.get("id") for t in all_terms])
+    from pipeline.build import agents as agent_mod
+    # kept until build() returns (the wrapper resets it): every agent call of this build
+    agent_mod.ACTIVE_PROMPTS = dict(gate_prompts)
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
                         on_round=on_round, on_step=on_step,
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
@@ -186,8 +218,10 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                         keyword_map=keyword_map,
                         sources_cfg=sources_cfg, terms=usable_terms, research=research,
                         revise_from=revise_from, questions=questions,
-                        feedback=page_wishes(root, slug))
+                        feedback=page_wishes(root, slug), rules=gate_rules)
     result["report"]["term_gaps"] = term_gaps
+    if gate is not None:
+        result["report"]["prompt_gate"] = {k: gate.get(k) for k in ("status", "use", "reason", "changed")}
     # every FAQ change since the last build, with its reason (data/questions/<slug>.changes.jsonl)
     fp = result["report"].get("faq_plan") or {}
     if questions is not None:
@@ -221,7 +255,7 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     from pipeline.build.request import request_id as _request_id
     _log_diagnoses(slug, report, root, _request_id(req))   # before the rationale (it lists them)
     # the rationale explains the page from the facts the page was built from (its scope)
-    _rationale(slug, report, result["page"], build_doc, keyword_map, root, settings, out)
+    _rationale(slug, report, result["page"], build_doc, keyword_map, root, settings, out, build_cfg)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2,
                                                 default=_plain), encoding="utf-8")
     rounds = report["rounds"]

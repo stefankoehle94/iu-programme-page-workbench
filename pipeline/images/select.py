@@ -257,22 +257,44 @@ def with_model_slots(rules: dict, facts: list[dict]) -> tuple[dict, dict]:
     return {**rules, "slots": list(rules["slots"]) + [f"model:{m}" for m in links]}, by_url
 
 
-def _assign(kept: list[dict], rules: dict, any_hero: bool = False) -> dict[str, dict]:
+def slot_misfit(k: dict, slot: str, rules: dict) -> str | None:
+    """E6 image fit (2026-12-04): why this picture doesn't fit this slot (config images.yaml
+    slot_fit.<slot family>.avoid_words in IU's alt text or the section heading), or None."""
+    fam = slot.split(":")[0]
+    words = ((rules.get("slot_fit") or {}).get(fam) or {}).get("avoid_words") or []
+    text = f"{k.get('alt') or k.get('iu_alt') or ''} {k.get('heading') or ''}"
+    hit = [w for w in words if re.search(rf"(?<!\w){re.escape(w)}", text, re.I)]
+    return f"„{', '.join(hit)}“ in the alt text or heading doesn't fit the {fam} slot" if hit else None
+
+
+def _assign(kept: list[dict], rules: dict, any_hero: bool = False,
+            misses: list | None = None) -> dict[str, dict]:
     """Slots in rules order: by slot hint (rank order), then spare pictures fill the gaps.
-    any_hero: without a hero-position picture the best-ranked picture becomes the hero."""
+    any_hero: without a hero-position picture the best-ranked picture becomes the hero.
+    A picture that doesn't fit a slot (slot_misfit) is skipped for it, logged in `misses`;
+    the next candidate takes the slot, or it stays empty."""
     chosen: dict[str, dict] = {}
+    misses = misses if misses is not None else []
+
+    def fits(k, slot) -> bool:
+        why = slot_misfit(k, slot, rules)
+        if why:
+            misses.append({"slot": slot, "image_id": k["image_id"], "rule": "image_fit_slot", "reason": why})
+        return why is None
+
     for slot in rules["slots"]:
         for k in kept:
-            if _hint_fits(k["slot_hint"], slot) and slot not in chosen and k not in chosen.values():
+            if _hint_fits(k["slot_hint"], slot) and slot not in chosen and k not in chosen.values() \
+                    and fits(k, slot):
                 chosen[slot] = k
                 break
-    if any_hero and "hero" not in chosen and kept:
+    if any_hero and "hero" not in chosen and kept and fits(kept[0], "hero"):
         chosen["hero"] = kept[0]
     for slot in rules.get("spare_fills") or []:
         if slot in chosen:
             continue
         for k in kept:
-            if k not in chosen.values() and k["position"] != "hero":
+            if k not in chosen.values() and k["position"] != "hero" and fits(k, slot):
                 chosen[slot] = k
                 break
     return chosen
@@ -289,14 +311,15 @@ def _entry(k: dict, slot: str, rules: dict, origin: str) -> dict:
 
 
 def _finish(programme: str, mode: str, chosen: dict, log: list, rules: dict, origin: str,
-            note: str | None = None) -> tuple[dict, dict]:
+            note: str | None = None, fit: list | None = None) -> tuple[dict, dict]:
     for entry in log:
         hit = [s for s, k in chosen.items() if k["image_id"] == entry["image_id"]]
         entry["slot"] = hit[0] if hit else None
     images = [_entry(chosen[s], s, rules, origin) for s in rules["slots"] if s in chosen]
     manifest = {"programme": programme, "generated_by": GENERATED_BY, "mode": mode, "images": images}
     out_log = {"programme": programme, "mode": mode, "candidates": log,
-               "empty_slots": [s for s in rules["slots"] if s not in chosen]}
+               "empty_slots": [s for s in rules["slots"] if s not in chosen],
+               "fit": list(fit or [])}           # E6: pictures skipped for a slot, and why
     if note:
         out_log["note"] = note
     return manifest, out_log
@@ -315,12 +338,61 @@ def _judge(c: dict, rules: dict, name: str, menu: set[str], facts: list[dict],
     return entry, why
 
 
+def _hub_base(programme: str, root: Path) -> str | None:
+    """This programme's own iu.de page (its hub snapshot, else config/programmes.yaml hub_url)."""
+    for s in snapshots(programme, root):
+        if s.get("role") == "hub" and s.get("url"):
+            return _page_key(s["url"])
+    try:
+        progs = _programmes(root)
+    except (OSError, ValueError, TypeError, AttributeError):
+        progs = []
+    for p in progs:
+        if p.get("slug") == programme and p.get("hub_url"):
+            return _page_key(p["hub_url"])
+    return None
+
+
+def _page_key(url: str) -> str:
+    """host + path, lower case, no scheme, query or fragment, one trailing slash."""
+    u = urlsplit(str(url or ""))
+    return (u.netloc.lower().removeprefix("www.") + u.path.lower()).rstrip("/") + "/"
+
+
+def _safe_names(root: Path) -> dict:
+    try:
+        return programme_names(root)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}                 # no programmes.yaml: no other programme to name
+
+
+def page_misfit(c: dict, own_slug: str, hub: str | None, others: dict) -> tuple[str, str] | None:
+    """E6 image fit (2026-12-04): the picture's page must lie under this programme's own page,
+    and IU's alt text must not name another programme (config/programmes.yaml)."""
+    if hub and c.get("page_url") and not _page_key(c["page_url"]).startswith(hub):
+        return ("image_fit_other_page",
+                f"source page {c['page_url']} is not under this programme's page {hub}")
+    alt = c.get("iu_alt") or ""
+    own = (others.get(own_slug) or "").lower()
+    if own and own in alt.lower():
+        return None                                   # the alt names this programme
+    for slug, name in others.items():
+        n = (name or "").lower()
+        if slug == own_slug or not n or n in own:     # a name inside this programme's own name
+            continue
+        if re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", alt, re.I):
+            return "image_fit_other_programme", f"IU's alt text names another programme ({name!r})"
+    return None
+
+
 def _select_snapshots(programme, root, rules, facts, name, level, statuses):
     cands, menu = candidates(programme, root)
     rules, model_slot = with_model_slots(rules, facts)
-    log, kept = [], []
+    hub, others = _hub_base(programme, root), _safe_names(root)
+    log, kept, misses = [], [], []
     for c in cands:
         entry, why = _judge(c, rules, name, menu, facts, statuses, level)
+        why = why or page_misfit(c, programme, hub, others)
         if why:
             log.append({**entry, "kept": False, "rule": why[0], "reason": why[1]})
             continue
@@ -331,7 +403,11 @@ def _select_snapshots(programme, root, rules, facts, name, level, statuses):
             None if c.get("page_role") == "model" else _slot_of(c, rules))
         kept.append({**c, "alt": alt, "ai": ai, "slot_hint": hint})
         log.append({**entry, "kept": True, "rule": None, "reason": None, "slot_hint": kept[-1]["slot_hint"]})
-    return _finish(programme, "snapshots", _assign(kept, rules), log, rules, "snapshot")
+    if hub is None:          # fail-open is logged, never silent
+        misses.append({"slot": None, "image_id": None, "rule": "image_fit_hub_unknown",
+                       "reason": "this programme's own page is unknown: the page check didn't run"})
+    chosen = _assign(kept, rules, misses=misses)
+    return _finish(programme, "snapshots", chosen, log, rules, "snapshot", fit=misses)
 
 
 def _select_pool(programme, root, rules, facts, statuses, images_cfg):

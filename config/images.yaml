@@ -173,3 +173,9 @@ fallbacks:
       content: "Notizbücher und ein Laptop auf einem Holztisch"
       time_model: "Ein Kalender und eine Tasse neben einem Laptop"
       career: "Zwei Personen im Gespräch an einem Tisch"
+
+# E6 image fit (Control 2026-12-04, the user: "All core evals"; pipeline/images/select.py). Coded
+# always: a picture's page lies under this programme's own page, and IU's alt text names no other
+# programme. Per slot family, words in IU's alt text or the section heading that don't fit the
+# slot: the next candidate takes the slot, or it stays empty (logged under "fit").
+slot_fit: {}

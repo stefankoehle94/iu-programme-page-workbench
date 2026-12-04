@@ -66,8 +66,13 @@ JUDGE_SCHEMA = {
 }
 
 
+# The prompt gate's choice for this build (pipeline/build/prompt_gate.py): name -> prompt text of
+# the last passing set when the current change was rejected. Empty = the files in prompts/.
+ACTIVE_PROMPTS: dict[str, str] = {}
+
+
 def _call(name: str, schema: dict, runner, model: str, payload: dict) -> dict:
-    system = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
+    system = ACTIVE_PROMPTS.get(name) or (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     answer = runner(system=system, user=json.dumps(payload, ensure_ascii=False, indent=1),
                     schema=schema, model=model)
     if answer is None:
