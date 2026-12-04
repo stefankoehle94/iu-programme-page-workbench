@@ -167,9 +167,15 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     # the glossary of standard terms (config/terms.yaml): only entries on an approved host
     from pipeline.build import terms as glossary_terms
     sources_cfg = _yaml(root / "config/sources.yaml")
-    terms_path = root / "config" / "terms.yaml"
-    usable_terms, term_gaps = glossary_terms.usable_terms(
-        glossary_terms.load_terms(terms_path) if terms_path.exists() else [], sources_cfg)
+    all_terms = glossary_terms.load_all(root)       # config/terms.yaml + researched entries
+    usable_terms, term_gaps = glossary_terms.usable_terms(all_terms, sources_cfg)
+    # term research during the build (2026-12-04): only with config term_research
+    research = None
+    if build_cfg.get("term_research"):
+        from pipeline.build.term_research import Researcher
+        research = Researcher(root, sources_cfg, build_cfg["term_research"],
+                              programme_name=programmes[slug].get("name") or "",
+                              known_ids=[t.get("id") for t in all_terms])
     result = build_page(programmes[slug], build_doc, runner, settings=settings,
                         on_round=on_round, on_step=on_step,
                         decisions=decisions, accepted=accepted, accept_inputs=fingerprint,
@@ -177,7 +183,7 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
                         source_urls=source_urls(root / "data" / "sources"),
                         source_info=source_info(root / "data" / "sources"),
                         keyword_map=keyword_map,
-                        sources_cfg=sources_cfg, terms=usable_terms,
+                        sources_cfg=sources_cfg, terms=usable_terms, research=research,
                         revise_from=revise_from, questions=questions)
     result["report"]["term_gaps"] = term_gaps
     # every FAQ change since the last build, with its reason (data/questions/<slug>.changes.jsonl)

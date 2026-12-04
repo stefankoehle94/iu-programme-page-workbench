@@ -35,6 +35,34 @@ def load_terms(path: Path | None = None) -> list[dict]:
     return list(data.get("terms") or [])
 
 
+def load_researched(root: Path | None = None) -> list[dict]:
+    """Entries term research added during builds (data/glossary/researched.yaml)."""
+    p = Path(root or ROOT) / "data" / "glossary" / "researched.yaml"
+    return load_terms(p) if p.exists() else []
+
+
+def load_all(root: Path | None = None) -> list[dict]:
+    """config/terms.yaml (hand-checked) plus the researched entries; a researched entry never
+    replaces a hand-checked one with the same id."""
+    p = Path(root or ROOT) / "config" / "terms.yaml"
+    own = load_terms(p) if p.exists() else []
+    ids = {e.get("id") for e in own}
+    return own + [e for e in load_researched(root) if e.get("id") not in ids]
+
+
+def explain_requests(tone: list[dict], usable: list[dict]) -> list[str]:
+    """Evidence of plain-words / jargon fixes that ask to explain a term with no glossary
+    entry: what term research looks for (2026-12-04)."""
+    out = []
+    for f in tone or []:
+        if f.get("rule") not in ("plain_words", "jargon") or not EXPLAIN.search(str(f.get("fix") or "")):
+            continue
+        ev = str(f.get("evidence") or "").strip("„“\"' ")
+        if ev and find_term(ev, usable) is None and ev not in out:
+            out.append(ev)
+    return out
+
+
 def usable_terms(entries: list[dict], sources_cfg: dict) -> tuple[list[dict], list[dict]]:
     from pipeline.fetch import tier_for
     usable, gaps = [], []
@@ -139,7 +167,8 @@ def _fetch_text(url: str) -> str:
     import json
     import requests
     from pipeline.fetch import extract_text, pdf_to_html, robots_allows
-    for meta in (ROOT / "data" / "sources").glob("*/meta.json"):
+    for meta in [*(ROOT / "data" / "sources").glob("*/meta.json"),
+                 *(ROOT / "data" / "glossary" / "sources").glob("*/meta.json")]:
         if json.loads(meta.read_text(encoding="utf-8")).get("url") == url:
             t = meta.parent / "text.txt"
             if t.exists():
@@ -159,7 +188,7 @@ def main(argv: list[str]) -> int:
         print("usage: python -m pipeline.build.terms verify")
         return 2
     sources = yaml.safe_load((ROOT / "config/sources.yaml").read_text(encoding="utf-8"))
-    usable, gaps = usable_terms(load_terms(), sources)
+    usable, gaps = usable_terms(load_all(), sources)
     bad = 0
     for r in verify_terms(usable, _fetch_text):
         bad += not r["ok"]

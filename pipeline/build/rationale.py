@@ -232,6 +232,9 @@ def _decisions(slug, report, decisions, derived) -> list:
         rows.append({"subject": f.get("id"), "action": f"pre-fix {f.get('rule')}",
                      "reason": f"„{f.get('before')}“ → „{f.get('after')}“ (round {f.get('round')})",
                      "step": "build"})
+    for t in report.get("term_research") or []:   # glossary lookups during the build (2026-12-04)
+        rows.append({"subject": t.get("term"), "action": f"term research: {t.get('result')}",
+                     "reason": f"{t.get('why') or ''} (round {t.get('round')})", "step": "build"})
     for a in report.get("accepted_gaps") or []:
         rows.append({"subject": a["field"], "action": "gap accepted",
                      "reason": a.get("reason") or "", "step": "facts"})

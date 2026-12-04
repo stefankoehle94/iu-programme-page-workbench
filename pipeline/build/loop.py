@@ -965,14 +965,22 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     return result
 
 
+def glossary_terms_key(term) -> str:
+    return " ".join(str(term or "").lower().split())
+
+
 def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
                 models: dict, source_urls: dict, sources_cfg: dict,
                 source_info: dict | None = None, keyword_map: dict | None = None,
                 rules: dict | None = None, glossary: dict | None = None,
                 decisions: list[dict] | None = None, revise_from: dict | None = None,
                 accepted: frozenset = frozenset(), on_round=None, on_step=None,
-                questions: dict | None = None, terms: list | None = None) -> dict:
+                questions: dict | None = None, terms: list | None = None,
+                research=None) -> dict:
     """terms: the usable glossary terms (pipeline/build/terms.py), citable as "term:<id>".
+    research: term research (pipeline/build/term_research.Researcher): a term the judge asks to
+    explain without a glossary entry is looked up on approved hosts; a found entry is usable
+    in the same build (2026-12-04).
     accepted: checks the user accepted for these inputs; they don't block or get rounds.
     revise_from = {"page": page.json, "failures": {...}}: round 1 is the reviser working
     on that page instead of the writer (e.g. fixable Lighthouse audits, STEP 7); the same
@@ -1052,6 +1060,21 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         allowed = allowed | {glossary_terms.STATUS}
         report["terms"] = [glossary_terms.fact_id(t) for t in terms]
     agent_terms = glossary_terms.for_agents(terms)
+    source_urls = dict(source_urls)        # add_term adds to it; the caller's dict stays as given
+
+    def add_term(entry: dict) -> None:
+        """A researched glossary entry, citable from now on in this build."""
+        usable_new, _ = glossary_terms.usable_terms([entry], sources_cfg)
+        if not usable_new:
+            return
+        terms.append(usable_new[0])
+        t_facts, t_urls = glossary_terms.term_facts(usable_new)
+        facts_by_id.update(t_facts)
+        source_urls.update(t_urls)
+        allowed.add(glossary_terms.STATUS)
+        agent_terms[:] = glossary_terms.for_agents(terms)
+        given["terms"] = agent_terms
+        report.setdefault("terms", []).append(glossary_terms.fact_id(usable_new[0]))
     tone_cfg = build_cfg.get("tone_voice") or {}
     hard_rules = tuple(tone_cfg.get("hard_rules") or ("du", "no_pressure"))
     plan = (keyword_plan(keyword_map, usable, build_cfg["sections"],
@@ -1286,6 +1309,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                                               agent_terms, scope)), page)
         verdict, overruled = _overrule_framing(verdict, page, programme, keyword_map, usable,
                                                build_cfg)
+        if research is not None:          # look up terms the glossary lacks (2026-12-04)
+            for ev in glossary_terms.explain_requests(verdict.get("tone") or [], terms):
+                res = research(ev)
+                if res.get("result") == "found" and res.get("entry"):
+                    add_term(res["entry"])
+                done = report.setdefault("term_research", [])
+                if not any(glossary_terms_key(d["term"]) == glossary_terms_key(ev) for d in done):
+                    done.append({"round": n, **{k: v for k, v in res.items() if k != "cached"}})
         # "explain X" only with a glossary definition, else a plainer word (2026-12-04)
         verdict["tone"], explain_log = glossary_terms.rewrite_explain_fixes(
             verdict.get("tone") or [], terms)
