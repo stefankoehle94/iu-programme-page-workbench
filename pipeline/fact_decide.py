@@ -300,8 +300,13 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
                                       "quote, so it says nothing the page doesn't.", ev)
         else:
             f["status"] = "auto_accepted"
-            decisions[f["id"]] = _dec(f["id"], "accept", "All checks pass: quote word for word "
-                                      "on an allowed page, numbers match, known study model.", ev)
+            role = _meta(f.get("source_id"), sources_dir).get("provided_by") \
+                if _meta(f.get("source_id"), sources_dir).get("role") == "brief" else None
+            why = (f"Brief fact: stated by {role} in the Workbench (programme brief); its "
+                   "sentence is quoted word for word, numbers match, known study model."
+                   if role else "All checks pass: quote word for word on an allowed page, "
+                   "numbers match, known study model.")
+            decisions[f["id"]] = _dec(f["id"], "accept", why, ev)
 
     # 2. conflicts, recomputed on what is live now (trimmed values, the user's facts)
     live = [f for f in facts if f.get("status") in ACCEPTED]
