@@ -27,3 +27,6 @@ leads: {adapter: mock, path: data/leads, port: 8520}
 # facts goes on to Write, and the missing top facts become gap cards as before.
 step_gates:
   tries: {research: 1, facts: 1, images: 1, seo: 0}
+  # each gate in a few words, for the Workbench's How it works picture (pipeline/step_gates.py)
+  labels: {research: "hub page saved intact", facts: "every top fact found",
+           images: "picture list written", seo: "a main keyword"}

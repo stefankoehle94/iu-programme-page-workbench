@@ -1,5 +1,6 @@
-"""Sidebar "How it works" shows the whole page pipeline (the user 2026-12-04: "Yes, replace it").
-The old 4-box picture is gone; the page view keeps one line that links here."""
+"""Sidebar "How it works" (the user 2026-12-04: "Yes, replace it", then "Yes, build it" for the
+three pictures): 1 the whole pipeline with a gate after each step, 2 the build loop, 3 where a
+check that is still open goes. The page view keeps one line that links here."""
 import json
 import re
 from pathlib import Path
@@ -10,6 +11,10 @@ from app import loop_view, theme, workflow
 from tests.test_sixth_programme import MAIN, SLUG, NAME, _run, _text, root  # noqa: F401
 
 RUNNING = {"round": 2, "agent": "reviser", "step": "checks"}
+
+
+def _line(dot, node):
+    return next(x for x in dot.splitlines() if x.strip().startswith(f'"{node}" ['))
 
 
 def _charts(at):
@@ -25,8 +30,9 @@ def _running(root, prog=RUNNING):  # noqa: F811
 def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
     at = _run(screen="how")
     charts = _charts(at)
-    assert len(charts) == 1 and "Build loop (Write)" in charts[0]
-    assert "(running now)" not in charts[0]
+    assert len(charts) == 2 and "step:research" in charts[0] and '"revise"' in charts[1]
+    assert "(running now)" not in "".join(charts)
+    assert [h for h in at.html if "wb-routes" in h.proto.body]
     t = _text(at)
     assert "Publish is local: no CMS is connected, nothing goes to iu.de." in t
     assert "Exceptions go to the user" in t and "No build is running." in t
@@ -38,17 +44,16 @@ def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
 def test_plant_a_running_build_is_marked_on_the_how_screen(root):  # noqa: F811
     _running(root)
     at = _run(screen="how")
-    spec = _charts(at)[0]
-    assert spec.count("(running now)") == 1
-    line = next(x for x in spec.splitlines() if x.strip().startswith('"checks" ['))
-    assert "(running now)" in line
+    overview, loop = _charts(at)
+    assert loop.count("(running now)") == 1 and "(running now)" in _line(loop, "checks")
+    assert overview.count("(running now)") == 1 and "(running now)" in _line(overview, "step:write")
     assert f"Running now: {NAME} at {loop_view.loop_parts()[0]['checks']}" in _text(at)
 
 
 def test_plant_a_finished_build_is_not_marked(root):  # noqa: F811
     _running(root, {"done": True, "status": "released", "step": "decide"})
     at = _run(screen="how")
-    assert "(running now)" not in _charts(at)[0]
+    assert "(running now)" not in "".join(_charts(at))
     assert "No build is running." in _text(at)
 
 
@@ -68,10 +73,10 @@ def test_plant_page_view_names_the_running_step(root):  # noqa: F811
     assert f"Running now: {loop_view.loop_parts()[0]['checks']}" in lines[0]
 
 
-def test_pipeline_can_mark_several_running_steps():
-    dot = loop_view.pipeline_dot({"checks", "revise"})
+def test_loop_can_mark_several_running_steps():
+    dot = loop_view.loop_dot({"checks", "revise"})
     assert dot.count("(running now)") == 2
-    assert loop_view.pipeline_dot("decide").count("(running now)") == 1
+    assert loop_view.loop_dot("decide").count("(running now)") == 1
 
 
 def test_old_four_box_view_is_gone():
@@ -88,7 +93,7 @@ def test_diagram_keeps_its_size_and_scrolls():
 
 def test_every_workflow_step_is_in_the_diagram():
     """The old boxes named every step of config/workflow.yaml; the diagram must too."""
-    dot = loop_view.pipeline_dot(None)
+    dot = loop_view.overview_dot(None)
     for s in workflow.load_steps():
         node = s["key"] if s["key"] == "define" else f"step:{s['key']}"
         assert f'"{node}" [' in dot, s["key"]
@@ -105,8 +110,9 @@ EXPECTED_NODE = {"request_agent": "define", "extractor": "step:facts", "writer":
 CALL = re.compile(r'\["agents"\]\["([a-z_]+)"\]|\bmodels(?:\[|\.get\()\s*"([a-z_]+)"')
 
 
-def _line(dot, node):
-    return next(x for x in dot.splitlines() if x.strip().startswith(f'"{node}" ['))
+def _both(models=None):
+    """Picture 1 and picture 2 together: every agent box is in one of them."""
+    return loop_view.overview_dot(None, models=models) + "\n" + loop_view.loop_dot(None, models=models)
 
 
 def test_short_model_name_comes_from_the_id():
@@ -116,13 +122,13 @@ def test_short_model_name_comes_from_the_id():
 
 
 def test_plant_changing_a_model_changes_the_label():
-    dot = loop_view.pipeline_dot(None, models={**MODELS, "writer": "claude-haiku-9-1"})
+    dot = _both({**MODELS, "writer": "claude-haiku-9-1"})
     assert "writer: Haiku 9.1" in _line(dot, "write")
-    assert "writer: Haiku 9.1" not in loop_view.pipeline_dot(None, models=MODELS)
+    assert "writer: Haiku 9.1" not in _both(MODELS)
 
 
 def test_plant_a_quote_in_a_model_id_keeps_the_dot_valid():
-    dot = loop_view.pipeline_dot(None, models={**MODELS, "judge": 'x"y'})
+    dot = _both({**MODELS, "judge": 'x"y'})
     assert 'judge: x\\"y' in _line(dot, "checks")
 
 
@@ -132,7 +138,7 @@ def test_every_agent_the_pipeline_calls_is_drawn_with_its_model():
     used = {a or b for a, b in CALL.findall(src)} & set(MODELS)
     assert {"extractor", "writer", "reviser", "judge", "request_agent", "fresh_check"} <= used
     assert loop_view.AGENT_NODE == EXPECTED_NODE
-    dot = loop_view.pipeline_dot(None, models=MODELS)
+    dot = _both(MODELS)
     for a in used:
         assert a in EXPECTED_NODE, f"{a} calls a model but has no box in the diagram"
         want = loop_view.model_name(MODELS[loop_view.EFFECTIVE.get(a, a)])
@@ -149,6 +155,6 @@ def test_fresh_check_fallback_note_goes_when_build_passes_its_model():
 
 
 def test_code_only_steps_show_no_model():
-    dot = loop_view.pipeline_dot(None, models=MODELS)
+    dot = _both(MODELS)
     for node in ("step:research", "step:images", "step:seo", "decide", "keep_best", "publish"):
         assert ": Sonnet" not in _line(dot, node) and ": Opus" not in _line(dot, node), node

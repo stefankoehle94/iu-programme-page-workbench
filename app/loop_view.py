@@ -15,8 +15,8 @@ A field that is missing says "not recorded"; nothing is guessed.
   stop_card_context(report, programme, cfg)
                                    report.stop_card in the 4-part card format
   running_step(progress)           the loop step a running build is on (progress.json "step")
-  pipeline_dot(step)               the whole page pipeline as Graphviz DOT, that step marked;
-                                   drawn by Streamlit itself, nothing online
+  overview_dot / loop_dot          How it works pictures 1 and 2 as Graphviz DOT (drawn by
+                                   Streamlit itself, nothing online); route_rows/routes_html: 3
 """
 from __future__ import annotations
 
@@ -281,30 +281,19 @@ def running_step(p) -> str | None:
     return {"writer": "write", "reviser": "revise"}.get(p.get("agent"))
 
 
-# ---------- the whole pipeline (the user 2026-12-03: "Show the whole pipeline") ----------
-# Read from the code and config, never drawn by hand: the create steps (pipeline/create.py
-# STEP_ORDER), the build loop (pipeline/build/loop.py LOOP_STEPS, LOOP_EDGES), the checks and their groups and
-# where an open check goes (config/build.yaml check_groups, checks, routing).
+# ---------- How it works: three pictures (the user 2026-12-04: "Yes, build it") ----------
+# Read from the code and config, never drawn by hand. 1 the create steps (pipeline/create.py
+# STEP_ORDER) each with its "good enough?" gate (pipeline/step_gates.py, settings step_gates);
+# 2 the build loop (pipeline/build/loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
+# after the loop goes (config/build.yaml checks[].owner, routing).
 
-PIPELINE_NODES = {   # the steps around the create run; source in brackets
-    "define": "Define the page\\n(Workbench chat, page request)",
-    "questions": "FAQ questions research\\n(when stale, before the steps)",
-    "facts_research": "Facts research\\nfor missing facts (allowed sources)",
-    "lighthouse": "Lighthouse fix round",
-    "pipeline_team": "Bug report\\n(pipeline team)",
-    "publish": "Publish (local)\\nthe user marks the live version",
-    "refresh": "Refresh loop\\n(sources re-checked, rebuild what changed)",
-}
-STEP_NOTES = {"research": "snapshots of iu.de + allowed sources",
-              "facts": "agents extract facts with quotes; coded gates",
-              "images": "IU pictures reused", "seo": "keyword plan, cached volumes",
-              "write": "the build loop below"}
-ROUTE_NODE = {"keywords_step": "step:seo", "facts_research": "facts_research",
-              "lighthouse_round": "lighthouse", "pipeline_team": "pipeline_team"}
-NOT_BUILT = {   # cut in the reset (git e657b47, 2026-12-02); not rebuilt on this branch
-    "ab_test": "A/B test + learnings\\nnot built: cut in reset 2026-12-02",
-    "personalisation": "Personalisation (variants, flows)\\nnot built: cut in reset 2026-12-02",
-}
+STEP_NOTES = {"research": "iu.de + allowed sources", "facts": "facts with quotes",
+              "images": "IU pictures", "seo": "keyword plan"}
+# picture 3 reads each check's own stop-card action (config/build.yaml check_fixes) and its
+# owner's route (routing, pipeline/build/stop_card.route). Only Facts research runs on its own,
+# and only for the checks pipeline/create.facts_to_research really researches.
+AUTO_TEXT = ("Facts research looks once on the allowed sources; found: Write runs again. "
+             "Not found, or it needs a saved page or an approval: ")
 
 
 # the agent each box runs, its model from config/models.yaml (the user 2026-12-04: "Yes, show
@@ -336,92 +325,168 @@ def _q(text: str) -> str:
     return str(text).replace('"', '\\"')
 
 
-def pipeline_dot(step: str | set[str] | None, build_cfg: dict | None = None,
-                 models: dict | None = None) -> str:
-    """The whole page pipeline as Graphviz DOT, the running build-loop step(s) marked: one
-    step name, a set of them (several programmes building), or None."""
+def _tries_text(n: int) -> str:
+    return "no re-run" if not n else f"{n} re-run" + ("s" if n != 1 else "")
+
+
+def _load_cfg(name: str) -> dict:
     import yaml
     from pathlib import Path
-    from pipeline.create import STEP_LABEL, STEP_ORDER
     root = Path(__file__).resolve().parents[1]
-    if build_cfg is None:
-        build_cfg = yaml.safe_load((root / "config/build.yaml").read_text(encoding="utf-8"))
-    if models is None:
-        models = (yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
-                  or {}).get("agents") or {}
-    running = {step} if isinstance(step, str) else set(step or ())
-    out = ["digraph pipeline {", "  rankdir=TB; compound=true; newrank=true;",
-           '  node [shape=box, style="rounded,filled", fillcolor="#f2f0ff", fontname="Helvetica", fontsize=11];',
-           '  edge [fontname="Helvetica", fontsize=9];']
+    return yaml.safe_load((root / "config" / name).read_text(encoding="utf-8")) or {}
 
-    def node(name, label, extra=""):
-        out.append(f'  "{name}" [label="{_q(label)}{_agent_lines(name, models)}"{extra}];')
 
-    def edge(a, b, label=None, dashed=False, back=False):
-        attrs = ([f'label="{_q(label)}"'] if label else []) + (["style=dashed"] if dashed else [])
-        if back:                         # a way back: drawn, but it doesn't move the boxes
-            attrs.append("constraint=false")
-        out.append(f'  "{a}" -> "{b}"' + (f" [{', '.join(attrs)}]" if attrs else "") + ";")
+def _running_set(step) -> set:
+    return {step} if isinstance(step, str) else set(step or ())
 
-    node("define", PIPELINE_NODES["define"])
-    node("questions", PIPELINE_NODES["questions"])
+
+def _dot(out: list, name: str, label: str, models: dict, mark: bool, extra: str = "") -> None:
+    """One node; label lines joined with \\n (DOT's own line break), the agent's model added."""
+    text = _q(label) + _agent_lines(name, models)
+    if mark:
+        text += "\\n(running now)"
+        extra += ', fillcolor="#ffd54f", penwidth=2'
+    out.append(f'  "{name}" [label="{text}"{extra}];')
+
+
+def overview_dot(step=None, models: dict | None = None, tries: dict | None = None) -> str:
+    """Picture 1: Define, the create steps, Publish. Each step before Write shows its gate and
+    how often it may re-run; Write is the build loop (picture 2), marked while it runs."""
+    from pipeline.create import STEP_LABEL, STEP_ORDER
+    rules = (_load_cfg("settings.yaml").get("step_gates") or {}).get("labels") or {}
+    models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
+    if tries is None:
+        tries = (_load_cfg("settings.yaml").get("step_gates") or {}).get("tries") or {}
+    running = _running_set(step)
+    out = ["digraph overview {", "  rankdir=TB; nodesep=0.3; ranksep=0.45;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=12];',
+           '  edge [fontname="Helvetica", fontsize=10];']
+    _dot(out, "define", "Define\\nchat, page request", models, False)
     for s in STEP_ORDER:
-        node(f"step:{s}", f"{STEP_LABEL[s]}\\n{STEP_NOTES.get(s, '')}", ', fillcolor="#e3f2fd"')
-    edge("define", "questions")
-    edge("questions", f"step:{STEP_ORDER[0]}")
-    for a, b in zip(STEP_ORDER, STEP_ORDER[1:]):
-        edge(f"step:{a}", f"step:{b}")
-
-    # the build loop, from the steps and moves the loop itself declares
-    loop_steps, loop_edges = loop_parts()
-    out.append('  subgraph cluster_loop { label="Build loop (Write)"; style="rounded"; color="#9e9e9e";')
-    for name in [*loop_steps, "done"]:
-        label = ("Release decision\\nreleased, or a top-fact gap for the user"
-                 if name == "done" else loop_steps[name])
-        extra = ""
-        if name in running:
-            label += "\\n(running now)"
-            extra = ', fillcolor="#ffd54f", penwidth=2'
-        node(name, label, extra)
-    out.append('    subgraph cluster_checks { label="The checks (each blocks on its own)"; style="dashed"; color="#bdbdbd";')
-    checks = build_cfg.get("checks") or {}
-    for grp in build_cfg.get("check_groups") or []:
-        lines = "\\l".join("• " + _q((checks.get(c) or {}).get("label") or c) for c in grp["checks"])
-        out.append(f'      "group:{grp["key"]}" [label="{_q(grp["label"])}\\l{lines}\\l", '
-                   'fillcolor="#ffffff", fontsize=10];')
-    keys = [g["key"] for g in build_cfg.get("check_groups") or []]
-    for a, b in zip(keys, keys[1:]):                  # one column, top to bottom
-        out.append(f'      "group:{a}" -> "group:{b}" [style=invis];')
-    out.append("    }")
-    out.append("  }")
-    edge(f"step:{STEP_ORDER[-1]}", "write")
-    for a, b, label in loop_edges:
-        if a == "start" or (a, b) == ("keep_best", "done"):    # Write leads in; stop card after
+        if s == "write":
+            _dot(out, "step:write", "Build loop\\nsee picture 2", models, bool(running),
+                 ', fillcolor="#e8e3ff"')
             continue
-        edge(a, b, label, a == "decide", back=(a, b) == ("revise", "checks"))
-    if keys:
-        out.append(f'  "checks" -> "group:{keys[0]}" [lhead=cluster_checks, arrowhead=none, '
-                   'color="#bdbdbd", label="runs"];')
-
-    # open checks after the loop: the stop card sends each to its owner (config routing)
-    for name, label in PIPELINE_NODES.items():
-        if name not in ("define", "questions"):
-            node(name, label)
-    seen = set()
-    for owner, target in (build_cfg.get("routing") or {}).items():
-        to = ROUTE_NODE.get(target)
-        if to and to not in seen:
-            seen.add(to)
-            owners = [o for o, t in build_cfg["routing"].items() if t == target]
-            edge("keep_best", to, "open " + "/".join(owners) + " check", True,
-                 back=to == "step:seo")
-    edge("facts_research", "write", "write again", back=True)
-    edge("done", "publish", "released: the user clicks")
-    edge("publish", "refresh")
-    edge("refresh", f"step:{STEP_ORDER[0]}", "sources changed", True, back=True)
-    for name, label in NOT_BUILT.items():
-        node(name, label, ', style="dashed,rounded", fillcolor="#ffffff", fontcolor="#9e9e9e", color="#9e9e9e"')
-    out.append('  "publish" -> "ab_test" [style=dashed, color="#9e9e9e"];')
-    out.append('  "ab_test" -> "personalisation" [style=dashed, color="#9e9e9e"];')
+        gate = (f"\\ngate: {rules[s]}\\n{_tries_text(int(tries.get(s, 0)))}"
+                if s in rules else "")
+        _dot(out, f"step:{s}", f"{STEP_LABEL[s]}\\n{STEP_NOTES.get(s, '')}{gate}", models, False,
+             ', fillcolor="#e3f2fd"')
+    _dot(out, "publish", "Publish (local)\\nthe user clicks", models, False)
+    chain = ["define", *[f"step:{s}" for s in STEP_ORDER], "publish"]
+    half = (len(chain) + 1) // 2           # two rows, so it reads without sideways scrolling:
+    for i, (a, b) in enumerate(zip(chain, chain[1:])):     # row 2 runs right to left (a snake)
+        out.append(f'  "{b}" -> "{a}" [dir=back];' if i >= half else f'  "{a}" -> "{b}";')
+    for row in (chain[:half], chain[half:]):
+        out.append("  { rank=same; " + " ".join(f'"{n}";' for n in row) + " }")
     out.append("}")
     return "\n".join(out)
+
+
+def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = None) -> str:
+    """Picture 2: the build loop's own steps and moves (pipeline/build/loop.py), each agent
+    with its model; the step a running build is on is marked."""
+    models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
+    if max_rounds is None:
+        max_rounds = int(_load_cfg("settings.yaml").get("max_rounds", 3))
+    running = _running_set(step)
+    loop_steps, loop_edges = loop_parts()
+    out = ["digraph loop {", "  rankdir=TB; nodesep=0.5; ranksep=0.4;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=12];',
+           '  edge [fontname="Helvetica", fontsize=10];',
+           f'  label="Build loop: up to {max_rounds} rounds"; labelloc=t; fontname="Helvetica"; fontsize=12;']
+    for name, label in loop_steps.items():
+        _dot(out, name, label, models, name in running)
+    _dot(out, "done", "Release decision\\nfresh check first", models, False,
+         ', fillcolor="#eeeeee"')
+    _dot(out, "open", "Checks still open\\nsee picture 3", models, False,
+         ', fillcolor="#ffffff", style="rounded,dashed"')
+    for a, b, label in loop_edges:
+        if a == "start":
+            continue
+        attrs = ([f'label="{_q(label)}"'] if label else []) + \
+            (["constraint=false"] if (a, b) == ("revise", "checks") else [])
+        out.append(f'  "{a}" -> "{b}"' + (f" [{', '.join(attrs)}]" if attrs else "") + ";")
+    out.append('  "done" -> "open" [style=dashed, label="not released"];')
+    out.append("}")
+    return "\n".join(out)
+
+
+def _researched(check: str) -> bool:
+    """Does Create page research this check's fact on its own? Asks the code itself."""
+    from pipeline.create import facts_to_research
+    rep = {"stop_card": {"routes": {check: "facts_research"}},
+           "decision": {"top_fact_gaps": ["any"]}}
+    return bool(facts_to_research(rep))
+
+
+def _check_name(check: str, cfg: dict) -> str:
+    """The catalogue row's label when the row is just this check, else the code check's name."""
+    single = {e["members"][0]: str(e.get("label") or "")
+              for e in (cfg.get("checks") or {}).values()
+              if isinstance(e, dict) and e.get("members") and len(e["members"]) == 1}
+    return single.get(check) or NAMES.get(check) or check.replace("_", " ")
+
+
+def route_rows(build_cfg: dict | None = None) -> list[dict]:
+    """Picture 3: one row per thing that happens to a check still open after the loop: the
+    checks, what happens next (their stop-card action from check_fixes) and who starts it.
+    Only Facts research runs on its own; every other row waits for the user's click."""
+    from pipeline.build.stop_card import route
+    cfg = build_cfg if build_cfg is not None else _load_cfg("build.yaml")
+    rows: dict[tuple, dict] = {}
+    for check, fix in (cfg.get("check_fixes") or {}).items():
+        if not isinstance(fix, dict):
+            continue
+        target = route(fix, cfg)
+        act = fix.get("action") if isinstance(fix.get("action"), dict) else {}
+        label = str(act.get("label") or f"goes to {target}").replace("{field}", "fact")
+        also = [str(x.get("label")) for x in fix.get("also") or []
+                if isinstance(x, dict) and x.get("label")]
+        auto = target == "facts_research" and _researched(check)
+        nxt = (AUTO_TEXT if auto else "The stop card offers: ") + " or ".join([label, *also])
+        row = rows.setdefault((auto, nxt), {"target": target, "checks": [], "next": nxt,
+                                            "auto": auto})
+        name = _check_name(check, cfg)
+        if name not in row["checks"]:
+            row["checks"].append(name)
+    return sorted(rows.values(), key=lambda r: (not r["auto"], r["next"]))
+
+
+def routes_html(rows: list[dict]) -> str:
+    from html import escape
+    body = "".join(
+        f"<tr><td>{escape(', '.join(r['checks']))}</td><td>{escape(r['next'])}</td>"
+        f"<td>{'On its own, then your click' if r['auto'] else 'Your click'}</td></tr>"
+        for r in rows)
+    return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"
+            "<th>What happens next</th><th>Who starts it</th></tr></thead><tbody>"
+            + body + "</tbody></table>")
+
+
+def gate_results_html(runs: dict) -> str:
+    """The last run's step gates per programme (data/pages/<slug>/step_gates.json, written by
+    pipeline/create.py): passed / passed after N re-runs / not good enough, with the reason.
+    A broken file or entry is skipped, never guessed."""
+    from html import escape
+    from pipeline.create import STEP_LABEL
+    rows = []
+    for name, doc in runs.items():
+        gates = doc.get("gates") if isinstance(doc, dict) else None
+        for g in gates if isinstance(gates, list) else []:
+            if not isinstance(g, dict) or g.get("step") not in STEP_LABEL:
+                continue
+            n = int(g.get("tries_used") or 0) if str(g.get("tries_used") or 0).isdigit() else 0
+            if g.get("ok") is True:
+                state = "passed" + (f" after {_tries_text(n)}" if n else "")
+            else:
+                state = "not good enough" + (f" after {_tries_text(n)}" if n else "")
+            why = str(g.get("reason") or "")
+            missing = [str(m) for m in g.get("missing") or [] if isinstance(m, (str, int))]
+            if missing and not g.get("ok"):
+                why += f" ({', '.join(missing[:5])})"
+            rows.append(f"<tr><td>{escape(str(name))}</td><td>{escape(STEP_LABEL[g['step']])}</td>"
+                        f"<td>{escape(state)}</td><td>{escape(why)}</td></tr>")
+    if not rows:
+        return "<p class='wb-small'>No run has gate results yet: the next Create page or Rebuild writes them.</p>"
+    return ("<table class='wb-pages'><thead><tr><th>Programme</th><th>Step</th><th>Result</th>"
+            "<th>Why</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")

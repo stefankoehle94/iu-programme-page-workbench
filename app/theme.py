@@ -79,8 +79,9 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-chip.wb-nb{color:var(--wb-muted);border:2px dashed var(--wb-gray-200);background:var(--wb-bg)}
 .wb-chip.wb-open{border-color:var(--wb-text)}
 .wb-chip:hover{border-color:var(--wb-text)}
-.st-key-wb-pipeline{overflow:auto;max-height:85vh;border:1px solid var(--wb-gray-200);border-radius:12px;padding:8px}
-.st-key-wb-pipeline [data-testid="stGraphVizChart"] svg{min-width:1100px;width:auto!important;height:auto!important;max-width:none!important}
+.st-key-wb-pipeline,.st-key-wb-loop{overflow:auto;max-height:85vh;border:1px solid var(--wb-gray-200);border-radius:12px;padding:8px}
+.st-key-wb-pipeline [data-testid="stGraphVizChart"] svg{min-width:760px;width:auto!important;height:auto!important;max-width:none!important}
+.st-key-wb-loop [data-testid="stGraphVizChart"] svg{width:auto!important;height:auto!important;max-width:none!important}
 .wb-pages{border-collapse:collapse;width:100%;font:16px/1.4 var(--wb-font);color:var(--wb-text)}
 .wb-pages th,.wb-pages td{padding:8px 10px;border-bottom:1px solid var(--wb-gray-200);text-align:left}
 .wb-pages th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--wb-muted)}

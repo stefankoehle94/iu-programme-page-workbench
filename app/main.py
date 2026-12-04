@@ -1496,12 +1496,34 @@ def how_it_works_screen() -> None:
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
                if runs else "No build is running.")
-    st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
-    st.caption("The whole page pipeline, read from the code and config: the create steps, the "
-               "build loop with every check, where an open check goes, and Publish. Dashed arrows "
-               "are decisions; grey boxes are not built. Scroll to see all of it.")
+    marked = {s for _, s in runs}
+    st.subheader("1 · The whole pipeline")
+    st.caption("Each step runs once. After each step before Write, a coded check asks: is this "
+               "good enough to go on? If not, only that step runs again (Facts: research looks "
+               "only for the missing facts), as often as config/settings.yaml step_gates allows. "
+               "Still not good enough: the run stops before Write with a card for the user; a "
+               "missing top fact goes on to Write and becomes a gap card.")
     with st.container(key="wb-pipeline"):
-        st.graphviz_chart(loop_view.pipeline_dot({s for _, s in runs}))
+        st.graphviz_chart(loop_view.overview_dot(marked))
+    st.markdown("**Last run's checks**")
+    names = {p["slug"]: p.get("name") or p["slug"]
+             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+    gate_runs = {}
+    for f in sorted(PAGES.glob("*/step_gates.json")):
+        try:
+            gate_runs[names.get(f.parent.name, f.parent.name)] = json.loads(f.read_text("utf-8"))
+        except (OSError, ValueError):
+            continue
+    st.html(loop_view.gate_results_html(gate_runs))
+    st.subheader("2 · Inside the build loop")
+    st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
+    with st.container(key="wb-loop"):
+        st.graphviz_chart(loop_view.loop_dot(marked))
+    st.subheader("3 · A check still open after the loop goes to")
+    st.html(loop_view.routes_html(loop_view.route_rows()))
+    st.caption("Also: the refresh loop (make refresh, off by default) re-checks saved pages and "
+               "rebuilds only a page whose sources changed. Not built: A/B tests and "
+               "personalisation (cut in the reset, 2026-12-02).")
 
 
 def rejected_panel(doc: dict) -> None:
