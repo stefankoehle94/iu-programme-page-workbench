@@ -65,9 +65,8 @@ def _save_brief(root: Path, slug: str, answers: dict, who: str) -> None:
         briefs.edit_brief(root, {**old, "fields": fields}, photos={}, fact_fields=fact_fields,
                           who=who)
         return
-    prog = next((p for p in (yaml.safe_load((root / "config" / "programmes.yaml")
-                                            .read_text(encoding="utf-8")) or {}).get("programmes") or []
-                 if p.get("slug") == slug), {})
+    from pipeline import registry
+    prog = registry.programme(slug, root) or {}
     brief = {"programme": slug, "name": prog.get("name") or slug, "degree": prog.get("degree") or "",
              "provided_by": briefs.default_role(root), "provided_at": date.today().isoformat(),
              "fields": rows, "images": {"mode": "none"}}

@@ -31,8 +31,8 @@ def _settings(root: Path) -> dict:
 
 
 def _slugs(root: Path) -> set[str]:
-    data = yaml.safe_load((root / "config" / "programmes.yaml").read_text("utf-8")) or {}
-    return {p.get("slug") for p in data.get("programmes") or [] if isinstance(p, dict)}
+    from pipeline import registry
+    return {p["slug"] for p in registry.programme_list(root)}
 
 
 def clean(programme: str, entry: dict, root: Path) -> dict:

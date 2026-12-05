@@ -19,6 +19,7 @@ htmlcov/
 .vscode/
 
 # Workbench run logs (local state)
+data/registry/programmes.yaml
 data/runs/
 data/tracking/
 

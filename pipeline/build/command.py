@@ -151,8 +151,9 @@ def _build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = N
     reduction of 2026-12-02). Returns (exit code, one-line summary): 0 = auto_released,
     1 = exception, 2 = bad input. revise_from: start with the reviser on that page."""
     from pipeline.build.feedback import wishes as page_wishes
+    from pipeline import registry
     from pipeline.build.request import make_request, output_dir
-    programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
+    programmes = {p["slug"]: p for p in registry.programme_list(root)}
     if slug not in programmes:
         return 2, f"Unknown programme: {slug}"
     facts_path = root / "data" / "facts" / f"{slug}.json"
@@ -394,7 +395,8 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     skipped = [k["keyword"] for k in rep.get("keywords_skipped") or []]
     kw_cfg = build_cfg.get("keywords") or {}
     facts_by_id = {f["id"]: f for f in fact_doc.get("facts") or []}
-    programmes = {p["slug"]: p for p in _yaml(root / "config/programmes.yaml")["programmes"]}
+    from pipeline import registry
+    programmes = {p["slug"]: p for p in registry.programme_list(root)}
     fit = check_keyword_fit(page, html, keyword_map, skipped)
     checks = run_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
                        source_urls(root / "data" / "sources"), _yaml(root / "config/sources.yaml"),

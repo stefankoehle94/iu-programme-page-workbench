@@ -115,8 +115,9 @@ def test_create_page_from_a_chat_brief_saves_programme_and_brief(root, monkeypat
     role = "IU Produktmanagement"                        # the default role (System)
     next(b for b in at.button if b.key == "ask-create").click().run()
     assert not at.exception, at.exception
-    progs = yaml.safe_load((root / "config/programmes.yaml").read_text())["programmes"]
-    assert any(p["slug"] == "neufach" for p in progs)
+    progs = yaml.safe_load((root / "data/registry/programmes.yaml").read_text())["programmes"]
+    assert any(p["slug"] == "neufach" for p in progs)          # the chat writes the user file
+    assert "neufach" not in (root / "config/programmes.yaml").read_text()
     brief = yaml.safe_load((root / "data/briefs/neufach.yaml").read_text())
     assert brief["fields"]["price"][0]["text"] == "329 € im Monat"
     assert brief["provided_by"] == role

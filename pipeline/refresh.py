@@ -435,8 +435,8 @@ def main(argv=None) -> int:
     ap.add_argument("--force", action="store_true", help="fetch even if checked < 24 h ago")
     a = ap.parse_args(argv)
     cfg = load_refresh_config()
-    slugs = [p["slug"] for p in yaml.safe_load(
-        (ROOT / "config" / "programmes.yaml").read_text("utf-8"))["programmes"]]
+    from pipeline import registry
+    slugs = [p["slug"] for p in registry.programme_list(ROOT)]
     if a.programme and a.programme not in slugs:
         ap.error(f"unknown programme: {a.programme}")
     vcfg = yaml.safe_load((ROOT / "config" / "keyword_volume.yaml").read_text("utf-8"))

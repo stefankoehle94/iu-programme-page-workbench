@@ -18,15 +18,14 @@ def load_steps(path: Path | None = None) -> list[dict]:
     return sorted(data["steps"], key=lambda s: s["id"])
 
 
-def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url: str,
+def add_programme(root: Path, slug: str, name: str, degree: str, hub_url: str,
                   sources_cfg: dict) -> dict:
-    """Append a new page to programmes.yaml as text, so comments survive."""
-    config_path = Path(config_path)
-    text = config_path.read_text(encoding="utf-8")
-    existing = {p["slug"] for p in (yaml.safe_load(text) or {}).get("programmes", [])}
+    """Add a new programme from the Workbench. It goes to data/registry/programmes.yaml, never
+    the tracked config/programmes.yaml (registry split 2026-12-05)."""
+    from pipeline import registry
     if not SLUG.fullmatch(slug or ""):
         raise ValueError("slug: only a-z, 0-9 and '-'")
-    if slug in existing:
+    if registry.programme(slug, root) is not None:
         raise ValueError(f"slug '{slug}' already exists")
     if not (name or "").strip():
         raise ValueError("name is empty")
@@ -36,17 +35,7 @@ def add_programme(config_path: Path, slug: str, name: str, degree: str, hub_url:
         if tier_for(hub_url, sources_cfg) == "blocked":
             raise ValueError("hub URL host is not allowed in config/sources.yaml")
     rec = {"slug": slug, "name": name.strip(), "degree": degree or "", "hub_url": hub_url or ""}
-    block = "".join(f"\n    {k}: {yaml.safe_dump(v, allow_unicode=True).strip().removesuffix('...').strip()}"
-                    for k, v in rec.items() if k != "slug")
-    entry = f"  - slug: {slug}{block}\n"
-    new_text = text.rstrip("\n") + "\n" + entry
-    before, after = yaml.safe_load(text) or {}, yaml.safe_load(new_text) or {}
-    expected = before.get("programmes", []) + [{**rec, "slug": slug}]
-    if after.get("programmes") != expected or {k: v for k, v in after.items()
-                                               if k != "programmes"} != {
-            k: v for k, v in before.items() if k != "programmes"}:
-        raise ValueError("programmes.yaml layout is unexpected; add the page in the file")
-    config_path.write_text(new_text, encoding="utf-8")
+    registry.add_user_programme(root, rec)
     return rec
 
 

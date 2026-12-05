@@ -86,8 +86,8 @@ def load_rules(path: Path | None = None) -> list[dict]:
             raise ValueError(f"source rule {r.get('id')!r}: " + "; ".join(problems))
     # programme-agnostic: no programme name or slug inside the rules
     text = Path(path or RULES_PATH).read_text(encoding="utf-8").lower()
-    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
-    named = [t for p in progs["programmes"] for t in (p.get("slug"), p.get("name"))
+    from pipeline import registry
+    named = [t for p in registry.config_programmes(ROOT) for t in (p.get("slug"), p.get("name"))
              if t and re.search(rf"(?<![\w-]){re.escape(t.lower())}(?![\w-])", text)]
     if named:
         raise ValueError(f"source rules name a programme: {named}; rules must work for any programme")

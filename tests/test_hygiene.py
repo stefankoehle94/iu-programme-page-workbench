@@ -8,6 +8,7 @@ must catch, and a run over the real code (app/ and pipeline/) that must find not
   7 coverage: Build's tests/coverage_floor.py + config/coverage.yaml (planted cases here)
   8 golden files regenerated without a logged, reasoned update (tests/golden/GOLDEN_UPDATE.md)
   9 a test reading the repo's live data/ (tests/conftest.py audit hook; tests/live_data_allowlist.txt)
+ 10 a reader of the programme files other than pipeline/registry.py (registry split 2026-12-05)
 A programme name in code is tests/test_programme_agnostic.py (not repeated here).
 """
 import ast
@@ -394,3 +395,36 @@ def test_live_data_allowlist_entries_exist_and_say_why(live_allowlist):
         assert (REPO / path.strip()).exists(), f"allowlisted file is gone: {path.strip()}"
         assert ":" in why and len(why.split(":", 1)[1].strip()) > 10, f"no owner/reason: {ln}"
     assert {ln.partition("#")[0].strip() for ln in lines} == live_allowlist
+
+
+# ---------- 10 one reader for the programmes ----------
+
+PROGRAMME_FILES = ("programmes.yaml", "config/programmes.yaml", "data/registry/programmes.yaml")
+
+
+def programme_file_paths(src: str) -> list[str]:
+    """A path to a programme file anywhere but pipeline/registry.py: a string that IS the file
+    name (or ends in /programmes.yaml), as used in a path join or an open. Sentences that only
+    mention the file (docstrings, messages, help texts) are not paths."""
+    out = []
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and \
+                (n.value in PROGRAMME_FILES or n.value.endswith("/programmes.yaml")
+                 and " " not in n.value):
+            out.append(f"line {n.lineno}: {n.value!r}: use pipeline.registry.programme_list")
+    return out
+
+
+def test_plant_a_second_programme_reader_is_caught():
+    for src in ("from pathlib import Path\nPath('config/programmes.yaml').read_text()\n",
+                "ROOT = 1\nx = ROOT / 'config' / 'programmes.yaml'\n",
+                "load('programmes.yaml')\n", "p = root / 'data/registry/programmes.yaml'\n"):
+        assert programme_file_paths(src), src
+    assert programme_file_paths('"""Reads config/programmes.yaml."""\nerr = "not in config/programmes.yaml"\n') == []
+
+
+def test_only_the_registry_opens_the_programme_files():
+    found = [f"{f.relative_to(REPO)} {x}" for f in _files()
+             if f != REPO / "pipeline" / "registry.py"
+             for x in programme_file_paths(f.read_text(encoding="utf-8"))]
+    assert found == [], "\n".join(found)

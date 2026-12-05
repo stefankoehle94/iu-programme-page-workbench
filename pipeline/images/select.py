@@ -62,8 +62,8 @@ def allowed_statuses(root: Path = ROOT) -> set[str]:
 
 
 def _programmes(root: Path) -> list[dict]:
-    data = yaml.safe_load((root / "config" / "programmes.yaml").read_text(encoding="utf-8"))
-    return data.get("programmes") or []
+    from pipeline import registry
+    return registry.programme_list(root)
 
 
 def programme_names(root: Path = ROOT) -> dict[str, str]:

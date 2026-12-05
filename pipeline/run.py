@@ -41,8 +41,14 @@ def _log_hub_search(slug: str, search: dict) -> None:
                                              "candidates": search["candidates"]})
 
 
+def _programmes() -> list[dict]:
+    """config/programmes.yaml + the Workbench's own (pipeline/registry.programme_list)."""
+    from pipeline import registry
+    return registry.programme_list(ROOT)
+
+
 def cmd_fetch(args) -> int:
-    programmes = _load("programmes.yaml")["programmes"]
+    programmes = _programmes()
     if args.programme and args.programme not in {p["slug"] for p in programmes}:
         print(f"Unknown programme: {args.programme}")
         return 2
@@ -112,7 +118,7 @@ def _sources_for(slug: str, selected: set[str] | None = None) -> list[str]:
 def cmd_facts(args) -> int:
     """One programme (--programme) or all (--all). --fetch also takes fresh snapshots of the
     IU pages first; independent sources are always found by config/source_rules.yaml."""
-    programmes = _load("programmes.yaml")["programmes"]
+    programmes = _programmes()
     slugs = [p["slug"] for p in programmes] if args.all else [args.programme]
     if not args.all and args.programme not in {p["slug"] for p in programmes}:
         print(f"Unknown programme: {args.programme}")
@@ -142,7 +148,7 @@ def _discover_sources(slug: str) -> tuple[list[dict], set[str]]:
     """Find, fetch and check the independent pages for one programme by rule; log why."""
     from pipeline.decisions import DECISIONS_DIR, append_decision, latest, load_decisions
     from pipeline.discover import discover, load_rules
-    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
+    prog = next(p for p in _programmes() if p["slug"] == slug)
     settings = _load("settings.yaml").get("fetch", {})
     res = discover(prog, load_rules(), _load("sources.yaml"), SOURCES_DIR,
                    renderer=playwright_renderer(),
@@ -190,7 +196,7 @@ def _facts_one(slug: str, args) -> int:
         print("\n".join(sources))
         return 0
     from pipeline.facts import fields_for_degree, top_facts_for
-    programme = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
+    programme = next(p for p in _programmes() if p["slug"] == slug)
     all_fields = load_fields()
     fields = fields_for_degree(all_fields, programme.get("degree", ""))   # option A
     model = _load("models.yaml")["agents"]["extractor"]
@@ -251,7 +257,7 @@ def _facts_one(slug: str, args) -> int:
     # the pipeline decides every fact itself and logs why (docs/decision_log.md)
     from pipeline.decisions import DECISIONS_DIR
     from pipeline.fact_decide import auto_decide, log_new_decisions
-    prog = next(p for p in _load("programmes.yaml")["programmes"] if p["slug"] == slug)
+    prog = next(p for p in _programmes() if p["slug"] == slug)
     doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
                                  top_facts_for(_load("settings.yaml").get("top_facts") or [],
                                                prog.get("degree", ""), all_fields))
@@ -303,7 +309,7 @@ def cmd_build(args) -> int:
         from pipeline.create import PAGES_DIR, page_lock
         runner = cached_runner(claude_code_runner)
         slug = (args.page.split("__", 1)[0] if getattr(args, "page", None) else args.programme)
-        known = {p["slug"] for p in _load("programmes.yaml").get("programmes") or []}
+        known = {p["slug"] for p in _programmes()}
         with page_lock(PAGES_DIR, slug if slug in known else ""):   # running vs stopped; an
             #                                   unknown slug gets no lock (and fails in build)
             if getattr(args, "page", None):     # the overview page, by its id
@@ -382,7 +388,7 @@ def cmd_research(a) -> int:
 def cmd_questions(a) -> int:
     from pipeline.questions import build_questions, write_questions
     from pipeline.research import research
-    prog = next((p for p in _load("programmes.yaml")["programmes"]
+    prog = next((p for p in _programmes()
                  if p["slug"] == a.programme), None)
     if prog is None:
         print(f"Unknown programme: {a.programme}")
@@ -425,6 +431,27 @@ def cmd_create(a) -> int:
           + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
     # a stop before Write means no new page: never ok (Control 2026-12-03)
     return 1 if out["stopped_at"] not in (None, "write") else 0
+
+
+def cmd_programmes(a) -> int:
+    """Registry split 2026-12-05: programmes added in the Workbench live in
+    data/registry/programmes.yaml. --to-user moves one that was written into the tracked config
+    (copy here, then revert config/programmes.yaml with git)."""
+    from pipeline import registry
+    if a.to_user:
+        try:
+            path = registry.copy_to_user(ROOT, a.to_user)
+        except ValueError as e:
+            print(f"Not copied: {e}")
+            return 2
+        print(f"Copied {a.to_user} to {path.relative_to(ROOT)}. Now revert config/programmes.yaml "
+              "(git checkout config/programmes.yaml).")
+        return 0
+    for p in registry.programme_list(ROOT):
+        print(f"{p['slug']}: {p.get('name') or ''} {p.get('degree') or ''}".rstrip())
+    for m in registry.problems(ROOT):
+        print(f"PROBLEM: {m}")
+    return 0
 
 
 def cmd_serve(a) -> int:
@@ -541,6 +568,10 @@ def main(argv=None) -> int:
                         "(127.0.0.1 only)")
     sv.add_argument("--port", type=int, default=None, help="default: settings.yaml leads.port")
     sv.set_defaults(func=cmd_serve)
+    pg = sub.add_parser("programmes", help="list the programmes, or copy one the chat once wrote "
+                        "into config/programmes.yaml to data/registry/programmes.yaml")
+    pg.add_argument("--to-user", metavar="SLUG", help="copy this config entry to the user file")
+    pg.set_defaults(func=cmd_programmes)
     c = sub.add_parser("create", help="the whole process for one page: research, facts, "
                        "keywords, write + checks, release decision (stops only for exceptions)")
     target = c.add_mutually_exclusive_group(required=True)

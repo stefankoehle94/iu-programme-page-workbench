@@ -184,8 +184,8 @@ def test_cli_logs_the_pick_and_candidates_once(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(run, "SOURCES_DIR", tmp_path / "s")
     (tmp_path / "s").mkdir()
     monkeypatch.setattr(decisions, "DECISIONS_DIR", tmp_path / "d")
-    monkeypatch.setattr(run, "_load", lambda n: {"programmes": [{"slug": "informatik"}]}
-                        if n == "programmes.yaml" else {})
+    monkeypatch.setattr(run, "_programmes", lambda: [{"slug": "informatik"}])
+    monkeypatch.setattr(run, "_load", lambda n: {})
     for _ in range(2):
         run.main(["fetch", "--programme", "informatik"])
     log = decisions.load_decisions(tmp_path / "d", "informatik")

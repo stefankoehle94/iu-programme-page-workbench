@@ -479,9 +479,8 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
 
 
 def programme_slugs() -> list[str]:
-    import yaml
-    cfg = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
-    return [p["slug"] for p in cfg.get("programmes") or []]
+    from pipeline import registry
+    return [p["slug"] for p in registry.programme_list(ROOT)]
 
 
 def create_all(slugs: list[str], *, create=create_page, runs_dir: Path = RUNS_DIR,

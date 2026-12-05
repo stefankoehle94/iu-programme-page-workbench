@@ -91,10 +91,8 @@ def about_programme(question: str, programme_name: str | None, cfg: dict) -> boo
 
 @lru_cache(maxsize=1)
 def _programme_names_cached() -> tuple:
-    path = ROOT / "config" / "programmes.yaml"
-    progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
-        if path.exists() else []
-    return tuple(p.get("name") for p in progs if p.get("name"))
+    from pipeline import registry
+    return tuple(p.get("name") for p in registry.programme_list(ROOT) if p.get("name"))
 
 
 def _programme_names() -> list[str]:
@@ -398,9 +396,8 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     cfg = load_topics()
     sources_cfg = sources_config()
     if programme_name is None:
-        progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
-        programme_name = next((p.get("name") for p in progs.get("programmes") or []
-                               if p.get("slug") == slug), None)
+        from pipeline import registry
+        programme_name = (registry.programme(slug, ROOT) or {}).get("name")
     if research is None:
         from pipeline.research import research as research_fn
         research = lambda s, f: research_fn(s, f, root=root)  # noqa: E731

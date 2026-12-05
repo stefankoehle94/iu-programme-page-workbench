@@ -16,7 +16,7 @@ data/briefs/<slug>.yaml:
       - {slot: hero|content|time_model|career, file, source: "who/when",
          alt: "German, describes the picture only", rights, ai_generated: false}
 
-The form writes only this file (plus the programmes.yaml entry). IU · 2's facts step turns it
+The form writes only this file (plus the programme entry in data/registry/programmes.yaml). IU · 2's facts step turns it
 into the source snapshot src_brief-<slug>; a brief edited as a file works the same.
 """
 from __future__ import annotations
@@ -162,17 +162,15 @@ def add_programme_with_brief(root: Path, *, slug: str, name: str, degree: str, h
                              who: str = "user") -> dict:
     """Add a programme (Workbench form and CLI share this): an existing iu.de page, a
     programme brief, or both. Everything or nothing: brief and photos are written first, the
-    programmes.yaml entry last; on any error the written files are removed. Logged in the
+    programme entry last (data/registry/programmes.yaml); on any error the written files are removed. Logged in the
     decision log (step define). Raises ValueError with the reason."""
     from app.workflow import add_programme
+    from pipeline import registry
     from pipeline.decisions import append_decision
     root = Path(root)
-    config = root / "config" / "programmes.yaml"
     if not hub and not brief:
         raise ValueError("Give the existing iu.de page or a programme brief.")
-    existing = {p["slug"] for p in (yaml.safe_load(config.read_text(encoding="utf-8")) or {})
-                .get("programmes", [])}
-    if slug in existing:
+    if registry.programme(slug, root) is not None:
         raise ValueError(f"slug '{slug}' already exists")
     briefs_dir = root / "data" / "briefs"
     if (briefs_dir / f"{slug}.yaml").exists() or (briefs_dir / slug).exists():
@@ -197,7 +195,7 @@ def add_programme_with_brief(root: Path, *, slug: str, name: str, degree: str, h
                 folder.mkdir(parents=True, exist_ok=True)
                 (folder / fname).write_bytes(photos[fname])
             save_brief(briefs_dir, brief, fact_fields, roles)
-        rec = add_programme(config, slug, name, degree, hub, sources_cfg)
+        rec = add_programme(root, slug, name, degree, hub, sources_cfg)
     except Exception:
         # nothing of this new programme stays behind (nothing older existed: checked above)
         import shutil
@@ -229,8 +227,8 @@ def edit_brief(root: Path, brief: dict, *, photos: dict[str, bytes], fact_fields
     stays if the new one is invalid. Logged with the fields added, changed and removed."""
     from pipeline.decisions import append_decision
     root, slug = Path(root), brief.get("programme")
-    config = yaml.safe_load((root / "config" / "programmes.yaml").read_text(encoding="utf-8"))
-    if slug not in {p["slug"] for p in (config or {}).get("programmes", [])}:
+    from pipeline import registry
+    if registry.programme(slug, root) is None:
         raise ValueError(f"unknown programme '{slug}'")
     previous = load_brief(root, slug) or {}
     old = previous.get("fields") or {}

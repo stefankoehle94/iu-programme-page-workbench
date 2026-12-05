@@ -1,7 +1,8 @@
 """The pages of the Workbench: ONE overview per programme (scope reduced 2026-12-02, the user).
 
-Read-only and derived: config/programmes.yaml + the build report on disk. No file of its own,
-no switches, no tree (the tree registry is in tag before-reset-2026-12-02).
+Derived: config/programmes.yaml + data/registry/programmes.yaml (the Workbench's own, registry
+split 2026-12-05) + the build report on disk. No switches, no tree (the tree registry is in tag
+before-reset-2026-12-02).
 
   programmes(root) -> [{slug, name, degree, origin, synced, broken}]
   pages(slug, page_type=None, root) -> [entry]   (one overview entry, [] for an unknown slug)
@@ -19,13 +20,116 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 
 
+CONFIG_FILE = "config/programmes.yaml"            # the programmes that ship with the code
+USER_FILE = "data/registry/programmes.yaml"       # programmes added in the Workbench chat
+_SLUG = __import__("re").compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def _read(path: Path) -> tuple[list[dict], str]:
+    """(entries, problem). A missing file is empty; a broken one, or entries left out (no valid
+    slug, a slug twice), are reported in the problem, never silently."""
+    if not path.is_file():
+        return [], ""
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
+        return [], f"{path.name} can't be read: {type(e).__name__}"
+    rows = doc.get("programmes") if isinstance(doc, dict) else None
+    if rows is None:
+        return [], ""
+    if not isinstance(rows, list):
+        return [], f"{path.name}: 'programmes' is not a list"
+    good = [r for r in rows if isinstance(r, dict) and isinstance(r.get("slug"), str)
+            and _SLUG.fullmatch(r["slug"])]
+    slugs = [r["slug"] for r in good]
+    twice = sorted({x for x in slugs if slugs.count(x) > 1})
+    notes = ([f"{len(rows) - len(good)} entr{'y' if len(rows) - len(good) == 1 else 'ies'} "
+              "without a valid slug left out"] if len(good) < len(rows) else []) + \
+        ([f"slug listed twice: {', '.join(twice)}"] if twice else [])
+    return good, (f"{path.name}: " + "; ".join(notes)) if notes else ""
+
+
+def config_programmes(root=ROOT) -> list[dict]:
+    """Only the shipped programmes (config/programmes.yaml): for checks about the config
+    itself (e.g. source rules naming a programme), never for the list of programmes."""
+    rows, problem = _read(Path(root) / CONFIG_FILE)
+    if problem and not rows:
+        raise ValueError(problem)
+    return rows
+
+
+def programme_list(root=ROOT) -> list[dict]:
+    """THE programmes (registry split 2026-12-05): config/programmes.yaml plus the programmes
+    added in the Workbench (data/registry/programmes.yaml). For a slug in both, the user
+    entry's keys are laid over the config entry's (a short edit never drops hub_url).
+    A broken config raises (as before); a broken user file is left out and reported by
+    problems(). Every reader goes through here; tests/test_hygiene.py fails on any other."""
+    merged: dict[str, dict] = {p["slug"]: dict(p) for p in config_programmes(root)}
+    for p in _read(Path(root) / USER_FILE)[0]:
+        merged[p["slug"]] = {**merged.get(p["slug"], {}), **p}
+    return list(merged.values())
+
+
+def programme(slug: str, root=ROOT) -> dict | None:
+    return next((p for p in programme_list(root) if p["slug"] == slug), None)
+
+
+def problems(root=ROOT) -> list[str]:
+    """What can't be read in the programme files (the Workbench says it, once)."""
+    return [m for rel in (CONFIG_FILE, USER_FILE) if (m := _read(Path(root) / rel)[1])]
+
+
+def add_user_programme(root, entry: dict) -> Path:
+    """Add a programme created in the Workbench to data/registry/programmes.yaml (never the
+    tracked config). Refuses a bad or taken slug and a user file that can't be read."""
+    slug = str(entry.get("slug") or "")
+    if not _SLUG.fullmatch(slug):
+        raise ValueError(f"not a valid slug: {slug!r}")
+    if programme(slug, root) is not None:
+        raise ValueError(f"'{slug}' already exists")
+    path = Path(root) / USER_FILE
+    rows, problem = _read(path)
+    if problem:
+        raise ValueError(f"{problem}; not changed")
+    return _write_user(path, [*rows, {k: v for k, v in entry.items() if v is not None}])
+
+
+def copy_to_user(root, slug: str) -> Path:
+    """Move-in-two-steps for a programme the chat once wrote into the tracked config: copy its
+    entry into data/registry/programmes.yaml; then revert config/programmes.yaml with git."""
+    entry = next((p for p in _read(Path(root) / CONFIG_FILE)[0] if p["slug"] == slug), None)
+    if entry is None:
+        raise ValueError(f"'{slug}' is not in {CONFIG_FILE}")
+    path = Path(root) / USER_FILE
+    rows, problem = _read(path)
+    if problem:
+        raise ValueError(f"{problem}; not changed")
+    if any(r["slug"] == slug for r in rows):
+        raise ValueError(f"'{slug}' is already in {USER_FILE}")
+    return _write_user(path, [*rows, entry])
+
+
+def _write_user(path: Path, rows: list[dict]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        _write_tmp(tmp, rows)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)          # a failed write leaves nothing behind
+    return path
+
+
+def _write_tmp(tmp: Path, rows: list[dict]) -> None:
+    tmp.write_text("# Programmes added in the Workbench (registry split 2026-12-05). Read together\n"
+                   "# with config/programmes.yaml by pipeline/registry.programme_list. Local state:\n"
+                   "# git ignores this file.\n"
+                   + yaml.safe_dump({"programmes": rows}, allow_unicode=True, sort_keys=False),
+                   encoding="utf-8")
+
+
 def _programmes_cfg(root) -> list[dict]:
-    """config/programmes.yaml of this root; a root without one has no programmes (never a
-    crash: the Workbench lists what it can read)."""
-    p = Path(root) / "config/programmes.yaml"
-    if not p.is_file():
-        return []
-    return list((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("programmes") or [])
+    return programme_list(root)
 
 
 def _entry(prog: dict, root: Path) -> dict:

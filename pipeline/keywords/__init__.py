@@ -32,10 +32,10 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
 
     root = Path(root or ROOT)
     cfg = lambda p: yaml.safe_load((root / p).read_text(encoding="utf-8"))
-    prog = next((p for p in cfg("config/programmes.yaml")["programmes"] if p["slug"] == slug),
-                None)
+    from pipeline import registry
+    prog = registry.programme(slug, root)
     if prog is None:
-        raise ValueError(f"unknown programme {slug!r} (config/programmes.yaml)")
+        raise ValueError(f"unknown programme {slug!r} (config/programmes.yaml or the Workbench)")
     build, templates = cfg("config/build.yaml"), cfg("config/keyword_templates.yaml")
     sections = build_sections(root / "config" / "build.yaml")
     facts_path = root / "data" / "facts" / f"{slug}.json"

@@ -103,8 +103,8 @@ def blueprint(req: dict, page_types: dict, build_cfg: dict) -> list[dict]:
 def load_request(path, page_types: dict | None = None,
                  programmes: list[dict] | None = None) -> dict:
     pt = page_types or load_page_types()
-    progs = programmes if programmes is not None else \
-        _yaml(ROOT / "config/programmes.yaml").get("programmes") or []
+    from pipeline import registry
+    progs = programmes if programmes is not None else registry.programme_list(ROOT)
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: a page request must be a mapping of inputs, "

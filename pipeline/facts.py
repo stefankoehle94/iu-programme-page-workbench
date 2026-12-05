@@ -1329,10 +1329,8 @@ def _rule_extract_specs(rules: list[dict] | None = None) -> dict:
 
 
 def _programme(slug: str) -> dict:
-    path = ROOT / "config" / "programmes.yaml"
-    progs = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("programmes") or [] \
-        if path.exists() else []
-    return next((p for p in progs if p.get("slug") == slug), {})
+    from pipeline import registry
+    return registry.programme(slug, ROOT) or {}
 
 
 def _programme_name(slug: str) -> str | None:

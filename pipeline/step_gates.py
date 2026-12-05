@@ -35,9 +35,9 @@ def _yaml(root: Path, name: str) -> dict:
 def research_gate(slug: str, root: Path = ROOT) -> dict:
     """The programme's hub page (by its hub_url in config/programmes.yaml, or role hub) must be
     saved intact: the facts come from it. Other broken pages of the programme are warnings."""
+    from pipeline import registry
     from pipeline.fetch import verify_snapshot
-    prog = next((p for p in _yaml(root, "programmes.yaml").get("programmes") or []
-                 if p.get("slug") == slug), {})
+    prog = registry.programme(slug, root) or {}
     hub_url = prog.get("hub_url")
     broken_hub, broken_other, hub = [], [], False
     base = Path(root) / "data" / "sources"
@@ -84,8 +84,8 @@ def facts_gate(slug: str, root: Path = ROOT) -> dict:
         doc = json.loads((root / "data" / "facts" / f"{slug}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         doc = {}                 # no facts at all (no page, no brief): every top fact is missing
-    prog = next((p for p in _yaml(root, "programmes.yaml").get("programmes") or []
-                 if p.get("slug") == slug), {})
+    from pipeline import registry
+    prog = registry.programme(slug, root) or {}
     top = top_facts_for(_yaml(root, "settings.yaml").get("top_facts") or [],
                         prog.get("degree") or "", load_fields())
     doc = doc if isinstance(doc, dict) else {}

@@ -65,7 +65,13 @@ def load_yaml(rel: str) -> dict:
 
 
 def programmes() -> list[dict]:
-    return load_yaml("config/programmes.yaml").get("programmes", [])
+    """config/programmes.yaml + the programmes added here (pipeline/registry.programme_list)."""
+    from pipeline import registry
+    try:
+        return registry.programme_list(ROOT)
+    except ValueError as e:                  # a broken config: said on every screen, no crash
+        st.error(f"config/programmes.yaml can't be used: {e}. Fix the file.")
+        return []
 
 
 def start_run(kind: str, args: list[str]) -> bool:
@@ -137,6 +143,9 @@ def overview_screen() -> None:
     proof), budget and activity collapsed to one line each. Nothing pre-listed beyond the
     programmes in config."""
     progs = programmes()
+    from pipeline import registry
+    for problem in registry.problems(ROOT):          # never a silent gap in the programme list
+        st.warning(f"Programmes not shown: {problem}. Fix the file; nothing else is affected.")
     summaries = []
     for p in progs:
         try:
@@ -1672,7 +1681,7 @@ def running_builds() -> list[tuple[str, str]]:
     running. Every programme, not only the one in the workspace: the How it works screen is
     opened from the sidebar without a page, and a build anywhere is what it should show."""
     names = {p["slug"]: p.get("name") or p["slug"]
-             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+             for p in programmes()}
     out = []
     for f in sorted(PAGES.glob("*/progress.json")):
         try:
@@ -1711,7 +1720,7 @@ def how_it_works_screen() -> None:
         st.graphviz_chart(loop_view.overview_dot(marked))
     st.markdown("**Last run's checks**")
     names = {p["slug"]: p.get("name") or p["slug"]
-             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+             for p in programmes()}
     gate_runs = {}
     for f in sorted(PAGES.glob("*/step_gates.json")):
         try:
@@ -1861,7 +1870,7 @@ def faq_tab() -> None:
         st.html("<div class='wb-faq-plan'><p class='wb-small'>No programme has researched FAQ "  # html-safe: rules is faq_view.rules_html()
                 "questions yet: Create page or Rebuild researches them.</p>" + rules + "</div>")
         return
-    names = {p["slug"]: p.get("name") or p["slug"] for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+    names = {p["slug"]: p.get("name") or p["slug"] for p in programmes()}
     slug = st.selectbox("Programme", slugs, format_func=lambda s: names.get(s, s), key="faq-prog")
     try:
         qdoc = json.loads((qdir / f"{slug}.json").read_text("utf-8"))
@@ -2050,7 +2059,7 @@ def system_screen() -> None:
     run_panel("serve")
     st.subheader("Leads (mock)")
     names = {p["slug"]: p.get("name") or p["slug"]
-             for p in load_yaml("config/programmes.yaml").get("programmes") or []}
+             for p in programmes()}
     st.html(leads_view.leads_html(leads_view.load(ROOT), names))
     st.subheader("Review decisions")
     rows = data.load_decisions(REVIEWS)

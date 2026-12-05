@@ -272,9 +272,7 @@ def test_terminal_build_holds_the_page_lock(tmp_path, monkeypatch):
         return 1, "done"
     monkeypatch.setattr(create, "PAGES_DIR", tmp_path)
     monkeypatch.setattr(command, "build", fake_build)
-    real_load = run._load
-    monkeypatch.setattr(run, "_load", lambda name: {"programmes": [{"slug": "x"}]}
-                        if name == "programmes.yaml" else real_load(name))
+    monkeypatch.setattr(run, "_programmes", lambda: [{"slug": "x"}])
     args = type("A", (), {"page": None, "programme": "x", "no_lighthouse": True})()
     assert run.cmd_build(args) == 1
     assert seen["lock"] == str(os.getpid()) and not (tmp_path / "x" / create.BUILD_LOCK).exists()

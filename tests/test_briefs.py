@@ -147,8 +147,8 @@ def add(repo, **kw):
 def test_add_with_brief_writes_brief_entry_and_logs_the_user(repo):
     add(repo)
     assert (repo / "data" / "briefs" / "informatik.yaml").exists()
-    assert "slug: informatik" in (repo / "config" / "programmes.yaml").read_text()
-    assert "# programmes" in (repo / "config" / "programmes.yaml").read_text()   # comments kept
+    assert "slug: informatik" in (repo / "data/registry/programmes.yaml").read_text()
+    assert "informatik" not in (repo / "config" / "programmes.yaml").read_text()   # never the config
     log = load_decisions(repo / "data" / "decisions", "informatik")
     assert log[-1]["who"] == "user" and log[-1]["action"] == "add" and log[-1]["step"] == "define"
 
@@ -173,6 +173,7 @@ def test_plant_bad_brief_writes_nothing(repo):
     with pytest.raises(ValueError):
         add(repo, brief=good(provided_by=""))
     assert "informatik" not in (repo / "config" / "programmes.yaml").read_text()
+    assert not (repo / "data/registry/programmes.yaml").exists()
     assert not (repo / "data" / "briefs").exists()
 
 
