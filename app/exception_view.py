@@ -304,7 +304,9 @@ def _term_research_html(c: dict) -> str:
     if apps:
         # the user 2026-12-04: "I dont want to approve much": source evals decide; until
         # they report, a new host is listed as not used, never as a question to the user
+        # with source eval results (app/source_checks.stop_rows) each row carries its text
         out += ("<dt>New sources</dt><dd><ul>" + "".join(
+            f"<li>{escape(str(a['text']))}</li>" if a.get("text") else
             f"<li>{escape(str(a['host']))}: not used yet, waiting for the source checks. It "
             f"could explain “{escape(str(a.get('term') or ''))}”.</li>" for a in apps)
             + "</ul></dd>")

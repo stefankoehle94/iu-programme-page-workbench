@@ -28,7 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
-from app import (advice, briefs, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -960,10 +960,14 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
     elif a["button"] == "rebuild" and button in ("upload_source", "accept_gap"):
         button, act = "rebuild", {**act, "label": a["label"]}  # research hasn't tried it yet
     ctx["ways"] = [act.get("label") or advice.plain(w, fields) for w in (ctx.get("ways") or [])[:1]]
+    # new sources: the source evals' result per host, one Overrule each (who = user)
+    ctx["approvals"] = source_checks.stop_rows(ctx.get("approvals"), source_checks.rows(ROOT))
     with st.container(key="wb-exc-pd-stop"):
         text, act_col = st.columns([3, 2], vertical_alignment="center")
         text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Not released')} "
                   f"{escape(loop_view.stop_sentence(rep))}</p>" + exception_view.card_html(ctx))
+        with text:
+            _overrule_buttons(ctx["approvals"], "pd-sc")
         with act_col:
             if button in ("accept_keyword_skip", "accept_readability") and not c.get("open"):
                 st.button(act.get("label") or button, key="stop-card", disabled=True,
@@ -972,6 +976,49 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
                 return
             _open_action(button, act.get("label") or "Rebuild this page", c, row, pid,
                          "stop-card", "primary" if enabled else "secondary")
+
+
+def _overrule_buttons(rows: list[dict], prefix: str) -> None:
+    """One small Overrule per evaluated host: the user's call (who = user), logged by
+    pipeline.source_evals.overrule; the row's line shows the new state after the rerun."""
+    for r in rows:
+        o = r.get("overrule")
+        if not o:
+            continue
+        if st.button(f"{o['label']} · {r['host']}", key=f"{prefix}-overrule-{r['host']}",
+                     type="tertiary",
+                     help="Overrules the source evals for this host. Logged as your decision; "
+                          "the next build reads it."):
+            try:
+                source_checks.overrule(ROOT, r["host"], o["approve"])
+            except ValueError as e:
+                st.error(str(e))
+                return
+            st.rerun()
+
+
+def source_checks_tab() -> None:
+    """Rules & knowledge · Source checks: the eval list (editable, validated, logged) and every
+    evaluated host with its result and one Overrule."""
+    def view(text: str) -> None:
+        try:
+            evs = (yaml.safe_load(text) or {}).get("evals") or []
+        except yaml.YAMLError:
+            evs = []
+        st.write("A new source is used only when **every** check below passes. Remove a check "
+                 "in Edit to switch it off; word lists and patterns are in the editor.")
+        st.html("<ul class='wb-findings'>" + "".join(
+            f"<li><b>{escape(source_checks._name(e.get('id', '')))}</b>: {escape(str(e.get('description') or ''))}</li>"
+            for e in evs if isinstance(e, dict)) + "</ul>")
+    text_editor("source_evals", view=view)
+    st.subheader("Hosts checked")
+    rows = source_checks.rows(ROOT)
+    if not rows:
+        st.info("No new host has been checked yet: research checks one when it needs a new source.")
+        return
+    for r in rows:
+        st.html(f"<p class='wb-small'>{escape(r['text'])}</p>")
+        _overrule_buttons([r], "sc")
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
@@ -1732,7 +1779,7 @@ def rules_screen() -> None:
                "(who, when, what changed).")
     tabs = st.tabs(["Checks", "Style guide", "Glossary", "Word lists", "Keywords", "FAQ",
                     "Page blueprint", "SEO rules", "Design system", "Facts DB", "Patterns",
-                    "Change log"])
+                    "Source checks", "Change log"])
     with tabs[0]:
         st.write("**Gate** = must pass, or the page fails. **Score** = 0–100. A check whose "
                  "input is missing is **not run**: grey, never a pass.")
@@ -1762,6 +1809,8 @@ def rules_screen() -> None:
     with tabs[10]:
         patterns()
     with tabs[11]:
+        source_checks_tab()
+    with tabs[12]:
         logs = data.load_decisions(RULE_LOG) + data.load_decisions(FACT_LOG)
         if logs:
             st.dataframe(pd.DataFrame(logs), **WIDE)

@@ -15,6 +15,7 @@ feedback".
   feedback behind each change; the chat is always English.
 """
 import json
+from pathlib import Path
 
 import yaml
 
@@ -93,13 +94,28 @@ def test_plant_buttons_at_the_bottom_fail_the_order_check():
     assert order.index("pd-rebuild") > order.index("subheader:Checks on this page")
 
 
+def _seen(at) -> str:
+    """What the page showed, for a failure message (the run that failed once in a full suite
+    left no traceback; the next failure names its cause)."""
+    return (f"exception={list(at.exception)!r}; buttons={[b.key for b in at.button]}; "
+            f"chat_inputs={[c.key for c in at.get('chat_input')]}; "
+            f"open_state={ {k: at.session_state[k] for k in at.session_state if str(k).startswith('_fb_')} }")
+
+
 def test_improve_opens_a_small_chat_on_the_page_not_a_jump(root):  # noqa: F811
-    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    """Robust against a loaded machine (several suites run at once): each script run may take
+    up to 180 s instead of 60 s; the page state is checked, not timing."""
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app" / "main.py"),
+                           default_timeout=180)
+    at.query_params.update({"screen": "workspace", "page": SLUG, "pid": f"{SLUG}__overview"})
+    at.run()
+    assert not at.exception, _seen(at)
     assert not [b for b in at.get("link_button") if "ask=improve" in b.proto.url]
-    assert not [c for c in at.get("chat_input") if c.key == "pd-fb-input"]
-    at.button(key="pd-improve").click().run()
-    assert not at.exception
-    assert [c for c in at.get("chat_input") if c.key == "pd-fb-input"]
+    assert not [c for c in at.get("chat_input") if c.key == "pd-fb-input"], _seen(at)
+    at.button(key="pd-improve").click().run(timeout=180)
+    assert not at.exception, _seen(at)
+    assert [c for c in at.get("chat_input") if c.key == "pd-fb-input"], _seen(at)
 
 
 # ---------- the chat ----------

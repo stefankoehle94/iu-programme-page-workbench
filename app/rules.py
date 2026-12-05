@@ -18,6 +18,7 @@ EDITABLE = {
     "page_blueprint": "docs/page_blueprint.md",
     "seo_rules": "docs/seo_rules.md",
     "design_system": "docs/design_system.md",
+    "source_evals": "config/source_evals.yaml",      # the user 2026-12-04: reviewed and edited
 }
 TEXT_RULES_REQUIRED = ("formal_address", "pressure_phrases", "banned_phrases", "cta",
                        "readability", "seo")
@@ -52,6 +53,9 @@ def _validate(key: str, text: str) -> None:
                 isinstance(v, list) and all(isinstance(k, str) for k in v)
                 for v in pages.values()):
             raise ValueError("keywords: 'pages' must map each page to a list of keywords")
+    if key == "source_evals":
+        from app.source_checks import validate
+        validate(data)
     if key == "glossary":
         for entry in (data or {}).get("forbidden") or []:
             if not isinstance(entry, dict) or not entry.get("term"):
@@ -74,6 +78,9 @@ def save_rule_file(root: Path, key: str, new_text: str, reason: str, log_path: P
     rec = {"at": _now(), "who": who, "key": key, "path": EDITABLE[key],
            "reason": (reason or "").strip(), "diff": diff}
     path.write_text(new_text, encoding="utf-8")
+    if key == "source_evals":                       # this process reads the new list at once
+        from pipeline import source_evals
+        source_evals.load_eval_rules.cache_clear()
     log_path = Path(log_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with log_path.open("a", encoding="utf-8") as f:
