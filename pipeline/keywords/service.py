@@ -17,6 +17,7 @@ from pipeline.keywords.pick import (backing, is_close_variant, is_usable_fact, m
                                     pick_keywords, pick_score)
 from pipeline.keywords.dataforseo import norm
 from pipeline.keywords.volume import _valid_volume, apply_volumes
+from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
 
 TOPICS = {"admission", "cost", "time_model", "recognition", "career", "content", "basics",
           "navigational", "study_model"}     # study_model: Control 2026-12-03 (keyword_templates.yaml)
@@ -370,7 +371,7 @@ def run_keywords(programme: dict, *, facts_path, sources_dir, templates: dict, s
             append_decision(decisions_dir, slug, step="seo", who="pipeline", **d)
         ids[d["subject"]] = rec["id"]
     rows = [row(p, ids[p["keyword"]]) for p in picked]
-    out = Path(out_dir) / f"{slug}.json"
+    out = Path(out_dir) / f"{segment(slug)}.json"
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     stamp = old["decided_at"] if old and old.get("keywords") == rows and not now else \
         now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

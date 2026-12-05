@@ -20,13 +20,6 @@ def load_build_config(path: Path | None = None) -> dict:
     return yaml.safe_load(Path(path or BUILD_CFG).read_text(encoding="utf-8"))
 
 
-def section_key(key: str | None, aliases: dict | None = None) -> str | None:
-    """A section key after config section_aliases (old keyword maps name old sections)."""
-    if aliases is None:
-        aliases = load_build_config().get("section_aliases") or {}
-    return aliases.get(key, key)
-
-
 def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:
     """Facts whose status is allowed on a page (approved / auto_accepted by default). A
     statistic without data_as_of is rejected by the Facts gate at extraction, not here
@@ -265,20 +258,3 @@ def model_fields(fields: list[dict] | None = None) -> dict[str, str]:
     """Fields that differ per study model (scope: model) → their label."""
     return {f["key"]: f["label"] for f in (fields or load_fields()) if f["scope"] == "model"}
 
-
-FIELDS_YAML = Path(__file__).resolve().parents[2] / "config" / "fact_fields.yaml"
-HEAD_ONLY = HEAD_TARGETS
-
-
-def _study_model_names(path: Path | None = None) -> dict[str, list[str]]:
-    data = yaml.safe_load(Path(path or FIELDS_YAML).read_text(encoding="utf-8")) or {}
-    sm = data.get("study_models") or {}
-    if isinstance(sm, list):
-        return {str(m): [str(m)] for m in sm}
-    return {str(k): [str(x) for x in (v or [k])] for k, v in sm.items()}
-
-
-def _names(text: str, phrases) -> bool:
-    import re
-    return any(re.search(rf"(?<![\wäöüß]){re.escape(p.lower())}(?![\wäöüß])", text.lower())
-               for p in phrases if p)

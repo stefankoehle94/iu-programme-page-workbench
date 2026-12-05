@@ -75,7 +75,7 @@ Round 1 writer, later rounds reviser (gets page + failure report; may only cite 
   - type scale 1.5 / 1.875 / 2.25 rem headings at 0/48/64 rem breakpoints; container max 80rem, padding 1/1.5/2 rem; sections 3rem → 4rem vertical padding; text measure 48rem.
 - Not copied: logo, images, trust seals, sticky multi-CTA header, floating contact button, "Beliebt" badges, promo banners.
 - **Fact box** ("Kurz und knapp", right after the hero): code-built, never written by a model. Fields from `config/build.yaml` `fact_box.fields` (default degree, study_models, duration, price, ects). One row per field; model-scoped fields list each study model. Only usable facts. A field with no usable fact is left out (it is a gap, reported as before). Each value carries its footnote, like table cells.
-- `page["fact_box"]` = list of `{field, label, model, value, fact_id}`. `cited_in_order`: H1, **fact box**, sentences, table rows. Gates `facts_allowed` and `sources_listed` cover fact-box ids.
+- `page["fact_box"]` = list of `{field, label, model, value, fact_id}`. Gates `facts_allowed` and `sources_listed` cover fact-box ids.
 
 ### Step 2 review fixes (2026-12-02)
 - Values code copies onto the page (fact box, tables) are the extractor's *value*, which can say more than the quote. The judge now checks each one against its quote (`box:<id>`, `table:<id>`). A value not judged `supported`, or skipped, is dropped from the whole page and logged in `rounds[].dropped_values`.

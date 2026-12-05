@@ -20,12 +20,6 @@ def build_sections(path: Path = ROOT / "config" / "build.yaml") -> dict[str, lis
     return {s["key"]: list(s.get("fields") or []) for s in data["sections"]}
 
 
-def section_headings(path: Path = ROOT / "config" / "build.yaml") -> dict[str, bool]:
-    """Page section key -> True if the section has a heading (heading or heading_template)."""
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return {s["key"]: bool(s.get("heading") or s.get("heading_template")) for s in data["sections"]}
-
-
 def section_heading_words(path: Path = ROOT / "config" / "build.yaml") -> dict[str, set | None]:
     """Section key -> the words its heading may use (heading, heading_template without
     {programme}, global and per-section heading_words); None if it has no heading."""

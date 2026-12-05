@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass
 from typing import Callable
 
 from pipeline.build import agents
+from pipeline.build.term_research import key as _term_key
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
                                   missing_keywords, not_run, run_gates, status, visible_text)
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
@@ -900,14 +901,6 @@ def with_present(top, if_present, all_fields: set) -> list | None:
     return list(top or []) + [f for f in if_present or [] if f in all_fields and f not in (top or [])]
 
 
-def top_facts_check(top, top_if_present, usable_fields: set, all_fields: set) -> CheckResult:
-    """Gate top_facts on its own (the loop adds accepted gaps): every top fact, and every
-    top_facts_if_present field the facts contain, must be usable."""
-    want = with_present(top, top_if_present, all_fields) or []
-    gaps = sorted(set(want) - set(usable_fields))
-    return CheckResult("top_facts", "gate", not gaps, None, [f"top fact is a gap: {f}" for f in gaps])
-
-
 def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
                   model: str | None = None) -> list[dict]:
     """Top-fact gaps the user accepted in the Workbench ("Accept as gap"; Stefan: "Publish
@@ -968,10 +961,6 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     if card:
         report["stop_card"] = card
     return result
-
-
-def glossary_terms_key(term) -> str:
-    return " ".join(str(term or "").lower().split())
 
 
 def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
@@ -1335,7 +1324,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 if res.get("result") == "found" and res.get("entry"):
                     add_term(res["entry"])
                 done = report.setdefault("term_research", [])
-                if not any(glossary_terms_key(d["term"]) == glossary_terms_key(ev) for d in done):
+                if not any(_term_key(d["term"]) == _term_key(ev) for d in done):
                     done.append({"round": n, **{k: v for k, v in res.items() if k != "cached"}})
         # "explain X" only with a glossary definition, else a plainer word (2026-12-04)
         verdict["tone"], explain_log = glossary_terms.rewrite_explain_fixes(

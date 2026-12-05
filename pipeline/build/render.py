@@ -20,16 +20,6 @@ def picture_slots(programme, root=ROOT):
     return slots(programme, root)
 
 
-def cited_in_order(page: dict) -> list[str]:
-    """Fact ids by first appearance: H1, fact box, sentences in page order, table rows."""
-    ids = list(page.get("h1_fact_ids") or [])
-    ids += [e["fact_id"] for e in page.get("fact_box") or []]
-    ids += [fid for sec in page.get("sections") or [] for s in sec.get("sentences") or []
-            for fid in s.get("fact_ids") or []]
-    ids += [row["fact_id"] for sec in page.get("sections") or [] for row in sec.get("table") or []]
-    return list(dict.fromkeys(ids))
-
-
 def _table(rows: list[dict]) -> tuple[list, list]:
     """Flat table rows (model, field, label, value, fact_id) → columns + one row per model."""
     columns, models = [], []

@@ -18,6 +18,7 @@ from pipeline.build.loop import build_page
 from pipeline.build.rationale import build_rationale, check_rationale, write_rationale
 from pipeline.checks.text import status, to_report
 from pipeline.decisions import append_decision, load_decisions
+from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml",
@@ -87,7 +88,7 @@ def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out, b
 
 def source_hash(root: Path, source_id: str) -> str | None:
     """sha256 of a source's saved text (text.txt, else snapshot.html); None when missing."""
-    d = root / "data" / "sources" / source_id
+    d = root / "data" / "sources" / segment(source_id)
     for name in ("text.txt", "snapshot.html"):
         if (d / name).is_file():
             return hashlib.sha256((d / name).read_bytes()).hexdigest()
@@ -109,6 +110,18 @@ def write_progress(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
+def _progress_failed(slug: str, root: Path, e: BaseException) -> None:
+    """A build that dies mid-run never leaves its page "running" in the Workbench (audit
+    2026-12-05, never stuck): an unfinished progress.json is marked done with the error."""
+    try:
+        path = Path(root) / "data" / "pages" / segment(slug) / "progress.json"
+        if path.is_file() and not json.loads(path.read_text(encoding="utf-8")).get("done"):
+            write_progress(path, {"done": True, "status": "error",
+                                  "error": f"{type(e).__name__}: {e}"[:300]})
+    except (OSError, ValueError):
+        pass                       # the original error is what the caller must see
+
+
 def gate_applies(root: Path, settings: dict) -> bool:
     """The prompt & rule gate runs only for real builds: the real root, and switched on in
     config settings.yaml evals.gate_on_change. A test's own folder never runs it."""
@@ -122,6 +135,9 @@ def build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = No
     from pipeline.build import agents as agent_mod
     try:
         return _build(slug, runner, root=root, revise_from=revise_from, max_rounds=max_rounds)
+    except BaseException as e:
+        _progress_failed(slug, root, e)
+        raise
     finally:
         agent_mod.ACTIVE_PROMPTS = {}
 
@@ -323,7 +339,7 @@ def _build_status(folder: Path, root: Path, *, on: bool = True) -> dict | None:
 
 def _page_entry(page_id: str, root: Path):
     from pipeline import registry
-    slug = str(page_id).split("__", 1)[0]
+    slug = segment(str(page_id).split("__", 1)[0])
     entry = registry.get(page_id, root=root)
     if entry is None:
         raise ValueError(f"unknown page '{page_id}' (one overview per programme in "
