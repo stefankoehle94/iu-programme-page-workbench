@@ -11,8 +11,6 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 
 from pipeline.fetch import verify_snapshot
 
-DECISIONS = ("approve", "reject")
-CLASSES = ("fact", "rule", "check", "page_specific")
 SOURCE_ID = re.compile(r"^src_[a-z0-9_-]+$")
 RUN_KIND = re.compile(r"^[a-z0-9_-]+$")
 NO_MARK_PARENTS = {"script", "style", "title", "noscript", "textarea", "head"}
@@ -180,29 +178,6 @@ def preview_html(html: str, url: str, highlights: list[str]) -> str:
 
 # ---------- reviews ----------
 
-def add_decision(path: Path, target_type: str, target_id: str, decision: str,
-                 classification: str, comment: str, reviewer: str = "user",
-                 source_hash: str | None = None) -> dict:
-    """Validate and append one review decision (Handover §3.5)."""
-    if decision not in DECISIONS:
-        raise ValueError(f"decision must be one of {DECISIONS}")
-    if classification not in CLASSES:
-        raise ValueError(f"classification must be one of {CLASSES}")
-    if not (target_id or "").strip():
-        raise ValueError("target_id is empty")
-    if decision == "reject" and not (comment or "").strip():
-        raise ValueError("a reject needs a reason in the comment")
-    rec = {"at": _now(), "reviewer": reviewer, "target_type": target_type,
-           "target_id": target_id, "decision": decision,
-           "classification": classification, "comment": comment,
-           "source_hash": source_hash}
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    return rec
-
-
 def load_decisions(path: Path, target_id: str | None = None) -> list[dict]:
     path = Path(path)
     if not path.exists():
@@ -251,6 +226,24 @@ def _alive(pid: int) -> bool:
     except (OSError, ValueError):
         return False
     return True
+
+
+def lock_alive(path: Path, remove_stale: bool = True) -> bool:
+    """True while the pid in this lock file lives. A dead or unreadable lock is stale: it is
+    removed (unless remove_stale=False: a run lock, which run_status clears after saving the
+    run's result), so nothing waits on it forever (audit 2026-12-05)."""
+    path = Path(path)
+    try:
+        pid = int(path.read_text(encoding="utf-8").strip())
+    except FileNotFoundError:
+        return False
+    except (OSError, ValueError):
+        pid = None
+    if pid is not None and pid > 0 and _alive(pid):
+        return True
+    if remove_stale:
+        path.unlink(missing_ok=True)
+    return False
 
 
 def acquire_lock(runs_dir: Path, kind: str) -> bool:
@@ -337,22 +330,6 @@ def release_lock(runs_dir: Path, kind: str) -> None:
 
 
 # ---------- status ----------
-
-def phase_status(readme_path: Path) -> list[dict]:
-    """Rows of the session table in transcripts/README.md."""
-    p = Path(readme_path)
-    if not p.exists():
-        return []
-    rows = []
-    for line in p.read_text(encoding="utf-8").splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not line.strip().startswith("|") or len(cells) != 4:
-            continue
-        if cells[0].lower() == "date" or set(cells[0]) <= set("-: "):
-            continue
-        rows.append(dict(zip(("date", "phase", "file", "outcome"), cells)))
-    return rows
-
 
 def gaps(facts_dir: Path) -> list[dict]:
     """Missing facts per programme. Filled from Phase 2; empty until then."""

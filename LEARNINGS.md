@@ -122,3 +122,8 @@
 - Finish setup (plugins, flags, global CLAUDE.md), then start a new session before Phase 0.
 - Freeze the handover before Phase 0 starts.
 - Decide field types up front: single value (price, ECTS) vs option list (admission routes, funding). Conflict logic differs per type.
+
+## Code hygiene (audit 2026-12-05)
+- Remove or mark code when a feature is cut. About 35 dead functions and constants in app/ (and the whole app/annotate.py) survived because their own tests kept calling them; a test of dead code is dead code too. tests/test_hygiene.py now fails on new vulture findings outside tests/vulture_allowlist.py.
+- Planted broken data found two screen crashes that normal data never shows (a broken decision-log line, a rejected fact without "raw"). Every data file a screen reads now has a broken-file test (tests/test_never_stuck.py).
+- A progress file that never gets "done" must not mean "running": the create run holds a pid lock, and the Workbench says "stopped" with Rebuild once that process is gone.

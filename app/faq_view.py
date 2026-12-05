@@ -64,17 +64,17 @@ def _q(x: dict) -> str:
 
 def _list(title: str, items: list[str]) -> str:
     return (f"<h4>{escape(title)} · {len(items)}</h4><ul class='wb-findings'>"
-            + "".join(f"<li>{i}</li>" for i in items) + "</ul>") if items else ""
+            + "".join(f"<li>{i}</li>" for i in items) + "</ul>") if items else ""  # html-safe: every caller escapes the items
 
 
 def _folded(title: str, items: list[str]) -> str:
     """Folded (the user: "too long"): the first SHOWN rows, then "Show all N"."""
     if not items:
         return ""
-    li = lambda xs: "".join(f"<li>{i}</li>" for i in xs)  # noqa: E731
-    more = (f"<details class='wb-more'><summary>Show all {len(items)}</summary>"
+    li = lambda xs: "".join(f"<li>{i}</li>" for i in xs)  # noqa: E731  # html-safe: every caller escapes the items
+    more = (f"<details class='wb-more'><summary>Show all {len(items)}</summary>"  # html-safe: li() of escaped items
             f"<ul class='wb-findings'>{li(items[SHOWN:])}</ul></details>" if len(items) > SHOWN else "")
-    return (f"<details class='wb-more'><summary>{escape(title)} · {len(items)}</summary>"
+    return (f"<details class='wb-more'><summary>{escape(title)} · {len(items)}</summary>"  # html-safe: li() of escaped items; more is built above
             f"<ul class='wb-findings'>{li(items[:SHOWN])}</ul>{more}</details>")
 
 
@@ -147,7 +147,7 @@ def rules_html(cfg: dict, topics: dict) -> str:
     cfg = cfg if isinstance(cfg, dict) else {}
     order = ", ".join(_topic(k, topics) for k in cfg.get("topic_order") or [])
     life = ", ".join(_topic(k, topics) for k in cfg.get("lifestyle_topics") or [])
-    rows = [f"At most {cfg.get('max', 'not set')} questions; at least {cfg.get('min', 'not set')} "
+    rows = [f"At most {escape(str(cfg.get('max', 'not set')))} questions; at least {escape(str(cfg.get('min', 'not set')))} "
             "when enough have a checked answer, never padded with unanswered ones",
             "Every answer comes only from checked facts matched to its question",
             f"One question about fitting study into life ({escape(life) or 'not set'}) is always "
@@ -157,5 +157,5 @@ def rules_html(cfg: dict, topics: dict) -> str:
             "breaks ties): " + (escape(order) or "not set"),
             "Forums give only the question text, never their answers",
             f"The questions are rebuilt on every Rebuild; forum pages are fetched again after "
-            f"{cfg.get('refresh_days', 'not set')} days"]
+            f"{escape(str(cfg.get('refresh_days', 'not set')))} days"]
     return _list("Rules", rows)

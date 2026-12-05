@@ -26,3 +26,86 @@ def _no_agent_retry_pause(monkeypatch):
     """The agents' one retry after a bad answer waits 20 s in real runs; tests don't wait."""
     from pipeline.build import agents
     monkeypatch.setattr(agents, "RETRY_PAUSE_S", 0)
+
+
+# ---------- tests never read live data (audit 2026-12-05, the user's live checkout broke 5 tests) ----------
+# Every file a test opens under the repo's own data/ is recorded by an audit hook; a test that
+# does so fails, unless tests/live_data_allowlist.txt lists it (owner + reason). Tests use a
+# tmp root or tests/fixtures instead. Subprocesses are not seen (they get their own root).
+import os as _os
+import sys as _sys
+from pathlib import Path as _Path
+
+_LIVE = _Path(__file__).resolve().parent.parent / "data"
+_LIVE_STR = str(_LIVE) + _os.sep
+_HITS: list = []
+_STATE = {"on": False}
+
+
+def _audit(event, args):
+    if event == "open" and _STATE["on"] and args and isinstance(args[0], (str, bytes, _os.PathLike)):
+        try:
+            p = _os.fsdecode(_os.fspath(args[0]))
+        except (TypeError, ValueError):
+            return
+        if p.startswith(_LIVE_STR) or _os.path.abspath(p).startswith(_LIVE_STR) \
+                or _os.path.realpath(p).startswith(_os.path.realpath(_LIVE) + _os.sep):
+            _HITS.append(p)
+
+
+_sys.addaudithook(_audit)
+
+
+def _allowed_live() -> set:
+    f = _Path(__file__).resolve().parent / "live_data_allowlist.txt"
+    if not f.exists():
+        return set()
+    return {ln.split("#", 1)[0].strip() for ln in f.read_text(encoding="utf-8").splitlines()
+            if ln.split("#", 1)[0].strip()}
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_runtest_setup(item):
+    """On before any fixture of the test runs (module-scoped ones included)."""
+    _HITS.clear()
+    _STATE["on"] = True
+
+
+def _rel(h: str) -> str:
+    for p in (h, _os.path.realpath(h)):
+        try:
+            return str(_Path(p).resolve().relative_to(_LIVE.parent))
+        except ValueError:
+            continue
+    return h
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_runtest_teardown(item):
+    _STATE["on"] = False
+
+
+@pytest.fixture(autouse=True)
+def _no_live_data(request):
+    yield
+    hits = sorted({_rel(h) for h in _HITS})
+    report = _os.environ.get("LIVE_DATA_REPORT")
+    if hits and report:
+        with open(report, "a", encoding="utf-8") as fh:
+            fh.write(f"{request.node.nodeid}\t{' '.join(hits)}\n")
+        return
+    if hits and request.node.nodeid.split("::")[0] not in _allowed_live() \
+            and "reads_live_data_on_purpose" not in request.keywords:
+        pytest.fail(f"this test read live data (use a tmp root or tests/fixtures): {hits[:5]}",
+                    pytrace=False)
+
+
+@pytest.fixture
+def live_hits():
+    """The live-data opens recorded so far in this test (for the rule's planted test)."""
+    return _HITS
+
+
+@pytest.fixture
+def live_allowlist():
+    return _allowed_live()

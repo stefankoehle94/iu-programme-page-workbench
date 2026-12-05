@@ -1,0 +1,19 @@
+{
+  "programme": "_site",
+  "generated_by": "pipeline.images.select",
+  "images": [
+    {
+      "slot": "logo",
+      "source_url": "https://www.iu.de/fixture-logo.svg",
+      "source_id": "src_missing_snapshot",
+      "alt": "Logo",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "rights": "test fixture",
+      "file": "logo.svg",
+      "sha256": "ade38c8ba07ffcc0c23ae204abdb1ee3d6aecc2211e7bdeb1c95754eb8795961",
+      "fetched_at": "2026-12-05T00:00:00Z"
+    }
+  ],
+  "fonts": []
+}

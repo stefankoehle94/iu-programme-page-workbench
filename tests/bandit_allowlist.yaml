@@ -1,0 +1,4 @@
+# Bandit medium/high findings that are accepted (tests/test_hygiene.py). Each entry:
+#   - {test_id: B602, file: pipeline/x.py, reason: "why this is safe here"}
+# Empty since the audit of 2026-12-05: all four findings (sha1 for file names and ids) were fixed.
+allow: []

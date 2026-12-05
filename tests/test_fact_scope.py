@@ -2,7 +2,7 @@
 sees which study model or variant it belongs to (text only)."""
 import pytest
 
-from app.review import review_queue, scope_label, value_with_scope
+from app.review import scope_label, value_with_scope  # noqa: E402
 
 SEG = {"fernstudium": "Fernstudium", "duales-studium": "Duales Studium"}
 
@@ -28,14 +28,6 @@ def test_plant_two_values_of_one_field_show_their_variant():
 
 def test_programme_wide_value_has_no_suffix():
     assert value_with_scope({"value": "kein NC", "scope": ""}, SEG) == "kein NC"
-
-
-def test_review_cards_carry_the_scope_label():
-    doc = {"facts": [{"id": "f1", "field": "duration", "value": "7 Semester",
-                      "status": "needs_review", "layer": "study_model",
-                      "scope": "duales-studium"}]}
-    items = review_queue(doc, SEG)
-    assert items[0]["facts"][0]["scope_label"] == "Duales Studium"
 
 
 def test_main_lists_values_with_scope():

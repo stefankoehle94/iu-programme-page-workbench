@@ -10,6 +10,15 @@ The original brief is IU-Programme-Page-Challenge.pdf.
 - If the handover is unclear or contradicts itself, ask me. Don't guess.
 - Model per pipeline agent lives in config/models.yaml. Writer/reviser = Sonnet, judge = Opus (decided 2026-12-01).
 
+## Code hygiene (audit 2026-12-05, approved by the user; enforced by tests/test_hygiene.py)
+- Behaviour unchanged = `pytest tests/test_golden.py` green. Golden files change only via `python -m tests.golden.snapshot --reason "…"` (logged in GOLDEN_UPDATE.md).
+- When a feature is cut, remove its code and tests in the same change, or mark it `# kept for <doc §>`. New vulture hits fail unless listed in tests/vulture_allowlist.py with a reason.
+- Coverage floors in config/coverage.yaml: total ≥ 90 %, each module ≥ 70 %, no module drops > 2 points. New code comes with error-path tests.
+- Every way a step can end (model error, timeout, bad JSON, fetch fail, crash, kill) ends in a retry/fallback or a card with a working action. Add a fail-on-purpose test for each new one.
+- Security: `yaml.safe_load` only; no `shell=True`/`os.system`; hashes not for security marked `usedforsecurity=False`; every file path from a slug/id goes through the slug/segment check; fetch only http(s) on allowed hosts, re-checked after redirects, no private IPs; dynamic text in `st.html`/markup is escaped (`# html-safe: why` on checked lines); secrets only in `.env`, never logged.
+- Tests never read live `data/` or user-written registry files: fixtures or a tmp root (tests/live_data_allowlist.txt lists the remaining owners' exceptions).
+- Dev tools (requirements-dev.txt): pytest-cov, vulture, bandit, pip-audit. Never imported by the pipeline.
+
 ## After each phase
 1. Run `pytest` and show me the result.
 2. Log the session in `transcripts/YYYY-MM-DD_phaseN.md`: goal, what was built, what I corrected, open issues, time spent.

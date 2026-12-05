@@ -287,7 +287,7 @@ def patterns_html(pats: list[dict]) -> str:
     for p in pats:
         progs = len(p["programmes"])
         out.append(
-            f"<div class='wb-pattern'><b>{_e(p['label'])}</b>: {p['pages']} of {p['of_pages']} "
+            f"<div class='wb-pattern'><b>{_e(p['label'])}</b>: {p['pages']} of {p['of_pages']} "  # html-safe: counts only; the label is escaped
             f"pages in {progs} programme{'s' if progs != 1 else ''}. "
             f"<span class='wb-checked'>{p['fixed']} fixed by the reviser, "
             f"{p['still_failing']} still failing.</span></div>")
@@ -325,7 +325,7 @@ def programme_table_html(rows: list[dict], target: float | None = None) -> str:
         n = len(r["open_items"])
         tag = ui.page_tag_html(r["status"], n, bool(r.get("log_broken")))
         if r["status"] == "no page yet":
-            page = f"{tag} <a href='{link}' target='_self'>Create page</a>"
+            page = f"{tag} <a href='{link}' target='_self'>Create page</a>"  # html-safe: link is quote()d and escaped; tag is *_html
         else:
             blockers = r.get("blockers") or []
             has_score = isinstance(r.get("score"), (int, float))
@@ -338,7 +338,7 @@ def programme_table_html(rows: list[dict], target: float | None = None) -> str:
                               if has_score else "")
         items = (ui.tag_html("needs", "Log can't be read") if r["log_broken"]       # R9: red only
                  else str(n) if n else "—")                                          # in a tag
-        out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "
+        out.append(f"<tr><td><a href='{link}' target='_self'>{_e(r['name'])}</a> "  # html-safe: link, page and items are built above with _e/quote or *_html
                    f"<span class='wb-checked'>{_e(r.get('degree') or '')}</span></td>"
                    f"<td>{page}</td><td>{items}</td><td>{_e(_when(r.get('built_at')) if r.get('built_at') else '—')}</td></tr>")
     return ("<table class='wb-pages'><tr><th>Programme</th><th>Overview page</th>"

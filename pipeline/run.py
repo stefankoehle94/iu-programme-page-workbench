@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import yaml
@@ -299,13 +300,16 @@ def cmd_build(args) -> int:
         if not getattr(args, "page", None) and not args.programme:
             print("FAILED: give --programme <slug> or --page <slug>__overview")
             return 2
+        from pipeline.create import PAGES_DIR, page_lock
         runner = cached_runner(claude_code_runner)
-        if getattr(args, "page", None):         # the overview page, by its id
-            code, summary = command.rebuild_page(args.page, runner)
-            slug = args.page.split("__", 1)[0]
-        else:
-            code, summary = command.build(args.programme, runner)
-            slug = args.programme
+        slug = (args.page.split("__", 1)[0] if getattr(args, "page", None) else args.programme)
+        known = {p["slug"] for p in _load("programmes.yaml").get("programmes") or []}
+        with page_lock(PAGES_DIR, slug if slug in known else ""):   # running vs stopped; an
+            #                                   unknown slug gets no lock (and fails in build)
+            if getattr(args, "page", None):     # the overview page, by its id
+                code, summary = command.rebuild_page(args.page, runner)
+            else:
+                code, summary = command.build(args.programme, runner)
         if code == 0 and not getattr(args, "no_lighthouse", False):
             # Lighthouse on the released page (a score); fixable audits get one reviser round
             try:
@@ -428,7 +432,13 @@ def cmd_serve(a) -> int:
     from pipeline.serve.server import make_server
     port = a.port if a.port is not None else int((_load("settings.yaml").get("leads") or {})
                                                   .get("port", 8520))
-    srv = make_server(root=ROOT, port=port)
+    try:
+        srv = make_server(root=ROOT, port=port)
+    except OSError as e:                        # the port is taken: say so, never a traceback
+        print(f"Local test server: port {port} is taken ({e.strerror or e}). Stop the program "
+              "that uses it, or set another port in config/settings.yaml (leads.port).",
+              file=sys.stderr)
+        return 2
     print(f"Local test server: http://127.0.0.1:{port}/p/<slug>/ (Ctrl+C stops it). "
           "Nothing leaves this computer; test entries only.", flush=True)
     try:

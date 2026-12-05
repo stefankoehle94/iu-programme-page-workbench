@@ -11,9 +11,11 @@ CLI: python -m pipeline.run create --programme <slug>
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -267,6 +269,58 @@ def refresh_questions(slug: str, questions_fn, root: Path = ROOT, log=lambda lin
     return {"status": "researched", "result": got}
 
 
+BUILD_LOCK = "build.lock"
+
+
+@contextmanager
+def page_lock(pages_dir: Path, slug: str):
+    """data/pages/<slug>/build.lock holds this run's pid while it runs (audit 2026-12-05: a
+    killed run left progress.json "running" forever). The Workbench counts an unfinished
+    progress.json as running only while that pid lives; a crash still removes the lock.
+    A lock another live process holds (the create run that started this build, or a second
+    run of the page) is left alone, never stolen. Written atomically (tmp file + rename).
+    Limit of pid locks: a dead run's pid reused by another process reads as alive until that
+    process ends."""
+    import re
+    lock = Path(pages_dir) / slug / BUILD_LOCK
+    mine = str(os.getpid())
+    held = None
+    if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug or ""):
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        tmp = lock.with_name(f"{BUILD_LOCK}.{mine}.tmp")
+        try:
+            tmp.write_text(mine, encoding="utf-8")
+            try:
+                os.link(tmp, lock)                   # exclusive: fails if a lock exists
+                held = lock
+            except FileExistsError:
+                try:
+                    other = int(lock.read_text(encoding="utf-8").strip())
+                except (OSError, ValueError):
+                    other = None
+                if other is None or other == os.getpid() or not _pid_alive(other):
+                    tmp.replace(lock)                # a dead or broken lock is taken over
+                    held = lock
+        finally:
+            tmp.unlink(missing_ok=True)
+    try:
+        yield held
+    finally:
+        try:
+            if held is not None and held.read_text(encoding="utf-8").strip() == mine:
+                held.unlink()
+        except OSError:
+            pass
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except (OSError, ValueError):
+        return False
+    return pid > 0
+
+
 def create_page(slug: str, *, questions_fn=None, questions_root: Path = ROOT, **kw) -> dict:
     """Run the whole process for one page. Returns {status, stopped_at, outputs, questions}.
     status: 'ready_to_publish' (released, waits for the user to publish) or 'exception'."""
@@ -275,7 +329,8 @@ def create_page(slug: str, *, questions_fn=None, questions_root: Path = ROOT, **
     def before_write():
         state.clear()
         state.update(refresh_questions(slug, questions_fn, questions_root, kw.get("log") or (lambda l: None)))
-    out = _create_page(slug, before_write=before_write, **kw)
+    with page_lock(kw.get("pages_dir", PAGES_DIR), slug):
+        out = _create_page(slug, before_write=before_write, **kw)
     out["questions"] = dict(state)
     return out
 

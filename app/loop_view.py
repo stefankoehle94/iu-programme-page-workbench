@@ -203,15 +203,6 @@ def _ts(x):
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)     # naive = UTC, never a crash
 
 
-def replaced_by_stop_card(exc: dict, report: dict) -> bool:
-    """Only THIS run's run card gives way to the stop card: a write exception of a run kind,
-    logged at or after the report was built. Without both times it stays visible."""
-    if exc.get("step") != "write" or exc.get("exception_kind") not in RUN_KINDS:
-        return False
-    at, built = _ts(exc.get("at")), _ts((report or {}).get("built_at"))
-    return bool(at and built and at >= built)
-
-
 def superseded(exc: dict, report: dict, stop_enabled: bool = True) -> bool:
     """A run card (hard_fail_3x / release_blocked) stops speaking once a report exists: an
     older one is superseded by the newer run; this run's gives way to report.stop_card, but
@@ -271,6 +262,32 @@ def loop_parts():
     """(LOOP_STEPS, LOOP_EDGES) from pipeline/build/loop.py."""
     from pipeline.build.loop import LOOP_EDGES, LOOP_STEPS
     return LOOP_STEPS, LOOP_EDGES
+
+
+def build_state(p, alive: bool) -> str | None:
+    """'running' / 'stopped' for an unfinished progress.json, None when finished or unknown.
+    alive = the run's process still lives (pipeline/create.page_lock, or a Workbench run of
+    this page): an unfinished file whose process is gone was killed (audit 2026-12-05)."""
+    if not isinstance(p, dict) or p.get("done"):
+        return None
+    return "running" if alive else "stopped"
+
+
+def error_line(p) -> str | None:
+    """A build that died with an error (progress.json done, status "error", written by
+    pipeline/build/command.py): the step it died in and why. None otherwise."""
+    if not isinstance(p, dict) or not p.get("done") or p.get("status") != "error":
+        return None
+    labels = loop_parts()[0]
+    step = labels.get(p.get("step")) if isinstance(p.get("step"), str) else None
+    rnd = f" in round {p['round']}" if isinstance(p.get("round"), int) else ""
+    where = f" at {step}{rnd}" if step else (rnd or " at a step that wasn't recorded")
+    why = str(p.get("error") or "no reason recorded")
+    return f"The last build stopped with an error{where}: {why}"
+
+
+STOPPED_LINE = ("The last build stopped without finishing: its process ended (killed, or the "
+                "computer slept). Rebuild this page starts it again.")
 
 
 def running_step(p) -> str | None:
@@ -463,7 +480,7 @@ def routes_html(rows: list[dict]) -> str:
         f"<tr><td>{escape(', '.join(r['checks']))}</td><td>{escape(r['next'])}</td>"
         f"<td>{'On its own, then your click' if r['auto'] else 'Your click'}</td></tr>"
         for r in rows)
-    return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"
+    return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"  # html-safe: body is built above with escape()
             "<th>What happens next</th><th>Who starts it</th></tr></thead><tbody>"
             + body + "</tbody></table>")
 

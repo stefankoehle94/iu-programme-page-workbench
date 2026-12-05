@@ -155,7 +155,7 @@ WORD = {"fail": "failed", "not_run": "not run", "note": "score notes", "pass": "
 def summary_html(rows: list[dict]) -> str:
     n = {k: sum(r["status"] == k for r in rows) for k in ORDER}
     failed = [r["label"] for r in rows if r["status"] == "fail"]
-    parts = [f"<span>{ui.check_tag_html(k)} <b>{n[k]} {WORD[k]}</b>"
+    parts = [f"<span>{ui.check_tag_html(k)} <b>{n[k]} {WORD[k]}</b>"  # html-safe: counts and fixed words
              + (f": {_e(', '.join(failed))}" if k == "fail" and failed else "") + "</span>"
              for k in ORDER if n[k]]
     return "<div class='wb-checksum'>" + "".join(parts) + "</div>"
@@ -168,7 +168,7 @@ def overview_html(groups: list[dict]) -> str:
     for g in groups:
         rows = "".join(f"<li>{ui.check_tag_html(r['status'])} {_e(r.get('label') or r['name'])}</li>"
                        for r in g["rows"])
-        cols.append(f"<div><h4>{_e(g['group'])}</h4><ul>{rows}</ul></div>")
+        cols.append(f"<div><h4>{_e(g['group'])}</h4><ul>{rows}</ul></div>")  # html-safe: rows is built above with _e
     return "<div class='wb-checks-all'>" + "".join(cols) + "</div>"
 
 
@@ -250,7 +250,7 @@ def rows_html(rows: list[dict], sentences: dict | None = None) -> str:
     for r in rows:
         meta = " · ".join(t for t in (r.get("line"), r.get("checked")) if t)
         if r["status"] == "pass":
-            body.append(f"<tr><td>{ui.check_tag_html('pass')}</td><td colspan='{cols - 1}'>"
+            body.append(f"<tr><td>{ui.check_tag_html('pass')}</td><td colspan='{cols - 1}'>"  # html-safe: a number
                         f"<b>{_e(r['label'])}</b>"
                         + (f" <span class='wb-checked'>{_e(meta)}</span>" if meta else "")
                         + "</td></tr>")
@@ -531,12 +531,6 @@ def collapse(rows: list[dict], cfg) -> list[dict]:
     return out
 
 
-def first_fix(row: dict, sentences: dict | None = None) -> str:
-    """The visible line's reason: the first finding's fix, never a bare sentence id."""
-    f = findings(row)
-    return finding(f[0], sentences or {})[1] if f else ""
-
-
 def reason(text: str, max_words: int = 20) -> str:
     """The first sentence, at most ~20 words (R6); the full text stays under Read more."""
     t = " ".join(str(text or "").split())
@@ -567,7 +561,7 @@ def read_more_html(row: dict, x: dict, keywords: list | None = None,
     if findings(row):                      # one finding per line, the page sentence quoted
         body = ("<dt>What the check found</dt><dd>" + findings_html(row, sentences or {}, None)
                 + "</dd>" + body)
-    return ("<details class='wb-more'><summary>Read more</summary>"
+    return ("<details class='wb-more'><summary>Read more</summary>"  # html-safe: body is built above with _e
             f"<dl class='wb-check'>{body}</dl></details>")
 
 

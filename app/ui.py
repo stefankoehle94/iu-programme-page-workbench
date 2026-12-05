@@ -22,7 +22,7 @@ def check_tag(status: str) -> tuple[str, str]:
 def tag_html(kind: str, word: str) -> str:
     if kind not in KINDS:
         raise ValueError(f"unknown tag kind {kind!r}; use one of {KINDS}")
-    return f"<span class='wb-tag wb-tag-{kind}'>{escape(str(word))}</span>"
+    return f"<span class='wb-tag wb-tag-{kind}'>{escape(str(word))}</span>"  # html-safe: kind is checked against KINDS above
 
 
 def check_tag_html(status: str) -> str:

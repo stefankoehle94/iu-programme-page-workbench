@@ -32,11 +32,9 @@ from app import (advice, briefs, source_checks, faq_view, leads_view, page_check
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
-from app.annotate import annotate  # noqa: E402
-from pipeline.checks.text import (check_glossary, explain,  # noqa: E402
+from pipeline.checks.text import (check_glossary,  # noqa: E402
                                   load_explanations, load_glossary, load_rules,
                                   run_text_checks)
-from pipeline.checks.text import status as check_status  # noqa: E402
 
 SOURCES = ROOT / "data" / "sources"
 FACTS = ROOT / "data" / "facts"
@@ -46,7 +44,6 @@ RULE_LOG = ROOT / "data" / "reviews" / "rule_changes.jsonl"
 FACT_LOG = ROOT / "data" / "reviews" / "fact_changes.jsonl"
 EXAMPLES = ROOT / "tests" / "rule_examples.yaml"
 RUNS = ROOT / "data" / "runs"
-PROGRAMMES = ROOT / "config" / "programmes.yaml"
 PY = sys.executable
 WIDE = {"hide_index": True, "width": "stretch"}
 
@@ -127,7 +124,7 @@ def _progress(kind: str) -> dict | None:
 def all_checks(html: str, slug: str) -> list:
     """Every check we have today, for one page."""
     return (run_text_checks(html, load_rules())          # keywords: research picks minus drops
-            + [check_glossary(html, load_glossary()), kwdb.keyword_check(html, slug)])
+            + [check_glossary(html, load_glossary()), kwdb.keyword_check(html, slug, ROOT / "data" / "keywords")])
 
 
 
@@ -382,14 +379,14 @@ def _wait_card(c: dict, by_id: dict, lead: bool = False) -> bool:
         text.html(f"<p class='wb-eyebrow'>{escape(' · '.join(c['programmes']))}</p>"
                   f"<p class='wb-small'>{escape(c['title'])}</p>")
         if not items:
-            page = f"&amp;key={quote(c['page'], safe='')}" if c.get("page") else ""
             text.html(exception_view.card_html({
                 "about": f"{' · '.join(c['programmes'])} · overview page",
                 "tried": ["not recorded on this card: the page lists each check and what the "
                           "agents tried"],
                 "why_not": c["title"], "ways": ["Open this page to decide"]}, title=c["title"]))
             act.html(f"<a href='?screen=workspace&amp;page={escape(quote(c['slugs'][0], safe=''))}"
-                     f"{page}' target='_self'>Open this page to decide</a>")
+                     f"{('&amp;key=' + quote(c['page'], safe='')) if c.get('page') else ''}' "
+                     "target='_self'>Open this page to decide</a>")
             return False
         slug0, e0 = items[0]
         proof = len(items) == 1 and _proof_hosts(e0)          # one page: proof can go there
@@ -670,6 +667,20 @@ def page_detail(prog: dict, row: dict) -> None:
         prog_file = json.loads((row["path"].parent / "progress.json").read_text("utf-8"))
     except (OSError, ValueError):
         prog_file = None
+    alive = _build_alive(slug)
+    if loop_view.build_state(prog_file, alive) == "stopped":
+        st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Stopped')} "
+                f"{escape(loop_view.STOPPED_LINE)}</p>")
+    died = None if alive else loop_view.error_line(prog_file)   # a new build is on its way
+    if died:              # a build that died with an error: where, why, and one way out
+        with st.container(key="wb-exc-pd-build-error"):
+            text, act = st.columns([3, 2], vertical_alignment="center")
+            text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Build failed')} "
+                      f"{escape(died)}.</p>")
+            if act.button("Build again", key="pd-build-again",
+                          help="Starts the build again from the start; the page on screen "
+                               "stays until the new one is ready."):
+                start_run(f"rebuild-{row['page_id']}", _rebuild_argv(row["page_id"]))
     stale = loop_view.stale_line(rep, prog_file, exception_view.when)
     if stale:            # the old stop card isn't this run's: say so instead (the user 2026-12-03)
         st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)}</p>")
@@ -1217,15 +1228,14 @@ def page_preview(prog: dict, row: dict) -> None:
                         key=f"view-{row['page_id']}", label_visibility="collapsed")
 
     def ours():
-        show_annotated(row["path"].read_text(encoding="utf-8"), "", slug, row["page_id"], None)
+        show_annotated(row["path"].read_text(encoding="utf-8"), "", slug, row["page_id"])
 
     def theirs():
         if not before:
             st.html("<p class='wb-notrun'>not run: no saved iu.de page for this programme.</p>")
             return
         src = data.load_source(SOURCES, before["id"])
-        show_annotated(src["html"], src["meta"].get("url", ""), slug, before["id"],
-                       src["meta"].get("hash"))
+        show_annotated(src["html"], src["meta"].get("url", ""), slug, before["id"])
     if view == "Our page":
         ours()
     elif view.startswith("Before"):
@@ -1338,7 +1348,7 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
     if not open_exc:
         return
     slug = prog["slug"]
-    log = decisionlog.load_decisions(DECISIONS, slug)
+    log = _decision_log(slug)
     lead = True                                       # R1: only the first leading button
     for e in exception_view.merge_causes(open_exc):   # one card per cause
         with st.container(key=f"wb-exc-{e['id']}"):
@@ -1585,7 +1595,7 @@ def decision_log_panel(prog: dict) -> None:
         return
     facts = {f["id"]: f for f in doc["facts"]}
     labels = {f["key"]: f["label"] for f in load_yaml("config/fact_fields.yaml")["fields"]}
-    now = decisionlog.latest([d for d in decisionlog.load_decisions(DECISIONS, slug)
+    now = decisionlog.latest([d for d in _decision_log(slug)
                               if d["step"] == "facts"])
     acc = sum(f.get("status") in ("auto_accepted", "approved") for f in facts.values())
     st.write(f"**{acc} accepted** · {sum(f.get('status') == 'rejected' for f in facts.values())} "
@@ -1646,6 +1656,17 @@ EXCEPTIONS = ("Exceptions go to the user: a top fact is missing, a conflict the 
               "user can overrule any decision.")
 
 
+def _build_alive(slug: str) -> bool:
+    """Does a process still work on this programme's build? The create run's own page lock
+    (pipeline/create.page_lock) or a Workbench create / rebuild run of it. Dead locks are
+    removed on the way (audit 2026-12-05: never "running" forever)."""
+    if data.lock_alive(PAGES / slug / "build.lock", remove_stale=False):   # read only: the
+        return True                                  # next run's page_lock replaces a dead lock
+    locks = [RUNS / f"create-{slug}.lock", *RUNS.glob(f"rebuild-{slug}__*.lock")]
+    # read only: run_status would save and clear a finished run here, before its own panel
+    return any(data.lock_alive(p, remove_stale=False) for p in locks)
+
+
 def running_builds() -> list[tuple[str, str]]:
     """(programme name, loop step) for every programme whose progress.json says a build is
     running. Every programme, not only the one in the workspace: the How it works screen is
@@ -1658,7 +1679,7 @@ def running_builds() -> list[tuple[str, str]]:
             step = loop_view.running_step(json.loads(f.read_text("utf-8")))
         except (OSError, ValueError):
             continue
-        if step:
+        if step and _build_alive(f.parent.name):      # a killed build is not "running now"
             out.append((names.get(f.parent.name, f.parent.name), step))
     return out
 
@@ -1722,14 +1743,24 @@ def rejected_panel(doc: dict) -> None:
 
 
 
+def _decision_log(slug: str) -> list[dict]:
+    """The programme's decision log for one panel. A broken line is said once, never a crash
+    (audit 2026-12-05): the panel shows nothing from the log until the file is fixed."""
+    rows, broken = decisionlog.load_decisions_safe(DECISIONS, slug)
+    if rows is None:
+        st.warning(f"Not shown: {broken}. Fix or remove that line; nothing else is affected.")
+        return []
+    return rows
+
+
 def keyword_panel(prog: dict) -> None:
     """Step 4: what keyword research picked for this page and why (data/keywords/<slug>.json).
     No checkboxes, no manual approve: the user only overrules."""
     slug = prog["slug"]
-    log = decisionlog.load_decisions(DECISIONS, slug)
+    log = _decision_log(slug)
     for req in spend_view.all_requests(log, decisionlog.open_exceptions(log)):
         spend_card(slug, req, "step4", primary=False, nested=True)   # inside Inputs (R1, R4)
-    view = kwdb.keyword_view(slug, None, log)
+    view = kwdb.keyword_view(slug, ROOT / "data" / "keywords", log)
     if not view:
         st.write("No keyword research yet. **Create page** runs it; until then the keyword "
                  "check is *not run*.")
@@ -1762,8 +1793,7 @@ def keyword_panel(prog: dict) -> None:
                 st.error(str(e))
 
 
-def show_annotated(html: str, url: str, slug: str, target_id: str, source_hash,
-                   page_type: str = "overview") -> None:
+def show_annotated(html: str, url: str, slug: str, target_id: str) -> None:
     """The page as it is, scripts removed. No check bar on top (reset checklist 15)."""
     from app.data import preview_html
     st.iframe(preview_html(html, url, []), height=1100)
@@ -1828,7 +1858,7 @@ def faq_tab() -> None:
               if isinstance(t, dict) and t.get("key")}
     rules = faq_view.rules_html(_cfg("config/build.yaml").get("faq") or {}, topics)
     if not slugs:
-        st.html("<div class='wb-faq-plan'><p class='wb-small'>No programme has researched FAQ "
+        st.html("<div class='wb-faq-plan'><p class='wb-small'>No programme has researched FAQ "  # html-safe: rules is faq_view.rules_html()
                 "questions yet: Create page or Rebuild researches them.</p>" + rules + "</div>")
         return
     names = {p["slug"]: p.get("name") or p["slug"] for p in load_yaml("config/programmes.yaml").get("programmes") or []}
@@ -2002,9 +2032,14 @@ def system_screen() -> None:
         st.rerun()
     st.subheader("Local page server")
     port = _serve_port()
-    if leads_view.server_up(port):
+    state = leads_view.server_state(port)
+    if state == "ours":
         st.write(f"**Local page server:** running at http://127.0.0.1:{port}/ (this computer "
                  "only). The page view links each page's local copy with the test form.")
+    elif state == "other":
+        st.write(f"**Local page server:** port {port} is taken by another program, so the "
+                 "server can't start there. Stop that program, or set another port in "
+                 "config/settings.yaml (leads.port).")
     else:
         st.write("**Local page server:** not running. It shows built pages with the mock lead "
                  "form on this computer only.")
@@ -2016,7 +2051,7 @@ def system_screen() -> None:
     st.subheader("Leads (mock)")
     names = {p["slug"]: p.get("name") or p["slug"]
              for p in load_yaml("config/programmes.yaml").get("programmes") or []}
-    st.html(leads_view.html(leads_view.load(ROOT), names))
+    st.html(leads_view.leads_html(leads_view.load(ROOT), names))
     st.subheader("Review decisions")
     rows = data.load_decisions(REVIEWS)
     if rows:

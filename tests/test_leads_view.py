@@ -23,7 +23,7 @@ def test_leads_list_shows_mock_label(tmp_path):
                                   "phone": "", "finder_answers": {}, "mock": True})])
     rows = leads_view.load(tmp_path)
     assert len(rows) == 1 and rows[0]["email"] == "t@example.test"
-    html = leads_view.html(rows, {"zz-test": "Test"})
+    html = leads_view.leads_html(rows, {"zz-test": "Test"})
     assert "mock" in html.lower() and "Nothing leaves this computer" in html
     assert "t@example.test" in html and "Test" in html
 
@@ -34,11 +34,11 @@ def test_plant_bad_lead_lines_are_skipped(tmp_path):
                       json.dumps({"programme": "zz-test", "email": "<b>x</b>@x.test", "mock": True})])
     rows = leads_view.load(tmp_path)
     assert [r["email"] for r in rows] == ["<b>x</b>@x.test"]
-    assert "<b>x</b>" not in leads_view.html(rows, {})
+    assert "<b>x</b>" not in leads_view.leads_html(rows, {})
 
 
 def test_no_leads_says_so(tmp_path):
-    assert "No test entries yet" in leads_view.html(leads_view.load(tmp_path), {})
+    assert "No test entries yet" in leads_view.leads_html(leads_view.load(tmp_path), {})
 
 
 @pytest.mark.parametrize("name", NEW)

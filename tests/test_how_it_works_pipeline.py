@@ -2,6 +2,7 @@
 three pictures): 1 the whole pipeline with a gate after each step, 2 the build loop, 3 where a
 check that is still open goes. The page view keeps one line that links here."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -25,6 +26,8 @@ def _running(root, prog=RUNNING):  # noqa: F811
     folder = root / "data/pages" / SLUG
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "progress.json").write_text(json.dumps(prog))
+    # a running build has a live process (audit 2026-12-05: progress.json alone is not enough)
+    (folder / "build.lock").write_text(str(os.getpid()))
 
 
 def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
