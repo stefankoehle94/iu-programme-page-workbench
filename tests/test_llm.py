@@ -153,3 +153,19 @@ def test_other_account_variables_are_stripped(fake_run, monkeypatch, var):
     calls = fake_run(GOOD)
     call()
     assert var not in calls[0][1]["env"]
+
+
+# ---------- audit 2026-12-05, security: the model name is never read as a flag ----------
+
+@pytest.mark.parametrize("bad", ["--dangerously-skip-permissions", "-p", "", "m 9", "m;rm", None])
+def test_plant_a_model_name_that_could_act_as_a_flag_is_refused_before_any_call(fake_run, bad):
+    calls = fake_run(GOOD)
+    with pytest.raises(llm.ClaudeUnavailable, match="model name"):
+        llm.claude_code_runner(system="SYS", user="U", schema=SCHEMA, model=bad)
+    assert calls == []
+
+
+@pytest.mark.parametrize("good", ["claude-opus-5-5", "claude-sonnet-5-5[1m]", "us.anthropic.claude-x:0", "m-9"])
+def test_known_good_model_names_still_run(fake_run, good):
+    fake_run(GOOD)
+    assert llm.claude_code_runner(system="SYS", user="U", schema=SCHEMA, model=good) == {"facts": []}

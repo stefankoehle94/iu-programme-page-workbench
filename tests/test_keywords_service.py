@@ -4,6 +4,7 @@ Fixtures are tiny and fake (programme slug "x", name "X-Kurs"). Planted errors a
 in this file; each is marked PLANTED with what it plants.
 """
 import copy
+from pathlib import Path
 import json
 
 import pytest
@@ -709,8 +710,9 @@ def test_planted_heading_target_in_section_without_heading_becomes_section(tmp_p
 
 
 def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sources, facts_path):
-    from pipeline.keywords.candidates import section_headings
-    heads = section_headings()
+    import yaml
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/build.yaml").read_text(encoding="utf-8"))
+    heads = {s["key"]: bool(s.get("heading") or s.get("heading_template")) for s in cfg["sections"]}
     d = run(tmp_path, sources, facts_path)
     assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")
 

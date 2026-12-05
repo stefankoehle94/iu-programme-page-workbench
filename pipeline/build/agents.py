@@ -4,9 +4,12 @@ A missing or malformed answer raises ValueError; the loop never guesses its way 
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import jsonschema
+
+from pipeline.llm import ClaudeRetryable
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "prompts"
@@ -71,17 +74,38 @@ JUDGE_SCHEMA = {
 ACTIVE_PROMPTS: dict[str, str] = {}
 
 
-def _call(name: str, schema: dict, runner, model: str, payload: dict) -> dict:
-    system = ACTIVE_PROMPTS.get(name) or (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
-    answer = runner(system=system, user=json.dumps(payload, ensure_ascii=False, indent=1),
-                    schema=schema, model=model)
-    if answer is None:
-        raise ValueError(f"{name}: model gave no structured answer")
-    try:
-        jsonschema.validate(answer, schema)
-    except jsonschema.ValidationError as e:
-        raise ValueError(f"{name}: answer does not fit the schema: {e.message}") from e
-    return answer
+class AnswerError(ValueError):
+    """The model answered nothing usable: no structured answer, or not the schema."""
+
+
+RETRY_PAUSE_S = 20   # one retry after a pause: empty / malformed answer, timeout, overload
+
+
+def _call(name: str, schema: dict, runner, model: str, payload: dict, system: str | None = None) -> dict:
+    """The agent's answer, checked against its schema. An empty or malformed answer, a timeout
+    or an overload is asked once more (audit 2026-12-05, never stuck); a second failure raises
+    with the agent's name. Not logged in / not installed (ClaudeUnavailable) is never retried."""
+    system = system or ACTIVE_PROMPTS.get(name) or (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
+    user = json.dumps(payload, ensure_ascii=False, indent=1)
+    for attempt in (1, 2):
+        try:
+            answer = runner(system=system, user=user, schema=schema, model=model)
+            if answer is None:
+                raise AnswerError(f"{name}: model gave no structured answer")
+            try:
+                jsonschema.validate(answer, schema)
+            except jsonschema.ValidationError as e:
+                raise AnswerError(f"{name}: answer does not fit the schema: {e.message}") from e
+            return answer
+        except AnswerError as e:
+            if attempt == 2:
+                raise AnswerError(f"{name}: failed twice: {e}") from e
+            time.sleep(RETRY_PAUSE_S)
+        except ClaudeRetryable as e:
+            if attempt == 2:
+                raise ClaudeRetryable(f"{name}: failed twice: {e}") from e
+            time.sleep(RETRY_PAUSE_S)
+    raise AssertionError("unreachable")
 
 
 def write(runner, model: str, payload: dict) -> dict:
@@ -97,15 +121,7 @@ def fresh_check(runner, model: str, payload: dict) -> dict:
     the finished page from scratch before release. Same rubric and schema as the judge."""
     system = ((PROMPTS / "fresh_check.md").read_text(encoding="utf-8") + "\n\n"
               + (PROMPTS / "judge.md").read_text(encoding="utf-8"))
-    answer = runner(system=system, user=json.dumps(payload, ensure_ascii=False, indent=1),
-                    schema=JUDGE_SCHEMA, model=model)
-    if answer is None:
-        raise ValueError("fresh_check: model gave no structured answer")
-    try:
-        jsonschema.validate(answer, JUDGE_SCHEMA)
-    except jsonschema.ValidationError as e:
-        raise ValueError(f"fresh_check: answer does not fit the schema: {e.message}") from e
-    return answer
+    return _call("fresh_check", JUDGE_SCHEMA, runner, model, payload, system=system)
 
 
 def revise(runner, model: str, payload: dict) -> dict:

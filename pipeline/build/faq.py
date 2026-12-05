@@ -26,6 +26,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
 
 ROOT = Path(__file__).resolve().parents[2]
 QUESTIONS = Path("data") / "questions"
@@ -42,7 +43,7 @@ def question_id(text: str) -> str:
 
 
 def path_for(slug: str, root: Path = ROOT) -> Path:
-    return root / QUESTIONS / f"{slug}.json"
+    return root / QUESTIONS / f"{segment(slug)}.json"
 
 
 def load_questions(slug: str, root: Path = ROOT) -> dict | None:
@@ -215,7 +216,7 @@ def log_changes(slug: str, entries: list[dict], root: Path = ROOT, now=None) -> 
     """data/questions/<slug>.changes.jsonl: one line per FAQ change, with its reason."""
     if not entries:
         return
-    p = root / QUESTIONS / f"{slug}.changes.jsonl"
+    p = root / QUESTIONS / f"{segment(slug)}.changes.jsonl"
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:
         for e in entries:

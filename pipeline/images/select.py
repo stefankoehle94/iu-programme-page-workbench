@@ -24,6 +24,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.images import reuse, stock
+from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = Path("config/images.yaml")
@@ -627,7 +628,7 @@ def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
         manifest, log = select(slug, root, rules)
         if manifest.get("mode") != "none":       # the brief's "none" means no pictures at all
             stock.fill(manifest, log, slug, _topic(slug, root), root, rules, load_facts(slug, root))
-        folder = root / reuse.IMAGES / slug
+        folder = root / reuse.IMAGES / segment(slug)
         problems = _copy_uploads([e for e in manifest["images"] if e.get("origin") == "upload"], slug, root, folder)
         problems += _download([e for e in manifest["images"] if e.get("origin") not in ("upload", "generated")],
                               folder, rules, keep_extra={e.get("file") for e in manifest["images"]})

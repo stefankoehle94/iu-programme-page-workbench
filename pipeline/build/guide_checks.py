@@ -38,8 +38,7 @@ def _soup(html):
     return BeautifulSoup(html or "", "html.parser")
 
 
-def _norm(t) -> str:
-    return " ".join(str(t or "").split())
+from pipeline.build.faq import norm as _norm   # one whitespace normaliser (audit 2026-12-05)
 
 
 def _guide(cfg) -> dict:

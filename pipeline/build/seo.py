@@ -32,8 +32,7 @@ PROPS = {   # every property the generator writes; anything else is a value with
 }
 
 
-def _norm(text) -> str:
-    return " ".join(str(text or "").split())
+from pipeline.build.faq import norm as _norm   # one whitespace normaliser (audit 2026-12-05)
 
 
 def _result(name, ok, issues, checked, kind="gate", **kw) -> CheckResult:

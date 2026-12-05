@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import yaml
+from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
 
 FEEDBACK_FILE = "feedback.jsonl"
 
@@ -33,7 +34,7 @@ def retire(root: Path, slug: str, wish_id: str) -> None:
         raise ValueError(f"no active wish {wish_id} for {slug}")
     from datetime import datetime, timezone
     from pipeline.decisions import append_decision
-    path = Path(root) / "data" / "pages" / slug / FEEDBACK_FILE
+    path = Path(root) / "data" / "pages" / segment(slug) / FEEDBACK_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -46,7 +47,7 @@ def retire(root: Path, slug: str, wish_id: str) -> None:
 
 def wishes(root: Path, slug: str, include_retired: bool = False) -> list[dict]:
     """The page's active wishes (retired ones only with include_retired)."""
-    path = Path(root) / "data" / "briefs" / f"{slug}.yaml"
+    path = Path(root) / "data" / "briefs" / f"{segment(slug)}.yaml"
     try:
         brief = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
@@ -70,7 +71,7 @@ def wishes(root: Path, slug: str, include_retired: bool = False) -> list[dict]:
 
 def read_log(pages_dir: Path, slug: str) -> list[dict]:
     """Every line of the page's feedback log; a broken line is skipped, never guessed."""
-    path = Path(pages_dir) / slug / FEEDBACK_FILE
+    path = Path(pages_dir) / segment(slug) / FEEDBACK_FILE
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except OSError:
@@ -106,7 +107,7 @@ def mark_done(pages_dir: Path, slug: str, fields: list[str]) -> None:
     if not fields:
         return
     from datetime import datetime, timezone
-    path = Path(pages_dir) / slug / FEEDBACK_FILE
+    path = Path(pages_dir) / segment(slug) / FEEDBACK_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with path.open("a", encoding="utf-8") as fh:

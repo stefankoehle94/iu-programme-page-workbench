@@ -64,6 +64,7 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
     return {k: out.get(k, "pass") for k in cat}
 
 
+# kept for tests/evals/test_evals.py: the check-eval API the eval suite runs (module doc, kind 1)
 def check_eval(row: str, good: dict, bad: dict, build_cfg: dict) -> dict:
     """One check's eval: counts only if it passes the good page and fails the bad one."""
     g, b = row_statuses(good, build_cfg).get(row), row_statuses(bad, build_cfg).get(row)

@@ -5,7 +5,7 @@ must catch, and a run over the real code (app/ and pipeline/) that must find not
   1 yaml.load without a safe loader            4 markup built from unescaped values (f-string, +, %, .format), st.html from a raw value
   2 shell=True, os.system, os.popen            5 vulture findings outside tests/vulture_allowlist.py
   3 hashlib md5/sha1 without usedforsecurity   6 bandit medium/high outside tests/bandit_allowlist.yaml
-  7 coverage below config/coverage_floors.yaml (opt-in: pytest --coverage-floors -m coverage_floor)
+  7 coverage: Build's tests/coverage_floor.py + config/coverage.yaml (planted cases here)
   8 golden files regenerated without a logged, reasoned update (tests/golden/GOLDEN_UPDATE.md)
 A programme name in code is tests/test_programme_agnostic.py (not repeated here).
 """
@@ -337,68 +337,36 @@ def test_plant_snapshot_without_a_reason_writes_nothing(monkeypatch):
     assert S.main([]) == 2 and S.main(["--reason", "x"]) == 2
 
 
-# ---------- 7 coverage floors (opt-in: slow) ----------
-# config/coverage_floors.yaml (Control 2026-12-05): total >= total_min, every module >=
-# module_min (allow_below: pure CLI entry points, each with a reason), and no module more than
-# max_drop points below its committed baseline. A module in the baseline that isn't measured
-# any more is a miss, never a pass.
+# ---------- 7 coverage floors: Build's checker (tests/coverage_floor.py, config/coverage.yaml) ----------
+# The run itself is slow and on request:
+#     pytest -q --cov=app --cov=pipeline --cov-report=json:coverage.json
+#     python -m tests.coverage_floor coverage.json
 
-FLOORS = REPO / "config" / "coverage_floors.yaml"
-
-
-def coverage_problems(files: dict, cfg: dict) -> list[str]:
-    """files: {path: {"covered": n, "statements": n}} -> what breaks the floors."""
-    out = []
-    pct = {f: round(100 * v["covered"] / v["statements"], 1) for f, v in files.items() if v["statements"]}
-    n = sum(v["statements"] for v in files.values())
-    total = round(100 * sum(v["covered"] for v in files.values()) / n, 1) if n else None
-    if total is None or total < cfg["total_min"]:
-        out.append(f"total {total} < {cfg['total_min']}")
-    allow = cfg.get("allow_below") or {}
-    for f, v in sorted(pct.items()):
-        if v < cfg["module_min"] and f not in allow:
-            out.append(f"{f}: {v} < {cfg['module_min']}")
-    for f, base in sorted((cfg.get("baseline") or {}).items()):
-        if f not in pct:
-            out.append(f"{f}: not measured (baseline {base})")
-        elif pct[f] < base - cfg["max_drop"]:
-            out.append(f"{f}: {pct[f]} dropped more than {cfg['max_drop']} from {base}")
-    for f, why in allow.items():
-        if not str(why or "").strip():
-            out.append(f"{f}: allowed below the floor without a reason")
-    return out
+def _report(**pct):
+    return {"files": {f: {"summary": {"percent_covered": v, "num_statements": 100,
+                                      "covered_lines": int(v)}} for f, v in pct.items()}}
 
 
-def test_plant_coverage_problems_are_caught():
-    cfg = {"total_min": 90, "module_min": 70, "max_drop": 2, "baseline": {"a.py": 95.0, "gone.py": 80.0},
-           "allow_below": {"cli.py": "pure CLI entry point", "bad.py": ""}}
-    files = {"a.py": {"covered": 92, "statements": 100}, "b.py": {"covered": 60, "statements": 100},
-             "cli.py": {"covered": 50, "statements": 100}}
-    got = coverage_problems(files, cfg)
-    assert "total 67.3 < 90" in got and "b.py: 60.0 < 70" in got
-    assert "a.py: 92.0 dropped more than 2 from 95.0" in got and "gone.py: not measured (baseline 80.0)" in got
-    assert "bad.py: allowed below the floor without a reason" in got
-    assert not [g for g in got if g.startswith("cli.py")]
-    assert coverage_problems({"a.py": {"covered": 94, "statements": 100}},
-                             {**cfg, "baseline": {"a.py": 95.0}, "allow_below": {}}) == []
+def test_plant_coverage_floors_catch_each_miss():
+    from tests.coverage_floor import below
+    cfg = {"module_min": 70, "total_min": 90, "max_drop": 2, "areas": ["app", "pipeline/run.py"],
+           "allow_below": {"pipeline/run.py": "pure CLI entry point"},
+           "baseline": {"app/a.py": 95.0, "app/gone.py": 80.0}}
+    got = below(_report(**{"app/a.py": 92.0, "app/b.py": 60.0, "pipeline/run.py": 50.0}), cfg)
+    assert "app/b.py: 60% < 70%" in got                          # under the module floor
+    assert not [g for g in got if g.startswith("pipeline/run.py")]  # allowed, with a reason
+    assert any(g.startswith("app/a.py: 92.0% fell more than 2") for g in got)
+    assert "app/gone.py: not measured (baseline 80.0%)" in got
+    assert any(g.startswith("total:") for g in got)
+    assert below(_report(**{"x/y.py": 99.0}), cfg) == [
+        "no measured file in the configured areas: coverage not run (never a pass)"]
+    cfg["allow_below"] = {"pipeline/run.py": ""}
+    assert "pipeline/run.py: allowed below the floor without a reason" in below(
+        _report(**{"pipeline/run.py": 95.0}), cfg)
 
 
-def measured(report: dict) -> dict:
-    """coverage.py's json report -> {repo-relative path: {covered, statements}}."""
-    return {Path(k).as_posix(): {"covered": v["summary"]["covered_lines"],
-                                 "statements": v["summary"]["num_statements"]}
-            for k, v in report["files"].items()}
-
-
-@pytest.mark.coverage_floor
-def test_coverage_floors(tmp_path):
-    if not FLOORS.exists():
-        pytest.skip("not run: no floors (config/coverage_floors.yaml)")
-    cfg = yaml.safe_load(FLOORS.read_text(encoding="utf-8"))
-    report = tmp_path / "cov.json"
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                        "-m", "not coverage_floor", "--cov=app", "--cov=pipeline",
-                        f"--cov-report=json:{report}"], cwd=REPO, capture_output=True,
-                       text=True, timeout=3600)
-    assert report.exists(), r.stdout[-2000:]
-    assert coverage_problems(measured(json.loads(report.read_text())), cfg) == []
+def test_every_baseline_module_is_in_an_area():
+    cfg = yaml.safe_load((REPO / "config/coverage.yaml").read_text(encoding="utf-8"))
+    areas = tuple(cfg["areas"])
+    assert [f for f in cfg.get("baseline") or {} if not f.startswith(areas)] == []
+    assert [f for f in cfg.get("allow_below") or {} if not f.startswith(areas)] == []

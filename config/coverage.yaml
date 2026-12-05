@@ -1,0 +1,58 @@
+# Test coverage floors (Control audit 2026-12-05). Dev only: read by tests/coverage_floor.py
+# after a `pytest --cov` run, never by the pipeline. A module or area below its floor fails.
+module_min: 70          # every module, in percent of statements
+total_min: 90           # all areas together
+areas:                  # the Build pages area; other sessions add theirs
+  - pipeline/build
+  - pipeline/checks
+  - pipeline/images
+  - pipeline/keywords
+  - pipeline/lighthouse.py
+  - pipeline/llm.py
+  # the Workbench area (iu13 audit 2026-12-05)
+  - app
+  - pipeline/create.py
+  - pipeline/step_gates.py
+  - pipeline/serve
+  - pipeline/run.py
+max_drop: 2             # no module may fall more than this below its baseline (in points)
+allow_below:            # pure CLI entry points under module_min, each with its reason
+  pipeline/run.py: "CLI wiring; its untested part (facts and fetch orchestration) needs the network and the model; the logic it calls is tested in pipeline/facts, fetch and extract, its error paths in tests/test_run_cli_errors.py"
+baseline:               # percent per module at the audit run; raise when a module improves
+  app/advice.py: 98.9
+  app/briefs.py: 92.3
+  app/chat_evals.py: 89.1
+  app/data.py: 94.0
+  app/exception_view.py: 98.9
+  app/fact_view.py: 100.0
+  app/facts.py: 98.0
+  app/faq_view.py: 92.9
+  app/keywords.py: 100.0
+  app/leads_view.py: 95.7
+  app/loop_view.py: 99.2
+  app/main.py: 73.9
+  app/missing_facts.py: 100.0
+  app/overview.py: 97.2
+  app/page_checks.py: 98.3
+  app/page_feedback.py: 93.8
+  app/page_picker.py: 96.2
+  app/pages_index.py: 100.0
+  app/patterns.py: 96.5
+  app/rationale.py: 97.6
+  app/refresh_view.py: 87.5
+  app/request_agent.py: 96.4
+  app/review.py: 98.1
+  app/rules.py: 98.3
+  app/run_text.py: 100.0
+  app/runner.py: 93.8
+  app/source_checks.py: 97.9
+  app/spend_view.py: 80.2
+  app/theme.py: 100.0
+  app/ui.py: 100.0
+  app/workflow.py: 100.0
+  pipeline/create.py: 93.1
+  pipeline/run.py: 64.0
+  pipeline/serve/leads.py: 94.3
+  pipeline/serve/pages.py: 100.0
+  pipeline/serve/server.py: 90.7
+  pipeline/step_gates.py: 96.9

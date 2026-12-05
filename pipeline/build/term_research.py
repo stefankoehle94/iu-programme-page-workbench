@@ -197,11 +197,7 @@ def load_log(root: Path) -> dict:
         return {}
 
 
-def _write(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+from pipeline.images.stock import _write_atomic as _write   # one atomic writer (audit 2026-12-05)
 
 
 def fingerprint(root: Path, sources_cfg: dict, cfg: dict) -> str:
