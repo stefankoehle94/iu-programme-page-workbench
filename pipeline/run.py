@@ -147,7 +147,8 @@ def _discover_sources(slug: str) -> tuple[list[dict], set[str]]:
                    renderer=playwright_renderer(),
                    pause_seconds=settings.get("pause_seconds", 1.0),
                    backoff_seconds=settings.get("backoff_seconds", 2.0),
-                   user_agent=settings.get("user_agent", DEFAULT_USER_AGENT))
+                   user_agent=settings.get("user_agent", DEFAULT_USER_AGENT),
+                   quality=load_quality())             # E5 for discovered pages too (2026-12-05)
     now = latest(load_decisions(DECISIONS_DIR, slug))
     for d in res["decisions"]:
         subject = f"source:{d['rule']}:{d['field']}"

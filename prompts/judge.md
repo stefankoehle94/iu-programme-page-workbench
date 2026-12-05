@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 14 (2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 15 (2026-12-05: `not_for_models`; v14 2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -80,6 +80,9 @@ The `hook` (when the payload has one, as sentence id `hook`) is a framing line: 
 claim, number or promise; a hook that does is `framing_has_claim`. An FAQ answer to a yes/no
 question that doesn't open with „Ja" or „Nein" is a `style` tone finding (evidence: its first
 words); the code checks it too.
+
+## Study models with their own value (2026-12-05)
+A cited fact with `not_for_models` doesn't hold for those study models. A sentence that says its value for one of them (or for the whole programme including them) is `partly`, with the fix: use that model's own value.
 
 ## Hard-fact copy (guideline update 2026-12-04)
 Code counts C5 (a section leads with a cited fact), C6 (a fact in every paragraph), C7 (the filler list) and C9 („flexibel" needs a number). You judge what code can't, as `style` findings with a concrete rewrite: **C1** a heading or first sentence that buries its key word; **C2** a fact with no word on what it means for the reader; **C4** microcopy near a button or form that no fact backs („unverbindlich" without a fact); **C5** a first sentence that leads with a minor fact while the decisive one comes later. Never ask for a fact the page doesn't have.

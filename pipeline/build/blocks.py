@@ -147,6 +147,27 @@ def _model_facts(facts, model, names, field):
     return [f for f in _by_field(facts, field) if family(f.get("model"), names) == model]
 
 
+def all_models_for(facts, field: str, model: str, names=()) -> list[dict]:
+    """The all-models facts of a field that still hold for this study model. Only a fact Facts
+    resolved per model counts: it is marked superseded_for the models (or variants, compared
+    by family) that have their own value (rule model_specific, 2026-12-05); a plain all-models
+    fact keeps its old place, so existing pages don't change."""
+    out = []
+    for f in _by_field(facts, field):
+        sup = f.get("superseded_for") or []
+        if f.get("model") or not sup:
+            continue
+        if model in sup or model in {family(x, names) for x in sup}:
+            continue
+        out.append(f)
+    return sorted(out, key=lambda x: x["id"])
+
+
+def model_values(facts, model, names, field) -> list[dict]:
+    """A study model's own facts for a field; without any, the all-models ones that hold for it."""
+    return _model_facts(facts, model, names, field) or all_models_for(facts, field, model, names)
+
+
 def build_model_cards(facts, links: dict) -> list[dict]:
     names = layers(facts)
     cards = []
@@ -155,7 +176,7 @@ def build_model_cards(facts, links: dict) -> list[dict]:
         who = _model_facts(facts, m, names, "target_group")
         bullets, bullet_ids, ids = [], [], [f["id"] for f in what[:1] + who[:1]]
         for field in ("duration", "study_start", "funding"):
-            for f in sorted(_model_facts(facts, m, names, field), key=lambda x: x["id"]):
+            for f in sorted(model_values(facts, m, names, field), key=lambda x: x["id"]):
                 if len(bullets) >= MAX_BULLETS:
                     break
                 rest = f["model"][len(m):].strip() if f.get("model") else ""
@@ -197,6 +218,19 @@ def build_cost_time(facts, links: dict | None = None) -> dict:
             r = row(f["model"])
             if r[col] is None:
                 r[col] = cell(f)
+    # a model without its own value: the all-models fact that still holds for it (superseded_for)
+    for m in names:
+        mine = [r for r in rows.values() if r["model"] == m]
+        for field, col in (("duration", "duration"), ("weekly_hours", "weekly_hours"), ("price", "price")):
+            if any(r[col] for r in mine):
+                continue
+            general = [f for f in all_models_for(facts, field, m, names)
+                       if field != "price" or is_regular_price(f)]
+            if not general:
+                continue
+            for r in mine or [row(m)]:
+                r[col] = cell(general[0])
+            mine = [r for r in rows.values() if r["model"] == m]
     for r in rows.values():                      # a model's start applies to each of its rows
         st = [f for f in _by_field(facts, "study_start") if family(f.get("model"), names) == r["model"]]
         if st:

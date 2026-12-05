@@ -133,10 +133,13 @@ def pick_result(rule: dict, programme: dict, html: str, base_url: str):
 
 def discover(programme: dict, rules: list[dict], sources_cfg: dict, out_dir: Path, *,
              renderer=None, transport=None, pause_seconds: float = 1.0,
-             backoff_seconds: float = 2.0, user_agent: str | None = None) -> dict:
-    """Find, fetch and check the independent pages for one programme."""
+             backoff_seconds: float = 2.0, user_agent: str | None = None,
+             quality: dict | None = None) -> dict:
+    """Find, fetch and check the independent pages for one programme. quality: E5 snapshot
+    quality (config/snapshot_quality.yaml): a cookie wall or error page is never saved."""
     kw = {"transport": transport, "pause_seconds": pause_seconds, "renderer": renderer,
-          "backoff_seconds": backoff_seconds, "manifest_name": "manifest_discover.json"}
+          "backoff_seconds": backoff_seconds, "manifest_name": "manifest_discover.json",
+          **({"quality": quality} if quality else {})}
     if user_agent:
         kw["user_agent"] = user_agent
     pages, decisions = [], []
@@ -165,9 +168,10 @@ def discover(programme: dict, rules: list[dict], sources_cfg: dict, out_dir: Pat
                                   _failure(m, url)})
             continue
         search = search_url_for(rule, programme)
+        # a search results page is a list, not a content page: no E5 quality check (2026-12-05)
         m = fetch_all([], [], sources_cfg, out_dir, independent=[
             {"url": search, "programme": slug, "render": bool(rule.get("render")),
-             "role": "search", "rule": rule["id"]}], **kw)
+             "role": "search", "rule": rule["id"]}], **{k: v for k, v in kw.items() if k != "quality"})
         sid = m["independent"][0]["id"]
         if not sid:
             decisions.append({**base, "action": "none", "url": search,

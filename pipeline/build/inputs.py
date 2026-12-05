@@ -64,6 +64,10 @@ def _brief(f: dict) -> dict:
     out = {"id": f["id"], "field": f["field"], "model": f.get("model"), "quote": f["quote"],
            "statement": f.get("statement") or None, "authority": f.get("authority"),
            "price_kind": (f.get("evidence") or {}).get("price_kind")}
+    if f.get("superseded_for"):
+        # an all-models fact that these study models replace with their own value (Facts,
+        # rule model_specific, 2026-12-05): never said for them
+        out["not_for_models"] = list(f["superseded_for"])
     src = f.get("source") if isinstance(f.get("source"), dict) else {}
     if f.get("authority") == "external" and src.get("publisher"):
         # the sentence names who measured it and for when (style guide 6a, fact_model Q1)

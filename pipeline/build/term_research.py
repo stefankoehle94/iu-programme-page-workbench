@@ -227,8 +227,12 @@ class Researcher:
     def __init__(self, root: Path, sources_cfg: dict, cfg: dict, *, fetch=None,
                  programme_name: str = "", today: str | None = None, known_ids=()):
         self.root, self.sources_cfg, self.cfg = Path(root), sources_cfg, dict(cfg or {})
-        self.fetch = fetch or (lambda urls: fetch_pages(
-            urls, sources_cfg, self.root / "data" / "glossary" / "sources"))
+        from pipeline.snapshot_quality import load_quality
+        out = self.root / "data" / "glossary" / "sources"
+        # pages get the E5 quality check (a cookie wall is never a definition); a sitemap is
+        # XML, not a content page, so it's read without it (2026-12-05)
+        self.fetch = fetch or (lambda urls: fetch_pages(urls, sources_cfg, out, quality=load_quality()))
+        self.fetch_sitemaps = fetch or (lambda urls: fetch_pages(urls, sources_cfg, out))
         self.programme_name = programme_name
         self.today = today or date.today().isoformat()
         self.known_ids = set(known_ids)
@@ -345,7 +349,7 @@ class Researcher:
         return out
 
     def _read(self, urls: list[str]) -> dict:
-        got = self.fetch(urls) if urls else {}
+        got = self.fetch_sitemaps(urls) if urls else {}
         out = {}
         for u in urls:
             if got.get(u):

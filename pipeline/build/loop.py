@@ -662,7 +662,10 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
         return [{"id": i, "field": facts_by_id[i]["field"], "model": facts_by_id[i].get("model"),
                  "quote": facts_by_id[i]["quote"], "authority": facts_by_id[i].get("authority"),
                  "source_url": source_urls.get(facts_by_id[i].get("source_id")),
-                 "publisher": src(i).get("publisher"), "data_as_of": src(i).get("data_as_of")}
+                 "publisher": src(i).get("publisher"), "data_as_of": src(i).get("data_as_of"),
+                 # an all-models fact some study models replace with their own (2026-12-05)
+                 **({"not_for_models": list(facts_by_id[i]["superseded_for"])}
+                    if facts_by_id[i].get("superseded_for") else {})}
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
