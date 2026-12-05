@@ -148,3 +148,24 @@ def test_overview_says_when_the_user_file_is_broken(tmp_path, monkeypatch):
     monkeypatch.setenv("WORKBENCH_ROOT", str(tmp_path))
     at = _run(screen="overview")
     assert any("Programmes not shown" in w.value for w in at.warning)
+
+
+# ---------- no restart needed: caches follow the programme files ----------
+
+def test_plant_a_chat_programme_is_seen_without_a_restart(root, monkeypatch):
+    """questions.py cached the programme names per process: a programme added in the chat was
+    unseen until the Workbench restarted (a small stuck state, Control 2026-12-05)."""
+    from pipeline import questions
+    monkeypatch.setattr(questions, "ROOT", root)
+    assert questions._programme_names() == ["Alt"]
+    registry.add_user_programme(root, {"slug": "neu", "name": "Neu"})
+    assert questions._programme_names() == ["Alt", "Neu"]           # the very next call
+    (root / "config/programmes.yaml").write_text(CONFIG.replace("Alt", "Alt Neu-Name"))
+    assert questions._programme_names() == ["Alt Neu-Name", "Neu"]  # a config edit too
+
+
+def test_files_version_changes_with_either_file(root):
+    v0 = registry.files_version(root)
+    registry.add_user_programme(root, {"slug": "neu", "name": "Neu"})
+    v1 = registry.files_version(root)
+    assert v1 != v0 and registry.files_version(root) == v1

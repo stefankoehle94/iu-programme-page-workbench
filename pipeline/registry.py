@@ -70,6 +70,20 @@ def programme_list(root=ROOT) -> list[dict]:
     return list(merged.values())
 
 
+def files_version(root=ROOT) -> tuple:
+    """Changes whenever either programmes file changes (mtime and size; None = no file).
+    A cache of anything read from the programmes keys on this, so a programme added in the
+    chat is seen at once, without a restart (Control 2026-12-05)."""
+    out = []
+    for rel in (CONFIG_FILE, USER_FILE):
+        try:
+            st = (Path(root) / rel).stat()
+            out.append((st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append(None)
+    return tuple(out)
+
+
 def programme(slug: str, root=ROOT) -> dict | None:
     return next((p for p in programme_list(root) if p["slug"] == slug), None)
 

@@ -89,14 +89,17 @@ def about_programme(question: str, programme_name: str | None, cfg: dict) -> boo
     return not any(re.search(m, question) for m in cfg.get("specific_markers") or [])
 
 
-@lru_cache(maxsize=1)
-def _programme_names_cached() -> tuple:
+@lru_cache(maxsize=4)
+def _programme_names_cached(root: str, version: tuple) -> tuple:
     from pipeline import registry
-    return tuple(p.get("name") for p in registry.programme_list(ROOT) if p.get("name"))
+    return tuple(p.get("name") for p in registry.programme_list(root) if p.get("name"))
 
 
 def _programme_names() -> list[str]:
-    return list(_programme_names_cached())
+    """Cached per version of the programmes files: a programme added in the chat is seen by
+    the next call, no restart (registry.files_version)."""
+    from pipeline import registry
+    return list(_programme_names_cached(str(ROOT), registry.files_version(ROOT)))
 
 
 def _names(question: str, programme_name: str | None) -> bool:
