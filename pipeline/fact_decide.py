@@ -167,9 +167,9 @@ def _context(f: dict, sources_dir: Path) -> str:
 # ---------- the decision step ----------
 
 def _rules() -> dict:
-    import yaml
-    path = Path(__file__).resolve().parent.parent / "config" / "fact_fields.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))["rules"]
+    """config/fact_fields.yaml rules (one loader: pipeline.facts.load_rules; kept as a name so
+    tests can switch single rules off)."""
+    return load_rules()
 
 
 KIND_RANK = {k: i for i, k in enumerate(_rules().get("conflict_page_order",

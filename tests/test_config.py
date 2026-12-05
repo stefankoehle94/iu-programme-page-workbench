@@ -3,6 +3,8 @@ from pathlib import Path
 
 import yaml
 
+ROOT = Path(__file__).resolve().parent.parent
+
 CONFIG = Path(__file__).resolve().parent.parent / "config"
 
 
@@ -30,10 +32,18 @@ def test_programmes():
     """programmes.yaml lists programmes with unique slugs and no study models."""
     programmes = load("programmes.yaml")["programmes"]
     assert isinstance(programmes, list) and programmes
+    briefs = ROOT / "data" / "briefs"
     for p in programmes:
-        for key in ("slug", "name", "degree", "hub_url"):
+        for key in ("slug", "name", "degree"):
             assert p.get(key), f"programme missing {key}: {p}"
-        assert p["hub_url"].startswith("https://")
+        # the user 2026-12-04: "We should not need an existing page to create a new one" -
+        # an empty hub_url is fine when the programme has a brief (its page is looked up in
+        # iu.de's navigation, or the brief alone is the source)
+        if p.get("hub_url"):
+            assert p["hub_url"].startswith("https://")
+        else:
+            assert (briefs / f"{p['slug']}.yaml").exists() or p.get("brief"), \
+                f"programme without hub_url needs a brief: {p['slug']}"
         assert "models" not in p and "study_models" not in p
     slugs = [p["slug"] for p in programmes]
     assert len(slugs) == len(set(slugs)), "duplicate slugs"

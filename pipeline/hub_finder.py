@@ -3,8 +3,8 @@
 
 iu.de's navigation (in every saved iu.de page) links each programme as /bachelor/<x>/ or
 /master/<x>/ with the programme's name as link text. A link counts when its text IS the
-programme's full name ("(B.Sc.)"-style suffixes and counts ignored, so
-"Wirtschaftsinformatik" is never "Informatik") and its level matches the degree (config
+programme's full name ("(B.Sc.)"-style suffixes and counts ignored; a name that merely
+contains it, e.g. "Wirtschafts<name>", never matches) and its level matches the degree (config
 fact_fields.yaml degree_levels: B.* -> bachelor, M.* -> master; unknown degree -> both).
 Exactly one URL -> picked; none or several -> no page, never a guess. The result names every
 candidate and the reason, for the decision log.
