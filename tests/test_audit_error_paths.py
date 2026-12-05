@@ -1,171 +1,142 @@
-"""Error paths of browser.py and reproduce.py (code audit 2026-12-05: coverage floors, never
-stuck). No real browser and no real create run: fakes only."""
-import sys
-import types
+"""Error paths of the low-coverage modules (Control audit 2026-12-05: keywords CLI, terms,
+lighthouse). Each failure ends in a message and an exit code, never a crash or a guess.
+No network, no Chrome, no live data/."""
+import json
+import subprocess
+from datetime import datetime, timezone
 
 import pytest
 
-from pipeline import browser, reproduce
+from pipeline import lighthouse as L
+from pipeline.build import terms as T
+from pipeline.keywords import __main__ as kw_cli
+
+# ---------- python -m pipeline.keywords ----------
 
 
-# ---------------- browser.py ----------------
-
-def _fake_playwright(monkeypatch, *, exe_exists=True, goto_status=200, idle_raises=False,
-                     start_raises=False):
-    calls = {"aborted": [], "continued": [], "closed": 0}
-
-    class Route:
-        def __init__(self, url):
-            self.request = types.SimpleNamespace(url=url)
-
-        def continue_(self):
-            calls["continued"].append(self.request.url)
-
-        def abort(self):
-            calls["aborted"].append(self.request.url)
-
-    class Page:
-        url = "https://web.arbeitsagentur.de/x"
-
-        def route(self, pattern, handler):
-            handler(Route("https://web.arbeitsagentur.de/data.json"))
-            handler(Route("https://tracker.example/t.js"))
-
-        def goto(self, url, **kw):
-            return types.SimpleNamespace(status=goto_status) if goto_status else None
-
-        def wait_for_load_state(self, *a, **k):
-            if idle_raises:
-                raise TimeoutError("still polling")
-
-        def wait_for_timeout(self, ms):
-            pass
-
-        def content(self):
-            return "<html><main><h1>ok</h1></main></html>"
-
-    class Browser:
-        def new_page(self, **kw):
-            return Page()
-
-        def close(self):
-            calls["closed"] += 1
-
-    class PW:
-        chromium = types.SimpleNamespace(
-            executable_path="/bin/sh" if exe_exists else "/no/such/browser",
-            launch=lambda: Browser())
-
-        def __enter__(self):
-            if start_raises:
-                raise RuntimeError("cannot start")
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-    sync_api = types.ModuleType("playwright.sync_api")
-    sync_api.sync_playwright = lambda: PW()
-    pkg = types.ModuleType("playwright")
-    monkeypatch.setitem(sys.modules, "playwright", pkg)
-    monkeypatch.setitem(sys.modules, "playwright.sync_api", sync_api)
-    return calls
+def test_plant_an_unknown_programme_exits_with_a_plain_message(monkeypatch):
+    def boom(*a, **k):
+        raise ValueError("unknown programme 'x'")
+    monkeypatch.setattr(kw_cli, "run_for_programme", boom)
+    with pytest.raises(SystemExit, match="keywords failed: unknown programme"):
+        kw_cli.main(["x"])
 
 
-def test_no_playwright_means_no_renderer(monkeypatch):
-    monkeypatch.setitem(sys.modules, "playwright", None)
-    monkeypatch.setitem(sys.modules, "playwright.sync_api", None)
-    assert browser.playwright_renderer() is None
+def test_a_dry_run_prints_the_plan_and_the_block_reason(monkeypatch, capsys):
+    plan = {"endpoint": "e", "requested": 3, "cached": 1, "to_fetch": ["a b"], "too_long": [],
+            "estimate_usd": 0.01, "spent_usd": 0.0, "total_cap_usd": 0.5, "remaining_usd": 0.5,
+            "per_run_cap_usd": 0.1, "would_send": False, "block_reason": "per-run cap"}
+    monkeypatch.setattr(kw_cli, "run_for_programme", lambda *a, **k: {"dry_run": plan})
+    kw_cli.main(["x", "--volume", "dry-run"])
+    out = capsys.readouterr().out
+    assert "DRY RUN" in out and "  - a b" in out and "blocked: per-run cap" in out
 
 
-def test_no_browser_binary_means_no_renderer(monkeypatch):
-    _fake_playwright(monkeypatch, exe_exists=False)
-    assert browser.playwright_renderer() is None
+def test_a_normal_run_lists_each_keyword(monkeypatch, capsys):
+    rows = [{"priority": "primary", "target": "page", "section": "hero", "volume": None, "keyword": "k1"},
+            {"priority": "long_tail", "target": "faq", "section": "faq", "volume": 40, "keyword": "k2"}]
+    monkeypatch.setattr(kw_cli, "run_for_programme", lambda *a, **k: {"keywords": rows, "programme": "x"})
+    kw_cli.main(["x"])
+    out = capsys.readouterr().out
+    assert "k1" in out and " 40 " in out and "2 keywords -> data/keywords/x.json" in out
 
 
-def test_browser_that_cannot_start_means_no_renderer(monkeypatch):
-    _fake_playwright(monkeypatch, start_raises=True)
-    assert browser.playwright_renderer() is None
+# ---------- terms: verify and explain ----------
+
+E = {"id": "t1", "term": "ECTS", "url": "https://www.kmk.org/a", "quote": "ECTS  sind Punkte",
+     "definition": "Punkte"}
 
 
-def test_render_blocks_other_hosts_and_closes_the_browser(monkeypatch):
-    calls = _fake_playwright(monkeypatch, idle_raises=True)
-    render = browser.playwright_renderer(settle_ms=0)
-    final, html, status = render("https://web.arbeitsagentur.de/x", "ua",
-                                 lambda h: h == "web.arbeitsagentur.de")
-    assert status == 200 and "<h1>ok</h1>" in html
-    assert calls["aborted"] == ["https://tracker.example/t.js"] and calls["closed"] == 1
+def test_plant_verify_reports_no_source_a_fetch_error_and_a_missing_quote():
+    def fetch(url):
+        if url.endswith("/down"):
+            raise OSError("timeout")
+        return "Hier: ECTS sind Punkte."
+    res = T.verify_terms([{"id": "n"}, {**E, "id": "d", "url": "https://x/down"},
+                          {**E, "id": "m", "quote": "nicht da"}, E], fetch)
+    got = {r["id"]: r for r in res}
+    assert got["n"]["why"] == "no source" and "could not read the source: timeout" in got["d"]["why"]
+    assert got["m"]["ok"] is False and got["t1"]["ok"] is True      # whitespace squashed
 
 
-def test_render_without_a_response_reports_status_0(monkeypatch):
-    _fake_playwright(monkeypatch, goto_status=None)
-    render = browser.playwright_renderer(settle_ms=0)
-    assert render("https://web.arbeitsagentur.de/x", "ua")[2] == 0
+def test_explain_requests_only_from_plain_word_fixes_without_an_entry():
+    tone = [{"rule": "plain_words", "evidence": "„Modulhandbuch“", "fix": "Erklär kurz, was das ist."},
+            {"rule": "style", "evidence": "X", "fix": "Erklär X."},
+            {"rule": "jargon", "evidence": "Modulhandbuch", "fix": "Erläutere es."}]
+    assert T.explain_requests(tone, []) == ["Modulhandbuch"]
 
 
-# ---------------- reproduce.py ----------------
-
-def test_reproduce_crash_is_not_run(monkeypatch, tmp_path, capsys):
-    monkeypatch.setattr(reproduce, "ROOT", tmp_path)
-    monkeypatch.setattr(reproduce.subprocess, "run",
-                        lambda *a, **k: types.SimpleNamespace(returncode=1))
-    assert reproduce.main(["--here"]) == 2
-    assert "NOT RUN" in capsys.readouterr().out
-
-
-def test_reproduce_nothing_watched_is_not_a_pass(monkeypatch, tmp_path, capsys):
-    monkeypatch.setattr(reproduce, "ROOT", tmp_path)
-    monkeypatch.setattr(reproduce.subprocess, "run",
-                        lambda *a, **k: types.SimpleNamespace(returncode=0))
-    monkeypatch.setattr(reproduce, "state", lambda root, cfg: {})
-    assert reproduce.main(["--here"]) == 2
-    assert "not run" in capsys.readouterr().out.lower()
+def test_terms_cli_usage_and_a_bad_entry_exit_codes(monkeypatch, capsys):
+    assert T.main([]) == 2 and "usage" in capsys.readouterr().out
+    monkeypatch.setattr(T, "load_all", lambda: [E])
+    monkeypatch.setattr(T, "usable_terms", lambda entries, src: (entries, [{"id": "g", "why": "no source"}]))
+    monkeypatch.setattr(T, "_fetch_text", lambda url: "anderer Text")
+    assert T.main(["verify"]) == 1
+    out = capsys.readouterr().out
+    assert "BAD t1" in out and "gap g" in out
+    monkeypatch.setattr(T, "_fetch_text", lambda url: "ECTS sind Punkte")
+    assert T.main(["verify"]) == 0
 
 
-@pytest.mark.parametrize("second,code,word", [(("json", {"a": 1}), 0, "REPRODUCIBLE"),
-                                              (("json", {"a": 2}), 1, "NOT REPRODUCIBLE")])
-def test_reproduce_compares_two_runs(monkeypatch, tmp_path, capsys, second, code, word):
-    monkeypatch.setattr(reproduce, "ROOT", tmp_path)
-    monkeypatch.setattr(reproduce.subprocess, "run",
-                        lambda *a, **k: types.SimpleNamespace(returncode=0))
-    states = iter([{"f": ("json", {"a": 1})}, {"f": second}])
-    monkeypatch.setattr(reproduce, "state", lambda root, cfg: next(states))
-    assert reproduce.main(["--here"]) == code
-    assert word in capsys.readouterr().out
+def test_fetch_text_uses_a_saved_snapshot_before_the_web(tmp_path, monkeypatch):
+    d = tmp_path / "data" / "sources" / "src_a"
+    d.mkdir(parents=True)
+    (d / "meta.json").write_text(json.dumps({"url": "https://www.kmk.org/a"}))
+    (d / "text.txt").write_text("gespeichert")
+    monkeypatch.setattr(T, "ROOT", tmp_path)
+    import requests
+    monkeypatch.setattr(requests, "get", lambda *a, **k: pytest.fail("no network"))
+    assert T._fetch_text("https://www.kmk.org/a") == "gespeichert"
 
 
-def test_copy_repo_skips_the_listed_folders(monkeypatch, tmp_path):
-    src = tmp_path / "src"
-    (src / "keep").mkdir(parents=True)
-    (src / "keep" / "a.txt").write_text("a")
-    skip = next(iter(reproduce.COPY_SKIP))
-    (src / skip).mkdir()
-    monkeypatch.setattr(reproduce, "ROOT", src)
-    out = reproduce._copy_repo(tmp_path / "dst")
-    assert (out / "keep" / "a.txt").exists() and not (out / skip).exists()
+def test_plant_robots_disallow_stops_the_live_fetch(tmp_path, monkeypatch):
+    monkeypatch.setattr(T, "ROOT", tmp_path)
+    import requests
+
+    class R:
+        status_code, text = 200, "User-agent: *\nDisallow: /\n"
+    monkeypatch.setattr(requests, "get", lambda *a, **k: R())
+    with pytest.raises(RuntimeError, match="robots"):
+        T._fetch_text("https://www.kmk.org/b")
 
 
-def test_state_and_diff_name_each_kind_of_change(tmp_path):
-    cfg = {"watch": ["d/*"], "ignore_keys": ["at"], "ignore_keys_in": {"d/b.json": ["x"]}}
-    d = tmp_path / "d"
-    d.mkdir()
-    (d / "a.json").write_text('{"k": 1, "at": "t1", "l": [1, 2]}')
-    (d / "b.json").write_text('{"x": 1, "y": 1}')
-    (d / "c.jsonl").write_text('{"at": 1}\n')
-    (d / "t.txt").write_text("hello world")
-    (d / "bad.json").write_text("{not json")
-    (d / "gone.txt").write_text("x")
-    before = reproduce.state(tmp_path, cfg)
-    (d / "a.json").write_text('{"k": 1, "at": "t2", "l": [1, 3], "new": 1}')
-    (d / "b.json").write_text('{"x": 2, "y": 1}')                # ignored key only
-    (d / "c.jsonl").write_text('{"at": 1}\n{"at": 2}\nnot json\n')
-    (d / "t.txt").write_text("hello there")
-    (d / "gone.txt").unlink()
-    (d / "added.txt").write_text("y")
-    diffs = " | ".join(reproduce.diff_states(before, reproduce.state(tmp_path, cfg)))
-    assert "d/a.json: l[1]" in diffs and "d/b.json" not in diffs
-    assert "1 → 3 lines" in diffs and "text differs at character 6" in diffs
-    assert "removed by the second run" in diffs and "added by the second run" in diffs
-    assert reproduce._first_diff({"l": [1, 2]}, {"l": [1, 3]}) == "l[1]"
-    assert reproduce._first_diff([1], [1, 2]) == " (1 → 2 items)"
-    assert reproduce._first_diff(1, "1") == "(whole file)"
+# ---------- lighthouse: every failure is an error entry, never a score ----------
+
+CFG = {"categories": ["performance"], "form_factors": ["mobile"], "timeout_seconds": 5}
+
+
+@pytest.mark.parametrize("run,why", [
+    (lambda a, t, c: (_ for _ in ()).throw(subprocess.TimeoutExpired("lh", 5)), "did not run"),
+    (lambda a, t, c: (1, ""), "exited with 1"),
+    (lambda a, t, c: (0, "not json"), "not JSON"),
+    (lambda a, t, c: (0, "[1]"), "not a report"),
+    (lambda a, t, c: (0, json.dumps({"runtimeError": {"message": "DNS"}})), "could not load the page: DNS"),
+], ids=["timeout", "exit_code", "not_json", "not_a_dict", "runtime_error"])
+def test_plant_each_lighthouse_failure_is_an_error_entry(run, why):
+    assert why in L.audit_one("http://x/", "mobile", CFG, chrome=None, run=run)["error"]
+
+
+def test_a_crashing_audit_or_a_used_up_budget_never_stops_the_batch(tmp_path):
+    def crash(a, t, c):
+        raise KeyError("bug")
+    assert "Lighthouse failed: KeyError" in L._safe_audit("u", "mobile", CFG, None, crash, None)["error"]
+    assert "time budget" in L._safe_audit("u", "mobile", CFG, None, crash, 0.0)["error"]
+    assert L._deadline({}) is None and L._deadline({"max_total_minutes": 1}) > 0
+
+
+def test_plant_a_write_error_is_kept_in_the_result(tmp_path, monkeypatch):
+    def no_write(path, obj):
+        raise OSError("disk full")
+    monkeypatch.setattr(L, "_write", no_write)
+    docs = L.audit_pages(tmp_path, CFG, pages=[{"slug": "t", "rel": ""}], base_url="http://x",
+                         run=lambda a, t, c: (1, ""), chrome=None, now=datetime.now(timezone.utc))
+    assert docs[0]["write_error"] == "disk full" and docs[0]["page_sha256"] is None
+
+
+def test_lighthouse_cli_says_what_is_missing(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(L, "LIGHTHOUSE_BIN", tmp_path / "missing")
+    assert L.main([]) == 2 and "not installed" in capsys.readouterr().out
+    (tmp_path / "lh").write_text("")
+    monkeypatch.setattr(L, "LIGHTHOUSE_BIN", tmp_path / "lh")
+    monkeypatch.setattr(L, "find_chrome", lambda cfg: None)
+    assert L.main([]) == 2 and "No Chrome" in capsys.readouterr().out

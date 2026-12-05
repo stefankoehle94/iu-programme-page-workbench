@@ -146,15 +146,24 @@ def test_programme_names_are_not_in_the_code():
         assert name not in code
 
 
-def test_committed_manifests_are_generated_and_reproducible():
-    """Every data/images/<programme>/manifest.json equals a fresh selection from the snapshots
-    (file names, hashes and fetch times come from the download cache)."""
+def test_a_manifest_is_generated_and_reproducible(tmp_path):
+    """A selection from the same snapshots gives the same manifest every time, marked as made by
+    the pipeline. On a fixture root, never the live data/ (Control audit 2026-12-05)."""
+    from tests.test_image_fit import _root
+    root = _root(tmp_path, with_other=False)
     rules = select.load_rules()
-    for path in sorted((REPO / "data" / "images").glob("*/manifest.json")):
-        m = json.loads(path.read_text(encoding="utf-8"))
-        assert m.get("generated_by") == "pipeline.images.select", path
-        if m["programme"] == select.SITE:
-            continue
-        fresh, _ = select.select(m["programme"], REPO, rules, select.load_facts(m["programme"], REPO))
-        assert [(e["slot"], e["source_url"], e["alt"]) for e in fresh["images"]] == \
-               [(e["slot"], e["source_url"], e["alt"]) for e in m["images"]], path
+    first, _ = select.select("testprogramm", root, rules, [], name="Testprogramm", level="bachelor")
+    again, _ = select.select("testprogramm", root, rules, [], name="Testprogramm", level="bachelor")
+    assert first["generated_by"] == "pipeline.images.select" and first["images"]
+    assert json.dumps(first, sort_keys=True) == json.dumps(again, sort_keys=True)
+
+
+def test_plant_a_changed_snapshot_changes_the_manifest(tmp_path):
+    from tests.test_image_fit import _root
+    root = _root(tmp_path, with_other=False)
+    rules = select.load_rules()
+    before, _ = select.select("testprogramm", root, rules, [], name="Testprogramm", level="bachelor")
+    snap = root / "data" / "sources" / "src_hub" / "snapshot.html"
+    snap.write_text(snap.read_text(encoding="utf-8").replace("Frau am Laptop", "Mann am Tisch"), encoding="utf-8")
+    after, _ = select.select("testprogramm", root, rules, [], name="Testprogramm", level="bachelor")
+    assert before["images"] != after["images"]

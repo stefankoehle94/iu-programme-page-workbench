@@ -113,7 +113,7 @@ class VolumeCache:
 
     def _file(self, keyword: str) -> Path:
         key = f"{self.loc}|{self.lang}|{norm(keyword)}"
-        return self.dir / f"{hashlib.sha1(key.encode()).hexdigest()[:16]}.json"
+        return self.dir / f"{hashlib.sha1(key.encode(), usedforsecurity=False).hexdigest()[:16]}.json"
 
     def get(self, keyword: str, today: str, any_age: bool = False) -> dict | None:
         """Saved answer, or None. any_age: also older than max_age (free runs keep paid data)."""

@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 TIMEOUT_S = 300
+MODEL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/\[\]-]{0,99}")   # audit 2026-12-05
 # Variables that would send the call to another account or provider instead of the login.
 ACCOUNT_VARS = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
                 "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"}
@@ -33,6 +34,8 @@ def claude_code_runner(*, system: str, user: str, schema: dict, model: str,
 
     Raises RuntimeError when Claude Code is missing, not logged in, times out or errors.
     """
+    if not isinstance(model, str) or not MODEL_NAME.fullmatch(model):   # never read as a flag
+        raise ClaudeUnavailable(f"Not a valid model name in config/models.yaml: {model!r}")
     cmd = ["claude", "-p", "--output-format", "json",
            "--json-schema", json.dumps(schema, ensure_ascii=False),
            "--model", model, "--system-prompt", system,
@@ -85,6 +88,18 @@ def request_key(*, system: str, user: str, schema: dict, model: str) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def _fits(answer, schema: dict) -> bool:
+    """A dict that fits the schema: only such an answer is stored or served from the cache."""
+    import jsonschema
+    if not isinstance(answer, dict):
+        return False
+    try:
+        jsonschema.validate(answer, schema)
+    except jsonschema.ValidationError:
+        return False
+    return True
+
+
 def cached_runner(runner, cache_dir: Path = LLM_CACHE_DIR):
     """Wrap a runner (same call signature as claude_code_runner) with the answer cache."""
     cache_dir = Path(cache_dir)
@@ -94,12 +109,12 @@ def cached_runner(runner, cache_dir: Path = LLM_CACHE_DIR):
         path = cache_dir / key[:2] / f"{key}.json"
         try:
             hit = json.loads(path.read_text(encoding="utf-8"))["answer"]
-            if isinstance(hit, dict):
+            if _fits(hit, schema):
                 return hit
         except (OSError, ValueError, KeyError, TypeError):
             pass                                    # missing or broken: ask the model
         answer = runner(system=system, user=user, schema=schema, model=model, **kw)
-        if isinstance(answer, dict):
+        if _fits(answer, schema):                   # a bad answer is never stored (audit 2026-12-05)
             path.parent.mkdir(parents=True, exist_ok=True)
             tmp = path.with_name(f".{key}.{os.getpid()}.{time.monotonic_ns()}.tmp")
             tmp.write_text(json.dumps({"model": model, "answer": answer}, ensure_ascii=False,

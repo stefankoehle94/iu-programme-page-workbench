@@ -711,6 +711,17 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
                        checked="; ".join(f"{x['label']}: {x['status']}" for x in subs))
 
 
+def _safe(check, *args, **kw) -> CheckResult:
+    """One check's result; a check that crashes is "not run" with the error (never a pass), so
+    the other checks still run and the build ends in a card, not a crash (audit 2026-12-05)."""
+    try:
+        return check(*args, **kw)
+    except Exception as e:     # noqa: BLE001 - any bug in one check must not stop the build
+        name = check.__name__.lstrip("_").removeprefix("check_")
+        return not_run(name, "gate", f"the check crashed ({type(e).__name__}: {e}); "
+                                     "a pipeline bug, the build kept going")
+
+
 def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
               sources_cfg: dict, judge: dict | None = None, rules: dict | None = None,
               glossary: dict | None = None, keyword_map: dict | None = None,
@@ -722,32 +733,28 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
     """All gates. `fit`: this round's keyword_fit, when the caller already has it."""
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
-    text = visible_text(html)
-
-    def needs_text(name, result):
-        return result if text else not_run(name, "gate", "the page has no visible text")
-    return [check_claims_cited(page, judge),
-            check_facts_allowed(page, facts_by_id, allowed, source_urls, sources_cfg),
-            check_numbers(page, facts_by_id),
-            check_no_unsupported(judge),
-            check_no_proof_on_page(html),
-            check_tone_voice(html, rules, glossary, judge,
+    return [_safe(check_claims_cited, page, judge),
+            _safe(check_facts_allowed, page, facts_by_id, allowed, source_urls, sources_cfg),
+            _safe(check_numbers, page, facts_by_id),
+            _safe(check_no_unsupported, judge),
+            _safe(check_no_proof_on_page, html),
+            _safe(check_tone_voice, html, rules, glossary, judge,
                              ((build_cfg or {}).get("tone_voice") or {}).get("judge_rules")
                              or TONE_JUDGE_RULES, programme_name),
-            check_one_primary_cta(html, rules),
-            check_no_keyword_stuffing(page, html, keyword_map, stuffing_max),
-            check_keyword_placement(page, html, keyword_map),
-            check_page_design(html),
-            check_headings(page, html, keyword_map, build_cfg, programme_name),
-            check_external_framing(page, facts_by_id, external_framing
+            _safe(check_one_primary_cta, html, rules),
+            _safe(check_no_keyword_stuffing, page, html, keyword_map, stuffing_max),
+            _safe(check_keyword_placement, page, html, keyword_map),
+            _safe(check_page_design, html),
+            _safe(check_headings, page, html, keyword_map, build_cfg, programme_name),
+            _safe(check_external_framing, page, facts_by_id, external_framing
                                    or (build_cfg or {}).get("external_framing")),
-            check_price_label(page, facts_by_id,
+            _safe(check_price_label, page, facts_by_id,
                               price_label or (build_cfg or {}).get("price_label")),
-            check_keyword_minimum(fit or check_keyword_fit(page, html, keyword_map, skipped),
+            _safe(check_keyword_minimum, fit or _safe(check_keyword_fit, page, html, keyword_map, skipped),
                                   min_fit)] + (
         # FAQ from the questions file: only a page built with one has a plan; without it the
         # catalogue row "faq" has no member result and shows "not run" (never a pass)
-        [_check_faq(page)] if "faq_plan" in page else []) + _basics_gates(page, facts_by_id, build_cfg, html, rules=rules, source_urls=source_urls,
+        [_safe(_check_faq, page)] if "faq_plan" in page else []) + _basics_gates(page, facts_by_id, build_cfg, html, rules=rules, source_urls=source_urls,
                         sources_cfg=sources_cfg)
 
 
@@ -760,10 +767,10 @@ def _basics_gates(page: dict, facts_by_id: dict, build_cfg: dict | None, html: s
         return []
     from pipeline.build import basics_checks as b
     cfg = build_cfg or {}
-    return [b.check_fact_once(page), b.check_hook_framing(page, cfg),
-            b.check_faq_answer_first(page, cfg), b.check_no_risk_stats(page, facts_by_id, cfg),
-            b.check_layer_cards(page, facts_by_id, cfg), b.check_mock_honest(html, cfg),
-            b.check_images_logged(page, facts_by_id, cfg)] + _seo_gates(page, facts_by_id, cfg, html,
+    return [_safe(b.check_fact_once, page), _safe(b.check_hook_framing, page, cfg),
+            _safe(b.check_faq_answer_first, page, cfg), _safe(b.check_no_risk_stats, page, facts_by_id, cfg),
+            _safe(b.check_layer_cards, page, facts_by_id, cfg), _safe(b.check_mock_honest, html, cfg),
+            _safe(b.check_images_logged, page, facts_by_id, cfg)] + _seo_gates(page, facts_by_id, cfg, html,
                                                                        rules, source_urls, sources_cfg)
 
 
@@ -772,16 +779,16 @@ def _seo_gates(page, facts_by_id, cfg, html, rules, source_urls, sources_cfg) ->
     from pipeline.build import seo
     rules = rules if rules is not None else load_rules()
     from pipeline.build import guide_checks as g
-    guide = [g.check_stand_line(html, facts_by_id, cfg), g.check_finder_text(html),
-             g.check_lead_form(html, cfg), g.check_deciding_open(html, cfg), g.check_continue_cue(html),
-             g.check_model_equal_weight(html, cfg), g.check_sticky_bars(html, cfg),
-             g.check_finder_rules(html, cfg), g.check_hard_fact_first(page, cfg),
-             g.check_fact_density(page, cfg), g.check_vague_filler(page, rules),
-             g.check_hook_chips(html), g.check_tradeoff_numbers(page, rules), g.check_cta_roles(html)]
-    return guide + [seo.check_internal_links(html, page, source_urls or {}, rules),
-            seo.check_heading_order(html), seo.check_title_meta_length(page, rules),
-            seo.check_structured_data(html, facts_by_id, cfg, sources_cfg or {}),
-            seo.check_image_alt(html)]
+    guide = [_safe(g.check_stand_line, html, facts_by_id, cfg), _safe(g.check_finder_text, html),
+             _safe(g.check_lead_form, html, cfg), _safe(g.check_deciding_open, html, cfg), _safe(g.check_continue_cue, html),
+             _safe(g.check_model_equal_weight, html, cfg), _safe(g.check_sticky_bars, html, cfg),
+             _safe(g.check_finder_rules, html, cfg), _safe(g.check_hard_fact_first, page, cfg),
+             _safe(g.check_fact_density, page, cfg), _safe(g.check_vague_filler, page, rules),
+             _safe(g.check_hook_chips, html), _safe(g.check_tradeoff_numbers, page, rules), _safe(g.check_cta_roles, html)]
+    return guide + [_safe(seo.check_internal_links, html, page, source_urls or {}, rules),
+            _safe(seo.check_heading_order, html), _safe(seo.check_title_meta_length, page, rules),
+            _safe(seo.check_structured_data, html, facts_by_id, cfg, sources_cfg or {}),
+            _safe(seo.check_image_alt, html)]
 
 
 def _check_faq(page: dict) -> CheckResult:

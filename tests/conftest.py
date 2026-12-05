@@ -19,3 +19,10 @@ def _no_repo_source_approvals(monkeypatch, tmp_path_factory):
     monkeypatch.setattr(source_evals, "APPROVALS_PATH",
                         tmp_path_factory.getbasetemp() / "no_source_approvals.json")
     monkeypatch.setattr(source_evals, "EVAL_DIR", tmp_path_factory.getbasetemp() / "source_evals")
+
+
+@pytest.fixture(autouse=True)
+def _no_agent_retry_pause(monkeypatch):
+    """The agents' one retry after a bad answer waits 20 s in real runs; tests don't wait."""
+    from pipeline.build import agents
+    monkeypatch.setattr(agents, "RETRY_PAUSE_S", 0)

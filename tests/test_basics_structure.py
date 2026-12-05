@@ -40,8 +40,10 @@ def test_saved_keyword_sections_map_to_the_new_keys():
     aliases = _yaml("config/build.yaml")["section_aliases"]
     assert aliases == {"cost": "cost_time", "time_model": "cost_time", "career": "why",
                        "next_step": "contact"}
-    from pipeline.build.inputs import section_key
-    assert section_key("cost") == "cost_time" and section_key("admission") == "admission"
+    from pipeline.build.loop import alias_keyword_sections
+    km = alias_keyword_sections({"keywords": [{"keyword": "a", "section": "cost"},
+                                              {"keyword": "b", "section": "admission"}]}, aliases)
+    assert [k["section"] for k in km["keywords"]] == ["cost_time", "admission"]
 
 
 def test_settings_name_top_facts_if_present():
@@ -53,25 +55,20 @@ def _fact(fid, field, status="auto_accepted"):
 
 
 def test_top_facts_if_present_absent_is_pass():
-    from pipeline.build.loop import top_facts_check
-    r = top_facts_check(["degree"], ["professional_recognition"],
-                        usable_fields={"degree"}, all_fields={"degree"})
-    assert r.passed and not r.issues
+    from pipeline.build.loop import with_present
+    assert with_present(["degree"], ["professional_recognition"], {"degree"}) == ["degree"]
 
 
 def test_top_facts_if_present_missing_fails():
-    from pipeline.build.loop import top_facts_check
-    r = top_facts_check(["degree"], ["professional_recognition"], usable_fields={"degree"},
-                        all_fields={"degree", "professional_recognition"})
-    assert not r.passed and "professional_recognition" in " ".join(r.issues)
+    from pipeline.build.loop import with_present
+    want = with_present(["degree"], ["professional_recognition"], {"degree", "professional_recognition"})
+    assert sorted(set(want) - {"degree"}) == ["professional_recognition"]      # a gap when not usable
 
 
 def test_top_facts_if_present_usable_passes():
-    from pipeline.build.loop import top_facts_check
-    r = top_facts_check(["degree"], ["professional_recognition"],
-                        usable_fields={"degree", "professional_recognition"},
-                        all_fields={"degree", "professional_recognition"})
-    assert r.passed
+    from pipeline.build.loop import with_present
+    want = with_present(["degree"], ["professional_recognition"], {"degree", "professional_recognition"})
+    assert not set(want) - {"degree", "professional_recognition"}
 
 
 def test_no_fact_box_section_rendered():

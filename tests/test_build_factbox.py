@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 
 from pipeline.build.gates import check_facts_allowed, check_numbers, run_gates
 from pipeline.build.loop import assemble
-from pipeline.build.render import cited_in_order, render
+from pipeline.build.render import render
 from pipeline.checks.text import load_rules
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner, M  # noqa: F401
@@ -178,17 +178,12 @@ def test_no_fact_box_section_when_the_list_is_empty_or_missing():
         assert box_section(soup_of(html_of(page))) is None
 
 
-def test_cited_in_order_h1_then_fact_box_then_sentences_then_table():
-    page = fx.good_page_with_fact_box()
-    assert cited_in_order(page) == ["f_deg", "f_dur", "f_price_dual", "f_price_fern", "f_ects_fern",
-                                    "f_abitur", "f_recog", "f_career"]
-    page["h1_fact_ids"] = ["f_career"]
-    assert cited_in_order(page)[:3] == ["f_career", "f_deg", "f_dur"]
 
 
 def test_fact_box_without_key_still_renders_old_pages():
-    page = fx.good_page()
-    assert cited_in_order(page)[0] == "f_deg" and "f_ects_fern" not in cited_in_order(page)
+    page = fx.good_page()                         # no fact_box key at all
+    html = html_of(page)
+    assert 'data-fact-ids="f_deg"' in html and "f_ects_fern" not in html
 
 
 def test_render_does_not_change_the_page_with_a_fact_box():

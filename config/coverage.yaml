@@ -1,0 +1,11 @@
+# Test coverage floors (Control audit 2026-12-05). Dev only: read by tests/coverage_floor.py
+# after a `pytest --cov` run, never by the pipeline. A module or area below its floor fails.
+module_min: 70          # every module, in percent of statements
+total_min: 90           # all areas together
+areas:                  # the Build pages area; other sessions add theirs
+  - pipeline/build
+  - pipeline/checks
+  - pipeline/images
+  - pipeline/keywords
+  - pipeline/lighthouse.py
+  - pipeline/llm.py

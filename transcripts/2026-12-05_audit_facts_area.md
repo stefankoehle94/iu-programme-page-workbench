@@ -28,7 +28,7 @@ Control's request). Behaviour proof: tests/test_golden.py green without regenera
 - programme name removed from hub_finder's docstring (programme-name guard); test_config accepts
   an empty hub_url when the programme has a brief.
 
-## Never stuck (tests/test_never_stuck.py, 33 planted cases)
+## Never stuck (tests/test_never_stuck_facts.py, 34 planted cases; renamed after Build added its own test_never_stuck.py)
 fetch timeout, 429 retried, 403, robots refusal, redirect off the allowlist, redirect to a
 private / non-http address, listed private IP, oversized answer, snapshot quality bad twice,
 extractor bad JSON once/twice, busy model, conflict with no rule (card with the values), source
@@ -37,4 +37,4 @@ broken decision log, unsafe slugs.
 
 ## Coverage
 Area total 96% (lowest discover 91%); browser.py 27% -> 100%, reproduce.py 69% -> 97%
-(tests/test_audit_error_paths.py). pip-audit: no known vulnerabilities; bandit: no medium/high.
+(tests/test_audit_error_paths_facts.py). pip-audit: no known vulnerabilities; bandit: no medium/high.
