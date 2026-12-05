@@ -29,7 +29,7 @@ def test_plant_bad_site_manifest_is_a_warning_not_a_stop(tmp_path, monkeypatch):
     """Planted: the shared site manifest names a snapshot that does not exist."""
     shutil.copytree(REPO / "config", tmp_path / "config")
     shutil.copytree(REPO / "templates", tmp_path / "templates")
-    shutil.copytree(REPO / "data/images/_site", tmp_path / "data/images/_site")   # no sources
+    shutil.copytree(REPO / "tests/fixtures/site_images", tmp_path / "data/images/_site")  # no sources
     _stub_select(monkeypatch)
     out = select.run(["p"], root=tmp_path)
     assert out["_site"]["warnings"], "the stale site manifest must still be reported"

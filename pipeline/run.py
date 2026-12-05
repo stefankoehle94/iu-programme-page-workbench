@@ -303,7 +303,9 @@ def cmd_build(args) -> int:
         from pipeline.create import PAGES_DIR, page_lock
         runner = cached_runner(claude_code_runner)
         slug = (args.page.split("__", 1)[0] if getattr(args, "page", None) else args.programme)
-        with page_lock(PAGES_DIR, slug):         # a live build shows as running, a killed one stopped
+        known = {p["slug"] for p in _load("programmes.yaml").get("programmes") or []}
+        with page_lock(PAGES_DIR, slug if slug in known else ""):   # running vs stopped; an
+            #                                   unknown slug gets no lock (and fails in build)
             if getattr(args, "page", None):     # the overview page, by its id
                 code, summary = command.rebuild_page(args.page, runner)
             else:

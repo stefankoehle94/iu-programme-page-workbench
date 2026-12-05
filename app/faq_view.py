@@ -147,7 +147,7 @@ def rules_html(cfg: dict, topics: dict) -> str:
     cfg = cfg if isinstance(cfg, dict) else {}
     order = ", ".join(_topic(k, topics) for k in cfg.get("topic_order") or [])
     life = ", ".join(_topic(k, topics) for k in cfg.get("lifestyle_topics") or [])
-    rows = [f"At most {cfg.get('max', 'not set')} questions; at least {cfg.get('min', 'not set')} "
+    rows = [f"At most {escape(str(cfg.get('max', 'not set')))} questions; at least {escape(str(cfg.get('min', 'not set')))} "
             "when enough have a checked answer, never padded with unanswered ones",
             "Every answer comes only from checked facts matched to its question",
             f"One question about fitting study into life ({escape(life) or 'not set'}) is always "
@@ -157,5 +157,5 @@ def rules_html(cfg: dict, topics: dict) -> str:
             "breaks ties): " + (escape(order) or "not set"),
             "Forums give only the question text, never their answers",
             f"The questions are rebuilt on every Rebuild; forum pages are fetched again after "
-            f"{cfg.get('refresh_days', 'not set')} days"]
+            f"{escape(str(cfg.get('refresh_days', 'not set')))} days"]
     return _list("Rules", rows)

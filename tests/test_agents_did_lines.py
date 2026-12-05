@@ -3,6 +3,7 @@ and the section should be quite short"): the prompt tests (report.prompt_gate) a
 skipped by the image fit (data/images/<slug>/selection_log.json). Nothing shows when there's
 nothing to say."""
 from app import loop_view as lv
+from tests.test_sixth_programme import root  # noqa: F401
 
 PASSED = {"status": "accepted", "use": "current", "changed": ["prompts/judge.md"],
           "reason": "the evals pass", "counts": {"judge": {"passed": 12, "total": 12},
@@ -176,17 +177,16 @@ def test_rejected_reason_from_unknown_text_is_escaped_in_html():
     assert "<b>odd" not in html and "see the prompt gate log" in html
 
 
-def test_page_view_shows_the_lines(tmp_path, monkeypatch):
-    """main.what_the_agents_did renders the block from report.prompt_gate and the images log."""
+def test_page_view_shows_the_lines(root):  # noqa: F811 - a tmp root, never live data
+    """The page view renders the block from report.prompt_gate and the images log."""
     import json
-    from app import main
-    (tmp_path / "data" / "images" / "p").mkdir(parents=True)
-    (tmp_path / "data" / "images" / "p" / "selection_log.json").write_text(json.dumps(_log([OTHER_PAGE])))
-    monkeypatch.setattr(main, "ROOT", tmp_path)
-    shown = []
-    monkeypatch.setattr(main.st, "html", lambda h: shown.append(h))
-    rep = {"rounds": [{"round": 1, "failed": []}], "prompt_gate": PASSED}
-    main.what_the_agents_did("p", rep, {})
-    html = "".join(shown)
+    from tests.test_sixth_programme import SLUG, _run
+    rp = root / "data/pages" / SLUG / "report.json"
+    rep = json.loads(rp.read_text())
+    rp.write_text(json.dumps({**rep, "prompt_gate": PASSED}))
+    (root / "data/images" / SLUG).mkdir(parents=True)
+    (root / "data/images" / SLUG / "selection_log.json").write_text(json.dumps(_log([OTHER_PAGE])))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    html = " ".join(str(e.value) for e in at.get("html"))
     assert "Prompt tests: passed (12/12 judge cases, 6/6 repair cases)" in html
     assert "Pictures: 1 skipped" in html

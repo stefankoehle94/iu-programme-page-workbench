@@ -273,6 +273,19 @@ def build_state(p, alive: bool) -> str | None:
     return "running" if alive else "stopped"
 
 
+def error_line(p) -> str | None:
+    """A build that died with an error (progress.json done, status "error", written by
+    pipeline/build/command.py): the step it died in and why. None otherwise."""
+    if not isinstance(p, dict) or not p.get("done") or p.get("status") != "error":
+        return None
+    labels = loop_parts()[0]
+    step = labels.get(p.get("step")) if isinstance(p.get("step"), str) else None
+    rnd = f" in round {p['round']}" if isinstance(p.get("round"), int) else ""
+    where = f" at {step}{rnd}" if step else (rnd or " at a step that wasn't recorded")
+    why = str(p.get("error") or "no reason recorded")
+    return f"The last build stopped with an error{where}: {why}"
+
+
 STOPPED_LINE = ("The last build stopped without finishing: its process ended (killed, or the "
                 "computer slept). Rebuild this page starts it again.")
 

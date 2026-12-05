@@ -286,16 +286,23 @@ def page_lock(pages_dir: Path, slug: str):
     mine = str(os.getpid())
     held = None
     if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug or ""):
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        tmp = lock.with_name(f"{BUILD_LOCK}.{mine}.tmp")
         try:
-            other = int(lock.read_text(encoding="utf-8").strip())
-        except (OSError, ValueError):
-            other = None
-        if other is None or other == os.getpid() or not _pid_alive(other):
-            lock.parent.mkdir(parents=True, exist_ok=True)
-            tmp = lock.with_name(f"{BUILD_LOCK}.{mine}.tmp")
             tmp.write_text(mine, encoding="utf-8")
-            tmp.replace(lock)
-            held = lock
+            try:
+                os.link(tmp, lock)                   # exclusive: fails if a lock exists
+                held = lock
+            except FileExistsError:
+                try:
+                    other = int(lock.read_text(encoding="utf-8").strip())
+                except (OSError, ValueError):
+                    other = None
+                if other is None or other == os.getpid() or not _pid_alive(other):
+                    tmp.replace(lock)                # a dead or broken lock is taken over
+                    held = lock
+        finally:
+            tmp.unlink(missing_ok=True)
     try:
         yield held
     finally:

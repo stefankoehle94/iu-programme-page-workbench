@@ -124,7 +124,7 @@ def _progress(kind: str) -> dict | None:
 def all_checks(html: str, slug: str) -> list:
     """Every check we have today, for one page."""
     return (run_text_checks(html, load_rules())          # keywords: research picks minus drops
-            + [check_glossary(html, load_glossary()), kwdb.keyword_check(html, slug)])
+            + [check_glossary(html, load_glossary()), kwdb.keyword_check(html, slug, ROOT / "data" / "keywords")])
 
 
 
@@ -667,9 +667,20 @@ def page_detail(prog: dict, row: dict) -> None:
         prog_file = json.loads((row["path"].parent / "progress.json").read_text("utf-8"))
     except (OSError, ValueError):
         prog_file = None
-    if loop_view.build_state(prog_file, _build_alive(slug)) == "stopped":
+    alive = _build_alive(slug)
+    if loop_view.build_state(prog_file, alive) == "stopped":
         st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Stopped')} "
                 f"{escape(loop_view.STOPPED_LINE)}</p>")
+    died = None if alive else loop_view.error_line(prog_file)   # a new build is on its way
+    if died:              # a build that died with an error: where, why, and one way out
+        with st.container(key="wb-exc-pd-build-error"):
+            text, act = st.columns([3, 2], vertical_alignment="center")
+            text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Build failed')} "
+                      f"{escape(died)}.</p>")
+            if act.button("Build again", key="pd-build-again",
+                          help="Starts the build again from the start; the page on screen "
+                               "stays until the new one is ready."):
+                start_run(f"rebuild-{row['page_id']}", _rebuild_argv(row["page_id"]))
     stale = loop_view.stale_line(rep, prog_file, exception_view.when)
     if stale:            # the old stop card isn't this run's: say so instead (the user 2026-12-03)
         st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)}</p>")
@@ -1649,8 +1660,8 @@ def _build_alive(slug: str) -> bool:
     """Does a process still work on this programme's build? The create run's own page lock
     (pipeline/create.page_lock) or a Workbench create / rebuild run of it. Dead locks are
     removed on the way (audit 2026-12-05: never "running" forever)."""
-    if data.lock_alive(PAGES / slug / "build.lock"):
-        return True
+    if data.lock_alive(PAGES / slug / "build.lock", remove_stale=False):   # read only: the
+        return True                                  # next run's page_lock replaces a dead lock
     locks = [RUNS / f"create-{slug}.lock", *RUNS.glob(f"rebuild-{slug}__*.lock")]
     # read only: run_status would save and clear a finished run here, before its own panel
     return any(data.lock_alive(p, remove_stale=False) for p in locks)
@@ -1749,7 +1760,7 @@ def keyword_panel(prog: dict) -> None:
     log = _decision_log(slug)
     for req in spend_view.all_requests(log, decisionlog.open_exceptions(log)):
         spend_card(slug, req, "step4", primary=False, nested=True)   # inside Inputs (R1, R4)
-    view = kwdb.keyword_view(slug, None, log)
+    view = kwdb.keyword_view(slug, ROOT / "data" / "keywords", log)
     if not view:
         st.write("No keyword research yet. **Create page** runs it; until then the keyword "
                  "check is *not run*.")

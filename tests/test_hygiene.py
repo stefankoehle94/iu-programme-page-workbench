@@ -7,6 +7,7 @@ must catch, and a run over the real code (app/ and pipeline/) that must find not
   3 hashlib md5/sha1 without usedforsecurity   6 bandit medium/high outside tests/bandit_allowlist.yaml
   7 coverage: Build's tests/coverage_floor.py + config/coverage.yaml (planted cases here)
   8 golden files regenerated without a logged, reasoned update (tests/golden/GOLDEN_UPDATE.md)
+  9 a test reading the repo's live data/ (tests/conftest.py audit hook; tests/live_data_allowlist.txt)
 A programme name in code is tests/test_programme_agnostic.py (not repeated here).
 """
 import ast
@@ -370,3 +371,26 @@ def test_every_baseline_module_is_in_an_area():
     areas = tuple(cfg["areas"])
     assert [f for f in cfg.get("baseline") or {} if not f.startswith(areas)] == []
     assert [f for f in cfg.get("allow_below") or {} if not f.startswith(areas)] == []
+
+
+# ---------- 9 tests never read live data ----------
+
+@pytest.mark.reads_live_data_on_purpose
+def test_plant_a_live_data_read_is_seen(live_hits):
+    """The audit hook records an open under the repo's data/; any other test doing this fails."""
+    live = REPO / "data" / "planted_live_read.json"
+    try:
+        open(live, encoding="utf-8")
+    except OSError:
+        pass                                   # the attempt is what counts, the file needn't exist
+    assert any("planted_live_read.json" in h for h in live_hits)
+
+
+def test_live_data_allowlist_entries_exist_and_say_why(live_allowlist):
+    lines = [ln for ln in (REPO / "tests/live_data_allowlist.txt").read_text().splitlines()
+             if ln.strip() and not ln.startswith("#")]
+    for ln in lines:
+        path, _, why = ln.partition("#")
+        assert (REPO / path.strip()).exists(), f"allowlisted file is gone: {path.strip()}"
+        assert ":" in why and len(why.split(":", 1)[1].strip()) > 10, f"no owner/reason: {ln}"
+    assert {ln.partition("#")[0].strip() for ln in lines} == live_allowlist

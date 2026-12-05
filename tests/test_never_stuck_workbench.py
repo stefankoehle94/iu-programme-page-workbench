@@ -82,7 +82,7 @@ def test_plant_killed_build_shows_stopped_with_rebuild(root):  # noqa: F811
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     assert loop_view.STOPPED_LINE in _text(at)
     assert "pd-rebuild" in [b.key for b in at.button]
-    assert not (root / "data/pages" / SLUG / "build.lock").exists()       # stale lock removed
+    assert (root / "data/pages" / SLUG / "build.lock").exists()   # read only; the next run replaces it
     how = _run(screen="how")
     assert "No build is running." in _text(how)
 
@@ -272,9 +272,22 @@ def test_terminal_build_holds_the_page_lock(tmp_path, monkeypatch):
         return 1, "done"
     monkeypatch.setattr(create, "PAGES_DIR", tmp_path)
     monkeypatch.setattr(command, "build", fake_build)
+    real_load = run._load
+    monkeypatch.setattr(run, "_load", lambda name: {"programmes": [{"slug": "x"}]}
+                        if name == "programmes.yaml" else real_load(name))
     args = type("A", (), {"page": None, "programme": "x", "no_lighthouse": True})()
     assert run.cmd_build(args) == 1
     assert seen["lock"] == str(os.getpid()) and not (tmp_path / "x" / create.BUILD_LOCK).exists()
+
+
+def test_plant_unknown_slug_build_takes_no_lock(tmp_path, monkeypatch):
+    """A build of a slug that isn't a programme makes no folder or lock (it fails in build)."""
+    from pipeline import run
+    from pipeline.build import command
+    monkeypatch.setattr(create, "PAGES_DIR", tmp_path)
+    monkeypatch.setattr(command, "build", lambda slug, runner: (1, "no such programme"))
+    run.cmd_build(type("A", (), {"page": None, "programme": "zz-nope", "no_lighthouse": True})())
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_plant_screens_never_consume_a_killed_runs_result(root):  # noqa: F811
@@ -297,3 +310,63 @@ def test_runner_in_process_writes_the_code(tmp_path, cmd, code):
     from app import runner
     assert runner.run(tmp_path / "k.exit", cmd) == code
     assert int((tmp_path / "k.exit").read_text()) == code and not (tmp_path / "k.tmp").exists()
+
+
+# ---------- a build that died with an error: a card with where, why and Build again ----------
+
+def test_error_line_names_step_round_and_reason():
+    p = {"done": True, "status": "error", "step": "checks", "round": 2, "error": "RuntimeError: judge failed"}
+    assert loop_view.error_line(p) == ("The last build stopped with an error at "
+                                       f"{loop_view.loop_parts()[0]['checks']} in round 2: RuntimeError: judge failed")
+    assert loop_view.error_line({"done": True, "status": "error"}) == (
+        "The last build stopped with an error at a step that wasn't recorded: no reason recorded")
+    for ok in (None, {"done": True, "status": "released"}, {"round": 1}):
+        assert loop_view.error_line(ok) is None
+
+
+def test_plant_a_build_that_died_shows_a_card_with_build_again(root, monkeypatch):  # noqa: F811
+    started = []
+    monkeypatch.setattr(data, "start_run", lambda runs, k, args, cwd=None: started.append(k) or 1)
+    (root / "data/pages" / SLUG / "progress.json").write_text(json.dumps(
+        {"done": True, "status": "error", "step": "revise", "round": 3, "error": "ValueError: <b>bad</b>"}))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    text = _text(at)
+    assert "Build failed" in text and "round 3" in text and "&lt;b&gt;bad" in text
+    assert loop_view.STOPPED_LINE not in text                      # died with an error, not killed
+    at.button(key="pd-build-again").click().run()
+    assert not at.exception and started == [f"rebuild-{SLUG}__overview"]
+
+
+def test_build_marker_keeps_the_step_it_died_in(tmp_path):
+    from pipeline.build import command
+    f = tmp_path / "data/pages/x/progress.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"round": 2, "step": "checks", "agent": "writer"}))
+    command._progress_failed("x", tmp_path, RuntimeError("boom"))
+    p = json.loads(f.read_text())
+    assert p["done"] and p["status"] == "error" and p["step"] == "checks" and p["round"] == 2
+    assert "agent" not in p and p["error"] == "RuntimeError: boom"
+
+
+def test_plant_two_runs_racing_for_the_lock_one_wins(tmp_path):
+    """Exclusive create: a live lock is never overwritten, and no tmp file is left behind."""
+    holder = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        lock = tmp_path / "x" / create.BUILD_LOCK
+        lock.parent.mkdir(parents=True)
+        lock.write_text(str(holder.pid))
+        with create.page_lock(tmp_path, "x") as held:
+            assert held is None
+        assert lock.read_text() == str(holder.pid)
+        assert [f.name for f in lock.parent.iterdir()] == [create.BUILD_LOCK]
+    finally:
+        holder.kill()
+        holder.wait()
+
+
+def test_plant_an_old_error_card_hides_while_a_new_build_runs(root):  # noqa: F811
+    (root / "data/pages" / SLUG / "progress.json").write_text(json.dumps(
+        {"done": True, "status": "error", "step": "revise", "error": "ValueError: old"}))
+    (root / "data/pages" / SLUG / "build.lock").write_text(str(os.getpid()))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    assert "Build failed" not in _text(at)

@@ -115,8 +115,11 @@ def _progress_failed(slug: str, root: Path, e: BaseException) -> None:
     2026-12-05, never stuck): an unfinished progress.json is marked done with the error."""
     try:
         path = Path(root) / "data" / "pages" / segment(slug) / "progress.json"
-        if path.is_file() and not json.loads(path.read_text(encoding="utf-8")).get("done"):
-            write_progress(path, {"done": True, "status": "error",
+        old = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        if isinstance(old, dict) and not old.get("done"):
+            # the step and round it died in stay, for the Workbench card (iu13, 2026-12-05)
+            write_progress(path, {**{k: old[k] for k in ("step", "round", "max_rounds") if k in old},
+                                  "done": True, "status": "error",
                                   "error": f"{type(e).__name__}: {e}"[:300]})
     except (OSError, ValueError):
         pass                       # the original error is what the caller must see
