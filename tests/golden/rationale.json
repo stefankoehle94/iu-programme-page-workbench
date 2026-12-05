@@ -1,0 +1,933 @@
+{
+  "slug": "klangoekologie",
+  "tldr": [
+    "Main keyword \"klangökologie studieren\" (no volume data): not run: no decision log.",
+    "First deciding question: \"Was machst Du mit Klangökologie?\".",
+    "Facts: 13 used, 15 usable, 22 gaps.",
+    "Score 93.2 (quality 90.3, SEO 100, target 80): auto_released.",
+    "Open exception: none."
+  ],
+  "keywords": [
+    {
+      "keyword": "klangökologie studieren",
+      "where": "head (title, H1, meta)",
+      "volume": "no volume data",
+      "reason": "not run: no decision log",
+      "intent": "commercial",
+      "priority": "primary",
+      "on_page": "found"
+    },
+    {
+      "keyword": "klangökologie studium",
+      "where": "head (title, H1, meta)",
+      "volume": "no volume data",
+      "reason": "not run: no decision log",
+      "intent": "commercial",
+      "priority": "primary_variant",
+      "on_page": "found"
+    },
+    {
+      "keyword": "klangökologie fernstudium",
+      "where": "section cost",
+      "volume": "no volume data",
+      "reason": "not run: no decision log",
+      "intent": "commercial",
+      "priority": "secondary",
+      "on_page": "found"
+    }
+  ],
+  "sections": [
+    {
+      "section": "h1",
+      "heading": "Klangökologie studieren",
+      "why": "H1 = primary keyword 'klangökologie studieren' as an exact phrase (config h1_nouns for capitals); the degree 'B.Sc.' sits in the subline, never between the keyword's words",
+      "question": null,
+      "fact_ids": [
+        "f_deg"
+      ]
+    },
+    {
+      "section": "hero",
+      "heading": null,
+      "why": "opens the page: what you study, the degree and the study models",
+      "question": null,
+      "fact_ids": [
+        "f_deg"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_deg",
+            "field": "degree",
+            "quote": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Entity clarity: title and H1 name the programme and degree in full (e.g. \"Soziale Arbeit (B.A.)\"); study model names as in `docs/glossary.yaml`"
+        ],
+        "heading_why": null
+      }
+    },
+    {
+      "section": "fact_box",
+      "heading": "Kurz und knapp",
+      "why": "built by code from verified facts, no model",
+      "question": null,
+      "fact_ids": [
+        "f_deg",
+        "f_models",
+        "f_models_f",
+        "f_d_dual",
+        "f_p_dual"
+      ]
+    },
+    {
+      "section": "why",
+      "heading": "Was machst Du mit Klangökologie?",
+      "why": "answers deciding question #1 in config order",
+      "question": "Was machst Du mit Klangökologie?",
+      "fact_ids": [],
+      "chosen": {
+        "facts": [],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "why_iu",
+      "heading": "Warum Klangökologie an der IU?",
+      "why": "answers deciding question #2 in config order",
+      "question": "Warum Klangökologie an der IU?",
+      "fact_ids": [
+        "f_start"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_start",
+            "field": "study_start",
+            "quote": "Du kannst jederzeit starten."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "models",
+      "heading": "Welches Studienmodell passt zu Dir?",
+      "why": "section listed in config/build.yaml",
+      "question": null,
+      "fact_ids": [
+        "f_models"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_models",
+            "field": "study_models",
+            "quote": "Das Duale Studium dauert 42 Monate."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [],
+        "heading_why": null
+      }
+    },
+    {
+      "section": "cost_time",
+      "heading": "Was kostet Klangökologie und wie lange dauert es?",
+      "why": "answers deciding question #3 in config order",
+      "question": "Was kostet Klangökologie und wie lange dauert es?",
+      "fact_ids": [
+        "f_p_voll",
+        "f_d_dual",
+        "f_p_dual",
+        "f_d_teil",
+        "f_p_teil",
+        "f_d_voll"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_p_voll",
+            "field": "price",
+            "quote": "Regulär kostet das Fernstudium in Vollzeit 329 € im Monat."
+          },
+          {
+            "id": "f_d_dual",
+            "field": "duration",
+            "quote": "Das Duale Studium dauert 42 Monate."
+          },
+          {
+            "id": "f_p_dual",
+            "field": "price",
+            "quote": "Regulär kostet das Duale Studium 0 € im Monat, Dein Partnerunternehmen zahlt."
+          },
+          {
+            "id": "f_d_teil",
+            "field": "duration",
+            "quote": "In Teilzeit dauert das Studium 48 Monate."
+          },
+          {
+            "id": "f_p_teil",
+            "field": "price",
+            "quote": "Regulär kostet das Fernstudium in Teilzeit 249 € im Monat."
+          },
+          {
+            "id": "f_d_voll",
+            "field": "duration",
+            "quote": "In Vollzeit dauert das Studium 36 Monate."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "admission",
+      "heading": "Kann ich Klangökologie studieren?",
+      "why": "answers deciding question #4 in config order",
+      "question": "Kann ich Klangökologie studieren?",
+      "fact_ids": [
+        "f_abitur"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_abitur",
+            "field": "admission_abitur",
+            "quote": "Du kannst mit Abitur oder Fachabitur starten."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "content",
+      "heading": "Was lernst Du in Klangökologie?",
+      "why": "answers deciding question #5 in config order",
+      "question": "Was lernst Du in Klangökologie?",
+      "fact_ids": [
+        "f_c1"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_c1",
+            "field": "contents",
+            "quote": "Grundlagen der Akustik"
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "recognition",
+      "heading": "Ist der Abschluss in Klangökologie anerkannt?",
+      "why": "answers deciding question #6 in config order",
+      "question": "Ist der Abschluss in Klangökologie anerkannt?",
+      "fact_ids": [
+        "f_recog"
+      ],
+      "chosen": {
+        "facts": [
+          {
+            "id": "f_recog",
+            "field": "state_recognition",
+            "quote": "Der Bachelor ist staatlich anerkannt."
+          }
+        ],
+        "keywords": [],
+        "guidelines": [
+          "Direct answer first: the first sentence under a question heading answers it with a fact",
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+        ],
+        "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
+      }
+    },
+    {
+      "section": "lead",
+      "heading": "Hol Dir die Broschüre",
+      "why": "section listed in config/build.yaml",
+      "question": null,
+      "fact_ids": [],
+      "chosen": {
+        "facts": [],
+        "keywords": [],
+        "guidelines": [],
+        "heading_why": null
+      }
+    },
+    {
+      "section": "faq",
+      "heading": "Häufige Fragen",
+      "why": "questions come from the keyword map (target faq), answered from facts; no questions file yet (Facts' question research)",
+      "question": null,
+      "fact_ids": [],
+      "chosen": {
+        "facts": [],
+        "keywords": [],
+        "guidelines": [
+          "Primary keyword in `<title>`. The H1 holds the primary or, if there is one, its first close variant (`priority: primary_variant`, target h1), never both. A second variant goes into one heading. Each `must_appear` keyword appears in its target (title, h1, meta, heading, section, faq, cta)",
+          "Long-tail keywords only where they help a visitor decide (cost, without Abitur, part-time, recognition, start) and a fact answers them. Google says there is no need to chase long-tail variants for AI; we use them for conversion, inside existing sections and the FAQ"
+        ],
+        "heading_why": null
+      }
+    },
+    {
+      "section": "contact",
+      "heading": "Noch Fragen?",
+      "why": "holds the one primary CTA: Studienplatz sichern",
+      "question": null,
+      "fact_ids": [],
+      "chosen": {
+        "facts": [],
+        "keywords": [],
+        "guidelines": [
+          "1. **One primary CTA, one label, one target**, repeated at most at 3 fixed places *(ours: hero, after cost, end)*. Never a second, different primary action on the same page."
+        ],
+        "heading_why": null
+      }
+    }
+  ],
+  "facts": [
+    {
+      "field": "degree",
+      "value": "Bachelor of Science (B.Sc.)",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "state_recognition",
+      "value": "staatlich anerkannt",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "admission_abitur",
+      "value": "Abitur oder Fachabitur",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "study_start",
+      "value": "jederzeit",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "study_models",
+      "value": "Duales Studium",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "study_models",
+      "value": "Fernstudium",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "price",
+      "value": "329 €",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "duration",
+      "value": "36 Monate",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "price",
+      "value": "249 €",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "duration",
+      "value": "48 Monate",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "price",
+      "value": "0 €",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "duration",
+      "value": "42 Monate",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Grundlagen der Akustik",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Klanglandschaften erfassen",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Stadtgeräusche",
+      "source": "src_brief-klangoekologie",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "career_roles",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "career_fields",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "next_degree",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "career_pay",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "career_demand",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "career_future",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why)"
+    },
+    {
+      "field": "nc",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why_iu)"
+    },
+    {
+      "field": "trial_month",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why_iu)"
+    },
+    {
+      "field": "locations",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section why_iu)"
+    },
+    {
+      "field": "learning_method",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section models)"
+    },
+    {
+      "field": "practice",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section models)"
+    },
+    {
+      "field": "weekly_hours",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost_time)"
+    },
+    {
+      "field": "funding",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost_time)"
+    },
+    {
+      "field": "public_funding",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost_time)"
+    },
+    {
+      "field": "exam_format",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section cost_time)"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section admission)"
+    },
+    {
+      "field": "specialisations",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "modules_per_semester",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "semester_abroad",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section content)"
+    },
+    {
+      "field": "accreditation",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    },
+    {
+      "field": "ects",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    },
+    {
+      "field": "professional_recognition",
+      "value": "gap",
+      "source": "—",
+      "status": "gap",
+      "used": false,
+      "note": "no fact with an allowed status (section recognition)"
+    }
+  ],
+  "decisions": [
+    "not run: no decision log (data/decisions/klangoekologie.jsonl)",
+    {
+      "subject": "page klangoekologie",
+      "action": "auto_released",
+      "reason": "all gates passed in round 1, no unsupported claim, score 93.2 ≥ 80, no top-fact gap",
+      "step": "build"
+    }
+  ],
+  "checks": [
+    {
+      "name": "claims_cited",
+      "status": "pass",
+      "why": "8 sentences, 7 fact sentences"
+    },
+    {
+      "name": "facts_allowed",
+      "status": "pass",
+      "why": "13 cited fact ids"
+    },
+    {
+      "name": "numbers_in_facts",
+      "status": "pass",
+      "why": "8 sentences + title/meta + 5 fact-box values"
+    },
+    {
+      "name": "no_unsupported",
+      "status": "pass",
+      "why": "25 judge verdicts on facts"
+    },
+    {
+      "name": "no_proof_on_page",
+      "status": "pass",
+      "why": "rendered HTML"
+    },
+    {
+      "name": "tone_voice",
+      "status": "pass",
+      "why": "visible text, title, meta + the judge's tone findings"
+    },
+    {
+      "name": "one_primary_cta",
+      "status": "pass",
+      "why": "primary CTAs in the HTML"
+    },
+    {
+      "name": "no_keyword_stuffing",
+      "status": "pass",
+      "why": "no_keyword_stuffing"
+    },
+    {
+      "name": "keyword_placement",
+      "status": "pass",
+      "why": "keyword_placement"
+    },
+    {
+      "name": "page_design",
+      "status": "pass",
+      "why": "page_design"
+    },
+    {
+      "name": "headings",
+      "status": "pass",
+      "why": "headings"
+    },
+    {
+      "name": "external_framing",
+      "status": "not_run",
+      "why": "not run: no sentence cites an outside-world fact of a listed field"
+    },
+    {
+      "name": "price_label",
+      "status": "pass",
+      "why": "price_label"
+    },
+    {
+      "name": "keyword_minimum",
+      "status": "pass",
+      "why": "keyword_minimum"
+    },
+    {
+      "name": "fact_once",
+      "status": "pass",
+      "why": "fact_once"
+    },
+    {
+      "name": "hook_framing",
+      "status": "not_run",
+      "why": "not run: the hero has no hook line"
+    },
+    {
+      "name": "faq_answer_first",
+      "status": "not_run",
+      "why": "not run: the page has no FAQ questions"
+    },
+    {
+      "name": "no_risk_stats",
+      "status": "pass",
+      "why": "no_risk_stats"
+    },
+    {
+      "name": "layer_cards",
+      "status": "pass",
+      "why": "layer_cards"
+    },
+    {
+      "name": "mock_honest",
+      "status": "pass",
+      "why": "mock_honest"
+    },
+    {
+      "name": "images_logged",
+      "status": "not_run",
+      "why": "not run: the page uses no pictures from the images step"
+    },
+    {
+      "name": "stand_line",
+      "status": "not_run",
+      "why": "not run: no fact cited on the page carries a check date (source.retrieved_at)"
+    },
+    {
+      "name": "finder_text",
+      "status": "not_run",
+      "why": "not run: the page has no finder or calculator"
+    },
+    {
+      "name": "lead_form",
+      "status": "pass",
+      "why": "lead_form"
+    },
+    {
+      "name": "deciding_open",
+      "status": "pass",
+      "why": "deciding_open"
+    },
+    {
+      "name": "continue_cue",
+      "status": "pass",
+      "why": "continue_cue"
+    },
+    {
+      "name": "model_equal_weight",
+      "status": "pass",
+      "why": "model_equal_weight"
+    },
+    {
+      "name": "sticky_bars",
+      "status": "pass",
+      "why": "sticky_bars"
+    },
+    {
+      "name": "finder_rules",
+      "status": "not_run",
+      "why": "not run: the page has no finder"
+    },
+    {
+      "name": "hard_fact_first",
+      "status": "pass",
+      "why": "hard_fact_first"
+    },
+    {
+      "name": "fact_density",
+      "status": "pass",
+      "why": "fact_density"
+    },
+    {
+      "name": "vague_filler",
+      "status": "pass",
+      "why": "vague_filler"
+    },
+    {
+      "name": "hook_chips",
+      "status": "not_run",
+      "why": "not run: the hero has no hook line"
+    },
+    {
+      "name": "tradeoff_numbers",
+      "status": "not_run",
+      "why": "not run: no trade-off word on the page"
+    },
+    {
+      "name": "cta_roles",
+      "status": "pass",
+      "why": "cta_roles"
+    },
+    {
+      "name": "internal_links",
+      "status": "not_run",
+      "why": "not run: no study model pages, no fact-named IU pages and no links to check"
+    },
+    {
+      "name": "heading_order",
+      "status": "pass",
+      "why": "heading_order"
+    },
+    {
+      "name": "title_meta_length",
+      "status": "pass",
+      "why": "title_meta_length"
+    },
+    {
+      "name": "structured_data",
+      "status": "pass",
+      "why": "structured_data"
+    },
+    {
+      "name": "image_alt",
+      "status": "pass",
+      "why": "image_alt"
+    },
+    {
+      "name": "top_facts",
+      "status": "pass",
+      "why": "5 top facts against 17 facts"
+    },
+    {
+      "name": "keyword_fit",
+      "status": "pass",
+      "why": "2 must_appear keywords"
+    },
+    {
+      "name": "score:support",
+      "status": "scored",
+      "why": "1.0 × 0.4 = 40 points, lost 0"
+    },
+    {
+      "name": "score:coverage",
+      "status": "scored",
+      "why": "0.833 × 0.3 = 25 points, lost 5"
+    },
+    {
+      "name": "score:readability",
+      "status": "scored",
+      "why": "0.765 × 0.2 = 15.3 points, lost 4.7"
+    },
+    {
+      "name": "score:glossary",
+      "status": "scored",
+      "why": "1.0 × 0.1 = 10 points, lost 0"
+    },
+    {
+      "name": "score:total",
+      "status": "scored",
+      "why": "0.7 × quality 90.3 + 0.3 × SEO 100 = 93.2 (target 80)"
+    },
+    {
+      "name": "rationale",
+      "status": "pass",
+      "why": "60 numbers, 5 TL;DR lines"
+    }
+  ],
+  "feedback": [],
+  "derived": [
+    {
+      "value": 13,
+      "what": "facts used = distinct fact ids in report trace"
+    },
+    {
+      "value": 22,
+      "what": "gaps = entries in report gaps"
+    },
+    {
+      "value": 1,
+      "what": "index of section why in the question sections of config/build.yaml"
+    },
+    {
+      "value": 2,
+      "what": "index of section why_iu in the question sections of config/build.yaml"
+    },
+    {
+      "value": 3,
+      "what": "index of section cost_time in the question sections of config/build.yaml"
+    },
+    {
+      "value": 4,
+      "what": "index of section admission in the question sections of config/build.yaml"
+    },
+    {
+      "value": 5,
+      "what": "index of section content in the question sections of config/build.yaml"
+    },
+    {
+      "value": 6,
+      "what": "index of section recognition in the question sections of config/build.yaml"
+    },
+    {
+      "value": 40.0,
+      "what": "support points = 100 × 1.0 × 0.4"
+    },
+    {
+      "value": 0.0,
+      "what": "support points lost = 100 × 0.4 − 40.0"
+    },
+    {
+      "value": 25.0,
+      "what": "coverage points = 100 × 0.833 × 0.3"
+    },
+    {
+      "value": 5.0,
+      "what": "coverage points lost = 100 × 0.3 − 25.0"
+    },
+    {
+      "value": 15.3,
+      "what": "readability points = 100 × 0.765 × 0.2"
+    },
+    {
+      "value": 4.7,
+      "what": "readability points lost = 100 × 0.2 − 15.3"
+    },
+    {
+      "value": 10.0,
+      "what": "glossary points = 100 × 1.0 × 0.1"
+    },
+    {
+      "value": 0.0,
+      "what": "glossary points lost = 100 × 0.1 − 10.0"
+    }
+  ]
+}

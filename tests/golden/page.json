@@ -1,0 +1,424 @@
+{
+  "programme": "klangoekologie",
+  "title": "Klangökologie studieren",
+  "meta_description": "Infos, wenn Du Klangökologie studieren willst.",
+  "h1": "Klangökologie studieren",
+  "h1_subline": "Bachelor · B.Sc.",
+  "h1_fact_ids": [
+    "f_deg"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "Bachelor of Science (B.Sc.)",
+      "fact_id": "f_deg"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Duales Studium",
+      "value": "Duales Studium",
+      "fact_id": "f_models"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Fernstudium",
+      "value": "Fernstudium",
+      "fact_id": "f_models_f"
+    },
+    {
+      "field": "duration",
+      "label": "Studiendauer je Zeitmodell",
+      "model": "Duales Studium",
+      "value": "42 Monate",
+      "fact_id": "f_d_dual"
+    },
+    {
+      "field": "price",
+      "label": "Regulärer Preis pro Monat",
+      "model": "Duales Studium",
+      "value": "0 €",
+      "fact_id": "f_p_dual"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab.",
+          "type": "fact",
+          "fact_ids": [
+            "f_deg"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "why",
+      "heading": "Was machst Du mit Klangökologie?",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "why_iu",
+      "heading": "Warum Klangökologie an der IU?",
+      "sentences": [
+        {
+          "id": "s2",
+          "text": "Du kannst jederzeit starten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_start"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "models",
+      "heading": "Welches Studienmodell passt zu Dir?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Das Duale Studium dauert 42 Monate.",
+          "type": "fact",
+          "fact_ids": [
+            "f_models"
+          ]
+        }
+      ],
+      "table": [],
+      "blocks": [
+        {
+          "model": null,
+          "url": null,
+          "sentence_ids": [
+            "s3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cost_time",
+      "heading": "Was kostet Klangökologie und wie lange dauert es?",
+      "sentences": [
+        {
+          "id": "s4",
+          "text": "Regulär kostet das Fernstudium in Vollzeit 329 € im Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_p_voll"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Duales Studium",
+          "field": "duration",
+          "label": "Dauer",
+          "value": "42 Monate",
+          "fact_id": "f_d_dual"
+        },
+        {
+          "model": "Duales Studium",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "0 €",
+          "fact_id": "f_p_dual"
+        },
+        {
+          "model": "Fernstudium Teilzeit",
+          "field": "duration",
+          "label": "Dauer",
+          "value": "48 Monate",
+          "fact_id": "f_d_teil"
+        },
+        {
+          "model": "Fernstudium Teilzeit",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "249 €",
+          "fact_id": "f_p_teil"
+        },
+        {
+          "model": "Fernstudium Vollzeit",
+          "field": "duration",
+          "label": "Dauer",
+          "value": "36 Monate",
+          "fact_id": "f_d_voll"
+        },
+        {
+          "model": "Fernstudium Vollzeit",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "329 €",
+          "fact_id": "f_p_voll"
+        }
+      ]
+    },
+    {
+      "key": "admission",
+      "heading": "Kann ich Klangökologie studieren?",
+      "sentences": [
+        {
+          "id": "s5",
+          "text": "Du kannst mit Abitur oder Fachabitur starten.",
+          "type": "fact",
+          "fact_ids": [
+            "f_abitur"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "content",
+      "heading": "Was lernst Du in Klangökologie?",
+      "sentences": [
+        {
+          "id": "s6",
+          "text": "Grundlagen der Akustik",
+          "type": "fact",
+          "fact_ids": [
+            "f_c1"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist der Abschluss in Klangökologie anerkannt?",
+      "sentences": [
+        {
+          "id": "s7",
+          "text": "Der Bachelor ist staatlich anerkannt.",
+          "type": "fact",
+          "fact_ids": [
+            "f_recog"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "lead",
+      "heading": "Hol Dir die Broschüre",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "faq",
+      "heading": "Häufige Fragen",
+      "sentences": [],
+      "faq": [],
+      "table": []
+    },
+    {
+      "key": "contact",
+      "heading": "Noch Fragen?",
+      "sentences": [
+        {
+          "id": "s8",
+          "text": "Lies in Ruhe nach, was zu Dir passt.",
+          "type": "framing",
+          "fact_ids": []
+        }
+      ],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienplatz sichern",
+    "href": "#",
+    "places": [
+      "hero",
+      "cost_time",
+      "contact"
+    ],
+    "secondary": {
+      "label": "Studienbroschüre anfordern",
+      "href": "#",
+      "places": [
+        "hero",
+        "lead"
+      ]
+    },
+    "sticky_bar": false
+  },
+  "model_links": {},
+  "hero": {
+    "chips": [
+      {
+        "label": "Abschluss",
+        "value": "Bachelor of Science (B.Sc.)",
+        "fact_ids": [
+          "f_deg"
+        ]
+      },
+      {
+        "label": "Dauer",
+        "value": "ab 36 Monaten",
+        "fact_ids": [
+          "f_d_voll"
+        ]
+      },
+      {
+        "label": "Kosten",
+        "value": "ab 0 € im Monat",
+        "fact_ids": [
+          "f_p_dual"
+        ]
+      }
+    ],
+    "proof": [
+      {
+        "kind": "recognition",
+        "label": "Staatlich anerkannt",
+        "fact_id": "f_recog"
+      }
+    ]
+  },
+  "model_cards": [
+    {
+      "model": "Duales Studium",
+      "href": "",
+      "what": "",
+      "who": "",
+      "bullets": [
+        "42 Monate"
+      ],
+      "image": null,
+      "fact_ids": [
+        "f_models",
+        "f_d_dual"
+      ],
+      "what_id": null,
+      "who_id": null,
+      "bullet_ids": [
+        "f_d_dual"
+      ]
+    },
+    {
+      "model": "Fernstudium",
+      "href": "",
+      "what": "",
+      "who": "",
+      "bullets": [
+        "Teilzeit: 48 Monate",
+        "Vollzeit: 36 Monate"
+      ],
+      "image": null,
+      "fact_ids": [
+        "f_models_f",
+        "f_d_teil",
+        "f_d_voll"
+      ],
+      "what_id": null,
+      "who_id": null,
+      "bullet_ids": [
+        "f_d_teil",
+        "f_d_voll"
+      ]
+    }
+  ],
+  "interactive": {
+    "kind": "finder",
+    "questions": []
+  },
+  "cost_time": {
+    "rows": [
+      {
+        "model": "Duales Studium",
+        "time_model": "",
+        "duration": {
+          "value": "42 Monate",
+          "fact_id": "f_d_dual"
+        },
+        "weekly_hours": null,
+        "price": {
+          "value": "0 €",
+          "fact_id": "f_p_dual"
+        },
+        "start": null,
+        "fact_ids": [
+          "f_d_dual",
+          "f_p_dual"
+        ]
+      },
+      {
+        "model": "Fernstudium",
+        "time_model": "Teilzeit",
+        "duration": {
+          "value": "48 Monate",
+          "fact_id": "f_d_teil"
+        },
+        "weekly_hours": null,
+        "price": {
+          "value": "249 €",
+          "fact_id": "f_p_teil"
+        },
+        "start": null,
+        "fact_ids": [
+          "f_d_teil",
+          "f_p_teil"
+        ]
+      },
+      {
+        "model": "Fernstudium",
+        "time_model": "Vollzeit",
+        "duration": {
+          "value": "36 Monate",
+          "fact_id": "f_d_voll"
+        },
+        "weekly_hours": null,
+        "price": {
+          "value": "329 €",
+          "fact_id": "f_p_voll"
+        },
+        "start": null,
+        "fact_ids": [
+          "f_d_voll",
+          "f_p_voll"
+        ]
+      }
+    ]
+  },
+  "role_cards": [],
+  "lead": null,
+  "contact": null,
+  "images": [],
+  "seo": {
+    "name": "Klangökologie",
+    "dates": {},
+    "admission": [
+      {
+        "value": "Abitur oder Fachabitur",
+        "fact_id": "f_abitur"
+      }
+    ]
+  },
+  "internal_links": [],
+  "study_models": [
+    {
+      "model": "Duales Studium",
+      "family": "Duales Studium",
+      "duration": "42 Monate",
+      "price": "0 €",
+      "ects": null,
+      "fact_ids": {
+        "duration": "f_d_dual",
+        "price": "f_p_dual"
+      },
+      "gaps": [],
+      "price_label": "Regulärer Preis pro Monat"
+    }
+  ]
+}
