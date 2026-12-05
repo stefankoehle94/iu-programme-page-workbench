@@ -81,12 +81,14 @@ def validate(req: dict, page_types: dict, programmes: list[dict],
     return errors
 
 
+# kept for docs/HANDOVER_UPDATE_01.md §2.1: the page-request API (CTA per journey stage)
 def next_step(req: dict, page_types: dict) -> dict:
     key = page_types["page_types"][req["page_type"]]["next_step"][req["journey_stage"]]
     step = page_types["next_steps"][key]
     return {"key": key, "label": step["label"], "href": step.get("href", "#")}
 
 
+# kept for docs/HANDOVER_UPDATE_01.md §2.1 / docs/page_blueprint.md: the page-type blueprint
 def blueprint(req: dict, page_types: dict, build_cfg: dict) -> list[dict]:
     """Sections in page-type order, minus sections.exclude, plus sections.include appended."""
     by_key = {s["key"]: s for s in build_cfg.get("sections") or []}
@@ -97,6 +99,7 @@ def blueprint(req: dict, page_types: dict, build_cfg: dict) -> list[dict]:
     return [by_key[k] for k in keys]
 
 
+# kept for docs/HANDOVER_UPDATE_01.md §2.1: a saved page request, validated
 def load_request(path, page_types: dict | None = None,
                  programmes: list[dict] | None = None) -> dict:
     pt = page_types or load_page_types()

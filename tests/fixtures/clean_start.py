@@ -61,7 +61,7 @@ def make_root(dest) -> Path:
     (root / f"data/briefs/{SLUG}.yaml").write_text(
         yaml.safe_dump(brief, allow_unicode=True, sort_keys=False), encoding="utf-8")
     # the IU site's own images/fonts (shared design assets, no programme in them)
-    shutil.copytree(REPO / "data/images/_site", root / "data/images/_site")
+    shutil.copytree(REPO / "tests/fixtures/site_assets", root / "data/images/_site")   # frozen copy of the committed site assets
     return root
 
 

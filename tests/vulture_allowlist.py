@@ -20,16 +20,10 @@ daemon_threads      # ThreadingHTTPServer class attribute
 
 # ---- outside this audit's area (app, create, step_gates, serve, run): each owner decides ----
 # Build (pipeline/build)
-check_eval          # pipeline/build/evals.py
-needs_text          # pipeline/build/gates.py
-section_key         # pipeline/build/inputs.py
-HEAD_ONLY           # pipeline/build/inputs.py
-_study_model_names  # pipeline/build/inputs.py
-top_facts_check     # pipeline/build/loop.py
-cited_in_order      # pipeline/build/render.py
-next_step           # pipeline/build/request.py
-blueprint           # pipeline/build/request.py
-load_request        # pipeline/build/request.py
+check_eval          # pipeline/build/evals.py: kept for tests/evals (eval API)
+next_step           # pipeline/build/request.py: kept for HANDOVER_UPDATE_01 §2.1
+blueprint           # pipeline/build/request.py: kept for HANDOVER_UPDATE_01 §2.1
+load_request        # pipeline/build/request.py: kept for HANDOVER_UPDATE_01 §2.1
 # Facts / checks
 explain             # pipeline/checks/text.py (its last app caller, app/annotate.py, was removed 2026-12-05)
 value_warnings      # pipeline/fact_decide.py (app/review.py's unused re-export removed 2026-12-05)
@@ -37,8 +31,7 @@ raw_id              # pipeline/facts.py
 variant_ids         # pipeline/facts.py: unused parameters
 audit_every         # pipeline/facts.py: unused parameters
 # Keywords
-section_headings    # pipeline/keywords/candidates.py
-NoVolumeProvider    # pipeline/keywords/volume.py
+NoVolumeProvider    # pipeline/keywords/volume.py: kept for docs/keyword_loop.md (free provider)
 # Registry
 RegistryBroken      # pipeline/registry.py
 only_on             # pipeline/registry.py

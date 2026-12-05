@@ -6,6 +6,7 @@ honestly: every volume is None and the source is "none". apply_volumes refuses i
 from __future__ import annotations
 
 
+# kept for docs/keyword_loop.md: the free provider when no paid source is connected
 class NoVolumeProvider:
     """Stand-in until a real data source is chosen. Never returns a number."""
     name = "none"
