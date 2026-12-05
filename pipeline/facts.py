@@ -742,7 +742,7 @@ def numbers_missing(value: str, quote: str) -> list[str]:
 
 
 def _fact_id(source_id: str, field: str, model, value: str) -> str:
-    short = hashlib.sha1(_norm(value).lower().encode()).hexdigest()[:6]
+    short = hashlib.sha1(_norm(value).lower().encode(), usedforsecurity=False).hexdigest()[:6]
     raw = f"f_{source_id}_{field}_{model or 'all'}_{short}"
     return re.sub(r"[^A-Za-z0-9_-]", "-", raw)
 

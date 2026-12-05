@@ -6,7 +6,7 @@ PY := .venv/bin/python
 
 setup:            ## venv, packages, the browser for script-built official pages
 	python3 -m venv .venv
-	.venv/bin/pip install -q -r requirements.txt
+	.venv/bin/pip install -q -r requirements.txt -r requirements-dev.txt   # dev: the hygiene suite's tools
 	$(PY) -m playwright install chromium
 	npm ci                      # Lighthouse, pinned in package.json
 

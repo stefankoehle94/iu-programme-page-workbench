@@ -42,7 +42,7 @@ def workbench_css(t: dict) -> str:
     names = ("text", "muted", "bg", "gray-50", "gray-200", "accent", "accent-light", "font",
              "success", "success-light", "error", "error-light")
     root = ";".join(f"--wb-{n}:{t.get(n, FALLBACK[n])}" for n in names)
-    return f"<style>:root{{{root}}}/*wb-tokens-end*/{RULES}</style>"
+    return f"<style>:root{{{root}}}/*wb-tokens-end*/{RULES}</style>"  # html-safe: CSS tokens from our own page.css and fixed rules
 
 
 RULES = """
@@ -175,10 +175,10 @@ def nav_html(screens: dict[str, str], current: str, slug: str | None,
         return f"?screen={quote(key)}{page}{step}"
 
     links = "".join(
-        f"<a href='{href(key)}' target='_self'"
+        f"<a href='{href(key)}' target='_self'"  # html-safe: href() quotes its parts
         f"{' class=' + chr(39) + 'wb-nav-on' + chr(39) if key == current else ''}>"
         f"{escape(label)}</a>" for key, label in screens.items())
-    return f"<div class='wb-brand'><span>IU</span>Workbench</div><nav class='wb-nav'>{links}</nav>"
+    return f"<div class='wb-brand'><span>IU</span>Workbench</div><nav class='wb-nav'>{links}</nav>"  # html-safe: links are built above; labels escaped
 
 
 def render_with_nav(draw_nav, screen) -> None:

@@ -557,7 +557,7 @@ def _download(entries: list[dict], folder: Path, rules: dict, keep_extra: set | 
             if r.status_code != 200 or not (ctype.startswith(("image/", "font/")) or is_font):
                 problems.append(f"{url}: HTTP {r.status_code} {ctype}")
                 continue
-            file = hashlib.sha1(url.encode()).hexdigest()[:12] + _ext(url)
+            file = hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:12] + _ext(url)
             (folder / file).write_bytes(r.content)
             hit = {"file": file, "sha256": reuse.sha256(r.content),
                    "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}

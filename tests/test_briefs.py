@@ -232,7 +232,6 @@ def test_load_brief_missing_is_none(repo):
 
 import pandas as pd  # noqa: E402
 
-from app.briefs import collect_brief  # noqa: E402
 
 NAN = float("nan")
 
@@ -244,17 +243,6 @@ def raw(rows, photo_rows=(), photos=None, mode="none", models="", topics=""):
             "photo_rows": pd.DataFrame(list(photo_rows),
                                        columns=["file name", "slot", "source", "alt", "rights"]),
             "label_to_key": {"Preis": "price", "Dauer": "duration"}}
-
-
-def test_plant_blank_cells_are_blank_never_the_word_nan():
-    b, _, err = collect_brief("x", "X", "B.A.", raw([["Preis", NAN, "Kostet 299 €."],
-                                                     [NAN, NAN, NAN]]))
-    assert err is None and b["fields"] == {"price": [{"model": None, "text": "Kostet 299 €."}]}
-    b, _, err = collect_brief("x", "X", "B.A.", raw(
-        [["Preis", NAN, "Kostet 299 €."]], photo_rows=[["a.jpg", "hero", NAN, NAN, NAN]],
-        photos={"a.jpg": b"x"}, mode="upload"))
-    f = b["images"]["files"][0]
-    assert f["source"] == "" and f["alt"] == "" and f["rights"] == ""
 
 
 def test_plant_photo_in_a_subfolder_is_refused():

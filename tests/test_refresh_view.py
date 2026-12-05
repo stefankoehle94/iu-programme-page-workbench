@@ -2,27 +2,7 @@
 2026-12-02): 'last checked' per programme and publishing a refreshed version. Read only; the
 loop itself is not built here."""
 from app.exception_view import when
-from app.refresh_view import last_checked_text, publish_version, refreshed_versions
-
-
-def test_last_checked_shows_the_time():
-    assert last_checked_text("x", ".", lambda slug, root: "2026-12-02T08:00:00Z") == \
-        f"Last checked {when('2026-12-02T08:00:00Z')}"
-
-
-def test_never_checked_is_said_not_blank():
-    assert last_checked_text("x", ".", lambda slug, root: None) == "Never checked"
-
-
-def test_plant_refresh_module_missing_is_said():
-    """The loop isn't on main yet: say so, never show a made-up time."""
-    assert last_checked_text("x", ".", None) == "Never checked (source check not available yet)"
-
-
-def test_plant_broken_refresh_answer_is_never_checked():
-    def boom(slug, root):
-        raise ValueError("bad json")
-    assert last_checked_text("x", ".", boom).startswith("Never checked")
+from app.refresh_view import publish_version, refreshed_versions  # noqa: E402
 
 
 def test_only_refresh_versions_are_listed():
@@ -70,24 +50,6 @@ def test_promote_errors_become_a_plain_message(tmp_path):
         raise OSError("disk full")
     with pytest.raises(RuntimeError, match="disk full"):
         publish_version("x", "v1", tmp_path, boom)
-
-
-def test_short_form_for_the_pages_table():
-    from app.refresh_view import last_checked_short
-    assert last_checked_short("x", ".", lambda s, r: "2026-12-02T08:00:00Z") == when("2026-12-02T08:00:00Z")
-    assert last_checked_short("x", ".", lambda s, r: None) == "never"
-    assert last_checked_short("x", ".", None) == "not available yet"
-
-
-def test_last_checked_dict_shape_from_the_refresh_module():
-    """pipeline.refresh.last_checked returns {last_checked, last_rebuilt}."""
-    from app.refresh_view import last_checked_short
-    f = lambda s, r: {"last_checked": "2026-12-02T08:00:00Z", "last_rebuilt": None}
-    assert last_checked_text("x", ".", f) == f"Last checked {when('2026-12-02T08:00:00Z')}"
-    assert last_checked_short("x", ".", f) == when("2026-12-02T08:00:00Z")
-    g = lambda s, r: {"last_checked": None, "last_rebuilt": None}
-    assert last_checked_text("x", ".", g) == "Never checked"
-    assert last_checked_short("x", ".", g) == "never"
 
 
 def test_last_run_line_includes_cli_and_refresh_runs(tmp_path):

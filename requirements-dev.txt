@@ -1,0 +1,5 @@
+# Dev-only tools (approved by the user 2026-12-05 for the code audit; never imported by the pipeline)
+pytest-cov==7.1.0
+vulture==2.16
+bandit==1.9.4
+pip-audit==2.10.1

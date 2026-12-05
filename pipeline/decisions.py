@@ -92,7 +92,7 @@ def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, actio
     if exception_kind:
         rec["exception_kind"] = exception_kind
     blob = json.dumps([rec, len(existing)], ensure_ascii=False, sort_keys=True)
-    rec["id"] = "d_" + hashlib.sha1(blob.encode()).hexdigest()[:12]
+    rec["id"] = "d_" + hashlib.sha1(blob.encode(), usedforsecurity=False).hexdigest()[:12]
     p = _path(base_dir, slug)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as f:

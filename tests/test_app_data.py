@@ -157,55 +157,13 @@ def test_preview_never_marks_style_title_comment():
 
 # ---- 4. reviews ---------------------------------------------------------------
 
-def test_review_constants():
-    assert data.DECISIONS == ("approve", "reject")
-    assert data.CLASSES == ("fact", "rule", "check", "page_specific")
-
-
 def add(path, **kw):
-    args = dict(target_type="source", target_id="src_a", decision="approve",
-                classification="fact", comment="ok")
-    args.update(kw)
-    return data.add_decision(path, **args)
-
-
-def test_add_decision_writes_line_and_returns_it(tmp_path):
-    path = tmp_path / "deep" / "dir" / "reviews.jsonl"
-    rec = add(path)
-    lines = path.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 1 and json.loads(lines[0]) == rec
-    for key in ("at", "reviewer", "target_type", "target_id", "decision",
-                "classification", "comment"):
-        assert key in rec
-    assert rec["reviewer"] == "user"
-    assert rec["at"].endswith("Z") or "+00:00" in rec["at"]
-
-
-def test_add_decision_appends(tmp_path):
-    path = tmp_path / "r.jsonl"
-    add(path)
-    add(path, target_id="src_b")
-    assert len(path.read_text().splitlines()) == 2
-
-
-@pytest.mark.parametrize("kw", [
-    {"decision": "maybe"},
-    {"classification": "other"},
-    {"target_id": ""},
-    {"decision": "reject", "comment": ""},
-    {"decision": "reject", "comment": "   "},
-], ids=["bad_decision", "bad_class", "empty_target", "reject_no_comment",
-        "reject_blank_comment"])
-def test_add_decision_invalid_raises_and_writes_nothing(tmp_path, kw):
-    """PLANT: invalid decision / class / target / reject without reason."""
-    path = tmp_path / "r.jsonl"
-    with pytest.raises(ValueError):
-        add(path, **kw)
-    assert not path.exists() or path.read_text() == ""
-
-
-def test_approve_without_comment_is_ok(tmp_path):
-    assert add(tmp_path / "r.jsonl", comment="")["decision"] == "approve"
+    """One line as the review log holds it (the writer is gone; load_decisions still reads it)."""
+    import json
+    rec = {"target_type": "source", "target_id": "src_a", "decision": "approve", "comment": "ok", **kw}
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec) + "\n")
+    return rec
 
 
 def test_load_decisions_order_filter_missing(tmp_path):
@@ -259,26 +217,6 @@ TABLE = """# Sessions
 """
 
 
-def test_phase_status_parses_fixture(tmp_path):
-    p = tmp_path / "README.md"
-    p.write_text(TABLE, encoding="utf-8")
-    rows = data.phase_status(p)
-    assert len(rows) == 2
-    assert set(rows[0]) == {"date", "phase", "file", "outcome"}
-    assert rows[0]["date"] == "2026-12-01" and rows[0]["phase"] == "0"
-    assert rows[1]["outcome"] == "28 snapshots"
-
-
-def test_phase_status_missing_file(tmp_path):
-    assert data.phase_status(tmp_path / "none.md") == []
-
-
-def test_phase_status_real_readme():
-    rows = data.phase_status(REPO / "transcripts" / "README.md")
-    assert len(rows) >= 2
-    assert all(r["date"] != "Date" and not r["date"].startswith("-") for r in rows)
-
-
 # ---- 7. gaps ------------------------------------------------------------------
 
 def test_gaps_missing_or_empty_dir(tmp_path):
@@ -302,12 +240,6 @@ def test_preview_removes_active_content(html, bad):
     out = data.preview_html(f"<html><head></head><body>{html}<p>ok</p></body></html>", URL, [])
     assert bad.lower() not in out.lower()
     assert "<p>ok</p>" in out
-
-
-def test_decision_stores_source_hash(tmp_path):
-    """A decision remembers which version of the snapshot it was about."""
-    rec = add(tmp_path / "r.jsonl", source_hash="abc123def456")
-    assert rec["source_hash"] == "abc123def456"
 
 
 def test_list_sources_bad_meta_json_is_broken_not_crash(tmp_path):

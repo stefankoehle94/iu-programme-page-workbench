@@ -141,3 +141,24 @@ def test_bad_request_line_logs_no_client_text(site):
         import time
         time.sleep(0.2)
     assert "leak@example.test" not in err.getvalue() and "127.0.0.1" not in err.getvalue()
+
+
+@pytest.mark.parametrize("path", [
+    "/p/%2e%2e/", "/p/%2E%2E/config/", "/p/zz-test/%2e%2e/%2e%2e/config/settings.yaml",
+    "/p//etc/passwd", "/p/zz-test%2F..%2F..%2Fconfig/", "/p/zz-test/report.json",
+    "/p/zz-test/../zz-test/", "/p/ZZ-TEST/", "/../config/settings.yaml", "//etc/passwd",
+    "/p/zz-test/\\..\\..\\config/",
+])
+def test_plant_path_traversal_never_leaves_the_built_page(site, path):
+    """Audit 2026-12-05: only data/pages/<known slug>/default.html is ever served."""
+    _, port = site
+    status, _, body = _req(port, "GET", path)
+    assert status == 404 and "settings" not in body and "programmes" not in body, path
+
+
+def test_plant_get_from_another_origin_gets_nothing_extra(site):
+    """A GET only reads the built page; a POST from another page is refused (Origin)."""
+    _, port = site
+    status, headers, _ = _req(port, "GET", "/p/zz-test/", headers={"Origin": "http://evil.test"})
+    assert status == 200 and "Access-Control-Allow-Origin" not in headers
+    assert "Set-Cookie" not in headers

@@ -1,0 +1,46 @@
+# Vulture allowlist (code audit 2026-12-05). tests/test_hygiene.py runs
+#     vulture app pipeline tests/vulture_allowlist.py --min-confidence 60
+# and fails on any finding not listed here. A new entry needs a reason; an orphan is removed,
+# or marked "# kept for <doc §>" where it is defined, never only listed here.
+# Vulture matches by name: an entry also hides the same name elsewhere, so keep this short.
+# ruff: noqa
+# flake8: noqa
+_ = None
+
+# ---- framework hooks: called by name by the standard library, never by our code ----
+_.do_GET            # http.server handlers (pipeline/serve/server.py, pipeline/lighthouse.py)
+_.do_POST
+_.log_message
+_.handle_error      # socketserver error hook (pipeline/serve/server.py)
+fmt                 # log_message's signature
+client_address      # handle_error's signature
+server_version      # BaseHTTPRequestHandler class attributes
+sys_version
+daemon_threads      # ThreadingHTTPServer class attribute
+
+# ---- outside this audit's area (app, create, step_gates, serve, run): each owner decides ----
+# Build (pipeline/build)
+check_eval          # pipeline/build/evals.py
+needs_text          # pipeline/build/gates.py
+section_key         # pipeline/build/inputs.py
+HEAD_ONLY           # pipeline/build/inputs.py
+_study_model_names  # pipeline/build/inputs.py
+top_facts_check     # pipeline/build/loop.py
+cited_in_order      # pipeline/build/render.py
+next_step           # pipeline/build/request.py
+blueprint           # pipeline/build/request.py
+load_request        # pipeline/build/request.py
+# Facts / checks
+explain             # pipeline/checks/text.py (its last app caller, app/annotate.py, was removed 2026-12-05)
+value_warnings      # pipeline/fact_decide.py (app/review.py's unused re-export removed 2026-12-05)
+raw_id              # pipeline/facts.py
+variant_ids         # pipeline/facts.py: unused parameters
+audit_every         # pipeline/facts.py: unused parameters
+# Keywords
+section_headings    # pipeline/keywords/candidates.py
+NoVolumeProvider    # pipeline/keywords/volume.py
+# Registry
+RegistryBroken      # pipeline/registry.py
+only_on             # pipeline/registry.py
+buildable           # pipeline/registry.py
+sync                # pipeline/registry.py

@@ -281,67 +281,10 @@ def edit_brief(root: Path, brief: dict, *, photos: dict[str, bytes], fact_fields
     return path
 
 
-def _cell(v) -> str:
-    """A data-editor cell as text: blank (None, NaN) is "", never the word 'nan'."""
-    if v is None:
-        return ""
-    try:
-        if v != v:                    # NaN
-            return ""
-    except TypeError:
-        pass
-    return str(v).strip()
-
-
 def safe_name(filename: str) -> str:
     """An uploaded file's name, reduced to letters, digits, '-', '_' and '.' (no folders)."""
     base = re.sub(r"[^A-Za-z0-9._-]", "_", Path(filename).name).lstrip(".")
     return base or "photo"
-
-
-def collect_brief(slug: str, name: str, degree: str, raw: dict,
-                  existing_files: set = frozenset()):
-    """(brief or None, photos {file name: bytes}, error or None) from the form's inputs.
-    raw["photos"]: {file name: bytes} (already safe names). existing_files: photos already
-    stored next to the brief (when editing)."""
-    model_set = {m.strip() for m in (raw.get("models") or "").split(",") if m.strip()}
-    fields: dict[str, list] = {}
-    bad = set()
-    for r in raw["rows"].to_dict("records"):
-        text, field = _cell(r.get("statement")), _cell(r.get("field"))
-        if not text or not field or field not in raw["label_to_key"]:
-            continue
-        model = _cell(r.get("study model")) or None
-        if model and model not in model_set:
-            bad.add(model)
-        fields.setdefault(raw["label_to_key"][field], []).append({"model": model, "text": text})
-    if bad:
-        return None, {}, f"Study model not in the list: {', '.join(sorted(bad))}"
-    if not fields:
-        return None, {}, None
-    uploaded = dict(raw.get("photos") or {})
-    files = []
-    for r in raw["photo_rows"].to_dict("records"):
-        if not _cell(r.get("file name")):
-            continue
-        fname = safe_name(_cell(r["file name"]))
-        if fname not in uploaded and fname not in existing_files:
-            return None, {}, f"Photo row '{_cell(r['file name'])}': no uploaded file with that name"
-        files.append({"slot": _cell(r.get("slot")), "file": f"data/briefs/{slug}/{fname}",
-                      "source": _cell(r.get("source")), "alt": _cell(r.get("alt")),
-                      "rights": _cell(r.get("rights")), "ai_generated": False})
-    if raw["mode"] == "upload" and set(uploaded) - {f["file"].rsplit("/", 1)[1] for f in files}:
-        return None, {}, "Every uploaded photo needs a row (slot, source, alt, rights)."
-    topics = [t.strip() for t in (raw.get("topics") or "").split(",") if t.strip()]
-    at = raw.get("provided_at")
-    brief = {"programme": slug, "name": name, "degree": degree,
-             "provided_by": raw.get("provided_by") or "",
-             "provided_at": at.isoformat() if hasattr(at, "isoformat") else str(at or ""),
-             "fields": fields,
-             "images": {"mode": raw["mode"],
-                        **({"files": files} if raw["mode"] == "upload" else {}),
-                        **({"topics": topics} if raw["mode"] == "pool" and topics else {})}}
-    return brief, uploaded, None
 
 
 # ---------- request chat 'improve': the user's wish as a writer instruction ----------

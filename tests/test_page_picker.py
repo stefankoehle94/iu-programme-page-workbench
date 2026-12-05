@@ -9,7 +9,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from app.data import preview_html
-from app.page_picker import our_pages, status_line
+from app.page_picker import our_pages  # noqa: E402
 
 LAYERS = [
     {"layer": "programme", "scope": "", "url": "https://www.iu.de/bachelor/x/",
@@ -57,16 +57,6 @@ def root(tmp_path):
 def test_no_layers_gives_the_overview_only(root):
     pages = our_pages("x", root, None, SOURCES, PT)
     assert [p["label"] for p in pages] == ["Overview"]
-
-
-@pytest.mark.parametrize("page,shown", [
-    ({"built": True, "status": "auto_released", "score": 87.9}, "Released · score 87.9"),
-    ({"built": True, "status": "exception", "score": 70.0, "reason": "score 70 < 80"},
-     "Held back · score 70.0 · score 70 < 80"),
-    ({"built": True, "status": None, "score": None}, "Built · no report yet"),
-    ({"built": False}, "Not built yet")])
-def test_status_line(page, shown):
-    assert status_line(page) == shown
 
 
 # ---- 2. hidden content readable without scripts ----
@@ -169,28 +159,6 @@ def test_odd_report_rounds_give_no_score(tmp_path, rounds):
 
 # ---- status lines of switched pages (the switches themselves were removed 2026-12-02) ----
 
-@pytest.mark.parametrize("page,shown", [
-    ({"built": False, "switch": "off"}, "Removed by you: not built"),
-    ({"built": False, "switch": "waits"},
-     "Waits for your decision: found on iu.de later; not built until you add it")])
-def test_status_line_for_switched_pages(page, shown):
-    assert status_line(page) == shown
-
-
-from app.page_picker import option_label  # noqa: E402
-
-
-@pytest.mark.parametrize("page,shown", [
-    ({"label": "Overview", "switch": None, "built": True}, "Overview"),
-    ({"label": "Overview", "switch": None, "built": False}, "Overview (not built yet)"),
-    ({"label": "Duales Studium", "switch": "on", "built": True}, "Duales Studium"),
-    ({"label": "Duales Studium", "switch": "on", "built": False},
-     "Duales Studium (not built yet)"),
-    ({"label": "Duales myStudium", "switch": "off", "built": False}, "Duales myStudium · removed"),
-    ({"label": "Fernstudium", "switch": "waits", "built": False},
-     "Fernstudium · waits for your decision")])
-def test_option_label_shows_the_switch_state(page, shown):
-    assert option_label(page) == shown
 
 
 # ---- tree.json from the Page builder (main 15057f5) ----

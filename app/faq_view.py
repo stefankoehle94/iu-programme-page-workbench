@@ -64,17 +64,17 @@ def _q(x: dict) -> str:
 
 def _list(title: str, items: list[str]) -> str:
     return (f"<h4>{escape(title)} · {len(items)}</h4><ul class='wb-findings'>"
-            + "".join(f"<li>{i}</li>" for i in items) + "</ul>") if items else ""
+            + "".join(f"<li>{i}</li>" for i in items) + "</ul>") if items else ""  # html-safe: every caller escapes the items
 
 
 def _folded(title: str, items: list[str]) -> str:
     """Folded (the user: "too long"): the first SHOWN rows, then "Show all N"."""
     if not items:
         return ""
-    li = lambda xs: "".join(f"<li>{i}</li>" for i in xs)  # noqa: E731
-    more = (f"<details class='wb-more'><summary>Show all {len(items)}</summary>"
+    li = lambda xs: "".join(f"<li>{i}</li>" for i in xs)  # noqa: E731  # html-safe: every caller escapes the items
+    more = (f"<details class='wb-more'><summary>Show all {len(items)}</summary>"  # html-safe: li() of escaped items
             f"<ul class='wb-findings'>{li(items[SHOWN:])}</ul></details>" if len(items) > SHOWN else "")
-    return (f"<details class='wb-more'><summary>{escape(title)} · {len(items)}</summary>"
+    return (f"<details class='wb-more'><summary>{escape(title)} · {len(items)}</summary>"  # html-safe: li() of escaped items; more is built above
             f"<ul class='wb-findings'>{li(items[:SHOWN])}</ul>{more}</details>")
 
 

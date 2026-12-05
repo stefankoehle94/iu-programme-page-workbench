@@ -176,14 +176,6 @@ def test_research_says_when_it_ran():
     assert lv.research_title({}, None) == "Latest research for missing facts (time not recorded)"
 
 
-def test_plant_only_this_runs_run_card_is_hidden():
-    """PLANT (review): an older run card stays visible next to the stop card."""
-    rep = {"built_at": "2026-12-03T11:00:00+00:00"}
-    old = {"step": "write", "exception_kind": "release_blocked", "at": "2026-12-02T09:00:00Z"}
-    new = {"step": "write", "exception_kind": "hard_fail_3x", "at": "2026-12-03T11:00:05Z"}
-    assert lv.replaced_by_stop_card(new, rep) and not lv.replaced_by_stop_card(old, rep)
-
-
 def test_plant_accept_from_the_stop_card_records_the_code_check(root):  # noqa: F811
     """PLANT (review): the accept is logged on check:<action.for> with the open item's evidence."""
     import json

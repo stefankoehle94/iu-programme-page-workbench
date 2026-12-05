@@ -131,31 +131,3 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
     return out
 
 
-SWITCH_WORD = {"on": "", "off": "removed", "waits": "waits for your decision"}
-
-
-def option_label(page: dict) -> str:
-    """'Duales Studium · building (not built yet)'; off / waits pages say only their state."""
-    word = SWITCH_WORD.get(page.get("switch") or "on", "")
-    text = page["label"] + (f" · {word}" if word else "")
-    if not page.get("built") and page.get("switch") in (None, "on"):
-        text += " (not built yet)"
-    return text
-
-
-SWITCH_TEXT = {"off": "Removed by you: not built",
-               "waits": "Waits for your decision: found on iu.de later; not built until you "
-                        "add it"}
-
-
-def status_line(page: dict) -> str:
-    if not page.get("built"):
-        return SWITCH_TEXT.get(page.get("switch"), "Not built yet")
-    status, score = page.get("status"), page.get("score")
-    if not status:
-        return "Built · no report yet"
-    word = "Released" if status == "auto_released" else "Held back"
-    parts = [word] + ([f"score {score:.1f}"] if isinstance(score, (int, float)) else [])
-    if word == "Held back" and page.get("reason"):
-        parts.append(page["reason"])
-    return " · ".join(parts)
