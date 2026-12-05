@@ -3,4 +3,3 @@
 tests/test_page_design.py             # Build: checks the committed site assets in data/images/_site themselves
 tests/test_build_no_committed_writes.py  # Build: proves a run leaves the committed data/images/_site unchanged
 tests/test_clean_start.py             # Build: copies the committed site assets (data/images/_site) into its start root; move to tests/fixtures/site_images
-tests/test_questions.py               # Facts: replays answers from the live data/cache/llm; move to a fixture cache

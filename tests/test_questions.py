@@ -250,11 +250,23 @@ def _fake_fetch(pages):
     return httpx.MockTransport(handler)
 
 
+# the writer model's recorded answers for this test's forum questions (copied from a real
+# run; audit 2026-12-05: tests never read the live data/cache/llm). A question without a
+# recorded answer fails loudly instead of calling the model.
+FIXTURE_LLM_CACHE = Path(__file__).parent / "fixtures" / "questions_llm_cache"
+
+
+def _no_model(**kw):
+    raise AssertionError("no recorded answer in tests/fixtures/questions_llm_cache for this call")
+
+
 def _rq(root, transport, now, research=None):
+    from pipeline.llm import cached_runner
     return research_questions("soziale-arbeit", root=root, transport=transport, now=now,
                               research=research or (lambda s, f: {k: {"status": "not_found",
                                                                        "reason": "x"} for k in f}),
-                              programme_name="Soziale Arbeit")
+                              programme_name="Soziale Arbeit",
+                              generalise_runner=cached_runner(_no_model, FIXTURE_LLM_CACHE))
 
 
 def test_research_questions_fetches_forum_keeps_user_questions_and_logs_changes(tmp_path):
