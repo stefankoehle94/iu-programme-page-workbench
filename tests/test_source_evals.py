@@ -603,3 +603,21 @@ def test_lost_impressum_is_re_evaluated(tmp_path):
     se.record(_run(tmp_path), path, ddir, at=NOW)
     assert se.refresh(path, ddir, fetch_impressum=lambda u: None,
                       rerun=lambda e: _run(tmp_path)) == ["fbts-ev.de"]
+
+
+def test_refresh_all_fetches_the_impressum_and_reruns_on_change(tmp_path):
+    """refresh_all with real fetch_all calls (fake HTTP): a changed Impressum re-runs every
+    eval with the stored page, need and referrers (code audit 2026-12-05: coverage)."""
+    path, ddir = tmp_path / "a.json", tmp_path / "d"
+    se.record(_run(tmp_path), path, ddir, at=NOW)
+    pages = {"https://fbts-ev.de/qr/": _f("fbts_page"),
+             "https://fbts-ev.de/impressum/": _f("fbts_impressum").replace("Musterweg 1",
+                                                                           "Neuer Weg 2"),
+             "https://verwaltung.bund.de/x": _f("ref_land_names_fbts")}
+    redone = se.refresh_all(path, ddir, sources_cfg=BASE, out_dir=tmp_path / "e2",
+                            transport=_transport(pages), pause_seconds=0, backoff_seconds=0)
+    assert redone == ["fbts-ev.de"]
+    assert se.load_approvals(path)["hosts"]["fbts-ev.de"]["status"] == "approved"
+    assert se.refresh_all(path, ddir, sources_cfg=BASE, out_dir=tmp_path / "e3",
+                          transport=_transport(pages), pause_seconds=0,
+                          backoff_seconds=0) == []

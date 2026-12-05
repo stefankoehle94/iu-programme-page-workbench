@@ -597,11 +597,28 @@ def with_approved_hosts(sources_cfg: dict, approvals: dict | None = None) -> dic
     return cfg
 
 
+def _stamp(p: Path):
+    try:
+        st = p.stat()
+        return (str(p), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return (str(p), None, None)
+
+
+_CONFIG_CACHE: dict = {}
+
+
 def sources_config(root: Path | None = None) -> dict:
-    """config/sources.yaml with the eval-approved hosts merged in: what every step reads."""
-    raw = yaml.safe_load((Path(root or ROOT) / "config" / "sources.yaml").read_text(
-        encoding="utf-8")) or {}
-    return with_approved_hosts(raw, load_approvals(APPROVALS_PATH))
+    """config/sources.yaml with the eval-approved hosts merged in: what every step reads.
+    Parsed once per change of either file (code audit 2026-12-05: it was parsed per fact);
+    each caller gets its own copy."""
+    src = Path(root or ROOT) / "config" / "sources.yaml"
+    key = (_stamp(src), _stamp(Path(APPROVALS_PATH)))
+    if key not in _CONFIG_CACHE:
+        raw = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
+        _CONFIG_CACHE.clear()
+        _CONFIG_CACHE[key] = with_approved_hosts(raw, load_approvals(APPROVALS_PATH))
+    return copy.deepcopy(_CONFIG_CACHE[key])
 
 
 def results(path: Path | None = None) -> list[dict]:

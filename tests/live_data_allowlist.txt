@@ -1,3 +1,2 @@
 # Test files that may read the repo's live data/ (tests/conftest.py _no_live_data, audit
 # 2026-12-05). Each line: test file  # owner: why. Everything else uses a tmp root or tests/fixtures.
-tests/test_questions.py               # Facts: replays answers from the live data/cache/llm; move to a fixture cache
