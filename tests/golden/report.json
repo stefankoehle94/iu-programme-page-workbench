@@ -1,0 +1,2420 @@
+{
+  "programme": "klangoekologie",
+  "models": {
+    "writer": "fake-writer",
+    "judge": "fake-judge",
+    "reviser": "fake-reviser",
+    "fresh_check": "fake-judge"
+  },
+  "gaps": [
+    {
+      "field": "career_roles",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "career_fields",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "next_degree",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "career_pay",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "career_demand",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "career_future",
+      "section": "why",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "nc",
+      "section": "why_iu",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "trial_month",
+      "section": "why_iu",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "locations",
+      "section": "why_iu",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "learning_method",
+      "section": "models",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "practice",
+      "section": "models",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "weekly_hours",
+      "section": "cost_time",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "funding",
+      "section": "cost_time",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "public_funding",
+      "section": "cost_time",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "exam_format",
+      "section": "cost_time",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "admission_ohne_abitur",
+      "section": "admission",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "specialisations",
+      "section": "content",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "modules_per_semester",
+      "section": "content",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "semester_abroad",
+      "section": "content",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "accreditation",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "ects",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    },
+    {
+      "field": "professional_recognition",
+      "section": "recognition",
+      "reason": "no fact with an allowed status"
+    }
+  ],
+  "usable_facts": 15,
+  "rounds": [
+    {
+      "round": 1,
+      "agent": "writer",
+      "readability": {
+        "prose_score": 76.5,
+        "prose_score_all_words": 71.3,
+        "page_score": 58.8,
+        "prose_words": 54,
+        "copied_words": 45
+      },
+      "dropped_values": [],
+      "faq_dropped": [],
+      "warnings": [],
+      "gates": [
+        {
+          "name": "claims_cited",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "page sentences + judge verdicts",
+          "checked": "8 sentences, 7 fact sentences"
+        },
+        {
+          "name": "facts_allowed",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "data/facts/<slug>.json + config/sources.yaml",
+          "checked": "13 cited fact ids"
+        },
+        {
+          "name": "numbers_in_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "fact quotes",
+          "checked": "8 sentences + title/meta + 5 fact-box values"
+        },
+        {
+          "name": "no_unsupported",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "judge answer",
+          "checked": "25 judge verdicts on facts"
+        },
+        {
+          "name": "no_proof_on_page",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "rendered HTML",
+          "checked": "rendered HTML"
+        },
+        {
+          "name": "tone_voice",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml, docs/glossary.yaml, config/build.yaml tone_voice",
+          "checked": "visible text, title, meta + the judge's tone findings",
+          "findings": []
+        },
+        {
+          "name": "one_primary_cta",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/text_rules.yaml cta",
+          "checked": "primary CTAs in the HTML"
+        },
+        {
+          "name": "no_keyword_stuffing",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_keyword_stuffing"
+        },
+        {
+          "name": "keyword_placement",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_placement"
+        },
+        {
+          "name": "page_design",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "page_design"
+        },
+        {
+          "name": "headings",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "headings"
+        },
+        {
+          "name": "external_framing",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no sentence cites an outside-world fact of a listed field"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "external_framing"
+        },
+        {
+          "name": "price_label",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "price_label"
+        },
+        {
+          "name": "keyword_minimum",
+          "kind": "gate",
+          "passed": true,
+          "score": 100.0,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "keyword_minimum"
+        },
+        {
+          "name": "fact_once",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "fact_once"
+        },
+        {
+          "name": "hook_framing",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the hero has no hook line"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "hook_framing"
+        },
+        {
+          "name": "faq_answer_first",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the page has no FAQ questions"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "faq_answer_first"
+        },
+        {
+          "name": "no_risk_stats",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_risk_stats"
+        },
+        {
+          "name": "layer_cards",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "layer_cards"
+        },
+        {
+          "name": "mock_honest",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "mock_honest"
+        },
+        {
+          "name": "images_logged",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the page uses no pictures from the images step"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "images_logged"
+        },
+        {
+          "name": "stand_line",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no fact cited on the page carries a check date (source.retrieved_at)"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "stand_line"
+        },
+        {
+          "name": "finder_text",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the page has no finder or calculator"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "finder_text"
+        },
+        {
+          "name": "lead_form",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "lead_form"
+        },
+        {
+          "name": "deciding_open",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "deciding_open"
+        },
+        {
+          "name": "continue_cue",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "continue_cue"
+        },
+        {
+          "name": "model_equal_weight",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "model_equal_weight"
+        },
+        {
+          "name": "sticky_bars",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "sticky_bars"
+        },
+        {
+          "name": "finder_rules",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the page has no finder"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "finder_rules"
+        },
+        {
+          "name": "hard_fact_first",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "hard_fact_first"
+        },
+        {
+          "name": "fact_density",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "fact_density"
+        },
+        {
+          "name": "vague_filler",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "vague_filler"
+        },
+        {
+          "name": "hook_chips",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: the hero has no hook line"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "hook_chips"
+        },
+        {
+          "name": "tradeoff_numbers",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no trade-off word on the page"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "tradeoff_numbers"
+        },
+        {
+          "name": "cta_roles",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "cta_roles"
+        },
+        {
+          "name": "internal_links",
+          "kind": "gate",
+          "passed": false,
+          "score": null,
+          "issues": [
+            "not run: no study model pages, no fact-named IU pages and no links to check"
+          ],
+          "warnings": [],
+          "hits": [],
+          "status": "not_run",
+          "input": "-",
+          "checked": "internal_links"
+        },
+        {
+          "name": "heading_order",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "heading_order"
+        },
+        {
+          "name": "title_meta_length",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "title_meta_length"
+        },
+        {
+          "name": "structured_data",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "structured_data"
+        },
+        {
+          "name": "image_alt",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "image_alt"
+        },
+        {
+          "name": "top_facts",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "config/settings.yaml top_facts",
+          "checked": "5 top facts against 17 facts"
+        },
+        {
+          "name": "keyword_fit",
+          "kind": "score",
+          "passed": true,
+          "score": 100.0,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "data/keywords/<slug>.json",
+          "checked": "2 must_appear keywords"
+        }
+      ],
+      "failed": [],
+      "not_run": [
+        "external_framing",
+        "faq_answer_first",
+        "finder_rules",
+        "finder_text",
+        "hook_chips",
+        "hook_framing",
+        "images_logged",
+        "internal_links",
+        "stand_line",
+        "tradeoff_numbers"
+      ],
+      "score": {
+        "quality": 90.3,
+        "seo": 100.0,
+        "not_run": [],
+        "keyword_fit": 100.0,
+        "total": 93.2,
+        "parts": {
+          "support": 1.0,
+          "coverage": 0.833,
+          "readability": 0.765,
+          "glossary": 1.0
+        }
+      },
+      "judge": {
+        "sentences": [
+          {
+            "id": "title",
+            "reason": "ok",
+            "verdict": "framing_ok"
+          },
+          {
+            "id": "meta_description",
+            "reason": "ok",
+            "verdict": "framing_ok"
+          },
+          {
+            "id": "s1",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s2",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s3",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s4",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s5",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s6",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s7",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "s8",
+            "reason": "ok",
+            "verdict": "framing_ok"
+          },
+          {
+            "id": "box:f_deg",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "box:f_models",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "box:f_models_f",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "box:f_d_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "box:f_p_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_d_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_p_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_d_teil",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_p_teil",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_d_voll",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "table:f_p_voll",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "chip:f_deg",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "chip:f_d_voll",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "chip:f_p_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "proof:f_recog",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "card:f_d_dual",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "card:f_d_teil",
+            "reason": "ok",
+            "verdict": "supported"
+          },
+          {
+            "id": "card:f_d_voll",
+            "reason": "ok",
+            "verdict": "supported"
+          }
+        ],
+        "coverage": [
+          {
+            "section": "why",
+            "answer": "yes",
+            "reason": "ok"
+          },
+          {
+            "section": "why_iu",
+            "answer": "yes",
+            "reason": "ok"
+          },
+          {
+            "section": "cost_time",
+            "answer": "yes",
+            "reason": "ok"
+          },
+          {
+            "section": "admission",
+            "answer": "yes",
+            "reason": "ok"
+          },
+          {
+            "section": "content",
+            "answer": "yes",
+            "reason": "ok"
+          },
+          {
+            "section": "recognition",
+            "answer": "yes",
+            "reason": "ok"
+          }
+        ],
+        "tone": []
+      },
+      "judge_overruled": [],
+      "keywords_missing": [],
+      "groups": [
+        {
+          "key": "facts_trust",
+          "label": "Facts & trust",
+          "status": "not_run",
+          "checks": [
+            {
+              "name": "claims_backed",
+              "label": "Every claim is backed",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "claims_cited",
+                  "status": "pass"
+                },
+                {
+                  "name": "no_unsupported",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Every sentence says only what its facts say.",
+              "threshold": "0 uncited fact sentences, 0 framing sentences with a claim, 0 partly or unsupported verdicts",
+              "pass_example": "„Das Studium dauert 36 Monate.“ cites the duration fact, and the judge finds it supported.",
+              "fail_example": "„Das Studium ist sehr beliebt.“ (a claim without a fact) or a sentence that adds „unter bestimmten Voraussetzungen“."
+            },
+            {
+              "name": "facts_allowed",
+              "label": "Only verified facts",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "facts_allowed",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "The page uses only verified facts from allowed sources.",
+              "threshold": "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host",
+              "pass_example": "Cites an auto_accepted fact from www.iu.de.",
+              "fail_example": "Cites a needs_review fact."
+            },
+            {
+              "name": "numbers_in_facts",
+              "label": "Numbers come from facts",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "numbers_in_facts",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Every number on the page is in a cited fact.",
+              "threshold": "0 numbers not in a cited fact",
+              "pass_example": "„329 € im Monat“ with a fact quoting 329 €.",
+              "fail_example": "„299 € im Monat“ while the fact says 329 €."
+            },
+            {
+              "name": "external_framing",
+              "label": "Outside facts said as such",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "external_framing",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Facts about the outside world (jobs, BAföG) are never said as an IU promise.",
+              "threshold": "Every sentence citing an outside-world fact has a framing word and no promise phrase (config build.yaml external_framing)",
+              "pass_example": "„Typische Arbeitsfelder sind …“",
+              "fail_example": "„Nach dem Studium wirst Du als … arbeiten.“"
+            },
+            {
+              "name": "price_label",
+              "label": "Prices labelled as regular",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "price_label",
+                  "status": "pass"
+                }
+              ],
+              "owner": "facts",
+              "pipeline_error": false,
+              "ui_line": "A price is shown only as the regular price.",
+              "threshold": "Every price sentence says „regulär“ and cites a fact marked price_kind regular",
+              "pass_example": "„Regulär kostet das Fernstudium 329 € im Monat.“",
+              "fail_example": "„Nur 249 €!“ (a promotion without label)"
+            },
+            {
+              "name": "top_facts",
+              "label": "Top facts on the page",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "top_facts",
+                  "status": "pass"
+                }
+              ],
+              "owner": "facts",
+              "pipeline_error": false,
+              "ui_line": "The 5 deciding facts are on the page: admission, price, duration, recognition, degree.",
+              "threshold": "Every top fact used, or a gap the user accepted (config settings.yaml top_facts)",
+              "pass_example": "The price fact is in the cost section.",
+              "fail_example": "No usable price fact."
+            },
+            {
+              "name": "no_risk_stats",
+              "label": "No automation-risk numbers",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "no_risk_stats",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "The overview page shows no automation-risk statistic: it reads as a warning and doesn't help decide.",
+              "threshold": "0 sentences citing a no_risk_stats_fields fact or a career fact about machines taking over tasks",
+              "pass_example": "Pay and demand, framed with their publisher.",
+              "fail_example": "„Laut IAB könnten 9 % der Aufgaben von Maschinen erledigt werden.“"
+            },
+            {
+              "name": "stand_line",
+              "label": "Date of the facts shown",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "stand_line",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "The page says when its facts were last checked, with IU as publisher and no person names.",
+              "threshold": "One line „Stand der Angaben: <Monat Jahr> · IU Internationale Hochschule“ from the newest check date of the cited facts",
+              "pass_example": "„Stand der Angaben: November 2026 · IU Internationale Hochschule“",
+              "fail_example": "No line, a wrong month, or a person's name"
+            },
+            {
+              "name": "finder_text",
+              "label": "Finder facts are page text too",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "finder_text",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "Every fact the finder uses also shows outside it (cards, table, text).",
+              "threshold": "Each fact id inside the finder also cited outside it",
+              "pass_example": "The finder's „online“ answer is also on the Fernstudium card.",
+              "fail_example": "A fact only inside the finder."
+            }
+          ]
+        },
+        {
+          "key": "tone_voice",
+          "label": "Tone & voice",
+          "status": "not_run",
+          "checks": [
+            {
+              "name": "tone_voice",
+              "label": "Tone & voice",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "tone_voice",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "The page sounds like IU's style guide: Du, no pressure, plain words.",
+              "threshold": "0 findings (code rules and the judge's rubric, each with evidence on the page)",
+              "pass_example": "„Du kannst jederzeit starten.“",
+              "fail_example": "„Sie können …“, „nur heute“, „ganzheitliche Kompetenzen“"
+            },
+            {
+              "name": "hook_framing",
+              "label": "Hero hook is framing",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "hook_framing",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "The hero's first line names what the field is about, with no number, claim or promise.",
+              "threshold": "No digit, no cited fact, no word from config build.yaml hook_claim_words",
+              "pass_example": "„Du begleitest Menschen in schwierigen Lagen.“",
+              "fail_example": "„Mit 180 ECTS garantiert in den Job.“"
+            },
+            {
+              "name": "hard_fact_first",
+              "label": "Hard fact first",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "hard_fact_first",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Each section starts with its most decisive fact, then what it means for you.",
+              "threshold": "The first sentence of each section in config guide.hard_fact_sections cites a fact",
+              "pass_example": "„Das Fernstudium kostet regulär ab 259 € im Monat; …“",
+              "fail_example": "A section starting „Der Weg ins Studium ist einfach.“"
+            },
+            {
+              "name": "fact_density",
+              "label": "A fact in every paragraph",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "fact_density",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Every paragraph says at least one hard fact (number, date, name, place).",
+              "threshold": "Each prose paragraph in config guide.density_sections cites a fact; a table or block counts as its section's fact; lead and contact exempt",
+              "pass_example": "Two sentences, one with the duration.",
+              "fail_example": "A paragraph of framing only."
+            },
+            {
+              "name": "vague_filler",
+              "label": "No vague filler",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "vague_filler",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "No empty words like „vielfältig“ or „spannend“: the fact instead.",
+              "threshold": "No word from config text_rules.yaml vague_filler",
+              "pass_example": "„Du berätst Familien und Schulen.“",
+              "fail_example": "„Dich erwarten vielfältige Aufgaben.“"
+            },
+            {
+              "name": "tradeoff_numbers",
+              "label": "Trade-offs in numbers",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "tradeoff_numbers",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "„Flexibel“ always comes with the number that shows it.",
+              "threshold": "A sentence with a word from text_rules.yaml tradeoff_words has a number",
+              "pass_example": "„flexibel: in Teilzeit 15 Stunden pro Woche“",
+              "fail_example": "„Du studierst flexibel.“"
+            }
+          ]
+        },
+        {
+          "key": "readability",
+          "label": "Readability",
+          "status": "pass",
+          "checks": [
+            {
+              "name": "readability",
+              "label": "Easy to read",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "readability",
+                  "kind": "score",
+                  "score": 76.5,
+                  "target": 60,
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Our sentences are easy to read.",
+              "threshold": "Flesch-Amstad at least 60 on our own sentences (config text_rules.yaml readability.target_min)",
+              "pass_example": "Short main clauses, everyday words.",
+              "fail_example": "Long noun chains, 25-word sentences."
+            }
+          ]
+        },
+        {
+          "key": "seo_keywords",
+          "label": "SEO & keywords",
+          "status": "not_run",
+          "checks": [
+            {
+              "name": "keywords_on_page",
+              "label": "Keywords on the page",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "keyword_fit",
+                  "status": "pass"
+                },
+                {
+                  "name": "keyword_minimum",
+                  "status": "pass"
+                }
+              ],
+              "owner": "keywords",
+              "pipeline_error": false,
+              "ui_line": "Enough planned keywords sit where they belong; each missing one gives its reason.",
+              "threshold": "At least 75 % of the keywords that have a backing fact (config build.yaml keywords.min_fit)",
+              "pass_example": "6 of 7 placed, a cost keyword in the cost section.",
+              "fail_example": "3 of 7 placed."
+            },
+            {
+              "name": "title_meta_h1",
+              "label": "Title, meta and H1",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "keyword_placement",
+                  "status": "pass"
+                },
+                {
+                  "name": "seo",
+                  "kind": "score",
+                  "score": 100.0,
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Title and H1 carry the main keyword; title, German meta description, one H1, lang=de and no noindex are there.",
+              "threshold": "Primary keyword in the title and as an exact phrase in the H1; all 5 SEO basics present",
+              "pass_example": "H1 „{Programm} studieren“, meta description in German.",
+              "fail_example": "H1 „{Programm} (B.A.) studieren“, or no meta description."
+            },
+            {
+              "name": "no_keyword_stuffing",
+              "label": "No keyword stuffing",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "no_keyword_stuffing",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "No keyword is repeated too often.",
+              "threshold": "The same keyword at most 3 times per section, FAQ questions excluded (config build.yaml keywords.stuffing_max)",
+              "pass_example": "1–2 times in a section.",
+              "fail_example": "5 times in one section."
+            },
+            {
+              "name": "internal_links",
+              "label": "Links to the right IU pages",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "internal_links",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "Every study model page and the IU pages our facts come from are linked, with link text that says where it goes.",
+              "threshold": "A link to each study model page and each IU page named in build.yaml internal_links; no link text from text_rules.yaml seo.vague_anchors; every target a saved source or study model page",
+              "pass_example": "„Mehr zum Fernstudium“, „Studieren ohne Abitur an der IU“.",
+              "fail_example": "„hier“, or a link to a page we never saved."
+            },
+            {
+              "name": "heading_order",
+              "label": "Headings in order",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "heading_order",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "One H1, then H2 → H3 without skipping a level.",
+              "threshold": "Exactly one h1 and it comes first; no skipped level",
+              "pass_example": "H1, an H2 per section, H3 for cards.",
+              "fail_example": "An H2 followed by an H4."
+            },
+            {
+              "name": "title_meta_length",
+              "label": "Title and meta description fit",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "title_meta_length",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Title and meta description are short enough to show in full.",
+              "threshold": "Title ≤ 60, meta description ≤ 155 characters (config text_rules.yaml seo)",
+              "pass_example": "A 52-character title.",
+              "fail_example": "A 72-character title."
+            },
+            {
+              "name": "structured_data",
+              "label": "Structured data from facts",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "structured_data",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "The page's JSON-LD (study programme, breadcrumb, FAQ) says only what the page shows, each value a fact.",
+              "threshold": "Valid JSON-LD of the types in build.yaml structured_data.types; every value equals a fact on the page or the visible FAQ word for word",
+              "pass_example": "EducationalOccupationalProgram with the degree, the shortest duration and the regular prices from the table.",
+              "fail_example": "Course markup, or a price no fact on the page gives."
+            },
+            {
+              "name": "image_alt",
+              "label": "Pictures have alt text",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "image_alt",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "Every picture has IU's alt text, or is marked decorative with an empty alt.",
+              "threshold": "Every img has alt; empty alt only on a picture marked decorative",
+              "pass_example": "alt „Frau lernt zu Hause am Laptop“.",
+              "fail_example": "A picture with no alt attribute."
+            }
+          ]
+        },
+        {
+          "key": "structure",
+          "label": "Structure & next step",
+          "status": "not_run",
+          "checks": [
+            {
+              "name": "one_primary_cta",
+              "label": "One clear next step",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "one_primary_cta",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "One next step: the same brochure button, at most 3 times.",
+              "threshold": "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)",
+              "pass_example": "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it.",
+              "fail_example": "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."
+            },
+            {
+              "name": "headings",
+              "label": "Headings ask the visitor's question",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "headings",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "Each deciding section asks the visitor's question.",
+              "threshold": "Every question heading starts with a question word and ends with „?“",
+              "pass_example": "„Welche Kosten hat das Studium {Programm}?“",
+              "fail_example": "„Deine Zukunft. Startet sozial durch.“"
+            },
+            {
+              "name": "faq",
+              "label": "FAQ answers the questions people ask",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "faq_questions",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "The FAQ answers the most asked questions (lifestyle fit included), each only from its matched facts.",
+              "threshold": "Every picked question (config build.yaml faq: 6–8, answerable only) on the page; every answer cites only facts matched to its question",
+              "pass_example": "„Kann ich das Studium neben dem Vollzeitjob schaffen?“ answered with the duration and learning-method facts.",
+              "fail_example": "A most-asked question left out, or an answer citing a fact that does not answer it."
+            },
+            {
+              "name": "fact_once",
+              "label": "Each fact said once",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "fact_once",
+                  "status": "pass"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "Each fact is said in one section; tables and chips replace repeated sentences.",
+              "threshold": "0 facts cited by sentences in more than one section (FAQ excepted); no sentence repeats its own section's table value",
+              "pass_example": "ECTS only under „Ist der Abschluss anerkannt?“.",
+              "fail_example": "180 ECTS in the hero, the models and the recognition section."
+            },
+            {
+              "name": "faq_answer_first",
+              "label": "FAQ answers come first",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "faq_answer_first",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "writer",
+              "pipeline_error": false,
+              "ui_line": "A yes/no question is answered with Ja or Nein first.",
+              "threshold": "Every FAQ question starting with a yes/no verb (build.yaml faq_yes_no_openers) is answered „Ja …“ or „Nein …“",
+              "pass_example": "„Kann ich BAföG bekommen?“ – „Ja, …“",
+              "fail_example": "„Kann ich BAföG bekommen?“ – „Das Studium ist …“"
+            },
+            {
+              "name": "layer_cards",
+              "label": "A card for every study model",
+              "status": "pass",
+              "members": [
+                {
+                  "name": "layer_cards",
+                  "status": "pass"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": false,
+              "ui_line": "Every study model of the programme has a card with a link to its iu.de page.",
+              "threshold": "Cards on the page = study models in the facts, each with a link",
+              "pass_example": "Fernstudium and Duales Studium, each a card with „Mehr zum …“.",
+              "fail_example": "Two study models, one card."
+            },
+            {
+              "name": "images_logged",
+              "label": "Every picture has its reason",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "images_logged",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "Every picture on the page is an IU picture with an entry in the selection log saying why.",
+              "threshold": "Each picture slot used on the page has a manifest entry with source and reason",
+              "pass_example": "Hero picture from the programme's iu.de page, reason logged.",
+              "fail_example": "A picture with no selection-log entry."
+            },
+            {
+              "name": "finder_rules",
+              "label": "Finder asks little, answers at once",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "finder_rules",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "The finder asks at most 4 questions, shows the answer at once and never asks for a name or email.",
+              "threshold": "≤ config guide.finder_max_questions questions; result on the page; no personal data",
+              "pass_example": "2 questions, answer under them.",
+              "fail_example": "An email field in the finder."
+            },
+            {
+              "name": "hook_chips",
+              "label": "Hook with its facts",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "hook_chips",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "The hook line always comes with the 3 fact chips right under it.",
+              "threshold": "The hook is followed directly by the chips",
+              "pass_example": "Hook, then Abschluss, Dauer, Kosten.",
+              "fail_example": "A hook line alone."
+            }
+          ]
+        },
+        {
+          "key": "performance",
+          "label": "Performance",
+          "status": "not_run",
+          "checks": [
+            {
+              "name": "lighthouse",
+              "label": "Fast and accessible",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "lighthouse",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "measure",
+              "pipeline_error": false,
+              "ui_line": "Fast, accessible, findable (lab estimate).",
+              "threshold": "Performance ≥ 0.9, accessibility ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml)",
+              "pass_example": "All met.",
+              "fail_example": "An image without alt text."
+            }
+          ]
+        }
+      ],
+      "refinement": {
+        "score": 79.2,
+        "sections": {
+          "why_iu": {
+            "score": 75,
+            "failed": [
+              "scannable"
+            ]
+          },
+          "cost_time": {
+            "score": 75,
+            "failed": [
+              "scannable"
+            ]
+          },
+          "admission": {
+            "score": 75,
+            "failed": [
+              "scannable"
+            ]
+          },
+          "content": {
+            "score": 75,
+            "failed": [
+              "scannable"
+            ]
+          },
+          "recognition": {
+            "score": 75,
+            "failed": [
+              "scannable"
+            ]
+          },
+          "contact": {
+            "score": 100,
+            "failed": []
+          }
+        }
+      },
+      "diagnosis": [],
+      "rejected": null,
+      "readability_reach": {
+        "reachable": true
+      },
+      "partly": []
+    }
+  ],
+  "price_unlabelled": [],
+  "accepted_gaps": [],
+  "terms": [
+    "term:ects",
+    "term:median"
+  ],
+  "headings": [
+    {
+      "section": "why",
+      "heading": "Was machst Du mit Klangökologie?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "why_iu",
+      "heading": "Warum Klangökologie an der IU?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "cost_time",
+      "heading": "Was kostet Klangökologie und wie lange dauert es?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "admission",
+      "heading": "Kann ich Klangökologie studieren?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "content",
+      "heading": "Was lernst Du in Klangökologie?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    },
+    {
+      "section": "recognition",
+      "heading": "Ist der Abschluss in Klangökologie anerkannt?",
+      "template_used": true,
+      "why": "template words all backed by the base heading, heading_words or this section's keywords"
+    }
+  ],
+  "keywords_skipped": [],
+  "h1": {
+    "h1": "Klangökologie studieren",
+    "subline": "Bachelor · B.Sc.",
+    "fact_ids": [
+      "f_deg"
+    ],
+    "keyword": "klangökologie studieren",
+    "why": "H1 = primary keyword 'klangökologie studieren' as an exact phrase (config h1_nouns for capitals); the degree 'B.Sc.' sits in the subline, never between the keyword's words"
+  },
+  "faq_dropped": [],
+  "risk_facts_held_back": [],
+  "faq_plan": {
+    "picked": [],
+    "skipped": [],
+    "note": "no questions file yet (Facts' question research)"
+  },
+  "fresh_checks": [
+    {
+      "round": 1,
+      "agree": true,
+      "findings": [],
+      "notes": [],
+      "partly": []
+    }
+  ],
+  "fresh_check": {
+    "round": 1,
+    "agree": true,
+    "findings": [],
+    "notes": [],
+    "partly": []
+  },
+  "passed_round": 1,
+  "trace": [
+    {
+      "id": "title",
+      "where": "head",
+      "type": "framing",
+      "text": "Klangökologie studieren",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "meta_description",
+      "where": "head",
+      "type": "framing",
+      "text": "Infos, wenn Du Klangökologie studieren willst.",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "h1",
+      "where": "h1",
+      "type": "fact",
+      "text": "Klangökologie studieren",
+      "facts": [
+        {
+          "fact_id": "f_deg",
+          "field": "degree",
+          "model": null,
+          "value": "Bachelor of Science (B.Sc.)",
+          "quote": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": null
+    },
+    {
+      "id": "box:f_deg",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Bachelor of Science (B.Sc.)",
+      "facts": [
+        {
+          "fact_id": "f_deg",
+          "field": "degree",
+          "model": null,
+          "value": "Bachelor of Science (B.Sc.)",
+          "quote": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "box:f_models",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Duales Studium",
+      "facts": [
+        {
+          "fact_id": "f_models",
+          "field": "study_models",
+          "model": "Duales Studium",
+          "value": "Duales Studium",
+          "quote": "Das Duale Studium dauert 42 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "box:f_models_f",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "Fernstudium",
+      "facts": [
+        {
+          "fact_id": "f_models_f",
+          "field": "study_models",
+          "model": "Fernstudium",
+          "value": "Fernstudium",
+          "quote": "In Vollzeit dauert das Studium 36 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "box:f_d_dual",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "42 Monate",
+      "facts": [
+        {
+          "fact_id": "f_d_dual",
+          "field": "duration",
+          "model": "Duales Studium",
+          "value": "42 Monate",
+          "quote": "Das Duale Studium dauert 42 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "box:f_p_dual",
+      "where": "fact_box",
+      "type": "fact",
+      "text": "0 €",
+      "facts": [
+        {
+          "fact_id": "f_p_dual",
+          "field": "price",
+          "model": "Duales Studium",
+          "value": "0 €",
+          "quote": "Regulär kostet das Duale Studium 0 € im Monat, Dein Partnerunternehmen zahlt.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s1",
+      "where": "hero",
+      "type": "fact",
+      "text": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab.",
+      "facts": [
+        {
+          "fact_id": "f_deg",
+          "field": "degree",
+          "model": null,
+          "value": "Bachelor of Science (B.Sc.)",
+          "quote": "Du schließt das Studium mit dem Bachelor of Science (B.Sc.) ab.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s2",
+      "where": "why_iu",
+      "type": "fact",
+      "text": "Du kannst jederzeit starten.",
+      "facts": [
+        {
+          "fact_id": "f_start",
+          "field": "study_start",
+          "model": null,
+          "value": "jederzeit",
+          "quote": "Du kannst jederzeit starten.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s3",
+      "where": "models",
+      "type": "fact",
+      "text": "Das Duale Studium dauert 42 Monate.",
+      "facts": [
+        {
+          "fact_id": "f_models",
+          "field": "study_models",
+          "model": "Duales Studium",
+          "value": "Duales Studium",
+          "quote": "Das Duale Studium dauert 42 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s4",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "Regulär kostet das Fernstudium in Vollzeit 329 € im Monat.",
+      "facts": [
+        {
+          "fact_id": "f_p_voll",
+          "field": "price",
+          "model": "Fernstudium Vollzeit",
+          "value": "329 €",
+          "quote": "Regulär kostet das Fernstudium in Vollzeit 329 € im Monat.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_d_dual",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "42 Monate",
+      "facts": [
+        {
+          "fact_id": "f_d_dual",
+          "field": "duration",
+          "model": "Duales Studium",
+          "value": "42 Monate",
+          "quote": "Das Duale Studium dauert 42 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_p_dual",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "0 €",
+      "facts": [
+        {
+          "fact_id": "f_p_dual",
+          "field": "price",
+          "model": "Duales Studium",
+          "value": "0 €",
+          "quote": "Regulär kostet das Duale Studium 0 € im Monat, Dein Partnerunternehmen zahlt.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_d_teil",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "48 Monate",
+      "facts": [
+        {
+          "fact_id": "f_d_teil",
+          "field": "duration",
+          "model": "Fernstudium Teilzeit",
+          "value": "48 Monate",
+          "quote": "In Teilzeit dauert das Studium 48 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_p_teil",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "249 €",
+      "facts": [
+        {
+          "fact_id": "f_p_teil",
+          "field": "price",
+          "model": "Fernstudium Teilzeit",
+          "value": "249 €",
+          "quote": "Regulär kostet das Fernstudium in Teilzeit 249 € im Monat.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_d_voll",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "36 Monate",
+      "facts": [
+        {
+          "fact_id": "f_d_voll",
+          "field": "duration",
+          "model": "Fernstudium Vollzeit",
+          "value": "36 Monate",
+          "quote": "In Vollzeit dauert das Studium 36 Monate.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "table:f_p_voll",
+      "where": "cost_time",
+      "type": "fact",
+      "text": "329 €",
+      "facts": [
+        {
+          "fact_id": "f_p_voll",
+          "field": "price",
+          "model": "Fernstudium Vollzeit",
+          "value": "329 €",
+          "quote": "Regulär kostet das Fernstudium in Vollzeit 329 € im Monat.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s5",
+      "where": "admission",
+      "type": "fact",
+      "text": "Du kannst mit Abitur oder Fachabitur starten.",
+      "facts": [
+        {
+          "fact_id": "f_abitur",
+          "field": "admission_abitur",
+          "model": null,
+          "value": "Abitur oder Fachabitur",
+          "quote": "Du kannst mit Abitur oder Fachabitur starten.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s6",
+      "where": "content",
+      "type": "fact",
+      "text": "Grundlagen der Akustik",
+      "facts": [
+        {
+          "fact_id": "f_c1",
+          "field": "contents",
+          "model": null,
+          "value": "Grundlagen der Akustik",
+          "quote": "Grundlagen der Akustik",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s7",
+      "where": "recognition",
+      "type": "fact",
+      "text": "Der Bachelor ist staatlich anerkannt.",
+      "facts": [
+        {
+          "fact_id": "f_recog",
+          "field": "state_recognition",
+          "model": null,
+          "value": "staatlich anerkannt",
+          "quote": "Der Bachelor ist staatlich anerkannt.",
+          "status": "auto_accepted",
+          "source_id": "src_brief-klangoekologie",
+          "source_url": "brief://brief-klangoekologie",
+          "fetched_at": "2026-12-02T00:00:00Z"
+        }
+      ],
+      "judge": {
+        "verdict": "supported",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "s8",
+      "where": "contact",
+      "type": "framing",
+      "text": "Lies in Ruhe nach, was zu Dir passt.",
+      "facts": [],
+      "judge": {
+        "verdict": "framing_ok",
+        "reason": "ok"
+      }
+    },
+    {
+      "id": "cta",
+      "where": "contact",
+      "type": "framing",
+      "text": "Studienplatz sichern → #",
+      "facts": [],
+      "judge": null
+    }
+  ],
+  "decision": {
+    "status": "auto_released",
+    "reason": "all gates passed in round 1, no unsupported claim, score 93.2 ≥ 80, no top-fact gap",
+    "top_fact_gaps": [],
+    "not_run": [
+      "external_framing",
+      "faq_answer_first",
+      "finder_rules",
+      "finder_text",
+      "hook_chips",
+      "hook_framing",
+      "images_logged",
+      "internal_links",
+      "stand_line",
+      "tradeoff_numbers"
+    ],
+    "note": ""
+  },
+  "page_text_fp": "sha256:d4598dea396eb5c56d1baf46dce540a1144e76263ddb36f4650797aca5f85cc1",
+  "accepted_checks": [],
+  "keywords_missing": [],
+  "open_checks": [
+    {
+      "name": "external_framing",
+      "group": "Facts & trust",
+      "status": "not_run",
+      "owner": "writer",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: no sentence cites an outside-world fact of a listed field",
+      "user_action": {
+        "label": "Rebuild the page",
+        "button": "rebuild"
+      },
+      "also": []
+    },
+    {
+      "name": "hook_framing",
+      "group": "Tone & voice",
+      "status": "not_run",
+      "owner": "writer",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the hero has no hook line",
+      "user_action": {
+        "label": "Rebuild the page",
+        "button": "rebuild"
+      },
+      "also": []
+    },
+    {
+      "name": "faq_answer_first",
+      "group": "Structure & next step",
+      "status": "not_run",
+      "owner": "writer",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the page has no FAQ questions",
+      "user_action": {
+        "label": "Rebuild the page",
+        "button": "rebuild"
+      },
+      "also": []
+    },
+    {
+      "name": "images_logged",
+      "group": "Structure & next step",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the page uses no pictures from the images step",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "stand_line",
+      "group": "Facts & trust",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: no fact cited on the page carries a check date (source.retrieved_at)",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "finder_text",
+      "group": "Facts & trust",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the page has no finder or calculator",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "finder_rules",
+      "group": "Structure & next step",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the page has no finder",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "hook_chips",
+      "group": "Structure & next step",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the hero has no hook line",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "tradeoff_numbers",
+      "group": "Tone & voice",
+      "status": "not_run",
+      "owner": "writer",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: no trade-off word on the page",
+      "user_action": {
+        "label": "Rebuild the page",
+        "button": "rebuild"
+      },
+      "also": []
+    },
+    {
+      "name": "internal_links",
+      "group": "SEO & keywords",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: no study model pages, no fact-named IU pages and no links to check",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    }
+  ],
+  "term_gaps": [
+    {
+      "id": "qualifikationsrahmen_fach",
+      "term": "Qualifikationsrahmen (eines Fachs)",
+      "why": "no approved source defines it: a subject's framework is defined by its Fachbereichstag (fbts-ev.de for one programme), not an approved host; the KMK's Qualifikationsrahmen is a different framework"
+    },
+    {
+      "id": "duales_mystudium",
+      "term": "Duales myStudium",
+      "why": "no approved source defines it: iu.de (approved) explains it only on a programme's own page (\"dem dualen Fernstudium der IU\"); a glossary entry must not name a programme. Plainer words: duales Fernstudium"
+    },
+    {
+      "id": "wahlpflichtbereich",
+      "term": "Wahlpflichtbereich",
+      "why": "no approved source defines it: iu.de names the areas per programme but defines no general term; plainer word: Wahlmodule"
+    },
+    {
+      "id": "comfort_start",
+      "term": "Comfort Start",
+      "why": "no approved source defines it: iu.de (approved) names it but no saved page explains it"
+    }
+  ],
+  "status": "auto_released",
+  "accept_inputs": "sha256:25ad5f407bcb222b6a0fde882f1dd2ed2d552e81fa9fa18879b415e8919984ac",
+  "built_at": "<TIME>",
+  "inputs": {
+    "facts": {
+      "path": "data/facts/klangoekologie.json",
+      "sha256": "cb29bd31d1649619"
+    },
+    "config/build.yaml": "b5fa40897843d5a4",
+    "config/settings.yaml": "958fbe9cd92ce5df",
+    "config/models.yaml": "a7c906d45df0b2c8",
+    "config/text_rules.yaml": "2688a7aa69748e51",
+    "config/sources.yaml": "d4ab411a2e5e01cf",
+    "config/fact_fields.yaml": "704f6f8068567cc4",
+    "docs/glossary.yaml": "0a6ab887dd4f6965",
+    "prompts/writer.md": null,
+    "prompts/judge.md": null,
+    "prompts/reviser.md": null,
+    "templates/programme.html.j2": null,
+    "templates/page.css": null
+  },
+  "request": {
+    "study_models": "auto",
+    "market": "DE",
+    "language": "de",
+    "audience_intent": "default",
+    "journey_stage": "exploring",
+    "entry_channel": "seo",
+    "deciding_questions": [
+      "admission",
+      "cost_time",
+      "recognition",
+      "why"
+    ],
+    "sections": {
+      "include": [],
+      "exclude": []
+    },
+    "length": "standard",
+    "personalisation": "off",
+    "images": "reuse",
+    "seo_target_queries": "auto",
+    "programme": "klangoekologie",
+    "page_type": "overview",
+    "goal": "help_decide"
+  },
+  "source_hashes": {
+    "src_brief-klangoekologie": "9cb022521c8de9cd28475ea2330931d716264606a59579f766a88aa3089cca3a"
+  },
+  "rationale_check": {
+    "name": "rationale",
+    "status": "pass",
+    "checked": "60 numbers, 5 TL;DR lines",
+    "input": "rationale + its input files",
+    "issues": []
+  }
+}
