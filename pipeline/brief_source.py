@@ -29,7 +29,8 @@ def _roles() -> list[str]:
 
 def _load(slug: str, briefs_dir: Path):
     """The brief as a dict, None if there is no file, or a problem string if it is broken."""
-    path = Path(briefs_dir) / f"{slug}.yaml"
+    from pipeline.decisions import safe_slug
+    path = Path(briefs_dir) / f"{safe_slug(slug)}.yaml"
     if not path.exists():
         return None
     try:

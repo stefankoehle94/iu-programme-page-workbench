@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from pipeline.fact_record import page_role, record_fields
 from pipeline.fetch import tier_for
+from pipeline.decisions import safe_slug
 from pipeline.source_evals import sources_config   # + eval-approved hosts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -742,7 +743,7 @@ def numbers_missing(value: str, quote: str) -> list[str]:
 
 
 def _fact_id(source_id: str, field: str, model, value: str) -> str:
-    short = hashlib.sha1(_norm(value).lower().encode()).hexdigest()[:6]
+    short = hashlib.sha1(_norm(value).lower().encode(), usedforsecurity=False).hexdigest()[:6]
     raw = f"f_{source_id}_{field}_{model or 'all'}_{short}"
     return re.sub(r"[^A-Za-z0-9_-]", "-", raw)
 
@@ -1142,12 +1143,6 @@ def model_offer_raws(programme: str, sources_dir: Path, source_ids=None) -> list
     return out
 
 
-def raw_id(raw: dict) -> str:
-    """Stable id for a proposed fact (also for rejected ones), for the decision log."""
-    return _fact_id(str(raw.get("source_id") or "none"), str(raw.get("field") or "none"),
-                    raw.get("model"), str(raw.get("value") or ""))
-
-
 def _groups(facts: list[dict]) -> dict[tuple, list[dict]]:
     """Facts that must agree: same field and model. A fact without a model (= all models)
     joins every specific model group of its field, so it is compared with each of them."""
@@ -1232,15 +1227,13 @@ def find_variants(facts: list[dict]) -> list[dict]:
 
 
 
-def review_reasons(fact: dict, conflict_ids: set, variant_ids: set | None = None,
-                   audit_every: int | None = None) -> list[str]:
+def review_reasons(fact: dict, conflict_ids: set) -> list[str]:
     """Why a fact waits for the user. Since 2026-12-02 the pipeline decides everything it can:
-    only an unresolved conflict is left. (variant_ids, audit_every: kept for old callers.)"""
+    only an unresolved conflict is left."""
     return ["conflict"] if fact["id"] in conflict_ids else []
 
 
-def decide_status(fact: dict, conflict_ids: set, audit_every: int | None = None,
-                  variant_ids: set | None = None) -> str:
+def decide_status(fact: dict, conflict_ids: set) -> str:
     """'conflict' (waits for the user) or 'auto_accepted' (the pipeline decided)."""
     return "conflict" if fact["id"] in conflict_ids else "auto_accepted"
 
@@ -1705,7 +1698,7 @@ def render_summary(slugs: list[str], facts_dir: Path) -> str:
     fields = load_fields()
     docs = {}
     for slug in slugs:
-        f = Path(facts_dir) / f"{slug}.json"
+        f = Path(facts_dir) / f"{safe_slug(slug)}.json"
         docs[slug] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     lines = ["# Facts for all programmes", "",
              "Same rules for every programme (config/fact_fields.yaml, config/sources.yaml, "

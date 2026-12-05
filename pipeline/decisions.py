@@ -12,6 +12,20 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import re
+
+# a programme slug (or "_sources") that may become a file name: no "/", "..", spaces
+SAFE_SLUG = re.compile(r"^[a-z0-9_][a-z0-9_-]{0,80}$")
+
+
+def safe_slug(slug) -> str:
+    """The slug, if it is safe as a file name; ValueError otherwise (code audit 2026-12-05:
+    path traversal)."""
+    if not isinstance(slug, str) or not SAFE_SLUG.match(slug):
+        raise ValueError(f"not a valid programme slug: {slug!r}")
+    return slug
+
+
 STEPS = ("define", "research", "facts", "seo", "write", "variants", "interact", "tracking")
 WHO = ("pipeline", "user")
 EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready_to_publish",
@@ -32,7 +46,7 @@ DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 
 def _path(base_dir: Path, slug: str) -> Path:
-    return Path(base_dir) / f"{slug}.jsonl"
+    return Path(base_dir) / f"{safe_slug(slug)}.jsonl"
 
 
 def load_decisions(base_dir: Path, slug: str) -> list[dict]:
@@ -92,7 +106,7 @@ def append_decision(base_dir: Path, slug: str, *, step: str, subject: str, actio
     if exception_kind:
         rec["exception_kind"] = exception_kind
     blob = json.dumps([rec, len(existing)], ensure_ascii=False, sort_keys=True)
-    rec["id"] = "d_" + hashlib.sha1(blob.encode()).hexdigest()[:12]
+    rec["id"] = "d_" + hashlib.sha1(blob.encode(), usedforsecurity=False).hexdigest()[:12]
     p = _path(base_dir, slug)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as f:

@@ -23,6 +23,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.facts import load_fields
+from pipeline.decisions import safe_slug
 from pipeline.source_evals import sources_config   # + eval-approved hosts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ STATUSES = ("found", "not_found", "needs_hand_save", "needs_approval")
 def _doc(root: Path, slug: str, sources_cfg: dict | None = None) -> dict:
     """The fact file; a fact from a forum (question-only host) is left out, never "found"."""
     from pipeline.facts import from_question_only_source
-    path = Path(root) / "data" / "facts" / f"{slug}.json"
+    path = Path(root) / "data" / "facts" / f"{safe_slug(slug)}.json"
     doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"facts": []}
     src = Path(root) / "data" / "sources"
     doc["facts"] = [f for f in doc.get("facts", [])
@@ -104,7 +105,7 @@ class ResearchBusy(RuntimeError):
 
 @contextmanager
 def _lock(root: Path, slug: str):
-    path = Path(root) / "data" / "requests" / f"{slug}__facts.lock"
+    path = Path(root) / "data" / "requests" / f"{safe_slug(slug)}__facts.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)

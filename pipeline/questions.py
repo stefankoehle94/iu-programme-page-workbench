@@ -412,7 +412,8 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     stamp = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     _fetch_question_sources(root, sources_cfg, cfg, transport,
                             datetime.fromisoformat(stamp.replace("Z", "+00:00")))
-    qpath = root / "data" / "questions" / f"{slug}.json"
+    from pipeline.decisions import safe_slug
+    qpath = root / "data" / "questions" / f"{safe_slug(slug)}.json"
     old = json.loads(qpath.read_text(encoding="utf-8")) if qpath.exists() else {"questions": []}
     old_by = {q["id"]: q for q in old.get("questions", [])}
     fpath = root / "data" / "facts" / f"{slug}.json"

@@ -19,18 +19,18 @@ def fact(i, **kw):
 
 def test_no_reason_for_high_risk_any_more():
     """No human review queue (2026-12-02): risk alone is no reason to ask a human."""
-    assert review_reasons({"id": "a", "risk": "high", "tier": 1}, set(), set()) == []
+    assert review_reasons({"id": "a", "risk": "high", "tier": 1}, set()) == []
 
 
 def test_reasons_for_conflict_only():
-    r = review_reasons({"id": "a", "risk": "low", "tier": 1}, {"a"}, {"a"})
+    r = review_reasons({"id": "a", "risk": "low", "tier": 1}, {"a"})
     assert r == ["conflict"]
 
 
 def test_auto_accepted_has_no_reasons():
     f = {"id": "x-not-audited", "risk": "low", "tier": 1}
     assert decide_status(f, set()) == "auto_accepted"
-    assert review_reasons(f, set(), set()) == []
+    assert review_reasons(f, set()) == []
 
 
 def test_build_stores_no_reasons_on_accepted_fact(sources_dir):  # noqa: F811

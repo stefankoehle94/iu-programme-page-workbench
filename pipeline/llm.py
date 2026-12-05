@@ -53,6 +53,10 @@ def claude_code_runner(*, system: str, user: str, schema: dict, model: str,
         out = None
     if not isinstance(out, dict):
         msg = (proc.stdout or proc.stderr or "").strip()[:300]
+        if FATAL.search(msg):                # e.g. "Invalid API key · Please run /login"
+            raise ClaudeUnavailable(f"Claude Code is not logged in or not allowed: {msg}")
+        if RETRYABLE.search(msg):
+            raise ClaudeRetryable(f"Claude Code: {msg}")
         raise RuntimeError(f"Claude Code gave no JSON object (exit {proc.returncode}): {msg}")
     if out.get("is_error"):
         reason = f"{out.get('api_error_status') or ''} {out.get('result') or out.get('subtype') or 'unknown error'}".strip()

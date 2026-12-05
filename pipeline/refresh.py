@@ -119,7 +119,7 @@ def _parse_fetch(output: str, sources: dict) -> tuple[list[str], list[str]]:
 
 
 def _expired_facts(root: Path, slug: str, today) -> list[str]:
-    data = _read_json(Path(root) / "data" / "facts" / f"{slug}.json", {})
+    data = _read_json(Path(root) / "data" / "facts" / f"{_safe(slug)}.json", {})
     facts = data.get("facts", []) if isinstance(data, dict) else data
     out = []
     for f in facts or []:
@@ -133,7 +133,7 @@ def _expired_facts(root: Path, slug: str, today) -> list[str]:
 
 
 def _stale_volumes(root: Path, slug: str, cache: VolumeCache, today, max_days: int) -> list[dict]:
-    data = _read_json(Path(root) / "data" / "keywords" / f"{slug}.json", {})
+    data = _read_json(Path(root) / "data" / "keywords" / f"{_safe(slug)}.json", {})
     out = []
     for k in (data.get("keywords") or []) if isinstance(data, dict) else []:
         if k.get("volume_source") != "dataforseo" or not k.get("keyword"):
@@ -148,6 +148,12 @@ def _stale_volumes(root: Path, slug: str, cache: VolumeCache, today, max_days: i
 
 
 # ---------- released page guard ----------
+
+def _safe(slug: str) -> str:
+    if not SLUG.match(slug or ""):
+        raise ValueError(f"bad slug: {slug!r}")
+    return slug
+
 
 def _read_page(d: Path) -> dict[str, bytes] | None:
     if not (d / "default.html").is_file():
@@ -175,7 +181,7 @@ def _restore(d: Path, before: dict[str, bytes]) -> None:
 def _rebuild_keeping_release(root: Path, slug: str, stamp: str, run) -> tuple[int, dict]:
     """Run the rebuild; the live page is backed up on disk first and always put back.
     A different result is parked in versions/<stamp>/ and waits for the user."""
-    d = Path(root) / "data" / "pages" / slug
+    d = Path(root) / "data" / "pages" / _safe(slug)
     before = _read_page(d)
     backup = d / "versions" / f".live-{stamp}"
     if before is not None:

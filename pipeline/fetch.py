@@ -239,6 +239,21 @@ def robots_allows(robots_txt: str, url: str, user_agent: str = "*") -> bool:
 
 RETRY_STATUSES = (429, 503)
 MAX_HOPS = 5
+MAX_BYTES = 20_000_000      # code audit 2026-12-05: no page or PDF of ours is near this size
+
+
+def _private_address(host: str) -> bool:
+    """An IP literal (or localhost) that points inside this machine or network: never
+    requested, even if someone lists it (code audit 2026-12-05: SSRF)."""
+    import ipaddress
+    h = (host or "").strip("[]").lower()
+    if h in ("localhost", "") or h.endswith(".localhost"):
+        return True
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError:
+        return False                       # a name: the allowlist decides
+    return not ip.is_global
 
 
 class _Refused(Exception):
@@ -303,10 +318,21 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     with httpx.Client(headers={"User-Agent": user_agent}, follow_redirects=False,
                       timeout=30, transport=transport) as client:
 
+        def get_once(url: str):
+            """One GET, read up to MAX_BYTES (a larger answer is refused, never kept)."""
+            with client.stream("GET", url) as r:
+                body = bytearray()
+                for chunk in r.iter_bytes():
+                    body += chunk
+                    if len(body) > MAX_BYTES:
+                        raise _Refused(f"answer larger than {MAX_BYTES} bytes")
+                return httpx.Response(r.status_code, headers=r.headers, content=bytes(body),
+                                      request=r.request)
+
         def get(url: str):
             """GET with retries on 429/503 (busy servers), never on other statuses."""
             for attempt in range(retries + 1):
-                r = client.get(url)
+                r = get_once(url)
                 if r.status_code not in RETRY_STATUSES or attempt == retries:
                     return r
                 time.sleep(backoff_seconds * 2 ** attempt)
@@ -318,6 +344,8 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
                 for attempt in range(retries + 1):   # network errors are retried too
                     try:
                         r = get(host + "/robots.txt")
+                    except _Refused:
+                        break                        # e.g. a huge robots.txt: fail closed
                     except httpx.HTTPError:
                         if attempt < retries:
                             time.sleep(backoff_seconds * 2 ** attempt)
@@ -330,6 +358,11 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
         def refused(url: str, tier) -> str | None:
             """Why this address may not be requested (checked for the page AND every
             redirect hop, before any request to it); None = allowed."""
+            p = urlsplit(url)
+            if p.scheme not in ("http", "https"):
+                return f"only http(s) is fetched, not {p.scheme or 'no scheme'!r}"
+            if _private_address(p.hostname or ""):
+                return "private or local address: never requested"
             t = tier_for(url, sources_cfg)
             if t == "blocked":
                 return "host not allowed in config/sources.yaml"
@@ -338,7 +371,6 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             if urlsplit(url).netloc.lower() in hand_only:
                 return ("hand-saved only: the pipeline never requests this host; "
                         "the user saves the page (import-source)")
-            p = urlsplit(url)
             rules = robots_txt(f"{p.scheme}://{p.netloc}")
             if rules is None:
                 return "robots.txt could not be read"
