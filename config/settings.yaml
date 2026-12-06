@@ -1,6 +1,7 @@
 # Pipeline settings (Handover §3.4, §7). Change values here, not in code.
 target_score: 80        # pass = all gates pass AND weighted score >= this
-max_rounds: 6           # hard cap on writer/reviser rounds (the user 2026-12-03: "6 rounds")
+max_rounds: 10          # hard cap on writer/reviser rounds; the user 2026-12-06: more rounds OK, faster rounds
+                        # (one reviser call per round on the flagged sections; was 6, the user 2026-12-03)
 weights:
   quality: 0.7
   seo: 0.3

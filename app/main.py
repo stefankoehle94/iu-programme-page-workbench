@@ -1663,8 +1663,8 @@ def decision_log_panel(prog: dict) -> None:
 
 
 EXCEPTIONS = ("Exceptions go to the user: a top fact is missing, a conflict the rules can't "
-              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or 2 "
-              "rounds without progress), or a step failed or isn't "
+              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or the "
+              "same failures again after another approach), or a step failed or isn't "
               "built. Everything else is decided by the pipeline and logged with its reason; the "
               "user can overrule any decision.")
 

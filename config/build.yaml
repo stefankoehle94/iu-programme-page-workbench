@@ -169,21 +169,61 @@ tone_voice:
 #   gates       every gate passes (a check the user accepted excepted)
 #   score       the weighted score reaches config/settings.yaml target_score
 #   top_facts   every top fact is on the page or is a gap the user accepted
-#   nothing_invented  these fact gates pass in the released round; a round that fails more of
-#               them than the best round is rejected and the next round revises the best one
+#   fresh check  a new reader of the whole page agrees (pipeline/build/loop.py)
 release_worthy:
   gates: all
   score: target
   top_facts: present_or_accepted_gap
-  # framing rules (external_framing, price_label) are wording: such a round is revised, never
-  # rejected as inventing (first real Rebuild 2026-12-03)
-  nothing_invented: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported]
 
-# The loop (the user 2026-12-03): run until release-worthy; stop early when this many rounds in
-# a row make no progress (fewer invented claims, failed gates, missing keywords, weak or
-# partly-backed sections, or readability points); hard cap: settings.yaml max_rounds.
+# The build loop (the user 2026-12-06: faster rounds, less human intervention, more rounds OK;
+# pipeline/build/fix_loop.py). The writer writes once; every later round is ONE reviser call
+# that patches only the sections its failures point to. Every check is declared here:
+#   tier   its priority: hard_gate > facts > style_guide > seo (list `tiers`, highest first).
+#          A check not listed gets default_tier.
+#   cost   code = deterministic, llm = needs the judge (Opus). Code checks run first; the judge
+#          runs only when no hard gate failed in code, and reads only changed sentences.
+#   reads  the sections it reads: `all`, `head` (title, meta, hook) or section keys; `fields`
+#          the fact fields it reads. Where a check names no sentence, its sections are patched.
+# A patch that fixes a check but breaks another: a broken check of LOWER priority than the best
+# check fixed is kept and goes on the next round's list; EQUAL or HIGHER priority (any hard
+# gate always) is reverted and the next reviser call names it (data/conflicts.jsonl logs both).
 loop:
-  stop_after_no_progress: 2
+  tiers: [hard_gate, facts, style_guide, seo]
+  default_tier: style_guide
+  checks:
+    # hard gates: an invented or unbacked claim, a wrong label, tone du / no_pressure
+    claims_cited:     {tier: hard_gate, cost: llm,  reads: [all], fields: []}
+    facts_allowed:    {tier: hard_gate, cost: code, reads: [all], fields: []}
+    numbers_in_facts: {tier: hard_gate, cost: code, reads: [all, head], fields: [price, duration, ects]}
+    no_unsupported:   {tier: hard_gate, cost: llm,  reads: [all], fields: []}
+    no_proof_on_page: {tier: hard_gate, cost: code, reads: [all], fields: []}
+    price_label:      {tier: hard_gate, cost: code, reads: [cost_time], fields: [price]}
+    external_framing: {tier: hard_gate, cost: code, reads: [why, cost_time, recognition], fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition, term]}
+    no_risk_stats:    {tier: hard_gate, cost: code, reads: [why], fields: [automation_risk]}
+    mock_honest:      {tier: hard_gate, cost: code, reads: [lead], fields: []}
+    tone_hard:        {tier: hard_gate, cost: code, reads: [all, head], fields: []}   # tone_voice findings of tone_voice.hard_rules (du, no_pressure)
+    # facts: sentences only partly backed, and what the fresh check finds in facts
+    partly_backed:    {tier: facts, cost: llm, reads: [all], fields: []}
+    fresh_check:      {tier: facts, cost: llm, reads: [all, head], fields: []}
+    # style guide: the rest of tone, readability, structure, weak sections
+    tone_voice:       {tier: style_guide, cost: llm,  reads: [all, head], fields: []}
+    readability:      {tier: style_guide, cost: code, reads: [all], fields: []}
+    weak_sections:    {tier: style_guide, cost: code, reads: [all], fields: []}
+    headings:         {tier: style_guide, cost: code, reads: [all], fields: []}
+    page_design:      {tier: style_guide, cost: code, reads: [all], fields: []}
+    one_primary_cta:  {tier: style_guide, cost: code, reads: [all], fields: []}
+    score:            {tier: style_guide, cost: code, reads: [all], fields: []}
+    # seo: keywords and coverage of the deciding questions
+    keyword_fit:        {tier: seo, cost: code, reads: [all, head], fields: []}
+    keyword_minimum:    {tier: seo, cost: code, reads: [all, head], fields: []}
+    keyword_placement:  {tier: seo, cost: code, reads: [all, head], fields: []}
+    no_keyword_stuffing: {tier: seo, cost: code, reads: [all], fields: []}
+    coverage:           {tier: seo, cost: llm,  reads: [all], fields: []}
+    title_meta_length:  {tier: seo, cost: code, reads: [head], fields: []}
+    heading_order:      {tier: seo, cost: code, reads: [all], fields: []}
+    internal_links:     {tier: seo, cost: code, reads: [all], fields: []}
+    image_alt:          {tier: seo, cost: code, reads: [all], fields: []}
+    structured_data:    {tier: seo, cost: code, reads: [all], fields: []}
 
 # The institution's name on the page comes from here, never from a source's old wording
 # (Control 2026-12-03: „IUBH Internationale Hochschule" was kept from a Wissenschaftsrat PDF).

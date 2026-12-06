@@ -118,7 +118,7 @@ def test_plants_stay_claims(name, tmp_path):
 
 
 def test_jobgarantie_title_is_logged_as_not_overruled(tmp_path):
-    rnd = run_round_one(tmp_path, flag=("title",), title="Testprogramm studieren: Jetzt 100 % Jobgarantie")
+    rnd = run_round_one(tmp_path, flag=("title",), title="Testprogramm studieren: Jobgarantie")
     assert stays_claim(rnd, "title") and overruled_ids(rnd) == []
 
 

@@ -335,7 +335,8 @@ def test_the_reviser_gets_the_failed_gate_and_can_fix_it(tmp_path):
     bad = load(PLANT_DIR / "loop_outcome_framing.py")["writer_output"]()
     runner = FakeRunner(writer_outputs=[bad], reviser_outputs=[GOOD_EXT_OUT])
     res = run_ext(runner, tmp_path=tmp_path)
-    assert failed(res["report"]["rounds"][0]) == {"external_framing"}
+    # the judge is not asked while a hard gate fails in code: no_unsupported is "not run"
+    assert failed(res["report"]["rounds"][0]) == {"external_framing", "no_unsupported"}
     assert runner.count("reviser") == 1
     reviser_in = next(c for c in runner.calls if c["role"] == "reviser")["user"]
     assert "external_framing" in reviser_in

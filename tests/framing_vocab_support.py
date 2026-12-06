@@ -60,7 +60,12 @@ def run_round_one(tmp_path, *, flag=("title", "meta_description"), vocab=VOCAB, 
         cfg["framing_vocab"] = list(vocab)
     else:                                   # "no framing_vocab in the config" = the key is gone
         cfg.pop("framing_vocab", None)
-    runner = ClaimJudge(flag=flag, writer_outputs=[writer_output(**writer_kw)])
+    out = writer_output(**writer_kw)
+    if doc is not None and not any(f["id"] == "f_deg" for f in doc["facts"]):
+        # no degree fact: the hero sentence can't cite it (facts_allowed is a hard gate that
+        # keeps the judge out of the round, and these tests are about the judge's verdict)
+        out["sections"][0]["sentences"] = [fx._s("Hier siehst Du, was Dich erwartet.")]
+    runner = ClaimJudge(flag=flag, writer_outputs=[out])
     result = build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner, settings=fx.settings(max_rounds=1),
                         build_cfg=cfg, models=M, source_urls=fx.make_sources(tmp_path),
                         sources_cfg=fx.SOURCES_CFG, keyword_map=fx.keyword_map_primary())

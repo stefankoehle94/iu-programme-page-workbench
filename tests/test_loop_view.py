@@ -159,6 +159,18 @@ def test_plant_stop_round_comes_from_the_stop_text_not_the_round_count():
         == "Stopped (round not recorded): 2 rounds without progress"
 
 
+def test_the_escalation_stop_and_the_live_check_line_are_plain_words():
+    rep = {"status": "exception", "rounds": [{}] * 4,
+           "stopped": "no progress: the same failures again after another approach "
+                      "(numbers_in_facts, keyword_fit)"}
+    assert lv.stop_sentence(rep) == ("Stopped after round 4: the same failures again after "
+                                     "another approach (numbers_in_facts, keyword_fit)")
+    p = {"round": 3, "max_rounds": 10, "agent": "reviser", "fixing": [], "open": 2,
+         "check_event": "patch_reverted"}
+    assert lv.progress_line(p, CFG).endswith("2 checks still open · patch reverted: it broke a check")
+    assert lv.progress_line({**p, "check_event": "nothing_known"}, CFG).endswith("2 checks still open")
+
+
 def test_rejected_list_is_plain_text():
     lines = lv.round_lines({"rounds": [{"round": 1, "agent": "writer", "failed": [],
                                         "rejected": ["a", "b"]}]}, CFG)

@@ -6,8 +6,9 @@ route(item, cfg)   where an open check goes: config/build.yaml `routing` maps ea
                    is the user's.
 stop_card(report, cfg)
                    for a page the loop did not release: ONE card with what each round tried,
-                   why it stopped, the route of every open check and ONE action with its button
-                   (the first open check in config `stop_card_priority` order).
+                   why it stopped (an escalation names the conflict), the route and the user
+                   action of every open check, and ONE action with its button (the first open
+                   check in config `stop_card_priority` order).
 Template text only, no model.
 """
 from __future__ import annotations
@@ -55,7 +56,12 @@ def stop_card(report: dict, cfg: dict) -> dict | None:
             "stopped": report.get("stopped") or (report.get("decision") or {}).get("reason"),
             "rounds": _rounds(report),
             "routes": {i["name"]: route(i, cfg) for i in items},
+            # one user action per open check (job 1, the user 2026-12-06)
+            "open": [{"check": i["name"], "action": dict(i["user_action"])} for i in items],
             "action": action}
+    esc = report.get("escalation")
+    if esc:               # the loop gave up on a conflict: say which pair, and why
+        card["conflict"] = esc.get("conflict")
     # term research (2026-12-04): a host only the user can approve, or a term no approved host
     # defines (the reviser used a plainer word meanwhile)
     tr = report.get("term_research") or []

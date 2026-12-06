@@ -238,7 +238,8 @@ def _build(slug: str, runner, *, root: Path = ROOT, revise_from: dict | None = N
                         keyword_map=keyword_map,
                         sources_cfg=sources_cfg, terms=usable_terms, research=research,
                         revise_from=revise_from, questions=questions,
-                        feedback=page_wishes(root, slug), rules=gate_rules)
+                        feedback=page_wishes(root, slug), rules=gate_rules,
+                        conflicts_log=Path(root) / "data" / "conflicts.jsonl")
     result["report"]["term_gaps"] = term_gaps
     if gate is not None:
         result["report"]["prompt_gate"] = prompt_gate.summary(gate)

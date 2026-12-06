@@ -131,3 +131,8 @@
 - Tests that pin prompt or doc wording make every change touch MD files. Test behaviour, and generate diagrams when they are shown.
 - A test run in a clean worktree hides what the live checkout has: git-ignored local files (data/registry) need one redirect for the whole suite.
 - To find hidden live reads, run the whole suite once with a copy of the real data/ folder and LIVE_DATA_REPORT set: it lists every reader at once.
+
+## The check/fix loop (job 1, 2026-12-06)
+- One reviser call per round on the flagged sections only is cheaper than a whole-page round, but a fake reviser that answers with a full page proves nothing there: planted cheats must sit inside a flagged section, or the merge ignores them (that is the point).
+- A judge that is not asked cannot flip a verdict. Tests that planted "the judge finds something new in old text" had to give the fake judge a memory of what it saw before, since round 2 now sends only changed sentences.
+- A hard gate failing in code keeps the judge out of the round (tests then see "not run" on no_unsupported). Plant a pressure word or a wrong number only when the test is not about the judge.

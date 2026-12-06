@@ -71,6 +71,10 @@ def stop_sentence(report) -> str:
         at = int(m.group(2)) + k if m.group(2) else (n or None)   # the stall, not the last round
         return (f"Stopped after round {at}: {k} rounds without progress" if at else
                 f"Stopped (round not recorded): {k} rounds without progress")
+    m = re.match(r"no progress: (.+?)(?: \((.*)\))?$", why)
+    if m:          # the loop's escalation (job 1, the user 2026-12-06)
+        return (f"Stopped after round {n}: " if n else "Stopped: ") + m.group(1) \
+            + (f" ({m.group(2)})" if m.group(2) else "")
     m = re.match(r"rounds ran out \((\d+)\)", why)
     if m:
         return f"Stopped: {m.group(1)} rounds used"
@@ -145,6 +149,13 @@ def readability_line(rnd, target) -> str:
             + (f" (with fixed terms: {allw:.0f})" if isinstance(allw, (int, float)) else "") + t)
 
 
+EVENT_LINE = {"code_checks_done": "code checks done", "judge_running": "judge reading changed text",
+              "checks_done": "all checks done", "patch_kept": "patch kept",
+              "patch_reverted": "patch reverted: it broke a check",
+              "fresh_check_running": "fresh check reading the page",
+              "fresh_check_done": "fresh check done"}
+
+
 def progress_line(p, cfg) -> str | None:
     if not isinstance(p, dict) or p.get("done") or not isinstance(p.get("round"), int):
         return None
@@ -153,6 +164,8 @@ def progress_line(p, cfg) -> str | None:
              + (f" fixing {_labels(p['fixing'], cfg)}" if p.get("fixing") else "")]
     if isinstance(p.get("open"), int):
         parts.append(f"{p['open']} check{'s' if p['open'] != 1 else ''} still open")
+    if p.get("check_event") in EVENT_LINE:      # live per check and per patch (job 1, 2026-12-06)
+        parts.append(EVENT_LINE[p["check_event"]])
     return " · ".join(parts)
 
 
@@ -260,8 +273,8 @@ def stale_line(report: dict, progress, when) -> str | None:
 # ---------- How the agents work (Control 2026-12-03) ----------
 
 def loop_parts():
-    """(LOOP_STEPS, LOOP_EDGES) from pipeline/build/loop.py."""
-    from pipeline.build.loop import LOOP_EDGES, LOOP_STEPS
+    """(LOOP_STEPS, LOOP_EDGES) from pipeline/build/fix_loop.py."""
+    from pipeline.build.fix_loop import LOOP_EDGES, LOOP_STEPS
     return LOOP_STEPS, LOOP_EDGES
 
 
@@ -307,7 +320,7 @@ def running_step(p) -> str | None:
 # ---------- How it works: three pictures (the user 2026-12-04: "Yes, build it") ----------
 # Read from the code and config, never drawn by hand. 1 the create steps (pipeline/create.py
 # STEP_ORDER) each with its "good enough?" gate (pipeline/step_gates.py, settings step_gates);
-# 2 the build loop (pipeline/build/loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
+# 2 the build loop (pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
 # after the loop goes (config/build.yaml checks[].owner, routing).
 
 STEP_NOTES = {"research": "iu.de + allowed sources", "facts": "facts with quotes",
@@ -322,7 +335,7 @@ AUTO_TEXT = ("Facts research looks once on the allowed sources; found: Write run
 # the agent each box runs, its model from config/models.yaml (the user 2026-12-04: "Yes, show
 # models"). Boxes not listed are code only.
 AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
-              "judge": "checks", "reviser": "revise", "fresh_check": "done"}
+              "judge": "checks", "reviser": "revise", "fresh_check": "fresh_check"}
 # the model a call really gets when it differs from its own entry: none since command.py passes
 # fresh_check to the loop (Control 2026-12-04)
 EFFECTIVE: dict = {}
@@ -406,7 +419,7 @@ def overview_dot(step=None, models: dict | None = None, tries: dict | None = Non
 
 
 def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = None) -> str:
-    """Picture 2: the build loop's own steps and moves (pipeline/build/loop.py), each agent
+    """Picture 2: the build loop's own steps and moves (pipeline/build/fix_loop.py), each agent
     with its model; the step a running build is on is marked."""
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     if max_rounds is None:
