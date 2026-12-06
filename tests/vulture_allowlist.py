@@ -43,3 +43,4 @@ place               # pipeline/personalise/place.py: same
 resolve             # pipeline/personalise/resolve.py: Part B (checks per view) and Part C (render, server) call it
 reachable_views     # pipeline/personalise/resolve.py: same (Part B checks every reachable view)
 ViewKey             # pipeline/personalise/resolve.py: same
+keyword_interest   # pipeline/personalise/place.py: spec decision 12 interface (tested; place uses the same lookup via _keyword_match)

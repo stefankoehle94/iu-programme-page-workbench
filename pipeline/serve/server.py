@@ -3,7 +3,7 @@ Standard library only, bound to 127.0.0.1 and nothing else.
 
 GET  /p/<slug>/   a page with a variants block: the view for this request (place -> live check ->
                   resolve -> render); any other page: data/pages/<slug>/default.html as built.
-                  Query params read: intent, stage, ch, lt; header Referer. Anything else is
+                  Query params read: intent, stage, ch, lt, keyword/utm_term (the ad keyword); header Referer. Anything else is
                   ignored and never echoed. A response to a URL with a query carries a canonical
                   link to the plain page URL.
 GET  /danke       the thank-you page after the mock lead form
@@ -21,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from pipeline.build.safe_path import segment
 from pipeline.personalise.live import live_segments
 from pipeline.personalise.place import place
 from pipeline.personalise.resolve import DEFAULT, resolve
@@ -34,6 +35,7 @@ ROUTE = re.compile(r"^/p/([a-z0-9]+(?:-[a-z0-9]+)*)/$")
 LOCAL = "127.0.0.1"
 MAX_PARAM = 200
 SIGNAL_PARAMS = ("intent", "stage", "ch", "lt")
+KEYWORD_PARAMS = ("keyword", "utm_term")     # the ad keyword; `keyword` wins over `utm_term`
 
 
 def _query(raw_path: str) -> dict[str, str]:
@@ -42,7 +44,22 @@ def _query(raw_path: str) -> dict[str, str]:
         q = parse_qs(urlsplit(raw_path).query, max_num_fields=20)
     except ValueError:
         return {}
-    return {k: q[k][0][:MAX_PARAM] for k in SIGNAL_PARAMS if q.get(k)}
+    out = {k: q[k][0][:MAX_PARAM] for k in SIGNAL_PARAMS if q.get(k)}
+    for k in KEYWORD_PARAMS:
+        if q.get(k) and q[k][0].strip():
+            out["keyword"] = q[k][0][:MAX_PARAM]
+            break
+    return out
+
+
+def _keyword_map(root: Path, slug: str) -> list | None:
+    """The programme's keyword map rows (data/keywords/<slug>.json), or None when missing/broken."""
+    try:
+        doc = json.loads((root / "data" / "keywords" / f"{segment(slug)}.json").read_text("utf-8"))
+        rows = doc["keywords"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return rows if isinstance(rows, list) else None
 
 
 def _with_canonical(html: str, slug: str) -> str:
@@ -77,6 +94,12 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
                "ch": params.get("ch"), "referrer": referrer,
                "lead_token": token if token and leads.known_lead(root, slug, token) else None}
     reasons = []
+    if params.get("keyword"):
+        kmap = _keyword_map(root, slug)
+        if kmap is None:
+            reasons.append("keyword map missing or broken, ad keyword ignored")
+        else:
+            signals["keyword"], signals["keyword_map"] = params["keyword"], kmap
     if token and not signals["lead_token"]:
         reasons.append("lead token not recognised, ignored")
     placed = place(signals, _spec(root), page)

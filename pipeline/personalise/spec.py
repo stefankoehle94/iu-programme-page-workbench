@@ -10,6 +10,7 @@ from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "config" / "personalisation.yaml"
+KEYWORD_TEMPLATES_PATH = ROOT / "config" / "keyword_templates.yaml"
 
 # Rule names are code (the model-card ordering); the table of values is config.
 MODEL_FIRST_RULES = ("admits_without_abitur", "part_time", "most_flexible",
@@ -89,6 +90,16 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         for key, value in (mapping or {}).items():
             if value not in stages:
                 errors.append(f"signals stage_rules {group}.{key}: '{value}' is not a stage {stages}")
+    topics = set((read_yaml(KEYWORD_TEMPLATES_PATH).get("topics")) or {})
+    for i, row in enumerate(spec.get("ad_keyword_interest") or []):
+        row = row if isinstance(row, dict) else {}
+        if row.get("topic") not in topics:
+            errors.append(f"ad_keyword_interest row {i}: topic '{row.get('topic')}' is not a keyword "
+                          f"template topic {sorted(topics)}")
+        if row.get("interest") not in (spec.get("interests") or {}):
+            errors.append(f"ad_keyword_interest row {i}: interest '{row.get('interest')}' is not an interest")
+        if "contains" in row and not (isinstance(row["contains"], str) and row["contains"].strip()):
+            errors.append(f"ad_keyword_interest row {i}: contains must be a non-empty text")
     for name, values in (spec.get("test_slots") or {}).items():
         if not isinstance(values, list) or not values:
             errors.append(f"test_slots {name}: must be a non-empty list, got {values!r}")

@@ -41,6 +41,16 @@ interests:
     model_first: {rule: lowest_price}
     slot: {kind: calculator}
 
+# Ad keyword -> interest (decision 12). The keyword is looked up in the programme's keyword map
+# (data/keywords/<slug>.json) to get its topic (config/keyword_templates.yaml topics); the first
+# row with that topic (and, if given, `contains` in the lowercased keyword) names the interest.
+# A topic with no row (basics, navigational, ...) gives no interest. Edit only this table.
+ad_keyword_interest:
+  - {topic: admission, contains: "ohne abitur", interest: no_abitur}
+  - {topic: admission, contains: "master", interest: first_degree}
+  - {topic: cost, interest: cost}
+  - {topic: time_model, contains: "teilzeit", interest: working_professional}
+
 # Secondary button by journey stage. The primary is always secure_place (never changes).
 # none = no secondary button.
 stages:
