@@ -1728,7 +1728,7 @@ def case_answer_box() -> None:
 
         def go(step: int) -> None:
             st.session_state["case_slide"] = min(max(n + step, 0), last)
-        back, where, nxt = st.columns([1, 3, 1])
+        back, where, nxt, _ = st.columns([1, 0.6, 1, 7], gap="small", vertical_alignment="center")
         back.button("Back", key="case_back", disabled=n == 0, on_click=go, args=(-1,))
         where.caption(f"{n + 1} / {len(slides)}")
         nxt.button("Next", key="case_next", disabled=n == last, on_click=go, args=(1,))
