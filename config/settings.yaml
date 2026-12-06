@@ -43,3 +43,8 @@ evals: {gate_on_change: true, judge_min_pass_rate: 0.9}
 # 0.9: with 11 cases one may fail (10/11 = 0.91); "not run" never passes.
 chat_evals:
   pass_rate: 0.9
+
+# How it works screen (the user 2026-12-06): the case block on top (docs/case_answer.md) can be
+# removed for any audience by setting this to false; the rest of the screen stays.
+how_it_works:
+  case_block: true
