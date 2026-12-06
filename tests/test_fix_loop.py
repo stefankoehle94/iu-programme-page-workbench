@@ -148,14 +148,15 @@ def test_merge_changes_only_flagged_sections_and_head_lines():
         "faq": [{"question": "Q", "sentences": []}]}
     fix = {"title": "T2", "meta_description": "M2", "sections": [
         {"key": "cost_time", "sentences": ["A2"]}, {"key": "why", "sentences": ["B2"]}],
-        "faq": []}
+        "faq": [{"question": "Q2", "sentences": []}]}
     got = fl.merge(base, fix, ["why"])
     assert got["title"] == "T" and got["meta_description"] == "M"      # not flagged: kept
     assert got["sections"] == [{"key": "cost_time", "sentences": ["A"]},
                                {"key": "why", "sentences": ["B2"]}]
     assert got["faq"] == base["faq"]                                    # faq not flagged
     got = fl.merge(base, fix, ["title", "faq"])
-    assert got["title"] == "T2" and got["meta_description"] == "M" and got["faq"] == []
+    assert got["title"] == "T2" and got["meta_description"] == "M"
+    assert got["faq"] == fix["faq"]
 
 
 def test_merge_planted_unflagged_section_in_the_fixer_answer_is_ignored():
@@ -212,11 +213,9 @@ def test_run_parallel_raises_the_first_failure_after_all_finished():
 
 # ---------- declared checks match the real gates ----------
 
-def test_every_gate_of_a_real_build_page_is_a_declared_or_default_tier_check():
+def test_every_gate_of_a_real_build_page_is_a_declared_or_default_tier_check(tmp_path):
     from tests.test_build_loop import FakeRunner, run
-    import tempfile
-    from pathlib import Path
-    res = run(FakeRunner(), tmp_path=Path(tempfile.mkdtemp()))
+    res = run(FakeRunner(), tmp_path=tmp_path)
     for g in res["report"]["rounds"][0]["gates"]:
         assert fl.tier(g["name"], CFG) in CFG["loop"]["tiers"]
 

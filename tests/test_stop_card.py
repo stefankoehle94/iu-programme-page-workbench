@@ -64,3 +64,13 @@ def test_the_create_page_card_carries_the_stop_card(tmp_path):
     go(tmp_path, CreateRunner({"write": 1}))
     ex = open_exceptions(load_decisions(tmp_path / "dec", "x"))[0]
     assert ex["evidence"]["stop_card"] == card
+
+
+def test_the_rounds_of_the_card_compare_with_the_last_kept_round_not_a_reverted_one():
+    rep = {"rounds": [{"round": 1, "failed": ["a", "b"]},
+                      {"round": 2, "failed": ["a", "b", "c"], "rejected": "broke c"},
+                      {"round": 3, "failed": ["a"]}]}
+    from pipeline.build.stop_card import _rounds
+    got = _rounds(rep)
+    assert got[1]["new"] == ["c"] and got[1]["rejected"]
+    assert got[2]["fixed"] == ["b"] and got[2]["new"] == []      # against round 1, not round 2

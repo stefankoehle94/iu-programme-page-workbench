@@ -31,7 +31,8 @@ def _rounds(report: dict) -> list[dict]:
         if r.get("rejected"):
             row["rejected"] = r["rejected"]
         out.append(row)
-        prev = failed
+        if not r.get("rejected"):          # a reverted round isn't the page the next one patches
+            prev = failed
     for fc in report.get("fresh_checks") or []:
         hit = next((x for x in out if x["round"] == fc.get("round")), None)
         if hit is not None and not fc.get("agree"):

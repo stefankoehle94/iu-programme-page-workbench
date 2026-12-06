@@ -357,7 +357,7 @@ def test_a_page_that_stays_weak_is_released_not_an_exception_and_stops_spending(
     # the same failures again: another approach, then it stops (job 1, the user 2026-12-06), and
     # the best page is released with the weak section open
     assert result["status"] == "auto_released" and runner.count("reviser") == 2
-    assert result["report"]["passed_round"] in (1, 2, 3)
+    assert result["report"]["passed_round"] == 3        # equal pages: the latest is kept
 
 
 def test_a_weak_section_is_patched_and_the_unflagged_head_keeps_its_keywords(tmp_path):

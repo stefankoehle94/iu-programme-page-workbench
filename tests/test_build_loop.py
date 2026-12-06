@@ -304,7 +304,8 @@ def test_fail_then_reviser_fixes_in_two_rounds_and_gets_the_failure_report(tmp_p
     rounds = result["report"]["rounds"]
     assert result["status"] == "auto_released" and len(rounds) == 2
     # round 1: the judge is not asked while a hard gate fails in code (no_unsupported: not run)
-    assert failed(rounds[0]) == {"numbers_in_facts", "no_unsupported"} and failed(rounds[1]) == set()
+    assert failed(rounds[0]) == {"numbers_in_facts", "no_unsupported", "claims_cited",
+                                 "tone_voice"} and failed(rounds[1]) == set()
     assert runner.count("writer") == 1 and runner.count("reviser") == 1
     r = next(c for c in runner.calls if c["role"] == "reviser")
     assert "numbers_in_facts" in r["user"] and "299" in r["user"]

@@ -22,6 +22,7 @@ and fails when it marks a step or makes a move not listed here.
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -77,18 +78,25 @@ def reads(name: str, cfg: dict) -> list[str]:
     return list(d.get("reads") or ["all"])
 
 
+def cost(name: str, cfg: dict) -> str:
+    """`code` (deterministic) or `llm` (needs the judge); an undeclared check counts as code."""
+    return ((_loop(cfg).get("checks") or {}).get(name) or {}).get("cost") or "code"
+
+
 def order(names: Iterable[str], cfg: dict) -> list[str]:
     """Check names, highest priority first; ties by name so the order is stable."""
     return sorted(set(names), key=lambda n: (rank(n, cfg), n))
 
 
-def guard(old: Iterable[str], new: Iterable[str], cfg: dict) -> dict:
+def guard(old: Iterable[str], new: Iterable[str], cfg: dict, unknown: Iterable[str] = ()) -> dict:
     """The regression guard on the failing sets before and after a patch.
     keep: nothing broke; or something broke that ranks LOWER than the best check fixed (option
     b: it goes on the next round's list). Reverted: a hard gate broke, a check of equal or
     higher priority broke, or something broke and nothing was fixed. The fresh check isn't
-    re-run by a patch, so it is neither fixed nor broken here."""
-    old, new = set(old), set(new)
+    re-run by a patch, so it is neither fixed nor broken here. `unknown`: checks the page
+    before the patch could not run (the judge was not asked): their findings are new, never a
+    break."""
+    old, new = set(old), set(new) - set(unknown)
     fixed = order(old - new - {FRESH}, cfg)
     broke = order(new - old - {FRESH}, cfg)
     top = fixed[0] if fixed else None
@@ -104,6 +112,24 @@ def guard(old: Iterable[str], new: Iterable[str], cfg: dict) -> dict:
     else:
         why = f"it broke a check of equal or higher priority than {top}"
     return {**out, "keep": False, "reason": why}
+
+
+def standing(keys: Iterable[str], total: float, cfg: dict) -> tuple:
+    """How good a page is, lower = better: failing checks per tier (highest priority first),
+    then the score. The fresh check isn't re-run by a patch, so it doesn't count."""
+    tiers = list(_loop(cfg).get("tiers") or [])
+    keys = [k for k in keys if k != FRESH]
+    return tuple(sum(1 for k in keys if tier(k, cfg) == t) for t in tiers) + (-total,)
+
+
+def worse(new: tuple, old: tuple) -> bool:
+    """More failures in a higher tier, or the same failures and a lower score. A patch that
+    fixes a higher tier may lose score."""
+    return new[:-1] > old[:-1] or (new[:-1] == old[:-1] and new[-1] > old[-1])
+
+
+def better(new: tuple, old: tuple) -> bool:
+    return new < old
 
 
 class Oscillation:
@@ -127,6 +153,36 @@ def waivable(names: Iterable[str], rejected: dict | None, cfg: dict) -> list[str
     limit = min(rank(b, cfg) for b in rejected["broke"])
     drop = [k for k in names if rank(k, cfg) > limit]
     return [] if set(drop) >= set(names) else drop
+
+
+def without_waived(f: dict, waived: list[str], tone_split: dict) -> dict:
+    """The failures without the checks left out of this reviser call. tone_split = the tone
+    gate's issues by kind {"hard": […], "soft": […]}: waiving tone_voice keeps the du and
+    pressure findings (tone_hard), and the other way round."""
+    names = set(waived)
+    f = copy.deepcopy(f)
+    gates = []
+    for g in f["gates"]:
+        if g["name"] == "tone_voice":
+            keep = ([] if "tone_hard" in names else tone_split.get("hard", [])) + (
+                [] if "tone_voice" in names else tone_split.get("soft", []))
+            if not keep:
+                continue
+            g = {**g, "issues": keep}
+        elif g["name"] in names:
+            continue
+        gates.append(g)
+    f["gates"] = gates
+    if "readability" in names and f.get("readability"):
+        f["readability"] = {**f["readability"], "below_target": False, "sentences": []}
+    if names & {"keyword_fit", "keyword_minimum", "keyword_placement"}:
+        f.pop("keywords", None)
+    if "partly_backed" in names:
+        f["sentences"] = [v for v in f["sentences"] if v["verdict"] != "partly"]
+    if "coverage" in names:
+        f["coverage"] = []
+    f["diagnosis"] = [i for i in f["diagnosis"] if i["name"] not in names]
+    return f
 
 
 # ---------- where a check points: the sections the reviser patches ----------
@@ -178,11 +234,13 @@ def flagged_sections(page: dict, ids=(), texts=(), keys=()) -> list[str]:
     return [k for k in known if k in out]
 
 
-def partial_page(page_for_reviser: dict, flagged: list[str]) -> dict:
+def partial_page(page_for_reviser: dict, flagged: list[str], faq: list | None = None) -> dict:
     """What the reviser sees: the head (the answer schema needs title and meta; only flagged
-    ones may change) and only the flagged sections."""
+    ones may change) and only the flagged sections. With the faq flagged it also gets the
+    written questions and answers, which it returns as `faq`."""
     return {**{k: v for k, v in page_for_reviser.items() if k != "sections"},
-            "sections": [s for s in page_for_reviser["sections"] if s["key"] in flagged]}
+            "sections": [s for s in page_for_reviser["sections"] if s["key"] in flagged],
+            **({"faq": faq} if faq and "faq" in flagged else {})}
 
 
 def merge(base_out: dict, fix_out: dict, flagged: list[str]) -> dict:
@@ -197,8 +255,8 @@ def merge(base_out: dict, fix_out: dict, flagged: list[str]) -> dict:
     out["sections"] = [got[s["key"]] if s["key"] in flagged and s["key"] in got else s
                        for s in base_out.get("sections") or []]
     have = {s["key"] for s in out["sections"]}
-    out["sections"] += [got[k] for k in flagged if k in got and k not in have]
-    if "faq" in flagged and fix_out.get("faq") is not None:
+    out["sections"] += [got[k] for k in flagged if k in got and k not in have and k != "faq"]
+    if "faq" in flagged and fix_out.get("faq"):         # an empty list never wipes the answers
         out["faq"] = fix_out["faq"]
     if fix_out.get("feedback_used"):
         out["feedback_used"] = fix_out["feedback_used"]
@@ -247,7 +305,11 @@ class LoopSteps:
     finish: Callable[[dict], dict]                    # round -> the release decision
     revise: Callable[[int, dict, dict, dict], dict]   # n, base, failing, hints -> answer
     guard: Callable[[int, dict, dict, dict], tuple[bool, dict | None]]  # n, base, new, failing
-    keep_best: Callable[[dict, str], dict]            # base, why it stopped -> exception result
+    # a kept patch whose round has "improved" true (fewer or lower-tier failures, or a higher
+    # score) starts the oscillation count again
+    keep_best: Callable[[dict, str], dict]            # base, kind -> exception result
+    # kind: "rounds" (used up), "oscillation" (the same failures again after another approach),
+    # "code_owned" (only checks built by code are open)
     on_step: Callable[[str], None] | None = None
 
     def mark(self, step: str) -> None:
@@ -258,7 +320,9 @@ class LoopSteps:
 def run_loop(s: LoopSteps, max_rounds: int) -> dict:
     """Write once, then revise until nothing fails and the fresh check agrees, the rounds are
     used, or the same failures come back after another approach was tried. A patch that is
-    reverted gets one plain retry (it names the check it broke) before that counts."""
+    reverted gets one plain retry (it names the check it broke) before that counts. A kept
+    patch that improved the page starts the count again: a slowly improving page is never
+    escalated before max_rounds (the user: more rounds are fine, less human intervention)."""
     s.mark("write")
     out = s.write()
     s.mark("checks")
@@ -274,10 +338,10 @@ def run_loop(s: LoopSteps, max_rounds: int) -> dict:
             failing = s.failing(base)            # the fresh check's findings joined the list
         if all(d.get("code_owned") for d in failing.values()):
             s.mark("keep_best")                  # only parts built by code are left: no reviser
-            return s.keep_best(base, "only checks built by code from config are open")
+            return s.keep_best(base, "code_owned")
         if n >= max_rounds:
             s.mark("keep_best")
-            return s.keep_best(base, f"rounds used ({max_rounds})")
+            return s.keep_best(base, "rounds")
         key, act = frozenset(failing), "ok"
         if note is not None and key not in retried:
             retried.add(key)         # the first retry after a revert only names what broke
@@ -285,7 +349,7 @@ def run_loop(s: LoopSteps, max_rounds: int) -> dict:
             act = osc.step(key)
         if act == "escalate":
             s.mark("keep_best")
-            return s.keep_best(base, "the same failures again after another approach")
+            return s.keep_best(base, "oscillation")
         n += 1
         s.mark("revise")
         out = s.revise(n, base, failing, {"other": act == "other", "rejected": note})
@@ -294,4 +358,6 @@ def run_loop(s: LoopSteps, max_rounds: int) -> dict:
         s.mark("guard")
         keep, note = s.guard(n, base, r, failing)
         if keep:
+            if r.get("improved"):
+                osc, retried = Oscillation(), set()
             base, note = r, None

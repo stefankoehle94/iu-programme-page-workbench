@@ -239,3 +239,17 @@ def test_contract_build_writer_and_workbench_reader(tmp_path):
     assert line == "Round 2 of 6 · reviser fixing Tone & voice, partly backed sentences · 3 checks still open"
     write_progress(f, {"done": True, "status": "exception", "rounds": 4})
     assert lv.progress_line(json.loads(f.read_text()), CFG) is None
+
+
+def test_the_stop_card_context_names_the_conflict_and_each_open_check_escaped():
+    from app import exception_view
+    rep = {**REP, "stop_card": {**REP["stop_card"],
+                                "conflict": {"fixed": "numbers_in_facts", "broke": "<b>tone_hard</b>"},
+                                "open": [{"check": "tone_voice", "action": {"label": "Edit <i>the rule"}}]}}
+    ctx = lv.stop_card_context(rep, "X", CFG)
+    assert "Numbers come from facts" in ctx["conflict"] and "tone hard" in ctx["conflict"]
+    assert ctx["open"] == ["Tone & voice: Edit <i>the rule"]
+    html = exception_view.card_html({**ctx, "recommendation": "r", "why_lines": ["w"]})
+    assert "<b>tone hard" not in html and "&lt;b&gt;tone hard" in html
+    assert "<i>the rule" not in html and "Edit &lt;i&gt;the rule" in html
+    assert lv.stop_card_context(REP, "X", CFG)["conflict"] is None

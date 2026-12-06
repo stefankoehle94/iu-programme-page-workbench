@@ -1357,11 +1357,42 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                "sections": scope_["sections"]}
         return merged, log
 
+    def snapshot():
+        """What a round changes outside its own record: skipped keywords, tone-plain cells, the
+        FAQ swaps. A patch that is reverted puts it back (only a kept patch commits them)."""
+        keep = {"skipped": set(skipped), "kw": list(report["keywords_skipped"]),
+                "cells": dict(plain_cells), "fails": dict(faq_fails),
+                "plan": copy.deepcopy(faq_plan), "given": copy.deepcopy(
+                    {k: given[k] for k in ("faq_questions", "faq_facts") if k in given}),
+                "swapped": list(report.get("faq_swapped") or []),
+                "plain": list(report.get("values_plain") or [])}
+
+        def undo() -> None:
+            skipped.clear()
+            skipped.update(keep["skipped"])
+            report["keywords_skipped"][:] = keep["kw"]
+            plain_cells.clear()
+            plain_cells.update(keep["cells"])
+            faq_fails.clear()
+            faq_fails.update(keep["fails"])
+            if faq_plan is not None:
+                faq_plan[:] = keep["plan"]
+            for k in ("faq_questions", "faq_facts"):
+                given.pop(k, None)
+            given.update(copy.deepcopy(keep["given"]))
+            for key, old in (("faq_swapped", keep["swapped"]), ("values_plain", keep["plain"])):
+                if old:
+                    report[key] = list(old)
+                else:
+                    report.pop(key, None)
+        return undo
+
     def check_step(n: int, out: dict, base: dict | None) -> dict:
         """The page from the answer, the code checks, then the judge (changed text only after a
         patch), the score; the round record."""
         line["round"] = n
         check_states.clear()
+        undo = snapshot()
         page = assemble(out, programme, usable, build_cfg, keyword_map=keyword_map,
                         faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
@@ -1424,6 +1455,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         html = render(page, facts_by_id, source_urls, source_info, build_cfg)
         kw = check_keyword_fit(page, html, keyword_map, skipped)
         gates = gates_for(page, html, verdict, kw)
+        if not judged:     # nothing is passed from memory for text the judge has not read
+            gates = [not_run(g.name, "gate", "the judge was not asked: a hard gate failed in code")
+                     if status(g) == "pass" and fix_loop.cost(g.name, build_cfg) == "llm" else g
+                     for g in gates]
         # tone wins over keywords (the user 2026-12-03): a keyword the judge's tone finding
         # quotes only fits as a label or stiff phrase. It is skipped from the next round on
         # (skipped, not missing; never the primary or its H1 variant) and the reviser gets
@@ -1535,7 +1570,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
              "faq_dropped": faq_dropped, "out": out, "judged": judged, "vmem": vmem,
              "tone_memory": sticky.remember(tone_findings, page), "tone_findings": tone_findings,
              "kw_missing": kw_missing, "weak": weak, "partly": partly, "read_gap": read_gap,
-             "read_score": read_score, "no_answer": no_answer}
+             "read_score": read_score, "no_answer": no_answer, "undo": undo}
         r["failing"] = failing_of(r)
         rnd["failing"] = fix_loop.order(r["failing"], build_cfg)
         line.update(open=len(r["failing"]))
@@ -1631,8 +1666,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page = base["page"]
         sec_keys = [s["key"] for s in page["sections"]]
         everything = list(fix_loop.HEAD) + sec_keys
-        if whole:
-            return sec_keys
+        if whole:                    # the other approach: head lines and every section
+            return everything
         gates = {g.name: g for g in base["gates"]}
         diag = base["rnd"]["diagnosis"]
         out: set[str] = set()
@@ -1677,21 +1712,16 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             out |= set(hit)
         return [k for k in everything if k in out] or everything
 
-    def drop_waived(f: dict, waived: list[str]) -> dict:
-        """The failures without the checks left out this round."""
-        names = {"tone_voice" if w.startswith("tone") else w for w in waived}
-        f = copy.deepcopy(f)
-        f["gates"] = [g for g in f["gates"] if g["name"] not in names]
-        if "readability" in names and f.get("readability"):
-            f["readability"] = {**f["readability"], "below_target": False, "sentences": []}
-        if names & {"keyword_fit", "keyword_minimum", "keyword_placement"}:
-            f.pop("keywords", None)
-        if "partly_backed" in names:
-            f["sentences"] = [v for v in f["sentences"] if v["verdict"] != "partly"]
-        if "coverage" in names:
-            f["coverage"] = []
-        f["diagnosis"] = [i for i in f["diagnosis"] if i["name"] not in names]
-        return f
+    def tone_split(base: dict) -> dict:
+        """The tone gate's issues by kind: du and pressure (tone_hard) apart from the rest."""
+        g = next((x for x in base["gates"] if x.name == "tone_voice"), None)
+        found = (g.input or {}).get("findings") if g is not None and isinstance(g.input, dict) else None
+        if g is None or status(g) != "fail" or not found or len(found) != len(g.issues):
+            return {"hard": [], "soft": list(g.issues) if g is not None and status(g) == "fail" else []}
+        out = {"hard": [], "soft": []}
+        for f, issue in zip(found, g.issues):
+            out["hard" if f.get("rule") in hard_rules else "soft"].append(issue)
+        return out
 
     def revise_step(n: int, base: dict, failing: dict, hints: dict) -> dict:
         """ONE reviser call: every failure ordered by priority, every passing check as a
@@ -1706,7 +1736,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                     fixing=list(dict.fromkeys("tone_voice" if k == "tone_hard" else k
                                               for k in fixable)))
         emit()
-        failures = drop_waived(failures_for(base), waived)
+        failures = fix_loop.without_waived(failures_for(base), waived, tone_split(base))
         failures["priority"] = [{"check": k, "tier": fix_loop.tier(k, build_cfg)} for k in todo]
         if waived:
             reason = (f"the other approach: {', '.join(waived)} rank lower than "
@@ -1717,7 +1747,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                      "because": rejected["broke"], "reason": reason}
             report["conflicts"].append(entry)
             fix_loop.log_conflict(conflicts_log, {"slug": programme["slug"], **entry})
-        payload = {"page": fix_loop.partial_page(_page_for_reviser(base["page"]), flagged),
+        payload = {"page": fix_loop.partial_page(_page_for_reviser(base["page"]), flagged,
+                                                  base["out"].get("faq")),
                    "failures": failures, "facts": writer_facts, **extras(), "attempt": n,
                    "flagged": flagged,
                    **({"rejected_attempt": rejected} if rejected else {}),
@@ -1734,20 +1765,20 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                       "other_approach": hints["other"], "retry": bool(rejected)}
         return fix_loop.merge(base["out"], fix_out, flagged)
 
-    def standing(r: dict, with_score: bool) -> tuple:
-        """How good a page is, lower = better: failing checks per tier (highest priority
-        first), then the score."""
-        counts = tuple(sum(1 for k in r["failing"] if fix_loop.tier(k, build_cfg) == t)
-                       for t in tiers)
-        return counts + ((-r["sc"]["total"],) if with_score else ())
-
     def guard_step(n: int, base: dict, r: dict, failing_old: dict) -> tuple[bool, dict | None]:
-        """The regression guard: keep the patch or go back to the page before it."""
-        res = fix_loop.guard(failing_old, r["failing"], build_cfg)
+        """The regression guard: keep the patch or go back to the page before it. A judge
+        check the base could not run (it was not asked) is a new finding of this round, not a
+        break: it goes to the reviser with the rest."""
+        # (a round that is unjudged too ran every code check on both pages: nothing is unknown)
+        unknown = {k for k in r["failing"] if r["judged"] and not base["judged"]
+                   and k not in failing_old and fix_loop.cost(k, build_cfg) == "llm"}
+        res = fix_loop.guard(failing_old, r["failing"], build_cfg, unknown)
         keep, why = res["keep"], res["reason"]
-        exact = base["judged"] and r["judged"] and fix_loop.FRESH not in failing_old
-        if keep and standing(r, exact) > standing(base, exact):
+        new_stand = fix_loop.standing(set(r["failing"]) - unknown, r["sc"]["total"], build_cfg)
+        old_stand = fix_loop.standing(failing_old, base["sc"]["total"], build_cfg)
+        if keep and fix_loop.worse(new_stand, old_stand):
             keep, why = False, "the page got worse (the score never drops)"
+        r["improved"] = keep and fix_loop.better(new_stand, old_stand)
         rnd = r["rnd"]
         rnd["guard"] = {**res, "keep": keep, "reason": why}
         note = None
@@ -1764,9 +1795,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             rnd["rejected"] = (f"{why}" + (f": {', '.join(res['broke'])}" if res["broke"] else ""))
             rnd["broke"] = res["broke"]
             gates = {g.name: g for g in r["gates"]}
+
+            def gate_of(b):
+                return gates.get("tone_voice" if b.startswith("tone") else b)
             note = {"round": n, "why": rnd["rejected"], "broke": res["broke"],
-                    "issues": [{"check": b, "issues": (gates[b].issues[:5] if b in gates
-                                                       and status(gates[b]) == "fail" else [])}
+                    "issues": [{"check": b, "issues": (gate_of(b).issues[:5] if gate_of(b)
+                                                       and status(gate_of(b)) == "fail" else [])}
                                for b in res["broke"]],
                     "instruction": (
                         "Your last attempt " + (f"broke {', '.join(res['broke'])}" if res["broke"]
@@ -1774,6 +1808,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                         + " (a check of equal or higher priority than what it fixed). Revise "
                         "the page below again; fix its failures and keep every check in "
                         "keep_passing passing.")}
+        if not keep:
+            r["undo"]()
         check_states["patch"] = "kept" if keep else "reverted"
         progress("patch_kept" if keep else "patch_reverted")
         return keep, note
@@ -1788,19 +1824,27 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         progress("fresh_check_done")
         return fc
 
-    def keep_best_step(base: dict, why: str) -> dict:
+    def keep_best_step(base: dict, kind: str) -> dict:
         """No release: the best page is kept. A page with only soft checks open and the score
-        reached is still released when the fresh check agrees; else the user is asked."""
+        reached is still released when the fresh check agrees; else the user is asked.
+        kind: rounds | oscillation | code_owned (pipeline/build/fix_loop.run_loop)."""
         failing = base["failing"]
         open_now = fix_loop.order(failing, build_cfg)
-        if why.startswith("rounds"):
+        if kind == "rounds":
             report["stopped"] = f"rounds ran out ({max_rounds})"
+        elif kind == "code_owned":
+            report["stopped"] = ("only checks built by code from config are open "
+                                 f"({', '.join(open_now)}): the reviser can't change them")
         else:                    # the same failures again after another approach: escalate
-            report["stopped"] = f"no progress: {why} ({', '.join(open_now)})"
-            report["escalation"] = {
-                "why": why, "open": open_now,
-                "conflict": {k: v for k, v in last_pair.items()
-                             if k in ("fixed", "broke", "result", "round")} or None}
+            pair = {k: v for k, v in last_pair.items() if k in ("fixed", "broke", "result", "round")}
+            # named only while it is a live conflict: the check we want fixed is still open and
+            # either the check it broke is open too (kept patch) or the patch was reverted
+            still_open = pair.get("fixed") in failing and (
+                pair.get("broke") in failing or pair.get("result") == "reverted")
+            report["stopped"] = ("no progress: the same failures again after another approach "
+                                 f"({', '.join(open_now)})")
+            report["escalation"] = {"why": "the same failures again after another approach",
+                                    "open": open_now, "conflict": pair if still_open else None}
         if (not base["failed"] and base["sc"]["total"] >= settings["target_score"]
                 and base["judged"] and "fresh" not in base and fresh_step(base)["agree"]):
             return finish(base)

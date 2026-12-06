@@ -212,7 +212,7 @@ loop:
     headings:         {tier: style_guide, cost: code, reads: [all], fields: []}
     page_design:      {tier: style_guide, cost: code, reads: [all], fields: []}
     one_primary_cta:  {tier: style_guide, cost: code, reads: [all], fields: []}
-    score:            {tier: style_guide, cost: code, reads: [all], fields: []}
+    score:            {tier: style_guide, cost: llm,  reads: [all], fields: []}
     # seo: keywords and coverage of the deciding questions
     keyword_fit:        {tier: seo, cost: code, reads: [all, head], fields: []}
     keyword_minimum:    {tier: seo, cost: code, reads: [all, head], fields: []}

@@ -62,8 +62,7 @@ def test_the_reviser_gets_only_the_flagged_section_and_everything_else_stays(tmp
     texts = [s["text"] for sec in res["page"]["sections"] for s in sec["sentences"]]
     assert GOOD_COST in texts and ADMISSION in texts             # fixed, others untouched
     assert "Du brauchst kein Abitur." not in texts               # planted: an unflagged edit
-    assert res["report"]["calls"] == {"writer": 1, "reviser": 1, "judge": 2, "fresh_check": 1} \
-        or res["report"]["calls"]["reviser"] == 1
+    assert res["report"]["calls"] == {"writer": 1, "reviser": 1, "judge": 1, "fresh_check": 1}
 
 
 def test_the_report_lists_failures_by_priority_and_what_must_keep_passing(tmp_path):
@@ -203,7 +202,7 @@ def test_the_same_failures_again_get_another_approach_and_only_then_an_escalatio
         o["action"] for o in card["open"])
 
 
-def test_a_hard_gate_conflict_that_resolves_on_the_other_approach_is_not_escalated(tmp_path):
+def test_a_hard_gate_conflict_that_resolves_on_the_plain_retry_is_not_escalated(tmp_path):
     runner = FakeRunner(writer_outputs=[out_with(BAD_NUMBER_KW)],
                         reviser_outputs=[out_with(PRESSURE), good()])
     res = go(runner, tmp_path)

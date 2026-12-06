@@ -65,7 +65,7 @@ def stop_sentence(report) -> str:
     why = report.get("stopped")
     if not isinstance(why, str) or not why.strip():
         return f"Why it stopped: {NR}"
-    m = re.match(r"no progress in (\d+) rounds(?: after round (\d+))?", why)
+    m = re.match(r"no progress in (\d+) rounds(?: after round (\d+))?", why)   # kept for old reports (before job 1)
     if m:
         k = int(m.group(1))
         at = int(m.group(2)) + k if m.group(2) else (n or None)   # the stall, not the last round
@@ -177,7 +177,15 @@ def stop_card_context(report, programme: str, cfg) -> dict | None:
     why = stop_sentence(report)
     if act.get("for") and act.get("why"):
         why += f" · {_label(act['for'], cfg)}: {act['why']}"
+    conflict = card.get("conflict") if isinstance(card.get("conflict"), dict) else None
     return {"about": f"{programme} · overview page",
+            # the pair the loop gave up on, and one action for every open check (job 1)
+            "conflict": (f"{_label(conflict.get('fixed'), cfg)} vs {_label(conflict.get('broke'), cfg)}: "
+                         "fixing one broke the other") if conflict and conflict.get("fixed")
+            and conflict.get("broke") else None,
+            "open": [f"{_label(o['check'], cfg)}: {o['action'].get('label') or 'Rebuild the page'}"
+                     for o in card.get("open") or []
+                     if isinstance(o, dict) and o.get("check") and isinstance(o.get("action"), dict)],
             "tried": round_lines(report, cfg) or [NR],
             "why_not": why,
             "ways": [f"{act.get('label') or 'Rebuild the page'}"
