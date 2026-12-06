@@ -1,5 +1,5 @@
 """How it works, pictures 1 and 2 (the user 2026-12-04: "Yes, build it"): drawn from code and
-config, never by hand. Picture 1: the create steps in order, each with its "good enough?" gate.
+config, never by hand. Picture 1: the create steps in one row, each with its "good enough?" gate and its evals.
 Picture 2: the build loop's own steps and moves. The running step is marked."""
 import re
 from pathlib import Path
@@ -68,11 +68,9 @@ def test_overview_has_no_arrow_back_that_the_code_doesnt_run():
     assert _edges(loop_view.overview_dot(None)) == set(zip(chain, chain[1:]))
 
 
-def test_overview_is_a_two_row_snake():
-    chain = ["define", *[f"step:{s}" for s in create.STEP_ORDER], "publish"]
-    half = (len(chain) + 1) // 2
-    rows = [line for line in loop_view.overview_dot(None).splitlines() if "rank=same" in line]
-    assert [re.findall(r'"([^"]+)"', r) for r in rows] == [chain[:half], chain[half:]]
+def test_overview_is_one_left_to_right_row_without_snake_or_back_arrows():
+    dot = loop_view.overview_dot(None)
+    assert "rankdir=LR" in dot and "rank=same" not in dot and "dir=back" not in dot
 
 
 # ---------- picture 2: the build loop ----------

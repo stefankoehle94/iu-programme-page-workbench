@@ -271,6 +271,7 @@ checks:
     group: facts_trust
     members: [claims_cited, no_unsupported]
     ui_line: "Every sentence says only what its facts say."
+    why: "IU principle 1: we never invent a fact; every claim traces to a source (docs/principles.md)."
     threshold: "0 uncited fact sentences, 0 framing sentences with a claim, 0 partly or unsupported verdicts"
     pass_example: "„Das Studium dauert 36 Monate.“ cites the duration fact, and the judge finds it supported."
     fail_example: "„Das Studium ist sehr beliebt.“ (a claim without a fact) or a sentence that adds „unter bestimmten Voraussetzungen“."
@@ -280,6 +281,7 @@ checks:
     group: facts_trust
     members: [facts_allowed]
     ui_line: "The page uses only verified facts from allowed sources."
+    why: "Principle 1: only facts that passed the fact gates, from an allowed source, may be said (allowed_statuses above)."
     threshold: "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host"
     pass_example: "Cites an auto_accepted fact from www.iu.de."
     fail_example: "Cites a needs_review fact."
@@ -289,6 +291,7 @@ checks:
     group: facts_trust
     members: [numbers_in_facts]
     ui_line: "Every number on the page is in a cited fact."
+    why: "Principle 1: a number that is in no fact is an invented number."
     threshold: "0 numbers not in a cited fact"
     pass_example: "„329 € im Monat“ with a fact quoting 329 €."
     fail_example: "„299 € im Monat“ while the fact says 329 €."
@@ -298,6 +301,7 @@ checks:
     group: facts_trust
     members: [external_framing]
     ui_line: "Facts about the outside world (jobs, BAföG) are never said as an IU promise."
+    why: "IU's pages prove only IU's own offer; a fact about the outside world is never said as an IU promise (docs/style_guide.md, role cards)."
     threshold: "Every sentence citing an outside-world fact has a framing word and no promise phrase (config build.yaml external_framing)"
     pass_example: "„Typische Arbeitsfelder sind …“"
     fail_example: "„Nach dem Studium wirst Du als … arbeiten.“"
@@ -307,6 +311,7 @@ checks:
     group: facts_trust
     members: [price_label]
     ui_line: "A price is shown only as the regular price."
+    why: "Principle 4: the visitor is never misled about the price; only the regular price is shown (price_label below)."
     threshold: "Every price sentence says „regulär“ and cites a fact marked price_kind regular"
     pass_example: "„Regulär kostet das Fernstudium 329 € im Monat.“"
     fail_example: "„Nur 249 €!“ (a promotion without label)"
@@ -316,6 +321,7 @@ checks:
     group: facts_trust
     members: [top_facts]
     ui_line: "The 5 deciding facts are on the page: admission, price, duration, recognition, degree."
+    why: "Every page is built around the five deciding questions (docs/case_answer.md), so their facts must be on it."
     threshold: "Every top fact used, or a gap the user accepted (config settings.yaml top_facts)"
     pass_example: "The price fact is in the cost section."
     fail_example: "No usable price fact."
@@ -335,6 +341,7 @@ checks:
     group: tone_voice
     members: [tone_voice]
     ui_line: "The page sounds like IU's style guide: Du, no pressure, plain words."
+    why: "Principle 2 (German, Du, plain words) and principle 4 (no pressure); rules in docs/style_guide.md."
     threshold: "0 findings (code rules and the judge's rubric, each with evidence on the page)"
     pass_example: "„Du kannst jederzeit starten.“"
     fail_example: "„Sie können …“, „nur heute“, „ganzheitliche Kompetenzen“"
@@ -344,6 +351,7 @@ checks:
     group: readability
     members: [readability]
     ui_line: "Our sentences are easy to read."
+    why: "Principle 2: plain words; target Flesch-Amstad 60 or more (docs/style_guide.md)."
     threshold: "Flesch-Amstad at least 60 on our own sentences (config text_rules.yaml readability.target_min)"
     pass_example: "Short main clauses, everyday words."
     fail_example: "Long noun chains, 25-word sentences."
@@ -353,6 +361,7 @@ checks:
     group: seo_keywords
     members: [keyword_fit, keyword_minimum]
     ui_line: "Enough planned keywords sit where they belong; each missing one gives its reason."
+    why: "The planned keywords are how the page is found; a keyword with no backing fact is skipped, never written around (docs/keyword_loop.md)."
     threshold: "At least 75 % of the keywords that have a backing fact (config build.yaml keywords.min_fit)"
     pass_example: "6 of 7 placed, a cost keyword in the cost section."
     fail_example: "3 of 7 placed."
@@ -362,6 +371,7 @@ checks:
     group: seo_keywords
     members: [keyword_placement, seo]
     ui_line: "Title and H1 carry the main keyword; title, German meta description, one H1, lang=de and no noindex are there."
+    why: "Title and H1 carry the main keyword, so people and search engines see what the page is about (docs/seo_rules.md)."
     threshold: "Primary keyword in the title and as an exact phrase in the H1; all 5 SEO basics present"
     pass_example: "H1 „{Programm} studieren“, meta description in German."
     fail_example: "H1 „{Programm} (B.A.) studieren“, or no meta description."
@@ -371,6 +381,7 @@ checks:
     group: seo_keywords
     members: [no_keyword_stuffing]
     ui_line: "No keyword is repeated too often."
+    why: "Google's spam policy treats unnatural keyword repetition as spam (docs/seo_rules.md)."
     threshold: "The same keyword at most 3 times per section, FAQ questions excluded (config build.yaml keywords.stuffing_max)"
     pass_example: "1–2 times in a section."
     fail_example: "5 times in one section."
@@ -380,6 +391,7 @@ checks:
     group: seo_keywords
     members: [internal_links]
     ui_line: "Every study model page and the IU pages our facts come from are linked, with link text that says where it goes."
+    why: "Link text that says where a link goes helps readers and search engines (docs/seo_rules.md)."
     threshold: "A link to each study model page and each IU page named in build.yaml internal_links; no link text from text_rules.yaml seo.vague_anchors; every target a saved source or study model page"
     pass_example: "„Mehr zum Fernstudium“, „Studieren ohne Abitur an der IU“."
     fail_example: "„hier“, or a link to a page we never saved."
@@ -389,6 +401,7 @@ checks:
     group: seo_keywords
     members: [heading_order]
     ui_line: "One H1, then H2 → H3 without skipping a level."
+    why: "A clear heading structure helps accessibility; our own rule, Google has none (docs/seo_rules.md)."
     threshold: "Exactly one h1 and it comes first; no skipped level"
     pass_example: "H1, an H2 per section, H3 for cards."
     fail_example: "An H2 followed by an H4."
@@ -398,6 +411,7 @@ checks:
     group: seo_keywords
     members: [title_meta_length]
     ui_line: "Title and meta description are short enough to show in full."
+    why: "Search results cut long titles and descriptions (docs/seo_rules.md)."
     threshold: "Title ≤ 60, meta description ≤ 155 characters (config text_rules.yaml seo)"
     pass_example: "A 52-character title."
     fail_example: "A 72-character title."
@@ -407,6 +421,7 @@ checks:
     group: seo_keywords
     members: [structured_data]
     ui_line: "The page's JSON-LD (study programme, breadcrumb, FAQ) says only what the page shows, each value a fact."
+    why: "Structured data must match what the page shows (docs/seo_rules.md)."
     threshold: "Valid JSON-LD of the types in build.yaml structured_data.types; every value equals a fact on the page or the visible FAQ word for word"
     pass_example: "EducationalOccupationalProgram with the degree, the shortest duration and the regular prices from the table."
     fail_example: "Course markup, or a price no fact on the page gives."
@@ -416,6 +431,7 @@ checks:
     group: seo_keywords
     members: [image_alt]
     ui_line: "Every picture has IU's alt text, or is marked decorative with an empty alt."
+    why: "Alt text is an accessibility rule (WCAG 1.1.1) and helps image search (docs/seo_rules.md)."
     threshold: "Every img has alt; empty alt only on a picture marked decorative"
     pass_example: "alt „Frau lernt zu Hause am Laptop“."
     fail_example: "A picture with no alt attribute."
@@ -505,6 +521,7 @@ checks:
     group: tone_voice
     members: [hard_fact_first]
     ui_line: "Each section starts with its most decisive fact, then what it means for you."
+    why: "Readers skim and stop early, so the decisive fact comes first (docs/style_guide.md, answer first and hard-fact copy)."
     threshold: "The first sentence of each section in config guide.hard_fact_sections cites a fact"
     pass_example: "„Das Fernstudium kostet regulär ab 259 € im Monat; …“"
     fail_example: "A section starting „Der Weg ins Studium ist einfach.“"
@@ -514,6 +531,7 @@ checks:
     group: tone_voice
     members: [fact_density]
     ui_line: "Every paragraph says at least one hard fact (number, date, name, place)."
+    why: "Hard-fact copy rule C6, approved 2026-12-04: every prose paragraph carries a fact (docs/style_guide.md section 16)."
     threshold: "Each prose paragraph in config guide.density_sections cites a fact; a table or block counts as its section's fact; lead and contact exempt"
     pass_example: "Two sentences, one with the duration."
     fail_example: "A paragraph of framing only."
@@ -523,6 +541,7 @@ checks:
     group: tone_voice
     members: [vague_filler]
     ui_line: "No empty words like „vielfältig“ or „spannend“: the fact instead."
+    why: "Hard-fact copy rule C7, approved 2026-12-04: the fact instead of an empty word (docs/style_guide.md section 16)."
     threshold: "No word from config text_rules.yaml vague_filler"
     pass_example: "„Du berätst Familien und Schulen.“"
     fail_example: "„Dich erwarten vielfältige Aufgaben.“"
@@ -542,6 +561,7 @@ checks:
     group: tone_voice
     members: [tradeoff_numbers]
     ui_line: "„Flexibel“ always comes with the number that shows it."
+    why: "Hard-fact copy rule C9, approved 2026-12-04: a word like flexible comes with the number a fact gives (docs/style_guide.md section 16)."
     threshold: "A sentence with a word from text_rules.yaml tradeoff_words has a number"
     pass_example: "„flexibel: in Teilzeit 15 Stunden pro Woche“"
     fail_example: "„Du studierst flexibel.“"
@@ -561,6 +581,7 @@ checks:
     group: structure
     members: [one_primary_cta]
     ui_line: "One next step: the same brochure button, at most 3 times."
+    why: "Principle 3: every page has one clear next step."
     threshold: "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)"
     pass_example: "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it."
     fail_example: "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."
@@ -570,6 +591,7 @@ checks:
     group: structure
     members: [headings]
     ui_line: "Each deciding section asks the visitor's question."
+    why: "Many readers scan headings only, and visitors arrive with these questions (docs/style_guide.md)."
     threshold: "Every question heading starts with a question word and ends with „?“"
     pass_example: "„Welche Kosten hat das Studium {Programm}?“"
     fail_example: "„Deine Zukunft. Startet sozial durch.“"
@@ -589,6 +611,7 @@ checks:
     group: structure
     members: [fact_once]
     ui_line: "Each fact is said in one section; tables and chips replace repeated sentences."
+    why: "Overview basics rule R1 (docs/style_guide.md section 15): a fact is said in one section; tables and chips replace repeated sentences."
     threshold: "0 facts cited by sentences in more than one section (FAQ excepted); no sentence repeats its own section's table value"
     pass_example: "ECTS only under „Ist der Abschluss anerkannt?“."
     fail_example: "180 ECTS in the hero, the models and the recognition section."
@@ -598,6 +621,7 @@ checks:
     group: tone_voice
     members: [hook_framing]
     ui_line: "The hero's first line names what the field is about, with no number, claim or promise."
+    why: "Overview basics rule R2 (docs/style_guide.md section 15): the hero names the topic and promises nothing; every personalised hook must pass it too."
     threshold: "No digit, no cited fact, no word from config build.yaml hook_claim_words"
     pass_example: "„Du begleitest Menschen in schwierigen Lagen.“"
     fail_example: "„Mit 180 ECTS garantiert in den Job.“"
@@ -607,6 +631,7 @@ checks:
     group: structure
     members: [faq_answer_first]
     ui_line: "A yes/no question is answered with Ja or Nein first."
+    why: "A visitor, or an AI answer, gets the answer without reading the whole section (docs/seo_rules.md, direct answer first)."
     threshold: "Every FAQ question starting with a yes/no verb (build.yaml faq_yes_no_openers) is answered „Ja …“ or „Nein …“"
     pass_example: "„Kann ich BAföG bekommen?“ – „Ja, …“"
     fail_example: "„Kann ich BAföG bekommen?“ – „Das Studium ist …“"
@@ -616,6 +641,7 @@ checks:
     group: facts_trust
     members: [no_risk_stats]
     ui_line: "The overview page shows no automation-risk statistic: it reads as a warning and doesn't help decide."
+    why: "Overview basics rule R7 (docs/style_guide.md section 15): such numbers read as a warning and do not help decide."
     threshold: "0 sentences citing a no_risk_stats_fields fact or a career fact about machines taking over tasks"
     pass_example: "Pay and demand, framed with their publisher."
     fail_example: "„Laut IAB könnten 9 % der Aufgaben von Maschinen erledigt werden.“"
@@ -625,6 +651,7 @@ checks:
     group: structure
     members: [layer_cards]
     ui_line: "Every study model of the programme has a card with a link to its iu.de page."
+    why: "Overview basics rule R3 (docs/style_guide.md section 15): every study model has a card with its live iu.de page."
     threshold: "Cards on the page = study models in the facts, each with a link"
     pass_example: "Fernstudium and Duales Studium, each a card with „Mehr zum …“."
     fail_example: "Two study models, one card."
@@ -654,6 +681,7 @@ checks:
     group: structure
     members: [faq_questions]
     ui_line: "The FAQ answers the most asked questions (lifestyle fit included), each only from its matched facts."
+    why: "The FAQ answers what people really ask, each answer only from facts that answer it (principle 1)."
     threshold: "Every picked question (config build.yaml faq: 6–8, answerable only) on the page; every answer cites only facts matched to its question"
     pass_example: "„Kann ich das Studium neben dem Vollzeitjob schaffen?“ answered with the duration and learning-method facts."
     fail_example: "A most-asked question left out, or an answer citing a fact that does not answer it."
@@ -663,6 +691,7 @@ checks:
     group: performance
     members: [lighthouse]
     ui_line: "Fast, accessible, findable (lab estimate)."
+    why: "Fast, accessible, findable pages; thresholds in config/lighthouse.yaml (docs/lighthouse.md)."
     threshold: "Performance ≥ 0.9, accessibility ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml)"
     pass_example: "All met."
     fail_example: "An image without alt text."

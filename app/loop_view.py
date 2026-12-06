@@ -16,7 +16,9 @@ A field that is missing says "not recorded"; nothing is guessed.
                                    report.stop_card in the 4-part card format
   running_step(progress)           the loop step a running build is on (progress.json "step")
   overview_dot / loop_dot          How it works pictures 1 and 2 as Graphviz DOT (drawn by
-                                   Streamlit itself, nothing online); route_rows/routes_html: 3
+                                   Streamlit itself, nothing online)
+  AGENT_JOB / AGENT_WHY / AGENT_EVALS / AGENT_FAILS   the agent table (how_view.agent_rows)
+  STEP_EVALS                       the evals that check each create step (picture 1, how_view)
 """
 from __future__ import annotations
 
@@ -325,19 +327,35 @@ def running_step(p) -> str | None:
     return {"writer": "write", "reviser": "revise"}.get(p.get("agent"))
 
 
-# ---------- How it works: three pictures (the user 2026-12-04: "Yes, build it") ----------
+# ---------- How it works: two pictures (the user 2026-12-04: "Yes, build it"; v2 2026-12-06) ----------
 # Read from the code and config, never drawn by hand. 1 the create steps (pipeline/create.py
-# STEP_ORDER) each with its "good enough?" gate (pipeline/step_gates.py, settings step_gates);
-# 2 the build loop (pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
-# after the loop goes (config/build.yaml checks[].owner, routing).
+# STEP_ORDER) as one left-to-right row, each with its "good enough?" gate (pipeline/step_gates.py,
+# settings step_gates) and the evals that check it (STEP_EVALS below); 2 the build loop
+# (pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES).
 
 STEP_NOTES = {"research": "iu.de + allowed sources", "facts": "facts with quotes",
               "images": "IU pictures", "seo": "keyword plan"}
-# picture 3 reads each check's own stop-card action (config/build.yaml check_fixes) and its
-# owner's route (routing, pipeline/build/stop_card.route). Only Facts research runs on its own,
-# and only for the checks pipeline/create.facts_to_research really researches.
-AUTO_TEXT = ("Facts research looks once on the allowed sources; found: Write runs again. "
-             "Not found, or it needs a saved page or an approval: ")
+# The evals that check each create step: (short line for the picture, what it checks, the module
+# or file that does it). tests/test_how_it_works_v2.py: every create step has entries and every
+# path exists, so a renamed module or a new step fails a test instead of a stale screen.
+STEP_EVALS = {
+    "research": [("source evals", "a new source host must pass a fixed list before its pages are used",
+                  "pipeline/source_evals.py")],
+    "facts": [("extractor evals", "precision and recall of the extractor on labelled facts",
+               "pipeline/extractor_evals.py"),
+              ("fact checks", "each fact against its quote: extra words, negation, wrong degree",
+               "pipeline/fact_decide.py")],
+    "images": [("image fit", "a picture must fit this programme and slot; every skip is logged "
+                "with its rule", "pipeline/images/select.py")],
+    "seo": [("keyword file check", "no fact, no keyword; the keyword file is validated before "
+             "it is written", "pipeline/keywords/service.py")],
+    "write": [("build-loop checks", "every page check, hard gates first (config/build.yaml loop)",
+               "config/build.yaml"),
+              ("check evals", "each check is proven by a planted-bad and a known-good page",
+               "pipeline/build/evals.py"),
+              ("prompt and rule gate", "a changed prompt or rule must pass the judge and "
+               "loop evals before a real build", "pipeline/build/prompt_gate.py")],
+}
 
 
 # the agent each box runs, its model from config/models.yaml (the user 2026-12-04: "Yes, show
@@ -352,6 +370,64 @@ AGENT_JOB = {
     "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
     "reviser": "Rewrites only the sections the checks flagged, one call per round.",
     "fresh_check": "Reads the finished page again in a new context before it can be released.",
+}
+# why each agent exists (the table on How it works; a drift test needs one for every agent)
+AGENT_WHY = {
+    "request_agent": "The user defines a page in plain words; the agent turns that into a "
+                     "brief the pipeline can build from, which the user confirms.",
+    "extractor": "Facts are the only thing a page may say, so reading them from the sources is "
+                 "its own job, kept apart from writing.",
+    "writer": "One draft from the saved facts keeps later rounds cheap: they patch it.",
+    "judge": "The checker is not the writer: a different model reads the claims.",
+    "reviser": "It fixes only what the checks flagged, so a fix does not rewrite what already "
+               "passed.",
+    "fresh_check": "A reader with no memory of the earlier rounds catches what the round-by-round "
+                   "view got used to.",
+}
+# the evals that check each agent's outcome: (what it checks, the module that does it). Every
+# path must exist (tests/test_how_it_works_v2.py). Nothing own = said so, never hidden.
+AGENT_EVALS = {
+    "request_agent": [("labelled chat cases, graded by code, a pass rate must be met",
+                       "app/chat_evals.py")],
+    "extractor": [("precision and recall on labelled facts", "pipeline/extractor_evals.py"),
+                  ("each extracted fact checked against its quote", "pipeline/fact_decide.py")],
+    "writer": [("the loop's planted-failure cases must be fixed with the current prompt "
+                "(E1)", "pipeline/build/prompt_gate.py"),
+               ("every page check has a planted-bad page that must fail it",
+                "pipeline/build/evals.py")],
+    "judge": [("labelled sentences graded against the judge's verdicts; below the pass "
+               "rate the prompt is rejected (E2)", "pipeline/build/prompt_gate.py"),
+              ("judge evals on labelled sentences", "pipeline/build/evals.py")],
+    "reviser": [("planted failing pages must be fixed within the round cap (E1)",
+                 "pipeline/build/prompt_gate.py"),
+                ("the regression guard reverts a patch that breaks a check of equal or higher "
+                 "priority", "pipeline/build/fix_loop.py")],
+    "fresh_check": [("no eval of its own: it shares the judge's rubric and answer format, so "
+                     "the judge evals cover that part; its own prompt is not in the "
+                     "prompt gate", "pipeline/build/evals.py")],
+}
+# what happens when an agent fails: only what the code does. Texts are built in
+# how_view.agent_failure from the real constants, so a changed pause or retry shows up.
+AGENT_FAILS = {
+    "request_agent": ("app/request_agent.py", "The chat says the model could not be reached "
+                      "and saves nothing; the user tries again."),
+    "extractor": ("pipeline/extract.py", "Invalid output is asked once more; a temporary "
+                  "error (overload, limit, timeout) waits {extract_pause} s and asks again. A "
+                  "second failure marks that source as failed and the run goes on with the "
+                  "others; facts already saved from it are kept (pipeline/run.py, "
+                  "pipeline/facts.py). Not logged in stops the run and saves nothing."),
+    "writer": ("pipeline/build/agents.py", "An empty or malformed answer, a timeout or an "
+               "overload is asked once more after {retry_pause} s. A second failure ends "
+               "the build with the error shown on the page (loop_view.error_line); not logged "
+               "in is never retried and stops the run."),
+    "judge": ("pipeline/build/agents.py", "Same as the writer: one retry after {retry_pause} "
+              "s, then the build ends with the error shown on the page."),
+    "reviser": ("pipeline/build/agents.py", "Same as the writer: one retry after "
+                "{retry_pause} s, then the build ends with the error shown on the page. A "
+                "page-speed fix that fails mid-way restores the earlier page "
+                "(pipeline/build/command.py)."),
+    "fresh_check": ("pipeline/build/agents.py", "Same as the writer: one retry after "
+                    "{retry_pause} s, then the build ends with the error shown on the page."),
 }
 # the model a call really gets when it differs from its own entry: none since command.py passes
 # fresh_check to the loop (Control 2026-12-04)
@@ -403,41 +479,49 @@ def _dot(out: list, name: str, label: str, models: dict, mark: bool, extra: str 
 
 
 def overview_dot(step=None, models: dict | None = None, tries: dict | None = None) -> str:
-    """Picture 1: Define, the create steps, Publish. Each step before Write shows its gate and
-    how often it may re-run; Write is the build loop (picture 2), marked while it runs."""
+    """Picture 1: Define, the create steps, Publish: one plain left-to-right chain. Each step
+    before Write shows its gate, how often it may re-run and the evals that check it
+    (STEP_EVALS); Write is the build loop (picture 2), marked while it runs."""
     from pipeline.create import STEP_LABEL, STEP_ORDER
     rules = (_load_cfg("settings.yaml").get("step_gates") or {}).get("labels") or {}
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     if tries is None:
         tries = (_load_cfg("settings.yaml").get("step_gates") or {}).get("tries") or {}
     running = _running_set(step)
-    out = ["digraph overview {", "  rankdir=TB; nodesep=0.3; ranksep=0.45;",
+    out = ["digraph overview {", "  rankdir=LR; nodesep=0.3; ranksep=0.5;",
            '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=12];',
            '  edge [fontname="Helvetica", fontsize=10];']
     _dot(out, "define", "Define\\nchat, page request", models, False)
     for s in STEP_ORDER:
+        evals = "".join("\\n+ " + _q(e[0]) for e in STEP_EVALS.get(s, []))
         if s == "write":
-            _dot(out, "step:write", "Build loop\\nsee picture 2", models, bool(running),
+            _dot(out, "step:write", "Build loop\\nsee picture 2" + evals, models, bool(running),
                  ', fillcolor="#e8e3ff"')
             continue
         gate = (f"\\ngate: {rules[s]}\\n{_tries_text(int(tries.get(s, 0)))}"
                 if s in rules else "")
-        _dot(out, f"step:{s}", f"{STEP_LABEL[s]}\\n{STEP_NOTES.get(s, '')}{gate}", models, False,
+        _dot(out, f"step:{s}",
+             f"{STEP_LABEL[s]}\\n{STEP_NOTES.get(s, '')}{gate}{evals}", models, False,
              ', fillcolor="#e3f2fd"')
     _dot(out, "publish", "Publish (local)\\nthe user clicks", models, False)
     chain = ["define", *[f"step:{s}" for s in STEP_ORDER], "publish"]
-    half = (len(chain) + 1) // 2           # two rows, so it reads without sideways scrolling:
-    for i, (a, b) in enumerate(zip(chain, chain[1:])):     # row 2 runs right to left (a snake)
-        out.append(f'  "{b}" -> "{a}" [dir=back];' if i >= half else f'  "{a}" -> "{b}";')
-    for row in (chain[:half], chain[half:]):
-        out.append("  { rank=same; " + " ".join(f'"{n}";' for n in row) + " }")
+    for a, b in zip(chain, chain[1:]):
+        out.append(f'  "{a}" -> "{b}";')
     out.append("}")
     return "\n".join(out)
 
 
+# Layout only (never edges): the loop reads left to right in these columns. A column is a list of
+# nodes drawn one above the other; the bold edges are the cycle itself.
+LOOP_COLUMNS = (("write",), ("checks",), ("guard",), ("decide",),
+                ("fresh_check", "revise", "other_approach", "keep_best"), ("done", "open"))
+LOOP_CYCLE = {("checks", "guard"), ("guard", "decide"), ("decide", "revise"), ("revise", "checks")}
+
+
 def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = None) -> str:
     """Picture 2: the build loop's own steps and moves (pipeline/build/fix_loop.py), each agent
-    with its model; the step a running build is on is marked."""
+    with its model; the step a running build is on is marked. Left to right; the bold arrows
+    are the loop (checks, guard, decide, reviser, back to checks), the dashed ones leave it."""
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     if max_rounds is None:
         max_rounds = int(_load_cfg("settings.yaml").get("max_rounds", 3))
@@ -445,7 +529,7 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     loop_steps, loop_edges = loop_parts()
     from app.how_view import tier_order_text
     tiers = tier_order_text(_load_cfg("build.yaml"))
-    out = ["digraph loop {", "  rankdir=TB; nodesep=0.5; ranksep=0.4;",
+    out = ["digraph loop {", "  rankdir=LR; nodesep=0.35; ranksep=0.7; newrank=true;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=12];',
            '  edge [fontname="Helvetica", fontsize=10];',
            f'  label="Build loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=12;']
@@ -453,69 +537,26 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
         _dot(out, name, label, models, name in running)
     _dot(out, "done", "Release decision\\nfresh check first", models, False,
          ', fillcolor="#eeeeee"')
-    _dot(out, "open", "Checks still open\\nsee picture 3", models, False,
+    _dot(out, "open", "Checks still open\\nstop card for the user", models, False,
          ', fillcolor="#ffffff", style="rounded,dashed"')
+    for col in LOOP_COLUMNS:                       # layout hint: which nodes share a column
+        names = [n for n in col if n in loop_steps or n in ("done", "open")]
+        if len(names) > 1:
+            out.append("  { rank=same; " + " ".join(f'"{n}";' for n in names) + " }")
     for a, b, label in loop_edges:
         if a == "start":
             continue
-        attrs = ([f'label="{_q(label)}"'] if label else []) + \
-            (["constraint=false"] if (a, b) == ("revise", "checks") else [])
+        attrs = ([f'label="{_q(label)}"'] if label else [])
+        if (a, b) in LOOP_CYCLE:
+            attrs.append("penwidth=2.2")
+        elif b in ("keep_best", "done"):
+            attrs.append("style=dashed")
+        if (a, b) == ("revise", "checks"):
+            attrs.append("constraint=false")
         out.append(f'  "{a}" -> "{b}"' + (f" [{', '.join(attrs)}]" if attrs else "") + ";")
     out.append('  "done" -> "open" [style=dashed, label="not released"];')
     out.append("}")
     return "\n".join(out)
-
-
-def _researched(check: str) -> bool:
-    """Does Create page research this check's fact on its own? Asks the code itself."""
-    from pipeline.create import facts_to_research
-    rep = {"stop_card": {"routes": {check: "facts_research"}},
-           "decision": {"top_fact_gaps": ["any"]}}
-    return bool(facts_to_research(rep))
-
-
-def _check_name(check: str, cfg: dict) -> str:
-    """The catalogue row's label when the row is just this check, else the code check's name."""
-    single = {e["members"][0]: str(e.get("label") or "")
-              for e in (cfg.get("checks") or {}).values()
-              if isinstance(e, dict) and e.get("members") and len(e["members"]) == 1}
-    return single.get(check) or NAMES.get(check) or check.replace("_", " ")
-
-
-def route_rows(build_cfg: dict | None = None) -> list[dict]:
-    """Picture 3: one row per thing that happens to a check still open after the loop: the
-    checks, what happens next (their stop-card action from check_fixes) and who starts it.
-    Only Facts research runs on its own; every other row waits for the user's click."""
-    from pipeline.build.stop_card import route
-    cfg = build_cfg if build_cfg is not None else _load_cfg("build.yaml")
-    rows: dict[tuple, dict] = {}
-    for check, fix in (cfg.get("check_fixes") or {}).items():
-        if not isinstance(fix, dict):
-            continue
-        target = route(fix, cfg)
-        act = fix.get("action") if isinstance(fix.get("action"), dict) else {}
-        label = str(act.get("label") or f"goes to {target}").replace("{field}", "fact")
-        also = [str(x.get("label")) for x in fix.get("also") or []
-                if isinstance(x, dict) and x.get("label")]
-        auto = target == "facts_research" and _researched(check)
-        nxt = (AUTO_TEXT if auto else "The stop card offers: ") + " or ".join([label, *also])
-        row = rows.setdefault((auto, nxt), {"target": target, "checks": [], "next": nxt,
-                                            "auto": auto})
-        name = _check_name(check, cfg)
-        if name not in row["checks"]:
-            row["checks"].append(name)
-    return sorted(rows.values(), key=lambda r: (not r["auto"], r["next"]))
-
-
-def routes_html(rows: list[dict]) -> str:
-    from html import escape
-    body = "".join(
-        f"<tr><td>{escape(', '.join(r['checks']))}</td><td>{escape(r['next'])}</td>"
-        f"<td>{'On its own, then your click' if r['auto'] else 'Your click'}</td></tr>"
-        for r in rows)
-    return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"  # html-safe: body is built above with escape()
-            "<th>What happens next</th><th>Who starts it</th></tr></thead><tbody>"
-            + body + "</tbody></table>")
 
 
 # ---------- 'What the agents did': two short lines (Control 2026-12-04, the user: "easy to read

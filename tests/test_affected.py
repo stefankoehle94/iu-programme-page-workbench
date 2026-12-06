@@ -14,7 +14,7 @@ def test_a_shared_helper_reaches_far():
 
 
 def test_a_config_file_selects_tests_that_name_it():
-    assert "tests/test_how_it_works_routes.py" in affected(["config/build.yaml"])
+    assert "tests/test_how_it_works_v2.py" in affected(["config/build.yaml"])
 
 
 DOC = "docs/" + "_".join(["HANDOFF", "2026-12-06"]) + ".md"     # built, so this file does not name it

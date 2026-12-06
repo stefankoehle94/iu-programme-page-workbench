@@ -1705,7 +1705,9 @@ def create_max_rounds() -> int:
 
 def case_answer_box() -> None:
     """The case answer from docs/case_answer.md in one highlighted box; a missing file is one
-    plain line, never a crash."""
+    plain line, never a crash. Switched off by config/settings.yaml how_it_works.case_block."""
+    if not how_view.case_block_enabled(_load_yaml(ROOT / "config" / "settings.yaml")):
+        return
     doc = how_view.case_answer()
     with st.container(key="wb-case"):
         if doc is None:
@@ -1717,18 +1719,24 @@ def case_answer_box() -> None:
             st.markdown(f"**{heading}**\n\n{body}")
 
 
-def you_and_agents() -> None:
-    """Two columns: the 3 things the user does, and each agent with its job and model."""
-    left, right = st.columns(2)
-    with left:
-        st.subheader(how_view.YOU_TITLE)
-        st.markdown("\n".join(f"{i}. **{how_view._md(t['title'])}.** {how_view._md(t['text'])}"
-                              for i, t in enumerate(how_view.THREE_THINGS, 1)))
-    with right:
-        st.subheader(how_view.AGENTS_TITLE)
-        agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
-        st.markdown("\n".join(f"- **{how_view._md(a)}** ({how_view._md(m)}): {how_view._md(job)}"
-                              for a, job, m in how_view.agent_rows(agents)))
+def input_and_agents() -> None:
+    """What the user gives, then the agent table: job, why, model, evals, what happens on failure."""
+    st.subheader(how_view.INPUT_TITLE)
+    st.markdown("\n".join(f"{i}. **{how_view._md(t['title'])}.** {how_view._md(t['text'])}"
+                          for i, t in enumerate(how_view.INPUT_NEEDED, 1)))
+    st.subheader(how_view.AGENTS_TITLE)
+    agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
+    st.markdown("\n".join(f"- {how_view.agent_md(r)}" for r in how_view.agent_rows(agents)))
+
+
+def step_evals_table() -> None:
+    """Under picture 1: how each create step is checked, with the module that does it."""
+    st.markdown("**How each step is checked**")
+    st.markdown("\n".join(
+        f"- **{how_view._md(label)}**: "
+        + ("; ".join(f"{how_view._md(what)} ({how_view._md(path)})" for what, path in evals)
+           or how_view.NR)
+        for label, evals in how_view.step_eval_rows()))
 
 
 def build_loop_explained() -> None:
@@ -1745,8 +1753,25 @@ def build_loop_explained() -> None:
     st.markdown(how_view.rounds_line(_load_yaml(ROOT / "config" / "settings.yaml")))
 
 
+def checks_list() -> None:
+    """Every check a reader sees: what it does and why, grouped by the loop's priority tiers."""
+    cfg = _load_yaml(ROOT / "config" / "build.yaml")
+    groups, hidden = how_view.check_rows(cfg)
+    st.subheader("3 · The checks")
+    st.caption("Highest priority first. A check still open after the loop goes to a stop card "
+               "for the user."
+               + (f" {hidden} more checks show only when they fail: they test the page "
+                  "template, so a failure is a pipeline error." if hidden else ""))
+    for tier, rows in groups:
+        st.markdown(f"**{how_view._md(how_view.tier_name(tier))}**")
+        st.markdown("\n".join(f"- **{how_view._md(r['name'])}.** {how_view._md(r['what'])} "
+                              f"Why: {how_view._md(r['why'])}" for r in rows))
+
+
 def trust_section() -> None:
     st.subheader("Why you can trust it")
+    st.caption("The frameworks and evals that make sure an outgoing page is right, and the "
+               "module behind each.")
     st.markdown("\n".join(f"- {t}" for t in how_view.trust_items(
         _load_yaml(ROOT / "config" / "build.yaml"),
         _load_yaml(ROOT / "config" / "models.yaml"))))
@@ -1758,7 +1783,7 @@ def how_it_works_screen() -> None:
              "and stop only for exceptions.")
     st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
     case_answer_box()
-    you_and_agents()
+    input_and_agents()
     runs = running_builds()
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
@@ -1773,17 +1798,16 @@ def how_it_works_screen() -> None:
                "brief facts, empty ones stay gaps, and the build goes on.")
     with st.container(key="wb-pipeline"):
         st.graphviz_chart(loop_view.overview_dot(marked))
+    step_evals_table()
     build_loop_explained()
     st.subheader("2 · Inside the build loop")
     st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
     with st.container(key="wb-loop"):
         st.graphviz_chart(loop_view.loop_dot(marked))
-    st.subheader("3 · A check still open after the loop goes to")
-    st.html(loop_view.routes_html(loop_view.route_rows()))
+    st.caption("Bold arrows are the loop: checks, guard, decide, reviser, and back to the checks. "
+               "Dashed arrows leave it.")
+    checks_list()
     trust_section()
-    st.caption("Also: the refresh loop (make refresh, off by default) re-checks saved pages and "
-               "rebuilds only a page whose sources changed. Not built: A/B tests and "
-               "personalisation (cut in the reset, 2026-12-02).")
 
 
 def rejected_panel(doc: dict) -> None:

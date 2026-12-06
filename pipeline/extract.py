@@ -28,12 +28,13 @@ SCHEMA = {
     "required": ["facts"],
 }
 REQUIRED = ("field", "value", "quote", "model")
+PAUSE_S = 20      # wait before retrying a temporary error (shown on the How it works screen)
 
 
 class Extractor:
     def __init__(self, runner, model: str, cache_dir: Path, prompt_path: Path | None = None):
         self.runner, self.model = runner, model
-        self.pause_s = 20                         # wait before retrying a temporary error
+        self.pause_s = PAUSE_S                    # wait before retrying a temporary error
         self.cache_dir = Path(cache_dir)
         self.prompt = Path(prompt_path or PROMPT_PATH).read_text(encoding="utf-8")
 
