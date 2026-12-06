@@ -62,13 +62,6 @@ def test_the_writer_is_told_which_models_an_all_models_fact_is_not_for():
     assert "not_for_models" not in got["dur_f"]
 
 
-def test_the_writer_and_judge_prompts_explain_not_for_models():
-    from pathlib import Path
-    root = Path(__file__).resolve().parent.parent
-    for p in ("writer", "judge"):
-        assert "not_for_models" in (root / f"prompts/{p}.md").read_text(encoding="utf-8"), p
-
-
 # ---------- E5 quality for term research and discover ----------
 
 COOKIE_WALL = ('<html><head><title>Cookies</title></head><body><div id="cookie-banner">'

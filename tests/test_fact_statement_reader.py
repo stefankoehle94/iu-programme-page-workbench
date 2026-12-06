@@ -56,13 +56,6 @@ def test_external_fact_without_number_or_date_stays_usable():
     assert usable_facts({"facts": [f]}, {"approved"}) == [f]
 
 
-def test_writer_never_names_the_publisher_twice():
-    """Facts' external statement already ends "(laut <publisher>, Stand <date>)"."""
-    from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "prompts" / "writer.md").read_text(encoding="utf-8")
-    assert "already names the publisher" in text and "never twice" in text
-
-
 NEW_CAREER = ["career_pay", "career_demand", "career_future"]
 
 

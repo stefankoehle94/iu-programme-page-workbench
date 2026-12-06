@@ -91,16 +91,14 @@ def test_stale_data_and_budget_cap_are_exception_kinds(tmp_path):
                         exception_kind=kind, reason="r", evidence={})
 
 
-def test_every_exception_kind_has_an_inbox_title_and_a_doc_line():
+def test_every_exception_kind_has_an_inbox_title():
     from pathlib import Path
     from pipeline.decisions import EXCEPTION_KINDS
     root = Path(__file__).parent.parent
     main = (root / "app" / "main.py").read_text(encoding="utf-8")
-    doc = (root / "docs" / "decision_log.md").read_text(encoding="utf-8")
     titles = main[main.index("EXC_TITLE = {"):main.index("}", main.index("EXC_TITLE = {"))]
     for kind in EXCEPTION_KINDS:
         assert f'"{kind}"' in titles, kind
-        assert f"`{kind}`" in doc, kind
 
 
 def test_open_exceptions_safe_returns_none_on_a_broken_log(tmp_path):

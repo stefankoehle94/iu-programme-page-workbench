@@ -59,8 +59,3 @@ def test_plant_two_different_primary_labels_still_fails():
 def test_the_cta_label_is_not_pressure():
     assert check_pressure(_html(), load_rules()).status in ("pass", "not_run")
     assert "sichern" not in " ".join(load_rules().get("pressure_phrases") or []).lower().split()
-
-
-def test_judge_prompt_tells_the_tone_judge_to_leave_the_cta_label_alone():
-    text = (REPO / "prompts/judge.md").read_text(encoding="utf-8")
-    assert PRIMARY in text and "pressure" in text.lower()

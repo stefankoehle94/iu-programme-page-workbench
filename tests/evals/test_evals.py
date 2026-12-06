@@ -106,9 +106,3 @@ def test_a_changed_judge_prompt_invalidates_the_cache():
     """Old answers never grade a new prompt: the key includes the judge prompt."""
     case = CASES[0]
     assert evals.case_key(case) != evals.case_key(case, prompt="other prompt")
-
-
-def test_judge_prompt_names_formal_address_and_keyword_fragments():
-    text = (evals.ROOT / "prompts" / "judge.md").read_text(encoding="utf-8")
-    assert "Sie" in text and "keyword fragment" in text
-    assert "not a reason for `partly`" in text

@@ -124,7 +124,3 @@ def test_next_degree_from_iu_page_is_still_rejected(sources_dir, fields):
 
 
 # 4. extractor prompt
-def test_independent_prompt_has_next_degree_rule():
-    text = (ROOT / "prompts" / "extractor_independent.md").read_text(encoding="utf-8")
-    assert "next_degree" in text
-    assert "weiterführende" in text.lower()

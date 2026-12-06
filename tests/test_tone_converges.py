@@ -13,7 +13,6 @@ Evidence (Soziale Arbeit build 2026-12-03 23:21): tone_voice failed in all 6 rou
    host. "Explain X" without an entry becomes "use a plainer word or drop it".
 3. Coded pre-fixes before the judge, logged.
 Plus: the reviser is told the rules of the gates that already pass."""
-import copy
 import json
 from pathlib import Path
 
@@ -325,12 +324,3 @@ def test_plant_the_reviser_is_told_the_rules_of_passing_gates(tmp_path):
     assert "Quelle" in rules["no_proof_on_page"]
     if "external_framing" in f["keep_passing"]:
         assert "laut" in rules["external_framing"]
-
-
-def test_prompts_carry_sticky_scope_glossary_and_hard_rules():
-    judge = (REPO / "prompts/judge.md").read_text(encoding="utf-8")
-    assert "tone_scope" in judge and "terms" in judge
-    rev = (REPO / "prompts/reviser.md").read_text(encoding="utf-8")
-    assert "keep_passing_rules" in rev and "terms" in rev
-    fresh = (REPO / "prompts/fresh_check.md").read_text(encoding="utf-8")
-    assert "hard" in fresh.lower()

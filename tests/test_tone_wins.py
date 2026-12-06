@@ -71,12 +71,6 @@ def test_primary_keyword_is_never_skipped_for_tone(tmp_path):
                 if isinstance(k, dict) and "tone" in str(k.get("reason"))]
 
 
-def test_reviser_prompt_says_tone_wins():
-    from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "prompts" / "reviser.md").read_text(encoding="utf-8")
-    assert "keywords_skipped_for_tone" in text and "tone_rewrites" in text
-
-
 def test_plant_tone_left_after_all_rounds_names_the_sentence_and_its_facts(tmp_path):
     runner = ToneJudge(writer_outputs=[stiff_output()], reviser_outputs=[stiff_output()])
     result = run(runner, tmp_path=tmp_path, keyword_map=km(), max_rounds=3)

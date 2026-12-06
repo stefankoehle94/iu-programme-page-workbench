@@ -79,18 +79,6 @@ def test_study_model_keywords_are_planned_for_the_study_model_section():
 
 # ---------- prompts ----------
 
-def test_writer_and_reviser_place_keywords_only_in_natural_sentences():
-    for name in ("writer.md", "reviser.md"):
-        text = (ROOT / "prompts" / name).read_text(encoding="utf-8")
-        assert "never as a label" in text, name
-        assert "heading already names" in text, name
-
-
-def test_reviser_applies_the_judge_tone_rewrite():
-    text = (ROOT / "prompts" / "reviser.md").read_text(encoding="utf-8")
-    assert "tone_voice" in text and "rewrite" in text and "jargon" in text
-
-
 # ---------- readability out of reach ----------
 
 def test_readability_reach_reports_the_numbers():

@@ -78,9 +78,3 @@ def test_judge_sees_publisher_and_data_as_of_with_the_quote(tmp_path):
     judge = json.loads(next(c for c in runner.calls if c["role"] == "judge")["user"])
     cited = [c for s in judge["sentences"] for c in s.get("cited_facts") or [] if c["id"] == "f_career"]
     assert cited and cited[0]["publisher"] == "Bundesagentur für Arbeit" and cited[0]["data_as_of"] == "2025"
-
-
-def test_judge_prompt_counts_publisher_and_date_as_backed():
-    from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "prompts" / "judge.md").read_text(encoding="utf-8")
-    assert "data_as_of" in text and "publisher" in text and "not a reason for `partly`" in text

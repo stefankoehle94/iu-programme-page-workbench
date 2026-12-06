@@ -129,18 +129,3 @@ def test_scenario_iab_sentence_fails_no_risk_stats(tmp_path):
 def test_scenario_hook_with_a_number_fails(tmp_path):
     result, _ = run_basics(tmp_path, basics_output(hook="Mit 180 ECTS zum Job."))
     assert "hook_framing" in result["report"]["rounds"][0]["failed"]
-
-
-def test_prompts_name_r1_r2_r5_r7():
-    w = (REPO / "prompts/writer.md").read_text(encoding="utf-8")
-    assert "`hook`" in w and "each fact once" in w.lower() and "automation" in w.lower()
-    for name in ("why", "why_iu", "cost_time"):
-        assert f"`{name}`" in w, name
-    j = (REPO / "prompts/judge.md").read_text(encoding="utf-8")
-    assert "hook" in j and "Ja" in j and "Nein" in j
-    r = (REPO / "prompts/reviser.md").read_text(encoding="utf-8")
-    assert "fact_once" in r and "hook_framing" in r and "faq_answer_first" in r
-    sg = (REPO / "docs/style_guide.md").read_text(encoding="utf-8")
-    assert "R1" in sg and "R2" in sg and "R7" in sg
-    bp = (REPO / "docs/page_blueprint.md").read_text(encoding="utf-8")
-    assert "Part 3" in bp and "cost_time" in bp

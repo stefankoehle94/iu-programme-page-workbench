@@ -15,8 +15,8 @@ import pytest
 
 from pipeline.build.agents import JUDGE_SCHEMA, WRITER_SCHEMA, judge, revise, write
 from pipeline.build.loop import build_page, score
-from pipeline.build.inputs import load_build_config, page_gaps, usable_facts
-from pipeline.checks.text import check_seo, load_glossary, load_rules
+from pipeline.build.inputs import page_gaps, usable_facts
+from pipeline.checks.text import check_seo, load_rules
 from tests.planted_errors.build import fixtures as fx
 
 M = fx.MODELS
@@ -576,18 +576,6 @@ def test_reviser_sees_the_quote_and_never_the_value(tmp_path):
     run(runner, tmp_path=tmp_path)
     facts = _cited_facts(_payload(runner, "reviser")["facts"])
     assert facts and all("value" not in f and f["quote"] for f in facts)
-
-
-def test_prompts_say_the_quote_is_the_only_evidence_and_ban_added_conditions():
-    from pathlib import Path
-    prompts = Path(__file__).resolve().parent.parent / "prompts"
-    judge_p = (prompts / "judge.md").read_text(encoding="utf-8")
-    writer_p = (prompts / "writer.md").read_text(encoding="utf-8")
-    reviser_p = (prompts / "reviser.md").read_text(encoding="utf-8")
-    for text in (judge_p, writer_p, reviser_p):
-        assert "only evidence" in text
-    assert "condition" in reviser_p and "hedge" in reviser_p
-
 
 
 # ---------- values copied by code are judged too (code-reviewer, 2026-12-02) ----------

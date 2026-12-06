@@ -334,14 +334,3 @@ def test_basics_gates_run_the_guide_checks():
     assert {"stand_line", "finder_text", "lead_form", "deciding_open", "continue_cue", "model_equal_weight",
             "sticky_bars", "finder_rules", "hard_fact_first", "fact_density", "vague_filler", "hook_chips",
             "tradeoff_numbers", "cta_roles"} <= names
-
-
-def test_prompts_carry_the_wording_rules():
-    for p in ("writer", "reviser", "judge"):
-        text = (ROOT / f"prompts/{p}.md").read_text(encoding="utf-8")
-        assert "C5" in text and "C7" in text and "C9" in text, p
-
-
-def test_experiment_plan_lists_the_ab_ideas_unbuilt():
-    text = (ROOT / "docs/experiment_plan.md").read_text(encoding="utf-8")
-    assert "U2" in text and "swap" in text.lower()

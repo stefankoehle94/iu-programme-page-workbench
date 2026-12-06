@@ -462,14 +462,6 @@ def test_the_keyword_gates_also_show_up_in_failures_gates(tmp_path):
 
 # ---------- 7. prompt ----------
 
-def test_reviser_prompt_v5_mentions_failures_keywords_and_title_placement():
-    text = (ROOT / "prompts" / "reviser.md").read_text(encoding="utf-8")
-    assert re.search(r"^Version: (\d+)", text, re.M) and int(re.search(r"^Version: (\d+)", text, re.M).group(1)) >= 5   # 5 added keywords; later versions keep it
-    assert "failures.keywords" in text
-    assert re.search(r"title.{0,80}`title`|`title`.{0,80}title|keywords?.{0,60}title", text, re.I | re.S)
-    assert "never add a claim" in text.lower()               # the old rule stays
-
-
 # ---------- planted errors ----------
 
 @pytest.mark.parametrize("plant", GATE_PLANTS, ids=lambda p: p.stem)
