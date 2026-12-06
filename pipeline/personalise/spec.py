@@ -75,6 +75,16 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         elif stage in table and table[stage] != sec:
             errors.append(f"stage {stage}: secondary '{sec}' differs from page_types "
                           f"secondary_by_stage '{table[stage]}'")
+    # the page script can relabel or remove a secondary button, never add one: once a stage has
+    # none, no later stage may have a step
+    seen_none = None
+    for stage, rule in (spec.get("stages") or {}).items():
+        sec = (rule or {}).get("secondary")
+        if seen_none and sec != "none":
+            errors.append(f"stage {stage}: secondary '{sec}' comes after stage {seen_none} with none; "
+                          f"the page script cannot add a button back")
+        if sec == "none":
+            seen_none = seen_none or stage
     # the default view's brochure button must be today's: build.yaml cta.secondary
     today = (build_cfg.get("cta") or {}).get("secondary")
     start = ((spec.get("signals") or {}).get("stage_rules") or {}).get("start", {}).get("none")

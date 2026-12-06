@@ -45,6 +45,22 @@ def _page():
     return p
 
 
+def _serve(tmp_path, page, interests=None):
+    (tmp_path / "config").mkdir()
+    shutil.copy(REPO / "config/settings.yaml", tmp_path / "config/settings.yaml")
+    (tmp_path / "config/programmes.yaml").write_text(
+        yaml.safe_dump({"programmes": [{"slug": "zz-test", "name": "Test"}]}), encoding="utf-8")
+    d = tmp_path / "data/pages/zz-test"
+    d.mkdir(parents=True)
+    (d / "default.html").write_text("<html><head></head><body>STATIC</body></html>", "utf-8")
+    (d / "page.json").write_text(json.dumps(page), "utf-8")
+    if interests is not None:
+        (d / "live_variants.json").write_text(json.dumps({"interests": interests}), "utf-8")
+    srv = server.make_server(root=tmp_path, port=0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
 @pytest.fixture
 def port(tmp_path):
     (tmp_path / "config").mkdir()
@@ -267,3 +283,94 @@ def test_script_has_no_external_address_cookie_or_network_call():
     js = (REPO / "templates/personalise.js").read_text("utf-8")
     for bad in ("http:", "https:", "document.cookie", "fetch(", "XMLHttpRequest", "sendBeacon"):
         assert bad not in js
+
+
+# --- fix round 1 -----------------------------------------------------------------------------
+@needs_browser
+def test_swapped_arm_keeps_its_primary_after_a_stage_move(ctx, tmp_path):
+    from pipeline.personalise.resolve import resolve as real_resolve
+    page_json = _page()
+    page_json["variants"]["slots"]["cta_swap"] = {"group": "test", "alternatives": {
+        "default": {"value": "standard"}, "swapped": {"value": "swapped"}}}
+    srv = _serve(tmp_path, page_json)
+    try:
+        orig = server.resolve
+        server.resolve = lambda page, interest, stage, arms=None: real_resolve(
+            page, interest, stage, {"cta_swap": "swapped"})
+        try:
+            page = open_page(ctx, srv.server_address[1])
+            before = page.text_content('[data-cta="primary"]')
+            assert before == "Studienbroschüre anfordern"          # the brochure is the primary
+            open_cost(page)
+            assert stage(page) == "comparing"
+            assert page.text_content('[data-cta="primary"]') == before
+            assert "Studienplatz sichern" in secondaries(page)     # the swapped secondary stays
+        finally:
+            server.resolve = orig
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def _count_navigations(page):
+    navs = []
+    page.on("framenavigated", lambda f: navs.append(f.url) if f == page.main_frame else None)
+    return navs
+
+
+def _plant_profile(ctx, port, **over):
+    p = {"visitor_id": "b" * 32, "interest": "cost", "stage": "comparing", "finder": {},
+         "model": "", "visits": 1, "saved_at": "2099-01-01T00:00:00.000Z"}
+    p.update(over)
+    from datetime import datetime, timezone
+    p["saved_at"] = datetime.now(timezone.utc).isoformat()
+    page = ctx.new_page()
+    page.goto(f"http://127.0.0.1:{port}{URL}")
+    page.evaluate("raw => localStorage.setItem('iu_profile', raw)", json.dumps(p))
+    page.close()
+    return p
+
+
+@pytest.fixture
+def port_cost_not_live(tmp_path):
+    srv = _serve(tmp_path, _page(), interests=[])
+    yield srv.server_address[1]
+    srv.shutdown()
+    srv.server_close()
+
+
+@needs_browser
+def test_return_visit_with_interest_not_live_reloads_exactly_once(ctx, port_cost_not_live):
+    port = port_cost_not_live
+    _plant_profile(ctx, port)
+    page = ctx.new_page()
+    navs = _count_navigations(page)
+    page.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+    page.goto(f"http://127.0.0.1:{port}{URL}")
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(500)
+    assert len(navs) == 2                       # the plain load, then one replace; no loop
+    assert "intent=cost" in page.url and stage(page) == "comparing"
+    assert not page.is_visible("#consent")
+
+
+@needs_browser
+def test_stage_already_in_the_url_means_no_reload(ctx, port):
+    _plant_profile(ctx, port, interest="default")
+    page = ctx.new_page()
+    navs = _count_navigations(page)
+    page.goto(f"http://127.0.0.1:{port}{URL}?stage=comparing")
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(300)
+    assert len(navs) == 1 and stage(page) == "comparing"
+
+
+@needs_browser
+def test_visitor_id_never_appears_in_the_url(ctx, port):
+    p = _plant_profile(ctx, port)
+    page = ctx.new_page()
+    navs = _count_navigations(page)
+    page.goto(f"http://127.0.0.1:{port}{URL}")
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(300)
+    assert navs and all(p["visitor_id"] not in u and "visitor" not in u for u in navs)

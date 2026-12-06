@@ -69,7 +69,9 @@
   function applyStage(next) {
     document.body.setAttribute("data-stage", next);
     var buttons = document.querySelectorAll('[data-cta="secondary"]');
-    var step = (view.stage_secondary || {})[next];
+    var all = view.stage_secondary || {};
+    if (!Object.prototype.hasOwnProperty.call(all, next)) return;   // no entry: leave the buttons alone
+    var step = all[next];                                           // null = remove them
     for (var i = 0; i < buttons.length; i++) {
       var b = buttons[i];
       if (b.closest(".site-header")) continue;       // the header button repeats the primary

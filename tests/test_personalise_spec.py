@@ -147,3 +147,10 @@ def test_need_that_is_not_a_mapping_names_the_raw_entry():
 
 def test_validate_spec_loads_page_types_when_not_given():
     assert validate_spec(load_spec(), load_build_config(), load_fact_fields()) == []
+
+
+def test_plant_a_step_after_a_stage_with_no_button_is_refused():
+    spec = _spec()
+    spec["stages"] = {"exploring": {"secondary": "brochure"}, "comparing": {"secondary": "none"},
+                      "deciding": {"secondary": "advisor"}}
+    assert any("cannot add a button back" in e for e in _errors(spec))
