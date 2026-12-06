@@ -1,0 +1,8 @@
+# The latest old-vs-new comparison of the build loop (experiment E1), shown on the How it works
+# screen (app/how_view.py reads it; numbers are never written into code). Update this file when
+# the experiment is run again.
+date: 2026-12-06
+cases: 6                 # planted-failure cases
+run: live                # real model calls: writer/reviser Sonnet, judge Opus
+old: {calls: 59, cost_usd: 4.41, fixed: 6, of: 6, rounds: 26}
+new: {calls: 57, cost_usd: 2.77, fixed: 6, of: 6, rounds: 26}

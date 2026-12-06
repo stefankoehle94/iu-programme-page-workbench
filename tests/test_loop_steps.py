@@ -35,6 +35,8 @@ SCENARIOS = {
     "fresh_check_disagrees": ({"verdicts": [{}, {3: "unsupported"}, {}, {}]}, {}),
     # the fresh check never agrees and the rounds run out
     "fresh_check_never_agrees": ({"verdicts": [{}, {3: "unsupported"}]}, {"max_rounds": 2}),
+    # the same fresh-check finding keeps coming back: another approach, then escalate
+    "fresh_check_repeats": ({"verdicts": [{}, {3: "unsupported"}]}, {"max_rounds": 6}),
     # a patch that breaks a hard gate is reverted (the guard goes back to decide)
     "patch_reverted": ({"writer_outputs": [PRICE_ONLY_BAD_KEYWORD],
                         "reviser_outputs": [PRESSURED_ADMISSION]}, {"max_rounds": 3}),

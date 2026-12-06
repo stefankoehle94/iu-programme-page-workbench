@@ -31,7 +31,7 @@ from pipeline import decisions as decisionlog  # noqa: E402
 from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
-from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -1703,11 +1703,49 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
+def case_answer_box() -> None:
+    """The case answer from docs/case_answer.md in one highlighted box; a missing file is one
+    plain line, never a crash."""
+    doc = how_view.case_answer()
+    with st.container(key="wb-case"):
+        if doc is None:
+            st.write(how_view.MISSING)
+            return
+        title, sections = doc
+        st.subheader(title)
+        for heading, body in sections:
+            st.markdown(f"**{heading}**\n\n{body}")
+
+
+def build_loop_explained() -> None:
+    """The build loop for a reader with no context, all from code and config."""
+    cfg = _load_yaml(ROOT / "config" / "build.yaml")
+    st.subheader("The build loop, step by step")
+    st.caption("The page is written once. Then checks and fixes repeat until the page is "
+               "good, or the loop stops and asks.")
+    st.markdown("\n".join(f"{i}. **{label}**. {why}" for i, (_, label, why)
+                          in enumerate(how_view.loop_step_rows(), 1)))
+    st.markdown("**Which check wins when they clash** (highest priority first)")
+    st.markdown(how_view.tiers_md(cfg))
+    st.markdown(how_view.rules_md(cfg))
+    st.markdown(how_view.rounds_line(_load_yaml(ROOT / "config" / "settings.yaml")))
+
+
+def trust_section() -> None:
+    st.subheader("Why you can trust it")
+    st.markdown("\n".join(f"- {t}" for t in how_view.trust_items(
+        _load_yaml(ROOT / "config" / "build.yaml"),
+        _load_yaml(ROOT / "config" / "models.yaml"))))
+
+
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
     st.title("The user defines the page and marks it live. Agents do the rest, log why, "
              "and stop only for exceptions.")
     st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
+    case_answer_box()
+    build_loop_explained()
+    trust_section()
     runs = running_builds()
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
@@ -2073,8 +2111,8 @@ def system_screen() -> None:
         st.info("None yet.")
 
 
-SCREENS = {"pages": ("Overview", overview_screen), "workspace": ("Page workspace", workspace_screen),
-           "how": ("How it works", how_it_works_screen),
+SCREENS = {"how": ("How it works", how_it_works_screen),
+           "pages": ("Overview", overview_screen), "workspace": ("Page workspace", workspace_screen),
            "rules": ("Rules & knowledge", rules_screen), "system": ("System", system_screen)}
 
 st.html(theme.workbench_css(theme.load_tokens()))     # IU tokens from templates/page.css
@@ -2089,7 +2127,7 @@ if not st.session_state.get("_nav_from_url"):
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
-screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
+screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
 nav_slot = st.sidebar.empty()
 
 

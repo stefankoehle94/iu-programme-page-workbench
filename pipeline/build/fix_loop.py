@@ -39,20 +39,47 @@ LOOP_STEPS = {"write": "Writer writes the page",
               "checks": "Code checks, then the judge on changed text",
               "decide": "All checks pass?",
               "fresh_check": "Fresh check reads the whole page",
+              "other_approach": "Other approach: same failures again, the whole page is open",
               "revise": "Reviser patches the flagged sections",
               "guard": "Regression guard: keep the patch or revert it",
               "keep_best": "Keep the best page, stop card"}
 LOOP_EDGES = (("start", "write", None), ("write", "checks", None),
               ("checks", "decide", "first round"), ("checks", "guard", "after a patch"),
-              ("guard", "decide", "patch kept, or reverted with the broken check named"),
+              ("guard", "decide", "kept: a lower-priority break is logged"),
+              ("guard", "decide", "undone: an equal or higher break, or any hard gate; the broken check is named"),
               ("decide", "fresh_check", "all checks pass"),
               ("decide", "revise", "checks fail"),
+              ("decide", "other_approach", "the same failures again"),
+              ("other_approach", "revise", "one more try, another way"),
               ("decide", "keep_best", "rounds used, or the same failures again"),
               ("fresh_check", "done", "agrees: release decision"),
               ("fresh_check", "revise", "findings join the list"),
+              ("fresh_check", "other_approach", "the same findings again"),
               ("fresh_check", "keep_best", "rounds used, or the same failures again"),
               ("revise", "checks", None), ("keep_best", "done", "best page kept"))
 
+# What each step does and why, for the How it works screen (app/how_view.py shows it; a drift
+# test makes sure every LOOP_STEPS key has one).
+LOOP_WHY = {
+    "write": "The writer drafts the whole page once, only from the saved facts. One draft keeps "
+             "later rounds cheap: they patch it instead of starting again.",
+    "checks": "Coded checks run first, hard gates among them. The judge model reads only after "
+              "no hard gate failed, and only sentences that changed, so it costs less and "
+              "cannot be fooled by a page that is already wrong.",
+    "decide": "If nothing fails the page goes to the fresh check. Otherwise the failures go to "
+              "the reviser, highest priority first.",
+    "fresh_check": "A reader with no memory of the earlier rounds reads the whole page once "
+                   "more. It catches what the round-by-round view got used to.",
+    "other_approach": "The same failures came back, so the reviser may rework the whole page "
+                      "and leave out a lower-priority check that keeps clashing. This happens "
+                      "once before the loop gives up.",
+    "revise": "One reviser call per round gets every failure in priority order and every "
+              "passing check as a limit, and patches only the flagged sections.",
+    "guard": "After a patch every hard gate and every check that reads a changed section runs "
+             "again. This stops a fix for one check from quietly breaking another.",
+    "keep_best": "The page is never worse than an earlier one. When rounds run out or nothing "
+                 "moves, the best page is kept and a stop card says what is open.",
+}
 
 # ---------- check declarations: config/build.yaml `loop` ----------
 
@@ -351,6 +378,8 @@ def run_loop(s: LoopSteps, max_rounds: int) -> dict:
             s.mark("keep_best")
             return s.keep_best(base, "oscillation")
         n += 1
+        if act == "other":
+            s.mark("other_approach")
         s.mark("revise")
         out = s.revise(n, base, failing, {"other": act == "other", "rejected": note})
         s.mark("checks")

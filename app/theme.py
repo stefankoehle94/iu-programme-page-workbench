@@ -68,6 +68,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
   letter-spacing:.02em;font-size:14px}
 [data-testid=stBaseButton-secondary],[data-testid=stBaseButton-secondaryFormSubmit]{
   background:var(--wb-bg);color:var(--wb-text);border:2px solid var(--wb-text);border-radius:9999px}
+.st-key-wb-case{border-radius:12px;padding:20px 24px;border:2px solid var(--wb-accent);background:var(--wb-accent-light);margin-bottom:24px}
 [class*=st-key-wb-card],[class*=st-key-wb-exc],[class*=st-key-wb-why]{border-radius:8px;padding:16px;border:1px solid var(--wb-gray-200);background:var(--wb-bg)}
 .wb-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0 8px}
 .wb-chip{display:block;border:2px solid transparent;border-radius:12px;padding:12px;
@@ -153,9 +154,10 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 def resolve_nav(qp: dict, screens, steps) -> dict:
     """Where a full page load should land, from the URL alone (links start a new session).
     ?screen= picks the screen; a bare ?page= (page link, progress chip) means the workspace;
-    ?step= opens that step, no step = closed. Junk falls back to the Pages screen."""
+    ?step= opens that step, no step = closed. No screen (or junk) opens How it works."""
     screen = qp.get("screen") if qp.get("screen") in screens else (
-        "workspace" if qp.get("page") and "workspace" in screens else "pages")
+        "workspace" if qp.get("page") and "workspace" in screens else
+        "how" if "how" in screens else "pages")
     step = qp.get("step") if qp.get("step") in steps else None
     return {"screen": screen, "page": qp.get("page") or None, "open_step": step,
             "pid": qp.get("pid") or None, "key": None if qp.get("pid") else (qp.get("key") or None),

@@ -434,10 +434,12 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
         max_rounds = int(_load_cfg("settings.yaml").get("max_rounds", 3))
     running = _running_set(step)
     loop_steps, loop_edges = loop_parts()
+    from app.how_view import tier_order_text
+    tiers = tier_order_text(_load_cfg("build.yaml"))
     out = ["digraph loop {", "  rankdir=TB; nodesep=0.5; ranksep=0.4;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=12];',
            '  edge [fontname="Helvetica", fontsize=10];',
-           f'  label="Build loop: up to {max_rounds} rounds"; labelloc=t; fontname="Helvetica"; fontsize=12;']
+           f'  label="Build loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=12;']
     for name, label in loop_steps.items():
         _dot(out, name, label, models, name in running)
     _dot(out, "done", "Release decision\\nfresh check first", models, False,
