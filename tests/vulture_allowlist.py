@@ -37,3 +37,9 @@ RegistryBroken      # pipeline/registry.py
 only_on             # pipeline/registry.py
 buildable           # pipeline/registry.py
 sync                # pipeline/registry.py
+
+# ---- personalisation spec (docs/superpowers/specs/2026-12-06-personalisation-design.md §6.3) ----
+load_spec           # pipeline/personalise/spec.py: used by the next personalisation tasks (build, resolve)
+validate_spec       # pipeline/personalise/spec.py: same
+secondary_step      # pipeline/build/request.py: same (secondary button by stage)
+load_fact_fields    # pipeline/personalise/spec.py: same (loader for validate_spec)

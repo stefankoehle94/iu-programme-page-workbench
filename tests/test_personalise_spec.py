@@ -1,0 +1,88 @@
+"""The variation spec (config/personalisation.yaml): shape, validation, and the CTA-by-stage fix."""
+import copy
+
+import pytest
+
+from pipeline.build import request as R
+from pipeline.build.inputs import load_build_config
+from pipeline.personalise.spec import (MODEL_FIRST_RULES, load_fact_fields, load_spec,
+                                       validate_spec)
+from pipeline.util import read_yaml
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+PT = read_yaml(REPO / "config/page_types.yaml")
+
+
+def _errors(spec):
+    return validate_spec(spec, load_build_config(), load_fact_fields())
+
+
+def _spec():
+    return copy.deepcopy(load_spec())
+
+
+def test_shipped_spec_is_valid():
+    assert _errors(load_spec()) == []
+
+
+def test_has_all_six_interests_and_no_school_leaver():
+    assert set(load_spec()["interests"]) == {"default", "no_abitur", "working_professional",
+                                             "career_changer", "first_degree", "cost"}
+    assert "cost" in PT["inputs"]["audience_intent"]
+
+
+def test_unknown_section_named():
+    spec = _spec()
+    spec["interests"]["cost"]["move_up"] = "costs"
+    assert any("cost: move_up 'costs' is not a section" in e for e in _errors(spec))
+
+
+def test_unknown_fact_field_named():
+    spec = _spec()
+    spec["interests"]["cost"]["needs"] = [{"field": "nope"}]
+    assert any("'nope' is not a fact field" in e for e in _errors(spec))
+
+
+def test_unknown_model_rule_named():
+    spec = _spec()
+    spec["interests"]["cost"]["model_first"] = {"rule": "random"}
+    errs = _errors(spec)
+    assert any("random" in e and all(r in e for r in MODEL_FIRST_RULES) for e in errs)
+
+
+def test_unknown_stage_secondary_named():
+    spec = _spec()
+    spec["stages"]["exploring"]["secondary"] = "ring_me"
+    assert any("exploring" in e and "ring_me" in e for e in _errors(spec))
+
+
+def test_first_degree_needs_master_field():
+    assert load_spec()["interests"]["first_degree"]["needs"] == [{"field": "admission_first_degree"}]
+
+
+def test_test_group_slots_default_first():
+    slots = load_spec()["test_slots"]
+    assert slots["slot_tool"][0] == "finder" and set(slots["slot_tool"]) == {"finder", "calculator", "boxes"}
+    assert slots["lead_form_steps"] == [2, 1]
+    assert slots["sticky_bar"] == ["off", "on"]
+    assert slots["cta_swap"] == ["standard", "swapped"]
+
+
+def test_referrer_categories_are_the_five():
+    cats = load_spec()["signals"]["referrer_categories"]
+    assert set(cats) == {"search", "ai_assistant", "social", "email", "none"}
+
+
+def test_secondary_by_stage():
+    assert PT["page_types"]["overview"]["secondary_by_stage"] == {
+        "exploring": "brochure", "comparing": "advisor", "deciding": "none"}
+
+
+@pytest.mark.parametrize("stage", ["exploring", "comparing", "deciding"])
+def test_primary_never_changes(stage):
+    req = R.make_request("x", "overview", page_types=PT, journey_stage=stage)
+    assert R.next_step(req, PT)["key"] == "secure_place"
+    sec = R.secondary_step(req, PT)
+    want = PT["page_types"]["overview"]["secondary_by_stage"][stage]
+    assert (sec["key"] if sec else "none") == want

@@ -1,0 +1,81 @@
+# The variation spec (docs/superpowers/specs/2026-12-06-personalisation-design.md §6.3).
+# Code: pipeline/personalise/spec.py (shape check). Rules live here, never in code.
+# needs: facts that must exist, else the interest is skipped and logged. Existing fact fields only
+# (config/fact_fields.yaml). move_up: the section placed right after the hero (config/build.yaml).
+# model_first: a rule name (code, pipeline.personalise.spec.MODEL_FIRST_RULES); the table is config.
+interests:
+  default:
+    needs: []
+    hook: {topic: "the programme in general", from_fields: []}
+    move_up: null
+    model_first: {rule: none}
+    slot: {kind: finder}
+  no_abitur:
+    needs: [{field: admission_ohne_abitur}]
+    hook: {topic: "studying without Abitur", from_fields: [admission_ohne_abitur]}
+    move_up: admission
+    model_first: {rule: admits_without_abitur}
+    slot: {kind: finder, preset: {abitur: nein}}
+  working_professional:
+    needs: [{field: study_models, value_contains: "Fernstudium"}]
+    hook: {topic: "studying alongside your job", from_fields: [study_models, duration]}
+    move_up: cost_time
+    model_first: {rule: part_time}
+    slot: {kind: finder, preset: {working: ja}}
+  career_changer:
+    needs: [{field: career_roles}, {field: study_models}]
+    hook: {topic: "a new career direction", from_fields: [career_roles, study_models]}
+    move_up: why
+    model_first: {rule: most_flexible}
+    slot: {kind: finder}
+  first_degree:          # Master pages only: skipped on Bachelor pages (admission_first_degree is Master only)
+    needs: [{field: admission_first_degree}]
+    hook: {topic: "building on a first degree", from_fields: [admission_first_degree]}
+    move_up: admission
+    model_first: {rule: matches_first_degree}
+    slot: {kind: finder}
+  cost:
+    needs: [{field: price}]
+    hook: {topic: "what it costs and how to fund it", from_fields: [price, funding]}
+    move_up: cost_time
+    model_first: {rule: lowest_price}
+    slot: {kind: calculator}
+
+# Secondary button by journey stage. The primary is always secure_place (never changes).
+# none = no secondary button.
+stages:
+  exploring: {secondary: brochure}
+  comparing: {secondary: advisor}
+  deciding:  {secondary: none}
+
+# Test-group slots: the first value is the default (control).
+test_slots:
+  slot_tool: [finder, calculator, boxes]
+  lead_form_steps: [2, 1]          # U2
+  sticky_bar: ["off", "on"]        # K4
+  cta_swap: [standard, swapped]    # E-swap
+
+# §6.1 as data. Referrer: host only (the full URL is never stored). Category by host suffix.
+signals:
+  referrer_categories:
+    search: [google.com, google.de, bing.com, duckduckgo.com, ecosia.org, yahoo.com, startpage.com, qwant.com]
+    ai_assistant: [chatgpt.com, chat.openai.com, claude.ai, perplexity.ai, gemini.google.com, copilot.microsoft.com]
+    social: [instagram.com, facebook.com, linkedin.com, tiktok.com, youtube.com, reddit.com, x.com, twitter.com, pinterest.com]
+    email: [mail.google.com, outlook.live.com, outlook.office.com, mail.yahoo.com, web.de, gmx.net, t-online.de]
+    none: []                       # no referrer, or a host in no list
+  # Starting stage by entry (§6.1). Keys: channel category or link kind; the stage only moves up.
+  stage_rules:
+    start:
+      search: exploring
+      social: exploring
+      none: exploring
+      ai_assistant: comparing
+      email: deciding
+      cost_search: comparing
+      model_ad: comparing
+      brand_search: deciding
+      known_lead: deciding
+    moves_up:
+      cost_table_opened: comparing
+      model_link_opened: comparing
+      finder_finished: deciding

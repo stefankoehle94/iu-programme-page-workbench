@@ -6,7 +6,8 @@ before-reset-2026-12-02 has them). Rules live in config/page_types.yaml.
   load_page_types(root) -> dict
   make_request(programme, page_type="overview", *, page_types=None, **overrides) -> dict
   validate(req, page_types, programmes) -> [error, …]   (empty = valid)
-  next_step(req, page_types) -> {key, label, href}
+  next_step(req, page_types) -> {key, label, href}   (primary CTA, always secure_place)
+  secondary_step(req, page_types) -> {key, label, href} | None   (by journey stage)
   blueprint(req, page_types, build_cfg) -> [section dict, …]
   load_request(path, page_types=None, programmes=None) -> dict   (ValueError when invalid)
   request_id(req) -> str ; output_dir(req, root) -> Path
@@ -81,9 +82,19 @@ def validate(req: dict, page_types: dict, programmes: list[dict],
     return errors
 
 
-# kept for docs/HANDOVER_UPDATE_01.md §2.1: the page-request API (CTA per journey stage)
+# kept for docs/HANDOVER_UPDATE_01.md §2.1: the page-request API (primary CTA)
 def next_step(req: dict, page_types: dict) -> dict:
-    key = page_types["page_types"][req["page_type"]]["next_step"][req["journey_stage"]]
+    """The primary CTA: always secure_place, whatever the journey stage."""
+    step = page_types["next_steps"]["secure_place"]
+    return {"key": "secure_place", "label": step["label"], "href": step.get("href", "#")}
+
+
+# kept for docs/superpowers/specs/2026-12-06-personalisation-design.md §6.3: secondary by stage
+def secondary_step(req: dict, page_types: dict) -> dict | None:
+    """The secondary button for the journey stage; None = no secondary button (deciding)."""
+    key = page_types["page_types"][req["page_type"]]["secondary_by_stage"][req["journey_stage"]]
+    if key == "none":
+        return None
     step = page_types["next_steps"][key]
     return {"key": key, "label": step["label"], "href": step.get("href", "#")}
 

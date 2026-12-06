@@ -9,7 +9,7 @@ inputs:
   goal: [help_decide, capture_lead, start_application]
   market: [DE, AT, CH, INT]
   language: [de, en]
-  audience_intent: [default, working_professional, no_abitur, career_changer, first_degree]
+  audience_intent: [default, working_professional, no_abitur, career_changer, first_degree, cost]
   journey_stage: [exploring, comparing, deciding]
   entry_channel: [seo, sea, social, ai_assistant, email, direct]
   length: [short, standard, detailed]
@@ -45,4 +45,6 @@ page_types:
     goal: help_decide
     sections: [hero, why, why_iu, models, cost_time, admission, content, recognition, lead, faq, contact]   # overview basics, the user 2026-12-04
     interactive: finder        # finder | calculator | boxes: the one interactive slot (later A/B)
-    next_step: {exploring: secure_place, comparing: advisor, deciding: apply}
+    # The primary is always secure_place; the secondary button depends on the journey stage
+    # (none = no secondary). Personalisation spec 2026-12-06.
+    secondary_by_stage: {exploring: brochure, comparing: advisor, deciding: none}
