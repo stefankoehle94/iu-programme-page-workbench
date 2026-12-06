@@ -6,7 +6,9 @@ config/settings.yaml, config/models.yaml, docs/case_slides.md and docs/loop_proo
 
   case_slides(path)        [(title, markdown, graphic key or None)] from the doc, or None if it
                            is missing or unreadable; slides are split at "## "
-  slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed
+  slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed,
+                           {interests} {stages} {top_facts} filled in from config
+  GRAPHICS                 the small pictures a slide names with "graphic: <key>" (Graphviz DOT)
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
   step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
@@ -28,7 +30,7 @@ from pipeline.util import load_yaml
 ROOT = Path(__file__).resolve().parents[1]
 CASE_DOC = ROOT / "docs" / "case_slides.md"
 PROOF = ROOT / "docs" / "loop_proof.yaml"
-MISSING = "The case slides (docs/case_slides.md) could not be read, so it is not shown."
+MISSING = "The case slides (docs/case_slides.md) could not be read, so they are not shown."
 NR = "not recorded"
 
 TIER_NAMES = {"hard_gate": "Hard gates", "facts": "Facts", "style_guide": "Style guide",
@@ -137,9 +139,28 @@ _LABEL = re.compile(r"\s*\**\[(?:built|being built|planned|given)\]\**")
 _SOURCE = re.compile(r"\s*\([^()]*(?:\b(?:docs|config|pipeline|app|tests|transcripts)/|LEARNINGS\.md)[^()]*\)")
 
 
+# plain words for the config keys a slide lists (a key without a label fails a test)
+INTEREST_LABELS = {"default": "default", "no_abitur": "no Abitur", "working_professional": "working professional",
+                   "career_changer": "career changer", "first_degree": "first degree", "cost": "cost"}
+TOP_FACT_LABELS = {"admission_abitur": "admission", "price": "price", "duration": "duration",
+                   "state_recognition": "recognition", "degree": "degree"}
+
+
+def slide_fill() -> dict[str, str]:
+    """{interests} {stages} {top_facts} of a slide, read from config in the config's order."""
+    spec = load_yaml(ROOT / "config" / "personalisation.yaml")
+    top = (load_yaml(ROOT / "config" / "settings.yaml") or {}).get("top_facts") or []
+    words = lambda keys, labels: ", ".join(labels.get(k, k) for k in keys)    # noqa: E731
+    return {"interests": words(spec["interests"], INTEREST_LABELS), "stages": ", ".join(spec["stages"]),
+            "top_facts": words(top, TOP_FACT_LABELS)}
+
+
 def slide_text(body: str) -> str:
     """What the slide shows: the labels and the file paths in parentheses stay in the doc only."""
-    return re.sub(r"[ \t]+\n", "\n", _SOURCE.sub("", _LABEL.sub("", body)))
+    text = re.sub(r"[ \t]+\n", "\n", _SOURCE.sub("", _LABEL.sub("", body)))
+    for key, value in slide_fill().items():
+        text = text.replace("{" + key + "}", value)
+    return text
 
 
 _DOT = ('digraph g {{ rankdir=LR; nodesep=0.25; ranksep=0.35; node [shape=box, style="rounded,filled", '

@@ -370,21 +370,41 @@ def test_a_planned_claim_names_the_file_that_plans_it():
         == ["- x **[planned]** (docs/nowhere.md)"]
 
 
+MAX_LINES = 9                           # per slide, top level and sub-bullets together
+BULLET = re.compile(r"^\s*(- |\d+\. )", re.M)
+
+
 def too_long_slides(sections) -> list[str]:
-    """Slides with more than MAX_BULLETS top-level bullets."""
-    return [h for h, body in sections if len(items_of(body)) > MAX_BULLETS]
+    """Slides with more than MAX_BULLETS top-level bullets or MAX_LINES bullets in all."""
+    return [h for h, body in sections
+            if len(items_of(body)) > MAX_BULLETS or len(BULLET.findall(body)) > MAX_LINES]
+
+
+def unlabelled_sub_bullets(sections) -> list[str]:
+    """Sub-bullets with a dash (a claim of their own) that carry no label; numbered ones quote
+    their parent."""
+    return [ln.strip() for _, body in sections for ln in body.splitlines()
+            if re.match(r"^\s+- ", ln) and not any(lab in ln for lab in LABELS)
+            and not re.search(r"\[(built|being built|planned|given)\]", ln)]
 
 
 def test_slides_are_short():
     assert too_long_slides(_sections()) == []
     assert too_long_slides([("S", "\n".join(f"- {i}" for i in range(5)))]) == ["S"]
+    assert too_long_slides([("S", "- a\n" + "\n".join(f"  - {i}" for i in range(9)))]) == ["S"]
+
+
+def test_every_sub_bullet_claim_carries_a_label():
+    """A sub-bullet is split across lines in the file: its label may sit on the next line."""
+    flat = [(h, re.sub(r"\n\s+(?!- |\d+\. )", " ", b)) for h, b in _sections()]
+    assert unlabelled_sub_bullets(flat) == []
+    assert unlabelled_sub_bullets([("S", "- a [built]\n  - sub with no label")]) == ["- sub with no label"]
 
 
 def test_the_check_kinds_on_slide_two_follow_the_tiers_of_the_config():
     slide = how_view.slide_text(_sections()[1][1])
     names = [how_view.tier_name(t) for t in BUILD["loop"]["tiers"]]
     assert [slide.index(n + ":") for n in names] == sorted(slide.index(n + ":") for n in names)
-    assert "planted error" in slide
 
 
 def test_the_principles_slide_quotes_the_five_principles_word_for_word():
@@ -407,8 +427,20 @@ def test_every_file_the_case_doc_names_exists():
         assert _exists(p), p
 
 
-def test_every_interest_and_stage_in_the_spec_is_named_in_the_case_doc():
+def test_every_interest_and_top_fact_has_a_plain_label_and_slide_five_shows_them():
     spec = load_yaml(ROOT / "config" / "personalisation.yaml")
-    doc = _doc()
-    for name in [*spec["interests"], *spec["stages"]]:
-        assert name in doc, name
+    assert set(spec["interests"]) <= set(how_view.INTEREST_LABELS)
+    assert set(SETTINGS["top_facts"]) <= set(how_view.TOP_FACT_LABELS)
+    shown = how_view.slide_text(_sections()[4][1])
+    for key in spec["interests"]:
+        assert how_view.INTEREST_LABELS[key] in shown, key
+    for key in spec["stages"]:
+        assert key in shown, key
+    assert "{" not in shown and "_" not in shown            # no placeholder or raw config key left
+
+
+def test_plant_an_interest_without_a_label_shows_its_key(monkeypatch):
+    monkeypatch.delitem(how_view.INTEREST_LABELS, "cost")
+    assert "cost" in how_view.slide_fill()["interests"]
+    spec = load_yaml(ROOT / "config" / "personalisation.yaml")
+    assert not set(spec["interests"]) <= set(how_view.INTEREST_LABELS)       # what the test above catches

@@ -136,6 +136,12 @@ def test_every_graphic_key_in_the_doc_is_drawn():
         assert "rankdir=LR" in dot and "->" in dot
 
 
+def test_every_graphic_is_valid_graphviz():
+    graphviz = pytest.importorskip("graphviz")
+    for dot in how_view.GRAPHICS.values():
+        assert graphviz.Source(dot).pipe(format="svg")
+
+
 def test_a_slide_shows_its_picture_and_an_unknown_key_none(root, monkeypatch, tmp_path):  # noqa: F811
     at = _run(screen="how")
     other = len(at.get("graphviz_chart"))                         # the screen's own two pictures
