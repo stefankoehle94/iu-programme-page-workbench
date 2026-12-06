@@ -45,8 +45,8 @@ LOOP_STEPS = {"write": "Writer writes the page",
               "keep_best": "Keep the best page, stop card"}
 LOOP_EDGES = (("start", "write", None), ("write", "checks", None),
               ("checks", "decide", "first round"), ("checks", "guard", "after a patch"),
-              ("guard", "decide", "kept: a lower-priority break is logged"),
-              ("guard", "decide", "undone: an equal or higher break, or any hard gate; the broken check is named"),
+              ("guard", "decide", "kept: nothing broke, or only a lower check (logged)"),
+              ("guard", "decide", "undone: a hard gate or an equal/higher check broke"),
               ("decide", "fresh_check", "all checks pass"),
               ("decide", "revise", "checks fail"),
               ("decide", "other_approach", "the same failures again"),
@@ -63,16 +63,16 @@ LOOP_EDGES = (("start", "write", None), ("write", "checks", None),
 LOOP_WHY = {
     "write": "The writer drafts the whole page once, only from the saved facts. One draft keeps "
              "later rounds cheap: they patch it instead of starting again.",
-    "checks": "Coded checks run first, hard gates among them. The judge model reads only after "
-              "no hard gate failed, and only sentences that changed, so it costs less and "
-              "cannot be fooled by a page that is already wrong.",
+    "checks": "Coded checks run first, hard gates among them. The judge model waits while a hard "
+              "gate fails, so the cheap fix comes first; then it reads only the sentences "
+              "that changed.",
     "decide": "If nothing fails the page goes to the fresh check. Otherwise the failures go to "
               "the reviser, highest priority first.",
     "fresh_check": "A reader with no memory of the earlier rounds reads the whole page once "
                    "more. It catches what the round-by-round view got used to.",
     "other_approach": "The same failures came back, so the reviser may rework the whole page "
                       "and leave out a lower-priority check that keeps clashing. This happens "
-                      "once before the loop gives up.",
+                      "once per repeat of the same failures, before the loop gives up.",
     "revise": "One reviser call per round gets every failure in priority order and every "
               "passing check as a limit, and patches only the flagged sections.",
     "guard": "After a patch every hard gate and every check that reads a changed section runs "

@@ -80,7 +80,7 @@ def tier_order_text(cfg: dict) -> str:
 
 def _md(text: str) -> str:
     """Plain text for st.markdown (no raw html is allowed there): markdown marks are escaped."""
-    return "".join("\\" + c if c in "\\`*_{}[]<>#|" else c for c in str(text))
+    return "".join("\\" + c if c in "\\`*_{}[]<>#|$" else c for c in str(text))
 
 
 def tiers_md(cfg: dict) -> str:
@@ -90,16 +90,21 @@ def tiers_md(cfg: dict) -> str:
 
 
 def rules_md(cfg: dict) -> str:
-    tiers = [t for t, _ in tier_rows(cfg)]
-    top = _md(tier_name(tiers[0])) if tiers else "the top tier"
+    hard = _md(tier_name(fix_loop.HARD))
     return (
-        "- **Keep or undo.** After a patch the checks run again. If it broke a check of lower "
-        "priority than the one it fixed, the patch is kept and the clash is logged. If it broke "
-        f"a check of equal or higher priority, or any check in the top tier ({top}), "
-        "the patch is undone and the next try is told which check it broke.\n"
-        "- **Other approach.** If the same failures come back, the reviser gets one more try "
-        "with the whole page open and may leave out a lower-priority check that keeps clashing. "
-        "Only if the same failures come back after that does the loop stop and ask.")
+        "- **Keep or undo.** After a patch the checks run again. If it broke only checks of "
+        "lower priority than the best one it fixed, the patch is kept and the clash is logged. "
+        f"It is undone if it broke any {hard} check, a check of equal or higher priority, or a "
+        "check while fixing none; the next try is told which check it broke.\n"
+        "- **Other approach.** Each time the same failures come back, the reviser gets one more "
+        "try with the whole page open and may leave out a lower-priority check that keeps "
+        "clashing. Only if the same failures come back after that does the loop stop and ask.")
+
+
+def step_line(label: str, why: str) -> str:
+    """One step: the label in bold, a full stop only when the label has no punctuation yet."""
+    label = _md(label)
+    return f"**{label if label[-1:] in ('.', '?', '!') else label + '.'}** {_md(why)}"
 
 
 def rounds_line(settings: dict) -> str:
@@ -113,8 +118,11 @@ def proof_line(path: Path | None = None) -> str:
     try:
         p = load_yaml(Path(path or PROOF))
         old, new = p["old"], p["new"]
+        run = p.get("run")
+        kind = ("real model calls" if run == "live" else f"run: {run}" if run
+                else "kind of run not recorded")
         return (f"Latest test of the loop ({p['date']}, {p['cases']} planted-failure cases, "
-                f"real model calls). Old loop: {old['calls']} calls, ${old['cost_usd']:.2f}, "
+                f"{kind}). Old loop: {old['calls']} calls, ${old['cost_usd']:.2f}, "
                 f"{old['fixed']} of {old['of']} fixed in {old['rounds']} rounds. New loop: "
                 f"{new['calls']} calls, ${new['cost_usd']:.2f}, {new['fixed']} of {new['of']} "
                 f"fixed in {new['rounds']} rounds.")
@@ -123,18 +131,19 @@ def proof_line(path: Path | None = None) -> str:
 
 
 def trust_items(cfg: dict, models: dict) -> list[str]:
-    tiers = tier_rows(cfg)
-    hard = ", ".join(c["label"] for t, cs in tiers[:1] for c in cs)
+    hard = next((cs for t, cs in tier_rows(cfg) if t == fix_loop.HARD), [])
     agents = (models or {}).get("agents") or {}
     writer, judge = agents.get("writer") or NR, agents.get("judge") or NR
     same = writer == judge and writer != NR
-    return [
-        f"No fact without a source. Hard gates stop a page that has one: {hard}.",
-        "Every check is proven by a planted error: a test feeds it a known mistake and it must "
-        "fail before the check counts.",
+    items = [
+        "Hard gates (any one fails: the page can't be released): "
+        + ", ".join(c["label"] for c in hard) + ".",
+        "Every sentence cites fact ids, and every fact has a verbatim quote from a saved source.",
+        "Each check is tested with a planted error before it counts (project rule, see tests/).",
         "A fix that breaks a higher-priority check is undone, never kept.",
         f"The judge is not the writer: writer {writer}, judge {judge}"
         + (" (the same model: not independent)." if same else "."),
-        "Every decision is logged with its reason.",
+        "Agent decisions are logged with their reason in the programme's decision log.",
         proof_line(),
     ]
+    return [_md(t) for t in items]

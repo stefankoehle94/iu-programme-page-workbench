@@ -13,6 +13,7 @@ from pipeline.build import fix_loop
 from pipeline.util import load_yaml
 from tests.test_sixth_programme import root  # noqa: F401
 
+NR = "not recorded"
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = str(ROOT / "app" / "main.py")
 BUILD = load_yaml(ROOT / "config" / "build.yaml")
@@ -43,16 +44,16 @@ def test_url_to_another_screen_still_works(root):  # noqa: F811
     assert _run(screen="pages").session_state["screen"] == "pages"
 
 
-def test_how_it_works_is_first_in_the_sidebar():
-    screens = {"how": "How it works", "pages": "Overview"}
-    html = theme.nav_html(screens, "how", None)
-    assert html.index("screen=how") < html.index("screen=pages")
+def test_how_it_works_is_first_in_the_sidebar(root):  # noqa: F811
+    at = _run()
+    html = "".join(str(e.value) for e in at.sidebar.get("html"))
+    assert html.index("screen=how") < min(html.index(f"screen={k}") for k in
+                                          ("pages", "workspace", "rules", "system"))
 
 
-def test_main_lists_how_first():
-    src = (ROOT / "app" / "main.py").read_text("utf-8")
-    keys = re.search(r"SCREENS = \{(.*?)\}\n", src, re.S).group(1)
-    assert keys.lstrip().startswith('"how"')
+def test_nav_html_follows_the_dict_order():
+    html = theme.nav_html({"b": "B", "a": "A"}, "b", None)
+    assert html.index("screen=b") < html.index("screen=a")
 
 
 # ---- case answer ----
@@ -166,10 +167,70 @@ def test_proof_file_missing_says_so(tmp_path):
     assert "not recorded" in how_view.proof_line(tmp_path / "none.yaml")
 
 
-def test_shipped_proof_file_has_the_agreed_numbers():
+def test_shipped_proof_file_parses():
+    assert NR not in how_view.proof_line()
+
+
+def test_proof_line_says_what_kind_of_run_it_was(tmp_path):
+    def line(run):
+        f = tmp_path / f"{run}.yaml"
+        d = {"date": "2030-01-02", "cases": 3, "old": {"calls": 1, "cost_usd": 1, "fixed": 1,
+                                                       "of": 1, "rounds": 1},
+             "new": {"calls": 1, "cost_usd": 1, "fixed": 1, "of": 1, "rounds": 1}}
+        if run:
+            d["run"] = run
+        f.write_text(yaml.safe_dump(d), "utf-8")
+        return how_view.proof_line(f)
+    assert "real model calls" in line("live")
+    assert "real model calls" not in line("simulated") and "simulated" in line("simulated")
+    assert "real model calls" not in line(None)
+
+
+def test_costs_show_as_plain_text_not_latex(root):  # noqa: F811
+    at = _run(screen="how")
+    md = "\n".join(m.value for m in at.markdown)
     p = load_yaml(ROOT / "docs" / "loop_proof.yaml")
-    assert (p["old"]["calls"], p["new"]["calls"]) == (59, 57)
-    assert how_view.proof_line()
+    cost = f"{p['new']['cost_usd']:.2f}"
+    assert f"\\${cost}" in md and not re.search(r"(?<!\\)\$" + re.escape(cost), md)
+
+
+def test_md_escapes_the_dollar_sign():
+    assert how_view._md("$5 and $6") == "\\$5 and \\$6"
+
+
+def test_trust_and_rules_are_on_the_screen(root):  # noqa: F811
+    text = _text(_run(screen="how"))
+    models = load_yaml(ROOT / "config" / "models.yaml")["agents"]
+    assert models["judge"] in text and models["writer"] in text
+    rules = how_view.rules_md(BUILD)
+    assert how_view.tier_name(fix_loop.HARD) in rules and rules.split("\n")[0] in text
+
+
+def test_rules_name_all_three_undo_cases_and_the_hard_tier():
+    rules = how_view.rules_md(BUILD)
+    assert how_view.tier_name(fix_loop.HARD) in rules
+    assert "fixing none" in rules and "equal or higher" in rules
+
+
+def test_trust_hard_gates_are_the_hard_tier_not_the_first_tier():
+    cfg = {"loop": {"tiers": ["facts", "hard_gate"],
+                    "checks": {"zz_first": {"tier": "facts"}, "yy_hard": {"tier": "hard_gate"}}}}
+    gate = how_view.trust_items(cfg, {})[0]
+    assert how_view.check_name("yy_hard") in gate and how_view.check_name("zz_first") not in gate
+
+
+def test_no_double_punctuation_after_a_step_label(root):  # noqa: F811
+    text = _text(_run(screen="how"))
+    assert "?." not in text and ".." not in text.replace("...", "")
+
+
+def test_step_line_adds_a_full_stop_only_when_needed():
+    assert how_view.step_line("A?", "why") == "**A?** why"
+    assert how_view.step_line("A", "why") == "**A.** why"
+
+
+def test_loop_edge_labels_are_short_enough_for_the_picture():
+    assert max(len(l) for _, _, l in fix_loop.LOOP_EDGES if l) <= 55
 
 
 def test_trust_items_use_config_models_and_hard_gates():

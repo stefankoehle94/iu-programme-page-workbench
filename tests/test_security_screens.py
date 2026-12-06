@@ -20,7 +20,7 @@ PAY = pay("generic")
 # which Streamlit escapes itself): each must be seen escaped, or it was never tested
 SHOWN = {"approval", "exception", "gate", "host", "lead", "name", "stopcard", "termgap"}
 RAW = ("<script", "<img src=x")
-SCREENS = ({"screen": "overview"}, {"screen": "workspace", "page": SLUG, "pid": f"{SLUG}__overview"},
+SCREENS = ({"screen": "pages"}, {"screen": "workspace", "page": SLUG, "pid": f"{SLUG}__overview"},
            {"screen": "rules"}, {"screen": "how"}, {"screen": "system"})
 
 

@@ -23,6 +23,7 @@ People deciding whether to study a programme at IU. Before they apply, they need
 3. Can I manage it alongside my life? (time models, duration, flexibility)
 4. Is it recognised? (state recognition, accreditation, professional title)
 5. Where does it lead? (careers, next degree)
+
 Every page is built around these five questions.
 
 ## What success means

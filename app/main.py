@@ -1723,7 +1723,7 @@ def build_loop_explained() -> None:
     st.subheader("The build loop, step by step")
     st.caption("The page is written once. Then checks and fixes repeat until the page is "
                "good, or the loop stops and asks.")
-    st.markdown("\n".join(f"{i}. **{label}**. {why}" for i, (_, label, why)
+    st.markdown("\n".join(f"{i}. {how_view.step_line(label, why)}" for i, (_, label, why)
                           in enumerate(how_view.loop_step_rows(), 1)))
     st.markdown("**Which check wins when they clash** (highest priority first)")
     st.markdown(how_view.tiers_md(cfg))
