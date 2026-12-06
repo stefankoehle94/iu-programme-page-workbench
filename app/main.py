@@ -1726,7 +1726,7 @@ def input_and_agents() -> None:
                           for i, t in enumerate(how_view.INPUT_NEEDED, 1)))
     st.subheader(how_view.AGENTS_TITLE)
     agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
-    st.markdown("\n".join(f"- {how_view.agent_md(r)}" for r in how_view.agent_rows(agents)))
+    st.table(how_view.agent_table(how_view.agent_rows(agents)))
 
 
 def step_evals_table() -> None:
@@ -1734,7 +1734,8 @@ def step_evals_table() -> None:
     st.markdown("**How each step is checked**")
     st.markdown("\n".join(
         f"- **{how_view._md(label)}**: "
-        + ("; ".join(f"{how_view._md(what)} ({how_view._md(path)})" for what, path in evals)
+        + ("; ".join(f"{how_view._md(name)} ({how_view._md(when)}): {how_view._md(what)} "
+                     f"({how_view._md(path)})" for name, what, path, when in evals)
            or how_view.NR)
         for label, evals in how_view.step_eval_rows()))
 

@@ -1351,7 +1351,7 @@
               ],
               "owner": "code",
               "pipeline_error": false,
-              "ui_line": "One next step: the same brochure button, at most 3 times.",
+              "ui_line": "One next step: the same „Studienplatz sichern“ button, at most 3 times.",
               "threshold": "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)",
               "pass_example": "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it.",
               "fail_example": "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."
@@ -2391,7 +2391,7 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "09559cec79475e52",
+    "config/build.yaml": "48676f3c39a7921b",
     "config/settings.yaml": "641efdedd5f908be",
     "config/models.yaml": "a7c906d45df0b2c8",
     "config/text_rules.yaml": "2688a7aa69748e51",

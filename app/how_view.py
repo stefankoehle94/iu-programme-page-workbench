@@ -8,7 +8,7 @@ config/settings.yaml, config/models.yaml, docs/case_answer.md and docs/loop_proo
                            or unreadable; sections are split at "## "
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
-  step_eval_rows()         [(step label, [(what, path)])] for every create step
+  step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
   loop_step_rows()         [(key, label, why)] for every loop step
   tier_rows(cfg)           [(tier, [{"name", "label"}])] in priority order
   check_rows(cfg)          ([(tier, [{"name", "what", "why"}])], hidden count) for the list
@@ -42,7 +42,7 @@ INPUT_NEEDED = [
      "points_to": ("app.request_agent", "Chat")},
     {"title": "Answer the missing-facts card",
      "text": "When top facts are still missing after research, the run stops before Write "
-             "with one card that asks for each; empty answers stay gaps.",
+             "with one card that asks for each missing IU fact; empty answers stay gaps.",
      "points_to": ("pipeline.step_gates", "missing_fact_fields")},
     {"title": "Answer a stop card",
      "text": "One question when the loop is stuck, for example upload the page that shows a "
@@ -57,7 +57,8 @@ INPUT_NEEDED = [
 def case_block_enabled(settings: dict | None) -> bool:
     """config/settings.yaml how_it_works.case_block; shown unless it is switched off."""
     cfg = (settings or {}).get("how_it_works")
-    return bool(cfg.get("case_block", True)) if isinstance(cfg, dict) else True
+    shown = cfg.get("case_block", True) if isinstance(cfg, dict) else True
+    return shown is not False          # only a real false hides it; anything else is the default
 
 
 def agent_failure(agent: str) -> tuple[str, str]:
@@ -85,21 +86,26 @@ def agent_rows(models: dict) -> list[dict]:
     return rows
 
 
-def agent_md(row: dict) -> str:
-    """One agent as markdown: name and model, job, why, evals with their module, failure."""
-    evals = "; ".join(f"{_md(t)} ({_md(p)})" for t, p in row["evals"]) or NR
-    return (f"**{_md(row['agent'])}** ({_md(row['model'])}): {_md(row['job'])}\n"
-            f"  - Why it exists: {_md(row['why'])}\n"
-            f"  - Checked by: {evals}\n"
-            f"  - When it fails: {_md(row['failure'])}")
+AGENT_COLUMNS = ("Agent", "Model", "What it does", "Why it exists", "Checked by", "When it fails")
 
 
-def step_eval_rows() -> list[tuple[str, list[tuple[str, str]]]]:
-    """[(step label, [(what it checks, module or file)])] in the create order."""
+def agent_table(rows: list[dict]) -> list[dict]:
+    """The agent rows as plain text for a table: evals with their module, the failure with the
+    file that handles it."""
+    out = []
+    for r in rows:
+        cells = (r["agent"], r["model"], r["job"], r["why"],
+                 "; ".join(f"{t} ({p})" for t, p in r["evals"]) or NR,
+                 f"{r['failure']} ({r['failure_in']})" if r["failure_in"] else r["failure"])
+        out.append(dict(zip(AGENT_COLUMNS, cells)))
+    return out
+
+
+def step_eval_rows() -> list[tuple[str, list[tuple[str, str, str, str]]]]:
+    """[(step label, [(name, what it checks, module or file, when it runs)])], create order."""
     from app import loop_view
     from pipeline.create import STEP_LABEL, STEP_ORDER
-    return [(STEP_LABEL[s], [(what, path) for _short, what, path in loop_view.STEP_EVALS.get(s, [])])
-            for s in STEP_ORDER]
+    return [(STEP_LABEL[s], list(loop_view.STEP_EVALS.get(s, []))) for s in STEP_ORDER]
 
 
 def case_answer(path: Path | None = None):
@@ -147,14 +153,19 @@ def tier_rows(cfg: dict) -> list[tuple[str, list[dict]]]:
                  if ((d or {}).get("tier") or default) == t]) for t in tiers]
 
 
-def check_rows(cfg: dict) -> tuple[list[tuple[str, list[dict]]], int]:
+CHECK_WHY = ROOT / "config" / "check_why.yaml"
+
+
+def check_rows(cfg: dict, why: dict | None = None) -> tuple[list[tuple[str, list[dict]]], int]:
     """The checks a reader sees, grouped by the tier the loop ranks them in (a catalogue row
     takes the highest tier among its code checks): ([(tier, [{name, what, why}])], hidden).
+    why comes from config/check_why.yaml (display only, outside the gated build.yaml).
     hidden = rows shown only when they fail (a pipeline error, not a page problem)."""
     loop = (cfg or {}).get("loop") or {}
     tiers = list(loop.get("tiers") or [])
     groups: dict[str, list[dict]] = {t: [] for t in tiers}
     hidden = 0
+    why = why if why is not None else (load_yaml(CHECK_WHY) or {})
     for key, row in ((cfg or {}).get("checks") or {}).items():
         if not isinstance(row, dict):
             continue
@@ -166,7 +177,7 @@ def check_rows(cfg: dict) -> tuple[list[tuple[str, list[dict]]], int]:
         t = tiers[best] if best < len(tiers) else "other"
         groups.setdefault(t, []).append({"name": str(row.get("label") or check_name(key)),
                                          "what": str(row.get("ui_line") or NR),
-                                         "why": str(row.get("why") or NR)})
+                                         "why": str(why.get(key) or NR)})
     return [(t, rows) for t, rows in groups.items() if rows], hidden
 
 
@@ -264,23 +275,27 @@ def trust_rows(cfg: dict, models: dict, settings: dict | None = None,
          + (" (the same model: not independent)." if same else "."), ["config/models.yaml"]),
         (f"Fresh check: {loop_view.AGENT_JOB['fresh_check']} Model {fresh}.",
          ["pipeline/build/agents.py"]),
-        ("Prompt and rule gate (E1, E2): "
-         + (f"a changed writer, reviser or judge prompt, or changed rule config, must pass the "
-            f"judge evals (at least {pct(rate)}) and the loop's planted-failure cases before a "
-            "real build; a failing change is rejected and the last good set stays in use."
+        ("Prompt and rule gate, before a real build: "
+         + ("the loop's planted-failure cases (E1) run on any change to the writer, reviser or "
+            "judge prompt or the rule config and must each be fixed within the round cap; the "
+            f"judge evals (E2, at least {pct(rate)}) run only when the judge prompt changed. A "
+            "failing change is rejected and the last passing set stays in use; with none, the "
+            "build runs flagged. Evals that cannot run are logged as not run."
             if gate_on else "switched off in config/settings.yaml (evals.gate_on_change)."),
          ["pipeline/build/prompt_gate.py", "config/settings.yaml"]),
         (f"Extractor evals: precision at least {pct(prec)} and recall at least {pct(rec)} on "
-         "labelled facts; a changed extractor prompt without a passing run is blocked.",
+         "labelled facts. The test suite fails when prompts/extractor.md, the field list or the "
+         "extractor model changed without a passing run. prompts/extractor_independent.md is "
+         "not covered.",
          ["pipeline/extractor_evals.py", "config/extractor_evals.yaml"]),
-        ("Source evals: a new source host is used only after it passes a fixed list; forum "
-         "hosts are never approved, whatever the evals say.",
-         ["pipeline/source_evals.py", "config/source_evals.yaml"]),
+        ("Source evals: a new source host is used only after it passes a fixed list, or when a "
+         "person lists it in config/sources.yaml; forum hosts are never approved by the evals.",
+         ["pipeline/source_evals.py", "config/source_evals.yaml", "config/sources.yaml"]),
         (f"Chat evals: the request chat must pass labelled cases at a rate of at least "
          f"{pct(chat)} before a chat-prompt change counts.",
          ["app/chat_evals.py", "config/settings.yaml"]),
-        ("Golden files: a full build's output is pinned; it changes only through a logged, "
-         "reasoned update.", ["tests/test_golden.py", "tests/golden/GOLDEN_UPDATE.md"]),
+        ("Golden files: an offline demo build's output is pinned; it changes only through a "
+         "logged, reasoned update.", ["tests/test_golden.py", "tests/golden/GOLDEN_UPDATE.md"]),
         ("Agent decisions are logged with their reason in the programme's decision log.",
          ["pipeline/decisions.py"]),
         (proof_line(), ["docs/loop_proof.yaml"]),

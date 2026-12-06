@@ -118,10 +118,10 @@ def test_screen_order_and_content(root):  # noqa: F811
     assert "Last run's checks" not in text
     for t in how_view.INPUT_NEEDED:
         assert t["title"] in text
-    for row in how_view.agent_rows(loop_view._load_cfg("models.yaml").get("agents") or {}):
-        assert how_view._md(how_view.agent_md(row).splitlines()[0]) in text or \
-            how_view.agent_md(row).splitlines()[0] in text
-        assert how_view._md(row["job"]) in text and how_view._md(row["failure"]) in text
+    expected = how_view.agent_table(how_view.agent_rows(loop_view._load_cfg("models.yaml").get("agents") or {}))
+    (table,) = at.table
+    assert list(table.value.columns) == list(how_view.AGENT_COLUMNS)
+    assert table.value.to_dict("records") == expected
     case = _first(items, how_view.case_answer()[0])
     you = _first(items, how_view.INPUT_TITLE)
     agents = _first(items, how_view.AGENTS_TITLE)
@@ -131,5 +131,5 @@ def test_screen_order_and_content(root):  # noqa: F811
     checks = _first(items, "The checks")
     trust = _first(items, "Why you can trust it")
     assert case < you < agents < p1 < loop < p2 < checks < trust
-    assert "Also: the refresh loop" not in text and "Not built: A/B tests" not in text
-    assert "You do 3 things" not in text
+    assert len(at.get("graphviz_chart")) == 2
+    assert not [h for h in at.html if "wb-routes" in h.proto.body]

@@ -36,8 +36,9 @@ the user's own statement for this case.
   (2026-12-06). **[given]**
 - Multi-agent. **[built]** Each agent has one job; the table "Agents running" below shows, from
   code and config, what each does, why it exists, which evals check it and what happens when it fails.
-- Code checks run first and the judge model reads only the sentences that changed; a different
-  model judges than writes. **[built]** (pipeline/build/fix_loop.py, config/models.yaml)
+- Code checks run first and the judge reads only the sentences that changed. **[built]**
+  (pipeline/build/fix_loop.py) Which model each agent uses is in config/models.yaml and shown in
+  the table.
 
 ## Who the pages are for
 People deciding whether to study a programme at IU. Before they apply, they need five answers:
@@ -55,8 +56,11 @@ Where a visitor is in the journey changes the page. **[being built]**
   no_abitur, working_professional, career_changer, first_degree, cost) and the stages (exploring,
   comparing, deciding). The writer writes one hook per interest, and the hook check
   (hook_framing) runs on every one. A variation moves one section up, reorders the study-model cards
-  and offers a different tool; it never removes a section or a fact. The main button is always
-  "Studienplatz sichern"; only the second button changes by stage. An interest whose facts are
+  and offers a different tool; it never removes a section or a fact. The main button stays
+  "Studienplatz sichern" and only the second button changes by stage; the exception is the CTA-swap
+  test arm, where the brochure becomes the main button (pipeline/personalise/resolve.py). The
+  experiments that would use it are **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md,
+  Part D). An interest whose facts are
   missing is skipped and recorded with its reason. One view is chosen from the visitor's signals
   (pipeline/personalise/).
 - Not built yet **[planned]**: serving the right view per visitor, the consent bar, checks on each
@@ -89,14 +93,14 @@ Where a visitor is in the journey changes the page. **[being built]**
     (plan Part B).
 - Most traffic is paid (SEM) today. **[given]** SEO matters when we scale, so people can find us
   organically: keywords come from a keyword service where no fact means no keyword **[built]**
-  (docs/keyword_loop.md). A landing page type for paid traffic is **[planned]**
-  (docs/HANDOVER_UPDATE_01.md section 2.2, sea_landing).
+  (docs/keyword_loop.md). A landing page type for paid traffic exists only as an
+  earlier design (docs/HANDOVER_UPDATE_01.md section 2.2, sea_landing), cut with the reset.
 - Built for programme pages now. **[built]** One page type, the programme overview, is defined in
-  config/page_types.yaml with its sections, goal and next step as config. More page types
-  (study model, comparison, landing page) with the same gates are **[planned]**
-  (docs/HANDOVER_UPDATE_01.md sections 2.2 and 2.3). Page layers other than the overview were cut in
-  the reset of 2026-12-02 (docs/reset_checklist.md); today a study model shows as a card that links
-  to its iu.de page.
+  config/page_types.yaml with its sections, goal and next step as config. Other page types
+  (study model, comparison, landing page) and page layers were cut in the reset of 2026-12-02 and
+  may return (docs/reset_checklist.md); docs/HANDOVER_UPDATE_01.md sections 2.2 and 2.3 describe
+  them as an earlier design. Today a study model shows as a card that links to its iu.de page.
+  **[built]**
 
 ## IU's five principles, and where the code enforces them
 1. Never invent a fact → every sentence cites fact ids; a number not in the facts fails a hard gate;
@@ -106,7 +110,8 @@ Where a visitor is in the journey changes the page. **[being built]**
 3. One clear next step → a code check counts exactly one primary call to action. **[built]**
 4. Personalisation never pressures or misleads → the no-pressure gate runs on every text, and every
    personalised hook must pass the framing check (no number, claim or promise). The main button
-   never changes and a variation never removes a section. **[being built]** Part A is in code; checks
+   stays "Studienplatz sichern" outside the CTA-swap test arm, and a variation never removes a
+   section. **[being built]** Part A is in code; checks
    on each resolved view and no tracking before consent are **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B and C).
 5. Public data only → sources are public web pages; robots.txt is respected; no personal data is
    stored. **[built]**
@@ -121,13 +126,14 @@ Where a visitor is in the journey changes the page. **[being built]**
   asked, personalisation kicks in, especially on paid search pages. **[being built]** If wrong: the
   default view still answers the five questions.
 - **One overview page per programme.** Why: the brief asks for programme detail pages; one page that
-  shows every study model keeps facts in one place. If wrong: study-model pages are a planned page
-  type (docs/HANDOVER_UPDATE_01.md section 2.2).
+  shows every study model keeps facts in one place. If wrong: study-model pages may return
+  (docs/reset_checklist.md).
 - **iu.de is the main source; outside facts need an official source.** Why: IU's pages prove IU's own
   offer; claims about the outside world (careers, funding) need an independent official source.
   If wrong: more facts become gaps instead of text.
+- **A missing fact is a gap, never filled in.** Why: principle 1. If a gap matters, the user gets one
+  card asking for it; answers become brief facts.
 - **Agents decide, the user handles exceptions.** Why: the goal is a pipeline that scales to any
   programme without hand fixes. Every agent decision is logged with its reason and can be overruled.
 - **Plain Python that scales to any programme.** Why: programmes are data in config/programmes.yaml,
-  not names in code (tests/test_programme_agnostic.py). If wrong: new page types are added as config
-  (config/page_types.yaml) first.
+  not names in code (tests/test_programme_agnostic.py).

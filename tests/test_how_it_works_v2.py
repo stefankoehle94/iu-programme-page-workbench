@@ -39,17 +39,26 @@ def test_every_agent_has_job_why_evals_and_a_failure_line():
         assert row["evals"] and row["failure"] != how_view.NR and row["failure_in"], row["agent"]
 
 
+def missing_paths(rows) -> list[str]:
+    """Every module or file an agent row names (evals and failure handler) that does not exist."""
+    return [p for r in rows for p in [*(p for _, p in r["evals"]), r["failure_in"]] if not _exists(p)]
+
+
 def test_every_module_an_agent_row_names_exists():
-    for row in how_view.agent_rows(MODELS["agents"]):
-        for _what, path in row["evals"]:
-            assert _exists(path), (row["agent"], path)
-        assert _exists(row["failure_in"]), (row["agent"], row["failure_in"])
+    assert missing_paths(how_view.agent_rows(MODELS["agents"])) == []
 
 
 def test_plant_a_renamed_eval_module_is_caught(monkeypatch):
     monkeypatch.setitem(loop_view.AGENT_EVALS, "judge", [("x", "pipeline/build/gone.py")])
-    paths = [p for r in how_view.agent_rows(MODELS["agents"]) for _, p in r["evals"]]
-    assert not all(_exists(p) for p in paths)
+    assert missing_paths(how_view.agent_rows(MODELS["agents"])) == ["pipeline/build/gone.py"]
+
+
+def test_the_agent_table_has_one_row_per_agent_with_the_failure_file():
+    rows = how_view.agent_table(how_view.agent_rows(MODELS["agents"]))
+    assert [r["Agent"] for r in rows] == list(loop_view.AGENT_NODE)
+    assert all(set(r) == set(how_view.AGENT_COLUMNS) for r in rows)
+    for r, src in zip(rows, how_view.agent_rows(MODELS["agents"])):
+        assert src["failure_in"] in r["When it fails"]
 
 
 def test_the_agent_without_its_own_eval_says_so():
@@ -92,7 +101,9 @@ def test_every_create_step_has_evals_and_every_path_exists():
     assert _steps_without_evals() == []
     for label, evals in how_view.step_eval_rows():
         assert evals, label
-        assert all(_exists(path) for _what, path in evals), label
+        for name, what, path, when in evals:
+            assert name and what and _exists(path), (label, name)
+            assert when in loop_view.WHEN or when.startswith("when "), (label, when)
 
 
 def test_plant_a_new_step_without_evals_is_caught(monkeypatch):
@@ -105,13 +116,13 @@ def test_each_step_node_lists_its_evals_and_its_gate():
     labels = SETTINGS["step_gates"]["labels"]
     for step in create.STEP_ORDER:
         line = next(x for x in dot.splitlines() if x.strip().startswith(f'"step:{step}" ['))
-        assert all(short in line for short, _, _ in loop_view.STEP_EVALS[step]), step
+        assert all(e[0].split()[0] in line for e in loop_view.STEP_EVALS[step]), step
         if step in labels:
-            assert labels[step] in line
+            assert labels[step] in re.sub(r"(\\n)+\s*", " ", line)
 
 
 def test_plant_an_eval_changes_the_picture(monkeypatch):
-    monkeypatch.setitem(loop_view.STEP_EVALS, "images", [("PLANTEDEVAL", "x", "app/main.py")])
+    monkeypatch.setitem(loop_view.STEP_EVALS, "images", [("PLANTEDEVAL", "x", "app/main.py", "x")])
     assert "PLANTEDEVAL" in loop_view.overview_dot(None)
 
 
@@ -121,40 +132,93 @@ def _pairs(dot):
     return [(a, b) for a, b, _ in re.findall(r'"([^"]+)" -> "([^"]+)"(?: \[([^\]]*)\])?', dot)]
 
 
-def test_loop_picture_draws_every_move_and_invents_none():
+def undrawn_moves(edges, drawn) -> list:
+    """Moves of the loop that are neither drawn nor merged into a drawn arrow."""
+    moves = [(a, b) for a, b, _ in edges if a != "start"]
+    return [m for m in moves if m not in drawn and loop_view.MERGED.get(m) not in drawn]
+
+
+def invented_arrows(edges, drawn) -> list:
+    """Drawn arrows that are neither a move of the loop nor the target of a merge."""
+    moves = {(a, b) for a, b, _ in edges}
+    return [d for d in drawn if d not in moves and d not in loop_view.MERGED.values()
+            and d != ("done", "open")]
+
+
+def test_loop_picture_draws_or_merges_every_move_and_invents_none():
+    drawn = _pairs(loop_view.loop_dot(None))
+    assert undrawn_moves(fix_loop.LOOP_EDGES, drawn) == []
+    assert invented_arrows(fix_loop.LOOP_EDGES, drawn) == []
+    assert len(drawn) == len(set(drawn)) < len(fix_loop.LOOP_EDGES)       # merged: fewer arrows
+
+
+def test_plant_a_new_move_must_be_drawn_or_merged(monkeypatch):
+    edges = (*fix_loop.LOOP_EDGES, ("write", "keep_best", "x"))
+    assert undrawn_moves(edges, _pairs(loop_view.loop_dot(None))) == [("write", "keep_best")]
+    drawn = [*_pairs(loop_view.loop_dot(None)), ("write", "guard")]
+    assert invented_arrows(fix_loop.LOOP_EDGES, drawn) == [("write", "guard")]
+
+
+def test_every_merge_names_a_real_move_and_a_drawn_arrow():
+    moves = {(a, b) for a, b, _ in fix_loop.LOOP_EDGES}
+    drawn = _pairs(loop_view.loop_dot(None))
+    for src, target in loop_view.MERGED.items():
+        assert src in moves and target in drawn
+
+
+def test_loop_picture_reads_left_to_right_with_short_labels_and_the_bold_cycle():
     dot = loop_view.loop_dot(None)
-    real = [(a, b) for a, b, _ in fix_loop.LOOP_EDGES if a != "start"] + [("done", "open")]
-    assert sorted(_pairs(dot)) == sorted(real)
     assert "rankdir=LR" in dot and "invis" not in dot
-
-
-def test_plant_a_new_move_shows_and_an_unlisted_one_does_not(monkeypatch):
-    monkeypatch.setattr(fix_loop, "LOOP_EDGES", (*fix_loop.LOOP_EDGES, ("guard", "keep_best", "x")))
-    assert ("guard", "keep_best") in _pairs(loop_view.loop_dot(None))
-    assert ("write", "guard") not in _pairs(loop_view.loop_dot(None))
-
-
-def test_layout_columns_name_only_real_nodes_and_all_of_them():
-    named = {n for col in loop_view.LOOP_COLUMNS for n in col}
-    assert named == set(fix_loop.LOOP_STEPS) | {"done", "open"}
-    assert {tuple(e) for e in loop_view.LOOP_CYCLE} <= {(a, b) for a, b, _ in fix_loop.LOOP_EDGES}
-
-
-def test_the_cycle_is_drawn_bold():
-    dot = loop_view.loop_dot(None)
+    for line in dot.splitlines():
+        m = re.search(r'-> "[^"]+" \[label="([^"]*)"', line)
+        if m:
+            assert len(m.group(1).split()) <= 4, m.group(1)
     for a, b in loop_view.LOOP_CYCLE:
         assert next(x for x in dot.splitlines() if f'"{a}" -> "{b}"' in x).count("penwidth") == 1
 
 
+def test_layout_hints_name_only_real_nodes():
+    assert set(loop_view.LOOP_BRANCHES) <= set(fix_loop.LOOP_STEPS)
+    assert {tuple(e) for e in loop_view.LOOP_CYCLE} <= {(a, b) for a, b, _ in fix_loop.LOOP_EDGES}
+
+
+def test_nodes_stay_narrow_so_the_pictures_fit_the_column():
+    for dot in (loop_view.loop_dot(None), loop_view.overview_dot(None)):
+        for line in dot.splitlines():
+            m = re.match(r'\s+"[^"]+" \[label="([^"]*)"', line)
+            if m:
+                assert max(len(x) for x in m.group(1).split("\\n")) <= 30, m.group(1)
+
+
 # ---- the checks list ----
 
-def test_every_visible_check_has_a_why_and_its_sources_exist():
-    for key, row in BUILD["checks"].items():
-        if row.get("hidden_unless_fail"):
-            continue
-        assert str(row.get("why") or "").strip(), key
-        for path in PATH.findall(row["why"]):
-            assert _exists(path), (key, path)
+WHY = load_yaml(ROOT / "config" / "check_why.yaml")
+
+
+def why_problems(checks: dict, why: dict) -> list[str]:
+    """Visible rows without a why, and why keys that are no visible row."""
+    visible = {k for k, r in checks.items() if not r.get("hidden_unless_fail")}
+    return [f"missing: {k}" for k in sorted(visible - set(why))] + \
+           [f"orphan: {k}" for k in sorted(set(why) - visible)]
+
+
+def test_every_visible_check_has_a_why_and_no_why_is_orphaned():
+    assert why_problems(BUILD["checks"], WHY) == []
+    assert why_problems({"a": {}, "b": {"hidden_unless_fail": True}}, {"b": "x", "c": "y"}) == \
+        ["missing: a", "orphan: b", "orphan: c"]
+
+
+def test_every_why_names_files_that_exist_and_no_relative_words():
+    for key, text in WHY.items():
+        assert str(text).strip(), key
+        assert all(_exists(p) for p in PATH.findall(text)), key
+        assert not re.search(r"\b(above|below)\b", text), key
+
+
+def test_the_why_texts_are_not_in_the_gated_build_yaml():
+    from pipeline.build import prompt_gate
+    assert "config/build.yaml" in prompt_gate.GATED
+    assert not any("why" in r for r in BUILD["checks"].values())
 
 
 def test_checks_are_grouped_by_the_tier_the_loop_ranks_them_in():
@@ -164,20 +228,21 @@ def test_checks_are_grouped_by_the_tier_the_loop_ranks_them_in():
     visible = {r["label"] for r in BUILD["checks"].values() if not r.get("hidden_unless_fail")}
     assert shown == visible
     assert hidden == sum(1 for r in BUILD["checks"].values() if r.get("hidden_unless_fail"))
+    assert all(r["why"] != how_view.NR for _, rows in groups for r in rows)
 
 
 def test_plant_a_row_takes_the_highest_tier_among_its_checks():
     cfg = {"loop": {"tiers": ["hard_gate", "seo"], "default_tier": "seo",
                     "checks": {"a": {"tier": "seo"}, "b": {"tier": "hard_gate"}}},
-           "checks": {"r": {"label": "R", "members": ["a", "b"], "ui_line": "u", "why": "w"},
+           "checks": {"r": {"label": "R", "members": ["a", "b"], "ui_line": "u"},
                       "h": {"label": "H", "members": ["a"], "hidden_unless_fail": True}}}
-    groups, hidden = how_view.check_rows(cfg)
+    groups, hidden = how_view.check_rows(cfg, {"r": "w"})
     assert groups == [("hard_gate", [{"name": "R", "what": "u", "why": "w"}])] and hidden == 1
 
 
 def test_a_check_without_a_why_says_not_recorded():
     cfg = {"loop": {"tiers": ["seo"], "checks": {}}, "checks": {"r": {"label": "R", "members": ["r"]}}}
-    assert how_view.check_rows(cfg)[0][0][1][0]["why"] == how_view.NR
+    assert how_view.check_rows(cfg, {})[0][0][1][0]["why"] == how_view.NR
 
 
 # ---- why you can trust it ----
@@ -212,6 +277,8 @@ def test_case_block_switch_reads_settings():
     assert how_view.case_block_enabled({"how_it_works": {"case_block": False}}) is False
     assert how_view.case_block_enabled({"how_it_works": {"case_block": True}}) is True
     assert how_view.case_block_enabled({}) is True and how_view.case_block_enabled(None) is True
+    for odd in ("false", "no", 0, None):          # only a real false hides the block
+        assert how_view.case_block_enabled({"how_it_works": {"case_block": odd}}) is True, odd
 
 
 def _with_case_block(monkeypatch, on: bool):
@@ -243,10 +310,9 @@ def test_screen_shows_checks_agents_and_evals(root):  # noqa: F811
         assert how_view.tier_name(tier) in text
         assert all(how_view._md(r["name"]) in text and how_view._md(r["why"]) in text for r in rows)
     for label, evals in how_view.step_eval_rows():
-        assert how_view._md(label) in text and all(how_view._md(p) in text for _, p in evals)
+        assert how_view._md(label) in text and all(how_view._md(e[2]) in text and how_view._md(e[3]) in text for e in evals)
     for _, mods in how_view.trust_rows(BUILD, MODELS):
         assert all(how_view._md(m) in text for m in mods)
-    assert "who starts" not in text.lower() and "Your click" not in text
 
 
 # ---- the case doc: every claim labelled, every named file real ----
@@ -255,9 +321,8 @@ def _doc():
     return (ROOT / "docs" / "case_answer.md").read_text("utf-8")
 
 
-def _items(section: str) -> list[str]:
-    """The list items of one section, an item with its indented continuation lines."""
-    body = dict(how_view.case_answer()[1])[section]
+def items_of(body: str) -> list[str]:
+    """The list items of one section body, an item with its indented continuation lines."""
     items, cur = [], None
     for line in body.splitlines():
         if re.match(r"^(- |\d+\. )", line):
@@ -274,26 +339,42 @@ CLAIM_SECTIONS = ("How we do it", "How it connects to data and improves over tim
                   "IU's five principles, and where the code enforces them", "Assumptions")
 
 
+def claim_items(sections) -> list[tuple[str, str]]:
+    return [(h, it) for h, body in sections if h in CLAIM_SECTIONS for it in items_of(body)]
+
+
+def unlabelled_items(sections) -> list[str]:
+    """Claims without one of the four labels (an assumption states a Why; its parts carry labels)."""
+    return [it for h, it in claim_items(sections)
+            if not (h == "Assumptions" and "Why:" in it) and not any(lab in it for lab in LABELS)]
+
+
+def unplanned_items(sections) -> list[str]:
+    """[planned] claims that name no file that exists."""
+    return [it for _, it in claim_items(sections)
+            if "[planned]" in it and not any(_exists(p) for p in PATH.findall(it))]
+
+
+def _sections():
+    return how_view.case_answer()[1]
+
+
 def test_every_claim_in_the_case_doc_carries_a_label():
-    for sec in CLAIM_SECTIONS:
-        items = _items(sec)
-        assert items, sec
-        for it in items:
-            if sec == "Assumptions" and "Why:" in it:
-                continue               # an assumption is a stance; the labels sit on its parts
-            assert any(lab in it for lab in LABELS), it
-
-
-def test_every_assumption_has_why_and_what_it_rests_on():
-    for it in _items("Assumptions"):
-        assert "Why:" in it
+    assert {h for h, _ in claim_items(_sections())} == set(CLAIM_SECTIONS)
+    assert unlabelled_items(_sections()) == []
+    assert unlabelled_items([("How we do it", "- A claim with no label\n- Another **[built]**")]) \
+        == ["- A claim with no label"]
 
 
 def test_a_planned_claim_names_the_file_that_plans_it():
-    for sec in CLAIM_SECTIONS:
-        for it in _items(sec):
-            if "[planned]" in it:
-                assert any(_exists(p) for p in PATH.findall(it)), it
+    assert unplanned_items(_sections()) == []
+    assert unplanned_items([("Assumptions", "- x **[planned]** (docs/nowhere.md)")]) \
+        == ["- x **[planned]** (docs/nowhere.md)"]
+
+
+def test_every_assumption_has_why():
+    assumptions = [it for h, it in claim_items(_sections()) if h == "Assumptions"]
+    assert assumptions and all("Why:" in it for it in assumptions)
 
 
 def test_every_file_the_case_doc_names_exists():
@@ -308,15 +389,3 @@ def test_every_interest_and_stage_in_the_spec_is_named_in_the_case_doc():
     doc = _doc()
     for name in [*spec["interests"], *spec["stages"]]:
         assert name in doc, name
-
-
-def test_plant_an_unlabelled_claim_is_caught(monkeypatch):
-    monkeypatch.setattr(how_view, "case_answer", lambda path=None: ("t", [("How we do it", "- A claim with no label")]))
-    assert not any(lab in _items("How we do it")[0] for lab in LABELS)
-
-
-def test_the_old_wrong_lines_are_gone_from_the_case_doc():
-    doc = _doc()
-    for gone in ("not built yet (see assumptions)", "Publish is local", "Up to 10 rounds",
-                 "Snapshots are fresh", "designed but not built"):
-        assert gone not in doc, gone

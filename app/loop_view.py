@@ -333,28 +333,32 @@ def running_step(p) -> str | None:
 # settings step_gates) and the evals that check it (STEP_EVALS below); 2 the build loop
 # (pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES).
 
-STEP_NOTES = {"research": "iu.de + allowed sources", "facts": "facts with quotes",
-              "images": "IU pictures", "seo": "keyword plan"}
-# The evals that check each create step: (short line for the picture, what it checks, the module
-# or file that does it). tests/test_how_it_works_v2.py: every create step has entries and every
-# path exists, so a renamed module or a new step fails a test instead of a stale screen.
+# The evals that check each create step: (short name for the picture, what it checks, the module
+# or file that does it, when it runs). tests/test_how_it_works_v2.py: every create step has
+# entries, every path exists and every "when" is one of WHEN, so a renamed module or a new step
+# fails a test instead of a stale screen.
+WHEN = ("every run", "before a real build", "in the test suite, offline", "on demand, from the command line")
 STEP_EVALS = {
-    "research": [("source evals", "a new source host must pass a fixed list before its pages are used",
-                  "pipeline/source_evals.py")],
-    "facts": [("extractor evals", "precision and recall of the extractor on labelled facts",
-               "pipeline/extractor_evals.py"),
-              ("fact checks", "each fact against its quote: extra words, negation, wrong degree",
-               "pipeline/fact_decide.py")],
+    "research": [("source evals", "a new source host is used only after it passes a fixed list "
+                  "(python -m pipeline.run source-evals); hosts a person lists in "
+                  "config/sources.yaml are used as listed", "pipeline/source_evals.py",
+                  "when a new host is first needed")],
+    "facts": [("fact checks", "each fact against its quote: extra words, negation, wrong degree",
+               "pipeline/fact_decide.py", WHEN[0]),
+              ("extractor evals", "precision and recall of the extractor on labelled facts; the "
+               "test suite fails when the extractor prompt changed without a passing run",
+               "pipeline/extractor_evals.py", WHEN[2])],
     "images": [("image fit", "a picture must fit this programme and slot; every skip is logged "
-                "with its rule", "pipeline/images/select.py")],
+                "with its rule", "pipeline/images/select.py", WHEN[0])],
     "seo": [("keyword file check", "no fact, no keyword; the keyword file is validated before "
-             "it is written", "pipeline/keywords/service.py")],
-    "write": [("build-loop checks", "every page check, hard gates first (config/build.yaml loop)",
-               "config/build.yaml"),
+             "it is written", "pipeline/keywords/service.py", WHEN[0])],
+    "write": [("page checks", "every page check, hard gates first, every round",
+               "config/build.yaml", WHEN[0]),
+              ("prompt/rule gate", "a changed prompt or rule must pass the loop evals (and the "
+               "judge evals when the judge prompt changed) before a real build",
+               "pipeline/build/prompt_gate.py", WHEN[1]),
               ("check evals", "each check is proven by a planted-bad and a known-good page",
-               "pipeline/build/evals.py"),
-              ("prompt and rule gate", "a changed prompt or rule must pass the judge and "
-               "loop evals before a real build", "pipeline/build/prompt_gate.py")],
+               "pipeline/build/evals.py", WHEN[2])],
 }
 
 
@@ -378,7 +382,7 @@ AGENT_WHY = {
     "extractor": "Facts are the only thing a page may say, so reading them from the sources is "
                  "its own job, kept apart from writing.",
     "writer": "One draft from the saved facts keeps later rounds cheap: they patch it.",
-    "judge": "The checker is not the writer: a different model reads the claims.",
+    "judge": "The checker is not the writer: it reads the claims separately from the draft.",
     "reviser": "It fixes only what the checks flagged, so a fix does not rewrite what already "
                "passed.",
     "fresh_check": "A reader with no memory of the earlier rounds catches what the round-by-round "
@@ -391,13 +395,13 @@ AGENT_EVALS = {
                        "app/chat_evals.py")],
     "extractor": [("precision and recall on labelled facts", "pipeline/extractor_evals.py"),
                   ("each extracted fact checked against its quote", "pipeline/fact_decide.py")],
-    "writer": [("the loop's planted-failure cases must be fixed with the current prompt "
+    "writer": [("the page checks in config/build.yaml, every round", "config/build.yaml"),
+               ("the loop's planted-failure cases must be fixed with the current prompt "
                 "(E1)", "pipeline/build/prompt_gate.py"),
                ("every page check has a planted-bad page that must fail it",
                 "pipeline/build/evals.py")],
-    "judge": [("labelled sentences graded against the judge's verdicts; below the pass "
-               "rate the prompt is rejected (E2)", "pipeline/build/prompt_gate.py"),
-              ("judge evals on labelled sentences", "pipeline/build/evals.py")],
+    "judge": [("the labelled sentence set (E2): below the pass rate the judge prompt is "
+               "rejected", "pipeline/build/evals.py")],
     "reviser": [("planted failing pages must be fixed within the round cap (E1)",
                  "pipeline/build/prompt_gate.py"),
                 ("the regression guard reverts a patch that breaks a check of equal or higher "
@@ -418,16 +422,16 @@ AGENT_FAILS = {
                   "pipeline/facts.py). Not logged in stops the run and saves nothing."),
     "writer": ("pipeline/build/agents.py", "An empty or malformed answer, a timeout or an "
                "overload is asked once more after {retry_pause} s. A second failure ends "
-               "the build with the error shown on the page (loop_view.error_line); not logged "
+               "the build with the error shown on the page's Workbench view (loop_view.error_line); not logged "
                "in is never retried and stops the run."),
     "judge": ("pipeline/build/agents.py", "Same as the writer: one retry after {retry_pause} "
-              "s, then the build ends with the error shown on the page."),
+              "s, then the build ends with the error shown on the page's Workbench view."),
     "reviser": ("pipeline/build/agents.py", "Same as the writer: one retry after "
-                "{retry_pause} s, then the build ends with the error shown on the page. A "
+                "{retry_pause} s, then the build ends with the error shown on the page's Workbench view. A "
                 "page-speed fix that fails mid-way restores the earlier page "
                 "(pipeline/build/command.py)."),
     "fresh_check": ("pipeline/build/agents.py", "Same as the writer: one retry after "
-                    "{retry_pause} s, then the build ends with the error shown on the page."),
+                    "{retry_pause} s, then the build ends with the error shown on the page's Workbench view."),
 }
 # the model a call really gets when it differs from its own entry: none since command.py passes
 # fresh_check to the loop (Control 2026-12-04)
@@ -454,10 +458,6 @@ def _q(text: str) -> str:
     return str(text).replace('"', '\\"')
 
 
-def _tries_text(n: int) -> str:
-    return "no re-run" if not n else f"{n} re-run" + ("s" if n != 1 else "")
-
-
 def _load_cfg(name: str) -> dict:
     import yaml
     from pathlib import Path
@@ -478,32 +478,39 @@ def _dot(out: list, name: str, label: str, models: dict, mark: bool, extra: str 
     out.append(f'  "{name}" [label="{text}"{extra}];')
 
 
-def overview_dot(step=None, models: dict | None = None, tries: dict | None = None) -> str:
-    """Picture 1: Define, the create steps, Publish: one plain left-to-right chain. Each step
-    before Write shows its gate, how often it may re-run and the evals that check it
-    (STEP_EVALS); Write is the build loop (picture 2), marked while it runs."""
+def _wrap(text: str, width: int) -> str:
+    """Text wrapped to short lines, joined with DOT's own line break."""
+    import textwrap
+    return "\\n".join(_q(x) for x in textwrap.wrap(str(text), width) or [""])
+
+
+NODE_WIDTH = 18          # characters per line in a picture node: keeps both pictures narrow
+
+
+def overview_dot(step=None, models: dict | None = None) -> str:
+    """Picture 1: Define, the create steps, Publish: one plain left-to-right chain. A step node
+    shows only its name, its gate and the names of its evals (STEP_EVALS), a few short lines;
+    the detail is in the list under the picture (how_view.step_eval_rows). Write is the build
+    loop (picture 2), marked while it runs. Re-runs are in the caption."""
     from pipeline.create import STEP_LABEL, STEP_ORDER
     rules = (_load_cfg("settings.yaml").get("step_gates") or {}).get("labels") or {}
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
-    if tries is None:
-        tries = (_load_cfg("settings.yaml").get("step_gates") or {}).get("tries") or {}
     running = _running_set(step)
-    out = ["digraph overview {", "  rankdir=LR; nodesep=0.3; ranksep=0.5;",
-           '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=12];',
+    out = ["digraph overview {", "  rankdir=LR; nodesep=0.25; ranksep=0.35;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];']
-    _dot(out, "define", "Define\\nchat, page request", models, False)
+    _dot(out, "define", "Define\\nchat", models, False)
     for s in STEP_ORDER:
-        evals = "".join("\\n+ " + _q(e[0]) for e in STEP_EVALS.get(s, []))
+        evals = "".join("\\n+ " + _wrap(e[0], NODE_WIDTH - 2).replace("\\n", "\\n  ")
+                        for e in STEP_EVALS.get(s, []))
         if s == "write":
-            _dot(out, "step:write", "Build loop\\nsee picture 2" + evals, models, bool(running),
+            _dot(out, "step:write", "Build loop\\n(picture 2)" + evals, models, bool(running),
                  ', fillcolor="#e8e3ff"')
             continue
-        gate = (f"\\ngate: {rules[s]}\\n{_tries_text(int(tries.get(s, 0)))}"
-                if s in rules else "")
-        _dot(out, f"step:{s}",
-             f"{STEP_LABEL[s]}\\n{STEP_NOTES.get(s, '')}{gate}{evals}", models, False,
+        gate = ("\\ngate: " + _wrap(rules[s], NODE_WIDTH - 6).replace("\\n", "\\n  ")) if s in rules else ""
+        _dot(out, f"step:{s}", f"{_q(STEP_LABEL[s])}{gate}{evals}", models, False,
              ', fillcolor="#e3f2fd"')
-    _dot(out, "publish", "Publish (local)\\nthe user clicks", models, False)
+    _dot(out, "publish", "Publish\\n(local)", models, False)
     chain = ["define", *[f"step:{s}" for s in STEP_ORDER], "publish"]
     for a, b in zip(chain, chain[1:]):
         out.append(f'  "{a}" -> "{b}";')
@@ -511,17 +518,51 @@ def overview_dot(step=None, models: dict | None = None, tries: dict | None = Non
     return "\n".join(out)
 
 
-# Layout only (never edges): the loop reads left to right in these columns. A column is a list of
-# nodes drawn one above the other; the bold edges are the cycle itself.
-LOOP_COLUMNS = (("write",), ("checks",), ("guard",), ("decide",),
-                ("fresh_check", "revise", "other_approach", "keep_best"), ("done", "open"))
+# The drawing of the loop (layout and merging only, never a new move). LOOP_EDGES has 16 moves; the
+# picture draws fewer arrows: every move is drawn directly, or stands in MERGED for the arrow
+# that carries it. tests/test_how_it_works_v2.py fails on a move that is neither, and on an
+# arrow that is neither a move nor a merge target.
+#   guard -> decide twice (kept / undone): one arrow, both outcomes go to decide.
+#   fresh_check -> revise / other_approach / keep_best: pipeline/build/fix_loop.py's loop treats
+#   the fresh check's findings as failures and applies decide's own rules (revise, other approach
+#   on the same findings, keep_best when rounds are used), so one arrow back to decide stands
+#   for the three (fix_loop LOOP_EDGES comments: "findings join the list", "the same findings
+#   again", "rounds used, or the same failures again").
+MERGED = {("fresh_check", "revise"): ("fresh_check", "decide"),
+          ("fresh_check", "other_approach"): ("fresh_check", "decide"),
+          ("fresh_check", "keep_best"): ("fresh_check", "decide")}
+# short edge labels for the picture (3 to 4 words at most); the reasons are in the step text
+LOOP_SHORT = {("checks", "decide"): "first round", ("checks", "guard"): "after a patch",
+              ("guard", "decide"): "kept or undone", ("decide", "fresh_check"): "all pass",
+              ("decide", "revise"): "checks fail", ("decide", "other_approach"): "same again",
+              ("decide", "keep_best"): "rounds used",
+              ("fresh_check", "done"): "agrees", ("fresh_check", "decide"): "findings: same rules",
+              ("other_approach", "revise"): "another way", ("keep_best", "done"): "best page",
+              ("done", "open"): "not released"}
+# the bold cycle: checks, guard, decide, reviser, and back to the checks
 LOOP_CYCLE = {("checks", "guard"), ("guard", "decide"), ("decide", "revise"), ("revise", "checks")}
+# layout only: the row write, checks, guard, decide runs left to right; the reviser and the exits
+# share the next column, so the bold cycle reads decide -> reviser -> back to the checks
+LOOP_BRANCHES = ("fresh_check", "revise", "other_approach", "keep_best")
+
+
+def loop_arrows(loop_edges) -> list[tuple[str, str]]:
+    """The arrows the picture draws, in order: each move once, merged moves as their target."""
+    out = []
+    for a, b, _ in loop_edges:
+        if a == "start":
+            continue
+        pair = MERGED.get((a, b), (a, b))
+        if pair not in out:
+            out.append(pair)
+    return out + [("done", "open")]
 
 
 def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = None) -> str:
     """Picture 2: the build loop's own steps and moves (pipeline/build/fix_loop.py), each agent
-    with its model; the step a running build is on is marked. Left to right; the bold arrows
-    are the loop (checks, guard, decide, reviser, back to checks), the dashed ones leave it."""
+    with its model; the step a running build is on is marked. The main cycle is one row, left to
+    right (bold arrows, the last one back to the checks); the exits hang below it as short
+    branches (dashed): release, another approach, keep the best page."""
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     if max_rounds is None:
         max_rounds = int(_load_cfg("settings.yaml").get("max_rounds", 3))
@@ -529,32 +570,27 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     loop_steps, loop_edges = loop_parts()
     from app.how_view import tier_order_text
     tiers = tier_order_text(_load_cfg("build.yaml"))
-    out = ["digraph loop {", "  rankdir=LR; nodesep=0.35; ranksep=0.7; newrank=true;",
-           '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=12];',
+    out = ["digraph loop {", "  rankdir=LR; nodesep=0.3; ranksep=0.45;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];',
-           f'  label="Build loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=12;']
+           f'  label="Loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=11;']
     for name, label in loop_steps.items():
-        _dot(out, name, label, models, name in running)
-    _dot(out, "done", "Release decision\\nfresh check first", models, False,
-         ', fillcolor="#eeeeee"')
-    _dot(out, "open", "Checks still open\\nstop card for the user", models, False,
-         ', fillcolor="#ffffff", style="rounded,dashed"')
-    for col in LOOP_COLUMNS:                       # layout hint: which nodes share a column
-        names = [n for n in col if n in loop_steps or n in ("done", "open")]
-        if len(names) > 1:
-            out.append("  { rank=same; " + " ".join(f'"{n}";' for n in names) + " }")
-    for a, b, label in loop_edges:
-        if a == "start":
-            continue
-        attrs = ([f'label="{_q(label)}"'] if label else [])
+        text = _wrap(label.split(":")[0] if name == "other_approach" else label, NODE_WIDTH)
+        mark = "\\n(running now)" if name in running else ""
+        out.append(f'  "{name}" [label="{text}{_agent_lines(name, models)}{mark}"'
+                   + (', fillcolor="#ffd54f", penwidth=2' if name in running else "") + "];")
+    out.append('  "done" [label="Release decision", fillcolor="#eeeeee"];')
+    out.append('  "open" [label="Checks still open:\\nstop card", fillcolor="#ffffff", style="rounded,dashed"];')
+    out.append("  { rank=same; " + " ".join(f'"{n}";' for n in LOOP_BRANCHES) + " }")
+    for a, b in loop_arrows(loop_edges):
+        attrs = [f'label="{_q(LOOP_SHORT[(a, b)])}"'] if (a, b) in LOOP_SHORT else []
         if (a, b) in LOOP_CYCLE:
             attrs.append("penwidth=2.2")
-        elif b in ("keep_best", "done"):
+        elif b in ("done", "keep_best", "open") or a == "fresh_check":
             attrs.append("style=dashed")
         if (a, b) == ("revise", "checks"):
             attrs.append("constraint=false")
         out.append(f'  "{a}" -> "{b}"' + (f" [{', '.join(attrs)}]" if attrs else "") + ";")
-    out.append('  "done" -> "open" [style=dashed, label="not released"];')
     out.append("}")
     return "\n".join(out)
 
