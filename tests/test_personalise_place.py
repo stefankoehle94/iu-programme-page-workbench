@@ -25,15 +25,14 @@ def page():
     return p
 
 
-def test_choice_beats_link(page):
-    r = place({"intent": "cost", "choice": "no_abitur"}, SPEC, page)
-    assert r["interest"] == "no_abitur"
+def test_profile_beats_link(page):
+    s = {"intent": "cost", "profile": {"interest": "no_abitur"}}
+    assert place(s, SPEC, page)["interest"] == "no_abitur"
 
 
-def test_profile_beats_link_but_not_choice(page):
-    s = {"intent": "cost", "profile": {"interest": "career_changer"}}
-    assert place(s, SPEC, page)["interest"] == "career_changer"
-    assert place({**s, "choice": "no_abitur"}, SPEC, page)["interest"] == "no_abitur"
+def test_choice_signal_is_ignored(page):
+    assert place({"intent": "cost", "choice": "no_abitur"}, SPEC, page)["interest"] == "cost"
+    assert place({"choice": "no_abitur"}, SPEC, page)["interest"] == "default"
 
 
 def test_link_intent_used(page):
@@ -65,7 +64,7 @@ def test_lead_token_is_deciding(page):
     assert place({"lead_token": ""}, SPEC, page)["stage"] == "exploring"
 
 
-@pytest.mark.parametrize("key", ["intent", "stage", "ch", "choice"])
+@pytest.mark.parametrize("key", ["intent", "stage", "ch"])
 def test_hostile_values_ignored(page, key):
     raw = "<script>alert(1)</script>"
     r = place({key: raw}, SPEC, page)
@@ -137,13 +136,13 @@ def test_link_kind_keeps_referrer_category(page):
     assert r["channel"] == "ai_assistant" and r["stage"] == "deciding"
 
 
-def test_unoffered_choice_falls_through_to_next_signal(page):
+def test_unoffered_profile_interest_falls_through_to_next_signal(page):
     p = json.loads(json.dumps(page))
     p["variants"]["slots"]["hero_hook"]["alternatives"].pop("first_degree", None)
-    r = place({"choice": "first_degree", "intent": "cost"}, SPEC, p)
+    r = place({"profile": {"interest": "first_degree"}, "intent": "cost"}, SPEC, p)
     assert r["interest"] == "cost"
     assert any("not offered" in x for x in r["reasons"])
-    assert place({"choice": "first_degree"}, SPEC, p)["interest"] == "default"
+    assert place({"profile": {"interest": "first_degree"}}, SPEC, p)["interest"] == "default"
 
 
 def test_hostile_profile_values(page):
