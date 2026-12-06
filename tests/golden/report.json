@@ -1533,7 +1533,7 @@
         {
           "key": "variations",
           "label": "Variations",
-          "status": "not_run",
+          "status": "pass",
           "checks": []
         },
         {

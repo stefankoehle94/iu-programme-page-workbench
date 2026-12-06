@@ -71,7 +71,8 @@ def test_default_only_page_runs(env):
     plain = {g.name: status(g) for g in run_gates(
         base, html, env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG, **fx.gate_cfg(),
         judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY, keyword_map=fx.keyword_map_primary())}
-    assert {n: status(g) for n, g in res.items()} == plain
+    # (primary_cta_label is the one extra check: the label rule applies on every variants page)
+    assert {n: status(g) for n, g in res.items() if n != "primary_cta_label"} == plain
 
 
 def test_page_without_variants_unchanged(env):

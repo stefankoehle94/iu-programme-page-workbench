@@ -315,16 +315,26 @@ def group_checks(rows: list[dict], groups: list[dict], catalogue: dict | None = 
     the rows are first merged into catalogue rows (catalogue_rows). A group's status is its
     worst member (fail > not_run > pass); a group with no member here is not_run. A row no
     group lists goes into a last group "ungrouped" (never silently dropped)."""
+    row_status = {}
     if catalogue:
+        by_name = {r.get("name"): r.get("status") or "not_run" for r in rows}
+        row_status = {k: _worst([by_name.get(m, "not_run") for m in c.get("members") or []])
+                      for k, c in catalogue.items()
+                      if not (c.get("only_with_variants")
+                              and not any(m in by_name for m in c.get("members") or []))}
         rows = catalogue_rows(rows, catalogue)
     out, seen = [], set()
     for g in groups or []:
         listed = list(g.get("checks") or [])
+        if catalogue and listed and all(k in catalogue and k not in row_status for k in listed):
+            continue                  # a group of only_with_variants checks, none ran: no group
         members = sorted((r for r in rows if r.get("name") in set(listed)),
                          key=lambda r: listed.index(r["name"]))
         seen |= {r.get("name") for r in members}
         out.append({"key": g["key"], "label": g["label"],
-                    "status": _worst([r.get("status") or "not_run" for r in members]),
+                    # a hidden passing row is not listed, but it still counts for its group
+                    "status": _worst([row_status.get(k, "not_run") for k in listed if k in row_status]
+                                     or [r.get("status") or "not_run" for r in members]),
                     "checks": members})
     rest = [r for r in rows if r.get("name") not in seen]
     if rest:

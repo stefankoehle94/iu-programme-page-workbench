@@ -260,5 +260,52 @@ def test_wrong_primary_label_fails_in_every_view(env):
 
 
 def test_variants_page_without_facts_input_is_not_run_never_pass(env):
+    html = render(swap_page(), env["facts"], env["urls"], build_cfg=fx.legacy_build_cfg())
+    out = {g.name: g for g in run_view_gates(
+        swap_page(), html, {}, fx.ALLOWED, env["urls"], fx.SOURCES_CFG, **fx.gate_cfg(),
+        judge=fx.judge_ok(swap_page()), glossary=fx.CLEAN_GLOSSARY,
+        keyword_map=fx.keyword_map_primary())}
+    assert status(out["variant_spec_fits"]) == "not_run"
+    assert out["variant_spec_fits"].issues[0].startswith("not run:")
+
+
+def test_spec_none_loads_the_default_spec(env):
     res = gates(swap_page(), env, spec=None)
-    assert status(res["variant_spec_fits"]) != "pass"
+    assert status(res["variant_spec_fits"]) == "pass"
+
+
+def test_default_only_variants_page_gets_only_the_label_check(env):
+    p = with_variants(fx.good_page(), interests=("default",), arms=False)
+    p["cta"]["label"] = BROCHURE                      # brochure as primary, no swap arm
+    res = gates(p, env, spec=SPEC)
+    assert status(res["primary_cta_label"]) == "fail"
+    assert not {"same_facts_every_view", "variant_spec_fits"} & set(res)
+
+
+# ---------- the Variations group in the report ----------
+
+def _rows(**st):
+    return [{"name": n, "status": s} for n, s in st.items()]
+
+
+def _group(rows):
+    from pipeline.build.loop import group_checks
+    cfg = fx.real_build_cfg()
+    out = group_checks(rows, cfg["check_groups"], cfg["checks"])
+    return next((g for g in out if g["key"] == "variations"), None)
+
+
+def test_variations_group_passes_when_hidden_members_passed():
+    g = _group(_rows(**{n: "pass" for n in NAMES}))
+    assert g and g["status"] == "pass"
+
+
+def test_variations_group_fails_or_not_run_from_its_members():
+    assert _group(_rows(same_facts_every_view="pass", variant_spec_fits="pass",
+                        primary_cta_label="fail"))["status"] == "fail"
+    assert _group(_rows(same_facts_every_view="pass", variant_spec_fits="not_run",
+                        primary_cta_label="pass"))["status"] == "not_run"
+
+
+def test_no_variations_group_on_a_page_without_variants():
+    assert _group(_rows(du="pass")) is None

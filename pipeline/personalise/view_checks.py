@@ -17,7 +17,6 @@ from pipeline.personalise import checks as vc
 from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve
 
 log = logging.getLogger(__name__)
-_LOAD: dict = {}      # run_view_gates(spec=...) not given: load config/personalisation.yaml
 _ORDER = {"pass": 0, "not_run": 1, "fail": 2}
 
 
@@ -82,7 +81,7 @@ def _merge(name: str, rows: list[tuple[str, bool, CheckResult]], crashed: list[s
 
 
 def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
-                   sources_cfg: dict, *, source_info: dict | None = None, spec: dict | None = _LOAD,
+                   sources_cfg: dict, *, source_info: dict | None = None, spec: dict | None = None,
                    **kw) -> list[CheckResult]:
     from pipeline.build.gates import not_run, run_gates
     from pipeline.build.render import render
@@ -91,7 +90,7 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
     kw.pop("fit", None)                       # the caller's keyword_fit is of the whole page
     judge = kw.pop("judge", None)
     # a page that shows nothing but its default (no other interest, no test arm) varies nothing:
-    # it is checked like today's page, without the variation checks
+    # it gets the primary label rule (true everywhere) but not same_facts / variant_spec_fits
     varies = any(a or i != DEFAULT for i, _, a, _ in _view_list(page))
     entries: list[tuple[str, bool, list[CheckResult]]] = []
     views: dict = {}                          # every view that was built, for same_facts_every_view
@@ -110,8 +109,7 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
             for h in htmls:
                 entries.append((label, bool(arms), run_gates(view, h, facts_by_id, allowed, source_urls,
                                                              sources_cfg, judge=vj, **kw)
-                                + ([vc.check_primary_cta_label(h, view["view"]["arms"], kw.get("build_cfg"), rules)]
-                                   if varies else [])))
+                                + [vc.check_primary_cta_label(h, view["view"]["arms"], kw.get("build_cfg"), rules)]))
         except Exception as e:     # noqa: BLE001 - a view that cannot be built is "not run", never a pass
             crashed.append(f"{label} could not be built ({type(e).__name__}: {e})")
     if not entries:
@@ -123,7 +121,7 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
         return out
     # once per page, not merged per view
     same = vc.check_same_facts_every_view(views.get((DEFAULT, STAGES[0])) or {}, views)
-    if spec is _LOAD:
+    if spec is None:                  # no spec given: the one in config/personalisation.yaml
         from pipeline.personalise.spec import load_spec
         try:
             spec = load_spec()
