@@ -17,6 +17,7 @@ import pytest
 import yaml
 
 from pipeline.build.command import build
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FAKE = {"writer": "fake-writer", "judge": "fake-judge", "reviser": "fake-reviser"}
@@ -74,7 +75,7 @@ def make_root(tmp_path: Path, slugs, extra_programme=None) -> Path:
     decision logs. Optionally one more programme in programmes.yaml only."""
     root = tmp_path / "root"
     shutil.copytree(ROOT / "config", root / "config")
-    models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
+    models = read_yaml(root / "config/models.yaml")
     models["agents"].update({**FAKE, "fresh_check": FAKE["judge"]})   # the fresh check is a judge call
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     for sub in ("facts", "keywords", "decisions"):
@@ -88,7 +89,7 @@ def make_root(tmp_path: Path, slugs, extra_programme=None) -> Path:
         (root / "data/sources" / meta.parent.name).mkdir(parents=True, exist_ok=True)
         shutil.copy(meta, root / "data/sources" / meta.parent.name / "meta.json")
     if extra_programme:
-        cfg = yaml.safe_load((root / "config/programmes.yaml").read_text(encoding="utf-8"))
+        cfg = read_yaml(root / "config/programmes.yaml")
         cfg["programmes"].append(extra_programme)
         (root / "config/programmes.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True),
                                                      encoding="utf-8")

@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from pipeline.build import blocks as B
 from pipeline.build.basics_checks import check_layer_cards
 from pipeline.build.gates import status
+from pipeline.util import read_yaml
 
 IU = "https://www.iu.de/bachelor/x/"
 
@@ -131,7 +132,7 @@ def test_finder_single_model_has_no_model_question():
 def test_interactive_kind_from_config():
     import yaml
     from pathlib import Path
-    pt = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/page_types.yaml").read_text(encoding="utf-8"))
+    pt = read_yaml(Path(__file__).resolve().parent.parent / "config/page_types.yaml")
     assert pt["page_types"]["overview"]["interactive"] in B.INTERACTIVE_KINDS
     from pipeline.build.render import render
     from tests.test_basics_prompts import basics_page
@@ -251,7 +252,7 @@ def test_plant_a_faq_word_does_not_fail_mock_honest():
     from tests.test_basics_prompts import basics_page
     import yaml
     from pathlib import Path
-    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(Path(__file__).resolve().parent.parent / "config/build.yaml")
     html = render(basics_page(two_model_facts())).replace("</main>", "<p>Deine Unterlagen werden per Post gesendet.</p></main>")
     assert status(check_mock_honest(html, cfg)) == "pass"
 

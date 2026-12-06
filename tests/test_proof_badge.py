@@ -8,16 +8,16 @@ Switch-off proof: without the exception in config the same iu.de badge is reject
 """
 from pathlib import Path
 
-import yaml
 
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import (build_fact_file, exception_problems, load_exceptions, load_fields,
                             merge_with_previous, validate_fact)
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = "2026-12-04T09:00:00Z"
-CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(ROOT / "config" / "sources.yaml")
 REASON = "proof badge as shown on iu.de (the user 2026-12-04)"
 BODY = ('<html><body><img alt="Award Top Hochschule 2026" src="a.png">'
         "<p>4,6 von 5 Sternen bei FernstudiumCheck</p><p>Ab 259 Euro im Monat studieren.</p>"

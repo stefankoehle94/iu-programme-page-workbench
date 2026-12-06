@@ -7,7 +7,6 @@ recognition and FAQ answers."""
 import copy
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build import guide_checks as G
@@ -17,10 +16,11 @@ from pipeline.build.render import render
 from tests.planted_errors.build import fixtures as fx
 from tests.test_basics_images_lead import contract_facts
 from tests.test_basics_prompts import basics_page
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = fx.real_build_cfg()
-RULES = yaml.safe_load((ROOT / "config/text_rules.yaml").read_text(encoding="utf-8"))
+RULES = read_yaml(ROOT / "config/text_rules.yaml")
 
 
 def dated(fs, day="2026-11-20"):

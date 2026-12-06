@@ -21,6 +21,7 @@ import yaml
 
 from tests.planted_errors.build import fixtures as fx
 from tests.planted_errors.build import fixtures_price_gap as fpg
+from pipeline.util import read_yaml
 
 ROOT = fx.ROOT
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build_price_gap"
@@ -29,7 +30,7 @@ EXCUSED = [{"check": "price_label", "fields": ["price"], "because": "top-fact ga
 
 
 def test_real_build_yaml_has_the_excuse():
-    cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "build.yaml")
     assert cfg["not_run_when_gap"] == {"price_label": ["price"]}
     assert "price" in yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["top_facts"]
 
@@ -118,7 +119,7 @@ def test_decision_says_what_blocked_it(tmp_path):
 
 def test_real_config_not_run_when_gap_maps_checks_to_lists_of_fields():
     import yaml
-    cfg = yaml.safe_load((fx.ROOT / "config/build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(fx.ROOT / "config/build.yaml")
     for check, fields in cfg["not_run_when_gap"].items():
         assert isinstance(fields, list) and fields and all(isinstance(f, str) for f in fields), check
 
@@ -126,7 +127,7 @@ def test_real_config_not_run_when_gap_maps_checks_to_lists_of_fields():
 def test_every_short_name_in_programmes_yaml_is_text():
     """YAML reads `short_name: no` as False; a short name must be quoted text."""
     import yaml
-    progs = yaml.safe_load((fx.ROOT / "config/programmes.yaml").read_text(encoding="utf-8"))
+    progs = read_yaml(fx.ROOT / "config/programmes.yaml")
     for p in progs["programmes"]:
         if "short_name" in p:
             assert isinstance(p["short_name"], str) and p["short_name"].strip(), p["slug"]

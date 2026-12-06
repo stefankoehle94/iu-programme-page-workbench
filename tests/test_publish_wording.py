@@ -3,9 +3,9 @@ cannot publish, we can leave the button in there but be clear that this is not a
 publishing anything anywhere"). A/B winners: auto-promote is decided, not built yet."""
 from pathlib import Path
 
-import yaml
 
 from app.refresh_view import LOCAL_PUBLISH
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).parent.parent
 
@@ -39,6 +39,6 @@ def test_ready_status_label_says_local():
 
 
 def test_write_step_hint_mentions_local_publish():
-    steps = yaml.safe_load((ROOT / "config" / "workflow.yaml").read_text(encoding="utf-8"))
+    steps = read_yaml(ROOT / "config" / "workflow.yaml")
     write = next(s for s in steps["steps"] if s["key"] == "write")
     assert "local" in write["hint"].lower()

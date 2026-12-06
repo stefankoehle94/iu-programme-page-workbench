@@ -22,10 +22,10 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.source_evals import sources_config   # + eval-approved hosts
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS_PATH = ROOT / "config" / "question_topics.yaml"
@@ -36,7 +36,7 @@ Q_MIN, Q_MAX = 10, 200
 
 @lru_cache(maxsize=1)
 def _load(path: str) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return load_yaml(path)
 
 
 def load_topics(path: Path | None = None) -> dict:
@@ -380,7 +380,7 @@ def _fetch_question_sources(root: Path, sources_cfg: dict, cfg: dict, transport=
                     continue
             due.append({"url": url, "programme": None, "role": "questions", "rule": src["id"]})
     if due:
-        settings = (yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+        settings = (read_yaml(ROOT / "config" / "settings.yaml")
                     or {}).get("fetch", {})
         kw = {"transport": transport} if transport is not None else {}
         fetch_all([], [], sources_cfg, out_dir, independent=due, pause_seconds=0 if transport
@@ -404,7 +404,7 @@ def research_questions(slug: str, root: Path | None = None, research=None,
     if research is None:
         from pipeline.research import research as research_fn
         research = lambda s, f: research_fn(s, f, root=root)  # noqa: E731
-    model = (yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+    model = (read_yaml(ROOT / "config" / "models.yaml")
              or {}).get("agents", {}).get("writer")
     if generalise_runner is None:          # the writer model, cached (same question = no call)
         from pipeline.llm import cached_runner, claude_code_runner

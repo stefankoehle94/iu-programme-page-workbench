@@ -43,11 +43,15 @@ def test_a_writer_check_says_what_each_round_tried_and_what_changed():
     assert item["user_action"]["label"] and item["user_action"]["button"]
 
 
-def test_plant_a_writer_check_open_while_rounds_remain_is_flagged_as_a_pipeline_error():
-    """Fixable by the pipeline, but it stopped early: that must never reach the user as theirs."""
-    r = report([rnd(1, [("tone_voice", "fail", ["x"])])])
-    item = by_name(open_checks(r, CFG, max_rounds=3))["tone_voice"]
-    assert item["owner"] == "pipeline_error" and "stopped after 1 of 3" in item["why_not_fixed"]
+@pytest.mark.parametrize("p0,p1,p2,p3,p4,p5,p6", [
+    ("tone_voice", "fail", "x", "tone_voice", "owner", "pipeline_error", "stopped after 1 of 3"),
+    ("headings", "fail", "h2 too long", "headings", "owner", "code", "built by code"),
+    ("keyword_fit", "not_run", "not run: no keyword map for this page", "keyword_fit", "status", "not_run", "no keyword map"),
+], ids=['test_plant_a_writer_check_open_while_rounds_remain_is_flagged_as_a_pipeline_error', 'test_a_code_owned_check_says_the_reviser_cannot_change_it', 'test_not_run_checks_are_open_too_and_say_what_input_is_missing'])
+def test_plant_a_writer_check_open_while_rounds_remain_is_flagged_as_a_pipeline_error(p0, p1, p2, p3, p4, p5, p6):
+    r = report([rnd(1, [(p0, p1, [p2])])])
+    item = by_name(open_checks(r, CFG, max_rounds=3))[p3]
+    assert item[p4] == p5 and p6 in item["why_not_fixed"]
 
 
 def test_a_price_gap_asks_for_the_iu_page_or_accepting_the_gap():
@@ -72,12 +76,6 @@ def test_a_keyword_minimum_says_why_each_missing_keyword_was_not_placed():
     assert item["user_action"]["button"]
 
 
-def test_a_code_owned_check_says_the_reviser_cannot_change_it():
-    r = report([rnd(1, [("headings", "fail", ["h2 too long"])])])
-    item = by_name(open_checks(r, CFG, max_rounds=3))["headings"]
-    assert item["owner"] == "code" and "built by code" in item["why_not_fixed"]
-
-
 def test_unmet_readability_is_an_open_check_with_its_scores():
     r = report([rnd(1, []), rnd(2, [])], status="auto_released", passed_round=2,
                readability_unmet={"score": 48.0, "target": 60, "tried": [
@@ -85,12 +83,6 @@ def test_unmet_readability_is_an_open_check_with_its_scores():
     item = by_name(open_checks(r, CFG, max_rounds=2))["readability"]
     assert item["group"] == "Readability" and "40 → 48" in item["changed"]
     assert item["user_action"]["button"] == "accept_readability"
-
-
-def test_not_run_checks_are_open_too_and_say_what_input_is_missing():
-    r = report([rnd(1, [("keyword_fit", "not_run", ["not run: no keyword map for this page"])])])
-    item = by_name(open_checks(r, CFG, max_rounds=3))["keyword_fit"]
-    assert item["status"] == "not_run" and "no keyword map" in item["why_not_fixed"]
 
 
 def test_every_check_in_a_group_has_an_owner_and_a_user_action_in_config():

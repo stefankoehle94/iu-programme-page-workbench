@@ -20,6 +20,7 @@ from pipeline.keywords.candidates import ROOT
 from pipeline.keywords.dataforseo import norm
 from tests.test_keywords_dataforseo import LOGIN, PASSWORD, URL, Spy, make, tree_text  # noqa: F401
 from tests.test_keywords_service import FACTS, faq_html  # noqa: F401
+from pipeline.util import read_yaml
 
 SUBJECT = "search_volume_spend"
 
@@ -192,7 +193,7 @@ def root(tmp_path, monkeypatch):
     (r / "config").mkdir(parents=True)
     for f in ("build.yaml", "keyword_templates.yaml", "keyword_volume.yaml"):
         shutil.copy(ROOT / "config" / f, r / "config" / f)
-    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    progs = read_yaml(ROOT / "config" / "programmes.yaml")
     progs["programmes"].append({"slug": "x", "name": "X-Kurs", "degree": "B.A.",
                                 "hub_url": "https://example.test/x"})
     (r / "config" / "programmes.yaml").write_text(yaml.safe_dump(progs, allow_unicode=True),
@@ -216,7 +217,7 @@ def use_spy(monkeypatch, spy):
 
 
 def caps_of(root):
-    v = yaml.safe_load((root / "config" / "keyword_volume.yaml").read_text(encoding="utf-8"))
+    v = read_yaml(root / "config" / "keyword_volume.yaml")
     return {"total_cap_usd": v["total_cap_usd"], "per_run_cap_usd": v["per_run_cap_usd"]}
 
 
@@ -317,7 +318,7 @@ def test_planted_approval_used_once_cannot_be_reused(root, monkeypatch):
 
 def test_per_run_cap_still_blocks_with_a_large_approval(root, monkeypatch):
     cfg_path = root / "config" / "keyword_volume.yaml"
-    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    cfg = read_yaml(cfg_path)
     cfg["per_run_cap_usd"] = 0.001
     cfg_path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
     spy = use_spy(monkeypatch, SpyAll())

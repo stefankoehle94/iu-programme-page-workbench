@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 from app import exception_view, page_checks, page_picker, review, ui
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -142,7 +143,7 @@ def budget(root=ROOT) -> dict:
             if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
                 spent += v
     try:
-        cfg = yaml.safe_load((root / "config" / "keyword_volume.yaml").read_text("utf-8")) or {}
+        cfg = read_yaml(root / "config" / "keyword_volume.yaml") or {}
     except (OSError, yaml.YAMLError):
         cfg = {}
     cap = cfg.get("total_cap_usd") if isinstance(cfg, dict) else None
@@ -182,7 +183,7 @@ def plain_subject(subject: str, field_labels: dict) -> str:
 
 def _field_labels() -> dict:
     try:
-        cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text("utf-8")) or {}
+        cfg = read_yaml(ROOT / "config" / "fact_fields.yaml") or {}
     except (OSError, yaml.YAMLError):
         return {}
     return {f["key"]: f.get("label", f["key"]) for f in cfg.get("fields") or []

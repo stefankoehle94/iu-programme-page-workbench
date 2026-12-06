@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 import yaml
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,7 +30,7 @@ def _result(missing: list, reason: str, retry: bool, warnings: list | None = Non
 
 
 def _yaml(root: Path, name: str) -> dict:
-    return yaml.safe_load((Path(root) / "config" / name).read_text(encoding="utf-8")) or {}
+    return load_yaml(Path(root) / "config" / name)
 
 
 def research_gate(slug: str, root: Path = ROOT) -> dict:
@@ -67,7 +68,7 @@ def research_gate(slug: str, root: Path = ROOT) -> dict:
 def _brief_fields(slug: str, root: Path) -> list[str]:
     """Fields the programme's brief (data/briefs/<slug>.yaml) states, in the user's words."""
     try:
-        b = yaml.safe_load((Path(root) / "data" / "briefs" / f"{slug}.yaml").read_text(encoding="utf-8"))
+        b = read_yaml(Path(root) / "data" / "briefs" / f"{slug}.yaml")
     except (OSError, yaml.YAMLError):
         return []
     fields = b.get("fields") if isinstance(b, dict) else None

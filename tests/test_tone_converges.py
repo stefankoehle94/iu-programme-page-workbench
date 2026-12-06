@@ -23,6 +23,7 @@ from pipeline.build.gates import status
 from pipeline.build.tone_prefix import prefix_page, prefix_text
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner, run, with_sentence
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -296,7 +297,7 @@ def test_the_reviser_and_judge_get_the_glossary(tmp_path):
 def test_the_real_glossary_loads_and_lists_its_gaps():
     entries = T.load_terms()
     import yaml
-    sources = yaml.safe_load((REPO / "config/sources.yaml").read_text(encoding="utf-8"))
+    sources = read_yaml(REPO / "config/sources.yaml")
     usable, gaps = T.usable_terms(entries, sources)
     ids = {t["id"] for t in usable}
     assert {"ects", "median"} <= ids

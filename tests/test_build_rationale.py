@@ -324,11 +324,15 @@ def test_check_passes_for_the_known_good_rationale(ctx, good):
     assert result.name == "rationale" and status(result) == "pass", result.issues
 
 
-def test_a_number_listed_in_derived_is_not_invented(ctx, good):
+@pytest.mark.parametrize("p0,p1,p2,p3", [
+    (" Search volume 77777 per month.", 77777, "search volume, computed in this test", "pass"),
+    (" 4242 visits.", 1, "4242 is only in this text", "fail"),
+], ids=['test_a_number_listed_in_derived_is_not_invented', 'test_derived_text_does_not_whitelist_numbers'])
+def test_a_number_listed_in_derived_is_not_invented(ctx, good, p0, p1, p2, p3):
     r = copy.deepcopy(good)
-    r["tldr"][0] += " Search volume 77777 per month."
-    r["derived"] = list(r["derived"]) + [{"value": 77777, "what": "search volume, computed in this test"}]
-    assert status(check_rationale(r, fx.rationale_inputs_text(ctx))) == "pass"
+    r["tldr"][0] += p0
+    r["derived"] = list(r["derived"]) + [{"value": p1, "what": p2}]
+    assert status(check_rationale(r, fx.rationale_inputs_text(ctx))) == p3
 
 
 def test_five_tldr_lines_are_fine(ctx, good):
@@ -444,13 +448,6 @@ def test_bad_input_writes_no_rationale(root):
 
 
 # ---------- code-reviewer findings (2026-12-02) ----------
-
-def test_derived_text_does_not_whitelist_numbers(ctx, good):
-    r = copy.deepcopy(good)
-    r["tldr"][0] += " 4242 visits."
-    r["derived"] = list(r["derived"]) + [{"value": 1, "what": "4242 is only in this text"}]
-    assert status(check_rationale(r, fx.rationale_inputs_text(ctx))) == "fail"
-
 
 def test_keyword_without_decision_id_gets_no_borrowed_reason(tmp_path):
     km = fx.keyword_map_with_decisions()

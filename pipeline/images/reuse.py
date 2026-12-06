@@ -27,6 +27,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 IMAGES = Path("data/images")
@@ -257,7 +258,7 @@ def assets_template(root: Path = ROOT) -> str:
     # The logo never appears without this banner (Stefan 2026-12-02): config/images.yaml
     # `case_banner` (moved from the removed tracking config, 2026-12-02).
     import yaml
-    cfg = yaml.safe_load((root / "config" / "images.yaml").read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(root / "config" / "images.yaml")
     lines.append("{% set case_banner = " + _jinja_str(cfg.get("case_banner") or "") + " %}")
     return "\n".join(lines) + "\n"
 

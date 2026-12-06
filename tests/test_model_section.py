@@ -8,14 +8,14 @@ duales and fernstudium and the explanation what it is and when is what sensible 
    fact fails."""
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build.loop import assemble, model_family, model_links
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parent.parent
-BUILD = yaml.safe_load((REPO / "config/build.yaml").read_text(encoding="utf-8"))
+BUILD = read_yaml(REPO / "config/build.yaml")
 DUAL, FERN = "https://www.iu.de/bachelor/x/duales-studium/", "https://www.iu.de/bachelor/x/fernstudium/"
 
 
@@ -54,7 +54,7 @@ def test_config_has_the_section_right_after_why_iu():
     sec = next(s for s in BUILD["sections"] if s["key"] == "models")
     assert sec["heading"] == "Welches Studienmodell passt zu Dir?" and sec.get("models_only")
     assert "welches" in BUILD["question_words"]
-    types = yaml.safe_load((REPO / "config/page_types.yaml").read_text(encoding="utf-8"))
+    types = read_yaml(REPO / "config/page_types.yaml")
     order = types["page_types"]["overview"]["sections"]
     assert order.index("models") == order.index("why_iu") + 1
 

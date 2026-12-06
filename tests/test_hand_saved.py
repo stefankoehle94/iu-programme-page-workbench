@@ -5,12 +5,12 @@ from pathlib import Path
 
 import httpx
 import pytest
-import yaml
 
 import pipeline.fetch as fetch
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import build_fact_file, load_fields
 from pipeline.fetch import fetch_all, verify_snapshot, write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
@@ -33,7 +33,7 @@ def _cfg(pages=()):
 
 
 def test_config_has_hand_saved_keys():
-    src = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    src = read_yaml(ROOT / "config" / "sources.yaml")
     assert "antrag.akkreditierungsrat.de" in src["hand_saved_only_hosts"]
     assert isinstance(src["hand_saved_pages"], list)
     for p in src["hand_saved_pages"]:

@@ -23,6 +23,7 @@ from __future__ import annotations
 import re
 
 from app.page_checks import NAMES, check_ui, row_of
+from pipeline.util import load_yaml
 
 NR = "not recorded"
 
@@ -355,7 +356,7 @@ def _load_cfg(name: str) -> dict:
     import yaml
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    return yaml.safe_load((root / "config" / name).read_text(encoding="utf-8")) or {}
+    return load_yaml(root / "config" / name)
 
 
 def _running_set(step) -> set:

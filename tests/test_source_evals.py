@@ -11,13 +11,13 @@ from pathlib import Path
 
 import httpx
 import pytest
-import yaml
 
 from pipeline import source_evals as se
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = Path(__file__).parent / "fixtures" / "source_evals"
-BASE = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+BASE = read_yaml(ROOT / "config" / "sources.yaml")
 NOW = "2026-12-04T12:00:00Z"
 ALL = ["publisher", "kind", "trust_chain", "no_user_content", "technical", "fit"]
 
@@ -181,15 +181,13 @@ def test_planted_trust_chain_nobody_names_the_host():
     _fails_only(res, "trust_chain")
 
 
-def test_iu_page_does_not_vouch():
+@pytest.mark.parametrize("p0,p1", [
+    ("https://www.iu.de/bachelor/soziale-arbeit/", "ref_iu_links_fbts"),
+    ("https://www.mein-studienblog.de/x", "ref_land_names_fbts"),
+], ids=['test_iu_page_does_not_vouch', 'test_referrer_on_an_unapproved_host_does_not_vouch'])
+def test_iu_page_does_not_vouch(p0, p1):
     res = _eval("fbts-ev.de", "fbts", "https://fbts-ev.de/qr/", CASES["fbts-ev.de"][2],
-                [{"url": "https://www.iu.de/bachelor/soziale-arbeit/", "html": _f("ref_iu_links_fbts")}])
-    _fails_only(res, "trust_chain")
-
-
-def test_referrer_on_an_unapproved_host_does_not_vouch():
-    res = _eval("fbts-ev.de", "fbts", "https://fbts-ev.de/qr/", CASES["fbts-ev.de"][2],
-                [{"url": "https://www.mein-studienblog.de/x", "html": _f("ref_land_names_fbts")}])
+                [{"url": p0, "html": _f(p1)}])
     _fails_only(res, "trust_chain")
 
 

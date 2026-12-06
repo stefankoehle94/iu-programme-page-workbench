@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 ROOT = fx.ROOT
 QUESTIONS = ["admission", "cost", "time_model", "recognition", "career"]
@@ -135,7 +136,7 @@ def make_root(tmp_path: Path, *, built=("testprogramm",), report=None, html=None
     shutil.copy(ROOT / "docs" / "glossary.yaml", root / "docs" / "glossary.yaml")
     progs = programmes or PROGRAMMES
     (root / "config/programmes.yaml").write_text(yaml.safe_dump({"programmes": progs}), encoding="utf-8")
-    build_yaml = yaml.safe_load((root / "config/build.yaml").read_text(encoding="utf-8"))
+    build_yaml = read_yaml(root / "config/build.yaml")
     build_yaml["compare"] = copy.deepcopy(COMPARE_CFG)
     (root / "config/build.yaml").write_text(yaml.safe_dump(build_yaml, allow_unicode=True), encoding="utf-8")
     for p in progs:

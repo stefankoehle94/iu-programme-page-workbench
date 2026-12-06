@@ -3,12 +3,12 @@ build loop goes, from config/build.yaml checks (owner) and routing, and whether 
 its own or waits for the user's click."""
 from pathlib import Path
 
-import yaml
 
 from app import loop_view
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = yaml.safe_load((ROOT / "config/build.yaml").read_text(encoding="utf-8"))
+BUILD = read_yaml(ROOT / "config/build.yaml")
 
 
 def _rows():

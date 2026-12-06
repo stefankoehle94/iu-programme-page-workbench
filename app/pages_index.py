@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from app import exception_view
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -53,7 +54,7 @@ def _blockers(rep: dict, root: Path) -> list[str]:
     """The failed gates holding the page back, by check label (the user: lead with checks)."""
     from app.page_checks import blocking_labels
     try:
-        cfg = yaml.safe_load((Path(root) / "config" / "build.yaml").read_text(encoding="utf-8")) or {}
+        cfg = load_yaml(Path(root) / "config" / "build.yaml")
     except (OSError, yaml.YAMLError):
         cfg = {}
     return blocking_labels(rep, cfg)

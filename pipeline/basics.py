@@ -20,8 +20,8 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import yaml
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "config" / "basics_rules.yaml"
@@ -32,7 +32,7 @@ _PAGE_ROLES = ("hub", "model", "variant")
 
 @lru_cache(maxsize=1)
 def load_basics_rules() -> dict:
-    return yaml.safe_load(RULES_PATH.read_text(encoding="utf-8"))
+    return read_yaml(RULES_PATH)
 
 
 def _rx(words: list[str]) -> re.Pattern:

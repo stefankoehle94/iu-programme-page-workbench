@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "planted_errors"))
 import checks_not_run as planted  # noqa: E402
@@ -15,6 +14,7 @@ from pipeline.checks.text import (  # noqa: E402
     CheckResult, check_du, check_glossary, check_keywords, check_pressure,
     check_readability, check_seo, explain, load_glossary, load_rules, run_text_checks,
 )
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPLANATIONS = ROOT / "config" / "check_explanations.yaml"
@@ -115,7 +115,7 @@ def test_keywords_input_counts_keywords(rules):
 # ---- explanations ---------------------------------------------------------------
 
 def _entries():
-    return yaml.safe_load(EXPLANATIONS.read_text(encoding="utf-8"))
+    return read_yaml(EXPLANATIONS)
 
 
 def test_explanations_file_covers_every_check(rules):

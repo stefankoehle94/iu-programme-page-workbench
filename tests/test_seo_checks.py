@@ -13,7 +13,6 @@ import copy
 import json
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build import seo
@@ -22,10 +21,11 @@ from pipeline.build.render import render
 from tests.planted_errors.build import fixtures as fx
 from tests.test_basics_blocks import IU, f, two_model_facts
 from tests.test_basics_prompts import basics_page
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = fx.real_build_cfg()
-RULES = yaml.safe_load((ROOT / "config/text_rules.yaml").read_text(encoding="utf-8"))
+RULES = read_yaml(ROOT / "config/text_rules.yaml")
 SOURCES = {"tiers": {1: {"domains": ["www.iu.de"]}, 2: {"domains": []}}, "blocked": {"domains": []}}
 OHNE_URL = "https://www.iu.de/studieren-ohne-abitur/"
 

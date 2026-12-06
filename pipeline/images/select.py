@@ -20,11 +20,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.images import reuse, stock
 from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = Path("config/images.yaml")
@@ -37,7 +37,7 @@ MENU_LINK = re.compile(r"^(https://www\.iu\.de)?/(bachelor|master)/[^/]+/$")
 # ---------- inputs ----------
 
 def load_rules(root: Path = ROOT) -> dict:
-    return yaml.safe_load((root / RULES).read_text(encoding="utf-8"))
+    return read_yaml(root / RULES)
 
 
 def rules_version(root: Path = ROOT) -> str:
@@ -55,7 +55,7 @@ def load_facts(programme: str, root: Path = ROOT) -> list[dict]:
 def allowed_statuses(root: Path = ROOT) -> set[str]:
     path = root / "config" / "build.yaml"
     if path.exists():
-        cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        cfg = load_yaml(path)
         if cfg.get("allowed_statuses"):
             return set(cfg["allowed_statuses"])
     return {"approved", "auto_accepted"}
@@ -73,7 +73,7 @@ def programme_names(root: Path = ROOT) -> dict[str, str]:
 def load_brief(programme: str, root: Path = ROOT) -> dict | None:
     """Programme brief for a programme without an IU page (data/briefs/<slug>.yaml)."""
     path = root / "data" / "briefs" / f"{programme}.yaml"
-    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else None
+    return load_yaml(path) if path.exists() else None
 
 
 def programme_level(programme: str, root: Path = ROOT) -> str | None:

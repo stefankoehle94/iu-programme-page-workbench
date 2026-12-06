@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parents[2]
 SLUG = "klangoekologie"
@@ -109,7 +110,7 @@ def build_demo_root(dest, runner=None, build: bool = True) -> Path:
         raise ValueError(f"{root} is not empty")
     shutil.copytree(REPO / "config", root / "config")
     shutil.copytree(REPO / "docs", root / "docs")      # the rule docs (Workbench Rules screen)
-    models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
+    models = read_yaml(root / "config/models.yaml")
     models["agents"].update({**FAKE_MODELS, "fresh_check": FAKE_MODELS["judge"]})
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     (root / "config/programmes.yaml").write_text(yaml.safe_dump(

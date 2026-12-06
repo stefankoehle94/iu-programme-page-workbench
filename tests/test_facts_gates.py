@@ -212,9 +212,13 @@ def test_fact_id_is_stable_and_specific(sources_dir, fields):
     assert other_value["id"] != a["id"]
 
 
-def test_unknown_field_rejected(sources_dir, fields):
-    """PLANT: field not in config/fact_fields.yaml."""
-    fact, problems = validate_fact(planted("fact_unknown_field")["RAW"], fields,
+@pytest.mark.parametrize("p0", [
+    "fact_unknown_field",
+    "fact_invented_quote",
+    "fact_quote_faq_only",
+], ids=['test_unknown_field_rejected', 'test_invented_quote_rejected', 'test_faq_only_quote_rejected_by_validate'])
+def test_unknown_field_rejected(sources_dir, fields, p0):
+    fact, problems = validate_fact(planted(p0)["RAW"], fields,
                                    sources_dir, SOURCES_CFG)
     assert fact is None and problems
 
@@ -226,25 +230,11 @@ def test_empty_value_or_quote_rejected(sources_dir, fields, key, empty):
     assert fact is None and problems
 
 
-def test_invented_quote_rejected(sources_dir, fields):
-    """PLANT: quote is in no source."""
-    fact, problems = validate_fact(planted("fact_invented_quote")["RAW"], fields,
-                                   sources_dir, SOURCES_CFG)
-    assert fact is None and problems
-
-
 def test_quote_from_other_source_rejected(sources_dir, fields):
     """PLANT: quote exists in source y but the fact cites source x."""
     raw = planted("fact_quote_wrong_source")["RAW"]
     assert quote_in_source(raw["quote"], Y_ID, sources_dir)
     fact, problems = validate_fact(raw, fields, sources_dir, SOURCES_CFG)
-    assert fact is None and problems
-
-
-def test_faq_only_quote_rejected_by_validate(sources_dir, fields):
-    """PLANT: FAQ-only quote must not make a valid fact."""
-    fact, problems = validate_fact(planted("fact_quote_faq_only")["RAW"], fields,
-                                   sources_dir, SOURCES_CFG)
     assert fact is None and problems
 
 
@@ -431,16 +421,14 @@ def test_review_plants_rejected(sources_dir, fields, name):
     assert fact is None and problems, name
 
 
-def test_short_quote_problem_names_length(sources_dir, fields):
-    _, problems = validate_fact(planted("fact_quote_too_short")["RAW"], fields,
+@pytest.mark.parametrize("p0,p1", [
+    ("fact_quote_too_short", "short"),
+    ("fact_value_not_in_quote", "399"),
+], ids=['test_short_quote_problem_names_length', 'test_value_number_problem_names_number'])
+def test_short_quote_problem_names_length(sources_dir, fields, p0, p1):
+    _, problems = validate_fact(planted(p0)["RAW"], fields,
                                 sources_dir, SOURCES_CFG)
-    assert any("short" in p for p in problems)
-
-
-def test_value_number_problem_names_number(sources_dir, fields):
-    _, problems = validate_fact(planted("fact_value_not_in_quote")["RAW"], fields,
-                                sources_dir, SOURCES_CFG)
-    assert any("399" in p for p in problems)
+    assert any(p1 in p for p in problems)
 
 
 def test_whole_word_quote_still_accepted(sources_dir, fields):
@@ -575,9 +563,13 @@ def test_model_field_from_iu_wide_page_rejected(sources_dir, fields):
     assert fact is None and any("owner" in p for p in problems)
 
 
-def test_iu_field_from_iu_page_ok(sources_dir, fields):
-    raw = good_raw(field="admission_abitur", value="mit Abitur möglich", model=None,
-                   quote="Zulassung mit Abitur ist möglich", source_id=IU_ID)
+@pytest.mark.parametrize("p0,p1", [
+    ("admission_abitur", "Zulassung mit Abitur ist möglich"),
+    ("nc", "Zulassung mit Abitur ist möglich und ohne Prüfung."),
+], ids=['test_iu_field_from_iu_page_ok', 'test_iu_rule_field_from_iu_page_ok'])
+def test_iu_field_from_iu_page_ok(sources_dir, fields, p0, p1):
+    raw = good_raw(field=p0, value="mit Abitur möglich", model=None,
+                   quote=p1, source_id=IU_ID)
     assert validate_fact(raw, fields, sources_dir, SOURCES_CFG, programme="x")[1] == []
 
 
@@ -678,13 +670,6 @@ def test_two_specific_models_still_separate():
 
 
 # ---- Stefan 2026-12-02: IU-wide rules count from both page kinds ----
-
-def test_iu_rule_field_from_iu_page_ok(sources_dir, fields):
-    """nc is an IU-wide rule ("kein NC an der IU"): an IU-wide page may back it."""
-    raw = good_raw(field="nc", value="mit Abitur möglich", model=None,
-                   quote="Zulassung mit Abitur ist möglich und ohne Prüfung.", source_id=IU_ID)
-    assert validate_fact(raw, fields, sources_dir, SOURCES_CFG, programme="x")[1] == []
-
 
 def test_iu_rule_field_from_programme_page_ok(sources_dir, fields):
     """admission is IU-wide, but the programme's own page may state it too."""

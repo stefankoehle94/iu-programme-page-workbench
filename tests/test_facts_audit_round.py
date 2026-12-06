@@ -8,6 +8,7 @@ import pytest
 
 from pipeline.facts import _markers, detect_conflicts, load_fields, validate_fact
 from pipeline.fetch import source_id, write_snapshot
+from pipeline.util import read_yaml
 
 PLANTED = Path(__file__).parent / "planted_errors"
 NOW = "2026-12-02T10:00:00Z"
@@ -89,7 +90,7 @@ def test_quote_with_a_content_word_accepted(tmp_path):
 def test_config_has_model_url_segments():
     import yaml
     from pipeline.facts import FIELDS_PATH
-    cfg = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))
+    cfg = read_yaml(FIELDS_PATH)
     assert cfg["model_url_segments"] == {"fernstudium": "Fernstudium",
                                          "duales-studium": "Duales Studium"}
 

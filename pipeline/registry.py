@@ -16,6 +16,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import yaml
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -31,7 +32,7 @@ def _read(path: Path) -> tuple[list[dict], str]:
     if not path.is_file():
         return [], ""
     try:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        doc = load_yaml(path)
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
         return [], f"{path.name} can't be read: {type(e).__name__}"
     rows = doc.get("programmes") if isinstance(doc, dict) else None

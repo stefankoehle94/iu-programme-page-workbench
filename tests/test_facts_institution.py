@@ -8,10 +8,10 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.facts import institution_problems, load_fields, validate_fact
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
@@ -92,7 +92,7 @@ def test_iux_is_not_a_whole_word(fields):
 
 
 def test_config_has_institution_names_and_about_flags(fields):
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert cfg["institution_names"], "institution_names missing or empty"
     assert "IU" in cfg["institution_names"]
     for key in ("accreditation", "state_recognition"):

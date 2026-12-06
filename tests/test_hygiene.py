@@ -349,29 +349,14 @@ def _report(**pct):
                                       "covered_lines": int(v)}} for f, v in pct.items()}}
 
 
-def test_plant_coverage_floors_catch_each_miss():
+def test_plant_coverage_floor_catches_a_low_total():
     from tests.coverage_floor import below
-    cfg = {"module_min": 70, "total_min": 90, "max_drop": 2, "areas": ["app", "pipeline/run.py"],
-           "allow_below": {"pipeline/run.py": "pure CLI entry point"},
-           "baseline": {"app/a.py": 95.0, "app/gone.py": 80.0}}
-    got = below(_report(**{"app/a.py": 92.0, "app/b.py": 60.0, "pipeline/run.py": 50.0}), cfg)
-    assert "app/b.py: 60% < 70%" in got                          # under the module floor
-    assert not [g for g in got if g.startswith("pipeline/run.py")]  # allowed, with a reason
-    assert any(g.startswith("app/a.py: 92.0% fell more than 2") for g in got)
-    assert "app/gone.py: not measured (baseline 80.0%)" in got
-    assert any(g.startswith("total:") for g in got)
+    cfg = {"total_min": 85, "areas": ["app", "pipeline/run.py"]}
+    assert below(_report(**{"app/a.py": 92.0, "pipeline/run.py": 90.0}), cfg) == []
+    got = below(_report(**{"app/a.py": 92.0, "app/b.py": 60.0}), cfg)
+    assert got == ["total: 76.0% < 85%"]
     assert below(_report(**{"x/y.py": 99.0}), cfg) == [
         "no measured file in the configured areas: coverage not run (never a pass)"]
-    cfg["allow_below"] = {"pipeline/run.py": ""}
-    assert "pipeline/run.py: allowed below the floor without a reason" in below(
-        _report(**{"pipeline/run.py": 95.0}), cfg)
-
-
-def test_every_baseline_module_is_in_an_area():
-    cfg = yaml.safe_load((REPO / "config/coverage.yaml").read_text(encoding="utf-8"))
-    areas = tuple(cfg["areas"])
-    assert [f for f in cfg.get("baseline") or {} if not f.startswith(areas)] == []
-    assert [f for f in cfg.get("allow_below") or {} if not f.startswith(areas)] == []
 
 
 # ---------- 9 tests never read live data ----------

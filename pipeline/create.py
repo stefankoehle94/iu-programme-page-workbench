@@ -21,6 +21,7 @@ from pathlib import Path
 
 from pipeline.decisions import (DECISIONS_DIR, append_decision, load_decisions,
                                 open_exceptions)
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES_DIR = ROOT / "data" / "pages"
@@ -60,13 +61,13 @@ def subprocess_runner(step: str, args: list[str]) -> tuple[int, str]:
 
 def _max_rounds() -> int:
     import yaml
-    cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "settings.yaml")
     return int(cfg.get("max_rounds", 3))
 
 
 def built_steps() -> dict:
     import yaml
-    steps = yaml.safe_load((ROOT / "config" / "workflow.yaml").read_text(encoding="utf-8"))
+    steps = read_yaml(ROOT / "config" / "workflow.yaml")
     # images is part of step 5 (write) in the Workbench's 8 steps
     keys = {"research": "research", "facts": "facts", "images": "write", "seo": "seo",
             "write": "write"}

@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES = ROOT / "templates"
@@ -49,7 +50,7 @@ def _box_rows(box: list[dict]) -> list[dict]:
 def _mock_note() -> str:
     """What the lead form says while the lead adapter is a mock (config/settings.yaml leads)."""
     import yaml
-    st = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")) or {}
+    st = load_yaml(ROOT / "config" / "settings.yaml")
     if ((st.get("leads") or {}).get("adapter") or "mock") == "mock":
         return "Testformular: Deine Angaben bleiben auf diesem Rechner."
     return ""

@@ -8,16 +8,16 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.discover import load_rules
 from pipeline.facts import fields_for_source, load_fields, validate_fact
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
 TODAY = "2026-12-02"
-SOURCES = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+SOURCES = read_yaml(ROOT / "config" / "sources.yaml")
 BERUFENET = "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven"
 IU_PAGE = "https://www.iu.de/studium/psychologie/"
 GOOD_QUOTE = "Weiterführende Studienfächer: Psychologie (Master), Klinische Psychologie (Master)"

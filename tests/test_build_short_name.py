@@ -17,13 +17,13 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.build import gates
 from pipeline.build.loop import assemble
 from pipeline.build.render import render
 from tests.planted_errors.build import fixtures as fx
 from tests.planted_errors.build import fixtures_price_gap as fpg
+from pipeline.util import read_yaml
 
 ROOT = fx.ROOT
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build_short_name"
@@ -121,7 +121,7 @@ def test_plants_exist_and_say_what_they_plant():
 
 
 def test_real_programmes_only_bwl_has_a_short_name():
-    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))["programmes"]
+    progs = read_yaml(ROOT / "config" / "programmes.yaml")["programmes"]
     shorts = {p["slug"]: p.get("short_name") for p in progs if p.get("short_name")}
     assert shorts == {"betriebswirtschaftslehre": "BWL"}
 

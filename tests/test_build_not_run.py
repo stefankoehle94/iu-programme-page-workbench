@@ -16,7 +16,6 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.build import gates
 from pipeline.build.gates import (check_claims_cited, check_facts_allowed, check_keyword_fit,
@@ -28,6 +27,7 @@ from tests.planted_errors.build import fixtures as fx
 from pipeline.build.command import build as command_build
 from tests.test_build_command import root  # noqa: F401  (tmp project root fixture)
 from tests.test_build_loop import FakeRunner, run
+from pipeline.util import read_yaml
 
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build_not_run"
 PLANTS = sorted(PLANT_DIR.glob("*.py"))
@@ -327,7 +327,7 @@ def test_a_not_run_check_in_the_round_report_has_status_not_run(tmp_path):
 # ---------- config ----------
 
 def test_required_checks_list_every_gate_and_the_three_new_checks():
-    cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "build.yaml")
     assert {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported", "tone_voice",
             "top_facts", "keyword_fit"} <= set(cfg["required_checks"])
 

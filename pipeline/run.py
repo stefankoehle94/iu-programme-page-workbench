@@ -11,6 +11,7 @@ import yaml
 from pipeline.browser import playwright_renderer
 from pipeline.fetch import DEFAULT_USER_AGENT, fetch_all, import_hand_saved, verify_snapshot
 from pipeline.snapshot_quality import load_quality
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -18,7 +19,7 @@ SOURCES_DIR = ROOT / "data" / "sources"
 
 
 def _load(name: str) -> dict:
-    cfg = yaml.safe_load((CONFIG / name).read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(CONFIG / name)
     if name == "sources.yaml":            # + hosts approved by the source evals (2026-12-04)
         from pipeline.source_evals import with_approved_hosts
         cfg = with_approved_hosts(cfg)
@@ -352,7 +353,7 @@ def cmd_add(a) -> int:
     try:
         if a.brief:
             path = Path(a.brief)
-            brief = yaml.safe_load(path.read_text(encoding="utf-8"))
+            brief = read_yaml(path)
             if not isinstance(brief, dict):
                 raise ValueError(f"{path} is not a brief (expected a yaml mapping)")
             files = (brief.get("images") or {}).get("files") or []

@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from pipeline.serve import leads
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parents[1]
 GOOD = {"interest": "Fernstudium", "first_name": "Test", "last_name": "Eintrag",
@@ -70,7 +71,7 @@ def test_same_lead_twice_is_stored_once(root):
 
 
 def test_adapter_from_settings(root):
-    s = yaml.safe_load((root / "config/settings.yaml").read_text("utf-8"))
+    s = read_yaml(root / "config/settings.yaml")
     assert s["leads"]["adapter"] == "mock" and s["leads"]["path"] == "data/leads"
     s["leads"]["adapter"] = "cms"
     (root / "config/settings.yaml").write_text(yaml.safe_dump(s), encoding="utf-8")

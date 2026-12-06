@@ -6,9 +6,9 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.build import request as R
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PLANTS = sorted((ROOT / "tests/planted_errors/page_request").glob("*.py"))
@@ -22,7 +22,7 @@ def pt():
 
 @pytest.fixture(scope="module")
 def build_cfg():
-    return yaml.safe_load((ROOT / "config/build.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config/build.yaml")
 
 
 def mk(pt, **over):

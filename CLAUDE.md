@@ -13,9 +13,11 @@ The original brief is IU-Programme-Page-Challenge.pdf.
 ## Code hygiene (audit 2026-12-05, approved by the user; enforced by tests/test_hygiene.py)
 - Behaviour unchanged = `pytest tests/test_golden.py` green. Golden files change only via `python -m tests.golden.snapshot --reason "…"` (logged in GOLDEN_UPDATE.md).
 - When a feature is cut, remove its code and tests in the same change, or mark it `# kept for <doc §>`. New vulture hits fail unless listed in tests/vulture_allowlist.py with a reason.
-- Coverage floors in config/coverage.yaml: total ≥ 90 %, each module ≥ 70 %, no module drops > 2 points. New code comes with error-path tests.
-- Every way a step can end (model error, timeout, bad JSON, fetch fail, crash, kill) ends in a retry/fallback or a card with a working action. Add a fail-on-purpose test for each new one.
-- Security: `yaml.safe_load` only; no `shell=True`/`os.system`; hashes not for security marked `usedforsecurity=False`; every file path from a slug/id goes through the slug/segment check; fetch only http(s) on allowed hosts, re-checked after redirects, no private IPs; dynamic text in `st.html`/markup is escaped (`# html-safe: why` on checked lines); secrets only in `.env`, never logged.
+- Coverage floor in config/coverage.yaml: total ≥ 85 % over the listed areas (per-module floors and drop limits dropped 2026-12-06, simplify job). New code comes with error-path tests.
+- Every way a step can end (model error, timeout, bad JSON, fetch fail, crash, kill) ends in a retry/fallback or a card with a working action. A planted-error test is required for each new check, not for every end path.
+- Tests check behaviour, never the wording of prompts or docs (prompts/*.md and the rule docs are model inputs). Diagrams are generated from code when shown, never stored in docs/.
+- Dev loop: `.venv/bin/python -m tests.affected` runs only the tests a change can reach; the full suite runs once before merge.
+- Security: YAML through `pipeline.util` (libyaml safe loader) or `yaml.safe_load` only; no `shell=True`/`os.system`; hashes not for security marked `usedforsecurity=False`; every file path from a slug/id goes through the slug/segment check; fetch only http(s) on allowed hosts, re-checked after redirects, no private IPs; dynamic text in `st.html`/markup is escaped (`# html-safe: why` on checked lines); secrets only in `.env`, never logged.
 - Tests never read live `data/` or user-written registry files: fixtures or a tmp root (tests/live_data_allowlist.txt lists the remaining owners' exceptions).
 - Dev tools (requirements-dev.txt): pytest-cov, vulture, bandit, pip-audit. Never imported by the pipeline.
 

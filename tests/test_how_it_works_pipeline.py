@@ -6,10 +6,10 @@ import os
 import re
 from pathlib import Path
 
-import yaml
 
 from app import loop_view, theme, workflow
 from tests.test_sixth_programme import MAIN, SLUG, NAME, _run, _text, root  # noqa: F401
+from pipeline.util import read_yaml
 
 RUNNING = {"round": 2, "agent": "reviser", "step": "checks"}
 
@@ -106,7 +106,7 @@ def test_every_workflow_step_is_in_the_diagram():
 # ---------- models under each agent's box (the user 2026-12-04: "Yes, show models") ----------
 
 REPO = Path(__file__).resolve().parents[1]
-MODELS = yaml.safe_load((REPO / "config/models.yaml").read_text(encoding="utf-8"))["agents"]
+MODELS = read_yaml(REPO / "config/models.yaml")["agents"]
 # the box each agent runs in, written out once so a wrong mapping fails
 EXPECTED_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
                  "judge": "checks", "reviser": "revise", "fresh_check": "done"}

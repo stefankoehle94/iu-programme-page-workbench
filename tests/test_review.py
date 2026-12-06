@@ -47,19 +47,14 @@ def doc_with(facts, conflicts=(), variants=()):
 
 # ---- coded warnings on a card ----
 
-def test_warning_when_value_says_more_than_quote():
-    """PLANT: value adds 'Probestudium' which the quote does not say."""
-    w = value_warnings(fact("a", value="mit Berufsausbildung, zunächst Probestudium",
-                            quote="mit abgeschlossener Berufsausbildung studieren"), "B.A.")
-    assert any("Probestudium" in x for x in w)
-
-
-def test_warning_for_master_fact_on_bachelor_page():
-    """PLANT: a Master admission rule offered for a Bachelor programme."""
-    w = value_warnings(fact("a", value="Bachelor- oder Diplomabschluss",
-                            quote="Um Deinen Master zu beginnen, brauchst Du einen Bachelor"),
-                       "B.A.")
-    assert any("Master" in x for x in w)
+@pytest.mark.parametrize("p0,p1,p2", [
+    ("mit Berufsausbildung, zunächst Probestudium", "mit abgeschlossener Berufsausbildung studieren", "Probestudium"),
+    ("Bachelor- oder Diplomabschluss", "Um Deinen Master zu beginnen, brauchst Du einen Bachelor", "Master"),
+], ids=['test_warning_when_value_says_more_than_quote', 'test_warning_for_master_fact_on_bachelor_page'])
+def test_warning_when_value_says_more_than_quote(p0, p1, p2):
+    w = value_warnings(fact("a", value=p0,
+                            quote=p1), "B.A.")
+    assert any(p2 in x for x in w)
 
 
 def test_no_warning_for_clean_fact():

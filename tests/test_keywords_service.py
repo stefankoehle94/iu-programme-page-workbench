@@ -15,6 +15,7 @@ from pipeline.keywords.candidates import build_candidates
 from pipeline.keywords.pick import backing, pick_keywords
 from pipeline.keywords.service import run_keywords, validate_keyword_file
 from pipeline.keywords.volume import NoVolumeProvider, apply_volumes
+from pipeline.util import read_yaml
 
 ALLOWED = ["approved", "auto_accepted"]
 SECTION_KEYS = {"hero", "why", "why_iu", "models", "admission", "cost_time", "recognition", "content", "lead", "contact"}   # overview basics 2026-12-04
@@ -347,16 +348,14 @@ def test_planted_keyword_without_facts_in_decision_flagged():
     assert has(check(d, [decision("x-kurs studieren", fact_ids=())]), "fact")
 
 
-def test_planted_keyword_backed_by_needs_review_fact_flagged():
+@pytest.mark.parametrize("p0,p1", [
+    ("f_price", "f_price"),
+    ("f_nope", "f_nope"),
+], ids=['test_planted_keyword_backed_by_needs_review_fact_flagged', 'test_planted_keyword_backed_by_unknown_fact_flagged'])
+def test_planted_keyword_backed_by_needs_review_fact_flagged(p0, p1):
     # PLANTED: decision cites a fact that is needs_review.
     d = doc(kw())
-    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_price",))]), "f_price")
-
-
-def test_planted_keyword_backed_by_unknown_fact_flagged():
-    # PLANTED: decision cites a fact id that does not exist.
-    d = doc(kw())
-    assert has(check(d, [decision("x-kurs studieren", fact_ids=("f_nope",))]), "f_nope")
+    assert has(check(d, [decision("x-kurs studieren", fact_ids=(p0,))]), p1)
 
 
 def test_planted_decision_id_missing_flagged():
@@ -378,10 +377,14 @@ def test_planted_decision_subject_action_step_mismatch_flagged(over):
     assert check(d, [decision("x-kurs studieren", **over)]) != []
 
 
-def test_planted_two_primaries_flagged():
+@pytest.mark.parametrize("p0,p1,p2", [
+    ("zweites", "primary", "primary"),
+    ("x-kurs studieren", "secondary", "duplicate"),
+], ids=['test_planted_two_primaries_flagged', 'test_planted_duplicate_keyword_flagged'])
+def test_planted_two_primaries_flagged(p0, p1, p2):
     # PLANTED: two keywords with priority primary.
-    d = doc(kw(), kw("zweites", "primary"))
-    assert has(check(d), "primary")
+    d = doc(kw(), kw(p0, p1))
+    assert has(check(d), p2)
 
 
 def test_planted_section_sidebar_flagged():
@@ -397,12 +400,6 @@ def test_planted_target_footer_flagged():
 def test_planted_empty_source_flagged():
     # PLANTED: keyword without a source.
     assert has(check(doc(kw(source=""))), "source")
-
-
-def test_planted_duplicate_keyword_flagged():
-    # PLANTED: same keyword twice.
-    d = doc(kw(), kw("x-kurs studieren", "secondary"))
-    assert has(check(d), "duplicate")
 
 
 def test_planted_missing_field_and_bad_enums_flagged():
@@ -526,7 +523,7 @@ def test_planted_template_with_unknown_topic_raises(tmp_path):
 def test_real_templates_file_builds():
     import yaml
     from pipeline.keywords.candidates import ROOT
-    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    t = read_yaml(ROOT / "config" / "keyword_templates.yaml")
     cands = build_candidates(PROG, t, ROOT / "does-not-exist")
     from pipeline.keywords.candidates import not_for_degree
     excluded = not_for_degree(PROG["degree"])          # PROG is a Bachelor
@@ -639,7 +636,7 @@ def test_planted_institution_fact_does_not_back_degree_promise():
 def test_real_templates_state_recognition_needs_degree_wording():
     import yaml
     from pipeline.keywords.candidates import ROOT
-    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    t = read_yaml(ROOT / "config" / "keyword_templates.yaml")
     for tpl in t["templates"]:
         for n in tpl["needs"]:
             if n["field"] == "state_recognition":
@@ -711,7 +708,7 @@ def test_planted_heading_target_in_section_without_heading_becomes_section(tmp_p
 
 def test_written_map_has_no_heading_target_in_headingless_section(tmp_path, sources, facts_path):
     import yaml
-    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(Path(__file__).resolve().parent.parent / "config/build.yaml")
     heads = {s["key"]: bool(s.get("heading") or s.get("heading_template")) for s in cfg["sections"]}
     d = run(tmp_path, sources, facts_path)
     assert all(heads.get(k["section"]) for k in d["keywords"] if k["target"] == "heading")
@@ -748,7 +745,7 @@ def test_search_name_with_more_volume_becomes_primary(tmp_path, sources, facts_p
 def test_real_programmes_search_names_are_lists_of_strings():
     import yaml
     from pipeline.keywords.candidates import ROOT
-    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    progs = read_yaml(ROOT / "config" / "programmes.yaml")
     for p in progs["programmes"]:
         names = p.get("search_names", [])
         assert isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names)
@@ -787,7 +784,7 @@ def test_planted_heading_target_with_foreign_words_flagged():
 def _real_templates():
     import yaml
     from pipeline.keywords.candidates import ROOT
-    return yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / "keyword_templates.yaml")
 
 
 def test_planted_master_gets_no_abitur_keywords(tmp_path):

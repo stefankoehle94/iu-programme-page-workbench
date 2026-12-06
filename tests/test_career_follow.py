@@ -20,13 +20,13 @@ import json
 from pathlib import Path
 
 import httpx
-import yaml
 
 from pipeline.discover import discover, job_links, load_rules
 from pipeline.fact_record import record_fields
 from pipeline.facts import (authority_problems, build_fact_file, career_link, fields_for_source,
                             load_fields, rule_extract_raws)
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = "2026-12-03T10:00:00+00:00"
@@ -51,7 +51,7 @@ JFM_HTML = """<html><body><h1>Psychologe/Psychologin</h1>
 
 
 def _cfg():
-    return yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / "sources.yaml")
 
 
 def _rules():

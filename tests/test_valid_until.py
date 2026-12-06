@@ -127,15 +127,12 @@ def test_every_result_is_iso_and_parses():
 
 # ---- integration: validate_fact ----
 
-def test_plant_expired_start_rejected(tmp_path):
-    """PLANT: study_start 1. Oktober 2025 is past (today 2026-12-02)."""
-    fact, problems = run(tmp_path, planted("expired_start"))
-    assert fact is None and any("expired" in p for p in problems)
-
-
-def test_plant_expired_offer_rejected_for_iu_field(tmp_path):
-    """PLANT: 'Stipendium bis 31.12.2025' in an IU-authority field (funding)."""
-    fact, problems = run(tmp_path, planted("expired_offer"))
+@pytest.mark.parametrize("p0", [
+    "expired_start",
+    "expired_offer",
+], ids=['test_plant_expired_start_rejected', 'test_plant_expired_offer_rejected_for_iu_field'])
+def test_plant_expired_start_rejected(tmp_path, p0):
+    fact, problems = run(tmp_path, planted(p0))
     assert fact is None and any("expired" in p for p in problems)
 
 

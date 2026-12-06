@@ -10,11 +10,11 @@ Fixtures only.
 """
 from pathlib import Path
 
-import yaml
 
 from pipeline.fact_record import page_role
 from pipeline.facts import build_fact_file, load_fields, owner_precedence, scope_problems
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = "2026-12-03T10:00:00Z"
@@ -39,7 +39,7 @@ def _snap(d, url, text, meta):
 # ---------------- config ----------------
 
 def test_every_field_has_owner_pages_from_the_known_roles():
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert fields_without_owner(cfg) == []
 
 
@@ -66,7 +66,7 @@ def test_external_fields_are_owned_only_by_independent_pages():
 
 
 def test_both_page_kinds_rule_is_gone():
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert "both_page_kinds" not in cfg["rules"]
 
 

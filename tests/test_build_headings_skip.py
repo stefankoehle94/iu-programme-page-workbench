@@ -345,18 +345,15 @@ def test_gate_fails_for_a_heading_with_a_word_that_is_not_in_the_map():
     assert status(r) == "fail" and any("career" in i and "gehalt" in i.lower() for i in r.issues)
 
 
-def test_gate_accepts_the_same_word_once_a_keyword_of_that_section_has_it():
+@pytest.mark.parametrize("p0,p1", [
+    ("career", "pass"),
+    ("admission", "fail"),
+], ids=['test_gate_accepts_the_same_word_once_a_keyword_of_that_section_has_it', 'test_gate_does_not_accept_a_word_from_a_keyword_of_another_section'])
+def test_gate_accepts_the_same_word_once_a_keyword_of_that_section_has_it(p0, p1):
     page = hx.with_heading("career", "Was ist das Gehalt nach Testprogramm?")
     km = fx.keyword_map_primary([hx.cost_heading_entry(),
-                                 fx.keyword_entry("Gehalt nach Testprogramm", "heading", section="career")])
-    assert status(hx.run_headings(page, km)) == "pass"
-
-
-def test_gate_does_not_accept_a_word_from_a_keyword_of_another_section():
-    page = hx.with_heading("career", "Was ist das Gehalt nach Testprogramm?")
-    km = fx.keyword_map_primary([hx.cost_heading_entry(),
-                                 fx.keyword_entry("Gehalt nach Testprogramm", "heading", section="admission")])
-    assert status(hx.run_headings(page, km)) == "fail"
+                                 fx.keyword_entry("Gehalt nach Testprogramm", "heading", section=p0)])
+    assert status(hx.run_headings(page, km)) == p1
 
 
 def test_gate_fails_for_the_cost_template_when_the_map_has_no_cost_word():
@@ -596,18 +593,15 @@ def test_config_templates_hold_programme_once_and_end_with_a_question_mark():
         assert t.count("{") == 1, s["key"]                     # no other placeholder
 
 
-def test_config_templates_start_with_a_question_word():
+@pytest.mark.parametrize("p0", [
+    "heading_template",
+    "heading",
+], ids=['test_config_templates_start_with_a_question_word', 'test_config_plain_headings_start_with_a_question_word_so_they_pass_the_gate'])
+def test_config_templates_start_with_a_question_word(p0):
     cfg = fx.real_build_cfg()
     qw = {w.lower() for w in cfg["question_words"]}
     for s in real_question_sections():
-        assert words(s["heading_template"])[0] in qw, s["key"]
-
-
-def test_config_plain_headings_start_with_a_question_word_so_they_pass_the_gate():
-    cfg = fx.real_build_cfg()
-    qw = {w.lower() for w in cfg["question_words"]}
-    for s in real_question_sections():
-        assert words(s["heading"])[0] in qw, s["key"]
+        assert words(s[p0])[0] in qw, s["key"]
 
 
 def test_config_heading_words_and_question_words_are_lists_of_lowercase_words():

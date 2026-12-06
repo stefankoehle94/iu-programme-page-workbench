@@ -27,6 +27,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from pipeline.util import read_yaml
 
 KINDS = ("wording", "structure", "missing_content", "fact")
 KIND_LABEL = {"wording": "Wording", "structure": "Structure", "missing_content": "Missing content",
@@ -222,7 +223,7 @@ def apply(root: Path, slug: str, items: list[dict], scope: str | None, *, role: 
     from pipeline.decisions import append_decision
     root = Path(root)
     roles = briefs.load_roles(root / "config" / "briefs.yaml")
-    fact_fields = yaml.safe_load((root / "config" / "fact_fields.yaml").read_text("utf-8")) or {}
+    fact_fields = read_yaml(root / "config" / "fact_fields.yaml") or {}
     out: dict = {"wishes": [], "facts": [], "proposals": [], "refused": []}
     for it in items:
         fid = _new_id()

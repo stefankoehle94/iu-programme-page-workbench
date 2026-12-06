@@ -68,28 +68,20 @@ def test_title_target_reads_only_the_title():
     assert status(r) == "fail" and any("wichtigen Infos" in i for i in r.issues)
 
 
-def test_h1_target_reads_only_the_h1():
-    assert found([fx.keyword_entry("Testprogramm studieren", "h1", section="head")])
-    assert not found([fx.keyword_entry("Zugang", "h1", section="head")])                 # title only
-    assert not found([fx.keyword_entry("Dir passt", "h1", section="head")])              # meta only
+@pytest.mark.parametrize("p0,p1,p2,p3,p4,p5,p6,p7,p8", [
+    ("Testprogramm studieren", "h1", "head", "Zugang", "h1", "head", "Dir passt", "h1", "head"),
+    ("Was kostet Studium", "heading", "cost", "Fernstudium kostet 359", "heading", "cost", "Was kostet Studium", "heading", "admission"),
+    ("Fernstudium kostet 359", "section", "cost", "Fernstudium kostet 359", "section", "admission", "Zugang", "section", "cost"),
+], ids=['test_h1_target_reads_only_the_h1', 'test_heading_target_reads_only_the_headings_of_its_section', 'test_section_target_reads_the_whole_section_text'])
+def test_h1_target_reads_only_the_h1(p0, p1, p2, p3, p4, p5, p6, p7, p8):
+    assert found([fx.keyword_entry(p0, p1, section=p2)])
+    assert not found([fx.keyword_entry(p3, p4, section=p5)])                 # title only
+    assert not found([fx.keyword_entry(p6, p7, section=p8)])              # meta only
 
 
 def test_meta_target_reads_only_the_meta_description():
     assert found([fx.keyword_entry("Dir passt", "meta", section="head")])
     assert not found([fx.keyword_entry("Testprogramm", "meta", section="head")])         # title and H1 only
-
-
-def test_heading_target_reads_only_the_headings_of_its_section():
-    assert found([fx.keyword_entry("Was kostet Studium", "heading", section="cost")])
-    # "Fernstudium 359" is a sentence of the cost section, not a heading
-    assert not found([fx.keyword_entry("Fernstudium kostet 359", "heading", section="cost")])
-    assert not found([fx.keyword_entry("Was kostet Studium", "heading", section="admission")])
-
-
-def test_section_target_reads_the_whole_section_text():
-    assert found([fx.keyword_entry("Fernstudium kostet 359", "section", section="cost")])
-    assert not found([fx.keyword_entry("Fernstudium kostet 359", "section", section="admission")])
-    assert not found([fx.keyword_entry("Zugang", "section", section="cost")])            # title only
 
 
 def test_faq_target_reads_only_the_faq_questions():

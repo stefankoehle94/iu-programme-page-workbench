@@ -16,7 +16,7 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
-import yaml
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE_TYPE = "overview"
@@ -27,7 +27,7 @@ REQUEST_INPUTS = ("programme", "page_type", "goal", "study_models", "market",
 
 
 def _yaml(path: Path) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return load_yaml(path)
 
 
 def load_page_types(root: Path = ROOT) -> dict:
@@ -105,7 +105,7 @@ def load_request(path, page_types: dict | None = None,
     pt = page_types or load_page_types()
     from pipeline import registry
     progs = programmes if programmes is not None else registry.programme_list(ROOT)
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    raw = read_yaml(path)
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: a page request must be a mapping of inputs, "
                          f"got {type(raw).__name__}")

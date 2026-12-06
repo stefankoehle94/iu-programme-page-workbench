@@ -8,16 +8,16 @@ import re
 
 from pathlib import Path
 
-import yaml
 
 from pipeline.facts import load_fields
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD_CFG = ROOT / "config" / "build.yaml"
 
 
 def load_build_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or BUILD_CFG).read_text(encoding="utf-8"))
+    return read_yaml(path or BUILD_CFG)
 
 
 def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:

@@ -69,9 +69,13 @@ def test_no_overrule_is_logged_when_the_judge_found_no_claim(tmp_path):
     assert overruled_ids(rnd) == [] and "claims_cited" not in rnd["failed"]
 
 
-def test_keyword_map_words_are_allowed(tmp_path):
+@pytest.mark.parametrize("p0", [
+    "Testprogramm studieren: Zugang, Abitur und Kosten",
+    "Testprogramm studieren: Prüfungen und Zeitmodellen",
+], ids=['test_keyword_map_words_are_allowed', 'test_inflected_vocab_words_count'])
+def test_keyword_map_words_are_allowed(tmp_path, p0):
     # "Zugang" and "Abitur" are keywords in the page's keyword map
-    rnd = run_round_one(tmp_path, flag=("title",), title="Testprogramm studieren: Zugang, Abitur und Kosten")
+    rnd = run_round_one(tmp_path, flag=("title",), title=p0)
     assert overruled_ids(rnd) == ["title"]
 
 
@@ -101,12 +105,6 @@ def test_the_degree_short_form_backed_by_a_degree_fact_is_allowed(tmp_path):
     # without a degree fact the short form is not backed
     rnd = run_round_one(tmp_path, flag=("title",), doc=doc_with_models(degree=False), title=title)
     assert stays_claim(rnd, "title")
-
-
-def test_inflected_vocab_words_count(tmp_path):
-    # "Zeitmodellen" / "Prüfungen" in the title are the vocab words "zeitmodell" / "prüfung"
-    rnd = run_round_one(tmp_path, flag=("title",), title="Testprogramm studieren: Prüfungen und Zeitmodellen")
-    assert overruled_ids(rnd) == ["title"]
 
 
 # ---------- planted errors ----------

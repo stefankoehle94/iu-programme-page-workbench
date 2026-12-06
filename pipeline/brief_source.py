@@ -17,13 +17,14 @@ from pathlib import Path
 import yaml
 
 from pipeline.fetch import write_snapshot
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 BRIEFS_DIR = ROOT / "data" / "briefs"
 
 
 def _roles() -> list[str]:
-    cfg = yaml.safe_load((ROOT / "config" / "briefs.yaml").read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(ROOT / "config" / "briefs.yaml")
     return list(cfg.get("provided_by_roles") or [])
 
 
@@ -34,7 +35,7 @@ def _load(slug: str, briefs_dir: Path):
     if not path.exists():
         return None
     try:
-        brief = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        brief = load_yaml(path)
     except yaml.YAMLError as e:
         return f"brief: data/briefs/{slug}.yaml is not valid YAML ({str(e).splitlines()[0]})"
     if not isinstance(brief, dict):

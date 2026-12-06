@@ -3,9 +3,9 @@ page builder. Every entry must be a real field key."""
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.facts import load_fields
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).parent.parent
 
@@ -18,7 +18,7 @@ def check_top_facts(top: list, field_keys: set) -> list[str]:
 
 
 def test_settings_top_facts_are_real_fields():
-    top = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))["top_facts"]
+    top = read_yaml(ROOT / "config" / "settings.yaml")["top_facts"]
     assert check_top_facts(top, {f["key"] for f in load_fields()}) == []
     assert top == ["admission_abitur", "price", "duration", "state_recognition", "degree"]
 

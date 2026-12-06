@@ -1,7 +1,7 @@
 """Checks that the four config files exist and have the agreed shape."""
 from pathlib import Path
 
-import yaml
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -11,7 +11,7 @@ CONFIG = Path(__file__).resolve().parent.parent / "config"
 def load(name):
     path = CONFIG / name
     assert path.exists(), f"missing config file: {path}"
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = read_yaml(path)
     assert isinstance(data, dict), f"{name} must be a YAML mapping"
     return data
 

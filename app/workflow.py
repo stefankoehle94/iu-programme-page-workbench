@@ -4,9 +4,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import yaml
 
 from pipeline.fetch import tier_for
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 STEPS_PATH = ROOT / "config" / "workflow.yaml"
@@ -14,7 +14,7 @@ SLUG = re.compile(r"^[a-z0-9-]+$")
 
 
 def load_steps(path: Path | None = None) -> list[dict]:
-    data = yaml.safe_load(Path(path or STEPS_PATH).read_text(encoding="utf-8"))
+    data = read_yaml(path or STEPS_PATH)
     return sorted(data["steps"], key=lambda s: s["id"])
 
 

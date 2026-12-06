@@ -10,7 +10,6 @@ import json
 from pathlib import Path
 
 import httpx
-import yaml
 
 from pipeline.build import terms as T
 from pipeline.build import term_research as R
@@ -18,6 +17,7 @@ from pipeline.build.stop_card import stop_card
 from pipeline.fetch import write_snapshot
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner, run
+from pipeline.util import read_yaml
 
 CFG = {"tiers": {1: {"domains": ["www.iu.de"]}, 2: {"domains": ["www.kmk.org"]}, 3: {"domains": []}},
        "blocked": {"domains": ["blog.example"]},
@@ -125,7 +125,7 @@ def test_a_term_defined_on_an_approved_page_gets_a_verified_entry(tmp_path):
     assert e["url"] == "https://www.iu.de/magazin/was-ist-microlearning/"
     assert e["quote"].startswith("Microlearning ist an der IU eine Lernform") and e["definition"] == e["quote"]
     assert e["added_by"] == "research" and e["checked"] == TODAY and e["authority"] == "term"
-    saved = yaml.safe_load((tmp_path / "data/glossary/researched.yaml").read_text(encoding="utf-8"))
+    saved = read_yaml(tmp_path / "data/glossary/researched.yaml")
     assert saved["terms"][0]["id"] == e["id"]
     usable, gaps = T.usable_terms(T.load_researched(tmp_path), CFG)
     assert [t["id"] for t in usable] == [e["id"]] and not gaps
@@ -258,7 +258,7 @@ def test_the_rationale_lists_each_research_result():
 
 def test_the_real_config_lists_sitemaps_on_approved_hosts_only():
     root = Path(__file__).resolve().parent.parent
-    cfg = yaml.safe_load((root / "config/build.yaml").read_text(encoding="utf-8"))["term_research"]
-    sources = yaml.safe_load((root / "config/sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(root / "config/build.yaml")["term_research"]
+    sources = read_yaml(root / "config/sources.yaml")
     from pipeline.fetch import tier_for
     assert cfg["sitemaps"] and all(tier_for(u, sources) in (1, 2) for u in cfg["sitemaps"])

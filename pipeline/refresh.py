@@ -28,10 +28,10 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import yaml
 
 from pipeline.decisions import append_decision, load_decisions, open_exceptions
 from pipeline.keywords.dataforseo import VolumeCache, main_checkout
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "refresh.yaml"
@@ -45,7 +45,7 @@ VERSION = re.compile(r"^\d{8}T\d{6}Z$")
 
 
 def load_refresh_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or CONFIG).read_text(encoding="utf-8")) or {}
+    return load_yaml(path or CONFIG)
 
 
 def auto_refresh_on(cfg: dict, slug: str) -> bool:
@@ -439,7 +439,7 @@ def main(argv=None) -> int:
     slugs = [p["slug"] for p in registry.programme_list(ROOT)]
     if a.programme and a.programme not in slugs:
         ap.error(f"unknown programme: {a.programme}")
-    vcfg = yaml.safe_load((ROOT / "config" / "keyword_volume.yaml").read_text("utf-8"))
+    vcfg = read_yaml(ROOT / "config" / "keyword_volume.yaml")
     res = run_refresh(cfg=cfg, root=ROOT, runner=subprocess_runner,
                       now=datetime.now(timezone.utc), slugs=slugs,
                       cache_dir=main_checkout(ROOT) / vcfg["cache_dir"], volume_cfg=vcfg,

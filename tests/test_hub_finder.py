@@ -19,11 +19,12 @@ import yaml
 from pipeline.facts import build_fact_file, load_fields
 from pipeline.fetch import fetch_all, write_snapshot
 from pipeline.hub_finder import find_hub
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = Path(__file__).parent / "fixtures" / "basics"
 NOW = "2026-12-04T10:00:00Z"
-CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(ROOT / "config" / "sources.yaml")
 NAV = gzip.open(FIX / "sa_hub.html.gz", "rt", encoding="utf-8").read()   # any iu.de page
 SA = "https://www.iu.de/bachelor/soziale-arbeit/"
 

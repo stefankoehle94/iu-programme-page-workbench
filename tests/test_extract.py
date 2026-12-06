@@ -5,9 +5,9 @@ The model runner is faked. No network, no login.
 import json
 from pathlib import Path
 import pytest
-import yaml
 
 from pipeline.extract import Extractor
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
@@ -161,7 +161,7 @@ def test_request_contains_source_text_and_field_keys(tmp_path):
 # ---- prompt guard ----
 
 def _names():
-    cfg = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "programmes.yaml")
     out = []
     for p in cfg["programmes"]:
         out += [p["name"], p["slug"]]

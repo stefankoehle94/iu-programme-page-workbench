@@ -4,13 +4,13 @@ Picture 2: the build loop's own steps and moves. The running step is marked."""
 import re
 from pathlib import Path
 
-import yaml
 
 from app import loop_view
 from pipeline import create
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SETTINGS = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))
+SETTINGS = read_yaml(ROOT / "config/settings.yaml")
 
 
 def test_running_step_comes_from_progress_json():

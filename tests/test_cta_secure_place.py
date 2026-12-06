@@ -4,15 +4,15 @@ stays as a visible SECONDARY outline button in the hero and at the end. Gate one
 unchanged: one primary label, one target. The CTA label itself is never pressure."""
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.checks.text import check_one_primary_cta, check_pressure, load_rules
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parent.parent
-BUILD = yaml.safe_load((REPO / "config/build.yaml").read_text(encoding="utf-8"))
-TYPES = yaml.safe_load((REPO / "config/page_types.yaml").read_text(encoding="utf-8"))
+BUILD = read_yaml(REPO / "config/build.yaml")
+TYPES = read_yaml(REPO / "config/page_types.yaml")
 PRIMARY, SECONDARY = "Studienplatz sichern", "Studienbroschüre anfordern"
 
 

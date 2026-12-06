@@ -7,8 +7,8 @@ import copy
 import json
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -86,14 +86,14 @@ def make_sources(tmp_path: Path) -> dict:
 
 
 def real_build_cfg() -> dict:
-    return yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / "build.yaml")
 
 
 def legacy_cfg() -> dict:
     """The overview sections before the basics redesign (2026-12-04), frozen in
     legacy_sections.yaml: the loop is config-driven, so the long-standing loop tests keep this
     set and test the loop; the new set has its own tests (tests/test_basics_*.py)."""
-    return yaml.safe_load((Path(__file__).parent / "legacy_sections.yaml").read_text(encoding="utf-8"))
+    return read_yaml(Path(__file__).parent / "legacy_sections.yaml")
 
 
 def legacy_build_cfg() -> dict:
@@ -121,7 +121,7 @@ def build_cfg() -> dict:
 
 
 def settings(**override) -> dict:
-    s = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    s = read_yaml(ROOT / "config" / "settings.yaml")
     s.update(override)
     return s
 

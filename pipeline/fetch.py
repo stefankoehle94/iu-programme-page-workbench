@@ -9,11 +9,11 @@ import hashlib
 import json
 import re
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
+from pipeline.util import utc_now as _now
 
 REQUIRED_META = ("url", "fetched_at", "hash", "tier")
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
@@ -267,10 +267,6 @@ def same_site(page_host: str, other_host: str) -> bool:
         return ".".join(h.lower().split(":")[0].split(".")[-2:])
     return site(page_host) == site(other_host)
 DEFAULT_USER_AGENT = "IU-Case-Workbench/0.1 (case study; polite snapshot bot)"
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,

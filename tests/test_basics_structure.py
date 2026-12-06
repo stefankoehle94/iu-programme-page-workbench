@@ -2,9 +2,9 @@
 §4, §10a.3; the user approved 2026-12-04): the section order, top facts if present, no fact box."""
 from pathlib import Path
 
-import yaml
 
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 ORDER = ["hero", "why", "why_iu", "models", "cost_time", "admission", "content", "recognition",
@@ -12,7 +12,7 @@ ORDER = ["hero", "why", "why_iu", "models", "cost_time", "admission", "content",
 
 
 def _yaml(p):
-    return yaml.safe_load((ROOT / p).read_text(encoding="utf-8"))
+    return read_yaml(ROOT / p)
 
 
 def test_overview_section_order():

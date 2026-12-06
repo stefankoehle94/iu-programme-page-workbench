@@ -28,7 +28,6 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build.gates import run_gates, status
@@ -37,6 +36,7 @@ from pipeline.checks.text import check_readability, load_rules, paragraph_readab
 from tests.planted_errors.build import fixtures as fx
 from tests.planted_errors.build import fixtures_price as fp
 from tests.test_build_loop import BAD_NUMBER, FakeRunner, M, failed
+from pipeline.util import read_yaml
 
 ROOT = fx.ROOT
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build_price"
@@ -91,7 +91,7 @@ def payload(runner, role, n=0):
 # ======================= config and prompts =======================
 
 def test_config_has_the_price_label_and_requires_the_gate():
-    cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "build.yaml")
     assert cfg["price_label"] == {"fields": ["price"], "regular": "Regulärer Preis pro Monat"}
     assert "price_label" in cfg["required_checks"]
 

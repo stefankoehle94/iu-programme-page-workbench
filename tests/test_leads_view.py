@@ -66,6 +66,7 @@ import socket  # noqa: E402
 import threading  # noqa: E402
 
 import yaml  # noqa: E402
+from pipeline.util import read_yaml  # noqa: E402
 
 
 def _free_port():
@@ -78,7 +79,7 @@ def _free_port():
 
 def _set_port(root, port):
     f = root / "config/settings.yaml"
-    s = yaml.safe_load(f.read_text("utf-8"))
+    s = read_yaml(f)
     s["leads"]["port"] = port
     f.write_text(yaml.safe_dump(s), "utf-8")
 

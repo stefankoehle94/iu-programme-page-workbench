@@ -9,13 +9,13 @@
 import copy
 import difflib
 
-import yaml
 
 from pipeline.build.gates import check_no_keyword_stuffing, status
 from pipeline.build.keyword_match import count
 from pipeline.build import request as R
 from tests.framing_vocab_support import overruled_ids, run_round_one, stays_claim
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 A = ("Im Fernstudium lernst Du flexibel von zu Hause aus und planst Deine Woche selbst. "
      "Die Prüfungen legst Du online ab, wann es Dir passt, und Du bekommst Hilfe vom Team.")
@@ -50,7 +50,7 @@ def test_plant_claim_keyword_in_the_title_stays_a_claim(tmp_path, monkeypatch):
 
 
 def test_real_config_has_framing_never_with_the_claim_words():
-    cfg = yaml.safe_load((fx.ROOT / "config/build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(fx.ROOT / "config/build.yaml")
     assert {"kostenlos", "garantiert", "ohne"} <= set(cfg["framing_never"])
 
 

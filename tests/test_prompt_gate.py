@@ -11,6 +11,7 @@ from pipeline.build import agents, evals, prompt_gate as G
 from tests.evals.make_loop_cases import cases as make_cases
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -172,7 +173,7 @@ def test_the_gate_runs_only_for_the_real_root(tmp_path):
 
 def test_settings_turn_the_gate_on_with_a_pass_rate():
     import yaml
-    s = yaml.safe_load((ROOT / "config/settings.yaml").read_text(encoding="utf-8"))["evals"]
+    s = read_yaml(ROOT / "config/settings.yaml")["evals"]
     assert s["gate_on_change"] is True and 0 < s["judge_min_pass_rate"] <= 1
 
 
