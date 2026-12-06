@@ -1,7 +1,11 @@
 """Local test server (rebuilt minimal after the reset e657b47; plan W1, Control OK 2026-12-04).
 Standard library only, bound to 127.0.0.1 and nothing else.
 
-GET  /p/<slug>/   the built page, data/pages/<slug>/default.html, exactly as built
+GET  /p/<slug>/   a page with a variants block: the view for this request (place -> live check ->
+                  resolve -> render); any other page: data/pages/<slug>/default.html as built.
+                  Query params read: intent, stage, ch, lt; header Referer. Anything else is
+                  ignored and never echoed. A response to a URL with a query carries a canonical
+                  link to the plain page URL.
 GET  /danke       the thank-you page after the mock lead form
 POST /lead        one form entry -> pipeline/serve/leads.save_lead -> 303 /danke (400 if refused)
 
@@ -15,8 +19,12 @@ import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
+from pipeline.personalise.live import live_segments
+from pipeline.personalise.place import place
+from pipeline.personalise.resolve import DEFAULT, resolve
+from pipeline.personalise.spec import SPEC_PATH, load_spec
 from pipeline.serve import leads, pages
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +32,60 @@ MAX_BODY = 8192
 MAX_FINDER_JSON = 2048
 ROUTE = re.compile(r"^/p/([a-z0-9]+(?:-[a-z0-9]+)*)/$")
 LOCAL = "127.0.0.1"
+MAX_PARAM = 200
+SIGNAL_PARAMS = ("intent", "stage", "ch", "lt")
+
+
+def _query(raw_path: str) -> dict[str, str]:
+    """The four known params, first value each, capped; a broken query reads as empty."""
+    try:
+        q = parse_qs(urlsplit(raw_path).query, max_num_fields=20)
+    except ValueError:
+        return {}
+    return {k: q[k][0][:MAX_PARAM] for k in SIGNAL_PARAMS if q.get(k)}
+
+
+def _with_canonical(html: str, slug: str) -> str:
+    return html.replace("</head>", f'<link rel="canonical" href="/p/{slug}/">\n</head>', 1)
+
+
+def _spec(root: Path) -> dict:
+    own = root / "config" / "personalisation.yaml"
+    return load_spec(own if own.is_file() else SPEC_PATH)
+
+
+def _page_json(folder: Path) -> dict:
+    try:
+        page = json.loads((folder / "page.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return page if isinstance(page, dict) else {}
+
+
+def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
+                      canonical: str | None) -> tuple[str | None, list[str]]:
+    """(html, reasons) for a page with variants; (None, reasons) when the page has none or the view
+    cannot be built (the caller then serves the built default.html). Reasons name signal kinds,
+    never request values."""
+    from pipeline.build.render import render
+    folder = root / "data" / "pages" / slug
+    page = _page_json(folder)
+    if not isinstance(page.get("variants"), dict):
+        return None, []
+    token = params.get("lt")
+    signals = {"intent": params.get("intent"), "stage": params.get("stage"),
+               "ch": params.get("ch"), "referrer": referrer,
+               "lead_token": token if token and leads.known_lead(root, slug, token) else None}
+    reasons = []
+    if token and not signals["lead_token"]:
+        reasons.append("lead token not recognised, ignored")
+    placed = place(signals, _spec(root), page)
+    reasons += placed["reasons"]
+    interest = placed["interest"]
+    if interest != DEFAULT and interest not in live_segments(root, slug):
+        reasons.append("interest not live, default served")      # decision 10
+        interest = DEFAULT
+    return render(resolve(page, interest, placed["stage"]), canonical=canonical), reasons
 
 
 def make_handler(root: Path):
@@ -63,9 +125,22 @@ def make_handler(root: Path):
                 return self._send(200, pages.thanks_page())
             m = ROUTE.match(path)
             if m and m.group(1) in leads._slugs(root):
-                f = root / "data" / "pages" / m.group(1) / "default.html"
+                slug = m.group(1)
+                f = root / "data" / "pages" / slug / "default.html"
+                has_query = bool(urlsplit(self.path).query)
+                canonical = f"/p/{slug}/" if has_query else None
+                try:
+                    html, reasons = personalised_html(root, slug, _query(self.path),
+                                                      self.headers.get("Referer"), canonical)
+                except Exception as e:  # noqa: BLE001 - a view that cannot be built falls back to the built page
+                    html, reasons = None, [f"view not built ({type(e).__name__}), default page served"]
+                if reasons:
+                    sys.stderr.write(f"[serve] view: {'; '.join(reasons)}\n")
+                if html is not None:
+                    return self._send(200, html)
                 if f.is_file():
-                    return self._send(200, f.read_text("utf-8"))
+                    built = f.read_text("utf-8")
+                    return self._send(200, _with_canonical(built, slug) if has_query else built)
             return self._send(404, "<h1>Nicht gefunden</h1>")
 
         def do_POST(self):

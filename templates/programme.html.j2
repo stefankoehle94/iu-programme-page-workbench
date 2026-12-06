@@ -29,7 +29,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.meta_description }}">
-{% for j in ld_json or [] %}<script type="application/ld+json">{{ j | safe }}</script>
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+{% endif %}{% for j in ld_json or [] %}<script type="application/ld+json">{{ j | safe }}</script>
 {% endfor %}
 <style>
 {% include "fonts.css" %}

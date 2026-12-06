@@ -5,6 +5,8 @@ Nothing leaves the computer. Only the contract's fields are kept: anything else 
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import re
 import threading
@@ -103,3 +105,35 @@ def save_lead(programme: str, entry: dict, root: Path = ROOT) -> dict:
     """Store one lead through the configured adapter; returns the stored entry."""
     store = adapter(root)                      # an unknown adapter fails before anything else
     return store.save(clean(programme, entry, root))
+
+
+TOKEN = re.compile(r"^[0-9a-f]{16}$")
+
+
+def lead_token(lead: dict) -> str:
+    """The link token of a saved lead (`?lt=` in a follow-up link): 16 hex characters of a hash of
+    programme + e-mail. It is not a secret; it only tells the server "this visitor is a known
+    lead" (stage deciding), so a guess gains nothing but a different second button."""
+    key = f"{lead.get('programme', '')}\n{str(lead.get('email', '')).strip().lower()}"
+    return hashlib.sha256(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
+
+
+def known_lead(root: Path, programme: str, token: str) -> bool:
+    """True when `token` belongs to a lead saved for this programme (never raises)."""
+    if not isinstance(token, str) or not TOKEN.fullmatch(token):
+        return False
+    if not isinstance(programme, str) or not SLUG.fullmatch(programme):
+        return False
+    try:
+        f = Path(root) / (_settings(Path(root)).get("path") or "data/leads") / f"{programme}.jsonl"
+        lines = f.read_text("utf-8").splitlines()
+    except (OSError, ValueError):                 # no settings / no lead file: nobody is known
+        return False
+    for line in lines:
+        try:
+            lead = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(lead, dict) and hmac.compare_digest(lead_token(lead), token):
+            return True
+    return False
