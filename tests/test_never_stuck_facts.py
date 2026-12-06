@@ -8,13 +8,13 @@ from pathlib import Path
 
 import httpx
 import pytest
-import yaml
 
 from pipeline import llm
 from pipeline.fetch import fetch_all
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(ROOT / "config" / "sources.yaml")
 A, B = "https://www.iu.de/hochschule/a/", "https://www.iu.de/hochschule/b/"
 ROBOTS = "User-agent: *\nAllow: /\n"
 

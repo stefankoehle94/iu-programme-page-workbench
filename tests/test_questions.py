@@ -12,12 +12,12 @@ import json
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.facts import validate_fact, load_fields
 from pipeline.fetch import write_snapshot
 from pipeline.questions import (build_questions, fields_for, iu_questions, load_topics,
                                 relevant, topic_for)
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = "2026-12-03T10:00:00Z"
@@ -187,7 +187,7 @@ def test_planted_forum_statement_as_fact_is_rejected(tmp_path):
 
 
 def test_repo_question_only_hosts_prove_nothing():
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     for host in cfg.get("question_only_hosts") or []:
         assert not (cfg.get("independent_fields") or {}).get(host), host
         assert host not in (cfg["tiers"][1].get("domains") or [])
@@ -212,7 +212,7 @@ FORUM_HTML = _page("".join(f'<a href="https://www.fernstudi.net/hilfe/{i}">{t}</
 
 
 def test_real_sources_config_lists_the_approved_forum_only():
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     assert cfg["question_only_hosts"] == ["www.fernstudi.net"]
     assert "www.fernstudi.net" not in (cfg.get("independent_fields") or {})
     src = load_topics()["question_sources"]
@@ -231,7 +231,7 @@ def test_forum_questions_keep_programme_and_general_study_questions(tmp_path):
 
 def test_forum_page_is_never_given_to_an_extractor():
     meta = {"role": "questions", "url": FORUM}
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     assert fields_for_source(meta, load_fields(), cfg) == []
 
 
@@ -306,7 +306,7 @@ def test_research_questions_fetches_forum_keeps_user_questions_and_logs_changes(
 
 
 def test_planted_fact_from_the_forum_snapshot_is_rejected(tmp_path):
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     sid = write_snapshot(tmp_path, FORUM, FORUM_HTML, NOW, "questions",
                          {"role": "questions", "for_programme": None}).name
     raw = {"field": "trial_month", "value": "Ja, das geht immer",

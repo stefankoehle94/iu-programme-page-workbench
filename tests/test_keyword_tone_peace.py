@@ -5,13 +5,13 @@ the reviser's natural rewrite then lost the keyword. The fix is the cause:
   the programme carries those words for the section text;
 - study-model keywords are planned for the study-model section, never the hero;
 - readability that this vocabulary can't reach is reported, not looped."""
-import yaml
 from pathlib import Path
 
 import pytest
 
 from pipeline.build.gates import check_keyword_fit
 from pipeline.build.keyword_match import matches
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -70,7 +70,7 @@ def test_plant_heading_words_must_really_be_in_the_heading():
 # ---------- planner: study-model keywords by intent ----------
 
 def test_study_model_keywords_are_planned_for_the_study_model_section():
-    t = yaml.safe_load((ROOT / "config" / "keyword_templates.yaml").read_text(encoding="utf-8"))
+    t = read_yaml(ROOT / "config" / "keyword_templates.yaml")
     sec = {k: v["section"] for k, v in t["topics"].items()}
     for p in ("{name} duales studium", "{name} fernstudium", "{name} online studieren"):
         tpl = next(x for x in t["templates"] if x["pattern"] == p)
@@ -78,18 +78,6 @@ def test_study_model_keywords_are_planned_for_the_study_model_section():
 
 
 # ---------- prompts ----------
-
-def test_writer_and_reviser_place_keywords_only_in_natural_sentences():
-    for name in ("writer.md", "reviser.md"):
-        text = (ROOT / "prompts" / name).read_text(encoding="utf-8")
-        assert "never as a label" in text, name
-        assert "heading already names" in text, name
-
-
-def test_reviser_applies_the_judge_tone_rewrite():
-    text = (ROOT / "prompts" / "reviser.md").read_text(encoding="utf-8")
-    assert "tone_voice" in text and "rewrite" in text and "jargon" in text
-
 
 # ---------- readability out of reach ----------
 

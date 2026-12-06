@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import yaml
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TERMS_PATH = ROOT / "config" / "terms.yaml"
@@ -31,7 +31,7 @@ EXPLAIN = re.compile(r"\berklär|\berläuter|\bsag\w*\b[^.]{0,30}\bwas\b[^.]{0,6
 
 
 def load_terms(path: Path | None = None) -> list[dict]:
-    data = yaml.safe_load(Path(path or TERMS_PATH).read_text(encoding="utf-8")) or {}
+    data = load_yaml(path or TERMS_PATH)
     return list(data.get("terms") or [])
 
 
@@ -187,7 +187,7 @@ def main(argv: list[str]) -> int:
     if argv[:1] != ["verify"]:
         print("usage: python -m pipeline.build.terms verify")
         return 2
-    sources = yaml.safe_load((ROOT / "config/sources.yaml").read_text(encoding="utf-8"))
+    sources = read_yaml(ROOT / "config/sources.yaml")
     usable, gaps = usable_terms(load_all(), sources)
     bad = 0
     for r in verify_terms(usable, _fetch_text):

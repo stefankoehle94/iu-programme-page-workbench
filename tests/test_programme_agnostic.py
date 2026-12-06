@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-import yaml
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -24,7 +24,7 @@ def find_programme_mentions(paths, terms, pattern="*.py"):
 def programme_terms():
     path = ROOT / "config" / "programmes.yaml"
     assert path.exists(), f"missing config file: {path}"
-    entries = yaml.safe_load(path.read_text(encoding="utf-8"))["programmes"]
+    entries = read_yaml(path)["programmes"]
     return [e[k] for e in entries for k in ("slug", "name") if e.get(k)]
 
 

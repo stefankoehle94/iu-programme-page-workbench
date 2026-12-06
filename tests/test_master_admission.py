@@ -8,18 +8,18 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline import facts
 from pipeline.fact_decide import auto_decide
 from pipeline.fetch import write_snapshot
 from tests.test_facts_gates import KMK_ID, SOURCES_CFG
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
 CFG_PATH = ROOT / "config" / "fact_fields.yaml"
 NOW = "2026-12-01T10:00:00Z"
-TOP = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))["top_facts"]
+TOP = read_yaml(ROOT / "config" / "settings.yaml")["top_facts"]
 
 
 def planted(name):
@@ -61,7 +61,7 @@ def test_other_fields_apply_to_every_degree():
 
 
 def test_first_degree_owner_pages_and_degree_levels():
-    cfg = yaml.safe_load(CFG_PATH.read_text(encoding="utf-8"))
+    cfg = read_yaml(CFG_PATH)
     f = next(f for f in cfg["fields"] if f["key"] == "admission_first_degree")
     assert set(f["owner_pages"]) == {"hub", "iu_wide"}     # programme page or IU-wide rule
     assert cfg["degree_levels"] == {"bachelor": ["B."], "master": ["M."]}
@@ -75,7 +75,7 @@ def test_real_config_still_loads():
 
 def test_no_programme_names_in_fact_fields():
     text = CFG_PATH.read_text(encoding="utf-8").lower()
-    progs = yaml.safe_load((ROOT / "config" / "programmes.yaml").read_text(encoding="utf-8"))["programmes"]
+    progs = read_yaml(ROOT / "config" / "programmes.yaml")["programmes"]
     for p in progs:
         for name in (p["slug"], p.get("name")):
             if name and len(name) > 3:

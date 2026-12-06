@@ -3,7 +3,6 @@ pictures per slot, the lead form markup, mock honesty, every picture logged."""
 import json
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build.basics_checks import check_images_logged, check_mock_honest
@@ -13,8 +12,9 @@ from pipeline.images import select
 from tests.test_basics_blocks import IU, two_model_facts
 from tests.test_basics_prompts import basics_page
 from tests.test_image_select import CDN, img, section
+from pipeline.util import read_yaml
 
-CFG = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/build.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(Path(__file__).resolve().parent.parent / "config/build.yaml")
 
 HUB = ("<html><body><main>"
        f'<div class="hero"><h1>Bachelor Testprogramm</h1><img src="{CDN},g_face/Hero-Bachelor-Testprogramm.webp" alt="Frau am Laptop"></div>'

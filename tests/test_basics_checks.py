@@ -2,13 +2,13 @@
 faq_answer_first, R7 no_risk_stats. Each has a planted error that fails it and a known-good case."""
 from pathlib import Path
 
-import yaml
 
 from pipeline.build.basics_checks import (check_fact_once, check_faq_answer_first,
                                           check_hook_framing, check_no_risk_stats)
 from pipeline.build.gates import status
+from pipeline.util import read_yaml
 
-CFG = yaml.safe_load((Path(__file__).resolve().parent.parent / "config/build.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(Path(__file__).resolve().parent.parent / "config/build.yaml")
 
 
 def _s(sid, text, ids=()):

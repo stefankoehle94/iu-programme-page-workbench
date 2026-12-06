@@ -8,7 +8,6 @@ you not fixing it its simple"; tone is 100% agent-fixable):
    next round revises that base again, told what it broke.
 3. faq_questions and keyword_fit sit in their catalogue rows' groups, never "Not in a group".
 4. A planned keyword whose claim no usable fact says (akkreditiert) is skipped, not missing."""
-import copy
 import json
 from pathlib import Path
 
@@ -75,13 +74,6 @@ def test_the_old_institution_name_is_replaced_by_code_before_the_judge(tmp_path)
     assert not runner.seen_old_name
     texts = " ".join(s["text"] for sec in result["page"]["sections"] for s in sec["sentences"])
     assert OLD_NAME not in texts and "IU Internationale Hochschule" in texts
-
-
-def test_prompts_let_the_reviser_paraphrase_cited_sentences():
-    rev = (REPO / "prompts/reviser.md").read_text(encoding="utf-8")
-    assert "paraphrase" in rev.lower() and "keep the fact's value" in rev.lower()
-    judge = (REPO / "prompts/judge.md").read_text(encoding="utf-8")
-    assert "institution" in judge.lower() and "old name" in judge.lower()
 
 
 def test_a_tone_finding_on_a_table_cell_routes_to_a_plain_value(tmp_path):

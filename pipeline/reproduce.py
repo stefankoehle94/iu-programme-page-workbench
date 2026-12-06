@@ -20,7 +20,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import yaml
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "reproduce.yaml"
@@ -28,7 +28,7 @@ COPY_SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", ".claude", "node_m
 
 
 def load_config(path: Path | None = None) -> dict:
-    cfg = yaml.safe_load(Path(path or CONFIG).read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(path or CONFIG)
     cfg.setdefault("watch", [])
     cfg.setdefault("ignore_keys", [])
     cfg.setdefault("ignore_keys_in", {})

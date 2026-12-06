@@ -154,8 +154,12 @@ def test_pick_is_case_insensitive():
     assert url and url.endswith("/93948#perspektiven")
 
 
-def test_plant_pick_zero_results_gives_none_and_no_result():
-    html = planted("discover_pick_no_result")["HTML"]
+@pytest.mark.parametrize("p0", [
+    "discover_pick_no_result",
+    "discover_pick_longer_name",
+], ids=['test_plant_pick_zero_results_gives_none_and_no_result', 'test_plant_pick_longer_names_are_not_the_programme'])
+def test_plant_pick_zero_results_gives_none_and_no_result(p0):
+    html = planted(p0)["HTML"]
     url, reason = pick_result(SEARCH_RULE, SOZ, html, BASE)
     assert url is None and "no result" in reason
 
@@ -274,12 +278,6 @@ def test_sources_for_skips_search_snapshots_but_keeps_independent(tmp_path, monk
 
 
 # ---- E: fixes of 2026-12-02 (pick whole title head, field per host, decisions, same host) ----
-
-def test_plant_pick_longer_names_are_not_the_programme():
-    html = planted("discover_pick_longer_name")["HTML"]
-    url, reason = pick_result(SEARCH_RULE, SOZ, html, BASE)
-    assert url is None and "no result" in reason
-
 
 def test_known_good_real_rules_use_listed_fields_and_known_pick():
     rules = load_rules()

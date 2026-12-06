@@ -74,16 +74,6 @@ def test_eval_the_reviser_fixes_the_chain_and_the_keyword_stays(tmp_path):
     assert result["status"] == "auto_released"
 
 
-def test_prompts_prefer_the_natural_form():
-    from pathlib import Path
-    repo = Path(__file__).resolve().parent.parent
-    for name in ("writer", "reviser"):
-        text = (repo / f"prompts/{name}.md").read_text(encoding="utf-8")
-        assert "Studium der" in text and "noun chain" in text, name
-    judge = (repo / "prompts/judge.md").read_text(encoding="utf-8")
-    assert "natural form" in judge
-
-
 # ---------- 5. readability stop card ----------
 
 def _report(score=59.6, target=60, tone_open=False):

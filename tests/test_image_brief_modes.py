@@ -82,10 +82,14 @@ def test_no_brief_and_no_snapshot_means_none(root):
     assert manifest["images"] == [] and "no brief" in log["note"]
 
 
-def test_unknown_mode_is_none_with_a_note(root):
-    brief(root, {"mode": "steal"})
+@pytest.mark.parametrize("p0,p1", [
+    ("steal", "unknown"),
+    ("pool", "topics"),
+], ids=['test_unknown_mode_is_none_with_a_note', 'test_pool_without_topics_picks_nothing'])
+def test_unknown_mode_is_none_with_a_note(root, p0, p1):
+    brief(root, {"mode": p0})
     manifest, log = sel(root)
-    assert manifest["images"] == [] and "unknown" in log["note"]
+    assert manifest["images"] == [] and p1 in log["note"]
 
 
 # ---------- upload ----------
@@ -136,12 +140,6 @@ def test_pool_picks_by_topic_and_excludes_specifics(root):
     assert picked == {"hero-alt.jpg", "kinder-garten.jpg"}
     for e in manifest["images"]:
         assert e["origin"] == "pool" and "Kinder" in e["pool_reason"] and e["source_id"] == "src_alt_hub"
-
-
-def test_pool_without_topics_picks_nothing(root):
-    brief(root, {"mode": "pool"})
-    manifest, log = sel(root)
-    assert manifest["images"] == [] and "topics" in log["note"]
 
 
 def test_pool_is_deterministic(root):

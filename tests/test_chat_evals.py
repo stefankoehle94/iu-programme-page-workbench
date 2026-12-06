@@ -2,6 +2,7 @@
 improve-chat turns; code grades language, draft fields, the per-fact lines, no upfront ask,
 the scope question and that a fact is never a wish. A missing answer is "not run"; a chat
 prompt change below the pass rate is blocked and logged."""
+import pytest
 import json
 
 from app import chat_evals as ce
@@ -58,10 +59,14 @@ def test_plant_a_reworded_price_is_not_saved_and_fails():
     assert r["status"] == "fail" and any("price not saved" in w for w in r["why"])
 
 
-def test_plant_a_german_reply_fails():
-    bad = [{**GOOD_INF[0], "reply": "Welchen Abschluss hat der Studiengang?"}, GOOD_INF[1]]
+@pytest.mark.parametrize("p0,p1", [
+    ("Welchen Abschluss hat der Studiengang?", "not English"),
+    ("  ", "empty reply"),
+], ids=['test_plant_a_german_reply_fails', 'test_plant_an_empty_reply_fails_english'])
+def test_plant_a_german_reply_fails(p0, p1):
+    bad = [{**GOOD_INF[0], "reply": p0}, GOOD_INF[1]]
     r = ce.run_case(INFORMATIK, _fake(*bad), "m", PROGS)
-    assert r["status"] == "fail" and any("not English" in w for w in r["why"])
+    assert r["status"] == "fail" and any(p1 in w for w in r["why"])
 
 
 def test_plant_asking_for_the_link_first_fails():
@@ -115,12 +120,6 @@ def test_plant_a_model_error_is_not_run_never_a_pass():
         raise RuntimeError("claude -p timed out")
     r = ce.run_case(INFORMATIK, down, "m", PROGS)
     assert r["status"] == "not_run"
-
-
-def test_plant_an_empty_reply_fails_english():
-    bad = [{**GOOD_INF[0], "reply": "  "}, GOOD_INF[1]]
-    r = ce.run_case(INFORMATIK, _fake(*bad), "m", PROGS)
-    assert r["status"] == "fail" and any("empty reply" in w for w in r["why"])
 
 
 def test_plant_a_german_confirmation_shown_to_the_user_fails(monkeypatch):

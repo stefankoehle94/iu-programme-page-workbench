@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from pipeline.util import read_yaml
 
 VOLUME_MODES = ("none", "dry-run", "live")
 
@@ -31,7 +32,7 @@ def run_for_programme(slug: str, *, volume: str = "none", root: Path | None = No
     from pipeline.keywords.service import run_keywords, volume_shortlist
 
     root = Path(root or ROOT)
-    cfg = lambda p: yaml.safe_load((root / p).read_text(encoding="utf-8"))
+    cfg = lambda p: read_yaml(root / p)
     from pipeline import registry
     prog = registry.programme(slug, root)
     if prog is None:

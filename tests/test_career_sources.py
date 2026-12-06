@@ -13,9 +13,9 @@
 """
 from pathlib import Path
 
-import yaml
 
 from pipeline.facts import career_link, load_fields
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NEW = ("career_pay", "career_demand", "career_future")
@@ -25,7 +25,7 @@ NEW_HOSTS = {"statistik.arbeitsagentur.de": "career_demand", "job-futuromat.iab.
 
 
 def _cfg(name):
-    return yaml.safe_load((ROOT / "config" / name).read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / name)
 
 
 # ---------------- config ----------------

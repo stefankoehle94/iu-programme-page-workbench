@@ -22,20 +22,16 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+from pipeline.util import utc_now as _now
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 GATED = ("prompts/writer.md", "prompts/reviser.md", "prompts/judge.md",
          "config/build.yaml", "config/text_rules.yaml")
 JUDGE = "prompts/judge.md"
 LOOP_CASES = ROOT / "tests" / "evals" / "loop_cases.json"
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def hashes(root: Path) -> dict:
@@ -252,7 +248,7 @@ def loop_eval(cases: list[dict], runner, models: dict, *, build_cfg: dict, setti
 def loop_live(runner, models: dict, root: Path = ROOT) -> dict:
     from pipeline.build.inputs import load_build_config
     from pipeline.checks.text import load_rules
-    settings = yaml.safe_load((Path(root) / "config/settings.yaml").read_text(encoding="utf-8"))
+    settings = read_yaml(Path(root) / "config/settings.yaml")
     return loop_eval(load_loop_cases(), runner, models,
                      build_cfg=load_build_config(Path(root) / "config/build.yaml"), settings=settings,
                      rules=load_rules(Path(root) / "config/text_rules.yaml"))

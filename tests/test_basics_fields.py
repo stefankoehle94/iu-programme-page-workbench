@@ -11,18 +11,18 @@ import gzip
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.basics import basics_raws, load_basics_rules
 from pipeline.facts import (build_fact_file, fields_for_source, load_fields, shape_problems,
                             validate_fact)
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = Path(__file__).parent / "fixtures" / "basics"
 NOW = "2026-12-03T11:00:00Z"
 SA = "https://www.iu.de/bachelor/soziale-arbeit/"
-CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(ROOT / "config" / "sources.yaml")
 CITIES = ["Aachen", "Augsburg", "Berlin", "Bielefeld", "Bonn", "Braunschweig", "Bremen",
           "Dortmund", "Dresden", "Duisburg", "Düsseldorf", "Erfurt", "Frankfurt am Main",
           "Hamburg", "Hannover", "Karlsruhe", "Köln", "Leipzig", "Mainz", "Mannheim", "München",

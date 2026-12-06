@@ -10,6 +10,7 @@ from pipeline.build.command import INPUT_FILES, build
 from pipeline.run import main
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -24,7 +25,7 @@ def root(tmp_path, monkeypatch):
     # the fake writer writes the legacy sections (fixtures.legacy_cfg; basics 2026-12-04)
     (tmp_path / "config/build.yaml").write_text(
         yaml.safe_dump(fx.legacy_build_cfg(), allow_unicode=True, sort_keys=False), encoding="utf-8")
-    models = yaml.safe_load((ROOT / "config/models.yaml").read_text(encoding="utf-8"))
+    models = read_yaml(ROOT / "config/models.yaml")
     models["agents"].update({**fx.MODELS, "fresh_check": fx.MODELS["judge"]})          # so the fake runner can tell the agents apart
     (tmp_path / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     fx.make_sources(tmp_path / "data" / "sources")

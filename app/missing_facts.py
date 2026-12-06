@@ -18,10 +18,10 @@ import re
 from datetime import date
 from pathlib import Path
 
-import yaml
 
 from app import briefs
 from pipeline.decisions import append_decision, load_decisions, open_exceptions
+from pipeline.util import read_yaml
 
 MAX_LEN = 300
 _MARKUP = re.compile(r"[<>`]|\[[^\]]*\]\(")
@@ -53,7 +53,7 @@ def role_for(root: Path, slug: str) -> str:
 
 
 def _save_brief(root: Path, slug: str, answers: dict, who: str) -> None:
-    fact_fields = yaml.safe_load((root / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    fact_fields = read_yaml(root / "config" / "fact_fields.yaml")
     old = briefs.load_brief(root, slug)
     if old is None and (root / "data" / "briefs" / f"{slug}.yaml").exists():
         raise ValueError(f"data/briefs/{slug}.yaml can't be read; fix it before adding answers")

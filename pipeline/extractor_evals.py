@@ -14,7 +14,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "extractor_evals.yaml"
@@ -23,11 +23,11 @@ LABELS_PATH = FIXTURES / "extractor_evals" / "labels.yaml"
 
 
 def load_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or CONFIG_PATH).read_text(encoding="utf-8"))
+    return read_yaml(path or CONFIG_PATH)
 
 
 def load_cases(path: Path | None = None) -> list[dict]:
-    return yaml.safe_load(Path(path or LABELS_PATH).read_text(encoding="utf-8"))["cases"]
+    return read_yaml(path or LABELS_PATH)["cases"]
 
 
 def case_text(case: dict) -> str:
@@ -54,7 +54,7 @@ def prompt_hash(cfg: dict | None = None, root: Path = ROOT) -> str:
                              for f in load_fields() if not f.get("value_shape")],
                             ensure_ascii=False).encode())
     if cfg.get("include_model", True):
-        models = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+        models = read_yaml(ROOT / "config" / "models.yaml")
         h.update(str(models["agents"]["extractor"]).encode())
     return h.hexdigest()[:16]
 

@@ -11,7 +11,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TEXT_FIELDS = ("interest", "first_name", "last_name", "email", "phone")
@@ -26,7 +26,7 @@ class LeadRejected(ValueError):
 
 
 def _settings(root: Path) -> dict:
-    s = yaml.safe_load((root / "config" / "settings.yaml").read_text("utf-8")) or {}
+    s = read_yaml(root / "config" / "settings.yaml") or {}
     return s.get("leads") or {}
 
 

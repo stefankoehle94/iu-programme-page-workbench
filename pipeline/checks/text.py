@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
+from pipeline.util import load_yaml, read_yaml
 
 RULES_PATH = Path(__file__).resolve().parents[2] / "config" / "text_rules.yaml"
 EXPLAIN_PATH = Path(__file__).resolve().parents[2] / "config" / "check_explanations.yaml"
@@ -74,7 +74,7 @@ def to_report(result) -> dict:
 
 
 def load_rules(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or RULES_PATH).read_text(encoding="utf-8"))
+    return read_yaml(path or RULES_PATH)
 
 
 # ---------- helpers ----------
@@ -363,7 +363,7 @@ GLOSSARY_PATH = Path(__file__).resolve().parents[2] / "docs" / "glossary.yaml"
 
 
 def load_glossary(path: Path | None = None) -> dict:
-    data = yaml.safe_load(Path(path or GLOSSARY_PATH).read_text(encoding="utf-8")) or {}
+    data = load_yaml(path or GLOSSARY_PATH)
     data.setdefault("preferred", [])
     data.setdefault("forbidden", [])
     return data
@@ -445,7 +445,7 @@ def paragraph_readability(html: str, rules: dict) -> list[dict]:
 # ---------- explanations (Stefan, 2026-12-02: every check explained in plain words) ----------
 
 def load_explanations(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or EXPLAIN_PATH).read_text(encoding="utf-8")) or {}
+    return load_yaml(path or EXPLAIN_PATH)
 
 
 def _numbers_text(result, rules: dict) -> str:

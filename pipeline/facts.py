@@ -17,7 +17,6 @@ import json
 import re
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from urllib.parse import urlsplit
@@ -26,6 +25,7 @@ from pipeline.fact_record import page_role, record_fields
 from pipeline.fetch import tier_for
 from pipeline.decisions import safe_slug
 from pipeline.source_evals import sources_config   # + eval-approved hosts
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS_PATH = ROOT / "config" / "fact_fields.yaml"
@@ -36,10 +36,10 @@ HUMAN_STATUSES = {"approved"}   # only a person approves; "rejected" is also set
 
 
 def load_fields(path: Path | None = None) -> list[dict]:
-    return yaml.safe_load(Path(path or FIELDS_PATH).read_text(encoding="utf-8"))["fields"]
+    return read_yaml(path or FIELDS_PATH)["fields"]
 
 
-_DEGREE_LEVELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get("degree_levels") or {}
+_DEGREE_LEVELS = read_yaml(FIELDS_PATH).get("degree_levels") or {}
 
 
 def degree_level(degree) -> str | None:
@@ -77,7 +77,7 @@ def top_facts_for(top_facts: list[str], degree, fields: list[dict]) -> list[str]
 
 
 def load_rules(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or FIELDS_PATH).read_text(encoding="utf-8"))["rules"]
+    return read_yaml(path or FIELDS_PATH)["rules"]
 
 
 _RULES = load_rules()
@@ -100,7 +100,7 @@ def _phrase_pattern(phrases: list[str]) -> re.Pattern | None:
 
 MARKETING = _phrase_pattern(_RULES.get("marketing_phrases") or [])
 EXTERNAL_WORDS = _phrase_pattern(_RULES.get("external_claim_words") or [])
-_INST = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get("institution_names") or []
+_INST = read_yaml(FIELDS_PATH).get("institution_names") or []
 INSTITUTION = re.compile("|".join(rf"(?<![\w-]){re.escape(n)}(?![\w-])" for n in _INST)) \
     if _INST else None
 # also "IU-Bachelor", "IU-Absolventen" (a hyphen after the name still names it)
@@ -108,8 +108,8 @@ _INSTITUTION_WORD = re.compile("|".join(rf"(?<![\w-]){re.escape(n)}(?!\w)" for n
     if _INST else None
 LEGAL_WORDS = {k: _phrase_pattern(v)                    # admission split (2026-12-02)
                for k, v in (_RULES.get("legal_rule_words_by_field") or {}).items()}
-_MODELS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8"))["study_models"]
-MODEL_URL_SEGMENTS = yaml.safe_load(FIELDS_PATH.read_text(encoding="utf-8")).get(
+_MODELS = read_yaml(FIELDS_PATH)["study_models"]
+MODEL_URL_SEGMENTS = read_yaml(FIELDS_PATH).get(
     "model_url_segments") or {}
 MODEL_NAMES = list(_MODELS)
 _ALIASES = {re.sub(r"\s+", " ", a).strip().lower(): name
@@ -913,7 +913,7 @@ def _img_alts(d: Path) -> list[str]:
 def load_exceptions() -> dict:
     """Named exceptions to the source rule (config/source_rules.yaml `exceptions`)."""
     path = ROOT / "config" / "source_rules.yaml"
-    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("exceptions") or {}
+    return load_yaml(path).get("exceptions") or {}
 
 
 def exception_problems(field: dict, url: str, name: str | None,

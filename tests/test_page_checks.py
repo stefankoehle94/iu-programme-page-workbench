@@ -39,21 +39,18 @@ def test_fixed_check_shows_its_fix_in_history():
     assert r["status"] == "pass" and r["history"] == ["round 1: fail", "round 2: pass"]
 
 
-def test_plant_check_that_did_not_run_reads_not_run():
-    """PLANT: a not-run check must never read as passed."""
-    r = _rows()["external_framing"]
-    assert r["status"] == "not_run" and "never counted as a pass" in r["next"]
+@pytest.mark.parametrize("p0,p1,p2", [
+    ("external_framing", "never counted as a pass", "next"),
+    ("lighthouse", "no Lighthouse result", "why"),
+], ids=['test_plant_check_that_did_not_run_reads_not_run', 'test_plant_lighthouse_missing_is_a_not_run_row'])
+def test_plant_check_that_did_not_run_reads_not_run(p0, p1, p2):
+    r = _rows()[p0]
+    assert r["status"] == "not_run" and p1 in r[p2]
 
 
 def test_score_check_failing_is_a_note_not_a_block():
     r = _rows()["readability"]
     assert r["status"] == "note" and "doesn't block" in r["next"]
-
-
-def test_plant_lighthouse_missing_is_a_not_run_row():
-    """PLANT: every check runs on every page, Lighthouse included; no result = not run."""
-    r = _rows()["lighthouse"]
-    assert r["status"] == "not_run" and "no Lighthouse result" in r["why"]
 
 
 def test_order_failed_then_not_run_then_notes_then_passed():

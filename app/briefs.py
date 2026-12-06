@@ -36,7 +36,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def load_roles(path: Path | None = None) -> list[str]:
-    cfg = yaml.safe_load(Path(path or ROOT / "config" / "briefs.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(path or ROOT / "config" / "briefs.yaml")
     return list((cfg or {}).get("provided_by_roles") or [])
 
 
@@ -215,7 +215,7 @@ def add_programme_with_brief(root: Path, *, slug: str, name: str, degree: str, h
 def load_brief(root: Path, slug: str) -> dict | None:
     path = Path(root) / "data" / "briefs" / f"{slug}.yaml"
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = read_yaml(path)
     except (OSError, yaml.YAMLError):
         return None
     return data if isinstance(data, dict) else None
@@ -288,6 +288,7 @@ def safe_name(filename: str) -> str:
 # ---------- request chat 'improve': the user's wish as a writer instruction ----------
 
 import re as _re  # noqa: E402
+from pipeline.util import load_yaml, read_yaml
 
 _FACTLIKE = _re.compile(r"\d|€|\beuro\b|%", _re.I)
 # Number and price words a wish can't carry either (the review 2026-12-02): facts only from sources.
@@ -356,7 +357,7 @@ def default_role(root: Path = ROOT) -> str:
         chosen = None
     if chosen in roles:
         return chosen
-    cfg = yaml.safe_load((root / "config" / "briefs.yaml").read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(root / "config" / "briefs.yaml")
     return cfg.get("default_provided_by") if cfg.get("default_provided_by") in roles else roles[0]
 
 

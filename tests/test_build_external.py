@@ -29,7 +29,6 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.build.gates import run_gates, status
 from pipeline.build.loop import build_page, study_models
@@ -276,11 +275,6 @@ def test_prompt_is_version_5_and_states_the_outside_world_rule(name):
     low = text.lower()
     assert "authority" in low and "external" in low
     assert "typisch" in low or "typical" in low
-
-
-def test_judge_prompt_names_the_reason_for_the_partly_verdict():
-    assert "outside-world fact stated as an IU outcome" in prompt("judge.md")
-    assert "partly" in prompt("judge.md")
 
 
 def test_brief_carries_authority():

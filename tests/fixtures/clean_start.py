@@ -27,6 +27,7 @@ from pathlib import Path
 import yaml
 
 from tests.fixtures import demo_root as demo
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parents[2]
 SLUG = demo.SLUG
@@ -48,7 +49,7 @@ def make_root(dest) -> Path:
         raise ValueError(f"{root} is not empty")
     shutil.copytree(REPO / "config", root / "config")
     shutil.copytree(REPO / "templates", root / "templates")   # code-side: the page templates
-    models = yaml.safe_load((root / "config/models.yaml").read_text(encoding="utf-8"))
+    models = read_yaml(root / "config/models.yaml")
     models["agents"].update({**demo.FAKE_MODELS, "fresh_check": demo.FAKE_MODELS["judge"]})
     (root / "config/models.yaml").write_text(yaml.safe_dump(models), encoding="utf-8")
     (root / "config/programmes.yaml").write_text(yaml.safe_dump(
@@ -66,7 +67,7 @@ def make_root(dest) -> Path:
 
 
 def _cfg(root: Path, name: str) -> dict:
-    return yaml.safe_load((root / "config" / name).read_text(encoding="utf-8")) or {}
+    return read_yaml(root / "config" / name) or {}
 
 
 def _research(root: Path, slug: str) -> int:

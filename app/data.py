@@ -4,22 +4,18 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 from pipeline.fetch import verify_snapshot
+from pipeline.util import utc_now as _now
 
 SOURCE_ID = re.compile(r"^src_[a-z0-9_-]+$")
 RUN_KIND = re.compile(r"^[a-z0-9_-]+$")
 NO_MARK_PARENTS = {"script", "style", "title", "noscript", "textarea", "head"}
 ACTIVE_TAGS = ["script", "iframe", "frame", "frameset", "object", "embed", "form", "applet"]
 URL_ATTRS = ("href", "src", "action", "formaction", "data", "xlink:href")
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 # ---------- sources ----------

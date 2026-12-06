@@ -127,3 +127,5 @@
 - Remove or mark code when a feature is cut. About 35 dead functions and constants in app/ (and the whole app/annotate.py) survived because their own tests kept calling them; a test of dead code is dead code too. tests/test_hygiene.py now fails on new vulture findings outside tests/vulture_allowlist.py.
 - Planted broken data found two screen crashes that normal data never shows (a broken decision-log line, a rejected fact without "raw"). Every data file a screen reads now has a broken-file test (tests/test_never_stuck.py).
 - A progress file that never gets "done" must not mean "running": the create run holds a pid lock, and the Workbench says "stopped" with Rebuild once that process is gone.
+- Profile before cutting: 63 % of test time was the pure-Python YAML parser re-reading config/build.yaml. One shared libyaml safe loader halved the suite (8:53 → 4:54) with no behaviour change.
+- Tests that pin prompt or doc wording make every change touch MD files. Test behaviour, and generate diagrams when they are shown.

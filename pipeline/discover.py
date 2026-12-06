@@ -15,11 +15,11 @@ import re
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.fetch import fetch_all, source_id
 from pipeline.source_evals import sources_config   # + eval-approved hosts
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "config" / "source_rules.yaml"
@@ -28,8 +28,8 @@ PICKS = ("title_equals_name",)
 
 
 def load_rules(path: Path | None = None) -> list[dict]:
-    rules = yaml.safe_load(Path(path or RULES_PATH).read_text(encoding="utf-8"))["rules"]
-    fields = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    rules = read_yaml(path or RULES_PATH)["rules"]
+    fields = read_yaml(ROOT / "config" / "fact_fields.yaml")
     external = {f["key"] for f in fields["fields"] if f.get("authority") == "external"}
     sources = sources_config()
     listed = {h.lower(): set(v or []) for h, v in (sources.get("independent_fields") or {}).items()}

@@ -24,12 +24,12 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.build.gates import (check_keyword_fit, check_keyword_minimum, check_keyword_placement,
                                   check_no_keyword_stuffing, status)
 from pipeline.build.keyword_match import matches, normalize, stem
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 ROOT = fx.ROOT
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "keyword_match"
@@ -162,7 +162,7 @@ def test_brackets_do_not_use_up_the_gap():
 
 
 def test_default_max_gap_is_read_from_the_config_and_is_3():
-    cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "build.yaml")
     assert cfg["keywords"]["max_gap"] == 3
     three = "Soziale Arbeit und viel mehr Duales Studium"      # 3 fillers: window 7, span 7
     four = "Soziale Arbeit und viel mehr noch Duales Studium"  # 4 fillers: span 8

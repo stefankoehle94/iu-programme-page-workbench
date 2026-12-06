@@ -87,11 +87,15 @@ def test_plant_new_quote_not_in_source_forces_needs_source(env):
     assert stored(facts)["status"] == "needs_source"
 
 
-def test_plant_new_source_without_quote_forces_needs_source(env):
-    """PLANT: source changed to one that does not contain the existing quote."""
+@pytest.mark.parametrize("p0,p1,p2,p3,p4", [
+    ("source_id", "src_b", "moved", "status", "needs_source"),
+    ("value", "7 Semester", "typo", "status", "needs_review"),
+    ("status", "approved", "checked", "decided_by", "user"),
+], ids=['test_plant_new_source_without_quote_forces_needs_source', 'test_value_change_resets_to_needs_review', 'test_update_marks_fact_as_human_decided'])
+def test_plant_new_source_without_quote_forces_needs_source(env, p0, p1, p2, p3, p4):
     facts, src, log = env
-    update_fact(facts, src, "f1", {"source_id": "src_b"}, "moved", log)
-    assert stored(facts)["status"] == "needs_source"
+    update_fact(facts, src, "f1", {p0: p1}, p2, log)
+    assert stored(facts)[p3] == p4
 
 
 def test_plant_forced_status_beats_requested_status(env):
@@ -116,17 +120,3 @@ def test_plant_rejected_nothing_written(env, fid, changes, reason):
         update_fact(facts, src, fid, changes, reason, log)
     assert (facts / "x.json").read_text(encoding="utf-8") == before
     assert not log.exists()
-
-
-def test_value_change_resets_to_needs_review(env):
-    """An edited value is no longer what was approved: status goes to needs_review."""
-    facts, src, log = env
-    update_fact(facts, src, "f1", {"value": "7 Semester"}, "typo", log)
-    assert stored(facts)["status"] == "needs_review"
-
-
-def test_update_marks_fact_as_human_decided(env):
-    """A workbench edit sets decided_by, so a rerun of `facts` keeps it."""
-    facts, src, log = env
-    update_fact(facts, src, "f1", {"status": "approved"}, "checked", log)
-    assert stored(facts)["decided_by"] == "user"

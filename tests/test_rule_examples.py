@@ -2,11 +2,11 @@
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.checks.text import check_du, check_glossary, check_pressure, load_glossary, load_rules
+from pipeline.util import read_yaml
 
-EXAMPLES = yaml.safe_load((Path(__file__).parent / "rule_examples.yaml").read_text(encoding="utf-8")) or []
+EXAMPLES = read_yaml(Path(__file__).parent / "rule_examples.yaml") or []
 
 
 def run(check, html):

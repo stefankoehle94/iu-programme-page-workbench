@@ -6,9 +6,9 @@ import json
 import re
 from pathlib import Path
 
-import yaml
 
 from pipeline.fetch import verify_snapshot
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 HEAD_TARGETS = {"title", "h1", "meta"}
@@ -16,7 +16,7 @@ HEAD_TARGETS = {"title", "h1", "meta"}
 
 def build_sections(path: Path = ROOT / "config" / "build.yaml") -> dict[str, list[str]]:
     """Page section key -> fact fields, from config/build.yaml."""
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    data = read_yaml(path)
     return {s["key"]: list(s.get("fields") or []) for s in data["sections"]}
 
 
@@ -24,7 +24,7 @@ def section_heading_words(path: Path = ROOT / "config" / "build.yaml") -> dict[s
     """Section key -> the words its heading may use (heading, heading_template without
     {programme}, global and per-section heading_words); None if it has no heading."""
     from pipeline.build.inputs import heading_word_set
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    data = read_yaml(path)
     common = set(data.get("heading_words") or [])
     out: dict[str, set | None] = {}
     for s in data["sections"]:
@@ -106,7 +106,7 @@ def _template_applies(t: dict, level: str | None, excluded: set[str]) -> bool:
 
 def _field_topics() -> dict:
     """fact field -> its deciding question topic (config/fact_fields.yaml)."""
-    data = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8")) or {}
+    data = load_yaml(ROOT / "config" / "fact_fields.yaml")
     return {f["key"]: f.get("question") for f in data.get("fields") or [] if isinstance(f, dict)}
 
 

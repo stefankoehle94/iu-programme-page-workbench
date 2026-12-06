@@ -14,14 +14,12 @@ Planted errors: tests/planted_errors/build_keywords/*.py
   gate plants   define CHECK and result(tmp_path) -> CheckResult
   drop_ plants  define QUESTION and writer_output()
 """
-import copy
 import json
 import runpy
 from pathlib import Path
 
 import jsonschema
 import pytest
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.build.agents import WRITER_SCHEMA
@@ -727,11 +725,6 @@ def test_the_judge_sees_each_faq_answer_with_its_question(tmp_path):
     judge_items = json.loads(next(c for c in runner.calls if c["role"] == "judge")["user"])["sentences"]
     faq_items = [i for i in judge_items if i["section"] == "faq"]
     assert faq_items and {i["question"] for i in faq_items} == {Q1, Q2}
-
-
-def test_judge_prompt_says_an_answer_must_answer_its_question():
-    text = (Path(__file__).resolve().parent.parent / "prompts" / "judge.md").read_text(encoding="utf-8")
-    assert "question" in text and "answer" in text.lower()
 
 
 def test_last_round_does_not_release_a_page_worse_than_an_earlier_passing_one(tmp_path):

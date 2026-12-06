@@ -134,11 +134,14 @@ def test_non_price_field_has_no_price_problem(sources_dir):
 
 # ---- validate_fact: promo price ----
 
-def test_plant_promo_price_rejected_by_validate_fact(sources_dir, fields):
-    """PLANT: value 351 € (promo) from the real iu.de markup."""
-    r = planted("fact_promo_price")["RAW"]
+@pytest.mark.parametrize("p0,p1", [
+    ("fact_promo_price", "price:"),
+    ("fact_value_says_more_than_quote", "claim:"),
+], ids=['test_plant_promo_price_rejected_by_validate_fact', 'test_plant_study_models_value_says_more_than_quote'])
+def test_plant_promo_price_rejected_by_validate_fact(sources_dir, fields, p0, p1):
+    r = planted(p0)["RAW"]
     fact, problems = validate_fact(r, fields, sources_dir, CFG, programme="x")
-    assert fact is None and any(p.startswith("price:") for p in problems)
+    assert fact is None and any(p.startswith(p1) for p in problems)
 
 
 def test_regular_price_accepted_with_promo_note(sources_dir, fields):
@@ -211,13 +214,6 @@ def test_value_naming_only_quoted_models_passes():
 
 
 # ---- validate_fact: value says more than the quote ----
-
-def test_plant_study_models_value_says_more_than_quote(sources_dir, fields):
-    """PLANT: value lists Teilzeit I and II, the quote names neither."""
-    r = planted("fact_value_says_more_than_quote")["RAW"]
-    fact, problems = validate_fact(r, fields, sources_dir, CFG, programme="x")
-    assert fact is None and any(p.startswith("claim:") for p in problems)
-
 
 def test_known_good_study_models_value_matches_quote(sources_dir, fields):
     r = {"field": "study_models", "value": "Vollzeit",

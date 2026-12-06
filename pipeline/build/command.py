@@ -11,7 +11,6 @@ from dataclasses import asdict, is_dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
 
 from pipeline.build.inputs import load_build_config
 from pipeline.build.loop import build_page
@@ -19,6 +18,7 @@ from pipeline.build.rationale import build_rationale, check_rationale, write_rat
 from pipeline.checks.text import status, to_report
 from pipeline.decisions import append_decision, load_decisions
 from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml",
@@ -28,7 +28,7 @@ INPUT_FILES = ["config/build.yaml", "config/settings.yaml", "config/models.yaml"
 
 
 def _yaml(path: Path) -> dict:
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return load_yaml(path)
 
 
 def _sha(path: Path) -> str | None:

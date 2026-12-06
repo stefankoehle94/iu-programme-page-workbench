@@ -10,7 +10,6 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.decisions import load_decisions, open_exceptions
 from pipeline.fact_decide import auto_decide, log_new_decisions
@@ -24,6 +23,7 @@ from pipeline.facts import (
     validate_fact,
 )
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
@@ -133,8 +133,8 @@ def problems_of(r, sources_dir, fields, cfg=CFG):
 # ---- config shape ----
 
 def _cfg_files():
-    ff = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
-    src = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    ff = read_yaml(ROOT / "config" / "fact_fields.yaml")
+    src = read_yaml(ROOT / "config" / "sources.yaml")
     return ff, src
 
 
@@ -233,18 +233,16 @@ def test_external_claim_problems(fields, key, value, bad):
 
 # ---- validate_fact: planted errors and known-good ----
 
-def test_plant_external_field_from_iu_page_rejected(sources_dir, fields):
-    """PLANT: state_recognition quoted from www.iu.de."""
-    r = planted("fact_external_from_iu_page")["RAW"]
+@pytest.mark.parametrize("p0,p1", [
+    ("fact_external_from_iu_page", "authority:"),
+    ("fact_career_wrong_independent_host", "authority:"),
+    ("fact_marketing_quote", "marketing:"),
+    ("fact_external_claim_in_funding", "external claim:"),
+], ids=['test_plant_external_field_from_iu_page_rejected', 'test_plant_career_from_unlisted_independent_host_rejected', 'test_plant_marketing_quote_rejected', 'test_plant_external_claim_in_funding_rejected'])
+def test_plant_external_field_from_iu_page_rejected(sources_dir, fields, p0, p1):
+    r = planted(p0)["RAW"]
     fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("authority:") for p in problems)
-
-
-def test_plant_career_from_unlisted_independent_host_rejected(sources_dir, fields):
-    """PLANT: career_fields from www.kmk.org, which is listed only for other fields."""
-    r = planted("fact_career_wrong_independent_host")["RAW"]
-    fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("authority:") for p in problems)
+    assert fact is None and any(p.startswith(p1) for p in problems)
 
 
 def test_plant_unknown_host_rejected(sources_dir, fields):
@@ -254,36 +252,16 @@ def test_plant_unknown_host_rejected(sources_dir, fields):
     assert fact is None and any("blocked" in p or "not allowed" in p for p in problems)
 
 
-def test_plant_marketing_quote_rejected(sources_dir, fields):
-    """PLANT: study_models quote with "100% flexibel"."""
-    r = planted("fact_marketing_quote")["RAW"]
+@pytest.mark.parametrize("p0,p1,p2,p3,p4", [
+    ("degree", "B.A., staatlich anerkannte Sozialarbeiterin", "B.A., staatlich anerkannte Sozialarbeiterin", "src_iu-de_bachelor_x_abschluss", "external claim:"),
+    ("contents", "einzigartig", "Das Studium ist einzigartig und praxisnah", "src_iu-de_bachelor_x_inhalte", "marketing:"),
+], ids=['test_plant_external_claim_in_degree_rejected', 'test_plant_marketing_in_value_rejected'])
+def test_plant_external_claim_in_degree_rejected(sources_dir, fields, p0, p1, p2, p3, p4):
+    r = raw(field=p0, value=p1, model=None,
+            quote=p2,
+            source_id=p3)
     fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("marketing:") for p in problems)
-
-
-def test_plant_external_claim_in_funding_rejected(sources_dir, fields):
-    """PLANT: funding value "BAföG und Studienkredit möglich" from iu.de."""
-    r = planted("fact_external_claim_in_funding")["RAW"]
-    fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("external claim:") for p in problems)
-
-
-def test_plant_external_claim_in_degree_rejected(sources_dir, fields):
-    """PLANT: degree value "B.A., staatlich anerkannte Sozialarbeiterin" from iu.de."""
-    r = raw(field="degree", value="B.A., staatlich anerkannte Sozialarbeiterin", model=None,
-            quote="B.A., staatlich anerkannte Sozialarbeiterin",
-            source_id="src_iu-de_bachelor_x_abschluss")
-    fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("external claim:") for p in problems)
-
-
-def test_plant_marketing_in_value_rejected(sources_dir, fields):
-    """PLANT: marketing phrase in the VALUE (the quote has it too)."""
-    r = raw(field="contents", value="einzigartig", model=None,
-            quote="Das Studium ist einzigartig und praxisnah",
-            source_id="src_iu-de_bachelor_x_inhalte")
-    fact, problems = problems_of(r, sources_dir, fields)
-    assert fact is None and any(p.startswith("marketing:") for p in problems)
+    assert fact is None and any(p.startswith(p4) for p in problems)
 
 
 def test_plant_tier3_backs_nothing(sources_dir, fields):

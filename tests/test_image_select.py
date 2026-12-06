@@ -99,17 +99,15 @@ def test_alt_comes_from_iu_cleaned_and_ai_label_from_iu(root):
         assert e["alt_source"] == "iu"
 
 
-def test_profession_photo_is_kept_when_a_usable_fact_grants_the_title(root):
-    facts = [{"field": "career_fields", "status": "approved",
-              "value": "Mit dem Abschluss erhältst Du die Approbation als Psychotherapeut:in."}]
+@pytest.mark.parametrize("p0,p1,p2", [
+    ("approved", "Mit dem Abschluss erhältst Du die Approbation als Psychotherapeut:in.", True),
+    ("rejected", "Approbation als Psychotherapeut:in", False),
+], ids=['test_profession_photo_is_kept_when_a_usable_fact_grants_the_title', 'test_a_rejected_fact_does_not_grant_the_title'])
+def test_profession_photo_is_kept_when_a_usable_fact_grants_the_title(root, p0, p1, p2):
+    facts = [{"field": "career_fields", "status": p0,
+              "value": p1}]
     _, log = run(root, facts)
-    assert by_file(log)["therapy.jpg"]["kept"] is True
-
-
-def test_a_rejected_fact_does_not_grant_the_title(root):
-    facts = [{"field": "career_fields", "status": "rejected", "value": "Approbation als Psychotherapeut:in"}]
-    _, log = run(root, facts)
-    assert by_file(log)["therapy.jpg"]["kept"] is False
+    assert by_file(log)["therapy.jpg"]["kept"] is p2
 
 
 @pytest.mark.parametrize("raw, alt, ai", [

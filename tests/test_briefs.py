@@ -1,9 +1,9 @@
 """Programme brief (agreed 2026-12-02): data/briefs/<slug>.yaml, written by the 'Define a new
 page' form. IU-internal source the pipeline quotes like a page. Only fields with authority: iu."""
-import yaml
 import pytest
 
 from app.briefs import IMAGE_MODES, brief_fields, save_brief, validate_brief
+from pipeline.util import read_yaml
 
 FIELDS = {"fields": [
     {"key": "price", "authority": "iu", "label": "Preis", "scope": "model"},
@@ -89,7 +89,7 @@ def test_image_modes_and_default():
 
 def test_save_writes_the_agreed_format(tmp_path):
     path = save_brief(tmp_path, good(), FIELDS)
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = read_yaml(path)
     assert path.name == "informatik.yaml"
     assert list(data) == ["programme", "name", "degree", "provided_by", "provided_at",
                           "fields", "images"]
@@ -106,7 +106,7 @@ def test_save_refuses_a_bad_brief_and_writes_nothing(tmp_path):
 def test_empty_rows_are_dropped_before_saving(tmp_path):
     b = good(fields={"price": [{"model": None, "text": "Kostet 299 €."},
                                {"model": None, "text": ""}], "duration": []})
-    data = yaml.safe_load(save_brief(tmp_path, b, FIELDS).read_text(encoding="utf-8"))
+    data = read_yaml(save_brief(tmp_path, b, FIELDS))
     assert data["fields"] == {"price": [{"model": None, "text": "Kostet 299 €."}]}
 
 

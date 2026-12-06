@@ -26,13 +26,14 @@ import unicodedata
 from pathlib import Path
 
 import yaml
+from pipeline.util import load_yaml
 
 _ROOT = Path(__file__).resolve().parent.parent
 
 
 def _settings_top_facts() -> list[str]:
     try:
-        cfg = yaml.safe_load((_ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")) or {}
+        cfg = load_yaml(_ROOT / "config" / "settings.yaml")
     except (OSError, yaml.YAMLError):
         return []
     return [f for f in cfg.get("top_facts") or [] if isinstance(f, str)]

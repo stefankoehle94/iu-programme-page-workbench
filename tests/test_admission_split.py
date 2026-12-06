@@ -5,11 +5,11 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import _gap_reason, build_fact_file, load_fields, validate_fact
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors"
@@ -42,8 +42,8 @@ def fields():
 # ---- D: config ----
 
 def test_config_admission_legal_basis_is_external_and_listed_for_kmk():
-    ff = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
-    src = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    ff = read_yaml(ROOT / "config" / "fact_fields.yaml")
+    src = read_yaml(ROOT / "config" / "sources.yaml")
     f = {x["key"]: x for x in ff["fields"]}["admission_legal_basis"]
     assert f["authority"] == "external" and f["question"] == "admission"
     assert f["scope"] == "iu" and f["risk"] == "low"
@@ -51,7 +51,7 @@ def test_config_admission_legal_basis_is_external_and_listed_for_kmk():
 
 
 def test_config_has_legal_rule_words_for_both_admission_fields():
-    ff = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    ff = read_yaml(ROOT / "config" / "fact_fields.yaml")
     words = ff["rules"]["legal_rule_words_by_field"]
     assert words["admission_ohne_abitur"] and words["admission_abitur"]
 

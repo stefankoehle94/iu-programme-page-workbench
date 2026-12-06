@@ -80,15 +80,13 @@ def test_du_sentence_start_is_only_a_warning(rules):
     assert r.passed and not r.issues and len(r.warnings) == 1
 
 
-def test_du_start_after_question_mark_is_a_warning(rules):
-    """A capitalised 'Ihr' right after '? ' counts as a sentence start."""
-    r = check_du(wrap("<p>Wer kommt? Ihr kommt bald.</p>"), rules)
-    assert r.passed and len(r.warnings) == 1
-
-
-def test_du_start_of_element_is_a_warning(rules):
-    """The start of a new element is a sentence start, not a failure."""
-    r = check_du(wrap("<p>Du lernst.</p><p>Sie lernen.</p>"), rules)
+@pytest.mark.parametrize("p0", [
+    "<p>Wer kommt? Ihr kommt bald.</p>",
+    "<p>Du lernst.</p><p>Sie lernen.</p>",
+    "<p>Er fragte: „Sie kommen?“</p>",
+], ids=['test_du_start_after_question_mark_is_a_warning', 'test_du_start_of_element_is_a_warning', 'test_du_quote_after_colon_is_sentence_start'])
+def test_du_start_after_question_mark_is_a_warning(rules, p0):
+    r = check_du(wrap(p0), rules)
     assert r.passed and len(r.warnings) == 1
 
 
@@ -132,37 +130,30 @@ def test_pressure_known_good_passes(rules):
     assert r.kind == "gate" and r.passed and not r.issues
 
 
-def test_pressure_plant_scarcity_fails(rules):
-    """PLANT: 'Begrenzte Plätze' (fake scarcity) fails and names the phrase."""
-    r = check_pressure(page("pressure_scarcity"), rules)
+@pytest.mark.parametrize("p0,p1", [
+    ("pressure_scarcity", "begrenzte plätze"),
+    ("pressure_banned_claim", "absolut krisensicher"),
+    ("pressure_meta_only", "letzte chance"),
+], ids=['test_pressure_plant_scarcity_fails', 'test_pressure_plant_banned_claim_fails', 'test_pressure_plant_meta_description_only_fails'])
+def test_pressure_plant_scarcity_fails(rules, p0, p1):
+    r = check_pressure(page(p0), rules)
     assert not r.passed
-    assert any("begrenzte plätze" in i.lower() for i in r.issues)
+    assert any(p1 in i.lower() for i in r.issues)
 
 
-def test_pressure_nur_noch_is_a_warning_for_the_judge(rules):
-    """Stefan 2026-12-01: 'nur noch' can be harmless, so it warns but does not fail."""
-    r = check_pressure(wrap("<p>Nur noch ein Schritt bis zur Bewerbung.</p>"), rules)
-    assert r.passed and any("nur noch" in w.lower() for w in r.warnings)
+@pytest.mark.parametrize("p0,p1", [
+    ("<p>Nur noch ein Schritt bis zur Bewerbung.</p>", "nur noch"),
+    ("<p>Du bestehst garantiert.</p>", "garantiert"),
+], ids=['test_pressure_nur_noch_is_a_warning_for_the_judge', 'test_pressure_garantiert_is_a_warning'])
+def test_pressure_nur_noch_is_a_warning_for_the_judge(rules, p0, p1):
+    r = check_pressure(wrap(p0), rules)
+    assert r.passed and any(p1 in w.lower() for w in r.warnings)
 
 
 def test_pressure_nur_bis_is_a_warning_for_the_judge(rules):
     """Stefan 2026-12-01: 'nur bis' warns but does not fail."""
     r = check_pressure(wrap("<p>Das gilt nur bis zum dritten Semester.</p>"), rules)
     assert r.passed and r.warnings
-
-
-def test_pressure_plant_banned_claim_fails(rules):
-    """PLANT: 'absolut krisensicher' (banned phrase) fails and names it."""
-    r = check_pressure(page("pressure_banned_claim"), rules)
-    assert not r.passed
-    assert any("absolut krisensicher" in i.lower() for i in r.issues)
-
-
-def test_pressure_plant_meta_description_only_fails(rules):
-    """PLANT: phrase only in the meta description is still caught."""
-    r = check_pressure(page("pressure_meta_only"), rules)
-    assert not r.passed
-    assert any("letzte chance" in i.lower() for i in r.issues)
 
 
 def test_pressure_phrase_in_title_fails(rules):
@@ -183,12 +174,6 @@ def test_pressure_word_boundary_unlimitiert(rules):
 def test_pressure_word_boundary_whole_word_garantierte(rules):
     """Decision: boundary is the whole word, so 'garantierte' does NOT match 'garantiert'."""
     assert check_pressure(wrap("<p>Die garantierte Zeit.</p>"), rules).passed
-
-
-def test_pressure_garantiert_is_a_warning(rules):
-    """Stefan 2026-12-01: 'garantiert' warns (judge decides) but does not fail."""
-    r = check_pressure(wrap("<p>Du bestehst garantiert.</p>"), rules)
-    assert r.passed and any("garantiert" in w.lower() for w in r.warnings)
 
 
 def test_pressure_ignores_script_text(rules):
@@ -341,23 +326,13 @@ def test_du_plant_sie_after_abbreviation_fails(rules):
     assert not check_du(wrap("<p>Wir helfen z. B. Sie und andere.</p>"), rules).passed
 
 
-def test_du_quote_after_colon_is_sentence_start(rules):
-    """An opening quote after ':' still counts as a sentence start (warning only)."""
-    r = check_du(wrap("<p>Er fragte: „Sie kommen?“</p>"), rules)
-    assert r.passed and len(r.warnings) == 1
-
-
-def test_readability_abbreviation_is_not_a_sentence_end(rules):
-    """'z. B.' does not split the sentence."""
-    a = check_readability(wrap("<p>Du lernst z. B. online.</p>"), rules).score
-    b = check_readability(wrap("<p>Du lernst zB online.</p>"), rules).score
-    assert a == b
-
-
-def test_readability_inline_link_does_not_split_sentence(rules):
-    """An inline link inside a sentence does not cut it in two."""
-    a = check_readability(wrap('<p>Du lernst <a href="#">online</a> gut.</p>'), rules).score
-    b = check_readability(wrap("<p>Du lernst online gut.</p>"), rules).score
+@pytest.mark.parametrize("p0,p1", [
+    ("<p>Du lernst z. B. online.</p>", "<p>Du lernst zB online.</p>"),
+    ('<p>Du lernst <a href="#">online</a> gut.</p>', "<p>Du lernst online gut.</p>"),
+], ids=['test_readability_abbreviation_is_not_a_sentence_end', 'test_readability_inline_link_does_not_split_sentence'])
+def test_readability_abbreviation_is_not_a_sentence_end(rules, p0, p1):
+    a = check_readability(wrap(p0), rules).score
+    b = check_readability(wrap(p1), rules).score
     assert a == b
 
 

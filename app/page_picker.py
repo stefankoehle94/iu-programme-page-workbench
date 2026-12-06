@@ -11,9 +11,9 @@ import json
 import math
 from pathlib import Path
 
-import yaml
 
 from app import review
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOWN_TYPES = ("overview", "study_model", "variant")     # sea_landing only once it is built
@@ -25,7 +25,7 @@ def _norm(url) -> str:
 
 def _segments() -> dict:
     try:
-        cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+        cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     except OSError:
         return {}
     return (cfg or {}).get("model_url_segments") or {}

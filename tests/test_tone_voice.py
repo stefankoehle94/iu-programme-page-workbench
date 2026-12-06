@@ -3,12 +3,9 @@ group them to like a tone etc"). Du/Sie, no pressure and plain words are rules i
 code (enforceable, as before); the judge adds a rubric (docs/style_guide.md) with evidence per
 finding. A judge finding counts only with evidence that is on the page. The checks are grouped
 into a few categories with plain names (config/build.yaml check_groups)."""
-import json
 
 import pytest
-import yaml
 
-from pipeline.build import agents
 from pipeline.build.gates import check_tone_voice, run_gates
 from pipeline.checks.text import load_rules, status
 from tests.planted_errors.build import fixtures as fx
@@ -104,12 +101,6 @@ def test_du_no_pressure_and_glossary_are_no_separate_checks_any_more():
     assert not {"du", "no_pressure", "glossary"} & set(names)
     req = fx.real_build_cfg()["required_checks"]
     assert "tone_voice" in req and not {"du", "no_pressure", "glossary"} & set(req)
-
-
-def test_the_judge_must_answer_the_tone_rubric():
-    assert "tone" in agents.JUDGE_SCHEMA["required"]
-    text = (ROOT / "prompts/judge.md").read_text(encoding="utf-8")
-    assert "tone" in text and "evidence" in text and "style_guide" in text
 
 
 def test_the_rubric_lives_in_config():

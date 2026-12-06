@@ -21,7 +21,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "tests" / "evals"
@@ -54,7 +54,7 @@ def asks_upfront(text: str) -> bool:
 
 
 def load(path: Path = LABELLED) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return load_yaml(path)
 
 
 def prompts_sha() -> str:
@@ -74,7 +74,7 @@ def prompts_sha() -> str:
 
 
 def _cfg(name: str) -> dict:
-    return yaml.safe_load((ROOT / "config" / name).read_text(encoding="utf-8")) or {}
+    return load_yaml(ROOT / "config" / name)
 
 
 def offline_runner(cache_dir: Path = CACHE_DIR):

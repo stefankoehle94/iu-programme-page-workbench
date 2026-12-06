@@ -12,6 +12,7 @@ import yaml
 from pipeline.brief_source import brief_raws, snapshot_brief
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import build_fact_file, load_fields
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 ROLE = "IU Studiengangsleitung"
@@ -28,7 +29,7 @@ def _decided(tmp_path, brief=BRIEF):
     (b / "neu.yaml").write_text(yaml.safe_dump(brief, allow_unicode=True), encoding="utf-8")
     bid, problems = snapshot_brief("neu", b, s)
     assert bid and not problems
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     doc = build_fact_file("neu", brief_raws("neu", b, bid), load_fields(), s, cfg)
     return auto_decide(doc, load_fields(), s, "B.Sc.", [])
 
@@ -46,7 +47,7 @@ def test_planted_brief_fact_with_a_number_not_in_its_text_is_rejected(tmp_path):
     from pipeline.brief_source import brief_raws as real
     doc, _ = _decided(tmp_path)
     raw = {**real("neu", tmp_path / "data" / "briefs", "src_brief-neu")[0], "value": "299 €"}
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     doc = build_fact_file("neu", [raw], load_fields(), tmp_path / "data" / "sources", cfg)
     assert doc["facts"] == []
 

@@ -5,14 +5,14 @@ import json
 
 import httpx
 import pytest
-import yaml
 
 from pipeline.fetch import fetch_all, write_snapshot
 from pipeline.snapshot_quality import load_quality, quality_problems
 
 from pathlib import Path
+from pipeline.util import read_yaml
 ROOT = Path(__file__).resolve().parent.parent
-CFG = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+CFG = read_yaml(ROOT / "config" / "sources.yaml")
 URL = "https://www.iu.de/hochschule/faq/"
 TEXT = " ".join(["Keiner unserer Studiengänge ist mit NC belegt."] * 20)
 GOOD = f"<html><head><title>FAQ</title></head><body><main><h1>FAQ</h1><p>{TEXT}</p></main></body></html>"

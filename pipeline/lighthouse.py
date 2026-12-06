@@ -23,7 +23,7 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "lighthouse.yaml"
@@ -35,7 +35,7 @@ METRICS = {"lcp_ms": "largest-contentful-paint", "cls": "cumulative-layout-shift
 
 
 def load_lighthouse_config(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or CONFIG).read_text(encoding="utf-8")) or {}
+    return load_yaml(path or CONFIG)
 
 
 def find_chrome(cfg: dict, env: dict | None = None) -> str | None:

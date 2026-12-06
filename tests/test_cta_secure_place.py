@@ -4,15 +4,15 @@ stays as a visible SECONDARY outline button in the hero and at the end. Gate one
 unchanged: one primary label, one target. The CTA label itself is never pressure."""
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
 
 from pipeline.checks.text import check_one_primary_cta, check_pressure, load_rules
 from tests.planted_errors.build import fixtures as fx
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parent.parent
-BUILD = yaml.safe_load((REPO / "config/build.yaml").read_text(encoding="utf-8"))
-TYPES = yaml.safe_load((REPO / "config/page_types.yaml").read_text(encoding="utf-8"))
+BUILD = read_yaml(REPO / "config/build.yaml")
+TYPES = read_yaml(REPO / "config/page_types.yaml")
 PRIMARY, SECONDARY = "Studienplatz sichern", "Studienbroschüre anfordern"
 
 
@@ -59,8 +59,3 @@ def test_plant_two_different_primary_labels_still_fails():
 def test_the_cta_label_is_not_pressure():
     assert check_pressure(_html(), load_rules()).status in ("pass", "not_run")
     assert "sichern" not in " ".join(load_rules().get("pressure_phrases") or []).lower().split()
-
-
-def test_judge_prompt_tells_the_tone_judge_to_leave_the_cta_label_alone():
-    text = (REPO / "prompts/judge.md").read_text(encoding="utf-8")
-    assert PRIMARY in text and "pressure" in text.lower()

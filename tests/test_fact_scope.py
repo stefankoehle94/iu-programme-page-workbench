@@ -84,12 +84,15 @@ def test_scope_label_prefers_the_layer_label_and_falls_back():
                             labels) == "7 Semester (Duales myStudium)"
 
 
-def test_plant_programme_name_in_the_middle_is_dropped_too():
-    """PLANT: 'Fernstudium Bachelor X - Kinder- und Jugendpsychologie' stayed long."""
-    layers = [{"layer": "programme", "scope": "", "label": "Bachelor X"},
-              {"layer": "variant", "scope": "fernstudium/kjp",
-               "label": "Fernstudium Bachelor X - Kinder- und Jugendpsychologie"}]
-    assert layer_labels(layers)["fernstudium/kjp"] == "Fernstudium - Kinder- und Jugendpsychologie"
+@pytest.mark.parametrize("p0,p1,p2,p3,p4", [
+    ("Bachelor X", "fernstudium/kjp", "Fernstudium Bachelor X - Kinder- und Jugendpsychologie", "fernstudium/kjp", "Fernstudium - Kinder- und Jugendpsychologie"),
+    ("Recht", "fernstudium/w", "Fernstudium Wirtschaftsrecht", "fernstudium/w", "Fernstudium Wirtschaftsrecht"),
+], ids=['test_plant_programme_name_in_the_middle_is_dropped_too', 'test_plant_programme_name_inside_a_word_is_kept'])
+def test_plant_programme_name_in_the_middle_is_dropped_too(p0, p1, p2, p3, p4):
+    layers = [{"layer": "programme", "scope": "", "label": p0},
+              {"layer": "variant", "scope": p1,
+               "label": p2}]
+    assert layer_labels(layers)[p3] == p4
 
 
 def test_duplicate_label_code_is_tidied():
@@ -97,13 +100,6 @@ def test_duplicate_label_code_is_tidied():
               {"layer": "study_model", "scope": "fernstudium", "label": "Fernstudium Bachelor X"},
               {"layer": "variant", "scope": "fernstudium/180-ects-de", "label": "Fernstudium Bachelor X"}]
     assert layer_labels(layers)["fernstudium/180-ects-de"] == "Fernstudium · 180 ECTS de"
-
-
-def test_plant_programme_name_inside_a_word_is_kept():
-    """PLANT: 'Recht' cut 'Wirtschaftsrecht' to 'Wirtschafts'."""
-    layers = [{"layer": "programme", "scope": "", "label": "Recht"},
-              {"layer": "variant", "scope": "fernstudium/w", "label": "Fernstudium Wirtschaftsrecht"}]
-    assert layer_labels(layers)["fernstudium/w"] == "Fernstudium Wirtschaftsrecht"
 
 
 def test_two_top_level_pages_reading_alike_keep_their_codes():

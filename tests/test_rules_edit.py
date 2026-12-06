@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from app.rules import EDITABLE, add_rule_example, save_rule_file
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -79,7 +80,7 @@ def test_plant_invalid_yaml(env):
 def test_plant_text_rules_missing_section(env, missing):
     """PLANT: text_rules without one required section."""
     root, _ = env
-    d = yaml.safe_load((root / "config/text_rules.yaml").read_text(encoding="utf-8"))
+    d = read_yaml(root / "config/text_rules.yaml")
     del d[missing]
     _rejects(env, "text_rules", yaml.safe_dump(d, allow_unicode=True))
 
@@ -100,7 +101,7 @@ def test_plant_no_change(env):
 def test_add_example_creates_file(tmp_path):
     p = tmp_path / "ex.yaml"
     rec = add_rule_example(p, "du", "Wir beraten Sie gern.", "fail", "mid-sentence Sie")
-    data = yaml.safe_load(p.read_text(encoding="utf-8"))
+    data = read_yaml(p)
     assert len(data) == 1 and data[0]["check"] == "du" and data[0]["who"] == "user"
     assert {"check", "text", "expect", "reason", "who", "at"} <= set(rec)
 
@@ -109,7 +110,7 @@ def test_add_example_appends(tmp_path):
     p = tmp_path / "ex.yaml"
     add_rule_example(p, "du", "a b", "pass", "r")
     add_rule_example(p, "glossary", "c d", "warn", "r")
-    assert len(yaml.safe_load(p.read_text(encoding="utf-8"))) == 2
+    assert len(read_yaml(p)) == 2
 
 
 @pytest.mark.parametrize("args", [
@@ -183,7 +184,7 @@ def test_plant_keywords_wrong_shape(env):
 def test_plant_text_rules_list_not_strings(env):
     """PLANT: a word list holding a non-string entry."""
     root, _ = env
-    d = yaml.safe_load((root / "config/text_rules.yaml").read_text(encoding="utf-8"))
+    d = read_yaml(root / "config/text_rules.yaml")
     d["pressure_phrases"] = [{"a": 1}]
     _rejects(env, "text_rules", yaml.safe_dump(d, allow_unicode=True))
 

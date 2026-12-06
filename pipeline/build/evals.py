@@ -19,7 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-import yaml
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 EVALS = ROOT / "tests" / "evals"
@@ -74,7 +74,7 @@ def check_eval(row: str, good: dict, bad: dict, build_cfg: dict) -> dict:
 # ---------- 2. judge evals ----------
 
 def load_labelled(path: Path = LABELLED) -> list[dict]:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))["cases"]
+    return read_yaml(path)["cases"]
 
 
 def case_payload(case: dict) -> dict:
@@ -143,7 +143,7 @@ def main(argv: list[str]) -> int:
     cases = load_labelled()
     if "--live" in argv:
         from pipeline.llm import claude_code_runner
-        models = yaml.safe_load((ROOT / "config" / "models.yaml").read_text(encoding="utf-8"))
+        models = read_yaml(ROOT / "config" / "models.yaml")
         out = run_live(cases, claude_code_runner, models["agents"]["judge"])
     else:
         cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}

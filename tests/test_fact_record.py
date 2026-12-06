@@ -13,11 +13,11 @@ Fixtures only: no repo data is read.
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline.fact_record import data_as_of, publisher_for, record_fields, used_in_for
 from pipeline.facts import load_fields, validate_fact
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = "2026-12-03T10:00:00Z"
@@ -149,7 +149,7 @@ def test_used_in_reads_build_sections():
 
 def test_used_in_default_reads_repo_blueprint():
     """used_in comes from config/build.yaml, so the page builder and the facts agree."""
-    cfg = yaml.safe_load((ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "build.yaml")
     expected = [s["key"] for s in cfg["sections"] if "duration" in (s.get("fields") or [])]
     assert used_in_for("duration") == expected and expected
 
@@ -160,7 +160,7 @@ def test_brief_owner_and_publisher():
 
 
 def test_repo_config_names_a_publisher_for_every_tier_1_and_2_host():
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     assert hosts_without_publisher(cfg) == []
 
 

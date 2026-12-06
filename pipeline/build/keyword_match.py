@@ -26,7 +26,7 @@ import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
-import yaml
+from pipeline.util import load_yaml
 
 BUILD_YAML = Path(__file__).resolve().parents[2] / "config" / "build.yaml"
 BRACKETS = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
@@ -59,7 +59,7 @@ def stem(token: str) -> str:
 
 @lru_cache(maxsize=1)
 def default_max_gap() -> int:
-    cfg = yaml.safe_load(BUILD_YAML.read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(BUILD_YAML)
     return int((cfg.get("keywords") or {}).get("max_gap", 3))
 
 
@@ -71,7 +71,7 @@ def stems(text: str | None) -> list[str]:
 def compound_heads() -> frozenset:
     """Stems a compound may END in and still count for (config keywords.compound_heads):
     "Fernstudium" is a Studium (Control 2026-12-04); "Fachabitur" stays not "Abitur"."""
-    cfg = yaml.safe_load(BUILD_YAML.read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(BUILD_YAML)
     return frozenset(stem(w) for w in (cfg.get("keywords") or {}).get("compound_heads") or [])
 
 

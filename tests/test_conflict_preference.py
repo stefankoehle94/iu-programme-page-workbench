@@ -2,11 +2,11 @@
 for every Fernstudium variant, decided once). One rule in config, never per-page clicks."""
 from pathlib import Path
 
-import yaml
 
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import build_fact_file, load_fields
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = {"tiers": {1: {"domains": ["www.iu.de"]}}, "blocked": {"domains": []}}
@@ -34,7 +34,7 @@ def decide(d, raws):
 
 
 def test_real_config_has_the_trial_preference_with_the_users_reason():
-    rules = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    rules = read_yaml(ROOT / "config" / "fact_fields.yaml")
     pref = rules["rules"]["conflict_preferences"]["trial_month"]
     assert pref["prefer"] and "1 Monat" in pref["decided"]
 

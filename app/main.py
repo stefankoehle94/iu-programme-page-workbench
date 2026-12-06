@@ -28,6 +28,8 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
+from pipeline.util import load_yaml as _load_yaml  # noqa: E402
+from pipeline.util import read_yaml
 from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
@@ -53,7 +55,7 @@ st.set_page_config(page_title="IU Workbench", layout="wide")
 def _target_score():
     """target_score from config/settings.yaml (R6: a score always shows its target)."""
     try:
-        return yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")).get("target_score")
+        return read_yaml(ROOT / "config" / "settings.yaml").get("target_score")
     except (OSError, AttributeError, yaml.YAMLError):
         return None
 
@@ -61,7 +63,7 @@ def _target_score():
 # ---------- helpers ----------
 
 def load_yaml(rel: str) -> dict:
-    return yaml.safe_load((ROOT / rel).read_text(encoding="utf-8")) or {}
+    return _load_yaml(ROOT / rel)
 
 
 def programmes() -> list[dict]:
@@ -474,7 +476,7 @@ def _cfg(rel: str) -> dict:
 
 @functools.lru_cache(maxsize=32)
 def _cfg_cached(path: str, _mtime: int) -> dict:
-    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    return _load_yaml(path)
 
 
 def _card_context(where, slug: str, e: dict, programme: str,

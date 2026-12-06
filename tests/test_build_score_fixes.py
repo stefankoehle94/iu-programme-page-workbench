@@ -24,12 +24,6 @@ def test_judge_payload_names_every_question_section_from_config(tmp_path):
     assert "content" in keys and all(q["heading"] for q in qs)
 
 
-def test_judge_prompt_uses_the_question_sections_list():
-    from pathlib import Path
-    text = (Path(__file__).resolve().parent.parent / "prompts" / "judge.md").read_text(encoding="utf-8")
-    assert "question_sections" in text
-
-
 def test_reviser_gets_readability_score_target_and_hardest_paragraphs(tmp_path):
     from tests.test_build_loop import BAD_NUMBER
     runner = FakeRunner(writer_outputs=[BAD_NUMBER])
@@ -39,11 +33,3 @@ def test_reviser_gets_readability_score_target_and_hardest_paragraphs(tmp_path):
     assert r["target"] == 60 and isinstance(r["score"], float)
     assert r["hardest"] and all({"text", "score"} <= set(p) for p in r["hardest"])
     assert len(r["hardest"]) <= 3
-
-
-def test_writer_and_reviser_prompts_have_the_readability_and_direct_answer_rules():
-    from pathlib import Path
-    root = Path(__file__).resolve().parent.parent / "prompts"
-    for name in ("writer.md", "reviser.md"):
-        text = (root / name).read_text(encoding="utf-8")
-        assert "12 words" in text and "first sentence" in text

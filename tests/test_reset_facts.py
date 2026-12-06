@@ -11,16 +11,15 @@ Fixtures only: no repo data is read.
 """
 import importlib.util
 import json
-from pathlib import Path
 
 import httpx
 import pytest
-import yaml
 
 from pipeline.fact_decide import auto_decide
 from pipeline.facts import fields_for_source, load_fields
 from pipeline.fetch import fetch_all, write_snapshot
 from tests.test_programme_agnostic import ROOT, find_programme_mentions, programme_terms
+from pipeline.util import read_yaml
 
 VARIANT_FIELDS = {"price", "duration", "ects", "trial_month"}
 
@@ -36,7 +35,7 @@ def test_career_roles_field_and_section_rules_are_gone():
     structured field read by rule only, never by the LLM extractor; page_sections stay gone."""
     roles = next(f for f in load_fields() if f["key"] == "career_roles")
     assert roles["value_shape"] == "role" and roles["authority"] == "iu"
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert not cfg.get("page_sections")
 
 
@@ -44,7 +43,7 @@ def test_career_roles_field_and_section_rules_are_gone():
 
 @pytest.fixture
 def sources_cfg():
-    return yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / "sources.yaml")
 
 
 def test_variant_page_is_asked_only_for_price_duration_ects_trial(sources_cfg):
@@ -167,7 +166,7 @@ def test_user_approved_fact_is_never_limited_away(tmp_path):
 
 def test_every_list_field_has_an_overview_max():
     """Fields that can hold many values each carry a limit, so a programme stays near 30-40."""
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert list_fields_without_limit(cfg) == []
 
 

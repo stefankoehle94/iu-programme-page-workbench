@@ -12,6 +12,7 @@ import yaml
 from pipeline import step_gates
 from pipeline.decisions import append_decision, load_decisions, open_exceptions
 from tests.test_create import ALL_BUILT, FakeRunner, go as _go, report
+from pipeline.util import read_yaml
 
 REPO = Path(__file__).resolve().parents[1]
 ALL = {**ALL_BUILT, "images": True}
@@ -71,7 +72,7 @@ def _facts(root, rows):
 
 def _top(root):
     from pipeline.facts import load_fields, top_facts_for
-    s = yaml.safe_load((root / "config/settings.yaml").read_text("utf-8"))
+    s = read_yaml(root / "config/settings.yaml")
     return top_facts_for(s["top_facts"], "B.A.", load_fields())
 
 
@@ -131,7 +132,7 @@ def test_images_gate_needs_the_manifest(root):
 
 
 def test_tries_come_from_settings():
-    s = yaml.safe_load((REPO / "config/settings.yaml").read_text("utf-8"))
+    s = read_yaml(REPO / "config/settings.yaml")
     assert set(s["step_gates"]["tries"]) == {"research", "facts", "images", "seo"}
     gates = step_gates.gates_for(REPO)
     assert {k: v["tries"] for k, v in gates.items()} == s["step_gates"]["tries"]
@@ -242,7 +243,7 @@ def test_real_runs_use_the_gates(monkeypatch):
                         {"status": "ready_to_publish", "stopped_at": None})
     monkeypatch.setattr(create, "create_all",
                         lambda slugs, **kw: seen.append(kw.get("gates")) or {"programmes": []})
-    slug = yaml.safe_load((REPO / "config/programmes.yaml").read_text("utf-8"))["programmes"][0]["slug"]
+    slug = read_yaml(REPO / "config/programmes.yaml")["programmes"][0]["slug"]
     cli.main(["create", "--programme", slug])
     create.main(slug)
     create.main_all()
@@ -251,7 +252,7 @@ def test_real_runs_use_the_gates(monkeypatch):
 
 def _if_present(root, fields):
     f = root / "config/settings.yaml"
-    s = yaml.safe_load(f.read_text("utf-8"))
+    s = read_yaml(f)
     s["top_facts_if_present"] = fields
     f.write_text(yaml.safe_dump(s), "utf-8")
 
@@ -399,7 +400,7 @@ def test_plant_made_up_programme_ends_in_the_missing_facts_card_never_invented(t
     assert ex["exception_kind"] == "missing_facts"
     keys = [f["key"] for f in ex["evidence"]["fields"]]
     from pipeline.facts import load_fields, top_facts_for
-    s = yaml.safe_load((root / "config/settings.yaml").read_text("utf-8"))
+    s = read_yaml(root / "config/settings.yaml")
     assert keys == top_facts_for(s["top_facts"], "B.Sc.", load_fields())
     assert all(f["question"].endswith("?") for f in ex["evidence"]["fields"])
     assert not (root / "data/facts").exists() and not (root / "data/briefs").exists()

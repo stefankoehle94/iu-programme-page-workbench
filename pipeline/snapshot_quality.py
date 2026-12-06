@@ -7,15 +7,15 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import yaml
 from bs4 import BeautifulSoup
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 QUALITY_PATH = ROOT / "config" / "snapshot_quality.yaml"
 
 
 def load_quality(path: Path | None = None) -> dict:
-    return yaml.safe_load(Path(path or QUALITY_PATH).read_text(encoding="utf-8"))
+    return read_yaml(path or QUALITY_PATH)
 
 
 def quality_problems(html: str, q: dict) -> list[dict]:

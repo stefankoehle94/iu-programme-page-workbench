@@ -16,11 +16,11 @@ import runpy
 from pathlib import Path
 
 import pytest
-import yaml
 
 from pipeline import facts
 from pipeline.facts import load_fields, merge_with_previous, validate_fact
 from pipeline.fetch import write_snapshot
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PLANTED = Path(__file__).parent / "planted_errors" / "price_promo_elsewhere"
@@ -195,7 +195,7 @@ def test_switch_off_check_lets_planted_case_pass(tmp_path, monkeypatch):
 def test_real_psychologie_fernstudium_price_is_rejected():
     sid = "src_iu-de_bachelor_psychologie_fernstudium"
     assert (REAL / sid).exists() and (REAL / (sid + "_180-ects-de")).exists()   # never skipped
-    cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "sources.yaml")
     raw = {"field": "price", "value": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
            "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
            "model": "Fernstudium", "source_id": sid}

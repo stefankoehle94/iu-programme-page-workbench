@@ -14,6 +14,7 @@ feedback".
 - the chat is saved per page (data/pages/<slug>/feedback.jsonl); the rationale names the
   feedback behind each change; the chat is always English.
 """
+import pytest
 import json
 from pathlib import Path
 
@@ -146,19 +147,15 @@ def test_unclear_feedback_asks_back_once_then_plans(tmp_path):
     assert "Which section" not in reply and chat.ready()         # never asks twice
 
 
-def test_plant_a_fact_dressed_as_wording_is_turned_into_a_fact_request(tmp_path):
-    """PLANT: the model calls '329 € a month' wording; code makes it a fact request."""
+@pytest.mark.parametrize("p0,p1,p2,p3,p4,p5,p6", [
+    ("Say it costs 329 € a month", "cost_time", "price", "Add that it costs 329 € a month", "kind", "fact", "price"),
+    ("Shorter please", "nowhere", "nofield", "shorter", "section", "", ""),
+], ids=['test_plant_a_fact_dressed_as_wording_is_turned_into_a_fact_request', 'test_unknown_section_or_field_is_dropped_not_invented'])
+def test_plant_a_fact_dressed_as_wording_is_turned_into_a_fact_request(tmp_path, p0, p1, p2, p3, p4, p5, p6):
     chat = _chat(tmp_path, {"clear": True, "question": "", "items": [
-        _item("wording", "Say it costs 329 € a month", "cost_time", "price")]})
-    chat.say("Add that it costs 329 € a month")
-    assert chat.items[0]["kind"] == "fact" and chat.items[0]["field"] == "price"
-
-
-def test_unknown_section_or_field_is_dropped_not_invented(tmp_path):
-    chat = _chat(tmp_path, {"clear": True, "question": "", "items": [
-        _item("wording", "Shorter please", "nowhere", "nofield")]})
-    chat.say("shorter")
-    assert chat.items[0]["section"] == "" and chat.items[0]["field"] == ""
+        _item("wording", p0, p1, p2)]})
+    chat.say(p3)
+    assert chat.items[0][p4] == p5 and chat.items[0]["field"] == p6
 
 
 def test_rule_like_feedback_asks_only_this_page_or_every_page(tmp_path):

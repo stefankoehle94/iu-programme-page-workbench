@@ -3,13 +3,13 @@ Offline, FakeRunner. Plants: tests/planted_errors/build_degree/*.py (scenario() 
 import importlib
 from pathlib import Path
 
-import yaml
 
 from pipeline.build.inputs import page_gaps
 from pipeline.build.loop import build_page
 from tests.planted_errors.build import fixtures as fx
 from tests.planted_errors.build_degree import fixtures as fd
 from tests.test_build_loop import FakeRunner, M
+from pipeline.util import read_yaml
 
 PLANT_DIR = Path(__file__).resolve().parent / "planted_errors" / "build_degree"
 
@@ -31,7 +31,7 @@ def gaps_of(r):
 
 # ---- 2. config ----
 def test_real_build_yaml_admission_fields():
-    cfg = yaml.safe_load((fx.ROOT / "config" / "build.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(fx.ROOT / "config" / "build.yaml")
     adm = next(s for s in cfg["sections"] if s["key"] == "admission")
     # nc moved to why_iu (overview basics 2026-12-04: each field in one section)
     assert adm["fields"] == ["admission_abitur", "admission_ohne_abitur", "admission_first_degree"]
@@ -148,7 +148,7 @@ def test_every_section_field_and_top_fact_is_known_to_fact_fields():
     cfg = fx.build_cfg()
     for s in cfg["sections"]:
         assert set(s.get("fields") or []) <= known, s["key"]
-    settings = yaml.safe_load((fx.ROOT / "config/settings.yaml").read_text(encoding="utf-8"))
+    settings = read_yaml(fx.ROOT / "config/settings.yaml")
     assert set(settings["top_facts"]) <= known
 
 

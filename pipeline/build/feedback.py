@@ -18,6 +18,7 @@ from pathlib import Path
 
 import yaml
 from pipeline.build.safe_path import segment   # no ../ in file paths (audit 2026-12-05)
+from pipeline.util import load_yaml
 
 FEEDBACK_FILE = "feedback.jsonl"
 
@@ -49,7 +50,7 @@ def wishes(root: Path, slug: str, include_retired: bool = False) -> list[dict]:
     """The page's active wishes (retired ones only with include_retired)."""
     path = Path(root) / "data" / "briefs" / f"{segment(slug)}.yaml"
     try:
-        brief = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        brief = load_yaml(path)
     except (OSError, yaml.YAMLError):
         return []
     out = []

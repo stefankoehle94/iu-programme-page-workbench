@@ -8,9 +8,9 @@ it tells the user how far a programme is from the target. Fixtures only.
 """
 from pathlib import Path
 
-import yaml
 
 from pipeline.facts import fact_count, render_report
+from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -25,7 +25,7 @@ def _doc(fields_live, values_per_field=1, gaps=(), dead=()):
 
 
 def test_budget_is_in_config():
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     assert cfg["rules"]["overview_budget"] == {"min": 24, "max": 28}
 
 
@@ -71,7 +71,7 @@ def test_a_full_programme_can_reach_the_target():
     """Planted-error guard: if fields shrink below the target, a full programme could never
     be 'in range' (the reason the target was lowered on 2026-12-03)."""
     from pipeline.facts import fields_for_degree, load_fields
-    cfg = yaml.safe_load((ROOT / "config" / "fact_fields.yaml").read_text(encoding="utf-8"))
+    cfg = read_yaml(ROOT / "config" / "fact_fields.yaml")
     lo = cfg["rules"]["overview_budget"]["min"]
     for degree in ("B.A.", "M.A."):
         assert len(fields_for_degree(load_fields(), degree)) >= lo, degree

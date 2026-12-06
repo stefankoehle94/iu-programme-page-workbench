@@ -213,16 +213,12 @@ def test_planted_third_variant_is_left_out(tmp_path, sources, facts_path):
     assert valid(tmp_path, d) == []
 
 
-def test_planted_other_search_intent_is_no_variant(tmp_path, sources, facts_path):
-    p = plant("other_intent")
-    # control: a real variant ("x-kurs studien") is found in the same run, the plant is not
-    d = run(tmp_path, sources, facts_path, templates=tmpl(p.EXTRA + [vt("{name} studien")]))
-    assert variants(d) == [STUDIEN]
-    assert by_kw(d)[p.KEYWORD]["priority"] != "primary_variant"
-
-
-def test_planted_other_word_is_no_variant(tmp_path, sources, facts_path):
-    p = plant("other_word")
+@pytest.mark.parametrize("p0", [
+    "other_intent",
+    "other_word",
+], ids=['test_planted_other_search_intent_is_no_variant', 'test_planted_other_word_is_no_variant'])
+def test_planted_other_search_intent_is_no_variant(tmp_path, sources, facts_path, p0):
+    p = plant(p0)
     # control: a real variant ("x-kurs studien") is found in the same run, the plant is not
     d = run(tmp_path, sources, facts_path, templates=tmpl(p.EXTRA + [vt("{name} studien")]))
     assert variants(d) == [STUDIEN]

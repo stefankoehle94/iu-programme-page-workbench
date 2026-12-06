@@ -9,7 +9,6 @@ Fixtures only.
 """
 from pathlib import Path
 
-import yaml
 
 from pipeline.facts import independent_checked
 from pipeline.fetch import write_snapshot
@@ -46,7 +45,7 @@ def test_planted_page_without_rule_or_fields_keeps_the_host_list(tmp_path):
 
 
 def test_state_recognition_gap_reason_names_tries_and_the_user_action():
-    rules = yaml.safe_load((ROOT / "config" / "source_rules.yaml").read_text(encoding="utf-8"))
+    rules = read_yaml(ROOT / "config" / "source_rules.yaml")
     r = next(r for r in rules["rules"] if "state_recognition" in r["fields"])
     assert r["kind"] == "disabled"
     why = r["reason"]
@@ -63,6 +62,7 @@ import httpx  # noqa: E402
 from pipeline.discover import discover, load_rules  # noqa: E402
 from pipeline.facts import build_fact_file, load_fields, rule_extract_raws  # noqa: E402
 from pipeline.fetch import pdf_text_to_html  # noqa: E402
+from pipeline.util import read_yaml  # noqa: E402
 
 WR_PDF = "https://www.wissenschaftsrat.de/download/2021/8813-21.pdf?__blob=publicationFile&v=8"
 BUND = ("https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99018095016000/"
@@ -80,7 +80,7 @@ BUND_HTML = """<html><body><p>Letzte Aktualisierung bzw. Veröffentlichungsdatum
 
 
 def _real_cfg():
-    return yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    return read_yaml(ROOT / "config" / "sources.yaml")
 
 
 def test_pdf_text_becomes_one_sentence_per_paragraph():

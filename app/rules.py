@@ -5,10 +5,11 @@ import difflib
 import html
 import json
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+from pipeline.util import utc_now as _now
+from pipeline.util import read_yaml
 
 EDITABLE = {
     "style_guide": "docs/style_guide.md",
@@ -26,10 +27,6 @@ EXAMPLE_CHECKS = ("du", "no_pressure", "glossary")
 EXAMPLE_EXPECT = ("fail", "pass", "warn")
 WORD_LISTS = ("formal_address", "pressure_phrases", "banned_phrases", "warning_phrases")
 STRING_LISTS = WORD_LISTS + ("abbreviations",)
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _validate(key: str, text: str) -> None:
@@ -112,7 +109,7 @@ def add_rule_example(examples_path: Path, check: str, text: str, expect: str, re
     """Add a real sentence + expected outcome; tests/test_rule_examples.py runs them all."""
     _check_example_input(check, text, expect, reason)
     path = Path(examples_path)
-    rows = (yaml.safe_load(path.read_text(encoding="utf-8")) or []) if path.exists() else []
+    rows = (read_yaml(path) or []) if path.exists() else []
     rec = {"check": check, "text": text.strip(), "expect": expect, "reason": (reason or "").strip(),
            "who": who, "at": _now()}
     rows.append(rec)

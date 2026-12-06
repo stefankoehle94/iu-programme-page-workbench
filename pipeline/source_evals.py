@@ -30,8 +30,8 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-import yaml
 from bs4 import BeautifulSoup
+from pipeline.util import load_yaml, read_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "config" / "source_evals.yaml"
@@ -43,7 +43,7 @@ KNOWN_EVALS = ("publisher", "kind", "trust_chain", "no_user_content", "technical
 
 @lru_cache(maxsize=1)
 def load_eval_rules() -> dict:
-    return yaml.safe_load(RULES_PATH.read_text(encoding="utf-8"))
+    return read_yaml(RULES_PATH)
 
 
 def eval_ids(rules: dict | None = None) -> list[str]:
@@ -615,7 +615,7 @@ def sources_config(root: Path | None = None) -> dict:
     src = Path(root or ROOT) / "config" / "sources.yaml"
     key = (_stamp(src), _stamp(Path(APPROVALS_PATH)))
     if key not in _CONFIG_CACHE:
-        raw = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
+        raw = load_yaml(src)
         _CONFIG_CACHE.clear()
         _CONFIG_CACHE[key] = with_approved_hosts(raw, load_approvals(APPROVALS_PATH))
     return copy.deepcopy(_CONFIG_CACHE[key])

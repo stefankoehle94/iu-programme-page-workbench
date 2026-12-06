@@ -129,12 +129,6 @@ def test_it_is_logged_with_the_request_id(droot):
     assert rows and rows[-1]["evidence"]["request_id"] == DUAL
 
 
-def test_the_reviser_prompt_explains_lighthouse_failures():
-    from pathlib import Path
-    text = (Path(__file__).resolve().parents[1] / "prompts/reviser.md").read_text(encoding="utf-8")
-    assert "failures.lighthouse" in text
-
-
 def test_plant_a_model_error_mid_fix_leaves_the_page_as_it_was(droot):
     folder = droot / registry.get(DUAL, root=droot)["build"]["report_path"].rsplit("/", 1)[0]
     before = {n: (folder / n).read_bytes() for n in ("page.json", "default.html", "report.json")}

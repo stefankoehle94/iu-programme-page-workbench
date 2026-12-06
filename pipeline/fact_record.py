@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import yaml
+from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_PATH = ROOT / "config" / "build.yaml"
@@ -38,7 +38,7 @@ _STAND = re.compile(r"\b(?:daten)?stand\b\s*:?\s*(?:vom\s+|am\s+)?("
 
 @lru_cache(maxsize=1)
 def _sections_cached() -> tuple:
-    cfg = yaml.safe_load(BUILD_PATH.read_text(encoding="utf-8")) or {}
+    cfg = load_yaml(BUILD_PATH)
     return tuple((s.get("key"), tuple(s.get("fields") or [])) for s in cfg.get("sections") or [])
 
 
