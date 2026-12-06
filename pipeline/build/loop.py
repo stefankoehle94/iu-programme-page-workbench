@@ -448,13 +448,52 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
         from pipeline.build.blocks import attach_images, image_log, set_blocks
         set_blocks(page, usable, build_cfg, interactive_kind(build_cfg))
         from pipeline.personalise.variants import safe_build_variants
-        hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
-        page["variants"] = safe_build_variants(page, usable, build_cfg,
-                                                {"default": hook} if hook else {})
+        page["variants"] = safe_build_variants(page, usable, build_cfg, _out_hooks(out))
         attach_images(page, image_log(programme["slug"], _root()))
         from pipeline.build.seo import set_seo
         set_seo(page, usable, programme, build_cfg)
     return page
+
+
+def _out_hooks(out: dict) -> dict[str, str]:
+    """The writer's hook lines by interest, trimmed, empty ones left out. An older output with
+    only the single `hook` string is {"default": hook}."""
+    raw = dict(out.get("hooks") or {})
+    if not raw and out.get("hook"):
+        raw = {"default": out["hook"]}
+    return {k: str(v).strip() for k, v in raw.items() if str(v or "").strip()}
+
+
+def _hook_interests(usable: list[dict]) -> dict:
+    """The writer's list of interests whose needs hold for this programme: each with its hook
+    topic and the facts of its from_fields (spec §6.3). A broken spec = no list (default hook
+    only); the variants block logs the spec problem itself."""
+    try:
+        from pipeline.build.inputs import _brief
+        from pipeline.personalise.spec import load_spec
+        from pipeline.personalise.variants import eligible_interests
+        rows = [{"interest": name, "topic": (rule.get("hook") or {}).get("topic"),
+                 "facts": [_brief(f) for f in usable
+                           if f["field"] in ((rule.get("hook") or {}).get("from_fields") or [])]}
+                for name, rule in eligible_interests(load_spec(), usable)]
+    except Exception as e:                      # noqa: BLE001 - the page must still build
+        log.warning("hook interests unavailable, default hook only: %s", e)
+        return {}
+    return {"interests": rows} if rows else {}
+
+
+def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict) -> dict[str, str]:
+    """Interest -> why, for every alternative hook the code check or the judge still fails."""
+    from pipeline.build.basics_checks import check_hook_framing
+    failed: dict[str, str] = {}
+    res = check_hook_framing(page, build_cfg)
+    for issue in (res.issues if status(res) == "fail" else []):
+        name, _, why = issue[len("hook "):].partition(": ")
+        failed.setdefault(name, why)
+    for v in (verdict or {}).get("sentences") or []:
+        if str(v.get("id", "")).startswith("hook:") and v.get("verdict") != "framing_ok":
+            failed.setdefault(v["id"][5:], str(v.get("reason") or v.get("verdict")))
+    return failed
 
 
 def _root():
@@ -485,8 +524,8 @@ def _assembled(out, programme, usable, build_cfg, head, sections, links, faq_dro
             **({"faq_plan": [{k: p[k] for k in ("id", "question", "fact_ids")} for p in faq_plan]}
                if faq_plan is not None else {}),
             # overview basics (2026-12-04): the hero block; code fills chips and proof
-            **({"hero": {**({"hook": {"text": out["hook"].strip()}}
-                            if str(out.get("hook") or "").strip() else {}),
+            **({"hero": {**({"hook": {"text": _out_hooks(out)["default"]}}
+                            if _out_hooks(out).get("default") else {}),
                          "chips": [], "proof": []}} if build_cfg.get("basics") else {})}
 
 
@@ -666,10 +705,12 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
                 for i in ids if i in facts_by_id]
     head = [{"id": key, "section": "head", "text": page[key], "type": "framing", "cited_facts": []}
             for key in ("title", "meta_description")]
-    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
-    if hook:                 # the hero hook is framing: the judge checks it for claims and hype
-        head.append({"id": "hook", "section": "hero", "text": hook, "type": "framing",
-                     "cited_facts": []})
+    # the hero hook and every interest's alternative are framing: the judge checks each for
+    # claims and hype (id hook:<interest>)
+    from pipeline.build.basics_checks import hook_entries
+    for name, h in hook_entries(page).items():
+        head.append({"id": f"hook:{name}", "section": "hero", "text": str(h["text"]).strip(),
+                     "type": "framing", "cited_facts": []})
     question_of = {sid: q["question"] for sec in page["sections"] for q in sec.get("faq") or []
                    for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
@@ -753,8 +794,8 @@ def _complete_judge(judge: dict, page: dict) -> dict:
     becomes the failing verdict (fact → unsupported, framing/title/meta → framing_has_claim)."""
     given = {v["id"]: v for v in judge["sentences"]}
     items = [(k, "framing") for k in ("title", "meta_description")]
-    if ((page.get("hero") or {}).get("hook") or {}).get("text"):
-        items.append(("hook", "framing"))
+    from pipeline.build.basics_checks import hook_entries
+    items += [(f"hook:{name}", "framing") for name in hook_entries(page)]
     items += [(s["id"], s["type"]) for sec in page["sections"] for s in sec["sentences"]]
     items += [(vid, "fact") for vid, _, _ in _copied_values(page)]
     out = []
@@ -815,9 +856,10 @@ def _failures(gates: list, judge: dict) -> dict:
 
 
 def _page_for_reviser(page: dict) -> dict:
-    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
+    from pipeline.build.basics_checks import hook_entries
+    hooks = {k: str(v["text"]).strip() for k, v in hook_entries(page).items()}
     return {"title": page["title"], "meta_description": page["meta_description"],
-            **({"hook": hook} if hook else {}),
+            **({"hooks": hooks} if hooks else {}),
             "sections": [{"key": s["key"], "sentences": s["sentences"]} for s in page["sections"]]}
 
 
@@ -1127,6 +1169,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                          faq_plan=faq_plan)
     if agent_terms:
         given["terms"] = agent_terms
+    if build_cfg.get("basics"):
+        given.update(_hook_interests(writable))
     # the user's feedback from "Improve with the agent": wording / structure wishes, never a
     # fact; each wish's change as the writer or reviser reported it goes to the rationale
     from pipeline.build.feedback import applied as _fb_applied
@@ -1191,8 +1235,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             "hardest": hardest_sentences(page, rules) if page else [],
             "tone_open": "tone_voice" in set(failed or ())}
 
+    last_verdict: list = [None]     # the judge's answer on the page the loop ends with
+
     def finish(r: dict) -> dict:
         """Release decision for a round that passed every gate and the score."""
+        last_verdict[0] = r["verdict"]
         page, html, verdict, n, sc, checks = (r[k] for k in ("page", "html", "verdict", "n",
                                                                "sc", "checks"))
         note_readability(sc, page)
@@ -1855,6 +1902,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         reached is still released when the fresh check agrees; else the user is asked.
         kind: rounds | oscillation | code_owned (pipeline/build/fix_loop.run_loop)."""
         failing = base["failing"]
+        last_verdict[0] = base["verdict"]
         open_now = fix_loop.order(failing, build_cfg)
         if kind == "rounds":
             report["stopped"] = f"rounds ran out ({max_rounds})"
@@ -1898,4 +1946,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         write=write_step, check=check_step, failing=lambda r: r["failing"], fresh=fresh_step,
         finish=finish, revise=revise_step, guard=guard_step, keep_best=keep_best_step,
         on_step=on_step)
-    return fix_loop.run_loop(steps, max_rounds)
+    result = fix_loop.run_loop(steps, max_rounds)
+    # an alternative hook still failing after the loop leaves the variants block (its interest is
+    # logged in `skipped`); the hero (default) hook is judged and gated as before
+    if build_cfg.get("basics") and (result.get("page") or {}).get("variants"):
+        from pipeline.personalise.variants import drop_failed_hooks
+        dropped = _failed_hooks(result["page"], last_verdict[0], build_cfg)
+        dropped.pop("default", None)
+        drop_failed_hooks(result["page"], dropped)
+        if dropped:
+            result["report"]["hooks_dropped"] = dict(dropped)
+    return result

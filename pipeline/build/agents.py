@@ -23,10 +23,15 @@ _SENTENCE = {"type": "object", "additionalProperties": False,
 WRITER_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "required": ["title", "meta_description", "sections"],
+    # `hooks` is the answer (`default` required inside it); no hook at all, or the old single
+    # `hook` string, is still read (older outputs, fixtures, non-overview pages): Control ruling
     "properties": {
         "title": {"type": "string", "minLength": 1},
         "meta_description": {"type": "string", "minLength": 1},
-        # the hero's hook line (overview basics 2026-12-04): framing, no number, no claim
+        # the hero's hook lines (overview basics 2026-12-04; one per interest 2026-12-06): framing,
+        # no number, no claim. `default` is the hero hook; the other keys are interests
+        "hooks": {"type": "object", "required": ["default"],
+                  "additionalProperties": {"type": "string", "minLength": 1}},
         "hook": {"type": "string", "minLength": 1},
         "sections": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["key", "sentences"],

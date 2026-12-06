@@ -82,6 +82,28 @@ def default_only(reasons: list[str], page: dict | None = None,
             "skipped": [{"interest": "*", "reason": r} for r in reasons]}
 
 
+def drop_failed_hooks(page: dict, failed: dict[str, str]) -> None:
+    """A hook alternative still failing after the check/revise loop leaves the block: its
+    interest loses the hook, tool alternative and rule, and is logged in `skipped`. The default
+    hook is never dropped here."""
+    block = page.get("variants") or {}
+    for name, issue in failed.items():
+        if name == DEFAULT:
+            continue
+        for slot in ("hero_hook", "slot_tool"):
+            ((block.get("slots") or {}).get(slot) or {}).get("alternatives", {}).pop(name, None)
+        (block.get("rules") or {}).pop(name, None)
+        block.setdefault("skipped", []).append({"interest": name,
+                                                "reason": f"hook failed: {issue}"})
+
+
+def eligible_interests(spec: dict, facts: list[dict]) -> list[tuple[str, dict]]:
+    """The interests (not default) whose `needs` hold for these facts: (name, rule)."""
+    return [(name, rule) for name, rule in (spec.get("interests") or {}).items()
+            if name != DEFAULT
+            and not any(_need_met(n, facts) for n in rule.get("needs") or [])]
+
+
 def safe_build_variants(page: dict, usable: list[dict], build_cfg: dict, hooks: dict[str, str],
                         page_types: dict | None = None) -> dict:
     """The call site of the build: never raises. Any failure ends in a default-only block."""

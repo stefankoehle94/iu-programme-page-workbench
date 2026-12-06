@@ -59,21 +59,36 @@ def check_fact_once(page: dict) -> CheckResult:
                        checked=f"{len(where)} cited facts across {len(secs)} sections")
 
 
-def check_hook_framing(page: dict, cfg: dict) -> CheckResult:
+def hook_entries(page: dict) -> dict[str, dict]:
+    """Every hook on the page by interest: the hero hook as `default`, then the variants
+    block's alternatives (spec §6.3). Each entry has `text` and maybe `fact_ids`."""
     hook = ((page.get("hero") or {}).get("hook") or {})
-    text = str(hook.get("text") or "").strip()
-    if not text:
+    out = {"default": hook} if str(hook.get("text") or "").strip() else {}
+    alts = (((page.get("variants") or {}).get("slots") or {}).get("hero_hook") or {}) \
+        .get("alternatives") or {}
+    for name, alt in alts.items():
+        if name != "default" and isinstance(alt, dict) and str(alt.get("text") or "").strip():
+            out[name] = alt
+    return out
+
+
+def check_hook_framing(page: dict, cfg: dict) -> CheckResult:
+    entries = hook_entries(page)
+    if not entries:
         return not_run("hook_framing", "gate", "the hero has no hook line")
     issues = []
-    if re.search(r"\d", text):
-        issues.append(f"the hook has a digit (a number is a fact, not framing): „{text}“")
-    if hook.get("fact_ids"):
-        issues.append(f"the hook cites facts ({', '.join(hook['fact_ids'])}): it must be framing")
-    low = text.lower()
-    words = [w for w in cfg.get("hook_claim_words") or [] if w.lower() in low]
-    if words:
-        issues.append(f"the hook makes a claim or promise ({', '.join(words)}): „{text}“")
-    return CheckResult("hook_framing", "gate", not issues, None, issues, checked="the hook line")
+    for name, hook in entries.items():
+        text = str(hook.get("text") or "").strip()
+        if re.search(r"\d", text):
+            issues.append(f"hook {name}: the hook has a digit (a number is a fact, not framing): „{text}“")
+        if hook.get("fact_ids"):
+            issues.append(f"hook {name}: the hook cites facts ({', '.join(hook['fact_ids'])}): it must be framing")
+        low = text.lower()
+        words = [w for w in cfg.get("hook_claim_words") or [] if w.lower() in low]
+        if words:
+            issues.append(f"hook {name}: the hook makes a claim or promise ({', '.join(words)}): „{text}“")
+    return CheckResult("hook_framing", "gate", not issues, None, issues,
+                       checked=f"{len(entries)} hook line(s)")
 
 
 def check_faq_answer_first(page: dict, cfg: dict) -> CheckResult:

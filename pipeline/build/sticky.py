@@ -113,9 +113,9 @@ def apply(tone: list[dict], page: dict, memory: dict, hard_rules=()) -> tuple[li
 def _keys(page: dict, copied: dict[str, str]) -> dict[str, tuple]:
     """id -> what makes the verdict reusable."""
     out = {k: ("head", k, norm(page.get(k))) for k in ("title", "meta_description")}
-    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
-    if hook:
-        out["hook"] = ("head", "hook", norm(hook))
+    from pipeline.build.basics_checks import hook_entries
+    for name, h in hook_entries(page).items():
+        out[f"hook:{name}"] = ("head", f"hook:{name}", norm(h.get("text")))
     for sec in page.get("sections") or []:
         for s in sec.get("sentences") or []:
             out[s["id"]] = ("s", sec["key"], norm(s.get("text")),

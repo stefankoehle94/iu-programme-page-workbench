@@ -233,6 +233,7 @@ def flagged_sections(page: dict, ids=(), texts=(), keys=()) -> list[str]:
     out: list[str] = []
 
     def add(k):
+        k = "hook" if str(k).startswith("hook:") else k       # hook:<interest> = the hook line
         for k2 in KEY_ALIASES.get(k, [k]):
             if k2 in known and k2 not in out:
                 out.append(k2)
@@ -276,8 +277,22 @@ def merge(base_out: dict, fix_out: dict, flagged: list[str]) -> dict:
     the faq section was flagged and the reviser returned them."""
     out = {**base_out}
     for k in HEAD:
-        if k in flagged and str(fix_out.get(k) or "").strip():
+        if k == "hook" or k not in flagged:
+            continue
+        if str(fix_out.get(k) or "").strip():
             out[k] = fix_out[k]
+    if "hook" in flagged:    # hook lines by interest: a returned line replaces that one only
+        new = {k: str(v).strip() for k, v in (fix_out.get("hooks") or {}).items()
+               if str(v or "").strip()}
+        if not new and str(fix_out.get("hook") or "").strip():
+            new = {"default": fix_out["hook"].strip()}
+        if new:
+            old = dict(base_out.get("hooks") or {})
+            if not old and str(base_out.get("hook") or "").strip():
+                old = {"default": base_out["hook"]}
+            out["hooks"] = {**old, **new}
+            if "hook" in base_out and "default" in new:
+                out["hook"] = new["default"]
     got = {s.get("key"): s for s in fix_out.get("sections") or []}
     out["sections"] = [got[s["key"]] if s["key"] in flagged and s["key"] in got else s
                        for s in base_out.get("sections") or []]

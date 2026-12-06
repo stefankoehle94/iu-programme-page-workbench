@@ -1,0 +1,174 @@
+"""Task A3: one hook per interest. Schema needs `hooks` with `default`; the judge sees one
+`hook:<interest>` item per alternative in the hero; check_hook_framing checks every alternative
+(issue starts `hook <interest>:`); a hook still failing after the loop is dropped and its interest
+goes to `skipped` ("hook failed: ..."). Fixtures only, no live data."""
+import copy
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from pipeline.build.agents import WRITER_SCHEMA
+from pipeline.build.basics_checks import check_hook_framing
+from pipeline.build.gates import status
+from pipeline.build.loop import _judge_payload, _complete_judge
+from pipeline.util import read_yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = read_yaml(ROOT / "config/build.yaml")
+PLANTED = json.loads((ROOT / "tests/planted_errors/personalise/hook_with_number.json")
+                     .read_text(encoding="utf-8"))
+
+CLEAN = {"default": "Du begleitest Menschen in schwierigen Lagen.",
+         "no_abitur": "Dein Weg ins Studium ist offen.",
+         "cost": "Studieren, ohne dass dich das Geld bremst."}
+
+
+def _page(hooks):
+    page = {"title": "T", "meta_description": "M", "sections": [],
+            "hero": {"hook": {"text": hooks["default"]}},
+            "variants": {"slots": {"hero_hook": {"group": "interest", "alternatives": {
+                k: {"text": v} for k, v in hooks.items()}}}, "rules": {}, "steps": {},
+                "skipped": []}}
+    return page
+
+
+def _writer_out(**over):
+    out = {"title": "t", "meta_description": "m", "sections": [],
+           "hooks": dict(CLEAN)}
+    out.update(over)
+    return out
+
+
+# ---------- writer schema ----------
+
+def test_writer_schema_accepts_hooks_with_default():
+    assert not list(Draft202012Validator(WRITER_SCHEMA).iter_errors(_writer_out()))
+
+
+def test_writer_schema_requires_default_hook():
+    no_default = _writer_out(hooks={"cost": "Studieren ohne Geldsorgen."})
+    assert list(Draft202012Validator(WRITER_SCHEMA).iter_errors(no_default))
+    # `hooks` itself stays optional (Control ruling 1: older outputs and non-overview pages have
+    # no hook at all, or only the old `hook` string); once given, `default` is required
+    assert not list(Draft202012Validator(WRITER_SCHEMA).iter_errors(
+        {k: v for k, v in _writer_out().items() if k != "hooks"}))
+
+
+def test_writer_schema_rejects_empty_hook_text():
+    bad = _writer_out(hooks={"default": "ok", "cost": ""})
+    assert list(Draft202012Validator(WRITER_SCHEMA).iter_errors(bad))
+
+
+# ---------- judge payload ----------
+
+def test_judge_payload_has_one_item_per_hook():
+    items = _judge_payload(_page(CLEAN), {}, {})["sentences"]
+    hooks = {i["id"]: i for i in items if str(i["id"]).startswith("hook")}
+    assert set(hooks) == {"hook:default", "hook:no_abitur", "hook:cost"}
+    for i in hooks.values():
+        assert i["section"] == "hero" and i["type"] == "framing"
+    assert hooks["hook:cost"]["text"] == CLEAN["cost"]
+
+
+def test_judge_payload_without_variants_still_judges_the_hero_hook():
+    page = _page(CLEAN)
+    del page["variants"]
+    ids = [i["id"] for i in _judge_payload(page, {}, {})["sentences"]]
+    assert "hook:default" in ids
+
+
+def test_missing_verdict_for_a_hook_alternative_fails_it():
+    page = _page(CLEAN)
+    judge = {"sentences": [{"id": "title", "verdict": "framing_ok", "reason": "x"},
+                           {"id": "meta_description", "verdict": "framing_ok", "reason": "x"},
+                           {"id": "hook:default", "verdict": "framing_ok", "reason": "x"}], "coverage": []}     # _complete_judge needs the key
+    out = {v["id"]: v for v in _complete_judge(judge, page)["sentences"]}
+    assert out["hook:cost"]["verdict"] == "framing_has_claim"
+    assert out["hook:no_abitur"]["verdict"] == "framing_has_claim"
+    assert out["hook:default"]["verdict"] == "framing_ok"
+
+
+# ---------- check_hook_framing ----------
+
+def test_hook_framing_fails_on_any_alternative():           # planted: hook_with_number.json
+    r = check_hook_framing(copy.deepcopy(PLANTED), CFG)
+    assert status(r) == "fail"
+    assert any(i.startswith("hook cost:") for i in r.issues)
+    assert not any(i.startswith(("hook default:", "hook no_abitur:")) for i in r.issues)
+
+
+def test_hook_framing_flags_claim_word_in_an_alternative():
+    hooks = dict(CLEAN, no_abitur="Garantiert dein Weg ins Studium.")
+    r = check_hook_framing(_page(hooks), CFG)
+    assert status(r) == "fail" and any(i.startswith("hook no_abitur:") for i in r.issues)
+
+
+def test_hook_framing_flags_cited_facts_in_an_alternative():
+    page = _page(CLEAN)
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]["fact_ids"] = ["f_price"]
+    r = check_hook_framing(page, CFG)
+    assert status(r) == "fail" and any(i.startswith("hook cost:") for i in r.issues)
+
+
+def test_hook_framing_passes_clean_alternatives():
+    r = check_hook_framing(_page(CLEAN), CFG)
+    assert status(r) == "pass" and r.issues == []
+
+
+def test_hook_framing_default_only_page_still_works():
+    page = {"hero": {"hook": {"text": CLEAN["default"]}}}
+    assert status(check_hook_framing(page, CFG)) == "pass"
+    page["hero"]["hook"]["text"] = "Ab 259 € im Monat"
+    assert status(check_hook_framing(page, CFG)) == "fail"
+
+
+# ---------- a hook still failing after the loop is dropped ----------
+
+def test_failed_hook_is_dropped_and_interest_skipped():
+    from pipeline.personalise.variants import drop_failed_hooks
+    page = _page(CLEAN)
+    drop_failed_hooks(page, {"cost": "the hook has a digit"})
+    alts = page["variants"]["slots"]["hero_hook"]["alternatives"]
+    assert "cost" not in alts and {"default", "no_abitur"} <= set(alts)
+    skipped = {s["interest"]: s["reason"] for s in page["variants"]["skipped"]}
+    assert skipped["cost"].startswith("hook failed:") and "digit" in skipped["cost"]
+
+
+def test_failed_hook_removes_the_interests_rule_and_tool_alternative():
+    from pipeline.personalise.variants import drop_failed_hooks
+    page = _page(CLEAN)
+    page["variants"]["rules"]["cost"] = {"move_up": None, "model_first": []}
+    page["variants"]["slots"]["slot_tool"] = {"group": "interest", "alternatives": {
+        "default": {"kind": "finder", "preset": {}}, "cost": {"kind": "finder", "preset": {}}}}
+    drop_failed_hooks(page, {"cost": "x"})
+    assert "cost" not in page["variants"]["rules"]
+    assert "cost" not in page["variants"]["slots"]["slot_tool"]["alternatives"]
+
+
+def test_no_failed_hooks_changes_nothing():
+    from pipeline.personalise.variants import drop_failed_hooks
+    page = _page(CLEAN)
+    before = copy.deepcopy(page)
+    drop_failed_hooks(page, {})
+    assert page == before
+
+
+# ---------- loop seams: the writer's interest list, hooks still failing after the loop ----------
+
+def test_writer_gets_only_interests_whose_needs_hold():
+    from pipeline.build.loop import _hook_interests
+    facts = [{"id": "f1", "field": "price", "model": None, "quote": "q", "value": "259"}]
+    rows = {r["interest"]: r for r in _hook_interests(facts)["interests"]}
+    assert set(rows) == {"cost"} and rows["cost"]["topic"] and rows["cost"]["facts"][0]["id"] == "f1"
+    assert _hook_interests([]) == {}              # nothing eligible = default hook only
+
+
+def test_failed_hooks_from_code_check_and_judge_leave_default_alone():
+    from pipeline.build.loop import _failed_hooks
+    page = _page(dict(CLEAN, cost="Ab 259 € im Monat"))
+    verdict = {"sentences": [{"id": "hook:no_abitur", "verdict": "framing_has_claim",
+                              "reason": "promise"}]}
+    failed = _failed_hooks(page, verdict, CFG)
+    assert set(failed) == {"cost", "no_abitur"} and "promise" in failed["no_abitur"]
+    assert _failed_hooks(_page(CLEAN), None, CFG) == {}

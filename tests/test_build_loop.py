@@ -43,8 +43,9 @@ class FakeRunner:
             over = self.verdicts[min(n, len(self.verdicts) - 1)] if self.verdicts else {}
             sents = [{"id": k, "verdict": "framing_ok", "reason": "ok"}
                      for k in ("title", "meta_description")]
-            if any(i.get("id") == "hook" for i in json.loads(user).get("sentences", [])):
-                sents.append({"id": "hook", "verdict": "framing_ok", "reason": "ok"})
+            sents += [{"id": i["id"], "verdict": "framing_ok", "reason": "ok"}
+                      for i in json.loads(user).get("sentences", [])
+                      if str(i.get("id")).startswith("hook:")]      # one per hook (A3)
             # verdicts for the page the judge is GIVEN (the payload), like a real judge: the
             # fresh check (2026-12-03) may judge an earlier, kept round, not the last output
             items = json.loads(user).get("sentences", [])

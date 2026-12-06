@@ -1,0 +1,9 @@
+{
+  "_plants": "A hook alternative for the interest `cost` that contains a number and a price (\"Ab 259 € im Monat\"): a number is a fact, not framing. check_hook_framing must fail it with an issue starting `hook cost:`. The default hook and the no_abitur hook are clean.",
+  "hero": {"hook": {"text": "Du begleitest Menschen in schwierigen Lagen."}},
+  "variants": {"slots": {"hero_hook": {"group": "interest", "alternatives": {
+    "default": {"text": "Du begleitest Menschen in schwierigen Lagen."},
+    "no_abitur": {"text": "Dein Weg ins Studium ist offen."},
+    "cost": {"text": "Ab 259 € im Monat"}}}}},
+  "sections": []
+}
