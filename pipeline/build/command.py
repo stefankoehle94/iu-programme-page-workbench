@@ -455,19 +455,37 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
 
 # ---------- the layout-shift gate on a page's release (personalisation B3) ----------
 
+def _shift_cards(decisions_dir: Path, slug: str) -> list[dict]:
+    """Open release_blocked cards this gate opened (tolerant of entries without fields)."""
+    from pipeline.decisions import load_decisions, open_exceptions
+    out = []
+    for e in open_exceptions(load_decisions(decisions_dir, slug)):
+        ev = e.get("evidence") if isinstance(e.get("evidence"), dict) else {}
+        if e.get("exception_kind") == "release_blocked" and e.get("subject") == "run:write" \
+                and "no_layout_shift" in (ev.get("failed") or []):
+            out.append(e)
+    return out
+
+
 def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_rel: str,
                             decisions_dir: Path, build_cfg: dict) -> bool:
     """Make no_layout_shift (a gate) decide the release of a page with variations, after a
-    Lighthouse audit. A failing gate turns the page into an exception: report.json status
-    "exception", decision.blocked_by "no_layout_shift", an open check naming the view and form
-    factor with its action (check_fixes), and an open exception card (release_blocked) that
-    publish refuses like any other. A pass lifts a block this gate set. Not run changes nothing
-    (never a pass, never a new block). Returns True when `rep` changed."""
+    Lighthouse audit. A failing gate turns the page into an exception: an open check naming the
+    view and form factor with its action (check_fixes), and ONE open exception card
+    (release_blocked; replaced when the finding changes) that publish refuses like any other.
+    A page that is already an exception for another reason keeps that status, blocked_by and
+    reason. The earlier status and decision are saved in rep["layout_shift_block"]; a pass puts
+    exactly those back. Not run changes nothing (never a pass, never a new block).
+    Returns True when `rep` changed."""
+    import copy
     from pipeline.build.gates import status as _status_of
-    from pipeline.decisions import load_decisions, open_exceptions
     st = _status_of(shift)
-    blocked = (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift"
-    items = [i for i in rep.get("open_checks") or [] if i.get("name") != "no_layout_shift"]
+    dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
+    saved = rep.get("layout_shift_block") if isinstance(rep.get("layout_shift_block"), dict) else None
+    legacy = saved is None and dec.get("blocked_by") == "no_layout_shift"   # round-1 reports
+    blocked = saved is not None or legacy
+    items = [i for i in rep.get("open_checks") or []
+             if not (isinstance(i, dict) and i.get("name") == "no_layout_shift")]
     if st == "fail":
         fix = (build_cfg.get("check_fixes") or {}).get("no_layout_shift") or {}
         why = "; ".join(shift.issues[:3])
@@ -478,35 +496,46 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
                                                            "button": "run_lighthouse"}),
                 "also": []}
         if not blocked:
-            rep["layout_shift_block"] = {"was": rep.get("status")}
-        rep["status"] = "exception"
-        rep["decision"] = {**(rep.get("decision") or {}), "status": "exception",
-                           "blocked_by": "no_layout_shift",
-                           "reason": f"layout shift in a variation: {why}"}
+            rep["layout_shift_block"] = {"status": rep.get("status"),
+                                         "decision": copy.deepcopy(rep.get("decision"))}
+            if rep.get("status") != "exception":        # another reason keeps its own words
+                rep["status"] = "exception"
+                rep["decision"] = {**dec, "status": "exception", "blocked_by": "no_layout_shift",
+                                   "reason": f"layout shift in a variation: {why}"}
+        elif saved is None or (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift":
+            rep["decision"] = {**dec, "reason": f"layout shift in a variation: {why}"}
         rep["open_checks"] = items + [item]
         reason = f"Not released: layout shift in a variation ({why})"
-        subject = f"run:write"
-        if not any((e["subject"], e.get("exception_kind"), e["reason"])
-                   == (subject, "release_blocked", reason)
-                   for e in open_exceptions(load_decisions(decisions_dir, slug))):
-            append_decision(decisions_dir, slug, step="write", subject=subject,
+        cards = _shift_cards(decisions_dir, slug)
+        if not any(e.get("reason") == reason for e in cards):
+            for e in cards:                              # one card per page, never a pile
+                append_decision(decisions_dir, slug, step="write", subject="run:write",
+                                action="resolve", reason="The layout-shift finding changed.",
+                                evidence={}, overrules=e["id"])
+            append_decision(decisions_dir, slug, step="write", subject="run:write",
                             action="exception", exception_kind="release_blocked", reason=reason,
                             evidence={"report": report_rel, "open_checks": [item],
                                       "request_id": page_id, "failed": ["no_layout_shift"]})
         return True
     if st == "pass" and blocked:
-        was = (rep.pop("layout_shift_block", None) or {}).get("was")
-        rep["status"] = was if was and was != "exception" else "auto_released"
-        dec = {k: v for k, v in (rep.get("decision") or {}).items() if k != "blocked_by"}
-        rep["decision"] = {**dec, "status": rep["status"],
-                           "reason": "layout shift no longer found in any view"}
+        rep.pop("layout_shift_block", None)
+        if saved is not None and "decision" in saved:    # put back exactly what was there
+            for key, old in (("status", saved.get("status")), ("decision", saved.get("decision"))):
+                if old is None:
+                    rep.pop(key, None)
+                else:
+                    rep[key] = old
+        else:                                            # round-1 report: only "was" is known
+            was = (saved or {}).get("was") or (saved or {}).get("status")
+            rep["status"] = was if was and was != "exception" else "auto_released"
+            rep["decision"] = {**{k: v for k, v in dec.items() if k != "blocked_by"},
+                               "status": rep["status"],
+                               "reason": "layout shift no longer found in any view"}
         rep["open_checks"] = items
-        for e in open_exceptions(load_decisions(decisions_dir, slug)):
-            if e.get("exception_kind") == "release_blocked" and e["subject"] == "run:write" \
-                    and "layout shift" in e["reason"]:
-                append_decision(decisions_dir, slug, step="write", subject=e["subject"],
-                                action="resolve", reason="No layout shift in any view any more.",
-                                evidence={}, overrules=e["id"])
+        for e in _shift_cards(decisions_dir, slug):
+            append_decision(decisions_dir, slug, step="write", subject="run:write",
+                            action="resolve", reason="No layout shift in any view any more.",
+                            evidence={}, overrules=e["id"])
         return True
     return False
 

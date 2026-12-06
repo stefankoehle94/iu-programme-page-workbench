@@ -392,3 +392,69 @@ def test_page_checks_row_check_is_not_the_recheck_branch():
     row = next(r for r in rows if r["name"] == "no_layout_shift")
     assert row["status"] == "not_run"
     assert "no_layout_shift" not in [r["name"] for r in check_rows({}, {"results": {}}, cfg)]
+
+
+# ---- fix round 2: the gate restores the earlier decision -----------------------
+
+def _set_report(folder, **kw):
+    rp = folder / "report.json"
+    rep = json.loads(rp.read_text("utf-8"))
+    rep.update(kw)
+    rp.write_text(json.dumps(rep), encoding="utf-8")
+
+
+def test_layout_pass_does_not_release_a_page_blocked_for_another_reason(tmp_path):
+    from pipeline.build import command
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    other = {"status": "exception", "blocked_by": ["tone_voice"], "reason": "tone failed"}
+    _set_report(folder, status="exception", decision=other)
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    assert rep["status"] == "exception" and rep["decision"] == other      # not overwritten
+    assert any(i["name"] == "no_layout_shift" for i in rep["open_checks"])
+    assert len(_open_blocks(root, slug)) == 1
+    command.recheck_page(pid, root=root, audit=_fake_audit({}))
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    assert rep["status"] == "exception" and rep["decision"] == other
+    assert "layout_shift_block" not in rep and not _open_blocks(root, slug)
+
+
+def test_layout_pass_restores_the_whole_released_decision(tmp_path):
+    from pipeline.build import command
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    before = json.loads((folder / "report.json").read_text("utf-8"))
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    command.recheck_page(pid, root=root, audit=_fake_audit({}))
+    after = json.loads((folder / "report.json").read_text("utf-8"))
+    assert after["status"] == before["status"] == "auto_released"
+    assert after.get("decision") == before.get("decision")
+
+
+def test_a_changed_finding_replaces_the_card_never_piles_up(tmp_path):
+    from pipeline.build import command
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.4}))
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.3}))
+    cards = _open_blocks(root, slug)
+    assert len(cards) == 1 and "0.3" in cards[0]["reason"]
+
+
+def test_malformed_report_and_decision_entries_do_not_crash(tmp_path):
+    from pipeline.build.command import apply_layout_shift_gate
+    from pipeline.build.gates import not_run
+    from pipeline.checks.text import CheckResult
+    from pipeline.decisions import append_decision
+    d = tmp_path / "dec"
+    append_decision(d, "s", step="write", subject="run:write", action="exception",
+                    exception_kind="release_blocked", reason="x", evidence={})
+    fail = CheckResult("no_layout_shift", "gate", False, None, ["view cost × comparing (mobile): 0.2"])
+    rep = {"status": "auto_released", "decision": "oops", "open_checks": ["junk", None, {"x": 1}],
+           "layout_shift_block": "junk"}
+    assert apply_layout_shift_gate(rep, fail, "s", "pid", "r.json", d, {}) is True
+    assert rep["status"] == "exception" and "junk" in rep["open_checks"]
+    ok = CheckResult("no_layout_shift", "gate", True, None, [])
+    assert apply_layout_shift_gate(rep, ok, "s", "pid", "r.json", d, {}) is True
+    assert rep["status"] == "auto_released"
+    nr = not_run("no_layout_shift", "gate", "no data", {"views": 0})
+    assert apply_layout_shift_gate({"status": "auto_released"}, nr, "s", "pid", "r.json", d, {}) is False
