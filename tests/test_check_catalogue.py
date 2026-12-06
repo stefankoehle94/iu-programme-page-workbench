@@ -111,3 +111,11 @@ def test_hidden_check_not_run_is_shown_never_vanishes():
     out = group_checks(rows(page_design="not_run"), CFG["check_groups"], CAT)
     row = next(c for g in out for c in g["checks"] if c["name"] == "page_design")
     assert row["status"] == "not_run"
+
+
+def test_variation_checks_are_catalogued_in_their_own_group():
+    names = ["same_facts_every_view", "variant_spec_fits", "primary_cta_label", "no_layout_shift"]
+    group = next(g for g in CFG["check_groups"] if g["key"] == "variations")
+    assert group["label"] == "Variations" and group["checks"] == names
+    for n in names:
+        assert CAT[n]["members"] == [n] and CAT[n]["group"] == "variations"

@@ -417,10 +417,6 @@
           }
         },
         "arm_blocks": {
-          "finder": {
-            "kind": "finder",
-            "questions": []
-          },
           "calculator": {
             "kind": "calculator",
             "questions": [],
@@ -524,6 +520,10 @@
       {
         "interest": "cost",
         "reason": "no hook written"
+      },
+      {
+        "interest": "*",
+        "reason": "slot_tool arm finder: no finder questions from the facts"
       }
     ],
     "steps": {

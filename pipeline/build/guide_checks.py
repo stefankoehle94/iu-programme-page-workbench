@@ -331,13 +331,16 @@ def check_tradeoff_numbers(page: dict, rules: dict) -> CheckResult:
 
 def check_hook_chips(html: str) -> CheckResult:
     name = "hook_chips"
-    hook = _soup(html).find(attrs={"data-hook": True})
-    if hook is None:
+    hooks = _soup(html).find_all(attrs={"data-hook": True})
+    if not hooks:
         return _nr(name, "the hero has no hook line")
+    hook = hooks[0]
     nxt = hook.find_next_sibling()
     ok = nxt is not None and nxt.has_attr("data-chips") and nxt.find("li")
-    return _ok(name, [] if ok else ["the hook stands alone: the chips must follow it directly"],
-               "the hook line with the chips under it")
+    issues = [] if ok else ["the hook stands alone: the chips must follow it directly"]
+    if len(hooks) > 1:                 # a view shows exactly one hook (personalisation, spec 6.5)
+        issues.append("two hook lines are visible at once")
+    return _ok(name, issues, "the hook line with the chips under it, and only one hook line")
 
 
 # ---------- E, K1–K3: buttons in their roles ----------

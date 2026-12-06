@@ -1,7 +1,7 @@
 """Placement (spec §6.1): signals in, (interest, stage, channel, reasons) out. Pure: no file,
 clock or randomness. All rules (host lists, stage table) come from the spec.
 
-Precedence, highest first: visitor's choice > saved profile > link params (intent) > default for
+Precedence, highest first: saved profile > link params (intent) > default for
 the interest. The stage is the highest of the candidates (it only moves up):
 link `stage`, profile stage, the start stage of the channel (`ch` link param, else the referrer
 category), and `deciding` for a known lead.
@@ -63,8 +63,7 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
     # one the page does not offer falls through to the next signal (with a reason)
     interest = DEFAULT
     profile = signals.get("profile") if isinstance(signals.get("profile"), dict) else {}
-    for source, value in (("choice", signals.get("choice")),
-                          ("profile", profile.get("interest")),
+    for source, value in (("profile", profile.get("interest")),
                           ("link", signals.get("intent"))):
         if value in (None, ""):
             continue

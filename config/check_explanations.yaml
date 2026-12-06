@@ -41,3 +41,25 @@ keywords:
   what: "The keywords chosen by keyword research appear where search engines and readers look."
   how: "For each keyword: is it in the title, the h1, the meta description and the body text? Score = places found ÷ (4 × keywords)."
   threshold: "Score: each keyword in title or h1, and in the body. Keyword map: data/keywords/<slug>.json"
+
+# Variations (personalisation Part B2): checks on pages with a variants block, run per resolved view.
+same_facts_every_view:
+  label: "Same facts in every variation"
+  what: "A variation may reorder and frame the page, never remove a section or a fact the default page cites."
+  how: "Resolves every interest and stage view and every test arm, then compares its section keys and the fact ids its sentences cite with the default view. The interactive tool is left out: a test arm swaps it on purpose."
+  threshold: "Gate: 0 missing sections or facts in any view"
+variant_spec_fits:
+  label: "Variations fit the spec and the facts"
+  what: "The variations still match the variation spec and today's facts."
+  how: "Every rule names a section and a model the page has; every shown interest still meets its needs in config/personalisation.yaml with today's facts; no interest that was skipped is shown."
+  threshold: "Gate: 0 findings. Needs: config/personalisation.yaml (interests.<name>.needs)"
+primary_cta_label:
+  label: "Primary button label per variation"
+  what: "The one primary button keeps its standard label in every view; only the brochure test arm may swap it."
+  how: "Reads the primary button of each rendered view and compares its label with config/build.yaml cta.label, or cta.secondary.label when the view's cta_swap arm is 'swapped'."
+  threshold: "Gate: label equal in every view. Marker: config/text_rules.yaml: cta.attribute / cta.primary_value"
+no_layout_shift:
+  label: "No layout shift in any variation"
+  what: "No variation of the page jumps around while it loads."
+  how: "Lighthouse audits the default view and two other views (config/lighthouse.yaml views) on mobile and desktop and reads the Cumulative Layout Shift of each."
+  threshold: "Gate: CLS ≤ thresholds.cls (config/lighthouse.yaml) in every view; no data = not run"

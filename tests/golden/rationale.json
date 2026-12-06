@@ -823,6 +823,21 @@
       "why": "image_alt"
     },
     {
+      "name": "primary_cta_label",
+      "status": "pass",
+      "why": "primary_cta_label"
+    },
+    {
+      "name": "same_facts_every_view",
+      "status": "pass",
+      "why": "same_facts_every_view"
+    },
+    {
+      "name": "variant_spec_fits",
+      "status": "pass",
+      "why": "variant_spec_fits"
+    },
+    {
       "name": "top_facts",
       "status": "pass",
       "why": "5 top facts against 17 facts"

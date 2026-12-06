@@ -18,7 +18,8 @@ from dataclasses import asdict
 from pipeline.build import agents
 from pipeline.build.term_research import key as _term_key
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
-                                  missing_keywords, not_run, run_gates, status, visible_text)
+                                  missing_keywords, not_run, status, visible_text)
+from pipeline.personalise.view_checks import run_view_gates
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.keyword_match import matches as kw_matches
 from pipeline.build.guidelines import rules_for
@@ -275,10 +276,20 @@ def _worst(statuses) -> str:
     return max(statuses, key=lambda x: RANK.get(x, 1), default="not_run")
 
 
-def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
+def _has_part(c: dict, by_name: dict, has_variants: bool | None) -> bool:
+    """Does an only_with_variants catalogue check apply to this page?"""
+    if has_variants is not None:
+        return has_variants
+    return any(m in by_name for m in c.get("members") or [])
+
+
+def catalogue_rows(rows: list[dict], catalogue: dict, has_variants: bool | None = None) -> list[dict]:
     """Code check rows → catalogue rows (config build.yaml `checks`, the user 2026-12-03): one row
     per catalogue check, status = worst member, a member without a row = not_run (never a pass).
     A hidden_unless_fail row is dropped only while it passes (not_run still shows); it is marked pipeline_error.
+    A row flagged only_with_variants is left out when the page has no variants block
+    (`has_variants`; when the caller cannot say, when none of its members ran). On a page with
+    variants a member that has no result is not_run, never left out.
     Code rows no catalogue check lists stay as they are (never silently dropped)."""
     by_name = {r.get("name"): r for r in rows}
     out, used = [], set()
@@ -287,6 +298,8 @@ def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
         for m in c.get("members") or []:
             used.add(m)
             members.append(by_name.get(m) or {"name": m, "status": "not_run"})
+        if c.get("only_with_variants") and not _has_part(c, by_name, has_variants):
+            continue                  # a page without a variants block never ran it: no row, no noise
         worst = _worst([m.get("status") or "not_run" for m in members])
         if c.get("hidden_unless_fail") and worst == "pass":   # not_run still shows (no vacuous pass)
             continue
@@ -306,21 +319,34 @@ def readability_gap(target, score, reach: dict) -> float:
     return round(max(0.0, target - score), 1)
 
 
-def group_checks(rows: list[dict], groups: list[dict], catalogue: dict | None = None) -> list[dict]:
+def group_checks(rows: list[dict], groups: list[dict], catalogue: dict | None = None,
+                 has_variants: bool | None = None) -> list[dict]:
     """Check rows ({name, status, …}) into config check_groups, in config order. With a catalogue
-    the rows are first merged into catalogue rows (catalogue_rows). A group's status is its
-    worst member (fail > not_run > pass); a group with no member here is not_run. A row no
-    group lists goes into a last group "ungrouped" (never silently dropped)."""
+    the rows are first merged into catalogue rows (catalogue_rows; `has_variants` says whether
+    the page has a variants block). A group's status is the worst of its catalogue rows (also
+    hidden passing ones) and its visible rows, raw rows the catalogue doesn't list included
+    (fail > not_run > pass); a group with no member here is not_run. A row no group lists goes
+    into a last group "ungrouped" (never silently dropped)."""
+    row_status = {}
     if catalogue:
-        rows = catalogue_rows(rows, catalogue)
+        by_name = {r.get("name"): r.get("status") or "not_run" for r in rows}
+        row_status = {k: _worst([by_name.get(m, "not_run") for m in c.get("members") or []])
+                      for k, c in catalogue.items()
+                      if not (c.get("only_with_variants") and not _has_part(c, by_name, has_variants))}
+        rows = catalogue_rows(rows, catalogue, has_variants)
     out, seen = [], set()
     for g in groups or []:
         listed = list(g.get("checks") or [])
+        if catalogue and listed and all(k in catalogue and k not in row_status for k in listed):
+            continue                  # a group of only_with_variants checks, none ran: no group
         members = sorted((r for r in rows if r.get("name") in set(listed)),
                          key=lambda r: listed.index(r["name"]))
         seen |= {r.get("name") for r in members}
         out.append({"key": g["key"], "label": g["label"],
-                    "status": _worst([r.get("status") or "not_run" for r in members]),
+                    # a hidden passing row is not listed, but it still counts for its group
+                    "status": _worst([row_status[k] for k in listed if k in row_status]
+                                     + [r.get("status") or "not_run" for r in members]
+                                     or ["not_run"]),
                     "checks": members})
     rest = [r for r in rows if r.get("name") not in seen]
     if rest:
@@ -482,8 +508,18 @@ def _hook_interests(usable: list[dict]) -> dict:
     return {"interests": rows} if rows else {}
 
 
-def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict) -> dict[str, str]:
-    """Interest -> why, for every alternative hook the code check or the judge still fails."""
+def _ran_with_input(check) -> bool:
+    """The check ran with its config and found something to look at: its input is non-empty.
+    The merged per-view bookkeeping (`views`, `failing_views`) is not an input."""
+    return bool({k: v for k, v in (getattr(check, "input", None) or {}).items()
+                 if k not in ("views", "failing_views")})
+
+
+def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict,
+                  gates: list | None = None) -> dict[str, str]:
+    """Interest -> why, for every alternative hook the code check or the judge still fails. A
+    hook also counts as failed when a check fails only in that interest's own views (never in
+    a default view or another interest's): the hook is what differs there."""
     from pipeline.build.basics_checks import check_hook_framing
     failed: dict[str, str] = {}
     res = check_hook_framing(page, build_cfg)
@@ -493,6 +529,14 @@ def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict) -> dict[str
     for v in (verdict or {}).get("sentences") or []:
         if str(v.get("id", "")).startswith("hook:") and v.get("verdict") != "framing_ok":
             failed.setdefault(v["id"][5:], str(v.get("reason") or v.get("verdict")))
+    for g in gates or []:
+        views = (g.input or {}).get("failing_views") if isinstance(g.input, dict) else None
+        if status(g) != "fail" or not views:
+            continue
+        owners = {m.group(1) if m else None for m in (re.match(r"view (\S+) × ", v) for v in views)}
+        if len(owners) == 1 and None not in owners and next(iter(owners)) != "default":
+            who = next(iter(owners))
+            failed.setdefault(who, f"{g.name} fails in its views: {(g.issues or [''])[0]}"[:300])
     return failed
 
 
@@ -1255,7 +1299,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         excused = [{"check": c, "fields": list(excuse[c]), "because": "top-fact gap"}
                    for c in decision_not_run
                    if c in required and excuse.get(c) and set(excuse[c]) <= gap_fields
-                   and getattr(by_name.get(c), "input", None)]
+                   and _ran_with_input(by_name.get(c))]
         blocking = [c for c in decision_not_run if c in required
                     and c not in {e["check"] for e in excused}]
         excused_box[:] = excused
@@ -1376,8 +1420,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         return page
 
     def gates_for(page: dict, html: str, verdict, kw) -> list:
-        return run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
-                         judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
+        # a page with a variants block is checked per resolved view (one merged result per check)
+        return run_view_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
+                         source_info=source_info, judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
                          stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
                          min_fit=kw_cfg.get("min_fit"), fit=kw, build_cfg=build_cfg,
                          programme_name=programme["name"])
@@ -1607,7 +1652,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         rnd["groups"] = group_checks(
             [{"name": g["name"], "status": g["status"]} for g in rnd["gates"]]
             + [{k: v for k, v in r.items()} for r in score_rows],
-            build_cfg.get("check_groups") or [], build_cfg.get("checks"))
+            build_cfg.get("check_groups") or [], build_cfg.get("checks"), "variants" in page)
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
         weak = weak_sections(rnd["refinement"], build_cfg)
@@ -1900,7 +1945,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         but one still failing when the loop ends never blocks the page. Here the page is checked
         again without them (the judge reads only what changed), and they go to `skipped`. Only
         the default hook blocks."""
-        alts = _failed_hooks(base["page"], base["verdict"], build_cfg)
+        alts = _failed_hooks(base["page"], base["verdict"], build_cfg, base.get("gates"))
         alts.pop("default", None)
         if not alts or not base["page"].get("variants"):
             return base

@@ -1,0 +1,6 @@
+{
+  "_plants": "A view whose single primary button reads the brochure label although arms.cta_swap is not 'swapped'. primary_cta_label must fail. With arms.cta_swap == 'swapped' the same brochure label must pass, and 'Studienplatz sichern' must then fail.",
+  "html_primary_label": "Studienbroschüre anfordern",
+  "arms": {"cta_swap": "standard"},
+  "swapped_arms": {"cta_swap": "swapped"}
+}

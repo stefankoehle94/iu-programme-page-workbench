@@ -373,7 +373,8 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     shown round (same text). Lighthouse is audited again when asked. The result is written to
     <page folder>/recheck.json and logged (step write, action "recheck", with request_id)."""
     import hashlib
-    from pipeline.build.gates import check_keyword_fit, run_gates
+    from pipeline.build.gates import check_keyword_fit
+    from pipeline.personalise.view_checks import run_view_gates
     root = Path(root)
     slug, entry = _page_entry(page_id, root)
     folder = _page_folder(entry, root)
@@ -399,7 +400,7 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     from pipeline import registry
     programmes = {p["slug"]: p for p in registry.programme_list(root)}
     fit = check_keyword_fit(page, html, keyword_map, skipped)
-    checks = run_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
+    checks = run_view_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
                        source_urls(root / "data" / "sources"), _yaml(root / "config/sources.yaml"),
                        judge=judge, keyword_map=keyword_map,
                        stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
@@ -407,7 +408,8 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
                        programme_name=programmes[slug]["name"]) + [fit]
     lh_note = "not asked"
     if lighthouse:
-        from pipeline.checks.lighthouse import check_lighthouse, load_result
+        from pipeline.checks.lighthouse import (check_lighthouse, check_no_layout_shift,
+                                                load_result)
         from pipeline.lighthouse import audit_built_page, load_lighthouse_config
         cfg = load_lighthouse_config()
         base = root / "data" / "pages" / slug
@@ -417,7 +419,21 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
             lh_note = "audited now"
         except Exception as e:     # noqa: BLE001 - a missing Chrome is "not run", never a pass
             lh_note = f"audit failed: {type(e).__name__}: {e}"[:200]
-        checks.append(check_lighthouse(load_result(folder), cfg))
+        lh_result = load_result(folder)
+        checks.append(check_lighthouse(lh_result, cfg))
+        if "variants" in page:     # the layout-shift gate on every resolved view
+            shift = check_no_layout_shift(lh_result, cfg)
+            checks.append(shift)
+            rp = folder / "report.json"
+            try:
+                rep = json.loads(rp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                rep = None
+            if isinstance(rep, dict) and apply_layout_shift_gate(
+                    rep, shift, slug, page_id, str(rp.relative_to(root)),
+                    root / "data" / "decisions", build_cfg):
+                rp.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
+                              encoding="utf-8")
     rows = [{"name": c.name, "kind": c.kind, "status": status(c), "score": c.score,
              "issues": list(c.issues)} for c in checks]
     out = {"request_id": page_id, "checked_at": datetime.now(timezone.utc)
@@ -437,6 +453,92 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     return out
 
 
+# ---------- the layout-shift gate on a page's release (personalisation B3) ----------
+
+def _shift_cards(decisions_dir: Path, slug: str) -> list[dict]:
+    """Open release_blocked cards this gate opened (tolerant of entries without fields)."""
+    from pipeline.decisions import load_decisions, open_exceptions
+    out = []
+    for e in open_exceptions(load_decisions(decisions_dir, slug)):
+        ev = e.get("evidence") if isinstance(e.get("evidence"), dict) else {}
+        if e.get("exception_kind") == "release_blocked" and e.get("subject") == "run:write" \
+                and "no_layout_shift" in (ev.get("failed") or []):
+            out.append(e)
+    return out
+
+
+def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_rel: str,
+                            decisions_dir: Path, build_cfg: dict) -> bool:
+    """Make no_layout_shift (a gate) decide the release of a page with variations, after a
+    Lighthouse audit. A failing gate turns the page into an exception: an open check naming the
+    view and form factor with its action (check_fixes), and ONE open exception card
+    (release_blocked; replaced when the finding changes) that publish refuses like any other.
+    A page that is already an exception for another reason keeps that status, blocked_by and
+    reason. The earlier status and decision are saved in rep["layout_shift_block"]; a pass puts
+    exactly those back. Not run changes nothing (never a pass, never a new block).
+    Returns True when `rep` changed."""
+    import copy
+    from pipeline.build.gates import status as _status_of
+    st = _status_of(shift)
+    dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
+    saved = rep.get("layout_shift_block") if isinstance(rep.get("layout_shift_block"), dict) else None
+    blocked = saved is not None
+    items = [i for i in rep.get("open_checks") or []
+             if not (isinstance(i, dict) and i.get("name") == "no_layout_shift")]
+    if st == "fail":
+        fix = (build_cfg.get("check_fixes") or {}).get("no_layout_shift") or {}
+        why = "; ".join(shift.issues[:3])
+        item = {"name": "no_layout_shift", "group": "Variations", "status": "fail",
+                "owner": fix.get("owner", "measure"), "tried": [], "changed": "audited on its views",
+                "why_not_fixed": f"a variation shifts the layout while it loads: {why}",
+                "user_action": dict(fix.get("action") or {"label": "Run Lighthouse again",
+                                                           "button": "run_lighthouse"}),
+                "also": []}
+        if not blocked:
+            rep["layout_shift_block"] = {"status": rep.get("status"),
+                                         "decision": copy.deepcopy(rep.get("decision"))}
+            if rep.get("status") != "exception":        # another reason keeps its own words
+                rep["status"] = "exception"
+                rep["decision"] = {**dec, "status": "exception", "blocked_by": "no_layout_shift",
+                                   "reason": f"layout shift in a variation: {why}"}
+        elif (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift":
+            rep["decision"] = {**dec, "reason": f"layout shift in a variation: {why}"}
+        rep["open_checks"] = items + [item]
+        reason = f"Not released: layout shift in a variation ({why})"
+        cards = _shift_cards(decisions_dir, slug)
+        if not any(e.get("reason") == reason for e in cards):
+            for e in cards:                              # one card per page, never a pile
+                append_decision(decisions_dir, slug, step="write", subject="run:write",
+                                action="resolve", reason="The layout-shift finding changed.",
+                                evidence={}, overrules=e["id"])
+            append_decision(decisions_dir, slug, step="write", subject="run:write",
+                            action="exception", exception_kind="release_blocked", reason=reason,
+                            evidence={"report": report_rel, "open_checks": [item],
+                                      "request_id": page_id, "failed": ["no_layout_shift"]})
+        return True
+    if st == "pass":
+        # a rebuild writes a fresh report without the saved block: open cards of this gate are
+        # still resolved, or publish stays refused by an orphan release_blocked card
+        cards = _shift_cards(decisions_dir, slug)
+        if not blocked and not cards:
+            return False
+        if blocked:
+            rep.pop("layout_shift_block", None)
+            if "decision" in saved:                      # put back exactly what was there
+                for key, old in (("status", saved.get("status")), ("decision", saved.get("decision"))):
+                    if old is None:
+                        rep.pop(key, None)
+                    else:
+                        rep[key] = old
+            rep["open_checks"] = items
+        for e in cards:
+            append_decision(decisions_dir, slug, step="write", subject="run:write",
+                            action="resolve", reason="No layout shift in any view any more.",
+                            evidence={}, overrules=e["id"])
+        return True
+    return False
+
+
 # ---------- Lighthouse on the built page (agreed with IU · 7; Control STEP 7) ----------
 
 FIX_FILES = ("page.json", "default.html", "report.json", "rationale.json", "rationale.md")
@@ -448,7 +550,7 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
     config/build.yaml lighthouse_fix.rounds round(s) from this page with those audits as its
     failures; a revised page that is no longer released is thrown away (the earlier page is
     kept). The result goes into report.json["lighthouse"]; logged with request_id."""
-    from pipeline.checks.lighthouse import check_lighthouse, load_result
+    from pipeline.checks.lighthouse import check_lighthouse, check_no_layout_shift, load_result
     from pipeline.lighthouse import audit_built_page, load_lighthouse_config
     root = Path(root)
     slug, entry = _page_entry(page_id, root)
@@ -514,6 +616,17 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
                          "fixable": outcome["fixable"], "revised": outcome["revised"],
                          "audit": outcome["audit"],
                          "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        has_variants = "variants" in json.loads((folder / "page.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        has_variants = False
+    if has_variants:        # the layout-shift gate on every resolved view (not run when unaudited)
+        shift = check_no_layout_shift(res, cfg)
+        rep["lighthouse"]["no_layout_shift"] = {"status": status(shift),
+                                                "issues": list(shift.issues)[:5]}
+        apply_layout_shift_gate(rep, shift, slug, page_id, str(rep_path.relative_to(root)),
+                                root / "data" / "decisions",
+                                load_build_config(root / "config/build.yaml"))
     rep_path.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
                         encoding="utf-8")
     append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{page_id}",

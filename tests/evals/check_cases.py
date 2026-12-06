@@ -397,6 +397,55 @@ def bad_cta_roles():
     return _html_edit(third)
 
 
+def _variants_page():
+    """The good page with a variants block (interests default + cost, no test arms)."""
+    from tests.test_personalise_view_checks import with_variants
+    return with_variants(good_page(), arms=False)
+
+
+def bad_same_facts_every_view():
+    """Planted: a resolve bug that drops a section from the cost view (the check guards
+    resolve(): by design a variation never removes one)."""
+    from pipeline.personalise.resolve import resolve as real
+
+    def lossy(page, interest, stage, arms=None):
+        view = real(page, interest, stage, arms)
+        if interest == "cost":
+            view["sections"] = [s for s in view["sections"] if s["key"] != "next_step"]
+        return view
+    return {**inputs(page=_variants_page()),
+            "patches": [("pipeline.personalise.view_checks", "resolve", lossy)]}
+
+
+def bad_variant_spec_fits():
+    """Planted: a rule that moves up a section the page does not have (`costs`)."""
+    page = _variants_page()
+    page["variants"]["rules"] = {"cost": {"move_up": "costs", "model_first": []}}
+    return inputs(page=page)
+
+
+def bad_primary_cta_label():
+    """Planted: the brochure label as the primary button without the swap arm."""
+    page = _variants_page()
+    page["cta"]["label"] = fx.real_build_cfg()["cta"]["secondary"]["label"]
+    return inputs(page=page)
+
+
+def bad_no_layout_shift():
+    """Planted: a variations page whose cost view shifts its layout (CLS 0.2 on mobile)."""
+    out = inputs(page=_variants_page())
+    cfg = out["lighthouse_cfg"]
+
+    def one(cls):
+        lhr = json.loads((LH / "good.json").read_text(encoding="utf-8"))
+        lhr["audits"]["cumulative-layout-shift"]["numericValue"] = cls
+        return {ff: {**summarize(lhr, cfg), "form_factor": ff} for ff in cfg["form_factors"]}
+    out["lighthouse"] = {**out["lighthouse"], "views": {
+        "default-exploring": {"interest": "default", "stage": "exploring", "results": one(0.0)},
+        "cost-comparing": {"interest": "cost", "stage": "comparing", "results": one(0.2)}}}
+    return out
+
+
 def bad_lighthouse():
     return inputs(lighthouse="tbt_high.json")
 

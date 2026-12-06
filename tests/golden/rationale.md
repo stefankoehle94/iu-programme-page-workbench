@@ -127,6 +127,9 @@
 | title_meta_length | pass | title_meta_length |
 | structured_data | pass | structured_data |
 | image_alt | pass | image_alt |
+| primary_cta_label | pass | primary_cta_label |
+| same_facts_every_view | pass | same_facts_every_view |
+| variant_spec_fits | pass | variant_spec_fits |
 | top_facts | pass | 5 top facts against 17 facts |
 | keyword_fit | pass | 2 must_appear keywords |
 | score:support | scored | 1.0 × 0.4 = 40 points, lost 0 |

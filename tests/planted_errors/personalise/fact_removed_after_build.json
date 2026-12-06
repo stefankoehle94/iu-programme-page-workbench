@@ -1,0 +1,5 @@
+{
+  "_plants": "The page was built while fact `ohne` (field admission_ohne_abitur) existed; it is gone from today's facts. The no_abitur interest is still served, so variant_spec_fits must fail with 'no_abitur: fact admission_ohne_abitur missing'. With the fact present it must pass.",
+  "remove_fact_id": "ohne",
+  "expect": "no_abitur: fact admission_ohne_abitur missing"
+}

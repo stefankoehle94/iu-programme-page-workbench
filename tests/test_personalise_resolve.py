@@ -205,8 +205,9 @@ def test_cost_interest_gets_calculator_block_with_rows(page):
 def test_arm_boxes_gets_boxes_block(page):
     out = resolve(page, "cost", "exploring", {"slot_tool": "boxes"})
     assert out["interactive"]["kind"] == "boxes" and "rows" not in out["interactive"]
+    # the fixture has no finder questions: no finder arm exists, so the current tool stays
     fin = resolve(page, "cost", "exploring", {"slot_tool": "finder"})
-    assert fin["interactive"]["kind"] == "finder" and "questions" in fin["interactive"]
+    assert fin["interactive"]["kind"] == "calculator"
 
 
 def test_default_view_keeps_page_interactive(page):
@@ -243,3 +244,18 @@ def test_fallback_stage_constants_equal_the_spec():
     from pipeline.personalise.resolve import STAGES
     assert STAGES == tuple(SPEC["stages"])
     assert STAGES[0] == SPEC["signals"]["stage_rules"]["start"]["none"]
+
+
+def test_finder_arm_with_questions_swaps_in_and_copies_the_interest_preset(page):
+    # coverage lost in B1 (resolve.py arm_kind == "finder"): a finder arm block WITH questions
+    p = copy.deepcopy(page)
+    questions = [{"key": "abitur", "label": "Abitur?", "options": ["ja", "nein"]}]
+    p["variants"]["slots"]["slot_tool"]["arm_blocks"]["finder"] = {"kind": "finder",
+                                                                    "questions": questions}
+    out = resolve(p, "no_abitur", "exploring", {"slot_tool": "finder"})
+    assert out["interactive"]["questions"] == questions          # the arm's block, not the interest's
+    assert out["interactive"]["preset"] == {"abitur": "nein"}    # the interest preset is copied in
+    assert out["view"]["arms"]["slot_tool"] == "finder"
+    other = resolve(p, "cost", "exploring", {"slot_tool": "finder"})
+    assert other["interactive"]["questions"] == questions and other["interactive"]["preset"] == {}
+    assert "preset" not in p["variants"]["slots"]["slot_tool"]["arm_blocks"]["finder"]   # input untouched

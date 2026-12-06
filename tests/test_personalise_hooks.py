@@ -217,3 +217,28 @@ def test_a_failing_default_hook_still_blocks(tmp_path):
     result = _built(tmp_path, {"default": "Ab 259 € im Monat", "cost": CLEAN["cost"]})
     assert result["status"] == "exception"
     assert "hook_framing" in result["report"]["rounds"][-1]["failed"]
+
+
+# ---------- a failure only in one interest's own views drops that hook (final review I4) ----------
+
+def test_a_tone_failure_only_in_cost_views_drops_the_cost_hook_and_releases(tmp_path):
+    bad = "Nur heute: Studieren ohne Geldsorgen."      # pressure, but no number or claim
+    assert status(check_hook_framing(_page({"default": CLEAN["default"], "cost": bad}), CFG)) == "pass"
+    result = _built(tmp_path, {"default": CLEAN["default"], "cost": bad})
+    assert result["status"] == "auto_released", result["report"].get("reason")
+    block = result["page"]["variants"]
+    assert "cost" not in block["slots"]["hero_hook"]["alternatives"]
+    assert "cost" in result["report"]["hooks_dropped"]
+    assert result["page"]["hero"]["hook"]["text"] == CLEAN["default"]      # the default is unchanged
+
+
+def test_failed_hooks_sees_a_check_failing_only_in_one_interests_views():
+    from pipeline.build.loop import _failed_hooks
+    from pipeline.checks.text import CheckResult
+    only_cost = CheckResult("tone_voice", "gate", False, None, ["x"],
+                            input={"failing_views": ["view cost × exploring", "view cost × deciding"]})
+    both = CheckResult("tone_voice", "gate", False, None, ["x"],
+                       input={"failing_views": ["view cost × exploring", "view default × exploring"]})
+    page = _page(CLEAN)
+    assert set(_failed_hooks(page, None, CFG, [only_cost])) == {"cost"}
+    assert _failed_hooks(page, None, CFG, [both]) == {}

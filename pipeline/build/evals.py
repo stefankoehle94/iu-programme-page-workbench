@@ -14,10 +14,12 @@ Two kinds:
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import sys
 from pathlib import Path
+from unittest import mock
 
 from pipeline.util import read_yaml
 
@@ -33,18 +35,34 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
                  glossary: dict | None = None) -> dict[str, str]:
     """Status of every catalogue row for one page. inputs: page, html, facts_by_id, judge,
     keyword_map, allowed, source_urls, sources_cfg, top_gaps (list), lighthouse (result or
-    None), lighthouse_cfg, programme_name."""
-    from pipeline.build.gates import check_keyword_fit, run_gates, status
-    from pipeline.build.loop import catalogue_rows, prose_html
-    from pipeline.checks.lighthouse import check_lighthouse
-    from pipeline.checks.text import (CheckResult, check_readability, check_seo,
-                                      load_glossary, load_rules)
+    None), lighthouse_cfg, programme_name, patches (optional, see _patched)."""
+    from pipeline.checks.text import load_glossary, load_rules
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
+    with _patched(inputs.get("patches")):
+        return _row_statuses(inputs, build_cfg, rules, glossary)
+
+
+@contextlib.contextmanager
+def _patched(patches):
+    """Planted bugs for evals: (module path, attribute, replacement) set for the one run. A
+    check that guards code against its own regression (same_facts_every_view) needs the bug."""
+    with contextlib.ExitStack() as stack:
+        for target, attr, new in patches or ():
+            stack.enter_context(mock.patch(f"{target}.{attr}", new))
+        yield
+
+
+def _row_statuses(inputs: dict, build_cfg: dict, rules: dict, glossary: dict) -> dict[str, str]:
+    from pipeline.build.gates import check_keyword_fit, status
+    from pipeline.personalise.view_checks import run_view_gates
+    from pipeline.build.loop import catalogue_rows, prose_html
+    from pipeline.checks.lighthouse import check_lighthouse, check_no_layout_shift
+    from pipeline.checks.text import CheckResult, check_readability, check_seo
     page, html = inputs["page"], inputs["html"]
     kw_cfg = build_cfg.get("keywords") or {}
     fit = check_keyword_fit(page, html, inputs.get("keyword_map"))
-    gates = run_gates(page, html, inputs["facts_by_id"], set(inputs["allowed"]),
+    gates = run_view_gates(page, html, inputs["facts_by_id"], set(inputs["allowed"]),
                       inputs["source_urls"], inputs["sources_cfg"], judge=inputs.get("judge"),
                       rules=rules, glossary=glossary, keyword_map=inputs.get("keyword_map"),
                       stuffing_max=kw_cfg.get("stuffing_max"), min_fit=kw_cfg.get("min_fit"),
@@ -56,10 +74,12 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
     seo_status = ("not_run" if status(seo) == "not_run" or seo.score is None
                   else "pass" if seo.score >= 100 else "fail")
     lh = check_lighthouse(inputs.get("lighthouse"), inputs.get("lighthouse_cfg") or {})
-    rows = [{"name": c.name, "status": status(c)} for c in gates + [fit, top, read, lh]]
+    shift = ([check_no_layout_shift(inputs.get("lighthouse"), inputs.get("lighthouse_cfg") or {})]
+             if "variants" in page else [])
+    rows = [{"name": c.name, "status": status(c)} for c in gates + [fit, top, read, lh] + shift]
     rows.append({"name": "seo", "status": seo_status})
     cat = build_cfg.get("checks") or {}
-    out = {r["name"]: r["status"] for r in catalogue_rows(rows, cat) if r["name"] in cat}
+    out = {r["name"]: r["status"] for r in catalogue_rows(rows, cat, "variants" in page) if r["name"] in cat}
     # a hidden_unless_fail row is left out only while it passes
     return {k: out.get(k, "pass") for k in cat}
 

@@ -102,6 +102,17 @@ def drop_failed_hooks(page: dict, failed: dict[str, str]) -> None:
                                                 "reason": f"hook failed: {issue}"})
 
 
+def _arm_gap(kind: str, block: dict, model_cards: list[dict]) -> str | None:
+    """Why this tool has nothing to show (so no test arm is built for it), else None."""
+    if kind == "finder" and not block.get("questions"):
+        return "no finder questions from the facts"
+    if kind == "calculator" and not block.get("rows"):
+        return "no calculator rows (price and duration) from the facts"
+    if kind == "boxes" and not model_cards:
+        return "no study models to put in boxes"
+    return None
+
+
 def eligible_interests(spec: dict, facts: list[dict]) -> list[tuple[str, dict]]:
     """The interests (not default) whose `needs` hold for these facts: (name, rule)."""
     return [(name, rule) for name, rule in (spec.get("interests") or {}).items()
@@ -160,12 +171,19 @@ def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
     steps = {k: {"label": page_types["next_steps"][k]["label"],
                  "href": page_types["next_steps"][k].get("href", "#")}
              for k in dict.fromkeys(cta.values()) if k != "none"}
+    arm_blocks = {}
+    for k in SLOT_KINDS:                  # a test arm is built only for a tool with something to show
+        block = build_interactive(k, usable, build_cfg)
+        gap = _arm_gap(k, block, model_cards)
+        if gap:
+            skipped.append({"interest": "*", "reason": f"slot_tool arm {k}: {gap}"})
+        else:
+            arm_blocks[k] = block
     slots = {"hero_hook": {"group": "interest", "alternatives": hero},
              # slot_tool alternatives carry their full interactive block ("block"); a test arm
              # picks a kind, so "arm_blocks" holds one preset-free block per kind (resolve reads both)
              "slot_tool": {"group": "interest", "alternatives": tool,
-                           "arm_blocks": {k: build_interactive(k, usable, build_cfg)
-                                          for k in SLOT_KINDS}},
+                           "arm_blocks": arm_blocks},
              "second_cta": {"group": "stage", "alternatives": cta}}
     for name, values in (spec.get("test_slots") or {}).items():
         if name == "slot_tool":

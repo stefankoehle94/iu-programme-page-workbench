@@ -1,0 +1,7 @@
+{
+  "_plants": "A variants rule whose move_up names a section the page does not have (`costs` instead of `cost_time`). variant_spec_fits must fail naming `costs`. The same page with the right key must pass.",
+  "interest": "no_abitur",
+  "move_up": "costs",
+  "good_move_up": "admission",
+  "expect": "costs"
+}

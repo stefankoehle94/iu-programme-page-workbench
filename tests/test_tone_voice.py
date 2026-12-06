@@ -117,7 +117,7 @@ def groups():
 def test_checks_are_grouped_into_a_few_plainly_named_categories():
     labels = [g["label"] for g in groups()]
     assert labels == ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
-                      "Structure & next step", "Performance"]
+                      "Structure & next step", "Variations", "Performance"]
 
 
 def test_every_check_belongs_to_exactly_one_group():

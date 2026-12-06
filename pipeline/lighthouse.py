@@ -69,6 +69,22 @@ def built_pages(root: Path, slug: str | None = None) -> list[dict]:
     return sorted(out, key=lambda p: (p["slug"], p["rel"]))
 
 
+def lighthouse_views(page: dict, n: int = 3, cfg: dict | None = None) -> list[tuple[str, str]]:
+    """The (interest, stage) views Lighthouse audits for one page: config `views`, where
+    first_interest / last_interest mean the first / last served interest (a non-default
+    hero_hook alternative; with none served: default). A page without `variants` has one view,
+    its own."""
+    from pipeline.personalise.resolve import DEFAULT, STAGES, _alts
+    if "variants" not in page:
+        return [(DEFAULT, STAGES[0])]
+    cfg = cfg or load_lighthouse_config()
+    served = [i for i in _alts(page, "hero_hook") if i != DEFAULT]
+    pick = {"first_interest": served[0] if served else DEFAULT,
+            "last_interest": served[-1] if served else DEFAULT}
+    views = [(pick.get(i, i), s) for i, s in cfg.get("views") or [[DEFAULT, STAGES[0]]]]
+    return views[:max(n, 1)]
+
+
 def summarize(lhr: dict, cfg: dict) -> dict:
     """The parts of a Lighthouse report we keep: scores, 3 metrics, failing audits."""
     cats = lhr.get("categories") or {}
@@ -159,9 +175,76 @@ def _deadline(cfg) -> float | None:
     return time.monotonic() + minutes * 60 if minutes else None
 
 
+VIEWS_DIR = ".views"      # next to the page; a dot folder, so built_pages never lists it
+
+
+def _view_name(interest: str, stage: str) -> str:
+    return f"{interest}-{stage}"
+
+
+def variants_sha256(folder: Path) -> str | None:
+    """Fingerprint of the page's variants block: views audited on other variants are stale."""
+    page = _page_json(Path(folder))
+    if "variants" not in page:
+        return None
+    return hashlib.sha256(json.dumps(page["variants"], sort_keys=True, ensure_ascii=False)
+                          .encode("utf-8")).hexdigest()
+
+
+def _page_json(folder: Path) -> dict:
+    try:
+        page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return page if isinstance(page, dict) else {}
+
+
+def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: dict) -> dict:
+    """Per-view results for a page with variations. The default x exploring view is the page
+    itself (its results are reused); every other view is resolved, rendered into
+    <page dir>/.views/<interest>-<stage>.html and audited there. Never raises."""
+    from pipeline.personalise.resolve import DEFAULT, STAGES
+    page = _page_json(folder)
+    if "variants" not in page:
+        return {}
+    shown = folder / VIEWS_DIR
+    for old in shown.glob("*.html"):       # only files this function wrote
+        old.unlink(missing_ok=True)
+    out = {}
+    for interest, stage in lighthouse_views(page, cfg=cfg):
+        name = _view_name(interest, stage)
+        entry = {"interest": interest, "stage": stage}
+        if not (isinstance(interest, str) and isinstance(stage, str)
+                and VIEW_FILE.match(f"{name}.html")):
+            # ids come from page.json: never turned into a file name unless they are plain
+            out[f"invalid-{len(out)}"] = {"interest": str(interest)[:40], "stage": str(stage)[:40],
+                "results": {ff: {"form_factor": ff, "error": "view not built: unsafe interest or stage name"}
+                            for ff in cfg["form_factors"]}}
+            continue
+        if (interest, stage) == (DEFAULT, STAGES[0]):
+            out[name] = {**entry, "results": own}
+            continue
+        try:
+            from pipeline.build.render import render
+            from pipeline.personalise.resolve import resolve
+            html = render(resolve(page, interest, stage))
+            shown.mkdir(parents=True, exist_ok=True)
+            (shown / f"{name}.html").write_text(html, encoding="utf-8")
+        except Exception as e:  # noqa: BLE001 - a view that cannot be built is an error, never a score
+            err = f"view not built: {type(e).__name__}: {e}"
+            out[name] = {**entry, "results": {ff: {"form_factor": ff, "error": err}
+                                              for ff in cfg["form_factors"]}}
+            continue
+        out[name] = {**entry, "results": {
+            ff: _safe_audit(f"{url}{VIEWS_DIR}/{name}.html", ff, cfg, chrome, run, deadline)
+            for ff in cfg["form_factors"]}}
+    return out
+
+
 def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
                 chrome: str | None, now, deadline: float | None = None) -> list[dict]:
-    """Audit each page for every form factor; write lighthouse.json next to it."""
+    """Audit each page for every form factor; write lighthouse.json next to it. A page with a
+    variants block is also audited on its views (cfg `views`): doc["views"][<interest>-<stage>]."""
     out = []
     for p in pages:
         folder = Path(root) / "data" / "pages" / p["slug"] / p["rel"]
@@ -172,6 +255,10 @@ def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
                "label": "built page", "measurement": cfg.get("measurement", {}),
                "results": {ff: _safe_audit(url, ff, cfg, chrome, run, deadline)
                            for ff in cfg["form_factors"]}}
+        views = _audit_views(folder, url, cfg, chrome, run, deadline, doc["results"])
+        if views:
+            doc["views"] = views
+            doc["variants_sha256"] = variants_sha256(folder)
         try:
             _write(folder / "lighthouse.json", doc)
         except OSError as e:
@@ -203,11 +290,13 @@ def subprocess_run(args: list[str], timeout: int, chrome: str | None) -> tuple[i
 
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+VIEW_FILE = re.compile(r"^[a-z0-9_]+-[a-z]+\.html$")     # <interest>-<stage>.html
 
 
 class _LocalServer:
     """A local server for one Lighthouse run: GET /audit/<slug>/ returns
-    data/pages/<slug>/default.html exactly as built. Nothing else is served (and an empty /favicon.ico). Bound to
+    data/pages/<slug>/default.html exactly as built; /audit/<slug>/.views/<interest>-<stage>.html
+    a rendered view of it. Nothing else is served (and an empty /favicon.ico). Bound to
     127.0.0.1 on a free port; standard library only (the old test server was removed with
     the scope reduction, 2026-12-02)."""
 
@@ -219,18 +308,32 @@ class _LocalServer:
             def log_message(self, fmt, *args):      # no client address in any log
                 pass
 
+            def _file(self, path: str):
+                """/audit/<slug>/[<rel>/] -> default.html; .../.views/<name>.html -> a rendered
+                view. Every segment is checked, so nothing outside data/pages/ is reachable."""
+                parts = path.split("/")
+                if len(parts) < 4 or parts[0] != "" or parts[1] != "audit" or not SLUG.match(parts[2]):
+                    return None
+                tail, mid = parts[-1], parts[3:-1]
+                name = None
+                if len(mid) >= 1 and mid[-1] == VIEWS_DIR and VIEW_FILE.match(tail):
+                    name, mid = tail, mid[:-1]
+                elif tail != "":
+                    return None
+                if not all(SLUG.match(m) and m != "versions" for m in mid):
+                    return None
+                return pages.joinpath(parts[2], *mid, *((VIEWS_DIR, name) if name else ("default.html",)))
+
             def do_GET(self):
                 path = self.path.split("?", 1)[0].split("#", 1)[0]
                 if path == "/favicon.ico":   # no icon locally; no 404 in every audit
                     self.send_response(204)
                     self.end_headers()
                     return
-                parts = path.split("/")
                 body = None
-                if len(parts) == 4 and parts[1] == "audit" and parts[3] == "" \
-                        and SLUG.match(parts[2]):
-                    f = pages / parts[2] / "default.html"
-                    body = f.read_bytes() if f.is_file() else None
+                f = self._file(path)
+                if f is not None and f.is_file():
+                    body = f.read_bytes()
                 self.send_response(200 if body is not None else 404)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(body or b"")))

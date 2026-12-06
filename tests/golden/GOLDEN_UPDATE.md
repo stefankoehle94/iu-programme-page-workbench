@@ -8,5 +8,13 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-06 · sha256 f70ee084121143902252eef35495f315e08a56a8304c258a63f3752d79494d80 · job 1 review fixes: config/build.yaml hash changed (score declared cost llm); page unchanged (the user 2026-12-06)
 - 2026-12-06 · sha256 b3f994a6d59e8fa7cdb53c8177af6f4a4c43ceea707304fdc7dd7c6a2d8bb4e0 · Personalisation A2: variants block on page.json (spec §6.4)
 - 2026-12-06 · sha256 773df20eee698484fcd0293b6e77f5358a52485f0e1ea951842e7d8d7d84fa54 · Personalisation A4: full interactive block per slot_tool alternative
+- 2026-12-06 · sha256 5437878f81ea2183a78b0aff1862e5694749d7bcef1c5f9f9ac3ee224ccf23b9 · Personalisation B1: checks run per resolved view (merged results show the view count)
+- 2026-12-06 · sha256 fac1704e67875e7a4538115455912067812dc6049c4e23c7e0135c8b020989e0 · Personalisation B1 fix round 1: no empty test arms, not-run stays not-run across views
+- 2026-12-06 · sha256 1508817640bb99c61230fc682263a22540e9c217dd96f5a03da682291fdf6105 · B2: variation checks same_facts_every_view, variant_spec_fits, primary_cta_label join the catalogue (group Variations); build.yaml hash changes
+- 2026-12-06 · sha256 4cf40af93b994e5dd32b26757cd7668471921ded75dd23c2d1301f20801994e6 · B2 fix: Variations group status comes from its hidden members (pass, not not_run)
+- 2026-12-06 · sha256 cffcaa7198a17a98e3d5e375c5373fa8eb21784567225c0f19a6835736652309 · B3: no_layout_shift catalogue row in config/build.yaml (config hash only)
+- 2026-12-06 · sha256 416b2af912c0e1e34941c80196de7a97ab91327125588fedc40e9aa6badcca2b · B3 fix round 1: no_layout_shift owner/action in config/build.yaml (config hash only)
+- 2026-12-06 · sha256 25649a2610eaaa10b103212cb2cc057b0bba6c7613a17c20ff4594e2f1990753 · Part B final review: a variants page with no per-view Lighthouse result shows no_layout_shift as not run, so its Variations group is not_run (was a hidden pass); build.yaml hash moved by the variant_spec_fits action
 - 2026-12-06 · sha256 59115ec6248b114bee3a8cb2db6ee284e3a2508a5da096f94be56d0731e0c56b · How it works v2: config/build.yaml (why per check) and config/settings.yaml (how_it_works) changed; the report records their hashes, nothing else differs
 - 2026-12-06 · sha256 90193157226b40741d8b6d93cf2bc022cc26c14c5f29f07b28d789290c7215b3 · How it works v2 fixes: why texts moved to config/check_why.yaml; build.yaml only the one_primary_cta ui_line changed; the report records the config hashes, nothing else differs
+- 2026-12-06 · sha256 fcae727a07f9288bf5baeb35613727ec17bcec805ea68ff3dd02e6c9962ea5f4 · Merge main 223a100 (How it works v2: config/build.yaml why texts, check_why.yaml) into Personalisation Part B: config hash only
