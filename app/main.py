@@ -1629,7 +1629,8 @@ def decision_log_panel(prog: dict) -> None:
         what = (f"{labels.get(f.get('field'), f.get('field'))} · "
                 f"{review.scope_label(f, _segments(), labels) or f.get('model') or 'all'}"
                 if f else labels.get(subj, subj))
-        rows.append({"fact": what, "decision": d["action"], "value": f.get("value", ""),
+        rows.append({"fact": what, "decision": d["action"],
+                     "value": review.value_with_scope({"value": f.get("value", "")}),
                      "reason": d["reason"], "by": d["who"], "id": subj})
     pick = st.selectbox("Show", ["all", "accept", "trim", "merge", "reject", "gap", "hold"],
                         key="dec_filter")

@@ -6,6 +6,34 @@ import pytest
 IMAGE_KEYS = ("PEXELS_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")
 
 
+def _isolate_registry():
+    """The checkout's own data/registry/programmes.yaml (the Workbench's live list) is neither
+    read nor written by the run (2026-12-06: it broke 27 tests in the main checkout). Once, at
+    import, so module-scoped fixtures see it too; tmp roots keep their own file."""
+    import atexit
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    from pipeline import registry
+    real = registry.user_path
+    folder = tempfile.mkdtemp(prefix="no_live_registry_")
+    atexit.register(shutil.rmtree, folder, ignore_errors=True)
+    away = Path(folder) / "programmes.yaml"
+    registry.user_path = lambda root: away if Path(root).resolve() == registry.ROOT else real(root)
+    return away
+
+
+_REDIRECTED_REGISTRY = _isolate_registry()
+
+
+@pytest.fixture(autouse=True)
+def _empty_redirected_registry():
+    """A test that adds a programme at the repo root leaves nothing for the next one."""
+    yield
+    _REDIRECTED_REGISTRY.unlink(missing_ok=True)
+
+
 @pytest.fixture(autouse=True)
 def _no_image_api_keys(monkeypatch):
     for key in IMAGE_KEYS:

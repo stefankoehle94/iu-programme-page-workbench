@@ -880,15 +880,13 @@ def value_text(value) -> str:
     if isinstance(value, list):
         return ", ".join(value_text(v) for v in value)
     if isinstance(value, dict):
-        if "role" in value:
+        if "role" in value and "description" in value:
             return f"{value['role']}: {value['description']}"
-        if "kind" in value:
-            return value["label"]
-        if "score" in value:
-            return value["label"]
+        if ("kind" in value or "score" in value) and "label" in value:
+            return str(value["label"])
         if "name" in value:
-            return value["name"]
-    return str(value)
+            return str(value["name"])
+    return str(value)                    # a shape it doesn't know (a rejected fact): as it is
 
 
 def _leaves(value) -> list[str]:
