@@ -1,0 +1,7 @@
+{
+  "_plants": "A resolved interest view (no_abitur x exploring) that has lost the `recognition` section the default view has. A variation may reorder and frame, never remove. same_facts_every_view must fail naming `recognition` and the view. The untouched views must pass.",
+  "interest": "no_abitur",
+  "stage": "exploring",
+  "drop_section": "recognition",
+  "expect": "recognition"
+}
