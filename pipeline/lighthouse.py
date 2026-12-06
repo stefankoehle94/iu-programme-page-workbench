@@ -182,6 +182,15 @@ def _view_name(interest: str, stage: str) -> str:
     return f"{interest}-{stage}"
 
 
+def variants_sha256(folder: Path) -> str | None:
+    """Fingerprint of the page's variants block: views audited on other variants are stale."""
+    page = _page_json(Path(folder))
+    if "variants" not in page:
+        return None
+    return hashlib.sha256(json.dumps(page["variants"], sort_keys=True, ensure_ascii=False)
+                          .encode("utf-8")).hexdigest()
+
+
 def _page_json(folder: Path) -> dict:
     try:
         page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
@@ -205,6 +214,13 @@ def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: 
     for interest, stage in lighthouse_views(page, cfg=cfg):
         name = _view_name(interest, stage)
         entry = {"interest": interest, "stage": stage}
+        if not (isinstance(interest, str) and isinstance(stage, str)
+                and VIEW_FILE.match(f"{name}.html")):
+            # ids come from page.json: never turned into a file name unless they are plain
+            out[f"invalid-{len(out)}"] = {"interest": str(interest)[:40], "stage": str(stage)[:40],
+                "results": {ff: {"form_factor": ff, "error": "view not built: unsafe interest or stage name"}
+                            for ff in cfg["form_factors"]}}
+            continue
         if (interest, stage) == (DEFAULT, STAGES[0]):
             out[name] = {**entry, "results": own}
             continue
@@ -242,6 +258,7 @@ def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
         views = _audit_views(folder, url, cfg, chrome, run, deadline, doc["results"])
         if views:
             doc["views"] = views
+            doc["variants_sha256"] = variants_sha256(folder)
         try:
             _write(folder / "lighthouse.json", doc)
         except OSError as e:

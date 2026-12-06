@@ -128,7 +128,8 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
     if isinstance(lighthouse_result, dict) and "views" in lighthouse_result:   # a page with variations
         from pipeline.checks.lighthouse import check_no_layout_shift
         ns = check_no_layout_shift(lighthouse_result, lighthouse_cfg or {})
-        rows.append(_row("no_layout_shift", ns.status if ns.status in ORDER else "fail",
+        rows.append(_row("no_layout_shift", _status({"status": ns.status, "kind": ns.kind,
+                                                      "passed": ns.passed}),
                          checked=ns.checked or "layout shift per view",
                          why="; ".join(ns.issues) if ns.status != "pass" else "", issues=ns.issues))
     if (isinstance(recheck, dict) and page_sha256 and recheck.get("page_sha256") == page_sha256

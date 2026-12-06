@@ -422,7 +422,18 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
         lh_result = load_result(folder)
         checks.append(check_lighthouse(lh_result, cfg))
         if "variants" in page:     # the layout-shift gate on every resolved view
-            checks.append(check_no_layout_shift(lh_result, cfg))
+            shift = check_no_layout_shift(lh_result, cfg)
+            checks.append(shift)
+            rp = folder / "report.json"
+            try:
+                rep = json.loads(rp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                rep = None
+            if isinstance(rep, dict) and apply_layout_shift_gate(
+                    rep, shift, slug, page_id, str(rp.relative_to(root)),
+                    root / "data" / "decisions", build_cfg):
+                rp.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
+                              encoding="utf-8")
     rows = [{"name": c.name, "kind": c.kind, "status": status(c), "score": c.score,
              "issues": list(c.issues)} for c in checks]
     out = {"request_id": page_id, "checked_at": datetime.now(timezone.utc)
@@ -440,6 +451,64 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
                     evidence={"request_id": page_id, "failed": out["failed"],
                               "lighthouse": lh_note})
     return out
+
+
+# ---------- the layout-shift gate on a page's release (personalisation B3) ----------
+
+def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_rel: str,
+                            decisions_dir: Path, build_cfg: dict) -> bool:
+    """Make no_layout_shift (a gate) decide the release of a page with variations, after a
+    Lighthouse audit. A failing gate turns the page into an exception: report.json status
+    "exception", decision.blocked_by "no_layout_shift", an open check naming the view and form
+    factor with its action (check_fixes), and an open exception card (release_blocked) that
+    publish refuses like any other. A pass lifts a block this gate set. Not run changes nothing
+    (never a pass, never a new block). Returns True when `rep` changed."""
+    from pipeline.build.gates import status as _status_of
+    from pipeline.decisions import load_decisions, open_exceptions
+    st = _status_of(shift)
+    blocked = (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift"
+    items = [i for i in rep.get("open_checks") or [] if i.get("name") != "no_layout_shift"]
+    if st == "fail":
+        fix = (build_cfg.get("check_fixes") or {}).get("no_layout_shift") or {}
+        why = "; ".join(shift.issues[:3])
+        item = {"name": "no_layout_shift", "group": "Variations", "status": "fail",
+                "owner": fix.get("owner", "measure"), "tried": [], "changed": "audited on its views",
+                "why_not_fixed": f"a variation shifts the layout while it loads: {why}",
+                "user_action": dict(fix.get("action") or {"label": "Run Lighthouse again",
+                                                           "button": "run_lighthouse"}),
+                "also": []}
+        if not blocked:
+            rep["layout_shift_block"] = {"was": rep.get("status")}
+        rep["status"] = "exception"
+        rep["decision"] = {**(rep.get("decision") or {}), "status": "exception",
+                           "blocked_by": "no_layout_shift",
+                           "reason": f"layout shift in a variation: {why}"}
+        rep["open_checks"] = items + [item]
+        reason = f"Not released: layout shift in a variation ({why})"
+        subject = f"run:write"
+        if not any((e["subject"], e.get("exception_kind"), e["reason"])
+                   == (subject, "release_blocked", reason)
+                   for e in open_exceptions(load_decisions(decisions_dir, slug))):
+            append_decision(decisions_dir, slug, step="write", subject=subject,
+                            action="exception", exception_kind="release_blocked", reason=reason,
+                            evidence={"report": report_rel, "open_checks": [item],
+                                      "request_id": page_id, "failed": ["no_layout_shift"]})
+        return True
+    if st == "pass" and blocked:
+        was = (rep.pop("layout_shift_block", None) or {}).get("was")
+        rep["status"] = was if was and was != "exception" else "auto_released"
+        dec = {k: v for k, v in (rep.get("decision") or {}).items() if k != "blocked_by"}
+        rep["decision"] = {**dec, "status": rep["status"],
+                           "reason": "layout shift no longer found in any view"}
+        rep["open_checks"] = items
+        for e in open_exceptions(load_decisions(decisions_dir, slug)):
+            if e.get("exception_kind") == "release_blocked" and e["subject"] == "run:write" \
+                    and "layout shift" in e["reason"]:
+                append_decision(decisions_dir, slug, step="write", subject=e["subject"],
+                                action="resolve", reason="No layout shift in any view any more.",
+                                evidence={}, overrules=e["id"])
+        return True
+    return False
 
 
 # ---------- Lighthouse on the built page (agreed with IU · 7; Control STEP 7) ----------
@@ -527,6 +596,9 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
         shift = check_no_layout_shift(res, cfg)
         rep["lighthouse"]["no_layout_shift"] = {"status": status(shift),
                                                 "issues": list(shift.issues)[:5]}
+        apply_layout_shift_gate(rep, shift, slug, page_id, str(rep_path.relative_to(root)),
+                                root / "data" / "decisions",
+                                load_build_config(root / "config/build.yaml"))
     rep_path.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
                         encoding="utf-8")
     append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{page_id}",

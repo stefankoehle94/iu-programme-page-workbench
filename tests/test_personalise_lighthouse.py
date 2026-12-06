@@ -230,12 +230,165 @@ def test_server_serves_rendered_views_and_nothing_else(tmp_path):
 
 # ---- wiring: the build report and the Workbench -------------------------------
 
-def test_recheck_runs_the_gate_only_for_a_page_with_variants():
+
+# ---- fix round 1 ---------------------------------------------------------------
+
+def test_unsafe_interest_or_stage_is_an_error_and_writes_nothing_outside_dot_views(tmp_path, cfg):
+    page = variants_page()
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["../../x"] = {"text": "evil"}
+    folder = build(tmp_path, page)
+    doc = audit(tmp_path, cfg, stub())
+    bad = [v for v in doc["views"].values() if v["interest"] == "../../x"]
+    assert bad and all("error" in r for v in bad for r in v["results"].values())
+    written = {p for p in tmp_path.rglob("*") if p.is_file()}
+    assert all(folder in p.parents for p in written)
+    assert not list(tmp_path.glob("**/x*.html")) and not (tmp_path / "x-comparing.html").exists()
+    assert status(check_no_layout_shift({**doc, "current_page_sha256": doc["page_sha256"]}, cfg)) \
+        == "not_run"
+
+
+def test_corrupt_view_entry_is_not_run_not_a_crash(tmp_path, cfg):
+    doc = _doc(tmp_path, cfg)
+    doc["views"]["cost-comparing"] = "garbage"
+    doc["views"]["no_abitur-deciding"] = {"results": 5}
+    r = check_no_layout_shift(doc, cfg)
+    assert status(r) == "not_run" and "unreadable" in " ".join(r.issues)
+
+
+def test_changed_variants_make_the_result_stale(tmp_path, cfg):
+    folder = tmp_path / "data/pages/prog-a"
+    _doc(tmp_path, cfg)
+    page = json.loads((folder / "page.json").read_text("utf-8"))
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]["text"] = "A much longer hook"
+    (folder / "page.json").write_text(json.dumps(page), encoding="utf-8")
+    r = check_no_layout_shift(load_result(folder), cfg)
+    assert status(r) == "not_run" and "stale" in r.issues[0]
+
+
+def test_workbench_row_maps_an_unknown_status_to_not_run_and_follows_the_catalogue(tmp_path, cfg):
+    from app.page_checks import check_rows, collapse
+    from pipeline.build.inputs import load_build_config
+    doc = _doc(tmp_path, cfg)
+    bcfg = load_build_config()
+    rows = collapse([r for r in check_rows({}, doc, cfg) if r["name"] != "build_checks"], bcfg)
+    assert not [r for r in rows if r.get("name") == "no_layout_shift"]        # passes: hidden
+    bad = json.loads(json.dumps(doc))
+    bad["views"]["cost-comparing"]["results"]["mobile"]["metrics"]["cls"] = 0.2
+    shown = [r for r in collapse([r for r in check_rows({}, bad, cfg) if r["name"] != "build_checks"], bcfg)
+             if r.get("name") == "no_layout_shift"]
+    assert shown and shown[0]["status"] == "fail"
+
+
+# the release gate: wired through recheck_page and lighthouse_fix on the demo page
+
+def _variants_demo(tmp_path):
+    from tests.fixtures import demo_root as demo
+    root = demo.build_demo_root(tmp_path / "root")
+    pid = f"{demo.SLUG}__overview"
+    folder = root / "data" / "pages" / demo.SLUG
+    page = json.loads((folder / "page.json").read_text("utf-8"))
+    page = with_variants(page, arms=False)
+    (folder / "page.json").write_text(json.dumps(page), encoding="utf-8")
+    return root, pid, folder, demo.SLUG
+
+
+def _fake_audit(cls_by_view):
+    def audit(root, slug, rel, cfg):
+        folder = root / "data/pages" / slug / rel if rel else root / "data/pages" / slug
+        audit_pages(root, cfg, pages=[{"slug": slug, "rel": rel}], base_url="http://h",
+                    run=stub(cls_by_view), chrome="c", now=NOW)
+    return audit
+
+
+def _open_blocks(root, slug):
+    from pipeline.decisions import load_decisions, open_exceptions
+    return [e for e in open_exceptions(load_decisions(root / "data" / "decisions", slug))
+            if e.get("exception_kind") == "release_blocked"]
+
+
+def test_recheck_with_layout_shift_turns_the_page_into_an_exception(tmp_path):
+    from pipeline.build import command
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    assert json.loads((folder / "report.json").read_text("utf-8"))["status"] == "auto_released"
+    out = command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    assert "no_layout_shift" in out["failed"]
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    assert rep["status"] == "exception" and rep["decision"]["blocked_by"] == "no_layout_shift"
+    item = next(i for i in rep["open_checks"] if i["name"] == "no_layout_shift")
+    assert "cost" in item["why_not_fixed"] and "mobile" in item["why_not_fixed"]
+    assert item["user_action"]["button"] == "run_lighthouse"
+    card = _open_blocks(root, slug)
+    assert len(card) == 1 and "cost" in card[0]["reason"] and "mobile" in card[0]["reason"]
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    assert len(_open_blocks(root, slug)) == 1               # no duplicate card
+
+
+def test_publish_refuses_a_layout_shift_exception(tmp_path):
+    from app.refresh_view import version_ready
+    from pipeline.build import command
+    from pipeline.decisions import load_decisions, open_exceptions
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    version = folder / "versions" / "v1"
+    version.mkdir(parents=True)
+    (version / "report.json").write_text(json.dumps({"status": "auto_released"}), encoding="utf-8")
+    exc = open_exceptions(load_decisions(root / "data" / "decisions", slug))
+    ok, reasons = version_ready(root, slug, "v1", exc, {"id": "none"})
+    assert not ok and any("layout shift" in r.lower() for r in reasons)
+
+
+def test_recheck_with_all_views_ok_stays_released_and_a_pass_lifts_a_block(tmp_path):
+    from pipeline.build import command
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    command.recheck_page(pid, root=root, audit=_fake_audit({}))
+    assert json.loads((folder / "report.json").read_text("utf-8"))["status"] == "auto_released"
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.05}))
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    assert rep["status"] == "auto_released" and "blocked_by" not in rep["decision"]
+    assert not _open_blocks(root, slug)
+
+
+def test_not_run_does_not_block_and_does_not_release(tmp_path):
+    from pipeline.build import command
+
+    def no_chrome(root, slug, rel, cfg):
+        raise RuntimeError("Chrome not found")
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    out = command.recheck_page(pid, root=root, audit=no_chrome)
+    assert "no_layout_shift" in out["not_run"]
+    assert json.loads((folder / "report.json").read_text("utf-8"))["status"] == "auto_released"
+
+
+def test_recheck_of_a_page_without_variations_has_no_layout_shift_check(tmp_path):
+    from pipeline.build import command
+    from tests.fixtures import demo_root as demo
+    root = demo.build_demo_root(tmp_path / "root")
+    pj = root / "data" / "pages" / demo.SLUG / "page.json"
+    page = json.loads(pj.read_text("utf-8"))
+    page.pop("variants", None)
+    pj.write_text(json.dumps(page), encoding="utf-8")
+    out = command.recheck_page(f"{demo.SLUG}__overview", root=root, audit=_fake_audit({}))
+    assert "no_layout_shift" not in {c["name"] for c in out["checks"]}
+
+
+def test_lighthouse_fix_with_layout_shift_blocks_the_release(tmp_path):
+    from pipeline.build import command
+    from tests.test_phase5_offline import EchoRunner
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    out = command.lighthouse_fix(pid, EchoRunner(), root=root,
+                                 audit=_fake_audit({"cost-comparing": 0.2}))
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    assert rep["lighthouse"]["no_layout_shift"]["status"] == "fail"
+    assert rep["status"] == "exception" and rep["decision"]["blocked_by"] == "no_layout_shift"
+    assert len(_open_blocks(root, slug)) == 1 and out["request_id"] == pid
+
+
+def test_page_checks_row_check_is_not_the_recheck_branch():
+    """(renamed) check_rows adds the row only for a result that has views."""
     from app.page_checks import check_rows
     cfg = load_lighthouse_config()
-    res = {"results": {}, "views": {}}
-    names = [r["name"] for r in check_rows({}, res, cfg)]
-    assert "no_layout_shift" in names                    # present (not run), never silently absent
-    row = next(r for r in check_rows({}, res, cfg) if r["name"] == "no_layout_shift")
+    rows = check_rows({}, {"results": {}, "views": {}}, cfg)
+    row = next(r for r in rows if r["name"] == "no_layout_shift")
     assert row["status"] == "not_run"
     assert "no_layout_shift" not in [r["name"] for r in check_rows({}, {"results": {}}, cfg)]

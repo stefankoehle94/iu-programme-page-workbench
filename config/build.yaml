@@ -579,7 +579,7 @@ checks:
     threshold: "Layout shift (CLS) ≤ 0.1 in every audited view, mobile and desktop (config lighthouse.yaml thresholds.cls; views: lighthouse.yaml views)"
     pass_example: "The cost view and the no-Abitur view both stay at 0."
     fail_example: "A variation whose hook line is taller and pushes the page down (CLS 0.2)."
-    owner: pipeline
+    owner: measure
     hidden_unless_fail: true
     only_with_variants: true   # no row at all on a page without a variants block
   tradeoff_numbers:
@@ -778,7 +778,7 @@ check_fixes:
   same_facts_every_view: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   variant_spec_fits: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   primary_cta_label: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
-  no_layout_shift: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  no_layout_shift: {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
   cta_roles: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 

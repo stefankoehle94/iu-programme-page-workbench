@@ -27,6 +27,8 @@ def load_result(page_dir: Path) -> dict | None:
             (Path(page_dir) / "default.html").read_bytes()).hexdigest()
     except OSError:
         data["current_page_sha256"] = None
+    from pipeline.lighthouse import variants_sha256
+    data["current_variants_sha256"] = variants_sha256(Path(page_dir))
     return data
 
 
@@ -109,15 +111,22 @@ def check_no_layout_shift(result: dict | None, cfg: dict) -> CheckResult:
     if "current_page_sha256" in result and result.get("page_sha256") != result["current_page_sha256"]:
         return not_run(NO_SHIFT, "gate", "the result is from an older version of the page (stale)",
                        {"views": len(result.get("views") or {})})
+    if "current_variants_sha256" in result \
+            and result.get("variants_sha256") != result["current_variants_sha256"]:
+        return not_run(NO_SHIFT, "gate", "the views were audited on other variations (stale)",
+                       {"views": len(result.get("views") or {})})
     views = result.get("views")
     if not isinstance(views, dict) or not views:
         return not_run(NO_SHIFT, "gate", "the result has no per-view layout shift (page was not audited on its views)",
                        {"views": 0})
     issues, missing = [], []
     for name, v in sorted(views.items()):
+        if not isinstance(v, dict) or not isinstance(v.get("results"), dict):
+            missing.append(f"view {name}: unreadable result")
+            continue
         who = f"view {v.get('interest', name)} × {v.get('stage', '')}".rstrip(" ×")
         for ff in factors:
-            r = (v.get("results") or {}).get(ff) if isinstance(v, dict) else None
+            r = v["results"].get(ff)
             cls = ((r or {}).get("metrics") or {}).get("cls") if isinstance(r, dict) else None
             if not isinstance(r, dict) or r.get("error") or not isinstance(cls, (int, float)):
                 why = (r or {}).get("error") if isinstance(r, dict) and r.get("error") else "no CLS value"
