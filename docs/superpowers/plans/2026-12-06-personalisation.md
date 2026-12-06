@@ -269,15 +269,15 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 
 Before each task: show the user a text or HTML mockup of the new screen part; build only after their OK.
 
-### Task E1: "View as" and the variations grid
-**Files:** Create `app/variants_view.py`; Modify `app/main.py` (page workspace); Test `tests/test_app_variants_view.py`
-**Interfaces:** `view_links(slug: str, page: dict) -> list[dict]` (`label`, `href` with `?intent=&stage=`); `variations_grid(page: dict, results: list[CheckResult]) -> list[dict]` rows `{view, status, reasons}` incl. `skipped` interests with their reason; `why_this_view(placement: dict) -> str`.
-- [ ] Tests: links not radios (`<a href`), every reachable view listed, skipped interest row shows reason, smoke test via `tests/test_app_smoke.py` pattern. Commit.
+### Task E1: Journey map with variant toggle (user OK 2026-12-06, mockup `journey-map-mockup.html` in the shared notes)
+**Files:** Create `app/variants_view.py`; Modify `app/main.py` (page workspace: new section under the existing tabs); Test `tests/test_app_variants_view.py`
+**Interfaces:** `journey_map(page: dict, spec: dict, results: list[CheckResult]) -> dict` (columns = stages with their secondary button; rows = interests with their entry conditions: `?intent`, ad keyword topics from `ad_keyword_interest`, referrer categories; cells = views with check status; skipped interests with reason); `view_conditions(spec: dict, interest: str, stage: str) -> dict` (`when_interest`, `when_stage`, `changes`: hook, order, tool, primary/secondary; `never_changes`); `arm_links(page) -> list[dict]`.
+- [ ] Tests: cells are `<a href` links (not radios); every reachable view is a cell; skipped interest shows its reason; conditions text built from config (change the config → the text changes; drift test); preview renders exactly `resolve(page, interest, stage, arms)`; smoke test via the `tests/test_app_smoke.py` pattern. Commit.
 
 ### Task E2: Trigger tester
 **Files:** Modify `app/variants_view.py`; Test same file.
-**Interfaces:** `try_link(url: str, referrer: str | None, page: dict, spec: dict) -> dict` = `place` result + resolved view label + `reasons`.
-- [ ] Tests: AI referrer → comparing; hostile params → default with reason. Commit.
+**Interfaces:** `try_link(url: str, referrer: str | None, page: dict, spec: dict) -> dict` = `place` result + resolved view label + `reasons`; the matching journey-map cell is highlighted.
+- [ ] Tests: AI referrer → comparing; ad keyword → its interest; hostile params → default with reason. Commit.
 
 ### Task E3: Experiments page
 **Files:** Create `app/experiments_view.py`; Modify `app/main.py` `SCREENS` (new entry `"experiments"`); Test `tests/test_app_experiments_view.py`
@@ -286,6 +286,7 @@ Before each task: show the user a text or HTML mockup of the new screen part; bu
 
 ### Task E4: How it works: personalisation section
 **Files:** Modify `app/main.py how_it_works_screen` (new subheader "4 · Personalisation"), `app/loop_view.py` (DOT pictures generated from `config/personalisation.yaml`); Test `tests/test_app_how_personalisation.py`
+Content (user 2026-12-06): what the framework does, how (signals → interest + stage → checked view → served after approval), and how it fits the user journey (Exploring → Comparing → Deciding strip: what moves the visitor, what changes on the page), plus never-changes / consent / what Google sees.
 **Interfaces:** `personalisation_dot(spec: dict) -> str` (signals → placement → view), `data_levels_dot() -> str`, `personalisation_text(spec: dict) -> list[str]` (the five parts of §6.10).
 - [ ] Tests: every interest and stage in the spec appears in the DOT; changing the spec changes the picture (no hard-coded list); "never changes" text present. Commit.
 
