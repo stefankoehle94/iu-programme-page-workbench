@@ -280,6 +280,7 @@ def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
     """Code check rows → catalogue rows (config build.yaml `checks`, the user 2026-12-03): one row
     per catalogue check, status = worst member, a member without a row = not_run (never a pass).
     A hidden_unless_fail row is dropped only while it passes (not_run still shows); it is marked pipeline_error.
+    A row flagged only_with_variants is left out when none of its members ran (no variants block).
     Code rows no catalogue check lists stay as they are (never silently dropped)."""
     by_name = {r.get("name"): r for r in rows}
     out, used = [], set()
@@ -288,6 +289,8 @@ def catalogue_rows(rows: list[dict], catalogue: dict) -> list[dict]:
         for m in c.get("members") or []:
             used.add(m)
             members.append(by_name.get(m) or {"name": m, "status": "not_run"})
+        if c.get("only_with_variants") and not any(m in by_name for m in c.get("members") or []):
+            continue                  # a page without a variants block never ran it: no row, no noise
         worst = _worst([m.get("status") or "not_run" for m in members])
         if c.get("hidden_unless_fail") and worst == "pass":   # not_run still shows (no vacuous pass)
             continue

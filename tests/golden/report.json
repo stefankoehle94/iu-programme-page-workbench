@@ -636,6 +636,42 @@
           "checked": "image_alt"
         },
         {
+          "name": "primary_cta_label",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "primary_cta_label"
+        },
+        {
+          "name": "same_facts_every_view",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "same_facts_every_view"
+        },
+        {
+          "name": "variant_spec_fits",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "variant_spec_fits"
+        },
+        {
           "name": "top_facts",
           "kind": "gate",
           "passed": true,
@@ -1493,6 +1529,12 @@
               "fail_example": "A hook line alone."
             }
           ]
+        },
+        {
+          "key": "variations",
+          "label": "Variations",
+          "status": "not_run",
+          "checks": []
         },
         {
           "key": "performance",
@@ -2391,7 +2433,7 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "164ae92616a2dc35",
+    "config/build.yaml": "a8349dc72948c822",
     "config/settings.yaml": "175dbbd890577b51",
     "config/models.yaml": "a7c906d45df0b2c8",
     "config/text_rules.yaml": "2688a7aa69748e51",

@@ -14,10 +14,12 @@ Two kinds:
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import sys
 from pathlib import Path
+from unittest import mock
 
 from pipeline.util import read_yaml
 
@@ -33,15 +35,30 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
                  glossary: dict | None = None) -> dict[str, str]:
     """Status of every catalogue row for one page. inputs: page, html, facts_by_id, judge,
     keyword_map, allowed, source_urls, sources_cfg, top_gaps (list), lighthouse (result or
-    None), lighthouse_cfg, programme_name."""
+    None), lighthouse_cfg, programme_name, patches (optional, see _patched)."""
+    from pipeline.checks.text import load_glossary, load_rules
+    rules = rules or load_rules()
+    glossary = glossary if glossary is not None else load_glossary()
+    with _patched(inputs.get("patches")):
+        return _row_statuses(inputs, build_cfg, rules, glossary)
+
+
+@contextlib.contextmanager
+def _patched(patches):
+    """Planted bugs for evals: (module path, attribute, replacement) set for the one run. A
+    check that guards code against its own regression (same_facts_every_view) needs the bug."""
+    with contextlib.ExitStack() as stack:
+        for target, attr, new in patches or ():
+            stack.enter_context(mock.patch(f"{target}.{attr}", new))
+        yield
+
+
+def _row_statuses(inputs: dict, build_cfg: dict, rules: dict, glossary: dict) -> dict[str, str]:
     from pipeline.build.gates import check_keyword_fit, status
     from pipeline.personalise.view_checks import run_view_gates
     from pipeline.build.loop import catalogue_rows, prose_html
     from pipeline.checks.lighthouse import check_lighthouse
-    from pipeline.checks.text import (CheckResult, check_readability, check_seo,
-                                      load_glossary, load_rules)
-    rules = rules or load_rules()
-    glossary = glossary if glossary is not None else load_glossary()
+    from pipeline.checks.text import CheckResult, check_readability, check_seo
     page, html = inputs["page"], inputs["html"]
     kw_cfg = build_cfg.get("keywords") or {}
     fit = check_keyword_fit(page, html, inputs.get("keyword_map"))

@@ -9,9 +9,15 @@ A page without `variants` is checked exactly as before.
 """
 from __future__ import annotations
 
-from pipeline.checks.text import CheckResult
+import dataclasses
+import logging
+
+from pipeline.checks.text import CheckResult, load_rules
+from pipeline.personalise import checks as vc
 from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve
 
+log = logging.getLogger(__name__)
+_LOAD: dict = {}      # run_view_gates(spec=...) not given: load config/personalisation.yaml
 _ORDER = {"pass": 0, "not_run": 1, "fail": 2}
 
 
@@ -76,7 +82,7 @@ def _merge(name: str, rows: list[tuple[str, bool, CheckResult]], crashed: list[s
 
 
 def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
-                   sources_cfg: dict, *, source_info: dict | None = None,
+                   sources_cfg: dict, *, source_info: dict | None = None, spec: dict | None = _LOAD,
                    **kw) -> list[CheckResult]:
     from pipeline.build.gates import not_run, run_gates
     from pipeline.build.render import render
@@ -84,12 +90,18 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
         return run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg, **kw)
     kw.pop("fit", None)                       # the caller's keyword_fit is of the whole page
     judge = kw.pop("judge", None)
+    # a page that shows nothing but its default (no other interest, no test arm) varies nothing:
+    # it is checked like today's page, without the variation checks
+    varies = any(a or i != DEFAULT for i, _, a, _ in _view_list(page))
     entries: list[tuple[str, bool, list[CheckResult]]] = []
+    views: dict = {}                          # every view that was built, for same_facts_every_view
+    rules = kw.get("rules") or load_rules()
     crashed: list[str] = []
     for interest, stage, arms, label in _view_list(page):
         try:
             view = resolve(page, interest, stage, arms)
             vj = _view_judge(judge, interest)
+            views[(interest, stage) if not arms else label] = view
             htmls = [render(view, facts_by_id, source_urls, source_info, kw.get("build_cfg"))]
             if (interest, stage, arms) == (DEFAULT, STAGES[0], {}):
                 # the page as the caller shows it: its html is checked too, so an edit made to
@@ -97,11 +109,31 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
                 htmls.insert(0, html)
             for h in htmls:
                 entries.append((label, bool(arms), run_gates(view, h, facts_by_id, allowed, source_urls,
-                                                             sources_cfg, judge=vj, **kw)))
+                                                             sources_cfg, judge=vj, **kw)
+                                + ([vc.check_primary_cta_label(h, view["view"]["arms"], kw.get("build_cfg"), rules)]
+                                   if varies else [])))
         except Exception as e:     # noqa: BLE001 - a view that cannot be built is "not run", never a pass
             crashed.append(f"{label} could not be built ({type(e).__name__}: {e})")
     if not entries:
         return [not_run("views_unbuilt", "gate", "no view of the page could be built")]
     names = list(dict.fromkeys(r.name for _, _, rs in entries for r in rs))
-    return [_merge(n, [(label, arm, r) for label, arm, rs in entries for r in rs if r.name == n], crashed)
-            for n in names]
+    out = [_merge(n, [(label, arm, r) for label, arm, rs in entries for r in rs if r.name == n], crashed)
+           for n in names]
+    if not varies:
+        return out
+    # once per page, not merged per view
+    same = vc.check_same_facts_every_view(views.get((DEFAULT, STAGES[0])) or {}, views)
+    if spec is _LOAD:
+        from pipeline.personalise.spec import load_spec
+        try:
+            spec = load_spec()
+        except Exception as e:                 # noqa: BLE001 - no spec = not run, never a pass
+            spec = None
+            log.warning("variation spec not loaded: %s", e)
+    fits = vc.check_variant_spec_fits(page, spec, facts_by_id)
+    if crashed:               # a view that could not be built was neither compared nor checked
+        n_ = {"views": len(views)}
+        same, fits = (not_run(r.name, "gate", "; ".join(crashed), n_) if r.passed else r
+                      for r in (same, fits))
+    n = len(views) + len(crashed)
+    return out + [dataclasses.replace(r, input={**r.input, "views": n}) for r in (same, fits)]

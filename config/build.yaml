@@ -256,6 +256,7 @@ check_groups:
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing, internal_links, heading_order, title_meta_length, structured_data, image_alt]}
   - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged, lead_form, deciding_open, continue_cue, model_equal_weight, sticky_bars, finder_rules, hook_chips, cta_roles]}
+  - {key: variations, label: "Variations", checks: [same_facts_every_view, variant_spec_fits, primary_cta_label]}
   - {key: performance, label: "Performance", checks: [lighthouse]}
 
 # Check catalogue (the user via Control, 2026-12-03: "Yes, 13 checks" = docs/checks.md Part 2,
@@ -537,6 +538,39 @@ checks:
     fail_example: "A hook line alone."
     owner: code
     hidden_unless_fail: true
+  same_facts_every_view:
+    label: "Same facts in every variation"
+    group: variations
+    members: [same_facts_every_view]
+    ui_line: "Every variation shows the same sections and the same facts as the default; it only reorders and frames."
+    threshold: "Every view has all section keys and cited fact ids of the default view (the interactive tool is left out)"
+    pass_example: "The no-Abitur view moves Zulassung up; Anerkennung is still there."
+    fail_example: "A variation that drops the Anerkennung section."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  variant_spec_fits:
+    label: "Variations fit the spec and the facts"
+    group: variations
+    members: [variant_spec_fits]
+    ui_line: "Every variation rule points at a real section and model, and every shown interest still has the facts it needs."
+    threshold: "Rules name existing sections and models; every served interest meets its needs with today's facts; no skipped interest is served"
+    pass_example: "no_abitur is served and the fact admission_ohne_abitur exists."
+    fail_example: "no_abitur is served but admission_ohne_abitur is gone."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  primary_cta_label:
+    label: "Primary button label per variation"
+    group: variations
+    members: [primary_cta_label]
+    ui_line: "The primary button says „Studienplatz sichern“ in every variation, except in the brochure test arm."
+    threshold: "Label = config build.yaml cta.label; with the cta_swap arm = cta.secondary.label"
+    pass_example: "„Studienplatz sichern“ on the standard view."
+    fail_example: "The brochure label as primary without the swap arm."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
   tradeoff_numbers:
     label: "Trade-offs in numbers"
     group: tone_voice
@@ -730,6 +764,9 @@ check_fixes:
   vague_filler: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   hook_chips: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   tradeoff_numbers: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  same_facts_every_view: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  variant_spec_fits: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  primary_cta_label: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   cta_roles: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
 
