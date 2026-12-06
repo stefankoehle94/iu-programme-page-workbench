@@ -373,7 +373,8 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     shown round (same text). Lighthouse is audited again when asked. The result is written to
     <page folder>/recheck.json and logged (step write, action "recheck", with request_id)."""
     import hashlib
-    from pipeline.build.gates import check_keyword_fit, run_gates
+    from pipeline.build.gates import check_keyword_fit
+    from pipeline.personalise.view_checks import run_view_gates
     root = Path(root)
     slug, entry = _page_entry(page_id, root)
     folder = _page_folder(entry, root)
@@ -399,7 +400,7 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
     from pipeline import registry
     programmes = {p["slug"]: p for p in registry.programme_list(root)}
     fit = check_keyword_fit(page, html, keyword_map, skipped)
-    checks = run_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
+    checks = run_view_gates(page, html, facts_by_id, set(build_cfg["allowed_statuses"]),
                        source_urls(root / "data" / "sources"), _yaml(root / "config/sources.yaml"),
                        judge=judge, keyword_map=keyword_map,
                        stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,

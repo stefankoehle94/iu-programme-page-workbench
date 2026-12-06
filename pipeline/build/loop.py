@@ -18,7 +18,8 @@ from dataclasses import asdict
 from pipeline.build import agents
 from pipeline.build.term_research import key as _term_key
 from pipeline.build.gates import (TONE_JUDGE_RULES, check_keyword_fit, check_tone_voice,
-                                  missing_keywords, not_run, run_gates, status, visible_text)
+                                  missing_keywords, not_run, status, visible_text)
+from pipeline.personalise.view_checks import run_view_gates
 from pipeline.build.diagnose import diagnose, refinement, weak_sections
 from pipeline.build.keyword_match import matches as kw_matches
 from pipeline.build.guidelines import rules_for
@@ -1376,8 +1377,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         return page
 
     def gates_for(page: dict, html: str, verdict, kw) -> list:
-        return run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
-                         judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
+        # a page with a variants block is checked per resolved view (one merged result per check)
+        return run_view_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg,
+                         source_info=source_info, judge=verdict, rules=rules, glossary=glossary, keyword_map=keyword_map,
                          stuffing_max=kw_cfg.get("stuffing_max"), skipped=skipped,
                          min_fit=kw_cfg.get("min_fit"), fit=kw, build_cfg=build_cfg,
                          programme_name=programme["name"])

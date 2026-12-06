@@ -74,6 +74,8 @@ def check_facts_allowed(page: dict, facts_by_id: dict, allowed: set, source_urls
                         sources_cfg: dict) -> CheckResult:
     cited = [(s["id"], fid) for s in _sentences(page) for fid in s.get("fact_ids") or []]
     cited += [("h1", fid) for fid in page.get("h1_fact_ids") or []]
+    cited += [(f"calculator row {r.get('label', '')}".strip(), fid)
+              for r in (page.get("interactive") or {}).get("rows") or [] for fid in r.get("fact_ids") or []]
     cited += [("fact box", e.get("fact_id")) for e in page.get("fact_box") or []]
     cited += [(f"table {sec['key']}", row.get("fact_id"))
               for sec in page.get("sections") or [] for row in sec.get("table") or []]
@@ -95,6 +97,17 @@ def _fact_numbers(fact: dict | None) -> set[str]:
     return set(NUMBER.findall(str(fact.get("quote", "")))) | set(NUMBER.findall(str(src.get("data_as_of") or "")))
 
 
+def _num_value(token: str) -> float | None:
+    """A number token as a value: '1.299' and '1299' agree, '12,5' is 12.5."""
+    t = token.strip()
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+", t):
+        t = t.replace(".", "")
+    try:
+        return float(t.replace(",", "."))
+    except ValueError:
+        return None
+
+
 def check_numbers(page: dict, facts_by_id: dict) -> CheckResult:
     if not _sentences(page):
         return not_run("numbers_in_facts", "gate", "the page has no sentences")
@@ -113,6 +126,12 @@ def check_numbers(page: dict, facts_by_id: dict) -> CheckResult:
             issues.append(f"fact box {e.get('fact_id')}: number(s) {', '.join(missing)} not in "
                           f"the fact's quote")
             hits += [n for n in missing if n not in hits]
+    # calculator rows (an interactive block): the price shown must be a number of a fact it cites
+    for r in (page.get("interactive") or {}).get("rows") or []:
+        known = {_num_value(n) for fid in r.get("fact_ids") or [] for n in _fact_numbers(facts_by_id.get(fid))}
+        if r.get("price") is not None and _num_value(str(r["price"])) not in known:
+            issues.append(f"calculator row {r.get('label', '')}: price {r['price']} not in the cited facts")
+            hits.append(str(r["price"]))
     # title and meta description cite nothing themselves: their numbers must come from a
     # fact cited somewhere on the page
     page_ids = ({fid for s in _sentences(page) for fid in s.get("fact_ids") or []}
@@ -731,6 +750,10 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
               external_framing: dict | None = None,
               price_label: dict | None = None) -> list[CheckResult]:
     """All gates. `fit`: this round's keyword_fit, when the caller already has it."""
+    if "variants" in page:
+        # the page still holds every variation: checks run on resolved views (run_view_gates)
+        return [not_run("variants_unresolved", "gate",
+                        "the page still holds all variations; checks run on resolved views")]
     rules = rules or load_rules()
     glossary = glossary if glossary is not None else load_glossary()
     return [_safe(check_claims_cited, page, judge),

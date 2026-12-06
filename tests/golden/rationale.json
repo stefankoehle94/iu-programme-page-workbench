@@ -734,8 +734,8 @@
     },
     {
       "name": "finder_text",
-      "status": "not_run",
-      "why": "not run: the page has no finder or calculator"
+      "status": "pass",
+      "why": "finder_text"
     },
     {
       "name": "lead_form",

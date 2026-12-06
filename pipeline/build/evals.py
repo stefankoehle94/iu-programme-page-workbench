@@ -34,7 +34,8 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
     """Status of every catalogue row for one page. inputs: page, html, facts_by_id, judge,
     keyword_map, allowed, source_urls, sources_cfg, top_gaps (list), lighthouse (result or
     None), lighthouse_cfg, programme_name."""
-    from pipeline.build.gates import check_keyword_fit, run_gates, status
+    from pipeline.build.gates import check_keyword_fit, status
+    from pipeline.personalise.view_checks import run_view_gates
     from pipeline.build.loop import catalogue_rows, prose_html
     from pipeline.checks.lighthouse import check_lighthouse
     from pipeline.checks.text import (CheckResult, check_readability, check_seo,
@@ -44,7 +45,7 @@ def row_statuses(inputs: dict, build_cfg: dict, rules: dict | None = None,
     page, html = inputs["page"], inputs["html"]
     kw_cfg = build_cfg.get("keywords") or {}
     fit = check_keyword_fit(page, html, inputs.get("keyword_map"))
-    gates = run_gates(page, html, inputs["facts_by_id"], set(inputs["allowed"]),
+    gates = run_view_gates(page, html, inputs["facts_by_id"], set(inputs["allowed"]),
                       inputs["source_urls"], inputs["sources_cfg"], judge=inputs.get("judge"),
                       rules=rules, glossary=glossary, keyword_map=inputs.get("keyword_map"),
                       stuffing_max=kw_cfg.get("stuffing_max"), min_fit=kw_cfg.get("min_fit"),

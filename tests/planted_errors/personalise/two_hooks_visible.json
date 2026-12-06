@@ -1,0 +1,5 @@
+{
+  "_plants": "Hero HTML with two data-hook lines visible at once (the default hook and an interest hook both rendered). check_hook_chips must fail with 'two hook lines are visible at once'. The one-hook variant (html_ok) must pass.",
+  "html_ok": "<section data-section=\"hero\"><h1>T</h1><p data-hook>Dein Weg ist offen.</p><ul data-chips><li>B.A.</li></ul></section>",
+  "html": "<section data-section=\"hero\"><h1>T</h1><p data-hook>Dein Weg ist offen.</p><ul data-chips><li>B.A.</li></ul><p data-hook>Studieren ohne Geldsorgen.</p></section>"
+}

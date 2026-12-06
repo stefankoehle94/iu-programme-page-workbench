@@ -109,7 +109,7 @@
 | mock_honest | pass | mock_honest |
 | images_logged | not_run | not run: the page uses no pictures from the images step |
 | stand_line | not_run | not run: no fact cited on the page carries a check date (source.retrieved_at) |
-| finder_text | not_run | not run: the page has no finder or calculator |
+| finder_text | pass | finder_text |
 | lead_form | pass | lead_form |
 | deciding_open | pass | deciding_open |
 | continue_cue | pass | continue_cue |
