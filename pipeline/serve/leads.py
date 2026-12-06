@@ -5,10 +5,10 @@ Nothing leaves the computer. Only the contract's fields are kept: anything else 
 """
 from __future__ import annotations
 
-import hashlib
 import hmac
 import json
 import re
+import secrets
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -104,18 +104,12 @@ def adapter(root: Path = ROOT):
 def save_lead(programme: str, entry: dict, root: Path = ROOT) -> dict:
     """Store one lead through the configured adapter; returns the stored entry."""
     store = adapter(root)                      # an unknown adapter fails before anything else
-    return store.save(clean(programme, entry, root))
+    lead = clean(programme, entry, root)
+    lead["token"] = secrets.token_hex(16)     # random, for `?lt=` links; unrelated to the e-mail
+    return store.save(lead)                   # an identical entry sent twice keeps its first token
 
 
-TOKEN = re.compile(r"^[0-9a-f]{16}$")
-
-
-def lead_token(lead: dict) -> str:
-    """The link token of a saved lead (`?lt=` in a follow-up link): 16 hex characters of a hash of
-    programme + e-mail. It is not a secret; it only tells the server "this visitor is a known
-    lead" (stage deciding), so a guess gains nothing but a different second button."""
-    key = f"{lead.get('programme', '')}\n{str(lead.get('email', '')).strip().lower()}"
-    return hashlib.sha256(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
+TOKEN = re.compile(r"^[0-9a-f]{32}$")
 
 
 def known_lead(root: Path, programme: str, token: str) -> bool:
@@ -134,6 +128,8 @@ def known_lead(root: Path, programme: str, token: str) -> bool:
             lead = json.loads(line)
         except ValueError:
             continue
-        if isinstance(lead, dict) and hmac.compare_digest(lead_token(lead), token):
+        stored = lead.get("token") if isinstance(lead, dict) else None
+        if isinstance(stored, str) and hmac.compare_digest(stored.encode("utf-8"),
+                                                          token.encode("utf-8")):
             return True
     return False

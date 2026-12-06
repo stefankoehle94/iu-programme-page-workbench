@@ -137,7 +137,7 @@ def _lead(root):
 
 def test_valid_lead_token_is_deciding(site):
     root, port = site
-    token = leads.lead_token(_lead(root))
+    token = _lead(root)["token"]
     _, _, with_token = get(port, f"/p/zz-test/?lt={token}")
     _, _, without = get(port, "/p/zz-test/")
     assert with_token.count(BODY_SECONDARY) == without.count(BODY_SECONDARY) - 1
@@ -147,21 +147,90 @@ def test_random_lead_token_is_not_deciding(site):
     root, port = site
     _lead(root)
     _, _, base = get(port, "/p/zz-test/")
-    for lt in ("0123456789abcdef", "x", "a" * 400, "../../etc/passwd"):
+    for lt in ("0123456789abcdef" * 2, "x", "a" * 400, "../../etc/passwd"):
         _, _, body = get(port, f"/p/zz-test/?lt={lt}")
         assert body.count(BODY_SECONDARY) == base.count(BODY_SECONDARY)
 
 
 def test_known_lead_without_lead_file_is_false(tmp_path):
-    assert leads.known_lead(tmp_path, "zz-test", "0123456789abcdef") is False
-    assert leads.known_lead(tmp_path, "../x", "0123456789abcdef") is False
+    assert leads.known_lead(tmp_path, "zz-test", "0123456789abcdef" * 2) is False
+    assert leads.known_lead(tmp_path, "../x", "0123456789abcdef" * 2) is False
 
 
-def test_token_comes_from_the_lead_not_a_guess(tmp_path):
-    a = leads.lead_token({"programme": "zz-test", "email": "a@example.test"})
-    b = leads.lead_token({"programme": "zz-test", "email": "A@example.test "})
-    c = leads.lead_token({"programme": "zz-test", "email": "b@example.test"})
-    assert a == b and a != c and len(a) == 16
+def test_token_is_random_per_lead_and_not_derived_from_the_email(tmp_path):
+    import hashlib
+    (tmp_path / "config").mkdir()
+    shutil.copy(REPO / "config/settings.yaml", tmp_path / "config/settings.yaml")
+    (tmp_path / "config/programmes.yaml").write_text(
+        yaml.safe_dump({"programmes": [{"slug": "zz-test", "name": "Test"}]}), encoding="utf-8")
+    one = leads.save_lead("zz-test", {"email": "a@example.test", "phone": "1"}, root=tmp_path)
+    two = leads.save_lead("zz-test", {"email": "a@example.test", "phone": "2"}, root=tmp_path)
+    assert one["token"] != two["token"] and len(one["token"]) == 32
+    assert leads.known_lead(tmp_path, "zz-test", one["token"])
+    same = leads.save_lead("zz-test", {"email": "a@example.test", "phone": "1"}, root=tmp_path)
+    assert same["token"] == one["token"]                       # dedup unchanged
+    for algo in ("sha256", "sha1", "md5"):
+        for text in ("a@example.test", "zz-test\na@example.test", "zz-testa@example.test"):
+            full = hashlib.new(algo, text.encode()).hexdigest()
+            assert one["token"] not in full and two["token"] not in full
+
+
+def test_lead_saved_before_tokens_is_not_a_known_lead(tmp_path):
+    f = tmp_path / "data/leads"
+    f.mkdir(parents=True)
+    (f / "zz-test.jsonl").write_text('{"programme": "zz-test", "email": "a@example.test"}\n', "utf-8")
+    (tmp_path / "config").mkdir()
+    shutil.copy(REPO / "config/settings.yaml", tmp_path / "config/settings.yaml")
+    assert leads.known_lead(tmp_path, "zz-test", "0" * 32) is False
+
+
+# ---- crash fallback and no leak ----------------------------------------------------
+
+def test_invalid_page_json_serves_static_default(site):
+    root, port = site
+    (root / "data/pages/zz-test/page.json").write_text("{not json", "utf-8")
+    status, _, body = get(port, "/p/zz-test/?intent=cost")
+    assert status == 200 and "STATIC DEFAULT" in body
+    assert "Traceback" not in body and "JSONDecodeError" not in body
+
+
+@pytest.mark.parametrize("target", ["resolve", "render"])
+def test_crash_in_resolve_or_render_serves_static_default(site, monkeypatch, target):
+    root, port = site
+    if target == "resolve":
+        monkeypatch.setattr(server, "resolve", lambda *a, **k: (_ for _ in ()).throw(KeyError("SECRETKEY")))
+    else:
+        import pipeline.build.render as r
+        monkeypatch.setattr(r, "render", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("SECRETKEY")))
+    err = io.StringIO()
+    with redirect_stderr(err):
+        status, _, body = get(port, "/p/zz-test/?intent=cost")
+    assert status == 200 and "STATIC DEFAULT" in body and "SECRETKEY" not in body
+    assert ("KeyError" if target == "resolve" else "RuntimeError") in err.getvalue()
+    assert "SECRETKEY" not in err.getvalue()
+
+
+def test_no_leak_of_other_alternatives(site):
+    root, port = site
+    page = with_variants(good_page(), interests=("default", "cost", "no_abitur"), stages=STAGES)
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["no_abitur"]["text"] = "OTHERHOOK"
+    page["variants"]["slots"]["slot_tool"]["arm_blocks"]["calculator"]["questions"] = ["ARMBLOCKMARK"]
+    (root / "data/pages/zz-test/page.json").write_text(json.dumps(page), "utf-8")
+    _write_live = root / "data/pages/zz-test/live_variants.json"
+    _write_live.write_text(json.dumps({"interests": ["cost", "no_abitur"]}), "utf-8")
+    _, _, body = get(port, "/p/zz-test/?intent=cost")
+    assert "Hook cost" in body
+    for raw in ("OTHERHOOK", '"variants"', "ARMBLOCKMARK", "arm_blocks"):
+        assert raw not in body
+
+
+def test_static_page_logs_a_line(site):
+    root, port = site
+    _write(root, plain=True)
+    err = io.StringIO()
+    with redirect_stderr(err):
+        get(port, "/p/zz-test/?intent=HOSTILEMARK")
+    assert "no variants: static page" in err.getvalue() and "HOSTILEMARK" not in err.getvalue()
 
 
 # ---- log (ruling 5) --------------------------------------------------------------

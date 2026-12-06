@@ -71,7 +71,7 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
     folder = root / "data" / "pages" / slug
     page = _page_json(folder)
     if not isinstance(page.get("variants"), dict):
-        return None, []
+        return None, ["no variants: static page"]
     token = params.get("lt")
     signals = {"intent": params.get("intent"), "stage": params.get("stage"),
                "ch": params.get("ch"), "referrer": referrer,

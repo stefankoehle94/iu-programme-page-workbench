@@ -34,7 +34,7 @@ def test_save_lead_writes_jsonl_with_mock_true(root):
     (line,) = _lines(root)
     assert line == out and out["mock"] is True and out["programme"] == "zz-test"
     assert set(out) == {"at", "programme", "interest", "first_name", "last_name", "email",
-                        "phone", "finder_answers", "mock"}
+                        "phone", "finder_answers", "mock", "token"}
     assert out["finder_answers"] == {"zeit": "Teilzeit"}
 
 
