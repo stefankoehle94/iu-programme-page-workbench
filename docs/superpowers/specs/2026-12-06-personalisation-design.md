@@ -38,6 +38,14 @@ without ever changing what is true, and we must be able to **learn** whether a c
     only from the search question and the link the visitor uses (`?intent` from the keyword map,
     ad, email). No chips, no „ändern", no „Angepasst …" label; the finder sets model and stage,
     never the interest. Simpler page, nothing to explain.
+12. User 2026-12-06: **ad keyword → page version.** An ad link carries `?intent=` or the keyword
+    (`utm_term` / ValueTrack `keyword`). The keyword is looked up in that programme's keyword map
+    (kept by the keyword service); its topic maps to an interest through one short table
+    `ad_keyword_interest` in `config/personalisation.yaml` (the user edits only that table).
+    No match = default view. Every URL with `intent`/`utm_*`/`keyword` carries a canonical to the
+    plain URL, so search engines and visitors without a signal see the default page (no
+    cloaking). Organic SEO intents are separate pages in the page tree, not variants. Local only:
+    no ad account, no spend. `?intent=` beats the keyword when both are present.
 
 ## 3. Goals, non-goals, anti-goals
 **Goals**
@@ -88,6 +96,7 @@ traffic per segment than we will have; plain A/B with a fixed rule gives a defen
 | Signal | Where from | Gives |
 |---|---|---|
 | `?intent=` | link on an ad, search result (keyword map), email | interest |
+| `?utm_term=` / `?keyword=` (ad keyword, decision 12) | ad click | interest, via the programme's keyword map: keyword → topic → interest |
 | `?stage=`, `?ch=` | same links | stage, channel |
 | referrer **host only** → category (search, ai_assistant, social, email, none) | request header; the full URL is never stored | channel |
 | finder answers | visitor | model, stage |

@@ -194,6 +194,14 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 - Produces: `live_segments(root: Path, slug: str) -> set[str]` reading `data/pages/<slug>/live_variants.json` (`{"interests": [..]}`; missing file = empty set). An interest not in it is served the default view (decision 10) unless an experiment assigns its arm (Part D).
 - [ ] Step 1 tests: `test_no_params_serves_default`; `test_live_interest_served_personalised`; `test_not_live_interest_serves_default`; `test_hostile_param_200_default_not_echoed` (Review Focus 2); `test_canonical_link_present`; `test_no_set_cookie_header`. Step 2 FAIL. Step 3 implement (pre-render nothing; render per request is fine locally). Step 4 PASS with `tests/test_serve*.py`. Step 5 commit.
 
+### Task C1b: Ad keyword → interest (spec decision 12)
+
+**Files:** Modify `config/personalisation.yaml` (new `ad_keyword_interest`: keyword-map topic → interest; a row may narrow a topic by the keyword template's `needs` field, e.g. admission + `admission_ohne_abitur` → `no_abitur`, admission + `admission_first_degree` → `first_degree`; cost → `cost`; builder fills the rest from existing topics only), `pipeline/personalise/spec.py` (validate: topics exist in `config/keyword_templates.yaml`, interests exist), `pipeline/personalise/place.py` (new signal `keyword` + the programme's keyword map → interest; precedence profile > `intent` > keyword > default), `pipeline/serve/server.py` (read `utm_term` and `keyword`; canonical also on `utm_*`/`keyword` URLs); Test `tests/test_personalise_ad_keyword.py`
+
+**Interfaces:**
+- Produces: `keyword_interest(keyword: str, keyword_map: list[dict], table: dict) -> str | None` (case- and whitespace-insensitive exact match on `keyword`; unknown keyword or unmapped topic → None).
+- [ ] Step 1 tests: `test_ohne_abitur_keyword_gives_no_abitur`; `test_cost_keyword_gives_cost`; `test_unknown_keyword_default` (Review Focus 2: raw value never echoed or stored); `test_intent_beats_keyword`; `test_keyword_interest_not_offered_falls_through`; `test_spec_rejects_unknown_topic` (planted); `test_canonical_on_utm_url`. Step 2 FAIL. Step 3 implement. Step 4 PASS. Step 5 commit `Ad keyword picks the interest`.
+
 ### Task C2: Page script: consent bar, in-visit changes
 
 **Files:** Create `templates/personalise.js` (inlined by the template); Modify `templates/programme.html.j2`, `templates/page.css`; Test `tests/test_personalise_js.py` (headless: reuse `pipeline/browser.py`)
