@@ -8,7 +8,7 @@ config/settings.yaml, config/models.yaml, docs/case_slides.md and docs/loop_proo
                            is missing or unreadable; slides are split at "## "
   slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed,
                            {interests} {stages} {top_facts} filled in from config
-  GRAPHICS                 the small pictures a slide names with "graphic: <key>" (Graphviz DOT)
+  GRAPHICS / flow_html     the pictures a slide names with "graphic: <key>": Workbench chips, names from code
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
   step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
@@ -163,24 +163,76 @@ def slide_text(body: str) -> str:
     return text
 
 
-_DOT = ('digraph g {{ rankdir=LR; nodesep=0.25; ranksep=0.35; node [shape=box, style="rounded,filled", '
-        'fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"]; '
-        'edge [fontname="Helvetica", fontsize=10]; {} }}')
+# The slide pictures: rows of Workbench chips (app/theme.py .wb-slideflow / .wb-chip), every name read
+# from code or config so a picture follows the system. kind: "you" = the user acts, "agent" = an
+# agent or code step, "planned" = not built yet (dashed, like a not-built step elsewhere).
+def _how_items() -> list[tuple[str, str, str]]:
+    """Define → the create steps before Write (with their agents) → the build loop (its agents and
+    the check tiers in priority order) → the user's exceptions and Publish."""
+    from app.loop_view import AGENT_NODE
+    from pipeline.create import STEP_LABEL, STEP_ORDER
+    agents = {node: a.replace("_", " ") for a, node in AGENT_NODE.items()}
+    steps = " → ".join(STEP_LABEL[s] + (f" ({agents[f'step:{s}']})" if f"step:{s}" in agents else "")
+                       for s in STEP_ORDER if s != "write")
+    loop = ", ".join(a for node, a in agents.items() if node in fix_loop.LOOP_STEPS or node == "fresh_check")
+    tiers = " › ".join(tier_name(t) for t in ((load_yaml(ROOT / "config" / "build.yaml") or {})
+                                              .get("loop") or {}).get("tiers") or [])
+    return [("You define the page", "Workbench chat (" + agents.get("define", "chat") + ")", "you"),
+            ("Research and facts", steps, "agent"),
+            ("Build loop", f"{loop}\nchecks: {tiers}", "agent"),
+            ("You: exceptions, then Publish", "a stop card only when agents can't settle it", "you")]
 
 
-def _chain(*nodes: str, back: bool = False) -> str:
-    edges = " -> ".join(f'"{n}"' for n in nodes)
-    return _DOT.format(edges + (f' "{nodes[-1]}" -> "{nodes[0]}" [style=dashed];' if back else ";"))
+# plain words for the personalisation config keys the journey picture shows (a test fails on a
+# key without words, so a new channel or event shows up here)
+ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
+               "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
+               "model_ad": "a study-model ad", "brand_search": "a search for IU",
+               "known_lead": "a known lead", "cost_table_opened": "opens the cost table",
+               "model_link_opened": "opens a study model", "finder_finished": "finishes the study finder"}
+SECOND_WORDS = {"brochure": "second button: brochure", "advisor": "second button: talk to an advisor",
+                "none": "only the main button: Studienplatz sichern"}
 
 
-# the small pictures the slides can name with "graphic: <key>"
-GRAPHICS = {
-    "how": _chain("You give the\\npage request", "Agents build the page,\\nfact-check, run checks",
-                  "You review: approve\\nor fix exceptions", "Live"),
-    "journey": _chain("First discovery", "Deciding what\\nto study", "Deciding whether\\nto study with IU"),
-    "data_loop": _chain("Page goes live", "Data comes in", "Performance\\nwatched", "A/B tests",
-                        "Page improved", back=True),
-}
+def _journey_items() -> list[tuple[str, str, str]]:
+    """One chip per stage in config/personalisation.yaml: how a visitor arrives there and what the
+    page shows them."""
+    spec = load_yaml(ROOT / "config" / "personalisation.yaml") or {}
+    rules = (spec.get("signals") or {}).get("stage_rules") or {}
+    out = []
+    for stage, rule in (spec.get("stages") or {}).items():
+        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items() if v == stage]
+        moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
+        lines = []
+        if came:
+            lines.append("arrives from " + ", ".join(came))
+        if moved:
+            lines.append("or " + " / ".join(moved))
+        second = str((rule or {}).get("secondary") or "none")
+        lines.append("page: " + SECOND_WORDS.get(second, second))
+        out.append((stage.capitalize(), "\n".join(lines), "agent"))
+    return out
+
+
+def _data_items() -> list[tuple[str, str, str]]:
+    return [("Page live", "Publish (local)", "you"),
+            ("Refresh loop", "re-checks sources, rebuilds what changed", "agent"),
+            ("Tracker", "planned: local, simulated visitors", "planned"),
+            ("A/B tests", "planned: experiments", "planned"),
+            ("You approve the winner", "planned", "planned")]
+
+
+GRAPHICS = {"how": _how_items, "journey": _journey_items, "data_loop": _data_items}
+
+
+def flow_html(items: list[tuple[str, str, str]]) -> str:
+    """One row of chips joined by arrows; all text escaped."""
+    from html import escape
+    cls = {"you": "wb-chip wb-you", "agent": "wb-chip", "planned": "wb-chip wb-nb"}
+    chips = [f'<div class="{cls.get(k, "wb-chip")}"><b>{escape(t)}</b>'
+             f'<span>{"<br>".join(escape(x) for x in sub.split(chr(10)))}</span></div>'
+             for t, sub, k in items]
+    return '<div class="wb-slideflow">' + '<i class="wb-arrow">→</i>'.join(chips) + "</div>"
 
 
 def tier_name(tier: str) -> str:

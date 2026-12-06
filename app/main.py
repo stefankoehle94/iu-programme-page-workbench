@@ -1708,6 +1708,9 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
+SLIDE_HEIGHT = 540   # px: fits the longest slide (How we do it) at a 1280 px window
+
+
 def case_answer_box() -> None:
     """The case as slides from docs/case_slides.md: one at a time, Back / Next, "n / N". A missing
     file is one plain line, never a crash. Switched off by config/settings.yaml how_it_works.case_block."""
@@ -1721,14 +1724,15 @@ def case_answer_box() -> None:
         last = len(slides) - 1
         n = min(max(st.session_state.get("case_slide", 0), 0), last)
         title, body, graphic = slides[n]
-        st.subheader(title)
-        st.markdown(how_view.slide_text(body))
-        if graphic in how_view.GRAPHICS:
-            st.graphviz_chart(how_view.GRAPHICS[graphic])
+        with st.container(height=SLIDE_HEIGHT, border=False):     # same size on every slide
+            st.subheader(title)
+            st.markdown(how_view.slide_text(body))
+            if graphic in how_view.GRAPHICS:
+                st.html(how_view.flow_html(how_view.GRAPHICS[graphic]()))  # html-safe: flow_html escapes every text
 
         def go(step: int) -> None:
             st.session_state["case_slide"] = min(max(n + step, 0), last)
-        back, where, nxt, _ = st.columns([1, 0.6, 1, 7], gap="small", vertical_alignment="center")
+        back, where, nxt, _ = st.columns([2, 1, 2, 6], gap="small", vertical_alignment="center")
         back.button("Back", key="case_back", disabled=n == 0, on_click=go, args=(-1,))
         where.caption(f"{n + 1} / {len(slides)}")
         nxt.button("Next", key="case_next", disabled=n == last, on_click=go, args=(1,))
