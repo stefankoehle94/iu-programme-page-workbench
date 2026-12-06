@@ -144,8 +144,8 @@ interests:
     model_first: {rule: admits_without_abitur}    # rule names are code, the table is config
     slot: {kind: finder, preset: {abitur: nein}}
   working_professional:
-    needs: [{field: weekly_hours}]
-    hook: {topic: "studying alongside your job", from_fields: [weekly_hours, study_models]}
+    needs: [{field: study_models, value_contains: "Fernstudium"}]
+    hook: {topic: "studying alongside your job", from_fields: [study_models, duration]}
     move_up: cost_time
     model_first: {rule: part_time}
     slot: {kind: finder, preset: {working: ja}}
