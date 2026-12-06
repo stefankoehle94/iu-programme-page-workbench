@@ -482,8 +482,7 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
     st = _status_of(shift)
     dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
     saved = rep.get("layout_shift_block") if isinstance(rep.get("layout_shift_block"), dict) else None
-    legacy = saved is None and dec.get("blocked_by") == "no_layout_shift"   # round-1 reports
-    blocked = saved is not None or legacy
+    blocked = saved is not None
     items = [i for i in rep.get("open_checks") or []
              if not (isinstance(i, dict) and i.get("name") == "no_layout_shift")]
     if st == "fail":
@@ -502,7 +501,7 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
                 rep["status"] = "exception"
                 rep["decision"] = {**dec, "status": "exception", "blocked_by": "no_layout_shift",
                                    "reason": f"layout shift in a variation: {why}"}
-        elif saved is None or (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift":
+        elif (rep.get("decision") or {}).get("blocked_by") == "no_layout_shift":
             rep["decision"] = {**dec, "reason": f"layout shift in a variation: {why}"}
         rep["open_checks"] = items + [item]
         reason = f"Not released: layout shift in a variation ({why})"
@@ -517,22 +516,22 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
                             evidence={"report": report_rel, "open_checks": [item],
                                       "request_id": page_id, "failed": ["no_layout_shift"]})
         return True
-    if st == "pass" and blocked:
-        rep.pop("layout_shift_block", None)
-        if saved is not None and "decision" in saved:    # put back exactly what was there
-            for key, old in (("status", saved.get("status")), ("decision", saved.get("decision"))):
-                if old is None:
-                    rep.pop(key, None)
-                else:
-                    rep[key] = old
-        else:                                            # round-1 report: only "was" is known
-            was = (saved or {}).get("was") or (saved or {}).get("status")
-            rep["status"] = was if was and was != "exception" else "auto_released"
-            rep["decision"] = {**{k: v for k, v in dec.items() if k != "blocked_by"},
-                               "status": rep["status"],
-                               "reason": "layout shift no longer found in any view"}
-        rep["open_checks"] = items
-        for e in _shift_cards(decisions_dir, slug):
+    if st == "pass":
+        # a rebuild writes a fresh report without the saved block: open cards of this gate are
+        # still resolved, or publish stays refused by an orphan release_blocked card
+        cards = _shift_cards(decisions_dir, slug)
+        if not blocked and not cards:
+            return False
+        if blocked:
+            rep.pop("layout_shift_block", None)
+            if "decision" in saved:                      # put back exactly what was there
+                for key, old in (("status", saved.get("status")), ("decision", saved.get("decision"))):
+                    if old is None:
+                        rep.pop(key, None)
+                    else:
+                        rep[key] = old
+            rep["open_checks"] = items
+        for e in cards:
             append_decision(decisions_dir, slug, step="write", subject="run:write",
                             action="resolve", reason="No layout shift in any view any more.",
                             evidence={}, overrules=e["id"])

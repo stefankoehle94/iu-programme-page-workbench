@@ -68,9 +68,12 @@ def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -
 
 
 def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
-               recheck: dict | None = None, page_sha256: str | None = None) -> list[dict]:
+               recheck: dict | None = None, page_sha256: str | None = None,
+               has_variants: bool = False) -> list[dict]:
     """recheck: <page>/recheck.json from 'Re-run checks on this page'. Its results replace the
-    build's statuses only when it was made on this version of the page (same sha256)."""
+    build's statuses only when it was made on this version of the page (same sha256).
+    has_variants: the page has a variants block; its layout gate then always has a row (not run
+    when the page was not audited on its views)."""
     rows = []
     rounds = _rounds(report)
     if not rounds:
@@ -125,9 +128,10 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
         st = "note"
     rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
                      why="; ".join(lh.issues) if st != "pass" else "", issues=lh.issues))
-    if isinstance(lighthouse_result, dict) and "views" in lighthouse_result:   # a page with variations
+    if has_variants:                       # a page with variations: the gate is never hidden
         from pipeline.checks.lighthouse import check_no_layout_shift
-        ns = check_no_layout_shift(lighthouse_result, lighthouse_cfg or {})
+        ns = check_no_layout_shift(lighthouse_result if isinstance(lighthouse_result, dict) else None,
+                                   lighthouse_cfg or {})
         rows.append(_row("no_layout_shift", _status({"status": ns.status, "kind": ns.kind,
                                                       "passed": ns.passed}),
                          checked=ns.checked or "layout shift per view",

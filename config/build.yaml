@@ -776,7 +776,7 @@ check_fixes:
   hook_chips: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   tradeoff_numbers: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   same_facts_every_view: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
-  variant_spec_fits: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  variant_spec_fits: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   primary_cta_label: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   no_layout_shift: {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
   cta_roles: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}

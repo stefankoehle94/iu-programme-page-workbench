@@ -295,7 +295,8 @@ VIEW_FILE = re.compile(r"^[a-z0-9_]+-[a-z]+\.html$")     # <interest>-<stage>.ht
 
 class _LocalServer:
     """A local server for one Lighthouse run: GET /audit/<slug>/ returns
-    data/pages/<slug>/default.html exactly as built. Nothing else is served (and an empty /favicon.ico). Bound to
+    data/pages/<slug>/default.html exactly as built; /audit/<slug>/.views/<interest>-<stage>.html
+    a rendered view of it. Nothing else is served (and an empty /favicon.ico). Bound to
     127.0.0.1 on a free port; standard library only (the old test server was removed with
     the scope reduction, 2026-12-02)."""
 

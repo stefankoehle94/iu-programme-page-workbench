@@ -14,3 +14,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-06 · sha256 4cf40af93b994e5dd32b26757cd7668471921ded75dd23c2d1301f20801994e6 · B2 fix: Variations group status comes from its hidden members (pass, not not_run)
 - 2026-12-06 · sha256 cffcaa7198a17a98e3d5e375c5373fa8eb21784567225c0f19a6835736652309 · B3: no_layout_shift catalogue row in config/build.yaml (config hash only)
 - 2026-12-06 · sha256 416b2af912c0e1e34941c80196de7a97ab91327125588fedc40e9aa6badcca2b · B3 fix round 1: no_layout_shift owner/action in config/build.yaml (config hash only)
+- 2026-12-06 · sha256 25649a2610eaaa10b103212cb2cc057b0bba6c7613a17c20ff4594e2f1990753 · Part B final review: a variants page with no per-view Lighthouse result shows no_layout_shift as not run, so its Variations group is not_run (was a hidden pass); build.yaml hash moved by the variant_spec_fits action

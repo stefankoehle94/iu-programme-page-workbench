@@ -128,8 +128,10 @@ def check_numbers(page: dict, facts_by_id: dict) -> CheckResult:
             hits += [n for n in missing if n not in hits]
     # calculator rows (an interactive block): the price shown must be a number of a fact it cites
     for r in (page.get("interactive") or {}).get("rows") or []:
-        known = {_num_value(n) for fid in r.get("fact_ids") or [] for n in _fact_numbers(facts_by_id.get(fid))}
-        if r.get("price") is not None and _num_value(str(r["price"])) not in known:
+        known = {v for fid in r.get("fact_ids") or [] for n in _fact_numbers(facts_by_id.get(fid))
+                 if (v := _num_value(n)) is not None}           # an unparseable number is not known
+        price = _num_value(str(r["price"])) if r.get("price") is not None else None
+        if r.get("price") is not None and (price is None or price not in known):
             issues.append(f"calculator row {r.get('label', '')}: price {r['price']} not in the cited facts")
             hits.append(str(r["price"]))
     # title and meta description cite nothing themselves: their numbers must come from a

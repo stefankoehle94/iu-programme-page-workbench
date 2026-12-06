@@ -79,7 +79,7 @@ def _row_statuses(inputs: dict, build_cfg: dict, rules: dict, glossary: dict) ->
     rows = [{"name": c.name, "status": status(c)} for c in gates + [fit, top, read, lh] + shift]
     rows.append({"name": "seo", "status": seo_status})
     cat = build_cfg.get("checks") or {}
-    out = {r["name"]: r["status"] for r in catalogue_rows(rows, cat) if r["name"] in cat}
+    out = {r["name"]: r["status"] for r in catalogue_rows(rows, cat, "variants" in page) if r["name"] in cat}
     # a hidden_unless_fail row is left out only while it passes
     return {k: out.get(k, "pass") for k in cat}
 

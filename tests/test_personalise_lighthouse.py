@@ -270,11 +270,13 @@ def test_workbench_row_maps_an_unknown_status_to_not_run_and_follows_the_catalog
     from pipeline.build.inputs import load_build_config
     doc = _doc(tmp_path, cfg)
     bcfg = load_build_config()
-    rows = collapse([r for r in check_rows({}, doc, cfg) if r["name"] != "build_checks"], bcfg)
+    rows = collapse([r for r in check_rows({}, doc, cfg, has_variants=True)
+                     if r["name"] != "build_checks"], bcfg)
     assert not [r for r in rows if r.get("name") == "no_layout_shift"]        # passes: hidden
     bad = json.loads(json.dumps(doc))
     bad["views"]["cost-comparing"]["results"]["mobile"]["metrics"]["cls"] = 0.2
-    shown = [r for r in collapse([r for r in check_rows({}, bad, cfg) if r["name"] != "build_checks"], bcfg)
+    shown = [r for r in collapse([r for r in check_rows({}, bad, cfg, has_variants=True)
+                                  if r["name"] != "build_checks"], bcfg)
              if r.get("name") == "no_layout_shift"]
     assert shown and shown[0]["status"] == "fail"
 
@@ -384,13 +386,14 @@ def test_lighthouse_fix_with_layout_shift_blocks_the_release(tmp_path):
     assert len(_open_blocks(root, slug)) == 1 and out["request_id"] == pid
 
 
-def test_page_checks_row_check_is_not_the_recheck_branch():
-    """(renamed) check_rows adds the row only for a result that has views."""
+def test_layout_row_follows_the_variants_block_not_the_lighthouse_result():
+    """The gate has a row on every page with a variants block (not run when it was never audited
+    on its views, also with no Lighthouse result at all), and none on a page without."""
     from app.page_checks import check_rows
     cfg = load_lighthouse_config()
-    rows = check_rows({}, {"results": {}, "views": {}}, cfg)
-    row = next(r for r in rows if r["name"] == "no_layout_shift")
-    assert row["status"] == "not_run"
+    for lh in (None, {"results": {}}, {"results": {}, "views": {}}):
+        row = next(r for r in check_rows({}, lh, cfg, has_variants=True) if r["name"] == "no_layout_shift")
+        assert row["status"] == "not_run"
     assert "no_layout_shift" not in [r["name"] for r in check_rows({}, {"results": {}}, cfg)]
 
 
@@ -458,3 +461,28 @@ def test_malformed_report_and_decision_entries_do_not_crash(tmp_path):
     assert rep["status"] == "auto_released"
     nr = not_run("no_layout_shift", "gate", "no data", {"views": 0})
     assert apply_layout_shift_gate({"status": "auto_released"}, nr, "s", "pid", "r.json", d, {}) is False
+
+
+def test_a_layout_pass_after_a_rebuild_resolves_the_orphan_card_and_publish_is_allowed(tmp_path):
+    """A rebuild writes a fresh report without layout_shift_block; the card it left must still
+    be resolved by the next passing audit, or publish stays refused."""
+    from app.refresh_view import version_ready
+    from pipeline.build import command
+    from pipeline.decisions import load_decisions, open_exceptions
+    root, pid, folder, slug = _variants_demo(tmp_path)
+    command.recheck_page(pid, root=root, audit=_fake_audit({"cost-comparing": 0.2}))
+    assert len(_open_blocks(root, slug)) == 1
+    rep = json.loads((folder / "report.json").read_text("utf-8"))
+    for k in ("layout_shift_block", "open_checks"):          # what build() writes: none of the block
+        rep.pop(k, None)
+    rep["status"] = "auto_released"
+    rep["decision"] = {"status": "auto_released"}
+    (folder / "report.json").write_text(json.dumps(rep), encoding="utf-8")
+    command.recheck_page(pid, root=root, audit=_fake_audit({}))
+    assert not _open_blocks(root, slug)
+    version = folder / "versions" / "v1"
+    version.mkdir(parents=True)
+    (version / "report.json").write_text(json.dumps({"status": "auto_released"}), encoding="utf-8")
+    exc = open_exceptions(load_decisions(root / "data" / "decisions", slug))
+    assert version_ready(root, slug, "v1", exc, {"id": "none"})[0]
+    assert json.loads((folder / "report.json").read_text("utf-8"))["status"] == "auto_released"

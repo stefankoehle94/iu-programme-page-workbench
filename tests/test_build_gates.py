@@ -253,3 +253,12 @@ def test_run_gates_does_not_change_its_inputs(env):
     before = copy.deepcopy(page)
     gates(page, env)
     assert page == before
+
+
+def test_calculator_price_that_cannot_be_read_is_an_issue_not_a_known_number():
+    page = fx.good_page()
+    facts = fx.facts_by_id()
+    facts = {**facts, "f_odd": {"id": "f_odd", "field": "price", "value": "x", "quote": "Preis 1,2,3 Euro"}}
+    page["interactive"] = {"kind": "calculator", "rows": [
+        {"label": "Fernstudium", "price": "bald", "months": 48, "fact_ids": ["f_odd"]}]}
+    assert not check_numbers(page, facts).passed

@@ -256,7 +256,7 @@ def test_wrong_primary_label_fails_in_every_view(env):
     p = swap_page()
     p["cta"]["label"] = "Jetzt bewerben"
     res = gates(p, env, spec=SPEC)["primary_cta_label"]
-    assert status(res) == "fail" and any(i.startswith("view ") for i in res.issues)
+    assert status(res) == "fail" and any(i.startswith(("view ", "views ", "in all views: ")) for i in res.issues)
 
 
 def test_variants_page_without_facts_input_is_not_run_never_pass(env):
@@ -309,3 +309,26 @@ def test_variations_group_fails_or_not_run_from_its_members():
 
 def test_no_variations_group_on_a_page_without_variants():
     assert _group(_rows(du="pass")) is None
+
+
+# ---------- final review: a gate that never ran is not hidden ----------
+
+def test_variants_page_without_a_layout_result_is_not_run_and_the_group_follows():
+    from pipeline.build.loop import catalogue_rows, group_checks
+    cfg = fx.real_build_cfg()
+    rows = _rows(**{n: "pass" for n in NAMES if n != "no_layout_shift"})
+    cat = {r["name"]: r for r in catalogue_rows(rows, cfg["checks"], True)}
+    assert cat["no_layout_shift"]["status"] == "not_run"
+    g = next(g for g in group_checks(rows, cfg["check_groups"], cfg["checks"], True)
+             if g["key"] == "variations")
+    assert g["status"] == "not_run"
+    assert not any(r["name"] == "no_layout_shift"
+                   for r in catalogue_rows(rows, cfg["checks"], False))          # no variants block: no row
+
+
+def test_group_status_counts_a_listed_row_the_catalogue_does_not_know():
+    from pipeline.build.loop import group_checks
+    cat = {"a": {"label": "A", "members": ["a"]}}
+    groups = [{"key": "g", "label": "G", "checks": ["a", "raw"]}]
+    out = group_checks([{"name": "a", "status": "pass"}, {"name": "raw", "status": "fail"}], groups, cat)
+    assert out[0]["status"] == "fail"

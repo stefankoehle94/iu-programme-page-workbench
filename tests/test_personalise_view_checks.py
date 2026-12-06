@@ -98,9 +98,9 @@ def test_issue_names_view(env):
     page["variants"]["steps"]["broken"] = {"label": "Melden Sie sich an", "href": "#x"}
     tone = view_gates(page, env)["tone_voice"]
     assert status(tone) == "fail"
-    assert any(i.startswith("view cost × comparing: ") for i in tone.issues)
-    assert not any(i.startswith("view cost × exploring: ") for i in tone.issues)
-    assert not any(i.startswith("view cost × deciding: ") for i in tone.issues)
+    named = [i for i in tone.issues if "cost × comparing" in i]
+    assert named and all(i.startswith("views default × comparing, cost × comparing: ") for i in named)
+    assert not any("exploring" in i or "deciding" in i for i in tone.issues)
 
 
 def test_bad_number_in_arm_block_names_the_arm(env):
@@ -135,9 +135,9 @@ def test_judge_rejected_alt_hook_fails_only_its_views(env):
     res = view_gates(page, env, judge=judge)
     issues = res["claims_cited"].issues
     assert status(res["claims_cited"]) == "fail"
-    assert issues and all(i.startswith("view cost × ") for i in issues)
-    assert len(issues) == 3                          # all three stages of the cost view
-    assert all("hook:default" in i for i in issues)  # the view's hook is checked as the hero hook
+    assert len(issues) == 1                          # said once, naming the three views of cost
+    assert issues[0].startswith("views cost × exploring, cost × comparing, cost × deciding: ")
+    assert "hook:cost" in issues[0] and "hook:default" not in issues[0]   # the id the reviser knows
 
 
 def test_judge_is_not_called_again_and_not_changed(env):
@@ -231,3 +231,62 @@ def test_caller_html_edit_on_the_default_view_is_caught(env):
     tone = next(g for g in res if g.name == "tone_voice")
     assert status(tone) == "fail" and tone.issues[0].startswith("view default × exploring: ")
     assert tone.input["views"] == 6                       # the extra html check is not an extra view
+
+
+# ---------- final review: merged findings, one line per shared issue ----------
+
+def _tone(issues_findings, name="tone_voice"):
+    from pipeline.checks.text import CheckResult
+    return CheckResult(name, "gate", not issues_findings, None, [i for i, _ in issues_findings],
+                       input={"findings": [f for _, f in issues_findings]})
+
+
+def test_merged_findings_come_from_every_view_and_stay_aligned_with_the_issues():
+    from pipeline.build.loop import _tone_split
+    from pipeline.personalise.view_checks import _merge
+    soft = ("Satz 1: zu vage", {"rule": "vague_filler", "evidence": "irgendwie"})
+    hard = ("Hook: Sie", {"rule": "du", "evidence": "Sie"})
+    rows = [("view default × exploring", False, _tone([soft])),
+            ("view cost × exploring", False, _tone([soft, hard]))]
+    res = _merge("tone_voice", rows, [])
+    assert [f["rule"] for f in res.input["findings"]] == ["vague_filler", "du"]   # deduplicated
+    assert len(res.input["findings"]) == len(res.issues) == 2
+    split = _tone_split(res, ("du", "no_pressure"))
+    assert len(split["hard"]) == 1 and "Sie" in split["hard"][0] and len(split["soft"]) == 1
+    only_soft = _merge("tone_voice", [("view a", False, _tone([soft])), ("view b", False, _tone([soft]))], [])
+    assert _tone_split(only_soft, ("du", "no_pressure"))["hard"] == []             # waivable
+
+
+def test_a_hard_finding_only_in_a_non_default_view_is_seen_by_the_loop(env):
+    from pipeline.build.loop import _tone_split
+    page = with_variants(fx.good_page(), arms=False)
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]["text"] = "Melden Sie sich an"
+    tone = view_gates(page, env)["tone_voice"]
+    assert status(tone) == "fail"
+    assert any(f["rule"] == "du" for f in tone.input["findings"])
+    assert len(tone.input["findings"]) == len(tone.issues)
+    assert _tone_split(tone, ("du", "no_pressure"))["hard"]
+
+
+def test_a_shared_issue_is_one_line_naming_its_views_and_a_specific_one_names_its_view():
+    from pipeline.checks.text import CheckResult
+    from pipeline.personalise.view_checks import _merge
+    def r(*issues):
+        return CheckResult("c", "gate", False, None, list(issues))
+    rows = [("view default × exploring", False, r("shared")),
+            ("view cost × exploring", False, r("shared", "only cost")),
+            ("view cost × deciding", False, r("shared"))]
+    res = _merge("c", rows, [])
+    assert res.issues == ["in all views: shared", "view cost × exploring: only cost"]
+    part = _merge("c", rows[:2] + [("view x × y", False, CheckResult("c", "gate", True, None, []))], [])
+    assert part.issues == ["views default × exploring, cost × exploring: shared",
+                           "view cost × exploring: only cost"]
+
+
+def test_slot_tool_arm_of_the_default_kind_is_not_a_second_view():
+    from pipeline.personalise.view_checks import _view_list
+    page = with_variants(fx.good_page())
+    page["variants"]["slots"]["slot_tool"]["arm_blocks"]["finder"] = {"kind": "finder", "questions": []}
+    labels = [lbl for _, _, _, lbl in _view_list(page)]
+    assert any("slot_tool=calculator" in lbl for lbl in labels)
+    assert not any("slot_tool=finder" in lbl for lbl in labels)

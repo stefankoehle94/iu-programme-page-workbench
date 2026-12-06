@@ -633,7 +633,12 @@ def page_detail(prog: dict, row: dict) -> None:
         recheck = json.loads((row["path"].parent / "recheck.json").read_text("utf-8"))
     except (OSError, ValueError):
         recheck = None
-    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha)
+    try:
+        has_variants = "variants" in json.loads((row["path"].parent / "page.json").read_text("utf-8"))
+    except (OSError, ValueError, TypeError):
+        has_variants = False
+    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha,
+                                    has_variants=has_variants)
     try:                                   # sentence ids in findings -> the sentences themselves
         from pipeline.build.gates import _sentences
         pj = json.loads((row["path"].parent / "page.json").read_text("utf-8"))
