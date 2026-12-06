@@ -56,33 +56,96 @@ def test_nav_html_follows_the_dict_order():
     assert html.index("screen=b") < html.index("screen=a")
 
 
-# ---- case answer ----
+# ---- case slides ----
 
 def _doc_sections():
-    body = (ROOT / "docs" / "case_answer.md").read_text("utf-8")
+    body = (ROOT / "docs" / "case_slides.md").read_text("utf-8")
     return [m.strip() for m in re.findall(r"^## (.+)$", body, re.M)]
 
 
-def test_case_answer_parses_title_and_every_section():
-    title, sections = how_view.case_answer(ROOT / "docs" / "case_answer.md")
-    assert title and [h for h, _ in sections] == _doc_sections()
-    assert all(b.strip() for _, b in sections)
+def _slide_titles_on_screen(at):
+    return [h.value for h in at.subheader]
+
+
+def test_case_slides_are_seven_in_the_planned_order():
+    slides = how_view.case_slides(ROOT / "docs" / "case_slides.md")
+    assert [t for t, _, _ in slides] == _doc_sections() and len(slides) == 7
+    assert all(b.strip() for _, b, _ in slides)
 
 
 def test_missing_or_unreadable_case_doc_is_none(tmp_path):
-    assert how_view.case_answer(tmp_path / "nope.md") is None
+    assert how_view.case_slides(tmp_path / "nope.md") is None
     bad = tmp_path / "bad.md"
     bad.write_bytes(b"\xff\xfe\x00bad")
-    assert how_view.case_answer(bad) is None
+    assert how_view.case_slides(bad) is None
     empty = tmp_path / "empty.md"
     empty.write_text("   ", "utf-8")
-    assert how_view.case_answer(empty) is None
+    assert how_view.case_slides(empty) is None
 
 
-def test_screen_shows_every_section_title_of_the_doc(root):  # noqa: F811
-    text = _text(_run(screen="how"))
-    for h in _doc_sections():
-        assert h in text
+def test_screen_opens_on_slide_one_with_back_disabled(root):  # noqa: F811
+    at = _run(screen="how")
+    assert how_view.case_slides()[0][0] in _slide_titles_on_screen(at)
+    assert not any(t in _slide_titles_on_screen(at) for t, _, _ in how_view.case_slides()[1:])
+    assert at.button(key="case_back").disabled and not at.button(key="case_next").disabled
+    assert "1 / 7" in _text(at)
+
+
+def test_next_and_back_walk_the_slides_and_stop_at_the_ends(root):  # noqa: F811
+    slides = how_view.case_slides()
+    at = _run(screen="how")
+    for i in range(1, 7):
+        at.button(key="case_next").click().run()
+        assert slides[i][0] in _slide_titles_on_screen(at) and f"{i + 1} / 7" in _text(at)
+    assert at.button(key="case_next").disabled and not at.button(key="case_back").disabled
+    at.button(key="case_back").click().run()
+    assert slides[5][0] in _slide_titles_on_screen(at) and "6 / 7" in _text(at)
+
+
+def test_a_stale_slide_index_is_clamped(root):  # noqa: F811
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["screen"] = "how"
+    at.session_state["case_slide"] = 99
+    at.run()
+    assert not at.exception and "7 / 7" in _text(at)
+
+
+def test_labels_and_source_paths_are_hidden_on_the_screen(root):  # noqa: F811
+    slides = how_view.case_slides()
+    raw = "\n".join(b for _, b, _ in slides)
+    assert "[built]" in raw and "docs/" in raw                    # they stay in the file
+    at = _run(screen="how")
+    for i, (_, body, _) in enumerate(slides):
+        shown = how_view.slide_text(body)
+        assert shown in _text(at) and body not in _text(at)
+        assert not re.search(r"\[(built|being built|planned|given)\]", shown)
+        assert not re.search(r"\([^()]*\b(?:docs|config|pipeline|app)/", shown)
+        if i < 6:
+            at.button(key="case_next").click().run()
+
+
+def test_slide_text_strips_labels_and_paths_only():
+    body = "- A claim. **[built]** (docs/a.md, config/b.yaml)\n- Keep (this) **[planned]**\n  - sub"
+    assert how_view.slide_text(body) == "- A claim.\n- Keep (this)\n  - sub"
+
+
+def test_every_graphic_key_in_the_doc_is_drawn():
+    keys = [g for _, _, g in how_view.case_slides() if g]
+    assert keys and set(keys) <= set(how_view.GRAPHICS)
+    for dot in how_view.GRAPHICS.values():
+        assert "rankdir=LR" in dot and "->" in dot
+
+
+def test_a_slide_shows_its_picture_and_an_unknown_key_none(root, monkeypatch, tmp_path):  # noqa: F811
+    at = _run(screen="how")
+    other = len(at.get("graphviz_chart"))                         # the screen's own two pictures
+    at.button(key="case_next").click().run()                      # slide 2 has the "how" picture
+    assert len(at.get("graphviz_chart")) == other + 1
+    doc = tmp_path / "s.md"
+    doc.write_text("## One\ngraphic: nope\n- text\n", "utf-8")
+    assert how_view.case_slides(doc) == [("One", "- text", "nope")]
+    monkeypatch.setattr(how_view, "CASE_DOC", doc)
+    assert len(_run(screen="how").get("graphviz_chart")) == other
 
 
 def test_screen_with_missing_doc_says_so_once_and_does_not_crash(root, monkeypatch, tmp_path):  # noqa: F811

@@ -296,10 +296,10 @@ def _with_case_block(monkeypatch, on: bool):
 def test_screen_shows_the_case_block_when_on_and_all_of_it_goes_when_off(root, monkeypatch):  # noqa: F811
     _with_case_block(monkeypatch, True)
     on = _text(_run(screen="how"))
-    assert how_view.case_answer()[0] in on and all(h in on for h in _doc_sections())
+    assert how_view.case_slides()[0][0] in on
     _with_case_block(monkeypatch, False)
     off = _text(_run(screen="how"))
-    assert how_view.case_answer()[0] not in off and not any(h in off for h in _doc_sections())
+    assert how_view.case_slides()[0][0] not in off and not any(h in off for h in _doc_sections())
     assert how_view.INPUT_TITLE in off and "Why you can trust it" in off
 
 
@@ -318,7 +318,7 @@ def test_screen_shows_checks_agents_and_evals(root):  # noqa: F811
 # ---- the case doc: every claim labelled, every named file real ----
 
 def _doc():
-    return (ROOT / "docs" / "case_answer.md").read_text("utf-8")
+    return (ROOT / "docs" / "case_slides.md").read_text("utf-8")
 
 
 def items_of(body: str) -> list[str]:
@@ -335,18 +335,16 @@ def items_of(body: str) -> list[str]:
     return ["\n".join(i) for i in items]
 
 
-CLAIM_SECTIONS = ("How we do it", "How it connects to data and improves over time", "What success means",
-                  "IU's five principles, and where the code enforces them", "Assumptions")
+MAX_BULLETS = 4                       # per slide, top level (sub-bullets are free)
 
 
 def claim_items(sections) -> list[tuple[str, str]]:
-    return [(h, it) for h, body in sections if h in CLAIM_SECTIONS for it in items_of(body)]
+    return [(h, it) for h, body in sections for it in items_of(body)]
 
 
 def unlabelled_items(sections) -> list[str]:
-    """Claims without one of the four labels (an assumption states a Why; its parts carry labels)."""
-    return [it for h, it in claim_items(sections)
-            if not (h == "Assumptions" and "Why:" in it) and not any(lab in it for lab in LABELS)]
+    """Claims without one of the four labels."""
+    return [it for _, it in claim_items(sections) if not any(lab in it for lab in LABELS)]
 
 
 def unplanned_items(sections) -> list[str]:
@@ -356,25 +354,50 @@ def unplanned_items(sections) -> list[str]:
 
 
 def _sections():
-    return how_view.case_answer()[1]
+    return [(t, b) for t, b, _ in how_view.case_slides()]
 
 
 def test_every_claim_in_the_case_doc_carries_a_label():
-    assert {h for h, _ in claim_items(_sections())} == set(CLAIM_SECTIONS)
+    assert len({h for h, _ in claim_items(_sections())}) == 7
     assert unlabelled_items(_sections()) == []
-    assert unlabelled_items([("How we do it", "- A claim with no label\n- Another **[built]**")]) \
+    assert unlabelled_items([("Slide", "- A claim with no label\n- Another **[built]**")]) \
         == ["- A claim with no label"]
 
 
 def test_a_planned_claim_names_the_file_that_plans_it():
     assert unplanned_items(_sections()) == []
-    assert unplanned_items([("Assumptions", "- x **[planned]** (docs/nowhere.md)")]) \
+    assert unplanned_items([("Slide", "- x **[planned]** (docs/nowhere.md)")]) \
         == ["- x **[planned]** (docs/nowhere.md)"]
 
 
-def test_every_assumption_has_why():
-    assumptions = [it for h, it in claim_items(_sections()) if h == "Assumptions"]
-    assert assumptions and all("Why:" in it for it in assumptions)
+def too_long_slides(sections) -> list[str]:
+    """Slides with more than MAX_BULLETS top-level bullets."""
+    return [h for h, body in sections if len(items_of(body)) > MAX_BULLETS]
+
+
+def test_slides_are_short():
+    assert too_long_slides(_sections()) == []
+    assert too_long_slides([("S", "\n".join(f"- {i}" for i in range(5)))]) == ["S"]
+
+
+def test_the_check_kinds_on_slide_two_follow_the_tiers_of_the_config():
+    slide = how_view.slide_text(_sections()[1][1])
+    names = [how_view.tier_name(t) for t in BUILD["loop"]["tiers"]]
+    assert [slide.index(n + ":") for n in names] == sorted(slide.index(n + ":") for n in names)
+    assert "planted error" in slide
+
+
+def test_the_principles_slide_quotes_the_five_principles_word_for_word():
+    brief = (ROOT / "docs" / "principles.md").read_text("utf-8")
+    principles = re.findall(r"^\d\. (.+)$", brief.split("## Our rules")[0], re.M)
+    assert len(principles) == 5
+    slide = _sections()[2][1]
+    assert all(p in slide for p in principles)
+
+
+def test_no_slide_mentions_langgraph_or_our_answer():
+    text = " ".join(b for _, b in _sections()).lower()
+    assert "langgraph" not in text and "our answer" not in text and "my answer" not in text
 
 
 def test_every_file_the_case_doc_names_exists():

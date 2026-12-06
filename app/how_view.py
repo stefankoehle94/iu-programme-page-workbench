@@ -2,10 +2,11 @@
 needed, the agent table, the evals per create step, the build loop step by step, the checks and
 why you can trust it. Everything is read from code and files: LOOP_STEPS / LOOP_WHY
 (pipeline/build/fix_loop.py), AGENT_* and STEP_EVALS (app/loop_view.py), config/build.yaml,
-config/settings.yaml, config/models.yaml, docs/case_answer.md and docs/loop_proof.yaml.
+config/settings.yaml, config/models.yaml, docs/case_slides.md and docs/loop_proof.yaml.
 
-  case_answer(path)        (title, [(heading, markdown)]) from the doc, or None if it is missing
-                           or unreadable; sections are split at "## "
+  case_slides(path)        [(title, markdown, graphic key or None)] from the doc, or None if it
+                           is missing or unreadable; slides are split at "## "
+  slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
   step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
@@ -17,6 +18,7 @@ config/settings.yaml, config/models.yaml, docs/case_answer.md and docs/loop_proo
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from app.page_checks import NAMES
@@ -24,9 +26,9 @@ from pipeline.build import fix_loop
 from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_DOC = ROOT / "docs" / "case_answer.md"
+CASE_DOC = ROOT / "docs" / "case_slides.md"
 PROOF = ROOT / "docs" / "loop_proof.yaml"
-MISSING = "The case answer (docs/case_answer.md) could not be read, so it is not shown."
+MISSING = "The case slides (docs/case_slides.md) could not be read, so it is not shown."
 NR = "not recorded"
 
 TIER_NAMES = {"hard_gate": "Hard gates", "facts": "Facts", "style_guide": "Style guide",
@@ -108,28 +110,56 @@ def step_eval_rows() -> list[tuple[str, list[tuple[str, str, str, str]]]]:
     return [(STEP_LABEL[s], list(loop_view.STEP_EVALS.get(s, []))) for s in STEP_ORDER]
 
 
-def case_answer(path: Path | None = None):
-    """(title, [(heading, body)]) from the markdown doc; None when it cannot be read."""
+def case_slides(path: Path | None = None):
+    """[(title, body, graphic)] from the markdown doc, one per "## " section; None when it cannot
+    be read or has no slide. A line "graphic: <key>" is taken out of the body."""
     try:
         text = Path(path or CASE_DOC).read_text("utf-8")
     except (OSError, ValueError):
         return None
-    lines, title, sections, cur = [], None, [], None
-    in_comment = False
+    cur, slides, in_comment = None, [], False
     for line in text.splitlines():
         if in_comment or line.lstrip().startswith("<!--"):
             in_comment = "-->" not in line
-            continue
-        if line.startswith("## "):
-            cur = (line[3:].strip(), [])
-            sections.append(cur)
-        elif line.startswith("# ") and title is None:
-            title = line[2:].strip()
+        elif line.startswith("## "):
+            cur = {"title": line[3:].strip(), "lines": [], "graphic": None}
+            slides.append(cur)
+        elif cur is not None and line.startswith("graphic:"):
+            cur["graphic"] = line.split(":", 1)[1].strip()
         elif cur is not None:
-            cur[1].append(line)
-    out = [(h, "\n".join(b).strip()) for h, b in sections]
-    out = [(h, b) for h, b in out if h and b]
-    return (title or "The case and our answer", out) if out else None
+            cur["lines"].append(line)
+    out = [(c["title"], "\n".join(c["lines"]).strip(), c["graphic"]) for c in slides]
+    out = [x for x in out if x[0] and x[1]]
+    return out or None
+
+
+_LABEL = re.compile(r"\s*\**\[(?:built|being built|planned|given)\]\**")
+_SOURCE = re.compile(r"\s*\([^()]*(?:\b(?:docs|config|pipeline|app|tests|transcripts)/|LEARNINGS\.md)[^()]*\)")
+
+
+def slide_text(body: str) -> str:
+    """What the slide shows: the labels and the file paths in parentheses stay in the doc only."""
+    return re.sub(r"[ \t]+\n", "\n", _SOURCE.sub("", _LABEL.sub("", body)))
+
+
+_DOT = ('digraph g {{ rankdir=LR; nodesep=0.25; ranksep=0.35; node [shape=box, style="rounded,filled", '
+        'fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"]; '
+        'edge [fontname="Helvetica", fontsize=10]; {} }}')
+
+
+def _chain(*nodes: str, back: bool = False) -> str:
+    edges = " -> ".join(f'"{n}"' for n in nodes)
+    return _DOT.format(edges + (f' "{nodes[-1]}" -> "{nodes[0]}" [style=dashed];' if back else ";"))
+
+
+# the small pictures the slides can name with "graphic: <key>"
+GRAPHICS = {
+    "how": _chain("You give the\\npage request", "Agents build the page,\\nfact-check, run checks",
+                  "You review: approve\\nor fix exceptions", "Live"),
+    "journey": _chain("First discovery", "Deciding what\\nto study", "Deciding whether\\nto study with IU"),
+    "data_loop": _chain("Page goes live", "Data comes in", "Performance\\nwatched", "A/B tests",
+                        "Page improved", back=True),
+}
 
 
 def tier_name(tier: str) -> str:
