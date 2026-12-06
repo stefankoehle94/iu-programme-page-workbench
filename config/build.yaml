@@ -605,7 +605,7 @@ checks:
     label: "One clear next step"
     group: structure
     members: [one_primary_cta]
-    ui_line: "One next step: the same brochure button, at most 3 times."
+    ui_line: "One next step: the same „Studienplatz sichern“ button, at most 3 times."
     threshold: "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)"
     pass_example: "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it."
     fail_example: "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."

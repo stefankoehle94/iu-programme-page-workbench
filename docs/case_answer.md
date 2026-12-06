@@ -1,8 +1,14 @@
 # The case and our answer
 
 <!-- Shown at the top of the Workbench's How it works screen (app/main.py how_it_works_screen).
-     First draft 2026-12-06 (the user: "create it for now and later we can refine it").
-     Edit freely: the screen shows this file as it is. Sections are split at "## ". -->
+     v2 2026-12-06 (the user: "Give me a first version, then we can update").
+     Edit freely: the screen shows this file as it is. Sections are split at "## ".
+     The whole block can be switched off: config/settings.yaml how_it_works.case_block.
+     RULE: invent nothing. Every claim says which it is: built (in code or config today),
+     being built (personalisation), planned (a committed plan file, named) or given (the user's
+     own statement for this case). A claim with none of these does not belong here.
+     tests/test_how_it_works_v2.py checks that every file named below exists and that every
+     interest and stage in config/personalisation.yaml is named in this file. -->
 
 ## The question
 IU asked: build a pipeline that produces programme detail pages (text and images) for five bachelor
@@ -12,9 +18,27 @@ personalisation, a readme and how you worked. IU looks at how we think and work:
 pipeline you trust beats a beautiful page you cannot explain."
 
 ## Our answer in one line
-A local Workbench where agents research, fact-check, write and check every programme page, and the
-user only defines the page, answers real exceptions and marks a version live. Every claim on a page
-traces to a source, and every check is proven by a planted error before it counts.
+A local Python workbench where agents research, fact-check, write and check programme pages. The
+user defines the page, answers the exceptions the agents cannot settle, and marks a version live.
+**[built]**
+
+Every claim on a page traces to a source, and every check is proven by a planted error before it
+counts. **[built]** (docs/principles.md, pipeline/build/evals.py)
+
+Labels used on this screen: **[built]** in code or config today; **[being built]** personalisation,
+Part A is merged, the rest is in a plan; **[planned]** in a committed plan file, named; **[given]**
+the user's own statement for this case.
+
+## How we do it
+- Plain Python, no LangGraph. **[built]** We tried LangGraph on the build loop (2026-12-03): it added
+  nothing the named loop steps did not already give, so we stayed with Python
+  (transcripts/2026-12-03_loop-steps.md, LEARNINGS.md). The user restated this decision for this screen
+  (2026-12-06). **[given]**
+- Multi-agent. **[built]** Each agent has one job; the table "Agents running" below shows, from
+  code and config, what each does, why it exists, which evals check it and what happens when it fails.
+- Code checks run first and the judge reads only the sentences that changed. **[built]**
+  (pipeline/build/fix_loop.py) Which model each agent uses is in config/models.yaml and shown in
+  the table.
 
 ## Who the pages are for
 People deciding whether to study a programme at IU. Before they apply, they need five answers:
@@ -24,41 +48,92 @@ People deciding whether to study a programme at IU. Before they apply, they need
 4. Is it recognised? (state recognition, accreditation, professional title)
 5. Where does it lead? (careers, next degree)
 
-Every page is built around these five questions.
+Every page is built around these five questions. **[built]** (config/settings.yaml top_facts, the
+"Top facts on the page" check)
+
+Where a visitor is in the journey changes the page. **[being built]**
+- Part A is merged. **[built]** config/personalisation.yaml defines the interests (default,
+  no_abitur, working_professional, career_changer, first_degree, cost) and the stages (exploring,
+  comparing, deciding). The writer writes one hook per interest, and the hook check
+  (hook_framing) runs on every one. A variation moves one section up, reorders the study-model cards
+  and offers a different tool; it never removes a section or a fact. The main button stays
+  "Studienplatz sichern" and only the second button changes by stage; the exception is the CTA-swap
+  test arm, where the brochure becomes the main button (pipeline/personalise/resolve.py). The
+  experiments that would use it are **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md,
+  Part D). An interest whose facts are
+  missing is skipped and recorded with its reason. One view is chosen from the visitor's signals
+  (pipeline/personalise/).
+- Not built yet **[planned]**: serving the right view per visitor, the consent bar, checks on each
+  view, the Workbench views (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B to E).
+
+## How it connects to data and improves over time
+- Sources are public iu.de pages plus independent sources; a new source host is used only after it
+  passes fixed evals. **[built]** (pipeline/source_evals.py)
+- Refresh loop, off by default. **[built]** It re-fetches saved pages older than a set age, rebuilds
+  only the programmes whose sources changed or whose time-limited facts expired, and never replaces
+  a released page silently: a changed result waits for the user. Keyword volumes past their set age
+  are refreshed only with approval and a spend cap (pipeline/refresh.py, config/refresh.yaml).
+- Keyword loop after go-live: search-console data and page performance re-rank keywords and propose
+  drops; every change is a logged decision. **[planned]** (docs/keyword_loop.md, "design only")
+- Local tracker, experiments, and the user approving winners. **[planned]** The tracker is local, simulated
+  visitors are labelled SIMULATED, and the user approves every winner while visitors are simulated (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D).
+- There is no traffic data yet. **[given]** Nothing in the code collects any today: the tracker is
+  planned.
 
 ## What success means
-- Real world (as owner): more qualified sign-ups that turn into enrolments, not just more brochure clicks.
-- In the case (no traffic data): proxies we control, scored the same way for old and new pages:
-  the five questions answered and how early; 100 % of claims with a valid source and 0 unsupported
-  claims; exactly one primary next step; plain German with Du; the same facts everywhere; SEO health.
+- Real pages live, and sign-ups of better quality, not just more brochure clicks. **[given]**
+- No traffic data yet, so we build a general system that improves pages once data comes in. **[given]**
+  The improving part is **[planned]**: tracker, experiments and keyword loop above
+  (plan Parts C and D, docs/keyword_loop.md).
+- Checks that exist today:
+  - SEO health. **[built]** The SEO checks in the list below and the Lighthouse check
+    (config/build.yaml, config/lighthouse.yaml).
+  - Personalisation by journey stage, wording and information. **[being built]** The hook of every
+    interest is checked for framing today; checks on each resolved view are **[planned]**
+    (plan Part B).
+- Most traffic is paid (SEM) today. **[given]** SEO matters when we scale, so people can find us
+  organically: keywords come from a keyword service where no fact means no keyword **[built]**
+  (docs/keyword_loop.md). A landing page type for paid traffic exists only as an
+  earlier design (docs/HANDOVER_UPDATE_01.md section 2.2, sea_landing), cut with the reset.
+- Built for programme pages now. **[built]** One page type, the programme overview, is defined in
+  config/page_types.yaml with its sections, goal and next step as config. Other page types
+  (study model, comparison, landing page) and page layers were cut in the reset of 2026-12-02 and
+  may return (docs/reset_checklist.md); docs/HANDOVER_UPDATE_01.md sections 2.2 and 2.3 describe
+  them as an earlier design. Today a study model shows as a card that links to its iu.de page.
+  **[built]**
 
 ## IU's five principles, and where the code enforces them
 1. Never invent a fact → every sentence cites fact ids; a number not in the facts fails a hard gate;
-   facts need a verbatim quote from a saved source.
+   facts need a verbatim quote from a saved source. **[built]**
 2. German, Du, plain words → hard tone gates (Du, no pressure) plus a readability score with a target.
-3. One clear next step → a code check counts exactly one primary call to action.
-4. Personalisation never pressures or misleads → the no-pressure gate runs on every text; personalisation
-   is not built yet (see assumptions).
-5. Public data only → sources are public web pages; robots.txt is respected; no personal data is stored.
+   **[built]**
+3. One clear next step → a code check counts exactly one primary call to action. **[built]**
+4. Personalisation never pressures or misleads → the no-pressure gate runs on every text, and every
+   personalised hook must pass the framing check (no number, claim or promise). The main button
+   stays "Studienplatz sichern" outside the CTA-swap test arm, and a variation never removes a
+   section. **[being built]** Part A is in code; checks
+   on each resolved view and no tracking before consent are **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B and C).
+5. Public data only → sources are public web pages; robots.txt is respected; no personal data is
+   stored. **[built]**
 
 ## Assumptions
-- **One overview page per programme.** Why: the brief asks for programme detail pages; one merged page
-  that shows every study model keeps facts in one place. If wrong: the page tree already mirrors iu.de,
-  so model pages can be added as children.
+- **People deciding what to study do not search for "IU".** They search the programme or the field,
+  or ask an AI chat, and IU is one result among others. Why: the page must answer those field
+  questions very well and capture them. **[given]** What exists: the FAQ is built from the questions
+  people ask **[built]** (pipeline/build/faq.py), and a visitor who comes from an AI assistant starts
+  at the comparing stage, and an ad or search link can carry the interest **[being built]**
+  (config/personalisation.yaml, pipeline/personalise/place.py). Depending on the question they
+  asked, personalisation kicks in, especially on paid search pages. **[being built]** If wrong: the
+  default view still answers the five questions.
+- **One overview page per programme.** Why: the brief asks for programme detail pages; one page that
+  shows every study model keeps facts in one place. If wrong: study-model pages may return
+  (docs/reset_checklist.md).
 - **iu.de is the main source; outside facts need an official source.** Why: IU's pages prove IU's own
-  offer; claims about the outside world (careers, funding) need an independent official source. If wrong:
-  more facts become gaps instead of text.
-- **A missing fact is a gap, never filled in.** Why: principle 1. If a gap matters, the user gets one card
-  asking for it; answers become brief facts.
-- **Snapshots are fresh enough for 24 hours (pages) and 30 days (keyword volumes).** Why: prices and
-  promotions change often; keyword volumes don't. If wrong: shorten the window in config.
-- **Publish is local.** Why: no CMS is connected. "Publish" only marks the live version on this machine;
-  it is built so a CMS (e.g. Storyblok) could be added later.
-- **Personalisation, A/B tests and tracking are designed but not built.** Why: cut on 2026-12-02 to make the
-  core pipeline trustworthy first; the design is a separate session. If wrong: they are the next build step.
-- **Agents decide, the user handles exceptions.** Why: the goal is a pipeline that scales to any programme
-  without hand fixes. Every agent decision is logged with its reason and can be overruled.
-- **Writer and reviser run on Sonnet, the judge and fresh check on Opus.** Why: a different, stronger model
-  checks the writing it did not produce; writing is the high-volume, cheaper part.
-- **Up to 10 rounds per page.** Why: the user asked for less human intervention; rounds are cheap because
-  only changed sections are rewritten and judged, and the loop stops early on repeated failures.
+  offer; claims about the outside world (careers, funding) need an independent official source.
+  If wrong: more facts become gaps instead of text.
+- **A missing fact is a gap, never filled in.** Why: principle 1. If a gap matters, the user gets one
+  card asking for it; answers become brief facts.
+- **Agents decide, the user handles exceptions.** Why: the goal is a pipeline that scales to any
+  programme without hand fixes. Every agent decision is logged with its reason and can be overruled.
+- **Plain Python that scales to any programme.** Why: programmes are data in config/programmes.yaml,
+  not names in code (tests/test_programme_agnostic.py).

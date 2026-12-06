@@ -1,6 +1,6 @@
 """Sidebar "How it works" (the user 2026-12-04: "Yes, replace it", then "Yes, build it" for the
-three pictures): 1 the whole pipeline with a gate after each step, 2 the build loop, 3 where a
-check that is still open goes. The page view keeps one line that links here."""
+pictures; v2 2026-12-06): 1 the whole pipeline in one row with a gate and evals per step, 2 the
+build loop, then the list of checks. The page view keeps one line that links here."""
 import json
 import os
 import re
@@ -35,7 +35,7 @@ def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
     charts = _charts(at)
     assert len(charts) == 2 and "step:research" in charts[0] and '"revise"' in charts[1]
     assert "(running now)" not in "".join(charts)
-    assert [h for h in at.html if "wb-routes" in h.proto.body]
+    assert not [h for h in at.html if "wb-routes" in h.proto.body]
     t = _text(at)
     assert "Publish is local: no CMS is connected, nothing goes to iu.de." in t
     assert "Exceptions go to the user" in t and "No build is running." in t
@@ -88,10 +88,10 @@ def test_old_four_box_view_is_gone():
     assert ".wb-flow" not in theme.RULES and ".wb-exc-lane" not in theme.RULES
 
 
-def test_diagram_keeps_its_size_and_scrolls():
-    """Readable without zooming: the chart keeps its own size in a scrolling box."""
-    rule = theme.RULES.split(".st-key-wb-pipeline", 1)[1][:300]
-    assert "overflow" in rule and "min-width" in rule
+def test_both_diagrams_fill_the_column():
+    """Both graphs scale to the column width (a wide svg is not cut off)."""
+    rule = theme.RULES.split(".st-key-wb-pipeline [data-testid", 1)[1][:260]
+    assert ".st-key-wb-loop" in rule and "width:100%" in rule and "max-width:100%" in rule
 
 
 def test_every_workflow_step_is_in_the_diagram():

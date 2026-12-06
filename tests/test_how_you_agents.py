@@ -1,6 +1,6 @@
-"""How it works: the "You do 3 things / Agents do the rest" block and the page order (the user
-2026-12-06). Behaviour only: every pointer must exist in code, every agent needs a job and a
-model, and the screen order is the plan's order."""
+"""How it works: the "Input needed / Agents running" block and the page order (the user
+2026-12-06, v2). Behaviour only: every pointer must exist in code, every agent needs a job, a why,
+evals, a failure line and a model, and the screen order is the plan's order."""
 import importlib
 from pathlib import Path
 
@@ -42,9 +42,9 @@ def _first(items, needle):
 
 # ---- the 3 things point at real code ----
 
-def test_there_are_three_things_and_each_points_at_real_code():
-    assert len(how_view.THREE_THINGS) == 3
-    for t in how_view.THREE_THINGS:
+def test_each_input_points_at_real_code():
+    assert how_view.INPUT_NEEDED
+    for t in how_view.INPUT_NEEDED:
         mod, name = t["points_to"]
         assert hasattr(importlib.import_module(mod), name), t["points_to"]
 
@@ -56,29 +56,33 @@ def test_every_agent_in_the_picture_has_a_job_and_nothing_extra():
     assert all(j.strip() for j in loop_view.AGENT_JOB.values())
 
 
+def _rows(models):
+    return {r["agent"]: r for r in how_view.agent_rows(models)}
+
+
 def test_agent_rows_take_the_model_from_config():
-    rows = {a: (job, m) for a, job, m in how_view.agent_rows(MODELS)}
+    rows = _rows(MODELS)
     assert set(rows) == set(loop_view.AGENT_NODE)
-    assert rows["judge"][1] == loop_view.model_name("claude-opus-5-5")
-    planted = {a: (job, m) for a, job, m in how_view.agent_rows({**MODELS, "writer": "claude-haiku-9-1"})}
-    assert planted["writer"][1] == "Haiku 9.1"
+    assert rows["judge"]["model"] == loop_view.model_name("claude-opus-5-5")
+    assert _rows({**MODELS, "writer": "claude-haiku-9-1"})["writer"]["model"] == "Haiku 9.1"
 
 
 def test_agent_rows_use_the_effective_model_like_the_picture(monkeypatch):
     monkeypatch.setitem(loop_view.EFFECTIVE, "fresh_check", "judge")
-    rows = {a: m for a, _, m in how_view.agent_rows(
-        {**MODELS, "fresh_check": "claude-haiku-9-1", "judge": "claude-opus-5-5"})}
-    assert rows["fresh_check"] == loop_view.model_name("claude-opus-5-5")
+    rows = _rows({**MODELS, "fresh_check": "claude-haiku-9-1", "judge": "claude-opus-5-5"})
+    assert rows["fresh_check"]["model"] == loop_view.model_name("claude-opus-5-5")
 
 
 def test_agent_without_a_model_is_said_so_not_hidden():
-    rows = {a: m for a, _, m in how_view.agent_rows({})}
-    assert set(rows) == set(loop_view.AGENT_NODE) and set(rows.values()) == {how_view.NR}
+    rows = _rows({})
+    assert set(rows) == set(loop_view.AGENT_NODE) and {r["model"] for r in rows.values()} == {how_view.NR}
 
 
 def test_plant_an_agent_without_a_job_is_caught(monkeypatch):
     monkeypatch.setitem(loop_view.AGENT_NODE, "new_agent", "write")
-    assert {a for a, j, _ in how_view.agent_rows(MODELS) if j == how_view.NR} == {"new_agent"}
+    row = _rows(MODELS)["new_agent"]
+    assert row["job"] == how_view.NR and row["why"] == how_view.NR
+    assert row["evals"] == [] and row["failure"] == how_view.NR
 
 
 # ---- picture 1 follows the code ----
@@ -112,17 +116,20 @@ def test_screen_order_and_content(root):  # noqa: F811
     at, items = _screen()
     text = "\n".join(v for _, v in items)
     assert "Last run's checks" not in text
-    for t in how_view.THREE_THINGS:
+    for t in how_view.INPUT_NEEDED:
         assert t["title"] in text
-    for agent, job, model in how_view.agent_rows(
-            loop_view._load_cfg("models.yaml").get("agents") or {}):
-        assert all(how_view._md(x) in text for x in (agent, job, model))
+    expected = how_view.agent_table(how_view.agent_rows(loop_view._load_cfg("models.yaml").get("agents") or {}))
+    (table,) = at.table
+    assert list(table.value.columns) == list(how_view.AGENT_COLUMNS)
+    assert table.value.to_dict("records") == expected
     case = _first(items, how_view.case_answer()[0])
-    you = _first(items, how_view.YOU_TITLE)
+    you = _first(items, how_view.INPUT_TITLE)
     agents = _first(items, how_view.AGENTS_TITLE)
     p1 = _first(items, "The whole pipeline")
     loop = _first(items, "The build loop, step by step")
-    p3 = _first(items, "A check still open after the loop goes to")
+    p2 = _first(items, "Inside the build loop")
+    checks = _first(items, "The checks")
     trust = _first(items, "Why you can trust it")
-    closing = _first(items, "Also: the refresh loop")
-    assert case < you <= agents < p1 < loop < p3 < trust < closing
+    assert case < you < agents < p1 < loop < p2 < checks < trust
+    assert len(at.get("graphviz_chart")) == 2
+    assert not [h for h in at.html if "wb-routes" in h.proto.body]
