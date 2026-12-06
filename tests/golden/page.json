@@ -409,7 +409,54 @@
         "alternatives": {
           "default": {
             "kind": "finder",
-            "preset": {}
+            "preset": {},
+            "block": {
+              "kind": "finder",
+              "questions": []
+            }
+          }
+        },
+        "arm_blocks": {
+          "finder": {
+            "kind": "finder",
+            "questions": []
+          },
+          "calculator": {
+            "kind": "calculator",
+            "questions": [],
+            "rows": [
+              {
+                "label": "Duales Studium",
+                "price": 0.0,
+                "months": 42,
+                "fact_ids": [
+                  "f_p_dual",
+                  "f_d_dual"
+                ]
+              },
+              {
+                "label": "Fernstudium Teilzeit",
+                "price": 249.0,
+                "months": 48,
+                "fact_ids": [
+                  "f_p_teil",
+                  "f_d_teil"
+                ]
+              },
+              {
+                "label": "Fernstudium Vollzeit",
+                "price": 329.0,
+                "months": 36,
+                "fact_ids": [
+                  "f_p_voll",
+                  "f_d_voll"
+                ]
+              }
+            ]
+          },
+          "boxes": {
+            "kind": "boxes",
+            "questions": []
           }
         }
       },

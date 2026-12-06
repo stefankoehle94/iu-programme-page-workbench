@@ -5,10 +5,12 @@ missing, or that has no hook, is skipped and logged. `default` is in every slot,
 """
 from __future__ import annotations
 
+import copy
 import logging
 
-from pipeline.build.blocks import _by_field, _num, family, layers
+from pipeline.build.blocks import _by_field, _num, build_interactive, family, layers
 from pipeline.build.inputs import is_regular_price
+from pipeline.personalise.spec import SLOT_KINDS
 
 DEFAULT = "default"
 # today's behaviour of the test slots (the spec lists the same defaults first)
@@ -72,9 +74,11 @@ def default_only(reasons: list[str], page: dict | None = None,
     today's page: the writer's default hook, and second_cta "keep" = leave page.cta.secondary
     unchanged (resolve must honour "keep"; "none" would remove the brochure button)."""
     kind = ((page or {}).get("interactive") or {}).get("kind") or "finder"
+    current = copy.deepcopy((page or {}).get("interactive"))
     slots = {"hero_hook": {"group": "interest", "alternatives": {DEFAULT: {"text": (hooks or {}).get(DEFAULT, "")}}},
              "slot_tool": {"group": "interest",
-                           "alternatives": {DEFAULT: {"kind": kind, "preset": {}}}},
+                           "alternatives": {DEFAULT: {"kind": kind, "preset": {},
+                                                      "block": current}}},
              "second_cta": {"group": "stage", "alternatives": {DEFAULT: "keep"}}}
     for name, value in TODAY.items():
         slots[name] = {"group": "test", "alternatives": {DEFAULT: {"value": value}}}
@@ -127,8 +131,9 @@ def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
     names = layers(usable)
     model_cards = [{"model": m} for m in names]
     hero = {DEFAULT: {"text": hooks.get(DEFAULT, "")}}
-    tool = {DEFAULT: {"kind": (page.get("interactive") or {}).get("kind") or "finder",
-                      "preset": {}}}
+    cur = page.get("interactive") or {}
+    tool = {DEFAULT: {"kind": cur.get("kind") or "finder", "preset": {},
+                      "block": copy.deepcopy(cur) or None}}
     rules: dict = {}
     skipped: list[dict] = []
     for name, rule in (spec.get("interests") or {}).items():
@@ -142,7 +147,9 @@ def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
         else:
             slot = rule.get("slot") or {}
             hero[name] = {"text": hooks[name]}
-            tool[name] = {"kind": slot["kind"], "preset": dict(slot.get("preset") or {})}
+            preset = dict(slot.get("preset") or {})
+            tool[name] = {"kind": slot["kind"], "preset": preset,
+                          "block": build_interactive(slot["kind"], usable, build_cfg, preset)}
             rules[name] = {"move_up": rule.get("move_up"),
                            "model_first": model_order(
                                (rule.get("model_first") or {}).get("rule", "none"),
@@ -154,7 +161,11 @@ def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
                  "href": page_types["next_steps"][k].get("href", "#")}
              for k in dict.fromkeys(cta.values()) if k != "none"}
     slots = {"hero_hook": {"group": "interest", "alternatives": hero},
-             "slot_tool": {"group": "interest", "alternatives": tool},
+             # slot_tool alternatives carry their full interactive block ("block"); a test arm
+             # picks a kind, so "arm_blocks" holds one preset-free block per kind (resolve reads both)
+             "slot_tool": {"group": "interest", "alternatives": tool,
+                           "arm_blocks": {k: build_interactive(k, usable, build_cfg)
+                                          for k in SLOT_KINDS}},
              "second_cta": {"group": "stage", "alternatives": cta}}
     for name, values in (spec.get("test_slots") or {}).items():
         if name == "slot_tool":

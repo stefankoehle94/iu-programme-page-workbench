@@ -113,3 +113,46 @@ def test_referrer_query_not_kept(page):
 ])
 def test_referrer_category(ref, cat):
     assert referrer_category(ref, SPEC) == cat
+
+
+# ---- fix round 1 ----
+@pytest.mark.parametrize("ch,channel,stage", [
+    ("known_lead", "none", "exploring"),          # never accepted from a link
+    ("brand_search", "search", "deciding"),
+    ("cost_search", "search", "comparing"),
+    ("model_ad", "search", "comparing"),
+    ("email", "email", "deciding"),
+    ("ai_assistant", "ai_assistant", "comparing"),
+])
+def test_ch_whitelist_and_channel_is_a_category(page, ch, channel, stage):
+    r = place({"ch": ch}, SPEC, page)
+    assert (r["channel"], r["stage"]) == (channel, stage)
+    assert r["channel"] in ("search", "ai_assistant", "social", "email", "none")
+
+
+def test_link_kind_keeps_referrer_category(page):
+    r = place({"ch": "cost_search", "referrer": "https://chatgpt.com/"}, SPEC, page)
+    assert r["channel"] == "ai_assistant" and r["stage"] == "comparing"
+    r = place({"ch": "brand_search", "referrer": "https://chatgpt.com/"}, SPEC, page)
+    assert r["channel"] == "ai_assistant" and r["stage"] == "deciding"
+
+
+def test_unoffered_choice_falls_through_to_next_signal(page):
+    p = json.loads(json.dumps(page))
+    p["variants"]["slots"]["hero_hook"]["alternatives"].pop("first_degree", None)
+    r = place({"choice": "first_degree", "intent": "cost"}, SPEC, p)
+    assert r["interest"] == "cost"
+    assert any("not offered" in x for x in r["reasons"])
+    assert place({"choice": "first_degree"}, SPEC, p)["interest"] == "default"
+
+
+def test_hostile_profile_values(page):
+    r = place({"profile": {"interest": "<b>", "stage": ["x"]}}, SPEC, page)
+    assert (r["interest"], r["stage"]) == ("default", "exploring")
+    assert "<" not in " ".join(r["reasons"])
+    r = place({"profile": {"interest": {"a": 1}, "stage": {"a": 1}}}, SPEC, page)
+    assert (r["interest"], r["stage"]) == ("default", "exploring")
+
+
+def test_whitespace_lead_token_is_not_a_lead(page):
+    assert place({"lead_token": "   "}, SPEC, page)["stage"] == "exploring"

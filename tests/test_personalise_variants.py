@@ -51,7 +51,8 @@ def test_cost_gets_calculator():
 
 def test_no_abitur_finder_preset():
     alt = build()["slots"]["slot_tool"]["alternatives"]["no_abitur"]
-    assert alt == {"kind": "finder", "preset": {"abitur": "nein"}}
+    assert (alt["kind"], alt["preset"]) == ("finder", {"abitur": "nein"})
+    assert alt["block"]["preset"] == {"abitur": "nein"}
 
 
 def test_default_slot_tool_is_the_pages_kind():
@@ -199,3 +200,12 @@ def test_fallback_keeps_todays_hook_and_secondary_button():
     assert v["slots"]["second_cta"]["alternatives"] == {"default": "keep"}
     w = V.safe_build_variants(page(), facts(), BUILD_CFG, {"default": "Y"})
     assert w["slots"]["hero_hook"]["alternatives"]["default"]["text"] == "Y"
+
+
+def test_every_slot_tool_alternative_and_arm_has_a_block():
+    slot = build()["slots"]["slot_tool"]
+    assert slot["alternatives"]["cost"]["block"]["kind"] == "calculator"
+    assert slot["alternatives"]["default"]["block"]["kind"] == "finder"
+    assert set(slot["arm_blocks"]) == {"finder", "calculator", "boxes"}
+    assert V.default_only([], {"interactive": {"kind": "boxes", "questions": []}}, {}
+                          )["slots"]["slot_tool"]["alternatives"]["default"]["block"]["kind"] == "boxes"

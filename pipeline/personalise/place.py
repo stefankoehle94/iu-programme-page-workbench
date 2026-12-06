@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 DEFAULT = "default"
 NONE_CATEGORY = "none"
+LINK_KINDS = ("brand_search", "cost_search", "model_ad")
 
 
 def referrer_category(referrer: str | None, spec: dict) -> str:
@@ -58,7 +59,8 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
     available = set((((page.get("variants") or {}).get("slots") or {}).get("hero_hook") or {})
                     .get("alternatives") or {})
 
-    # interest: first recognised candidate decides
+    # interest: the first signal that names an interest this page offers decides; a recognised
+    # one the page does not offer falls through to the next signal (with a reason)
     interest = DEFAULT
     profile = signals.get("profile") if isinstance(signals.get("profile"), dict) else {}
     for source, value in (("choice", signals.get("choice")),
@@ -68,32 +70,38 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
             continue
         if not isinstance(value, str) or value not in interests:
             reasons.append(f"{source} interest value not recognised, ignored")
-            continue
-        if value not in available:
-            reasons.append(f"{source} interest not offered on this page, default used")
+        elif value not in available:
+            reasons.append(f"{source} interest not offered on this page, next signal tried")
+        else:
+            interest = value
+            reasons.append(f"interest from {source}")
             break
-        interest = value
-        reasons.append(f"interest from {source}")
-        break
 
-    # channel: link `ch` beats the referrer category
-    channel = NONE_CATEGORY
+    # channel (always one of the five categories). `ch` may be a category or a link kind; it is
+    # never `known_lead` (only a lead_token makes a known lead). A link kind sets the stage only:
+    # the channel stays the referrer category, or "search" when there is no referrer category.
+    categories = set((spec.get("signals") or {}).get("referrer_categories") or {})
+    ref_cat = referrer_category(signals.get("referrer"), spec)
+    channel, ch_key = ref_cat, None
     ch = signals.get("ch")
     if ch not in (None, ""):
-        if isinstance(ch, str) and ch in start:
-            channel = ch
+        if isinstance(ch, str) and ch in categories and ch in start:
+            channel = ch_key = ch
             reasons.append("channel from link")
+        elif isinstance(ch, str) and ch in LINK_KINDS and ch in start:
+            ch_key = ch
+            channel = ref_cat if ref_cat != NONE_CATEGORY else "search"
+            reasons.append("link kind from link")
         else:
             reasons.append("channel value not recognised, ignored")
-    if channel == NONE_CATEGORY:
-        channel = referrer_category(signals.get("referrer"), spec)
-        if channel != NONE_CATEGORY:
-            reasons.append(f"channel from referrer category {channel}")
+    if ch_key is None and ref_cat != NONE_CATEGORY:
+        reasons.append(f"channel from referrer category {ref_cat}")
 
     # stage: the highest candidate
     candidates: list[str] = []
-    if channel in start:
-        candidates.append(start[channel])
+    for key in (ch_key, ref_cat):
+        if key in start:
+            candidates.append(start[key])
     link_stage = signals.get("stage")
     if link_stage not in (None, ""):
         if isinstance(link_stage, str) and link_stage in order:

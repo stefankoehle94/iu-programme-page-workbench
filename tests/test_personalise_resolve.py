@@ -191,3 +191,41 @@ def test_cta_swap_arm_swaps_roles(page):
     assert out["view"]["arms"]["cta_swap"] == "swapped"
     std = resolve(page, "default", "exploring", {"cta_swap": "standard"})
     assert std["cta"]["label"] == "Studienplatz sichern"
+
+
+# ---- fix round 1 ----
+def test_cost_interest_gets_calculator_block_with_rows(page):
+    assert "rows" not in page["interactive"]
+    out = resolve(page, "cost", "exploring")
+    assert out["interactive"]["kind"] == "calculator" and out["interactive"]["rows"]
+    out["interactive"]["rows"].clear()
+    assert resolve(page, "cost", "exploring")["interactive"]["rows"]      # the block is copied
+
+
+def test_arm_boxes_gets_boxes_block(page):
+    out = resolve(page, "cost", "exploring", {"slot_tool": "boxes"})
+    assert out["interactive"]["kind"] == "boxes" and "rows" not in out["interactive"]
+    fin = resolve(page, "cost", "exploring", {"slot_tool": "finder"})
+    assert fin["interactive"]["kind"] == "finder" and "questions" in fin["interactive"]
+
+
+def test_default_view_keeps_page_interactive(page):
+    assert resolve(page, "default", "exploring")["interactive"] == page["interactive"]
+
+
+def test_default_only_keeps_current_block(page):
+    p = {k: v for k, v in page.items() if k != "variants"}
+    p["variants"] = V.default_only([], p, {})
+    assert resolve(p, "default", "exploring")["interactive"] == page["interactive"]
+
+
+def test_swap_at_deciding_keeps_places(page):
+    out = resolve(page, "default", "deciding", {"cta_swap": "swapped"})
+    assert out["cta"]["secondary"]["label"] == "Studienplatz sichern"
+    assert out["cta"]["secondary"]["places"] == page["cta"]["places"]
+
+
+def test_stage_normalised(page):
+    for bad in ("weird", ["x"], {"a": 1}, None, 5):
+        out = resolve(page, "default", bad)
+        assert out["view"]["stage"] == "exploring"

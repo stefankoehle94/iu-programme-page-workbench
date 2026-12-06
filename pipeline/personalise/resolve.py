@@ -26,8 +26,11 @@ def _alts(page: dict, slot: str) -> dict:
 
 def reachable_views(page: dict) -> list[ViewKey]:
     """Every (interest, stage) pair whose interest has a hero_hook alternative."""
-    stages = [s for s in _alts(page, "second_cta") if s != DEFAULT] or list(STAGES)
-    return [(i, s) for i in _alts(page, "hero_hook") for s in stages]
+    return [(i, s) for i in _alts(page, "hero_hook") for s in _stages(page)]
+
+
+def _stages(page: dict) -> list[str]:
+    return [s for s in _alts(page, "second_cta") if s != DEFAULT] or list(STAGES)
 
 
 def _arms(page: dict, arms: dict | None) -> dict:
@@ -46,6 +49,7 @@ def _arms(page: dict, arms: dict | None) -> dict:
 
 def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None = None) -> dict:
     out = copy.deepcopy(page)
+    stage = stage if isinstance(stage, str) and stage in _stages(page) else STAGES[0]
     block = out.pop("variants", None) or {}
     hooks = _alts(page, "hero_hook")
     interest = interest if isinstance(interest, str) and interest in hooks else DEFAULT
@@ -74,17 +78,21 @@ def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None =
         rank = {n: i for i, n in enumerate(first)}
         out["model_cards"] = sorted(cards, key=lambda c: rank.get(c.get("model"), len(rank)))
 
-    # interactive slot: a valid test arm decides the kind (preset only for the finder, §7a.4)
+    # interactive slot: the chosen alternative's full block (built with the page, variants.py);
+    # a valid test arm decides the kind (preset only for the finder, §7a.4). No block = unchanged.
     tool = _alts(page, "slot_tool")
-    pick = dict(tool.get(interest) or tool.get(DEFAULT) or {})
+    pick = tool.get(interest) or tool.get(DEFAULT) or {}
+    block_ = pick.get("block")
     arm_kind = (arms or {}).get("slot_tool") if isinstance(arms, dict) else None
     if isinstance(arm_kind, str) and arm_kind in SLOT_KINDS:
-        pick = {"kind": arm_kind,
-                "preset": pick.get("preset", {}) if arm_kind == "finder" else {}}
-        resolved_arms["slot_tool"] = arm_kind
-    if pick.get("kind") and isinstance(out.get("interactive"), dict):
-        out["interactive"]["kind"] = pick["kind"]
-        out["interactive"]["preset"] = dict(pick.get("preset") or {})
+        arm_block = ((_slots(page).get("slot_tool") or {}).get("arm_blocks") or {}).get(arm_kind)
+        if arm_block:
+            block_ = copy.deepcopy(arm_block)
+            if arm_kind == "finder":
+                block_["preset"] = dict(pick.get("preset") or {})
+            resolved_arms["slot_tool"] = arm_kind
+    if block_:
+        out["interactive"] = copy.deepcopy(block_)
 
     # second button by stage: keep / none / a step; a missing step keeps the page's
     cta = out.get("cta")
@@ -101,7 +109,7 @@ def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None =
         brochure = (block.get("steps") or {}).get("brochure")
         if resolved_arms.get("cta_swap") == "swapped" and brochure:
             cta["secondary"] = {"label": cta.get("label"), "href": cta.get("href"),
-                                "places": (old or {}).get("places", [])}
+                                "places": (old or {}).get("places") or cta.get("places", [])}
             cta["label"], cta["href"] = brochure["label"], brochure["href"]
 
     out["view"] = {"interest": interest, "stage": stage, "arms": resolved_arms,
