@@ -290,3 +290,13 @@ def test_slot_tool_arm_of_the_default_kind_is_not_a_second_view():
     labels = [lbl for _, _, _, lbl in _view_list(page)]
     assert any("slot_tool=calculator" in lbl for lbl in labels)
     assert not any("slot_tool=finder" in lbl for lbl in labels)
+
+
+def test_two_issues_of_one_rule_in_different_sentences_both_survive_the_merge():
+    from pipeline.personalise.view_checks import _merge
+    a = ("Satz 1: Sie", {"rule": "du", "evidence": "Sie"})
+    b = ("Satz 2: Sie", {"rule": "du", "evidence": "Sie"})
+    res = _merge("tone_voice", [("view default × exploring", False, _tone([a, b])),
+                                ("view cost × exploring", False, _tone([a, b]))], [])
+    assert res.issues == ["in all views: Satz 1: Sie", "in all views: Satz 2: Sie"]
+    assert len(res.input["findings"]) == 2

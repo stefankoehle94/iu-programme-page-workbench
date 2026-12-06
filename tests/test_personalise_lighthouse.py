@@ -486,3 +486,24 @@ def test_a_layout_pass_after_a_rebuild_resolves_the_orphan_card_and_publish_is_a
     exc = open_exceptions(load_decisions(root / "data" / "decisions", slug))
     assert version_ready(root, slug, "v1", exc, {"id": "none"})[0]
     assert json.loads((folder / "report.json").read_text("utf-8"))["status"] == "auto_released"
+
+
+def test_audit_decides_the_layout_row_over_the_not_run_member_the_build_wrote():
+    """The build writes a not_run no_layout_shift member into its Variations group; a per-view
+    audit of the page replaces it: pass collapses hidden, fail shows as fail."""
+    from app.page_checks import check_rows, collapse
+    from pipeline.build.inputs import load_build_config
+    cfg, bcfg = load_lighthouse_config(), load_build_config()
+    rep = {"kept_round": 1, "rounds": [{"gates": [{"name": "du", "status": "pass"}], "groups": [
+        {"key": "variations", "checks": [{"name": "no_layout_shift", "members": [
+            {"name": "no_layout_shift", "status": "not_run"}]}]}]}]}
+    views = lambda cls: {"cost-comparing": {"interest": "cost", "stage": "comparing", "results": {
+        ff: {"metrics": {"cls": cls}} for ff in cfg["form_factors"]}}}
+    ok = {"results": {}, "views": views(0.0)}
+    bad = {"results": {}, "views": views(0.5)}
+    def shown(lh):
+        rows = check_rows(rep, lh, cfg, has_variants=True)
+        assert [r["status"] for r in rows if r["name"] == "no_layout_shift"].__len__() == 1
+        return [r for r in collapse(rows, bcfg) if r.get("name") == "no_layout_shift"]
+    assert shown(ok) == []                                     # pass: hidden, not "not run"
+    assert shown(bad)[0]["status"] == "fail"

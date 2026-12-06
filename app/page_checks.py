@@ -132,6 +132,8 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
         from pipeline.checks.lighthouse import check_no_layout_shift
         ns = check_no_layout_shift(lighthouse_result if isinstance(lighthouse_result, dict) else None,
                                    lighthouse_cfg or {})
+        # the audit decides; a not_run member the build wrote into its groups must not outvote it
+        rows[:] = [r for r in rows if r["name"] != "no_layout_shift"]
         rows.append(_row("no_layout_shift", _status({"status": ns.status, "kind": ns.kind,
                                                       "passed": ns.passed}),
                          checked=ns.checked or "layout shift per view",

@@ -84,7 +84,7 @@ def _merge(name: str, rows: list[tuple[str, bool, CheckResult]], crashed: list[s
         has_findings = has_findings or isinstance(found, list)
         for k, i in enumerate(r.issues):
             f = found[k] if aligned and isinstance(found[k], dict) else None
-            key = (f.get("rule"), str(f.get("evidence"))) if f is not None else i
+            key = (f.get("rule"), str(f.get("evidence")), i) if f is not None else i
             g = groups.setdefault(key, {"text": i, "views": [], "finding": f})
             if label not in g["views"]:
                 g["views"].append(label)

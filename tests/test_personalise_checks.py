@@ -256,7 +256,11 @@ def test_wrong_primary_label_fails_in_every_view(env):
     p = swap_page()
     p["cta"]["label"] = "Jetzt bewerben"
     res = gates(p, env, spec=SPEC)["primary_cta_label"]
-    assert status(res) == "fail" and any(i.startswith(("view ", "views ", "in all views: ")) for i in res.issues)
+    assert status(res) == "fail"
+    views = ", ".join(f"{i} × {s}" for i in ("default", "cost")
+                      for s in ("exploring", "comparing", "deciding"))
+    assert res.issues == [f"views {views}: primary button reads „Jetzt bewerben“, "
+                          f"need „Studienplatz sichern“"]
 
 
 def test_variants_page_without_facts_input_is_not_run_never_pass(env):
