@@ -216,9 +216,12 @@ def check_sticky_bars(html: str, cfg: dict) -> CheckResult:
     if not css:
         return _nr(name, "the page has no styles to check")
     most = int(_guide(cfg).get("max_sticky_bars", 1))
-    # one pass over the innermost rules (a selector, then its body): linear, no backtracking
+    css = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)       # comments are not selectors
+    # one pass over the innermost rules (a selector, then its body): linear, no backtracking.
+    # The consent bar (personalisation spec 6.2) is the one exempt bar: it is a notice the visitor
+    # answers away, not a bar that stays while scrolling.
     sel = {_norm(m.group(1)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)
-           if re.search(r"position\s*:\s*(?:sticky|fixed)", m.group(2))}
+           if re.search(r"position\s*:\s*(?:sticky|fixed)", m.group(2))} - {".consent-bar"}
     issues = []
     if len(sel) > most:
         issues.append(f"{len(sel)} sticky or fixed bars ({', '.join(sorted(sel))}), at most {most}")

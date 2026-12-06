@@ -66,6 +66,11 @@ def _has_block(page: dict, key: str) -> bool:
             "contact": bool(page.get("contact"))}.get(key, False)
 
 
+def _personalise_js() -> str:
+    """The page script of a resolved view (templates/personalise.js), inlined by the template."""
+    return (TEMPLATES / "personalise.js").read_text(encoding="utf-8")
+
+
 def seo_ld_json(page: dict, build_cfg: dict) -> list[str]:
     from pipeline.build.seo import ld_json
     return ld_json(page, build_cfg)
@@ -113,6 +118,7 @@ def render(page: dict, facts_by_id: dict | None = None, source_urls: dict | None
     places = (build_cfg.get("cta") or {}).get("places") or ["hero"]
     html = env.get_template("programme.html.j2").render(page=page, sections=sections, css=css,
                                                         canonical=canonical,
+                                                        personalise_js=_personalise_js() if page.get("view") else "",
                                                         cta_section=end,
                                                         cta_places=[p for p in places if p != "hero"],
                                                         cta_in_hero="hero" in places,

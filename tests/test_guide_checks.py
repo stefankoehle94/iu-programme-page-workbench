@@ -167,6 +167,15 @@ def test_plant_a_second_sticky_bar_fails():
     assert status(G.check_sticky_bars(bad, CFG)) == "fail"                # flag is off
 
 
+def test_consent_bar_is_not_counted_but_a_lookalike_second_bar_is():
+    _, html, _ = page_html()
+    consent = ".consent-bar { position: fixed; bottom: 0; }"
+    ok = html.replace("</style>", consent + "</style>", 1)
+    assert status(G.check_sticky_bars(ok, CFG)) == "pass"
+    bad = html.replace("</style>", consent + ".consent-bar-promo { position: fixed; bottom: 0; }</style>", 1)
+    assert status(G.check_sticky_bars(bad, CFG)) == "fail"
+
+
 # ---------- D10: finder ----------
 
 def test_finder_rules_pass():

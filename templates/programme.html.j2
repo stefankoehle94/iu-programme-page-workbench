@@ -36,8 +36,12 @@
 {% include "fonts.css" %}
 {{ css | safe }}
 </style>
-</head>
-<body>
+{% if page.view %}<script type="application/json" id="iu-view">{{ page.view | tojson }}</script>
+<script>
+{{ personalise_js | safe }}
+</script>
+{% endif %}</head>
+<body{% if page.view %} data-stage="{{ page.view.stage }}"{% endif %}>
 {# Logo only with the case-study banner (Stefan 2026-12-02). The local server swaps in its own copy. #}
 {% set show_logo = assets.logo and assets.case_banner %}
 {% if assets.case_banner %}<div data-case-banner role="note" class="case-banner">{{ assets.case_banner }}</div>{% endif %}
@@ -131,6 +135,10 @@
 {% endif %}
 {% endfor %}
 </main>
-<footer class="site-footer"><div class="container"><!--STAND-->{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}</div></footer>
-</body>
+<footer class="site-footer"><div class="container"><!--STAND-->{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}{% if page.view %}<p class="consent-reopen"><a href="#consent" data-consent-reopen>Deine Speicher-Auswahl ändern</a></p>{% endif %}</div></footer>
+{% if page.view %}<div id="consent" class="consent-bar" role="region" aria-label="Speicher-Auswahl" hidden>
+<p>Darf diese Seite auf Deinem Gerät speichern, wofür Du Dich interessierst? Dann zeigen wir Dir beim nächsten Besuch gleich das Passende. Sagst Du Nein, bleibt die Seite genau gleich. Deine Auswahl kannst Du unten auf der Seite jederzeit ändern.</p>
+<div class="consent-actions"><button type="button" class="consent-btn" data-consent="ja">Ja</button><button type="button" class="consent-btn" data-consent="nein">Nein</button></div>
+</div>
+{% endif %}</body>
 </html>
