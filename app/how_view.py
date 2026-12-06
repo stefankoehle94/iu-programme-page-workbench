@@ -12,7 +12,7 @@ config/models.yaml, docs/case_answer.md and docs/loop_proof.yaml. Nothing is han
 """
 from __future__ import annotations
 
-from html import escape
+import importlib
 from pathlib import Path
 
 from app.page_checks import NAMES
@@ -27,6 +27,45 @@ NR = "not recorded"
 
 TIER_NAMES = {"hard_gate": "Hard gates", "facts": "Facts", "style_guide": "Style guide",
               "seo": "SEO"}
+
+
+YOU_TITLE = "You do 3 things"
+AGENTS_TITLE = "Agents do the rest"
+# what the user does, and the code each one points to (a test fails if a pointer is removed)
+THREE_THINGS = [
+    {"title": "Define the page",
+     "text": "In the Workbench chat: say which page you want, new or improved.",
+     "points_to": ("app.request_agent", "Chat")},
+    {"title": "Answer exceptions",
+     "text": "One question on a stop card when the loop is stuck, for example upload the page "
+             "that shows a fact, or accept a gap.",
+     "points_to": ("pipeline.build.stop_card", "stop_card")},
+    {"title": "Mark it live",
+     "text": "Publish this version. Local only: no CMS is connected.",
+     "points_to": ("app.refresh_view", "publish_version")},
+]
+
+
+def missing_targets(items) -> list[tuple[str, str]]:
+    """The (module, name) pointers that no longer exist in code."""
+    out = []
+    for t in items:
+        mod, name = t["points_to"]
+        try:
+            ok = hasattr(importlib.import_module(mod), name)
+        except ImportError:
+            ok = False
+        if not ok:
+            out.append((mod, name))
+    return out
+
+
+def agent_rows(models: dict) -> list[tuple[str, str, str]]:
+    """[(agent, one-line job, model name)] for every agent the pipeline really calls."""
+    from app import loop_view
+    return [(a, loop_view.AGENT_JOB.get(a) or NR,
+             loop_view.model_name(models[a]) if (models or {}).get(a) else NR)
+            for a in loop_view.AGENT_NODE]
 
 
 def case_answer(path: Path | None = None):

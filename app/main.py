@@ -1717,6 +1717,23 @@ def case_answer_box() -> None:
             st.markdown(f"**{heading}**\n\n{body}")
 
 
+def you_and_agents() -> None:
+    """Two columns: the 3 things the user does, and each agent with its job and model."""
+    left, right = st.columns(2)
+    with left:
+        st.subheader(how_view.YOU_TITLE)
+        st.markdown("\n".join(f"{i}. **{how_view._md(t['title'])}.** {how_view._md(t['text'])}"
+                              for i, t in enumerate(how_view.THREE_THINGS, 1)))
+        gone = how_view.missing_targets(how_view.THREE_THINGS)
+        if gone:      # a listed feature was removed: say so instead of showing a stale promise
+            st.caption("Not found in code any more: " + ", ".join(f"{m}.{n}" for m, n in gone))
+    with right:
+        st.subheader(how_view.AGENTS_TITLE)
+        agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
+        st.markdown("\n".join(f"- **{how_view._md(a)}** ({how_view._md(m)}): {how_view._md(job)}"
+                              for a, job, m in how_view.agent_rows(agents)))
+
+
 def build_loop_explained() -> None:
     """The build loop for a reader with no context, all from code and config."""
     cfg = _load_yaml(ROOT / "config" / "build.yaml")
@@ -1744,8 +1761,7 @@ def how_it_works_screen() -> None:
              "and stop only for exceptions.")
     st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
     case_answer_box()
-    build_loop_explained()
-    trust_section()
+    you_and_agents()
     runs = running_builds()
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
@@ -1760,22 +1776,14 @@ def how_it_works_screen() -> None:
                "brief facts, empty ones stay gaps, and the build goes on.")
     with st.container(key="wb-pipeline"):
         st.graphviz_chart(loop_view.overview_dot(marked))
-    st.markdown("**Last run's checks**")
-    names = {p["slug"]: p.get("name") or p["slug"]
-             for p in programmes()}
-    gate_runs = {}
-    for f in sorted(PAGES.glob("*/step_gates.json")):
-        try:
-            gate_runs[names.get(f.parent.name, f.parent.name)] = json.loads(f.read_text("utf-8"))
-        except (OSError, ValueError):
-            continue
-    st.html(loop_view.gate_results_html(gate_runs))
+    build_loop_explained()
     st.subheader("2 · Inside the build loop")
     st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
     with st.container(key="wb-loop"):
         st.graphviz_chart(loop_view.loop_dot(marked))
     st.subheader("3 · A check still open after the loop goes to")
     st.html(loop_view.routes_html(loop_view.route_rows()))
+    trust_section()
     st.caption("Also: the refresh loop (make refresh, off by default) re-checks saved pages and "
                "rebuilds only a page whose sources changed. Not built: A/B tests and "
                "personalisation (cut in the reset, 2026-12-02).")

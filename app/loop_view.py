@@ -344,6 +344,15 @@ AUTO_TEXT = ("Facts research looks once on the allowed sources; found: Write run
 # models"). Boxes not listed are code only.
 AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
               "judge": "checks", "reviser": "revise", "fresh_check": "fresh_check"}
+# one line per agent for the How it works block (a drift test needs a job for every agent above)
+AGENT_JOB = {
+    "request_agent": "Talks with the user in the Workbench chat and turns the request into a page brief.",
+    "extractor": "Reads the saved sources and pulls out facts, each with a verbatim quote.",
+    "writer": "Writes the page from the facts, in the style guide.",
+    "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
+    "reviser": "Patches only the sentences the checks flagged.",
+    "fresh_check": "Reads the finished page again in a new context before it can be released.",
+}
 # the model a call really gets when it differs from its own entry: none since command.py passes
 # fresh_check to the loop (Control 2026-12-04)
 EFFECTIVE: dict = {}
@@ -507,35 +516,6 @@ def routes_html(rows: list[dict]) -> str:
     return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"  # html-safe: body is built above with escape()
             "<th>What happens next</th><th>Who starts it</th></tr></thead><tbody>"
             + body + "</tbody></table>")
-
-
-def gate_results_html(runs: dict) -> str:
-    """The last run's step gates per programme (data/pages/<slug>/step_gates.json, written by
-    pipeline/create.py): passed / passed after N re-runs / not good enough, with the reason.
-    A broken file or entry is skipped, never guessed."""
-    from html import escape
-    from pipeline.create import STEP_LABEL
-    rows = []
-    for name, doc in runs.items():
-        gates = doc.get("gates") if isinstance(doc, dict) else None
-        for g in gates if isinstance(gates, list) else []:
-            if not isinstance(g, dict) or g.get("step") not in STEP_LABEL:
-                continue
-            n = int(g.get("tries_used") or 0) if str(g.get("tries_used") or 0).isdigit() else 0
-            if g.get("ok") is True:
-                state = "passed" + (f" after {_tries_text(n)}" if n else "")
-            else:
-                state = "not good enough" + (f" after {_tries_text(n)}" if n else "")
-            why = str(g.get("reason") or "")
-            missing = [str(m) for m in g.get("missing") or [] if isinstance(m, (str, int))]
-            if missing and not g.get("ok"):
-                why += f" ({', '.join(missing[:5])})"
-            rows.append(f"<tr><td>{escape(str(name))}</td><td>{escape(STEP_LABEL[g['step']])}</td>"
-                        f"<td>{escape(state)}</td><td>{escape(why)}</td></tr>")
-    if not rows:
-        return "<p class='wb-small'>No run has gate results yet: the next Create page or Rebuild writes them.</p>"
-    return ("<table class='wb-pages'><thead><tr><th>Programme</th><th>Step</th><th>Result</th>"
-            "<th>Why</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
 
 
 # ---------- 'What the agents did': two short lines (Control 2026-12-04, the user: "easy to read

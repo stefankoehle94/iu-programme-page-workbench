@@ -67,44 +67,6 @@ def test_routes_html_escapes_and_says_who_acts():
     assert "Your click" in html and "On its own, then your click" in html
 
 
-# ---------- the last run's gate results (Control 2026-12-04) ----------
-
-import json  # noqa: E402
-
-from tests.test_sixth_programme import SLUG, NAME, _run, _text, root  # noqa: E402,F401
-
-GATES = {"at": "2026-12-04T10:00:00+00:00", "gates": [
-    {"step": "research", "ok": True, "tries_used": 1, "reason": "", "missing": [],
-     "history": [{"ok": False, "missing": ["hub"], "reason": "the programme's hub page is not saved intact"},
-                 {"ok": True, "missing": [], "reason": ""}]},
-    {"step": "facts", "ok": False, "tries_used": 1, "reason": "top fact(s) missing: price",
-     "missing": ["price"], "history": []}]}
-
-
-def test_gate_results_html_says_what_happened_per_step():
-    html = loop_view.gate_results_html({"Z": GATES})
-    assert "Research" in html and "passed after 1 re-run" in html
-    assert "Facts" in html and "not good enough" in html and "price" in html
-
-
-def test_plant_gate_results_escape_and_skip_bad_files():
-    bad = {"Z": {"gates": [{"step": "<b>x</b>", "ok": "yes"}, "junk"]}, "Y": "junk"}
-    html = loop_view.gate_results_html(bad)
-    assert "<b>x</b>" not in html
-
-
-def test_how_screen_shows_the_last_runs_gates(root):  # noqa: F811
-    d = root / "data/pages" / SLUG
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "step_gates.json").write_text(json.dumps(GATES), "utf-8")
-    t = _text(_run(screen="how"))
-    assert "Last run's checks" in t and NAME in t and "top fact(s) missing: price" in t
-
-
-def test_how_screen_without_gate_results_says_so(root):  # noqa: F811
-    assert "No run has gate results yet" in _text(_run(screen="how"))
-
-
 def test_every_check_has_a_plain_name():
     for r in _rows():
         for name in r["checks"]:
