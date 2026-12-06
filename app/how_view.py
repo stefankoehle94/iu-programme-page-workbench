@@ -12,7 +12,6 @@ config/models.yaml, docs/case_answer.md and docs/loop_proof.yaml. Nothing is han
 """
 from __future__ import annotations
 
-import importlib
 from pathlib import Path
 
 from app.page_checks import NAMES
@@ -46,25 +45,12 @@ THREE_THINGS = [
 ]
 
 
-def missing_targets(items) -> list[tuple[str, str]]:
-    """The (module, name) pointers that no longer exist in code."""
-    out = []
-    for t in items:
-        mod, name = t["points_to"]
-        try:
-            ok = hasattr(importlib.import_module(mod), name)
-        except ImportError:
-            ok = False
-        if not ok:
-            out.append((mod, name))
-    return out
-
-
 def agent_rows(models: dict) -> list[tuple[str, str, str]]:
     """[(agent, one-line job, model name)] for every agent the pipeline really calls."""
     from app import loop_view
     return [(a, loop_view.AGENT_JOB.get(a) or NR,
-             loop_view.model_name(models[a]) if (models or {}).get(a) else NR)
+             loop_view.model_name(mid) if (mid := (models or {}).get(loop_view.EFFECTIVE.get(a, a)))
+             else NR)
             for a in loop_view.AGENT_NODE]
 
 

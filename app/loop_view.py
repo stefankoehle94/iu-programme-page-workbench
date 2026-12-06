@@ -350,7 +350,7 @@ AGENT_JOB = {
     "extractor": "Reads the saved sources and pulls out facts, each with a verbatim quote.",
     "writer": "Writes the page from the facts, in the style guide.",
     "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
-    "reviser": "Patches only the sentences the checks flagged.",
+    "reviser": "Rewrites only the sections the checks flagged, one call per round.",
     "fresh_check": "Reads the finished page again in a new context before it can be released.",
 }
 # the model a call really gets when it differs from its own entry: none since command.py passes

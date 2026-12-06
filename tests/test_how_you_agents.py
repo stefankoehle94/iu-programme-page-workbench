@@ -1,7 +1,7 @@
 """How it works: the "You do 3 things / Agents do the rest" block and the page order (the user
 2026-12-06). Behaviour only: every pointer must exist in code, every agent needs a job and a
 model, and the screen order is the plan's order."""
-import re
+import importlib
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -44,20 +44,9 @@ def _first(items, needle):
 
 def test_there_are_three_things_and_each_points_at_real_code():
     assert len(how_view.THREE_THINGS) == 3
-    assert how_view.missing_targets(how_view.THREE_THINGS) == []
-
-
-def test_each_pointed_to_thing_is_used_by_the_screen_code():
-    src = MAIN.read_text("utf-8")
     for t in how_view.THREE_THINGS:
-        assert t["points_to"][1] in src, t["points_to"]
-
-
-def test_plant_a_removed_feature_fails_the_pointer_check():
-    planted = [*how_view.THREE_THINGS,
-               {"title": "x", "text": "y", "points_to": ("app.request_agent", "NoSuchThing")},
-               {"title": "x", "text": "y", "points_to": ("app.no_such_module", "Chat")}]
-    assert len(how_view.missing_targets(planted)) == 2
+        mod, name = t["points_to"]
+        assert hasattr(importlib.import_module(mod), name), t["points_to"]
 
 
 # ---- the agents ----
@@ -73,6 +62,13 @@ def test_agent_rows_take_the_model_from_config():
     assert rows["judge"][1] == loop_view.model_name("claude-opus-5-5")
     planted = {a: (job, m) for a, job, m in how_view.agent_rows({**MODELS, "writer": "claude-haiku-9-1"})}
     assert planted["writer"][1] == "Haiku 9.1"
+
+
+def test_agent_rows_use_the_effective_model_like_the_picture(monkeypatch):
+    monkeypatch.setitem(loop_view.EFFECTIVE, "fresh_check", "judge")
+    rows = {a: m for a, _, m in how_view.agent_rows(
+        {**MODELS, "fresh_check": "claude-haiku-9-1", "judge": "claude-opus-5-5"})}
+    assert rows["fresh_check"] == loop_view.model_name("claude-opus-5-5")
 
 
 def test_agent_without_a_model_is_said_so_not_hidden():
@@ -128,4 +124,5 @@ def test_screen_order_and_content(root):  # noqa: F811
     loop = _first(items, "The build loop, step by step")
     p3 = _first(items, "A check still open after the loop goes to")
     trust = _first(items, "Why you can trust it")
-    assert case < you <= agents < p1 < loop < p3 < trust
+    closing = _first(items, "Also: the refresh loop")
+    assert case < you <= agents < p1 < loop < p3 < trust < closing

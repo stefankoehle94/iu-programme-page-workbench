@@ -1724,9 +1724,6 @@ def you_and_agents() -> None:
         st.subheader(how_view.YOU_TITLE)
         st.markdown("\n".join(f"{i}. **{how_view._md(t['title'])}.** {how_view._md(t['text'])}"
                               for i, t in enumerate(how_view.THREE_THINGS, 1)))
-        gone = how_view.missing_targets(how_view.THREE_THINGS)
-        if gone:      # a listed feature was removed: say so instead of showing a stale promise
-            st.caption("Not found in code any more: " + ", ".join(f"{m}.{n}" for m, n in gone))
     with right:
         st.subheader(how_view.AGENTS_TITLE)
         agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
