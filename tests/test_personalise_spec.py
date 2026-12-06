@@ -15,7 +15,7 @@ PT = read_yaml(REPO / "config/page_types.yaml")
 
 
 def _errors(spec):
-    return validate_spec(spec, load_build_config(), load_fact_fields())
+    return validate_spec(spec, load_build_config(), load_fact_fields(), PT)
 
 
 def _spec():
@@ -86,3 +86,53 @@ def test_primary_never_changes(stage):
     sec = R.secondary_step(req, PT)
     want = PT["page_types"]["overview"]["secondary_by_stage"][stage]
     assert (sec["key"] if sec else "none") == want
+
+
+def test_stage_secondary_must_agree_with_page_types():
+    spec = _spec()
+    spec["stages"]["comparing"]["secondary"] = "brochure"
+    assert any("stage comparing: secondary 'brochure' differs from page_types "
+               "secondary_by_stage 'advisor'" in e for e in _errors(spec))
+
+
+def test_hook_from_fields_must_be_fact_fields():
+    spec = _spec()
+    spec["interests"]["cost"]["hook"]["from_fields"] = ["price", "nope"]
+    assert any("cost: hook field 'nope' is not a fact field" in e for e in _errors(spec))
+
+
+def test_slot_kind_must_be_known():
+    spec = _spec()
+    spec["interests"]["cost"]["slot"] = {"kind": "wheel"}
+    assert any("cost: slot kind 'wheel' is not one of" in e for e in _errors(spec))
+
+
+def test_stage_rules_values_must_be_stages():
+    spec = _spec()
+    spec["signals"]["stage_rules"]["start"]["search"] = "browsing"
+    assert any("stage_rules" in e and "'browsing' is not a stage" in e for e in _errors(spec))
+
+
+def test_interest_must_be_an_allowed_audience_intent():
+    spec = _spec()
+    spec["interests"]["school_leaver"] = copy.deepcopy(spec["interests"]["cost"])
+    assert any("school_leaver" in e and "audience_intent" in e for e in _errors(spec))
+
+
+def test_test_slots_must_be_non_empty_lists():
+    spec = _spec()
+    spec["test_slots"]["sticky_bar"] = []
+    spec["test_slots"]["cta_swap"] = "standard"
+    errs = _errors(spec)
+    assert any("test_slots sticky_bar" in e for e in errs)
+    assert any("test_slots cta_swap" in e for e in errs)
+
+
+def test_need_that_is_not_a_mapping_names_the_raw_entry():
+    spec = _spec()
+    spec["interests"]["cost"]["needs"] = ["price"]
+    assert any("cost: needs entry 'price'" in e for e in _errors(spec))
+
+
+def test_validate_spec_loads_page_types_when_not_given():
+    assert validate_spec(load_spec(), load_build_config(), load_fact_fields()) == []

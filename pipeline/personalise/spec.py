@@ -26,14 +26,35 @@ def load_fact_fields() -> dict:
     return {f["key"]: f for f in load_fields()}
 
 
-def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict) -> list[str]:
+SLOT_KINDS = ("finder", "calculator", "boxes")
+
+
+def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
+                  page_types: dict | None = None) -> list[str]:
+    if page_types is None:
+        from pipeline.build.request import load_page_types
+        page_types = load_page_types()
     errors: list[str] = []
     sections = {s["key"] for s in build_cfg.get("sections") or []}
+    inputs = page_types.get("inputs") or {}
+    intents = inputs.get("audience_intent") or []
+    stages = inputs.get("journey_stage") or []
+    steps = set(page_types.get("next_steps") or {})
     for name, rule in (spec.get("interests") or {}).items():
+        if name not in intents:
+            errors.append(f"{name}: interest is not in page_types inputs.audience_intent {intents}")
         for need in rule.get("needs") or []:
-            field = need.get("field") if isinstance(need, dict) else None
-            if field not in fact_fields:
+            field = need.get("field") if isinstance(need, dict) else need
+            if not isinstance(need, dict):
+                errors.append(f"{name}: needs entry '{need}' must be a mapping with a 'field'")
+            elif field not in fact_fields:
                 errors.append(f"{name}: needs '{field}' is not a fact field")
+        for field in (rule.get("hook") or {}).get("from_fields") or []:
+            if field not in fact_fields:
+                errors.append(f"{name}: hook field '{field}' is not a fact field")
+        kind = (rule.get("slot") or {}).get("kind")
+        if kind not in SLOT_KINDS:
+            errors.append(f"{name}: slot kind '{kind}' is not one of {list(SLOT_KINDS)}")
         up = rule.get("move_up")
         if up is not None and up not in sections:
             errors.append(f"{name}: move_up '{up}' is not a section "
@@ -42,14 +63,23 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict) -> list[str]:
         if model_rule not in MODEL_FIRST_RULES:
             errors.append(f"{name}: model_first rule '{model_rule}' is not one of "
                           f"{list(MODEL_FIRST_RULES)}")
-    steps = set((build_cfg.get("next_steps") or {})) or _next_steps()
+    table = {}
+    for ptype in (page_types.get("page_types") or {}).values():
+        table = ptype.get("secondary_by_stage") or table
     for stage, rule in (spec.get("stages") or {}).items():
         sec = (rule or {}).get("secondary")
         if sec != "none" and sec not in steps:
             errors.append(f"{stage}: secondary '{sec}' is not a next step "
                           f"({sorted(steps)} or 'none')")
+        elif stage in table and table[stage] != sec:
+            errors.append(f"stage {stage}: secondary '{sec}' differs from page_types "
+                          f"secondary_by_stage '{table[stage]}'")
+    rules = (spec.get("signals") or {}).get("stage_rules") or {}
+    for group, mapping in rules.items():
+        for key, value in (mapping or {}).items():
+            if value not in stages:
+                errors.append(f"signals stage_rules {group}.{key}: '{value}' is not a stage {stages}")
+    for name, values in (spec.get("test_slots") or {}).items():
+        if not isinstance(values, list) or not values:
+            errors.append(f"test_slots {name}: must be a non-empty list, got {values!r}")
     return errors
-
-
-def _next_steps() -> set:
-    return set(read_yaml(ROOT / "config" / "page_types.yaml").get("next_steps") or {})
