@@ -16,10 +16,16 @@ The original brief is IU-Programme-Page-Challenge.pdf.
 - Coverage floor in config/coverage.yaml: total ≥ 85 % over the listed areas (per-module floors and drop limits dropped 2026-12-06, simplify job). New code comes with error-path tests.
 - Every way a step can end (model error, timeout, bad JSON, fetch fail, crash, kill) ends in a retry/fallback or a card with a working action. A planted-error test is required for each new check, not for every end path.
 - Tests check behaviour, never the wording of prompts or docs (prompts/*.md and the rule docs are model inputs). Diagrams are generated from code when shown, never stored in docs/.
-- Dev loop: `.venv/bin/python -m tests.affected` runs only the tests a change can reach; the full suite runs once before merge.
+- Dev loop: `.venv/bin/python -m tests.affected` runs only the tests a change can reach; the full suite runs once before merge, in parallel: `pytest -q -n 8` (12 min → 3.5 min).
 - Security: YAML through `pipeline.util` (libyaml safe loader) or `yaml.safe_load` only; no `shell=True`/`os.system`; hashes not for security marked `usedforsecurity=False`; every file path from a slug/id goes through the slug/segment check; fetch only http(s) on allowed hosts, re-checked after redirects, no private IPs; dynamic text in `st.html`/markup is escaped (`# html-safe: why` on checked lines); secrets only in `.env`, never logged.
 - Tests never read live `data/` or user-written registry files: fixtures or a tmp root (tests/live_data_allowlist.txt lists the remaining owners' exceptions).
-- Dev tools (requirements-dev.txt): pytest-cov, vulture, bandit, pip-audit. Never imported by the pipeline.
+- Dev tools (requirements-dev.txt): pytest-cov, vulture, bandit, pip-audit, pytest-xdist. Never imported by the pipeline.
+
+## Feedback mode (the user, 2026-12-07: speed for the testing phase)
+- Small feedback (text, wording, small layout or UI fixes on a screen the user already approved) needs no plan and no wait for an OK. The feedback session makes the change, runs `tests.affected`, takes a quick browser look, and shows the user. The user reviews the result, not a plan.
+- New features, new checks, pipeline logic and data changes keep the full process: plan → OK → code → review → full suite.
+- When unsure whether something is small: do it, show it, say so.
+- The feedback session merges to main itself (fast-forward only, after its tests pass) and tells Control in one line. Control spot-checks; it doesn't rerun a suite on a tree that was already tested.
 
 ## After each phase
 1. Run `pytest` and show me the result.
