@@ -136,3 +136,8 @@
 - One reviser call per round on the flagged sections only is cheaper than a whole-page round, but a fake reviser that answers with a full page proves nothing there: planted cheats must sit inside a flagged section, or the merge ignores them (that is the point).
 - A judge that is not asked cannot flip a verdict. Tests that planted "the judge finds something new in old text" had to give the fake judge a memory of what it saw before, since round 2 now sends only changed sentences.
 - A hard gate failing in code keeps the judge out of the round (tests then see "not run" on no_unsupported). Plant a pressure word or a wrong number only when the test is not about the judge.
+
+## Personalisation Part A (2026-12-06)
+- Copies made "for later" go stale: the variants block copied the tool block, and the judge's fact scrub missed the copies. Every page-level clean-up must also run over the variants, and a golden "default view equals today's page" test catches the drift.
+- Optional content must not gate the page: an extra hook alternative that kept failing blocked release until it was made soft (dropped with a reason). Decide per item whether it gates or drops before wiring it into the loop.
+- Signals from a URL are untrusted: `?ch=known_lead` faked a lead until `ch` was whitelisted. Accept only listed values, and never echo raw values in reasons.
