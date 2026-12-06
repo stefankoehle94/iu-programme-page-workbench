@@ -92,3 +92,46 @@ def check_lighthouse(result: dict | None, cfg: dict) -> CheckResult:
                        input={"form_factors": list(factors)},
                        checked=f"{len(factors)} form factors × {len(cats)} categories "
                                f"plus LCP, CLS and TBT")
+
+
+NO_SHIFT = "no_layout_shift"
+
+
+def check_no_layout_shift(result: dict | None, cfg: dict) -> CheckResult:
+    """Gate: no view of a page with variations shifts its layout (CLS above thresholds.cls in
+    config/lighthouse.yaml, per view and form factor). Missing or failed data is "not run"."""
+    factors, limit = cfg.get("form_factors") or [], (cfg.get("thresholds") or {}).get("cls")
+    if not factors or not isinstance(limit, (int, float)):
+        return not_run(NO_SHIFT, "gate", "no form factors or no cls threshold in config/lighthouse.yaml",
+                       {"form_factors": list(factors)})
+    if not result:
+        return not_run(NO_SHIFT, "gate", "no Lighthouse result for this page", {"views": 0})
+    if "current_page_sha256" in result and result.get("page_sha256") != result["current_page_sha256"]:
+        return not_run(NO_SHIFT, "gate", "the result is from an older version of the page (stale)",
+                       {"views": len(result.get("views") or {})})
+    views = result.get("views")
+    if not isinstance(views, dict) or not views:
+        return not_run(NO_SHIFT, "gate", "the result has no per-view layout shift (page was not audited on its views)",
+                       {"views": 0})
+    issues, missing = [], []
+    for name, v in sorted(views.items()):
+        who = f"view {v.get('interest', name)} × {v.get('stage', '')}".rstrip(" ×")
+        for ff in factors:
+            r = (v.get("results") or {}).get(ff) if isinstance(v, dict) else None
+            cls = ((r or {}).get("metrics") or {}).get("cls") if isinstance(r, dict) else None
+            if not isinstance(r, dict) or r.get("error") or not isinstance(cls, (int, float)):
+                why = (r or {}).get("error") if isinstance(r, dict) and r.get("error") else "no CLS value"
+                missing.append(f"{who} ({ff}): {why}")
+            elif cls > limit:
+                issues.append(f"{who} ({ff}): layout shift {_num(round(cls, 3))} is above {_num(limit)}")
+    n = len(views)
+    if issues:       # a real shift is a fail even if another view has no data
+        return CheckResult(NO_SHIFT, "gate", False, None, issues + missing,
+                           input={"form_factors": list(factors), "views": n},
+                           checked=f"CLS on {n} views × {len(factors)} form factors")
+    if missing:
+        return not_run(NO_SHIFT, "gate", "; ".join(missing),
+                       {"form_factors": list(factors), "views": n})
+    return CheckResult(NO_SHIFT, "gate", True, None, [],
+                       input={"form_factors": list(factors), "views": n},
+                       checked=f"CLS on {n} views × {len(factors)} form factors")

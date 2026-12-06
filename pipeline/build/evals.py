@@ -57,7 +57,7 @@ def _row_statuses(inputs: dict, build_cfg: dict, rules: dict, glossary: dict) ->
     from pipeline.build.gates import check_keyword_fit, status
     from pipeline.personalise.view_checks import run_view_gates
     from pipeline.build.loop import catalogue_rows, prose_html
-    from pipeline.checks.lighthouse import check_lighthouse
+    from pipeline.checks.lighthouse import check_lighthouse, check_no_layout_shift
     from pipeline.checks.text import CheckResult, check_readability, check_seo
     page, html = inputs["page"], inputs["html"]
     kw_cfg = build_cfg.get("keywords") or {}
@@ -74,7 +74,9 @@ def _row_statuses(inputs: dict, build_cfg: dict, rules: dict, glossary: dict) ->
     seo_status = ("not_run" if status(seo) == "not_run" or seo.score is None
                   else "pass" if seo.score >= 100 else "fail")
     lh = check_lighthouse(inputs.get("lighthouse"), inputs.get("lighthouse_cfg") or {})
-    rows = [{"name": c.name, "status": status(c)} for c in gates + [fit, top, read, lh]]
+    shift = ([check_no_layout_shift(inputs.get("lighthouse"), inputs.get("lighthouse_cfg") or {})]
+             if "variants" in page else [])
+    rows = [{"name": c.name, "status": status(c)} for c in gates + [fit, top, read, lh] + shift]
     rows.append({"name": "seo", "status": seo_status})
     cat = build_cfg.get("checks") or {}
     out = {r["name"]: r["status"] for r in catalogue_rows(rows, cat) if r["name"] in cat}

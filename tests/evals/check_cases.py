@@ -431,6 +431,21 @@ def bad_primary_cta_label():
     return inputs(page=page)
 
 
+def bad_no_layout_shift():
+    """Planted: a variations page whose cost view shifts its layout (CLS 0.2 on mobile)."""
+    out = inputs(page=_variants_page())
+    cfg = out["lighthouse_cfg"]
+
+    def one(cls):
+        lhr = json.loads((LH / "good.json").read_text(encoding="utf-8"))
+        lhr["audits"]["cumulative-layout-shift"]["numericValue"] = cls
+        return {ff: {**summarize(lhr, cfg), "form_factor": ff} for ff in cfg["form_factors"]}
+    out["lighthouse"] = {**out["lighthouse"], "views": {
+        "default-exploring": {"interest": "default", "stage": "exploring", "results": one(0.0)},
+        "cost-comparing": {"interest": "cost", "stage": "comparing", "results": one(0.2)}}}
+    return out
+
+
 def bad_lighthouse():
     return inputs(lighthouse="tbt_high.json")
 

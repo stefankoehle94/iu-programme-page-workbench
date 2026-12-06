@@ -15,6 +15,11 @@ thresholds:
   cls: 0.1          # Cumulative Layout Shift
   tbt_ms: 200       # Total Blocking Time
 
+# Pages with variations are audited on these (interest, stage) views as well; first_interest /
+# last_interest = the first / last served interest (default when none). The default x exploring
+# view is the page itself. no_layout_shift (a gate) fails when any view's CLS is above thresholds.cls.
+views: [[default, exploring], [first_interest, comparing], [last_interest, deciding]]
+
 # "gate" blocks a release, "score" only reports. Wiring agreed with the Page builder.
 check_kind: score
 

@@ -12,3 +12,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-06 · sha256 fac1704e67875e7a4538115455912067812dc6049c4e23c7e0135c8b020989e0 · Personalisation B1 fix round 1: no empty test arms, not-run stays not-run across views
 - 2026-12-06 · sha256 1508817640bb99c61230fc682263a22540e9c217dd96f5a03da682291fdf6105 · B2: variation checks same_facts_every_view, variant_spec_fits, primary_cta_label join the catalogue (group Variations); build.yaml hash changes
 - 2026-12-06 · sha256 4cf40af93b994e5dd32b26757cd7668471921ded75dd23c2d1301f20801994e6 · B2 fix: Variations group status comes from its hidden members (pass, not not_run)
+- 2026-12-06 · sha256 cffcaa7198a17a98e3d5e375c5373fa8eb21784567225c0f19a6835736652309 · B3: no_layout_shift catalogue row in config/build.yaml (config hash only)

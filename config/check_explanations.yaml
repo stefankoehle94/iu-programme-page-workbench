@@ -58,3 +58,8 @@ primary_cta_label:
   what: "The one primary button keeps its standard label in every view; only the brochure test arm may swap it."
   how: "Reads the primary button of each rendered view and compares its label with config/build.yaml cta.label, or cta.secondary.label when the view's cta_swap arm is 'swapped'."
   threshold: "Gate: label equal in every view. Marker: config/text_rules.yaml: cta.attribute / cta.primary_value"
+no_layout_shift:
+  label: "No layout shift in any variation"
+  what: "No variation of the page jumps around while it loads."
+  how: "Lighthouse audits the default view and two other views (config/lighthouse.yaml views) on mobile and desktop and reads the Cumulative Layout Shift of each."
+  threshold: "Gate: CLS ≤ thresholds.cls (config/lighthouse.yaml) in every view; no data = not run"

@@ -408,7 +408,8 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
                        programme_name=programmes[slug]["name"]) + [fit]
     lh_note = "not asked"
     if lighthouse:
-        from pipeline.checks.lighthouse import check_lighthouse, load_result
+        from pipeline.checks.lighthouse import (check_lighthouse, check_no_layout_shift,
+                                                load_result)
         from pipeline.lighthouse import audit_built_page, load_lighthouse_config
         cfg = load_lighthouse_config()
         base = root / "data" / "pages" / slug
@@ -418,7 +419,10 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
             lh_note = "audited now"
         except Exception as e:     # noqa: BLE001 - a missing Chrome is "not run", never a pass
             lh_note = f"audit failed: {type(e).__name__}: {e}"[:200]
-        checks.append(check_lighthouse(load_result(folder), cfg))
+        lh_result = load_result(folder)
+        checks.append(check_lighthouse(lh_result, cfg))
+        if "variants" in page:     # the layout-shift gate on every resolved view
+            checks.append(check_no_layout_shift(lh_result, cfg))
     rows = [{"name": c.name, "kind": c.kind, "status": status(c), "score": c.score,
              "issues": list(c.issues)} for c in checks]
     out = {"request_id": page_id, "checked_at": datetime.now(timezone.utc)
@@ -449,7 +453,7 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
     config/build.yaml lighthouse_fix.rounds round(s) from this page with those audits as its
     failures; a revised page that is no longer released is thrown away (the earlier page is
     kept). The result goes into report.json["lighthouse"]; logged with request_id."""
-    from pipeline.checks.lighthouse import check_lighthouse, load_result
+    from pipeline.checks.lighthouse import check_lighthouse, check_no_layout_shift, load_result
     from pipeline.lighthouse import audit_built_page, load_lighthouse_config
     root = Path(root)
     slug, entry = _page_entry(page_id, root)
@@ -515,6 +519,14 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
                          "fixable": outcome["fixable"], "revised": outcome["revised"],
                          "audit": outcome["audit"],
                          "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        has_variants = "variants" in json.loads((folder / "page.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        has_variants = False
+    if has_variants:        # the layout-shift gate on every resolved view (not run when unaudited)
+        shift = check_no_layout_shift(res, cfg)
+        rep["lighthouse"]["no_layout_shift"] = {"status": status(shift),
+                                                "issues": list(shift.issues)[:5]}
     rep_path.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
                         encoding="utf-8")
     append_decision(root / "data" / "decisions", slug, step="write", subject=f"page:{page_id}",
