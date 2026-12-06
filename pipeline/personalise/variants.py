@@ -5,10 +5,15 @@ missing, or that has no hook, is skipped and logged. `default` is in every slot,
 """
 from __future__ import annotations
 
+import logging
+
 from pipeline.build.blocks import _by_field, _num, family, layers
 from pipeline.build.inputs import is_regular_price
 
 DEFAULT = "default"
+# today's behaviour of the test slots (the spec lists the same defaults first)
+TODAY = {"lead_form_steps": 2, "sticky_bar": "off", "cta_swap": "standard"}
+log = logging.getLogger(__name__)
 
 
 def _need_met(need: dict, facts: list[dict]) -> str | None:
@@ -39,7 +44,8 @@ def model_order(rule: str, model_cards: list[dict], facts: list[dict]) -> list[s
         hits = {fam(f) for f in facts if "Teilzeit" in str(f.get("model") or "")}
         return _front(names, hits - {None})
     if rule == "most_flexible":
-        count = {n: len({f["model"] for f in facts if f.get("model") and fam(f) == n})
+        count = {n: len({f["model"] for f in facts if f.get("model") and f["model"] != n
+                                 and fam(f) == n})
                  for n in names}
         top = max(count.values(), default=0)
         return _front(names, {n for n in names if count[n] == top}) \
@@ -54,11 +60,44 @@ def model_order(rule: str, model_cards: list[dict], facts: list[dict]) -> list[s
     return names
 
 
+def _spec_errors(spec: dict, build_cfg: dict, page_types: dict) -> list[str]:
+    from pipeline.personalise.spec import load_fact_fields, validate_spec
+    return validate_spec(spec, build_cfg, load_fact_fields(), page_types)
+
+
+def default_only(reasons: list[str], page: dict | None = None, page_types: dict | None = None) -> dict:
+    """The fallback block: every slot has only `default` (today's page), no rules, and the
+    reasons are logged in `skipped`, so a broken spec never stops a build."""
+    kind = ((page or {}).get("interactive") or {}).get("kind") or "finder"
+    slots = {"hero_hook": {"group": "interest", "alternatives": {DEFAULT: {"text": ""}}},
+             "slot_tool": {"group": "interest",
+                           "alternatives": {DEFAULT: {"kind": kind, "preset": {}}}},
+             "second_cta": {"group": "stage", "alternatives": {DEFAULT: "none"}}}
+    for name, value in TODAY.items():
+        slots[name] = {"group": "test", "alternatives": {DEFAULT: {"value": value}}}
+    return {"slots": slots, "rules": {}, "steps": {},
+            "skipped": [{"interest": "*", "reason": r} for r in reasons]}
+
+
+def safe_build_variants(page: dict, usable: list[dict], build_cfg: dict, hooks: dict[str, str],
+                        page_types: dict | None = None) -> dict:
+    """The call site of the build: never raises. Any failure ends in a default-only block."""
+    try:
+        from pipeline.personalise.spec import load_spec
+        return build_variants(page, usable, load_spec(), build_cfg, hooks, page_types)
+    except Exception as e:                       # noqa: BLE001 - the page must still build
+        log.warning("variants block failed, default-only: %s", e)
+        return default_only([f"variants failed: {type(e).__name__}: {e}"], page)
+
+
 def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
                    hooks: dict[str, str], page_types: dict | None = None) -> dict:
     if page_types is None:
         from pipeline.build.request import load_page_types
         page_types = load_page_types()
+    errors = _spec_errors(spec, build_cfg, page_types)
+    if errors:
+        return default_only(errors, page)
     names = layers(usable)
     model_cards = [{"model": m} for m in names]
     hero = {DEFAULT: {"text": hooks.get(DEFAULT, "")}}

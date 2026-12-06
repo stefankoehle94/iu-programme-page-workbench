@@ -6,12 +6,13 @@ import pytest
 
 from pipeline.build import blocks as B
 from pipeline.personalise import variants as V
+from pipeline.build.request import load_page_types
 from pipeline.personalise.spec import MODEL_FIRST_RULES, load_spec
+from pipeline.util import read_yaml
 
 FIX = Path(__file__).parent / "fixtures" / "personalise"
-PAGE_TYPES = {"next_steps": {"brochure": {"label": "Studienbroschüre anfordern", "href": "#b"},
-                             "advisor": {"label": "Studienberatung vereinbaren", "href": "#a"},
-                             "secure_place": {"label": "Studienplatz sichern", "href": "#"}}}
+PAGE_TYPES = load_page_types()
+BUILD_CFG = read_yaml(Path(__file__).parents[1] / "config" / "build.yaml")
 HOOKS = {i: f"Hook {i}" for i in ("default", "no_abitur", "working_professional",
                                   "career_changer", "first_degree", "cost")}
 
@@ -25,7 +26,7 @@ def page():
 
 
 def build(fs=None, hooks=None):
-    return V.build_variants(page(), facts() if fs is None else fs, load_spec(), {},
+    return V.build_variants(page(), facts() if fs is None else fs, load_spec(), BUILD_CFG,
                             HOOKS if hooks is None else hooks, PAGE_TYPES)
 
 
@@ -79,8 +80,19 @@ def test_default_hook_may_be_missing():
     assert v["rules"] == {}
 
 
+# other facts present, but the one that decides each rule is missing
+OTHER = [
+    {"id": "d", "field": "duration", "value": "36 Monate", "model": "Fernstudium Vollzeit"},
+    {"id": "p1", "field": "price", "value": "399 € mtl.", "model": "Fernstudium Vollzeit"},   # not regular
+    {"id": "p2", "field": "price", "value": "329 € mtl.", "model": "Duales Studium",
+     "evidence": {"price_kind": "promo"}},
+    {"id": "ad", "field": "admission_abitur", "value": "Abitur", "model": "Fernstudium"},
+]
+
+
 @pytest.mark.parametrize("rule", [r for r in MODEL_FIRST_RULES])
 def test_rules_keep_order_without_data(rule):
+    assert V.model_order(rule, cards(), OTHER) == ["Duales Studium", "Fernstudium"]
     assert V.model_order(rule, cards(), []) == ["Duales Studium", "Fernstudium"]
 
 
@@ -132,11 +144,50 @@ def test_second_cta_by_stage():
 
 def test_steps_hold_label_and_href_without_none():
     steps = build()["steps"]
-    assert steps == {"brochure": {"label": "Studienbroschüre anfordern", "href": "#b"},
-                     "advisor": {"label": "Studienberatung vereinbaren", "href": "#a"}}
+    nxt = PAGE_TYPES["next_steps"]
+    assert steps == {k: {"label": nxt[k]["label"], "href": nxt[k]["href"]}
+                     for k in ("brochure", "advisor")}
 
 
 def test_preset_stored_on_interactive_block():
     block = B.build_interactive("finder", facts(), None, preset={"abitur": "nein"})
     assert block["preset"] == {"abitur": "nein"}
     assert "preset" not in B.build_interactive("finder", facts())
+
+
+# ---------- a broken spec or an unexpected error never kills the build ----------
+
+def broken_spec():
+    spec = load_spec()
+    del spec["interests"]["cost"]["slot"]["kind"]
+    return spec
+
+
+def assert_default_only(v):
+    for name in ("hero_hook", "slot_tool", "second_cta"):
+        assert list(v["slots"][name]["alternatives"]) == ["default"], name
+    assert v["rules"] == {}
+    assert v["slots"]["lead_form_steps"]["alternatives"]["default"] == {"value": 2}
+
+
+def test_broken_spec_gives_default_only_block_with_errors():
+    v = V.build_variants(page(), facts(), broken_spec(), BUILD_CFG, HOOKS, PAGE_TYPES)
+    assert_default_only(v)
+    assert any("cost" in e["reason"] and "slot kind" in e["reason"] for e in v["skipped"])
+
+
+def test_missing_next_step_in_spec_is_reported_not_raised():
+    spec = load_spec()
+    spec["stages"]["exploring"]["secondary"] = "ghost"
+    v = V.build_variants(page(), facts(), spec, BUILD_CFG, HOOKS, PAGE_TYPES)
+    assert_default_only(v)
+    assert any("ghost" in e["reason"] for e in v["skipped"])
+
+
+def test_call_site_survives_an_unexpected_exception(monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("kaboom")
+    monkeypatch.setattr(V, "build_variants", boom)
+    v = V.safe_build_variants(page(), facts(), BUILD_CFG, HOOKS)
+    assert_default_only(v)
+    assert any("kaboom" in e["reason"] for e in v["skipped"])

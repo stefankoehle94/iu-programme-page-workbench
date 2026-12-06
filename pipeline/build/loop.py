@@ -447,11 +447,10 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     if build_cfg.get("basics"):
         from pipeline.build.blocks import attach_images, image_log, set_blocks
         set_blocks(page, usable, build_cfg, interactive_kind(build_cfg))
-        from pipeline.personalise.spec import load_spec
-        from pipeline.personalise.variants import build_variants
+        from pipeline.personalise.variants import safe_build_variants
         hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
-        page["variants"] = build_variants(page, usable, load_spec(), build_cfg,
-                                          {"default": hook} if hook else {})
+        page["variants"] = safe_build_variants(page, usable, build_cfg,
+                                                {"default": hook} if hook else {})
         attach_images(page, image_log(programme["slug"], _root()))
         from pipeline.build.seo import set_seo
         set_seo(page, usable, programme, build_cfg)
