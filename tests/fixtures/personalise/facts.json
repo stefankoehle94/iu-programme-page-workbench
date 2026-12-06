@@ -1,0 +1,13 @@
+[
+  {"id": "deg", "field": "degree", "value": "Bachelor of Arts (B.A.)", "model": null},
+  {"id": "sm_all", "field": "study_models", "value": "Duales Studium, Fernstudium", "model": null},
+  {"id": "sm_d", "field": "study_models", "value": "Duales Studium", "model": "Duales Studium"},
+  {"id": "sm_f", "field": "study_models", "value": "Fernstudium", "model": "Fernstudium"},
+  {"id": "dur_fv", "field": "duration", "value": "36 Monate (Vollzeit)", "model": "Fernstudium Vollzeit"},
+  {"id": "dur_ft", "field": "duration", "value": "48 Monate (Teilzeit I)", "model": "Fernstudium Teilzeit I"},
+  {"id": "dur_d", "field": "duration", "value": "7 Semester", "model": "Duales Studium"},
+  {"id": "p_fv", "field": "price", "value": "329 € mtl.", "model": "Duales Studium", "evidence": {"price_kind": "regular"}},
+  {"id": "p_ft", "field": "price", "value": "259 € mtl.", "model": "Fernstudium Teilzeit I", "evidence": {"price_kind": "regular"}},
+  {"id": "roles", "field": "career_roles", "value": {"title": "Sozialarbeiter:in"}, "model": null},
+  {"id": "ohne", "field": "admission_ohne_abitur", "value": "mit Berufsausbildung und Berufserfahrung", "model": "Fernstudium"}
+]

@@ -43,3 +43,5 @@ load_spec           # pipeline/personalise/spec.py: used by the next personalisa
 validate_spec       # pipeline/personalise/spec.py: same
 secondary_step      # pipeline/build/request.py: same (secondary button by stage)
 load_fact_fields    # pipeline/personalise/spec.py: same (loader for validate_spec)
+build_variants      # pipeline/personalise/variants.py: called from build/loop.py; resolve (next task) reads the block
+model_order         # pipeline/personalise/variants.py: same

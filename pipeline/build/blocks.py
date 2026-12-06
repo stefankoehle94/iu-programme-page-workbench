@@ -305,7 +305,7 @@ def _finder(facts, cfg: dict | None = None) -> list[dict]:
     return qs
 
 
-def build_interactive(kind: str, facts, cfg: dict | None = None) -> dict:
+def build_interactive(kind: str, facts, cfg: dict | None = None, preset: dict | None = None) -> dict:
     if kind not in INTERACTIVE_KINDS:
         raise ValueError(f"interactive kind {kind!r}: allowed {', '.join(INTERACTIVE_KINDS)}")
     out = {"kind": kind, "questions": _finder(facts, cfg) if kind == "finder" else []}
@@ -319,6 +319,8 @@ def build_interactive(kind: str, facts, cfg: dict | None = None) -> dict:
                     rows.append({"label": f"{r['model']} {r['time_model']}".strip(), "price": price,
                                  "months": int(months), "fact_ids": [r["price"]["fact_id"], r["duration"]["fact_id"]]})
         out["rows"] = rows
+    if preset is not None:
+        out["preset"] = preset               # stored only; rendering ignores it until resolve uses it
     return out
 
 

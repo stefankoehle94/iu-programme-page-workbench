@@ -394,6 +394,102 @@
   "role_cards": [],
   "lead": null,
   "contact": null,
+  "variants": {
+    "slots": {
+      "hero_hook": {
+        "group": "interest",
+        "alternatives": {
+          "default": {
+            "text": ""
+          }
+        }
+      },
+      "slot_tool": {
+        "group": "interest",
+        "alternatives": {
+          "default": {
+            "kind": "finder",
+            "preset": {}
+          }
+        }
+      },
+      "second_cta": {
+        "group": "stage",
+        "alternatives": {
+          "default": "brochure",
+          "exploring": "brochure",
+          "comparing": "advisor",
+          "deciding": "none"
+        }
+      },
+      "lead_form_steps": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": 2
+          },
+          "1": {
+            "value": 1
+          }
+        }
+      },
+      "sticky_bar": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": "off"
+          },
+          "on": {
+            "value": "on"
+          }
+        }
+      },
+      "cta_swap": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": "standard"
+          },
+          "swapped": {
+            "value": "swapped"
+          }
+        }
+      }
+    },
+    "rules": {},
+    "skipped": [
+      {
+        "interest": "no_abitur",
+        "reason": "fact admission_ohne_abitur missing"
+      },
+      {
+        "interest": "working_professional",
+        "reason": "no hook written"
+      },
+      {
+        "interest": "career_changer",
+        "reason": "fact career_roles missing"
+      },
+      {
+        "interest": "first_degree",
+        "reason": "fact admission_first_degree missing"
+      },
+      {
+        "interest": "cost",
+        "reason": "no hook written"
+      }
+    ],
+    "steps": {
+      "brochure": {
+        "label": "Studienbroschüre anfordern",
+        "href": "#"
+      },
+      "advisor": {
+        "label": "Studienberatung vereinbaren",
+        "href": "#"
+      }
+    }
+  },
   "images": [],
   "seo": {
     "name": "Klangökologie",

@@ -1,0 +1,99 @@
+"""The variants block (spec §6.4): built by code with the page, from the spec and usable facts.
+
+No model call. The hooks come from the writer (one per interest); an interest whose facts are
+missing, or that has no hook, is skipped and logged. `default` is in every slot, always.
+"""
+from __future__ import annotations
+
+from pipeline.build.blocks import _by_field, _num, family, layers
+from pipeline.build.inputs import is_regular_price
+
+DEFAULT = "default"
+
+
+def _need_met(need: dict, facts: list[dict]) -> str | None:
+    """None when the need is met, else the plain-English reason."""
+    field, part = need["field"], need.get("value_contains")
+    have = _by_field(facts, field)
+    if part is None:
+        return None if have else f"fact {field} missing"
+    return None if any(part in str(f.get("value") or "") for f in have) \
+        else f"fact {field} containing '{part}' missing"
+
+
+def _front(names: list[str], first: set[str]) -> list[str]:
+    """Stable: the names in `first` move to the front; nothing else changes."""
+    return [n for n in names if n in first] + [n for n in names if n not in first]
+
+
+def model_order(rule: str, model_cards: list[dict], facts: list[dict]) -> list[str]:
+    """Model names in display order for a model_first rule. Pure. If the fact that decides is
+    missing, the original order stays."""
+    names = [c["model"] for c in model_cards]
+    fam = lambda f: family(f.get("model"), names)  # noqa: E731
+    if rule == "admits_without_abitur":
+        return _front(names, {fam(f) for f in _by_field(facts, "admission_ohne_abitur")} - {None})
+    if rule == "matches_first_degree":
+        return _front(names, {fam(f) for f in _by_field(facts, "admission_first_degree")} - {None})
+    if rule == "part_time":
+        hits = {fam(f) for f in facts if "Teilzeit" in str(f.get("model") or "")}
+        return _front(names, hits - {None})
+    if rule == "most_flexible":
+        count = {n: len({f["model"] for f in facts if f.get("model") and fam(f) == n})
+                 for n in names}
+        top = max(count.values(), default=0)
+        return _front(names, {n for n in names if count[n] == top}) \
+            if top > 1 and list(count.values()).count(top) == 1 else names
+    if rule == "lowest_price":
+        low: dict[str, float] = {}
+        for f in _by_field(facts, "price"):
+            p = _num(f.get("value"))
+            if is_regular_price(f) and p is not None and fam(f):
+                low[fam(f)] = min(p, low.get(fam(f), p))
+        return sorted(names, key=lambda n: (n not in low, low.get(n, 0)))
+    return names
+
+
+def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
+                   hooks: dict[str, str], page_types: dict | None = None) -> dict:
+    if page_types is None:
+        from pipeline.build.request import load_page_types
+        page_types = load_page_types()
+    names = layers(usable)
+    model_cards = [{"model": m} for m in names]
+    hero = {DEFAULT: {"text": hooks.get(DEFAULT, "")}}
+    tool = {DEFAULT: {"kind": (page.get("interactive") or {}).get("kind") or "finder",
+                      "preset": {}}}
+    rules: dict = {}
+    skipped: list[dict] = []
+    for name, rule in (spec.get("interests") or {}).items():
+        if name == DEFAULT:
+            continue
+        missing = next((r for n in rule.get("needs") or [] if (r := _need_met(n, usable))), None)
+        if missing:
+            skipped.append({"interest": name, "reason": missing})
+        elif not hooks.get(name):
+            skipped.append({"interest": name, "reason": "no hook written"})
+        else:
+            slot = rule.get("slot") or {}
+            hero[name] = {"text": hooks[name]}
+            tool[name] = {"kind": slot["kind"], "preset": dict(slot.get("preset") or {})}
+            rules[name] = {"move_up": rule.get("move_up"),
+                           "model_first": model_order(
+                               (rule.get("model_first") or {}).get("rule", "none"),
+                               model_cards, usable)}
+    stages = {s: (r or {}).get("secondary", "none") for s, r in (spec.get("stages") or {}).items()}
+    start = ((spec.get("signals") or {}).get("stage_rules") or {}).get("start", {}).get("none")
+    cta = {DEFAULT: stages.get(start, "none"), **stages}
+    steps = {k: {"label": page_types["next_steps"][k]["label"],
+                 "href": page_types["next_steps"][k].get("href", "#")}
+             for k in dict.fromkeys(cta.values()) if k != "none"}
+    slots = {"hero_hook": {"group": "interest", "alternatives": hero},
+             "slot_tool": {"group": "interest", "alternatives": tool},
+             "second_cta": {"group": "stage", "alternatives": cta}}
+    for name, values in (spec.get("test_slots") or {}).items():
+        if name == "slot_tool":
+            continue                      # the interest group owns slot_tool (default = page kind)
+        slots[name] = {"group": "test", "alternatives": {
+            DEFAULT: {"value": values[0]}, **{str(v): {"value": v} for v in values[1:]}}}
+    return {"slots": slots, "rules": rules, "skipped": skipped, "steps": steps}
