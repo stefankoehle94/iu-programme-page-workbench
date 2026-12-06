@@ -39,13 +39,6 @@ buildable           # pipeline/registry.py
 sync                # pipeline/registry.py
 
 # ---- personalisation spec (docs/superpowers/specs/2026-12-06-personalisation-design.md §6.3) ----
-load_spec           # pipeline/personalise/spec.py: used by the next personalisation tasks (build, resolve)
-validate_spec       # pipeline/personalise/spec.py: same
-secondary_step      # pipeline/build/request.py: same (secondary button by stage)
-load_fact_fields    # pipeline/personalise/spec.py: same (loader for validate_spec)
-build_variants      # pipeline/personalise/variants.py: called from build/loop.py; resolve (next task) reads the block
-model_order         # pipeline/personalise/variants.py: same
-referrer_category   # pipeline/personalise/place.py: called by place(); Part B/C (server) call place and resolve
 place               # pipeline/personalise/place.py: same
 resolve             # pipeline/personalise/resolve.py: Part B (checks per view) and Part C (render, server) call it
 reachable_views     # pipeline/personalise/resolve.py: same (Part B checks every reachable view)

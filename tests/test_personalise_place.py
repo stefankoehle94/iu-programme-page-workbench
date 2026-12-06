@@ -156,3 +156,10 @@ def test_hostile_profile_values(page):
 
 def test_whitespace_lead_token_is_not_a_lead(page):
     assert place({"lead_token": "   "}, SPEC, page)["stage"] == "exploring"
+
+
+def test_no_signal_stage_is_the_specs_none_start(page):
+    import copy
+    spec = copy.deepcopy(SPEC)
+    spec["signals"]["stage_rules"]["start"]["none"] = "comparing"
+    assert place({}, spec, page)["stage"] == "comparing"

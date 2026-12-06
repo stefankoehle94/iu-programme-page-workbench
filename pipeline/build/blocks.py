@@ -363,6 +363,24 @@ def block_values(page: dict) -> list[tuple[str, str, dict]]:
     return uniq
 
 
+def _drop_rejected_tool(inter: dict | None, rejected: set) -> None:
+    """One interactive block (finder questions, calculator rows): rejected facts leave it."""
+    if inter:
+        inter["questions"] = [q for q in inter.get("questions") or [] if not set(q.get("fact_ids") or []) & rejected]
+        if "rows" in inter:
+            inter["rows"] = [r for r in inter["rows"] if not set(r.get("fact_ids") or []) & rejected]
+
+
+def drop_rejected_variants(page: dict, rejected: set) -> None:
+    """The same for every copy of the tool block inside page["variants"] (each interest's
+    alternative and each test arm), so resolve() can never bring back a rejected value."""
+    slot = ((page.get("variants") or {}).get("slots") or {}).get("slot_tool") or {}
+    for alt in (slot.get("alternatives") or {}).values():
+        _drop_rejected_tool((alt or {}).get("block"), rejected)
+    for block in (slot.get("arm_blocks") or {}).values():
+        _drop_rejected_tool(block, rejected)
+
+
 def drop_rejected(page: dict, rejected: set) -> None:
     """Take every value whose fact the judge rejected out of the blocks (in place)."""
     hero = page.get("hero")
@@ -382,11 +400,7 @@ def drop_rejected(page: dict, rejected: set) -> None:
     for key in ("lead", "contact"):
         if page.get(key) and set(page[key].get("fact_ids") or []) & rejected:
             page[key] = None
-    inter = page.get("interactive")
-    if inter:
-        inter["questions"] = [q for q in inter.get("questions") or [] if not set(q.get("fact_ids") or []) & rejected]
-        if "rows" in inter:
-            inter["rows"] = [r for r in inter["rows"] if not set(r.get("fact_ids") or []) & rejected]
+    _drop_rejected_tool(page.get("interactive"), rejected)
     ct = page.get("cost_time") or {}
     for r in ct.get("rows") or []:
         for col in ("duration", "weekly_hours", "price", "start"):

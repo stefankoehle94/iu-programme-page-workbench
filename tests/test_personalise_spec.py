@@ -83,9 +83,6 @@ def test_secondary_by_stage():
 def test_primary_never_changes(stage):
     req = R.make_request("x", "overview", page_types=PT, journey_stage=stage)
     assert R.next_step(req, PT)["key"] == "secure_place"
-    sec = R.secondary_step(req, PT)
-    want = PT["page_types"]["overview"]["secondary_by_stage"][stage]
-    assert (sec["key"] if sec else "none") == want
 
 
 def test_stage_secondary_must_agree_with_page_types():
@@ -93,6 +90,20 @@ def test_stage_secondary_must_agree_with_page_types():
     spec["stages"]["comparing"]["secondary"] = "brochure"
     assert any("stage comparing: secondary 'brochure' differs from page_types "
                "secondary_by_stage 'advisor'" in e for e in _errors(spec))
+
+
+def test_default_secondary_label_and_href_must_equal_build_cta_secondary():
+    cfg = load_build_config()
+    pt = copy.deepcopy(PT)
+    pt["next_steps"]["brochure"]["label"] = "Broschüre bestellen"
+    errs = validate_spec(load_spec(), cfg, load_fact_fields(), pt)
+    assert any("exploring" in e and "build.yaml cta.secondary" in e for e in errs)
+    pt = copy.deepcopy(PT)
+    pt["next_steps"]["brochure"]["href"] = "/brochure"
+    assert any("build.yaml cta.secondary" in e
+               for e in validate_spec(load_spec(), cfg, load_fact_fields(), pt))
+    cfg = {**cfg, "cta": {k: v for k, v in cfg["cta"].items() if k != "secondary"}}
+    assert validate_spec(load_spec(), cfg, load_fact_fields(), PT) == []     # not set: nothing to compare
 
 
 def test_hook_from_fields_must_be_fact_fields():

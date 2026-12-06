@@ -74,6 +74,16 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         elif stage in table and table[stage] != sec:
             errors.append(f"stage {stage}: secondary '{sec}' differs from page_types "
                           f"secondary_by_stage '{table[stage]}'")
+    # the default view's brochure button must be today's: build.yaml cta.secondary
+    today = (build_cfg.get("cta") or {}).get("secondary")
+    start = ((spec.get("signals") or {}).get("stage_rules") or {}).get("start", {}).get("none")
+    first = table.get(start)
+    if today and first in (page_types.get("next_steps") or {}):
+        step = page_types["next_steps"][first]
+        for key in ("label", "href"):
+            if step.get(key, "#") != today.get(key):
+                errors.append(f"stage {start}: next step '{first}' {key} '{step.get(key, '#')}' differs "
+                              f"from build.yaml cta.secondary {key} '{today.get(key)}'")
     rules = (spec.get("signals") or {}).get("stage_rules") or {}
     for group, mapping in rules.items():
         for key, value in (mapping or {}).items():

@@ -558,8 +558,9 @@ def _drop_unsupported_values(page: dict, judge: dict) -> tuple[dict, list[dict],
     for sec in page["sections"]:
         sec["table"] = [r for r in sec.get("table") or [] if r["fact_id"] not in rejected]
     if "hero" in page:
-        from pipeline.build.blocks import drop_rejected
+        from pipeline.build.blocks import drop_rejected, drop_rejected_variants
         drop_rejected(page, rejected)
+        drop_rejected_variants(page, rejected)
     gone = {vid for vid, _, e in copied if e["fact_id"] in rejected}
     judge = {**judge, "sentences": [v for v in judge["sentences"] if v["id"] not in gone]}
     return page, dropped, judge
@@ -1895,7 +1896,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         return fc
 
     def without_failed_hooks(base: dict) -> dict:
-        """Alternative hooks are soft (the user 2026-12-06): the reviser works on them each round,
+        """Alternative hooks are soft (Control ruling 2026-12-06, plan A3): the reviser works on them each round,
         but one still failing when the loop ends never blocks the page. Here the page is checked
         again without them (the judge reads only what changed), and they go to `skipped`. Only
         the default hook blocks."""
@@ -1906,6 +1907,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         out = {**base["out"], "hooks": {k: v for k, v in _out_hooks(base["out"]).items()
                                         if k not in alts}}
         r = check_step(len(report["rounds"]) + 1, out, base)
+        # never worse than the page before (the same rule as the regression guard)
+        if fix_loop.worse(fix_loop.standing(set(r["failing"]), r["sc"]["total"], build_cfg),
+                          fix_loop.standing(set(base["failing"]), base["sc"]["total"], build_cfg)):
+            return base
         from pipeline.personalise.variants import drop_failed_hooks
         drop_failed_hooks(r["page"], alts)       # the reason: why it failed, not "no hook written"
         r["hooks_dropped"] = alts

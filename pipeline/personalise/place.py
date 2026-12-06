@@ -121,6 +121,7 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
         candidates.append(start["known_lead"])
         reasons.append("known lead")
     ranked = [s for s in candidates if s in order]
-    stage = max(ranked, key=order.index) if ranked else order[0]
+    fallback = start.get("none") if start.get("none") in order else order[0]
+    stage = max(ranked, key=order.index) if ranked else fallback    # no signal: the spec's `none` start
     reasons.append(f"stage {stage}")
     return {"interest": interest, "stage": stage, "channel": channel, "reasons": reasons}

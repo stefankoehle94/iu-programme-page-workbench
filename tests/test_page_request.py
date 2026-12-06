@@ -76,13 +76,10 @@ def test_plant_fails_validation_naming_input(pt, path):
     assert errs and any(ns["EXPECT_IN_ERROR"] in e for e in errs), (path.stem, errs)
 
 
-@pytest.mark.parametrize("stage,secondary", [("exploring", "brochure"), ("comparing", "advisor"),
-                                             ("deciding", None)])
-def test_next_step_by_stage(pt, stage, secondary):
+@pytest.mark.parametrize("stage", ["exploring", "comparing", "deciding"])
+def test_next_step_by_stage(pt, stage):
     req = mk(pt, journey_stage=stage)
     assert R.next_step(req, pt)["key"] == "secure_place"      # the primary never changes
-    sec = R.secondary_step(req, pt)
-    assert (sec["key"] if sec else None) == secondary
 
 
 def test_blueprint_default_exclude_and_include(pt, build_cfg):

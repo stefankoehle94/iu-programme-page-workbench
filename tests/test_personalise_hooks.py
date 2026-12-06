@@ -198,6 +198,14 @@ def test_a_failing_alternative_never_blocks_release_and_is_dropped(tmp_path):
     assert "hook_framing" not in last["failed"]
 
 
+def test_plant_dropping_hooks_never_keeps_a_worse_page(tmp_path, monkeypatch):
+    from pipeline.build import fix_loop
+    monkeypatch.setattr(fix_loop, "worse", lambda new, old: True)    # the extra round came out worse
+    result = _built(tmp_path, {"default": CLEAN["default"], "cost": "Ab 259 € im Monat"})
+    assert "hooks_dropped" not in result["report"]
+    assert "cost" in result["page"]["variants"]["slots"]["hero_hook"]["alternatives"]
+
+
 def test_a_clean_alternative_stays(tmp_path):
     result = _built(tmp_path, {"default": CLEAN["default"], "cost": CLEAN["cost"]})
     assert result["status"] == "auto_released"

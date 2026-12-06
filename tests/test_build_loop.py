@@ -605,3 +605,31 @@ def test_the_subline_uses_the_short_degree_in_brackets_from_a_long_degree_value(
             f["quote"] = "Du schließt mit dem Bachelor of Arts (B.A.) Testprogramm ab."
     result = run(FakeRunner(), doc=doc, tmp_path=tmp_path)
     assert result["page"]["h1_subline"] == "Bachelor · B.A."
+
+
+# ---------- a rejected value leaves every copy of the interactive block (Part A final review) ----------
+
+def _page_with_variant_blocks():
+    calc = {"kind": "calculator", "rows": [{"label": "Fernstudium", "price": 399, "fact_ids": ["p1"]},
+                                           {"label": "Dual", "price": 0, "fact_ids": ["p2"]}]}
+    return {"fact_box": [], "sections": [{"key": "intro", "table": []}],
+            "hero": {"chips": [{"label": "Preis", "value": "399 €", "fact_ids": ["p1"]}], "proof": []},
+            "interactive": copy.deepcopy(calc),
+            "variants": {"slots": {"slot_tool": {
+                "alternatives": {"default": {"kind": "calculator", "block": copy.deepcopy(calc)},
+                                 "cost": {"kind": "calculator", "block": copy.deepcopy(calc)}},
+                "arm_blocks": {"calculator": copy.deepcopy(calc), "finder": {"kind": "finder", "questions": []}}}}}}
+
+
+def test_plant_rejected_price_leaves_the_page_and_every_variants_block():
+    from pipeline.build.loop import _drop_unsupported_values
+    page = _page_with_variant_blocks()
+    judge_out = {"sentences": [{"id": "chip:p1", "verdict": "unsupported", "reason": "x"}]}
+    out, dropped, _ = _drop_unsupported_values(page, judge_out)
+    ids = lambda b: [r["fact_ids"][0] for r in b["rows"]]
+    slot = out["variants"]["slots"]["slot_tool"]
+    assert dropped and ids(out["interactive"]) == ["p2"]
+    assert all(ids(a["block"]) == ["p2"] for a in slot["alternatives"].values())
+    assert ids(slot["arm_blocks"]["calculator"]) == ["p2"]
+    from pipeline.personalise.resolve import resolve
+    assert ids(resolve(out, "cost", "exploring")["interactive"]) == ["p2"]

@@ -13,6 +13,8 @@ from pipeline.personalise.spec import SLOT_KINDS
 
 ViewKey = tuple[str, str]
 DEFAULT = "default"
+# resolve stays pure (no spec read): this fallback is asserted equal to the spec's stages and
+# stage_rules.start.none in tests/test_personalise_resolve.py
 STAGES = ("exploring", "comparing", "deciding")
 
 

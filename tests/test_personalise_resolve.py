@@ -229,3 +229,17 @@ def test_stage_normalised(page):
     for bad in ("weird", ["x"], {"a": 1}, None, 5):
         out = resolve(page, "default", bad)
         assert out["view"]["stage"] == "exploring"
+
+
+def test_default_view_of_the_golden_page_equals_today():
+    golden = json.loads((Path(__file__).parent / "golden" / "page.json").read_text(encoding="utf-8"))
+    out = resolve(golden, "default", "exploring")
+    out.pop("view")
+    want = {k: v for k, v in golden.items() if k != "variants"}
+    assert out == want
+
+
+def test_fallback_stage_constants_equal_the_spec():
+    from pipeline.personalise.resolve import STAGES
+    assert STAGES == tuple(SPEC["stages"])
+    assert STAGES[0] == SPEC["signals"]["stage_rules"]["start"]["none"]
