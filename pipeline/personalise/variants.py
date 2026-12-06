@@ -65,14 +65,17 @@ def _spec_errors(spec: dict, build_cfg: dict, page_types: dict) -> list[str]:
     return validate_spec(spec, build_cfg, load_fact_fields(), page_types)
 
 
-def default_only(reasons: list[str], page: dict | None = None, page_types: dict | None = None) -> dict:
+def default_only(reasons: list[str], page: dict | None = None,
+                 hooks: dict[str, str] | None = None) -> dict:
     """The fallback block: every slot has only `default` (today's page), no rules, and the
-    reasons are logged in `skipped`, so a broken spec never stops a build."""
+    reasons are logged in `skipped`, so a broken spec never stops a build. It renders exactly like
+    today's page: the writer's default hook, and second_cta "keep" = leave page.cta.secondary
+    unchanged (resolve must honour "keep"; "none" would remove the brochure button)."""
     kind = ((page or {}).get("interactive") or {}).get("kind") or "finder"
-    slots = {"hero_hook": {"group": "interest", "alternatives": {DEFAULT: {"text": ""}}},
+    slots = {"hero_hook": {"group": "interest", "alternatives": {DEFAULT: {"text": (hooks or {}).get(DEFAULT, "")}}},
              "slot_tool": {"group": "interest",
                            "alternatives": {DEFAULT: {"kind": kind, "preset": {}}}},
-             "second_cta": {"group": "stage", "alternatives": {DEFAULT: "none"}}}
+             "second_cta": {"group": "stage", "alternatives": {DEFAULT: "keep"}}}
     for name, value in TODAY.items():
         slots[name] = {"group": "test", "alternatives": {DEFAULT: {"value": value}}}
     return {"slots": slots, "rules": {}, "steps": {},
@@ -87,7 +90,7 @@ def safe_build_variants(page: dict, usable: list[dict], build_cfg: dict, hooks: 
         return build_variants(page, usable, load_spec(), build_cfg, hooks, page_types)
     except Exception as e:                       # noqa: BLE001 - the page must still build
         log.warning("variants block failed, default-only: %s", e)
-        return default_only([f"variants failed: {type(e).__name__}: {e}"], page)
+        return default_only([f"variants failed: {type(e).__name__}: {e}"], page, hooks)
 
 
 def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
@@ -97,7 +100,7 @@ def build_variants(page: dict, usable: list[dict], spec: dict, build_cfg: dict,
         page_types = load_page_types()
     errors = _spec_errors(spec, build_cfg, page_types)
     if errors:
-        return default_only(errors, page)
+        return default_only(errors, page, hooks)
     names = layers(usable)
     model_cards = [{"model": m} for m in names]
     hero = {DEFAULT: {"text": hooks.get(DEFAULT, "")}}

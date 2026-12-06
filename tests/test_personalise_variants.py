@@ -191,3 +191,11 @@ def test_call_site_survives_an_unexpected_exception(monkeypatch):
     v = V.safe_build_variants(page(), facts(), BUILD_CFG, HOOKS)
     assert_default_only(v)
     assert any("kaboom" in e["reason"] for e in v["skipped"])
+
+
+def test_fallback_keeps_todays_hook_and_secondary_button():
+    v = V.build_variants(page(), facts(), broken_spec(), BUILD_CFG, {"default": "X"}, PAGE_TYPES)
+    assert v["slots"]["hero_hook"]["alternatives"] == {"default": {"text": "X"}}
+    assert v["slots"]["second_cta"]["alternatives"] == {"default": "keep"}
+    w = V.safe_build_variants(page(), facts(), BUILD_CFG, {"default": "Y"})
+    assert w["slots"]["hero_hook"]["alternatives"]["default"]["text"] == "Y"
