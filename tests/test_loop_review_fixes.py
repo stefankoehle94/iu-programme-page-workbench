@@ -225,3 +225,126 @@ def test_13_a_conflict_whose_checks_are_no_longer_open_is_not_named(tmp_path):
     res = go(runner, tmp_path)
     assert res["report"]["conflicts"], "round 2 kept a patch that broke the keyword"
     assert res["report"]["escalation"]["conflict"] is None        # numbers_in_facts is fixed now
+
+
+# ---------- second Opus review (6461120) ----------
+
+CAREER = "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten."
+
+
+class ToneFindings(FakeRunner):
+    """The judge's k-th page call (not the fresh check) reports these tone findings."""
+
+    def __init__(self, findings, on_call=1, **kw):
+        super().__init__(**kw)
+        self.findings, self.on_call = findings, on_call
+
+    def __call__(self, **kw):
+        out = super().__call__(**kw)
+        if out.get("sentences") is not None and self.count("judge") == self.on_call:
+            out["tone"] = [dict(f) for f in self.findings]
+        return out
+
+
+def test_mf1_an_unjudged_round_does_not_make_unread_sentences_unchanged(tmp_path):
+    jargon = with_sentence(out_with(BAD_NUMBER_KW), CAREER, text="Ganzheitliche Kompetenzen und Synergien.")
+    finding = {"rule": "jargon", "id": "s5", "evidence": "Ganzheitliche Kompetenzen",
+               "fix": "Sag es einfacher."}
+    runner = ToneFindings([finding], writer_outputs=[jargon], reviser_outputs=[good()])
+    res = go(runner, tmp_path, max_rounds=2)
+    r2 = res["report"]["rounds"][1]
+    assert r2["judged"] is True
+    st = {g["name"]: g["status"] for g in r2["gates"]}
+    assert st["tone_voice"] == "fail", "the style finding on text the judge read first must stand"
+    assert res["status"] == "exception"
+    assert not r2["tone_sticky"]["sticky_dropped"]
+
+
+def test_sf1_a_pressure_phrase_only_the_judge_finds_is_new_not_a_break(tmp_path):
+    pressured = with_sentence(out_with(BAD_NUMBER_KW), CAREER, text="Unschlagbar günstig studieren.")
+    finding = {"rule": "no_pressure", "id": "s5", "evidence": "Unschlagbar günstig",
+               "fix": "Sag, was es kostet."}
+    log = tmp_path / "c.jsonl"
+    runner = ToneFindings([finding], writer_outputs=[pressured], reviser_outputs=[good()])
+    res = go(runner, tmp_path, max_rounds=3, conflicts_log=log)
+    r2 = res["report"]["rounds"][1]
+    assert r2["guard"]["keep"] is True and r2["guard"]["broke"] == []
+    assert res["report"]["conflicts"] == [] and not log.exists()
+    p = reviser_payloads(runner)[1]
+    tone = [g for g in p["failures"]["gates"] if g["name"] == "tone_voice"]
+    assert tone and "Unschlagbar" in " ".join(tone[0]["issues"])
+    assert "career" in p["flagged"]
+
+
+def test_sf2_a_reverted_round_leaves_no_out_of_reach_note(tmp_path, monkeypatch):
+    monkeypatch.setattr("pipeline.build.loop.readability_reach", lambda *a, **k: {"reachable": False})
+    runner = FakeRunner(writer_outputs=[out_with(BAD_NUMBER_KW)], reviser_outputs=[out_with(PRESSURE)])
+    res = go(runner, tmp_path, max_rounds=2)
+    assert res["report"]["rounds"][1]["guard"]["keep"] is False
+    assert "readability_out_of_reach" not in res["report"]
+
+
+def test_sf3_a_reverted_faq_swap_and_tone_plain_cell_are_undone(tmp_path, monkeypatch):
+    from pipeline.build import loop
+    from tests.test_agent_fixes_tone import Q_ABI, _q, run_q
+    seen_cells, real_route = [], loop.route_tone_cells
+
+    def fake_swap(page, verdict, plan, pick, fails, unanswered, given, report, n):
+        report.setdefault("faq_swapped", []).append({"round": n})
+        fails[f"q{n}"] = 1
+        given["faq_facts"] = {f"Q{n}": []}
+
+    def route(page, verdict, plain):
+        seen_cells.append(dict(plain))
+        plain[f"cell{len(seen_cells)}"] = "why"
+        return real_route(page, verdict, plain)
+    monkeypatch.setattr(loop, "_faq_swap", fake_swap)
+    monkeypatch.setattr(loop, "route_tone_cells", route)
+    qs = {"generated_at": "2026", "questions": [_q(1, Q_ABI, ["f_abitur"])]}
+    runner = FakeRunner(writer_outputs=[out_with(BAD_NUMBER_KW)],
+                        reviser_outputs=[out_with(PRESSURE), good()])
+    res = run_q(runner, tmp_path, qs, max_rounds=3)
+    r = res["report"]["rounds"]
+    assert r[1]["guard"]["keep"] is False
+    assert [s["round"] for s in res["report"]["faq_swapped"]] == [1, 3]       # round 2 undone
+    assert seen_cells[2] == {"cell1": "why"}                                  # round 3 saw no cell2
+    assert "Q2" not in json.dumps(reviser_payloads(runner)[1])
+
+
+def test_sf3_the_real_guard_sets_improved(tmp_path):
+    runner = FakeRunner(writer_outputs=[out_with(BAD_NUMBER_KW)],
+                        reviser_outputs=[out_with(PRESSURE), good()])
+    res = go(runner, tmp_path)
+    g = [r["guard"] for r in res["report"]["rounds"][1:]]
+    assert g[0]["keep"] is False and g[0]["improved"] is False       # reverted: not an improvement
+    assert g[1]["keep"] is True and g[1]["improved"] is True         # fixed the hard gate
+    same = out_with(BAD_NUMBER_KW)
+    res = go(FakeRunner(writer_outputs=[same], reviser_outputs=[same]), tmp_path, max_rounds=2)
+    assert res["report"]["rounds"][1]["guard"]["improved"] is False  # kept, nothing better
+
+
+def _tone_gate(text):
+    from pipeline.build.gates import check_tone_voice
+    from pipeline.checks.text import load_glossary, load_rules
+    html = f"<html lang='de'><body><main><p>{text}</p></main></body></html>"
+    return check_tone_voice(html, load_rules(), load_glossary(), {"tone": [
+        {"rule": "jargon", "id": "s1", "evidence": "Synergien", "fix": "x"}]})
+
+
+def test_sf3_tone_split_on_a_real_tone_gate():
+    from pipeline.build.loop import _tone_split
+    g = _tone_gate("Sie können Synergien nutzen. Nur heute!")
+    got = _tone_split(g, ("du", "no_pressure"))
+    assert got["hard"] and all("Du" in i or "ressure" in i or "Sie" in i or "heute" in i
+                               for i in got["hard"])
+    assert got["soft"] and any("Synergien" in i for i in got["soft"])
+    assert len(got["hard"]) + len(got["soft"]) == len(g.issues)
+
+
+def test_sf4_a_tone_split_that_cannot_be_matched_keeps_the_issues():
+    from pipeline.build.loop import _tone_split
+
+    class G:
+        name, issues, input, status = "tone_voice", ["a", "b"], {"findings": [{"rule": "x"}]}, "fail"
+        passed = False
+    assert _tone_split(G(), ("du",)) == {"hard": ["a", "b"], "soft": []}

@@ -788,6 +788,21 @@ def keep_passing_rules(passing, build_cfg: dict) -> dict:
     return out
 
 
+def _tone_split(g, hard_rules) -> dict:
+    """A tone gate's issues by kind: du and pressure (hard) apart from the rest (soft). When the
+    issues can't be matched to the findings one by one, all of them stay (hard): a waived call
+    never loses a finding it can't place."""
+    if g is None or status(g) != "fail":
+        return {"hard": [], "soft": []}
+    found = (g.input or {}).get("findings") if isinstance(g.input, dict) else None
+    if not found or len(found) != len(g.issues):
+        return {"hard": list(g.issues), "soft": []}
+    out = {"hard": [], "soft": []}
+    for f, issue in zip(found, g.issues):
+        out["hard" if f.get("rule") in hard_rules else "soft"].append(issue)
+    return out
+
+
 def _failures(gates: list, judge: dict) -> dict:
     return {"gates": [{"name": g.name, "issues": g.issues} for g in gates if status(g) == "fail"],
             "sentences": [v for v in judge["sentences"]
@@ -1365,7 +1380,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 "plan": copy.deepcopy(faq_plan), "given": copy.deepcopy(
                     {k: given[k] for k in ("faq_questions", "faq_facts") if k in given}),
                 "swapped": list(report.get("faq_swapped") or []),
-                "plain": list(report.get("values_plain") or [])}
+                "plain": list(report.get("values_plain") or []),
+                "reach": report.get("readability_out_of_reach")}
 
         def undo() -> None:
             skipped.clear()
@@ -1380,6 +1396,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             for k in ("faq_questions", "faq_facts"):
                 given.pop(k, None)
             given.update(copy.deepcopy(keep["given"]))
+            if keep["reach"] is None:
+                report.pop("readability_out_of_reach", None)
+            else:
+                report["readability_out_of_reach"] = keep["reach"]
             for key, old in (("faq_swapped", keep["swapped"]), ("values_plain", keep["plain"])):
                 if old:
                     report[key] = list(old)
@@ -1568,7 +1588,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         r = {"page": page, "html": html, "verdict": verdict, "gates": gates, "kw": kw, "sc": sc,
              "failed": failed, "rnd": rnd, "n": n, "checks": checks, "not_run": round_not_run,
              "faq_dropped": faq_dropped, "out": out, "judged": judged, "vmem": vmem,
-             "tone_memory": sticky.remember(tone_findings, page), "tone_findings": tone_findings,
+             "tone_memory": (sticky.remember(tone_findings, page) if judged else
+                             # nothing was read: unread sentences stay "new" for the next judge
+                             base["tone_memory"] if base is not None
+                             else {"texts": [], "findings": []}),
+             "tone_findings": tone_findings,
              "kw_missing": kw_missing, "weak": weak, "partly": partly, "read_gap": read_gap,
              "read_score": read_score, "no_answer": no_answer, "undo": undo}
         r["failing"] = failing_of(r)
@@ -1712,17 +1736,6 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             out |= set(hit)
         return [k for k in everything if k in out] or everything
 
-    def tone_split(base: dict) -> dict:
-        """The tone gate's issues by kind: du and pressure (tone_hard) apart from the rest."""
-        g = next((x for x in base["gates"] if x.name == "tone_voice"), None)
-        found = (g.input or {}).get("findings") if g is not None and isinstance(g.input, dict) else None
-        if g is None or status(g) != "fail" or not found or len(found) != len(g.issues):
-            return {"hard": [], "soft": list(g.issues) if g is not None and status(g) == "fail" else []}
-        out = {"hard": [], "soft": []}
-        for f, issue in zip(found, g.issues):
-            out["hard" if f.get("rule") in hard_rules else "soft"].append(issue)
-        return out
-
     def revise_step(n: int, base: dict, failing: dict, hints: dict) -> dict:
         """ONE reviser call: every failure ordered by priority, every passing check as a
         constraint, only the flagged sections. The answer is merged into the page it patched."""
@@ -1736,7 +1749,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                     fixing=list(dict.fromkeys("tone_voice" if k == "tone_hard" else k
                                               for k in fixable)))
         emit()
-        failures = fix_loop.without_waived(failures_for(base), waived, tone_split(base))
+        failures = fix_loop.without_waived(failures_for(base), waived,
+                                           _tone_split(next((x for x in base["gates"] if x.name == "tone_voice"), None), hard_rules))
         failures["priority"] = [{"check": k, "tier": fix_loop.tier(k, build_cfg)} for k in todo]
         if waived:
             reason = (f"the other approach: {', '.join(waived)} rank lower than "
@@ -1772,6 +1786,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         # (a round that is unjudged too ran every code check on both pages: nothing is unknown)
         unknown = {k for k in r["failing"] if r["judged"] and not base["judged"]
                    and k not in failing_old and fix_loop.cost(k, build_cfg) == "llm"}
+        tone_g = next((g for g in r["gates"] if g.name == "tone_voice"), None)
+        hard_found = [f for f in ((tone_g.input or {}).get("findings") or []
+                                  if tone_g is not None and isinstance(tone_g.input, dict) else [])
+                      if f.get("rule") in hard_rules]
+        if ("tone_hard" in r["failing"] and r["judged"] and not base["judged"]
+                and "tone_hard" not in failing_old and hard_found
+                and all(f.get("source") == "judge" for f in hard_found)):
+            unknown.add("tone_hard")       # only the judge saw it: new to the base, not a break
         res = fix_loop.guard(failing_old, r["failing"], build_cfg, unknown)
         keep, why = res["keep"], res["reason"]
         new_stand = fix_loop.standing(set(r["failing"]) - unknown, r["sc"]["total"], build_cfg)
@@ -1780,7 +1802,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             keep, why = False, "the page got worse (the score never drops)"
         r["improved"] = keep and fix_loop.better(new_stand, old_stand)
         rnd = r["rnd"]
-        rnd["guard"] = {**res, "keep": keep, "reason": why}
+        rnd["guard"] = {**res, "keep": keep, "reason": why, "improved": r["improved"]}
         note = None
         for b in res["broke"]:
             entry = {"round": n, "fixed": res["top"], "broke": b, "fixed_all": res["fixed"],
