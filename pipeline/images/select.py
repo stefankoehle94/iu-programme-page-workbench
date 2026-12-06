@@ -613,10 +613,10 @@ def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
     programme build (Control 2026-12-03)."""
     rules = load_rules(root)
     summary = {}
-    site_path = root / reuse.IMAGES / SITE / "manifest.json"
+    site_path = reuse.images_dir(root) / SITE / "manifest.json"
     if site or not site_path.is_file():
         site_m = site_manifest(root, rules)
-        problems = _download(site_m["images"] + site_m["fonts"], root / reuse.IMAGES / SITE, rules)
+        problems = _download(site_m["images"] + site_m["fonts"], reuse.images_dir(root) / SITE, rules)
         _write_json(site_path, site_m)
         reuse.write(root)
     else:
@@ -628,7 +628,7 @@ def run(programmes: list[str], root: Path = ROOT, site: bool = False) -> dict:
         manifest, log = select(slug, root, rules)
         if manifest.get("mode") != "none":       # the brief's "none" means no pictures at all
             stock.fill(manifest, log, slug, _topic(slug, root), root, rules, load_facts(slug, root))
-        folder = root / reuse.IMAGES / segment(slug)
+        folder = reuse.images_dir(root) / segment(slug)
         problems = _copy_uploads([e for e in manifest["images"] if e.get("origin") == "upload"], slug, root, folder)
         problems += _download([e for e in manifest["images"] if e.get("origin") not in ("upload", "generated")],
                               folder, rules, keep_extra={e.get("file") for e in manifest["images"]})

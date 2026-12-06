@@ -130,3 +130,4 @@
 - Profile before cutting: 63 % of test time was the pure-Python YAML parser re-reading config/build.yaml. One shared libyaml safe loader halved the suite (8:53 → 4:54) with no behaviour change.
 - Tests that pin prompt or doc wording make every change touch MD files. Test behaviour, and generate diagrams when they are shown.
 - A test run in a clean worktree hides what the live checkout has: git-ignored local files (data/registry) need one redirect for the whole suite.
+- To find hidden live reads, run the whole suite once with a copy of the real data/ folder and LIVE_DATA_REPORT set: it lists every reader at once.

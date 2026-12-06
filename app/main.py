@@ -28,6 +28,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
+from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
 from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
@@ -915,7 +916,7 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
     kept = loop_view.kept_round(rep)              # None: never another round's numbers
     target = (_cfg("config/text_rules.yaml").get("readability") or {}).get("target_min")
     try:      # the image fit (E6): pictures skipped, read only
-        sel = json.loads((ROOT / "data" / "images" / slug / "selection_log.json").read_text("utf-8"))
+        sel = json.loads((images_dir(ROOT) / slug / "selection_log.json").read_text("utf-8"))
     except (OSError, ValueError):
         sel = None
     extra = loop_view.agents_did_extra_html(rep.get("prompt_gate"), sel)
