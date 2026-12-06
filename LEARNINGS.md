@@ -141,3 +141,8 @@
 - Copies made "for later" go stale: the variants block copied the tool block, and the judge's fact scrub missed the copies. Every page-level clean-up must also run over the variants, and a golden "default view equals today's page" test catches the drift.
 - Optional content must not gate the page: an extra hook alternative that kept failing blocked release until it was made soft (dropped with a reason). Decide per item whether it gates or drops before wiring it into the loop.
 - Signals from a URL are untrusted: `?ch=known_lead` faked a lead until `ch` was whitelisted. Accept only listed values, and never echo raw values in reasons.
+
+## Personalisation Part B (2026-12-06)
+- Merging per-view results is where the bugs hid: one view's `input`, repeated issues and lenient not-run rules each broke a downstream consumer (tone split, hook dropping, release excuses). Merge findings, group issues, and keep "not run" strict for real views.
+- A gate only counts if something acts on it: the first `no_layout_shift` was shown everywhere but blocked nothing. Ask "who reads this status?" before calling a gate done.
+- A gate that overrides release status must save and restore the whole earlier decision, or a later pass can release a page blocked for another reason.
