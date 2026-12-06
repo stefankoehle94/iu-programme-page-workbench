@@ -1235,11 +1235,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             "hardest": hardest_sentences(page, rules) if page else [],
             "tone_open": "tone_voice" in set(failed or ())}
 
-    last_verdict: list = [None]     # the judge's answer on the page the loop ends with
-
     def finish(r: dict) -> dict:
         """Release decision for a round that passed every gate and the score."""
-        last_verdict[0] = r["verdict"]
         page, html, verdict, n, sc, checks = (r[k] for k in ("page", "html", "verdict", "n",
                                                                "sc", "checks"))
         note_readability(sc, page)
@@ -1897,12 +1894,32 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         progress("fresh_check_done")
         return fc
 
+    def without_failed_hooks(base: dict) -> dict:
+        """Alternative hooks are soft (the user 2026-12-06): the reviser works on them each round,
+        but one still failing when the loop ends never blocks the page. Here the page is checked
+        again without them (the judge reads only what changed), and they go to `skipped`. Only
+        the default hook blocks."""
+        alts = _failed_hooks(base["page"], base["verdict"], build_cfg)
+        alts.pop("default", None)
+        if not alts or not base["page"].get("variants"):
+            return base
+        out = {**base["out"], "hooks": {k: v for k, v in _out_hooks(base["out"]).items()
+                                        if k not in alts}}
+        r = check_step(len(report["rounds"]) + 1, out, base)
+        from pipeline.personalise.variants import drop_failed_hooks
+        drop_failed_hooks(r["page"], alts)       # the reason: why it failed, not "no hook written"
+        r["hooks_dropped"] = alts
+        report["hooks_dropped"] = {**report.get("hooks_dropped", {}), **alts}
+        return r
+
     def keep_best_step(base: dict, kind: str) -> dict:
         """No release: the best page is kept. A page with only soft checks open and the score
         reached is still released when the fresh check agrees; else the user is asked.
         kind: rounds | oscillation | code_owned (pipeline/build/fix_loop.run_loop)."""
+        base = without_failed_hooks(base)
+        if base.get("hooks_dropped") and not base["failing"] and fresh_step(base)["agree"]:
+            return finish(base)         # only alternative hooks were open: they are dropped
         failing = base["failing"]
-        last_verdict[0] = base["verdict"]
         open_now = fix_loop.order(failing, build_cfg)
         if kind == "rounds":
             report["stopped"] = f"rounds ran out ({max_rounds})"
@@ -1946,14 +1963,4 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         write=write_step, check=check_step, failing=lambda r: r["failing"], fresh=fresh_step,
         finish=finish, revise=revise_step, guard=guard_step, keep_best=keep_best_step,
         on_step=on_step)
-    result = fix_loop.run_loop(steps, max_rounds)
-    # an alternative hook still failing after the loop leaves the variants block (its interest is
-    # logged in `skipped`); the hero (default) hook is judged and gated as before
-    if build_cfg.get("basics") and (result.get("page") or {}).get("variants"):
-        from pipeline.personalise.variants import drop_failed_hooks
-        dropped = _failed_hooks(result["page"], last_verdict[0], build_cfg)
-        dropped.pop("default", None)
-        drop_failed_hooks(result["page"], dropped)
-        if dropped:
-            result["report"]["hooks_dropped"] = dict(dropped)
-    return result
+    return fix_loop.run_loop(steps, max_rounds)

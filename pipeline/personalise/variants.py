@@ -93,6 +93,7 @@ def drop_failed_hooks(page: dict, failed: dict[str, str]) -> None:
         for slot in ("hero_hook", "slot_tool"):
             ((block.get("slots") or {}).get(slot) or {}).get("alternatives", {}).pop(name, None)
         (block.get("rules") or {}).pop(name, None)
+        block["skipped"] = [x for x in block.get("skipped") or [] if x.get("interest") != name]
         block.setdefault("skipped", []).append({"interest": name,
                                                 "reason": f"hook failed: {issue}"})
 

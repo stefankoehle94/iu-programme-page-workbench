@@ -172,3 +172,40 @@ def test_failed_hooks_from_code_check_and_judge_leave_default_alone():
     failed = _failed_hooks(page, verdict, CFG)
     assert set(failed) == {"cost", "no_abitur"} and "promise" in failed["no_abitur"]
     assert _failed_hooks(_page(CLEAN), None, CFG) == {}
+
+
+# ---------- through build_page: alternatives are soft, the default hook still blocks ----------
+
+def _built(tmp_path, hooks):
+    from tests.test_basics_prompts import basics_output, run_basics
+    out = basics_output()
+    out.pop("hook")
+    out["hooks"] = hooks
+    return run_basics(tmp_path, out)[0]
+
+
+def test_a_failing_alternative_never_blocks_release_and_is_dropped(tmp_path):
+    result = _built(tmp_path, {"default": CLEAN["default"], "cost": "Ab 259 € im Monat"})
+    assert result["status"] == "auto_released", result["report"].get("reason")
+    block = result["page"]["variants"]
+    assert "cost" not in block["slots"]["hero_hook"]["alternatives"]
+    assert any(s["interest"] == "cost" and s["reason"].startswith("hook failed:")
+               for s in block["skipped"])
+    assert [s["interest"] for s in block["skipped"]].count("cost") == 1
+    assert "cost" in result["report"]["hooks_dropped"]
+    assert not result["report"].get("stopped")
+    last = result["report"]["rounds"][-1]
+    assert "hook_framing" not in last["failed"]
+
+
+def test_a_clean_alternative_stays(tmp_path):
+    result = _built(tmp_path, {"default": CLEAN["default"], "cost": CLEAN["cost"]})
+    assert result["status"] == "auto_released"
+    assert "cost" in result["page"]["variants"]["slots"]["hero_hook"]["alternatives"]
+    assert "hooks_dropped" not in result["report"]
+
+
+def test_a_failing_default_hook_still_blocks(tmp_path):
+    result = _built(tmp_path, {"default": "Ab 259 € im Monat", "cost": CLEAN["cost"]})
+    assert result["status"] == "exception"
+    assert "hook_framing" in result["report"]["rounds"][-1]["failed"]
