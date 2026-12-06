@@ -205,8 +205,9 @@ def test_cost_interest_gets_calculator_block_with_rows(page):
 def test_arm_boxes_gets_boxes_block(page):
     out = resolve(page, "cost", "exploring", {"slot_tool": "boxes"})
     assert out["interactive"]["kind"] == "boxes" and "rows" not in out["interactive"]
+    # the fixture has no finder questions: no finder arm exists, so the current tool stays
     fin = resolve(page, "cost", "exploring", {"slot_tool": "finder"})
-    assert fin["interactive"]["kind"] == "finder" and "questions" in fin["interactive"]
+    assert fin["interactive"]["kind"] == "calculator"
 
 
 def test_default_view_keeps_page_interactive(page):

@@ -412,21 +412,14 @@
         {
           "name": "finder_text",
           "kind": "gate",
-          "passed": true,
+          "passed": false,
           "score": null,
-          "issues": [],
-          "warnings": [
-            "view default × exploring: not run: the page has no finder or calculator",
-            "view default × comparing: not run: the page has no finder or calculator",
-            "view default × deciding: not run: the page has no finder or calculator",
-            "view default × exploring [slot_tool=finder]: not run: the page has no finder or calculator",
-            "view default × exploring [slot_tool=boxes]: not run: the finder cites no facts",
-            "view default × exploring [lead_form_steps=1]: not run: the page has no finder or calculator",
-            "view default × exploring [sticky_bar=on]: not run: the page has no finder or calculator",
-            "view default × exploring [cta_swap=swapped]: not run: the page has no finder or calculator"
+          "issues": [
+            "not run: the page has no finder or calculator"
           ],
+          "warnings": [],
           "hits": [],
-          "status": "pass",
+          "status": "not_run",
           "input": "-",
           "checked": "finder_text"
         },
@@ -672,6 +665,7 @@
         "external_framing",
         "faq_answer_first",
         "finder_rules",
+        "finder_text",
         "hook_chips",
         "hook_framing",
         "images_logged",
@@ -1031,6 +1025,23 @@
               "threshold": "One line „Stand der Angaben: <Monat Jahr> · IU Internationale Hochschule“ from the newest check date of the cited facts",
               "pass_example": "„Stand der Angaben: November 2026 · IU Internationale Hochschule“",
               "fail_example": "No line, a wrong month, or a person's name"
+            },
+            {
+              "name": "finder_text",
+              "label": "Finder facts are page text too",
+              "status": "not_run",
+              "members": [
+                {
+                  "name": "finder_text",
+                  "status": "not_run"
+                }
+              ],
+              "owner": "code",
+              "pipeline_error": true,
+              "ui_line": "Every fact the finder uses also shows outside it (cards, table, text).",
+              "threshold": "Each fact id inside the finder also cited outside it",
+              "pass_example": "The finder's „online“ answer is also on the Fernstudium card.",
+              "fail_example": "A fact only inside the finder."
             }
           ]
         },
@@ -2125,6 +2136,7 @@
       "external_framing",
       "faq_answer_first",
       "finder_rules",
+      "finder_text",
       "hook_chips",
       "hook_framing",
       "images_logged",
@@ -2237,6 +2249,27 @@
       ],
       "changed": "1 issue(s) over 1 round(s)",
       "why_not_fixed": "it could not run: no fact cited on the page carries a check date (source.retrieved_at)",
+      "user_action": {
+        "label": "Report it to the pipeline team",
+        "button": "report_bug"
+      },
+      "also": []
+    },
+    {
+      "name": "finder_text",
+      "group": "Facts & trust",
+      "status": "not_run",
+      "owner": "pipeline",
+      "tried": [
+        {
+          "round": 1,
+          "agent": "writer",
+          "status": "not_run",
+          "issues": 1
+        }
+      ],
+      "changed": "1 issue(s) over 1 round(s)",
+      "why_not_fixed": "it could not run: the page has no finder or calculator",
       "user_action": {
         "label": "Report it to the pipeline team",
         "button": "report_bug"

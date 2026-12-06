@@ -39,34 +39,40 @@ def _view_judge(judge: dict | None, interest: str) -> dict | None:
     return {**judge, "sentences": [v for v in sents if not str(v.get("id", "")).startswith("hook:")] + own}
 
 
-def _merge(name: str, rows: list[tuple[str, CheckResult]], crashed: list[str]) -> CheckResult:
-    """One result for a check across views. Fail if any view fails. A view that could not be
-    built blocks as not run. A check that did not apply in some views (e.g. the finder check on an
-    arm with no finder questions) but ran in others is a pass with a warning naming those views;
-    it is not run only when it ran in no view."""
-    from pipeline.build.gates import not_run, status
-    states = [status(r) for _, r in rows]
-    worst = ("fail" if "fail" in states else "not_run" if crashed or all(x == "not_run" for x in states)
+def _merge(name: str, rows: list[tuple[str, bool, CheckResult]], crashed: list[str]) -> CheckResult:
+    """One result for a check across views (rows: label, is_arm_view, result).
+    Fail if any view fails. Not run if a view could not be built, if it did not run in ANY
+    interest x stage view (those are the pages visitors can get), or if it ran in no view. Only an
+    arm view may be lenient: a check not run there (an arm with nothing for it to look at) is a
+    warning naming that view."""
+    from pipeline.build.gates import status
+    states = [(label, arm, status(r)) for label, arm, r in rows]
+    page_not_run = any(st == "not_run" for _, arm, st in states if not arm)
+    worst = ("fail" if any(st == "fail" for _, _, st in states)
+             else "not_run" if crashed or page_not_run or all(st == "not_run" for _, _, st in states)
              else "pass")
-    shown = next((r for _, r in rows if status(r) == worst), rows[0][1])
+    shown = next((r for _, _, r in rows if status(r) == worst), rows[0][2])
     issues: list[str] = []
-    for label, r in rows:
-        if worst != "pass" and status(r) == worst:
-            for i in r.issues:
-                # a not-run reason is the same in every view: said once, with its "not run:" lead
-                line = i if i.startswith("not run: ") else f"{label}: {i}"
-                if line not in issues:
-                    issues.append(line)
+    for label, arm, r in rows:
+        if worst == "pass" or status(r) != worst or (worst == "not_run" and page_not_run and arm):
+            continue
+        for i in r.issues:
+            # a not-run reason is the same in every view: said once, with its "not run:" lead
+            line = i if i.startswith("not run: ") else f"{label}: {i}"
+            if line not in issues:
+                issues.append(line)
     if worst == "not_run" and crashed:
-        issues = [f"not run: {c}" for c in crashed]
-    warnings = [f"{label}: {w}" for label, r in rows for w in r.warnings]
-    if worst == "pass":
-        warnings += [f"{label}: {r.issues[0]}" for label, r in rows if status(r) == "not_run"]
-    hits = list(dict.fromkeys(h for _, r in rows for h in r.hits))
+        issues = [f"not run: {c}" for c in crashed] + [i for i in issues if i not in crashed]
+    warnings = [f"{label}: {w}" for label, _, r in rows for w in r.warnings]
+    warnings += [f"{label}: {r.issues[0]}" for label, arm, r in rows
+                 if arm and status(r) == "not_run" and worst == "pass"]
+    warnings += [c for c in crashed]                # also when another view's failure leads the issues
+    hits = list(dict.fromkeys(h for _, _, r in rows for h in r.hits))
     inp = shown.input if isinstance(shown.input, dict) else {"input": shown.input}
+    n = len({label for label, _, _ in rows}) + len(crashed)
     return CheckResult(name, shown.kind, worst == "pass", shown.score, issues, warnings, hits,
-                       status=worst, input={**inp, "views": len(rows) + len(crashed)},
-                       checked=f"{shown.checked} ({len(rows) + len(crashed)} views)".strip())
+                       status=worst, input={**inp, "views": n},
+                       checked=f"{shown.checked} ({n} views)".strip())
 
 
 def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_urls: dict,
@@ -78,26 +84,24 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
         return run_gates(page, html, facts_by_id, allowed, source_urls, sources_cfg, **kw)
     kw.pop("fit", None)                       # the caller's keyword_fit is of the whole page
     judge = kw.pop("judge", None)
-    per_view: list[tuple[str, list[CheckResult] | None]] = []
-    views = _view_list(page)
-    first = views[0][3] if views else None
-    for interest, stage, arms, label in views:
+    entries: list[tuple[str, bool, list[CheckResult]]] = []
+    crashed: list[str] = []
+    for interest, stage, arms, label in _view_list(page):
         try:
             view = resolve(page, interest, stage, arms)
-            # the first view is the page as the caller shows it (default x exploring): its html is
-            # the caller's, so an edit made to that html is still caught
-            view_html = html if label == first else render(view, facts_by_id, source_urls,
-                                                           source_info, kw.get("build_cfg"))
-            per_view.append((label, run_gates(view, view_html, facts_by_id, allowed, source_urls,
-                                              sources_cfg, judge=_view_judge(judge, interest), **kw)))
+            vj = _view_judge(judge, interest)
+            htmls = [render(view, facts_by_id, source_urls, source_info, kw.get("build_cfg"))]
+            if (interest, stage, arms) == (DEFAULT, STAGES[0], {}):
+                # the page as the caller shows it: its html is checked too, so an edit made to
+                # that html is caught, and so is the resolved view (its secondary button)
+                htmls.insert(0, html)
+            for h in htmls:
+                entries.append((label, bool(arms), run_gates(view, h, facts_by_id, allowed, source_urls,
+                                                             sources_cfg, judge=vj, **kw)))
         except Exception as e:     # noqa: BLE001 - a view that cannot be built is "not run", never a pass
-            per_view.append((f"{label}", [not_run("view", "gate",
-                                                  f"{label} could not be built ({type(e).__name__}: {e})")]))
-    ok = [(label, rs) for label, rs in per_view if not (len(rs) == 1 and rs[0].name == "view")]
-    crashed = [rs[0].issues[0][len("not run: "):] for _, rs in per_view
-               if len(rs) == 1 and rs[0].name == "view"]
-    if not ok:
+            crashed.append(f"{label} could not be built ({type(e).__name__}: {e})")
+    if not entries:
         return [not_run("views_unbuilt", "gate", "no view of the page could be built")]
-    names = list(dict.fromkeys(r.name for _, rs in ok for r in rs))
-    return [_merge(n, [(label, r) for label, rs in ok for r in rs if r.name == n], crashed)
+    names = list(dict.fromkeys(r.name for _, _, rs in entries for r in rs))
+    return [_merge(n, [(label, arm, r) for label, arm, rs in entries for r in rs if r.name == n], crashed)
             for n in names]

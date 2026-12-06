@@ -9,3 +9,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-06 · sha256 b3f994a6d59e8fa7cdb53c8177af6f4a4c43ceea707304fdc7dd7c6a2d8bb4e0 · Personalisation A2: variants block on page.json (spec §6.4)
 - 2026-12-06 · sha256 773df20eee698484fcd0293b6e77f5358a52485f0e1ea951842e7d8d7d84fa54 · Personalisation A4: full interactive block per slot_tool alternative
 - 2026-12-06 · sha256 5437878f81ea2183a78b0aff1862e5694749d7bcef1c5f9f9ac3ee224ccf23b9 · Personalisation B1: checks run per resolved view (merged results show the view count)
+- 2026-12-06 · sha256 fac1704e67875e7a4538115455912067812dc6049c4e23c7e0135c8b020989e0 · Personalisation B1 fix round 1: no empty test arms, not-run stays not-run across views

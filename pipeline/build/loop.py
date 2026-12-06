@@ -483,6 +483,12 @@ def _hook_interests(usable: list[dict]) -> dict:
     return {"interests": rows} if rows else {}
 
 
+def _ran_with_input(check) -> bool:
+    """The check ran with its config and found something to look at: its input is non-empty.
+    The merged per-view count (`views`) is not an input."""
+    return bool({k: v for k, v in (getattr(check, "input", None) or {}).items() if k != "views"})
+
+
 def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict) -> dict[str, str]:
     """Interest -> why, for every alternative hook the code check or the judge still fails."""
     from pipeline.build.basics_checks import check_hook_framing
@@ -1256,7 +1262,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         excused = [{"check": c, "fields": list(excuse[c]), "because": "top-fact gap"}
                    for c in decision_not_run
                    if c in required and excuse.get(c) and set(excuse[c]) <= gap_fields
-                   and getattr(by_name.get(c), "input", None)]
+                   and _ran_with_input(by_name.get(c))]
         blocking = [c for c in decision_not_run if c in required
                     and c not in {e["check"] for e in excused}]
         excused_box[:] = excused

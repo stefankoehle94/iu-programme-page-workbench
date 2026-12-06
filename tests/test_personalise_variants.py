@@ -206,6 +206,18 @@ def test_every_slot_tool_alternative_and_arm_has_a_block():
     slot = build()["slots"]["slot_tool"]
     assert slot["alternatives"]["cost"]["block"]["kind"] == "calculator"
     assert slot["alternatives"]["default"]["block"]["kind"] == "finder"
-    assert set(slot["arm_blocks"]) == {"finder", "calculator", "boxes"}
+    assert set(slot["arm_blocks"]) == {"calculator", "boxes"}      # the fixture has no finder questions
     assert V.default_only([], {"interactive": {"kind": "boxes", "questions": []}}, {}
                           )["slots"]["slot_tool"]["alternatives"]["default"]["block"]["kind"] == "boxes"
+
+
+def test_no_arm_for_a_tool_with_nothing_to_show():
+    v = build()
+    assert "finder" not in v["slots"]["slot_tool"]["arm_blocks"]
+    assert any("slot_tool arm finder" in e["reason"] and "no finder questions" in e["reason"]
+               for e in v["skipped"])
+    none = build(facts(drop=("price", "duration")))
+    assert "calculator" not in none["slots"]["slot_tool"]["arm_blocks"]
+    assert any("slot_tool arm calculator" in e["reason"] for e in none["skipped"])
+    assert all(b.get("questions") or b.get("rows") or b["kind"] == "boxes"
+               for b in v["slots"]["slot_tool"]["arm_blocks"].values())

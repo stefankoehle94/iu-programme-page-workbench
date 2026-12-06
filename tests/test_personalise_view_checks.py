@@ -170,13 +170,63 @@ def test_two_hooks_visible_fails():
     assert any("two hook lines are visible at once" in i for i in res.issues)
 
 
-def test_check_not_applicable_in_some_views_still_passes(env):
-    # the calculator arm has no finder questions, so finder_text cannot run there; it must not
-    # turn the whole check into "not run" while it ran and passed elsewhere
-    from pipeline.personalise.view_checks import _merge
+def _nr(label_reason="nothing here"):
     from pipeline.build.gates import not_run
+    return not_run("c", "gate", label_reason)
+
+
+def test_arm_view_not_run_is_only_a_warning():
     from pipeline.checks.text import CheckResult
+    from pipeline.personalise.view_checks import _merge
     ok = CheckResult("c", "gate", True)
-    res = _merge("c", [("view a", ok), ("view b", not_run("c", "gate", "nothing here"))], [])
-    assert status(res) == "pass" and any("view b" in w for w in res.warnings)
-    assert status(_merge("c", [("view b", not_run("c", "gate", "x"))], [])) == "not_run"
+    res = _merge("c", [("view a", False, ok), ("view default × exploring [x=y]", True, _nr())], [])
+    assert status(res) == "pass" and any("[x=y]" in w for w in res.warnings)
+
+
+def test_default_view_not_run_with_a_passing_arm_stays_not_run():
+    from pipeline.checks.text import CheckResult
+    from pipeline.personalise.view_checks import _merge
+    ok = CheckResult("c", "gate", True)
+    res = _merge("c", [("view default × exploring", False, _nr()),
+                       ("view default × exploring [x=y]", True, ok)], [])
+    assert status(res) == "not_run" and res.issues[0].startswith("not run:")
+    # one not-run interest x stage view is enough, even if the default view passed
+    res = _merge("c", [("view default × exploring", False, ok), ("view cost × comparing", False, _nr())], [])
+    assert status(res) == "not_run"
+    assert status(_merge("c", [("view b", True, _nr())], [])) == "not_run"
+
+
+def test_crash_line_kept_in_warnings_when_another_view_fails():
+    from pipeline.checks.text import CheckResult
+    from pipeline.personalise.view_checks import _merge
+    bad = CheckResult("c", "gate", False, None, ["broken"])
+    res = _merge("c", [("view a", False, bad)], ["view b could not be built (X: y)"])
+    assert status(res) == "fail" and "view b could not be built (X: y)" in res.warnings
+
+
+def test_missing_config_stays_an_exception_after_merge(env):
+    # price_label has no config in this build_cfg: not run on every view; merged input must stay
+    # "nothing was checked" so finish() does not excuse it as a top-fact gap
+    from pipeline.build.loop import _ran_with_input
+    page = with_variants(fx.good_page(), arms=False)
+    cfg = {k: v for k, v in fx.build_cfg().items() if k != "price_label"}
+    html = render(page, env["facts"], env["urls"], build_cfg=cfg)
+    out = {g.name: g for g in run_view_gates(
+        page, html, env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG, build_cfg=cfg,
+        programme_name=fx.PROGRAMME["name"], judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY,
+        keyword_map=fx.keyword_map_primary())}
+    g = out["price_label"]
+    assert status(g) == "not_run" and g.input["views"] == 6
+    assert not _ran_with_input(g)
+
+
+def test_caller_html_edit_on_the_default_view_is_caught(env):
+    page = with_variants(fx.good_page(), arms=False)
+    html = render(page, env["facts"], env["urls"], build_cfg=fx.legacy_build_cfg())
+    edited = html.replace("</body>", "<p>Melden Sie sich an</p></body>")
+    res = run_view_gates(page, edited, env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG,
+                         **fx.gate_cfg(), judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY,
+                         keyword_map=fx.keyword_map_primary())
+    tone = next(g for g in res if g.name == "tone_voice")
+    assert status(tone) == "fail" and tone.issues[0].startswith("view default × exploring: ")
+    assert tone.input["views"] == 6                       # the extra html check is not an extra view
