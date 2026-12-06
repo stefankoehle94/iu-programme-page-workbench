@@ -65,12 +65,16 @@ def stop_sentence(report) -> str:
     why = report.get("stopped")
     if not isinstance(why, str) or not why.strip():
         return f"Why it stopped: {NR}"
-    m = re.match(r"no progress in (\d+) rounds(?: after round (\d+))?", why)
+    m = re.match(r"no progress in (\d+) rounds(?: after round (\d+))?", why)   # kept for old reports (before job 1)
     if m:
         k = int(m.group(1))
         at = int(m.group(2)) + k if m.group(2) else (n or None)   # the stall, not the last round
         return (f"Stopped after round {at}: {k} rounds without progress" if at else
                 f"Stopped (round not recorded): {k} rounds without progress")
+    m = re.match(r"no progress: (.+?)(?: \((.*)\))?$", why)
+    if m:          # the loop's escalation (job 1, the user 2026-12-06)
+        return (f"Stopped after round {n}: " if n else "Stopped: ") + m.group(1) \
+            + (f" ({m.group(2)})" if m.group(2) else "")
     m = re.match(r"rounds ran out \((\d+)\)", why)
     if m:
         return f"Stopped: {m.group(1)} rounds used"
@@ -145,6 +149,13 @@ def readability_line(rnd, target) -> str:
             + (f" (with fixed terms: {allw:.0f})" if isinstance(allw, (int, float)) else "") + t)
 
 
+EVENT_LINE = {"code_checks_done": "code checks done", "judge_running": "judge reading changed text",
+              "checks_done": "all checks done", "patch_kept": "patch kept",
+              "patch_reverted": "patch reverted: it broke a check",
+              "fresh_check_running": "fresh check reading the page",
+              "fresh_check_done": "fresh check done"}
+
+
 def progress_line(p, cfg) -> str | None:
     if not isinstance(p, dict) or p.get("done") or not isinstance(p.get("round"), int):
         return None
@@ -153,6 +164,8 @@ def progress_line(p, cfg) -> str | None:
              + (f" fixing {_labels(p['fixing'], cfg)}" if p.get("fixing") else "")]
     if isinstance(p.get("open"), int):
         parts.append(f"{p['open']} check{'s' if p['open'] != 1 else ''} still open")
+    if p.get("check_event") in EVENT_LINE:      # live per check and per patch (job 1, 2026-12-06)
+        parts.append(EVENT_LINE[p["check_event"]])
     return " · ".join(parts)
 
 
@@ -164,7 +177,15 @@ def stop_card_context(report, programme: str, cfg) -> dict | None:
     why = stop_sentence(report)
     if act.get("for") and act.get("why"):
         why += f" · {_label(act['for'], cfg)}: {act['why']}"
+    conflict = card.get("conflict") if isinstance(card.get("conflict"), dict) else None
     return {"about": f"{programme} · overview page",
+            # the pair the loop gave up on, and one action for every open check (job 1)
+            "conflict": (f"{_label(conflict.get('fixed'), cfg)} vs {_label(conflict.get('broke'), cfg)}: "
+                         "fixing one broke the other") if conflict and conflict.get("fixed")
+            and conflict.get("broke") else None,
+            "open": [f"{_label(o['check'], cfg)}: {o['action'].get('label') or 'Rebuild the page'}"
+                     for o in card.get("open") or []
+                     if isinstance(o, dict) and o.get("check") and isinstance(o.get("action"), dict)],
             "tried": round_lines(report, cfg) or [NR],
             "why_not": why,
             "ways": [f"{act.get('label') or 'Rebuild the page'}"
@@ -260,8 +281,8 @@ def stale_line(report: dict, progress, when) -> str | None:
 # ---------- How the agents work (Control 2026-12-03) ----------
 
 def loop_parts():
-    """(LOOP_STEPS, LOOP_EDGES) from pipeline/build/loop.py."""
-    from pipeline.build.loop import LOOP_EDGES, LOOP_STEPS
+    """(LOOP_STEPS, LOOP_EDGES) from pipeline/build/fix_loop.py."""
+    from pipeline.build.fix_loop import LOOP_EDGES, LOOP_STEPS
     return LOOP_STEPS, LOOP_EDGES
 
 
@@ -307,7 +328,7 @@ def running_step(p) -> str | None:
 # ---------- How it works: three pictures (the user 2026-12-04: "Yes, build it") ----------
 # Read from the code and config, never drawn by hand. 1 the create steps (pipeline/create.py
 # STEP_ORDER) each with its "good enough?" gate (pipeline/step_gates.py, settings step_gates);
-# 2 the build loop (pipeline/build/loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
+# 2 the build loop (pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES); 3 where a check still open
 # after the loop goes (config/build.yaml checks[].owner, routing).
 
 STEP_NOTES = {"research": "iu.de + allowed sources", "facts": "facts with quotes",
@@ -322,7 +343,16 @@ AUTO_TEXT = ("Facts research looks once on the allowed sources; found: Write run
 # the agent each box runs, its model from config/models.yaml (the user 2026-12-04: "Yes, show
 # models"). Boxes not listed are code only.
 AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
-              "judge": "checks", "reviser": "revise", "fresh_check": "done"}
+              "judge": "checks", "reviser": "revise", "fresh_check": "fresh_check"}
+# one line per agent for the How it works block (a drift test needs a job for every agent above)
+AGENT_JOB = {
+    "request_agent": "Talks with the user in the Workbench chat and turns the request into a page brief.",
+    "extractor": "Reads the saved sources and pulls out facts, each with a verbatim quote.",
+    "writer": "Writes the page from the facts, in the style guide.",
+    "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
+    "reviser": "Rewrites only the sections the checks flagged, one call per round.",
+    "fresh_check": "Reads the finished page again in a new context before it can be released.",
+}
 # the model a call really gets when it differs from its own entry: none since command.py passes
 # fresh_check to the loop (Control 2026-12-04)
 EFFECTIVE: dict = {}
@@ -406,17 +436,19 @@ def overview_dot(step=None, models: dict | None = None, tries: dict | None = Non
 
 
 def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = None) -> str:
-    """Picture 2: the build loop's own steps and moves (pipeline/build/loop.py), each agent
+    """Picture 2: the build loop's own steps and moves (pipeline/build/fix_loop.py), each agent
     with its model; the step a running build is on is marked."""
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     if max_rounds is None:
         max_rounds = int(_load_cfg("settings.yaml").get("max_rounds", 3))
     running = _running_set(step)
     loop_steps, loop_edges = loop_parts()
+    from app.how_view import tier_order_text
+    tiers = tier_order_text(_load_cfg("build.yaml"))
     out = ["digraph loop {", "  rankdir=TB; nodesep=0.5; ranksep=0.4;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=12];',
            '  edge [fontname="Helvetica", fontsize=10];',
-           f'  label="Build loop: up to {max_rounds} rounds"; labelloc=t; fontname="Helvetica"; fontsize=12;']
+           f'  label="Build loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=12;']
     for name, label in loop_steps.items():
         _dot(out, name, label, models, name in running)
     _dot(out, "done", "Release decision\\nfresh check first", models, False,
@@ -484,35 +516,6 @@ def routes_html(rows: list[dict]) -> str:
     return ("<table class='wb-pages wb-routes'><thead><tr><th>Checks still open</th>"  # html-safe: body is built above with escape()
             "<th>What happens next</th><th>Who starts it</th></tr></thead><tbody>"
             + body + "</tbody></table>")
-
-
-def gate_results_html(runs: dict) -> str:
-    """The last run's step gates per programme (data/pages/<slug>/step_gates.json, written by
-    pipeline/create.py): passed / passed after N re-runs / not good enough, with the reason.
-    A broken file or entry is skipped, never guessed."""
-    from html import escape
-    from pipeline.create import STEP_LABEL
-    rows = []
-    for name, doc in runs.items():
-        gates = doc.get("gates") if isinstance(doc, dict) else None
-        for g in gates if isinstance(gates, list) else []:
-            if not isinstance(g, dict) or g.get("step") not in STEP_LABEL:
-                continue
-            n = int(g.get("tries_used") or 0) if str(g.get("tries_used") or 0).isdigit() else 0
-            if g.get("ok") is True:
-                state = "passed" + (f" after {_tries_text(n)}" if n else "")
-            else:
-                state = "not good enough" + (f" after {_tries_text(n)}" if n else "")
-            why = str(g.get("reason") or "")
-            missing = [str(m) for m in g.get("missing") or [] if isinstance(m, (str, int))]
-            if missing and not g.get("ok"):
-                why += f" ({', '.join(missing[:5])})"
-            rows.append(f"<tr><td>{escape(str(name))}</td><td>{escape(STEP_LABEL[g['step']])}</td>"
-                        f"<td>{escape(state)}</td><td>{escape(why)}</td></tr>")
-    if not rows:
-        return "<p class='wb-small'>No run has gate results yet: the next Create page or Rebuild writes them.</p>"
-    return ("<table class='wb-pages'><thead><tr><th>Programme</th><th>Step</th><th>Result</th>"
-            "<th>Why</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
 
 
 # ---------- 'What the agents did': two short lines (Control 2026-12-04, the user: "easy to read

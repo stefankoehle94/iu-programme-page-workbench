@@ -104,7 +104,8 @@ def facts_gate(slug: str, root: Path = ROOT) -> dict:
 
 
 def images_gate(slug: str, root: Path = ROOT) -> dict:
-    f = Path(root) / "data" / "images" / slug / "manifest.json"
+    from pipeline.images.reuse import images_dir
+    f = images_dir(root) / slug / "manifest.json"
     try:
         ok = isinstance(json.loads(f.read_text(encoding="utf-8")), dict)
     except (OSError, ValueError):

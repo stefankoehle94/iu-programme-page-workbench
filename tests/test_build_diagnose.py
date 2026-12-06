@@ -354,12 +354,13 @@ def test_a_page_that_stays_weak_is_released_not_an_exception_and_stops_spending(
     # code review 2026-12-02: a round that fixes nothing ends the loop (no more spend)
     runner = FakeRunner(writer_outputs=[fd.weak_cost_output()], reviser_outputs=[fd.weak_cost_output()])
     result = fd.run_loop(runner, tmp_path, max_rounds=3)
-    # stops after 2 rounds without progress (the user 2026-12-03), then releases the best
+    # the same failures again: another approach, then it stops (job 1, the user 2026-12-06), and
+    # the best page is released with the weak section open
     assert result["status"] == "auto_released" and runner.count("reviser") == 2
-    assert result["report"]["passed_round"] in (1, 2)
+    assert result["report"]["passed_round"] == 3        # equal pages: the latest is kept
 
 
-def test_candidates_rank_missing_keywords_before_weak_sections(tmp_path):
+def test_a_weak_section_is_patched_and_the_unflagged_head_keeps_its_keywords(tmp_path):
     extra = fx.keyword_entry(fx.KW_NEVER_ON_PAGE, "head")
     km = lambda: fx.keyword_map_primary([extra])          # noqa: E731
     r1 = fd.weak_cost_output()
@@ -369,7 +370,9 @@ def test_candidates_rank_missing_keywords_before_weak_sections(tmp_path):
     rounds = result["report"]["rounds"]
     assert rounds[0]["failed"] == [] and rounds[0]["refinement"]["sections"]["cost"]["score"] < 75
     assert runner.count("reviser") == 1                    # the weak round did not release at once
-    assert result["status"] == "auto_released" and result["report"]["passed_round"] == 1
+    # the reviser patched the weak section only: the title (not flagged) kept its keyword
+    assert result["status"] == "auto_released" and result["report"]["passed_round"] == 2
+    assert result["page"]["title"] == r1["title"]
 
 
 def test_an_exception_carries_the_kept_rounds_diagnosis(tmp_path):
@@ -468,7 +471,9 @@ def test_code_owned_items_are_not_sent_to_the_reviser(tmp_path):
     cfg = fd.diag_cfg()
     cfg["diagnose"] = {"code_owned": ["numbers_in_facts"]}   # pretend: code-built
     runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[BAD_NUMBER])
-    result = fd.run_loop(runner, tmp_path, cfg=cfg, max_rounds=2)
+    extra = fx.keyword_entry(fx.KW_NEVER_ON_PAGE, "head")   # something the reviser CAN fix
+    result = fd.run_loop(runner, tmp_path, cfg=cfg, max_rounds=2,
+                         keyword_map=lambda: fx.keyword_map_primary([extra]))
     assert "numbers_in_facts" in [i["name"] for i in result["report"]["rounds"][0]["diagnosis"]]
     assert "numbers_in_facts" not in [i["name"] for i in fd.reviser_diagnosis(runner)]
 

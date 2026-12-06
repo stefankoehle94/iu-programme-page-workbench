@@ -343,4 +343,7 @@ def card_html(c: dict, shown: int = 3, title: str | None = None) -> str:
             "<details class='wb-more'><summary>Read more</summary><dl class='wb-check'>"
             "<dt>What the agents tried</dt><dd><ul>"
             + "".join(f"<li>{escape(t)}</li>" for t in tried) + "</ul></dd>"
-            f"<dt>Why, in full</dt><dd>{escape(c.get('why_not') or 'not recorded')}</dd></dl></details>")
+            + (f"<dt>The conflict</dt><dd>{escape(c['conflict'])}</dd>" if c.get("conflict") else "")
+            + ("<dt>Open checks, one action each</dt><dd><ul>"
+               + "".join(f"<li>{escape(t)}</li>" for t in c["open"]) + "</ul></dd>" if c.get("open") else "")
+            + f"<dt>Why, in full</dt><dd>{escape(c.get('why_not') or 'not recorded')}</dd></dl></details>")

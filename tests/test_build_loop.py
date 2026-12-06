@@ -84,8 +84,10 @@ def run(runner, doc=None, tmp_path=None, keyword_map=_DEFAULT_MAP, accepted=None
     on_step = settings.pop("on_step", None)
     terms = settings.pop("terms", None)
     research = settings.pop("research", None)
+    conflicts_log = settings.pop("conflicts_log", None)
     return build_page(fx.PROGRAMME, doc or fx.fact_doc(), runner, on_round=on_round,
                       on_step=on_step, terms=terms, research=research,
+                      conflicts_log=conflicts_log,
                       settings=fx.settings(**settings), build_cfg=fx.build_cfg(), models=M,
                       source_urls=src, sources_cfg=fx.SOURCES_CFG,
                       keyword_map=fx.keyword_map_primary() if keyword_map is _DEFAULT_MAP else keyword_map,
@@ -301,7 +303,9 @@ def test_fail_then_reviser_fixes_in_two_rounds_and_gets_the_failure_report(tmp_p
     result = run(runner, tmp_path=tmp_path)
     rounds = result["report"]["rounds"]
     assert result["status"] == "auto_released" and len(rounds) == 2
-    assert failed(rounds[0]) == {"numbers_in_facts"} and failed(rounds[1]) == set()
+    # round 1: the judge is not asked while a hard gate fails in code (no_unsupported: not run)
+    assert failed(rounds[0]) == {"numbers_in_facts", "no_unsupported", "claims_cited",
+                                 "tone_voice"} and failed(rounds[1]) == set()
     assert runner.count("writer") == 1 and runner.count("reviser") == 1
     r = next(c for c in runner.calls if c["role"] == "reviser")
     assert "numbers_in_facts" in r["user"] and "299" in r["user"]
@@ -338,34 +342,24 @@ def test_partly_does_not_block_a_pass(tmp_path):
     assert result["status"] == "auto_released"
 
 
-def test_best_round_is_kept_fewest_failed_gates_first(tmp_path):
-    two_fails = with_sentence(BAD_NUMBER, "Du kannst mit Abitur oder Fachabitur starten.", fact_ids=[])
-    r1 = {**two_fails, "title": "Runde 1 Testprogramm studieren"}
-    r2 = {**BAD_NUMBER, "title": "Runde 2 Testprogramm studieren"}      # one failed gate
-    r3 = {**two_fails, "title": "Runde 3 Testprogramm studieren"}
-    runner = FakeRunner(writer_outputs=[r1], reviser_outputs=[r2, r3])
+def test_best_page_is_kept_a_patch_that_breaks_a_hard_gate_goes_back(tmp_path):
+    ADM = "Du kannst mit Abitur oder Fachabitur starten."
+    two_fails = with_sentence(BAD_NUMBER, ADM, fact_ids=[])           # numbers_in_facts + claims_cited
+    r2 = BAD_NUMBER                                                    # one failed gate
+    r3 = with_sentence(BAD_NUMBER, INVENTED, fact_ids=[])              # claims_cited again, in cost
+    runner = FakeRunner(writer_outputs=[two_fails], reviser_outputs=[r2, r3])
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
-    counts = [len(failed(r)) for r in result["report"]["rounds"]]
+    counts = [len(r["failed"]) for r in result["report"]["rounds"]]
     assert counts == [2, 1, 2]
     assert result["status"] == "exception"
-    assert result["page"]["title"].startswith("Runde 2")
-    assert "Runde 2" in result["html"]
-
-
-def test_best_round_ties_on_gates_go_to_the_higher_total(tmp_path):
-    r1 = {**BAD_NUMBER, "title": "Runde 1 Testprogramm studieren"}
-    r2 = {**BAD_NUMBER, "title": "Runde 2 Testprogramm studieren"}
-    # Round 1 is judged all supported; round 2 only "partly" -> lower total. Same failed gates.
-    runner = FakeRunner(writer_outputs=[r1], reviser_outputs=[r2],
-                        verdicts=[{}, {i: "partly" for i in range(1, 9)}])
-    result = run(runner, tmp_path=tmp_path, max_rounds=2)
-    totals = [r["score"]["total"] for r in result["report"]["rounds"]]
-    assert totals[0] > totals[1]
-    assert result["page"]["title"].startswith("Runde 1")
+    # round 3 broke claims_cited: reverted, the page is round 2's (its sentences cite facts)
+    texts = {s["text"]: s for sec in result["page"]["sections"] for s in sec["sentences"]}
+    assert texts[INVENTED]["fact_ids"] == ["f_price_fern"]
+    assert result["report"]["rounds"][2]["guard"]["keep"] is False
 
 
 def test_reviser_citing_an_id_the_writer_never_got_fails_facts_allowed(tmp_path):
-    cheat = with_sentence(fx.good_writer_output(), "Du kannst mit Abitur oder Fachabitur starten.",
+    cheat = with_sentence(fx.good_writer_output(), PRICE,
                           text="Das Studium hat keinen NC.", fact_ids=["f_nc"])
     runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[cheat])
     result = run(runner, tmp_path=tmp_path, max_rounds=2)
@@ -374,8 +368,7 @@ def test_reviser_citing_an_id_the_writer_never_got_fails_facts_allowed(tmp_path)
 
 
 def test_reviser_citing_an_unknown_id_fails_facts_allowed(tmp_path):
-    cheat = with_sentence(fx.good_writer_output(), "Du kannst mit Abitur oder Fachabitur starten.",
-                          fact_ids=["f_made_up"])
+    cheat = with_sentence(fx.good_writer_output(), PRICE, fact_ids=["f_made_up"])
     result = run(FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[cheat]), tmp_path=tmp_path, max_rounds=2)
     assert "facts_allowed" in failed(result["report"]["rounds"][1])
 

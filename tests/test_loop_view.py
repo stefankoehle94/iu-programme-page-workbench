@@ -159,6 +159,18 @@ def test_plant_stop_round_comes_from_the_stop_text_not_the_round_count():
         == "Stopped (round not recorded): 2 rounds without progress"
 
 
+def test_the_escalation_stop_and_the_live_check_line_are_plain_words():
+    rep = {"status": "exception", "rounds": [{}] * 4,
+           "stopped": "no progress: the same failures again after another approach "
+                      "(numbers_in_facts, keyword_fit)"}
+    assert lv.stop_sentence(rep) == ("Stopped after round 4: the same failures again after "
+                                     "another approach (numbers_in_facts, keyword_fit)")
+    p = {"round": 3, "max_rounds": 10, "agent": "reviser", "fixing": [], "open": 2,
+         "check_event": "patch_reverted"}
+    assert lv.progress_line(p, CFG).endswith("2 checks still open · patch reverted: it broke a check")
+    assert lv.progress_line({**p, "check_event": "nothing_known"}, CFG).endswith("2 checks still open")
+
+
 def test_rejected_list_is_plain_text():
     lines = lv.round_lines({"rounds": [{"round": 1, "agent": "writer", "failed": [],
                                         "rejected": ["a", "b"]}]}, CFG)
@@ -227,3 +239,17 @@ def test_contract_build_writer_and_workbench_reader(tmp_path):
     assert line == "Round 2 of 6 · reviser fixing Tone & voice, partly backed sentences · 3 checks still open"
     write_progress(f, {"done": True, "status": "exception", "rounds": 4})
     assert lv.progress_line(json.loads(f.read_text()), CFG) is None
+
+
+def test_the_stop_card_context_names_the_conflict_and_each_open_check_escaped():
+    from app import exception_view
+    rep = {**REP, "stop_card": {**REP["stop_card"],
+                                "conflict": {"fixed": "numbers_in_facts", "broke": "<b>tone_hard</b>"},
+                                "open": [{"check": "tone_voice", "action": {"label": "Edit <i>the rule"}}]}}
+    ctx = lv.stop_card_context(rep, "X", CFG)
+    assert "Numbers come from facts" in ctx["conflict"] and "tone hard" in ctx["conflict"]
+    assert ctx["open"] == ["Tone & voice: Edit <i>the rule"]
+    html = exception_view.card_html({**ctx, "recommendation": "r", "why_lines": ["w"]})
+    assert "<b>tone hard" not in html and "&lt;b&gt;tone hard" in html
+    assert "<i>the rule" not in html and "Edit &lt;i&gt;the rule" in html
+    assert lv.stop_card_context(REP, "X", CFG)["conflict"] is None

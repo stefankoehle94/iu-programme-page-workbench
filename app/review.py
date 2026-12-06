@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from pipeline.facts import value_text
+
 UPPER = {"ects", "ba", "ma", "mba"}
 
 
@@ -58,7 +60,7 @@ def scope_label(f: dict, segments: dict | None = None, labels: dict | None = Non
 def value_with_scope(f: dict, segments: dict | None = None, labels: dict | None = None) -> str:
     """'7 Semester (Duales Studium)'; a programme-wide value stays as it is."""
     label = scope_label(f, segments, labels)
-    value = str(f.get("value", ""))
+    value = value_text(f.get("value", ""))           # a structured value: plain text
     return f"{value} ({label})" if label else value
 
 

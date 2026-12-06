@@ -1,9 +1,51 @@
 """Suite-wide safety (code review 2026-12-03): no test may reach a paid or keyed image API.
 The fallback keys are removed from the environment for every test; tests that need them pass
 their own env and a fake HTTP client (tests/test_image_fallbacks.py)."""
+import shutil
+
 import pytest
 
 IMAGE_KEYS = ("PEXELS_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")
+
+
+def _isolate_local_state():
+    """The checkout's own local Workbench state is neither read nor written by the run:
+    data/registry/programmes.yaml (git-ignored) and data/images (untracked programme pictures;
+    its shared logo and fonts come from the frozen copy tests/fixtures/site_assets). With them
+    present, tests failed in the main checkout only (2026-12-06). Once, at import, so
+    module-scoped fixtures see it too; tmp roots keep their own files."""
+    import atexit
+    import tempfile
+    from pathlib import Path
+
+    from pipeline import registry
+    from pipeline.images import reuse
+    folder = Path(tempfile.mkdtemp(prefix="no_live_state_"))
+    atexit.register(shutil.rmtree, folder, ignore_errors=True)
+
+    def redirect(module, name, away):
+        real = getattr(module, name)
+        setattr(module, name, lambda root=module.ROOT:
+                away if Path(root).resolve() == module.ROOT else real(root))
+
+    redirect(registry, "user_path", folder / "programmes.yaml")
+    redirect(reuse, "images_dir", folder / "images")
+    shutil.copytree(Path(__file__).resolve().parent / "fixtures" / "site_assets",
+                    folder / "images" / reuse.SITE)
+    return folder / "programmes.yaml"
+
+
+_REDIRECTED_REGISTRY = _isolate_local_state()
+
+
+@pytest.fixture(autouse=True)
+def _empty_redirected_state():
+    """A test that writes at the repo root leaves nothing for the next one."""
+    yield
+    _REDIRECTED_REGISTRY.unlink(missing_ok=True)
+    for made in (_REDIRECTED_REGISTRY.parent / "images").iterdir():
+        if made.name != "_site":
+            shutil.rmtree(made) if made.is_dir() else made.unlink()
 
 
 @pytest.fixture(autouse=True)

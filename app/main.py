@@ -28,9 +28,10 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from pipeline import decisions as decisionlog  # noqa: E402
+from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
-from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -915,7 +916,7 @@ def what_the_agents_did(slug: str, rep: dict, bcfg: dict) -> None:
     kept = loop_view.kept_round(rep)              # None: never another round's numbers
     target = (_cfg("config/text_rules.yaml").get("readability") or {}).get("target_min")
     try:      # the image fit (E6): pictures skipped, read only
-        sel = json.loads((ROOT / "data" / "images" / slug / "selection_log.json").read_text("utf-8"))
+        sel = json.loads((images_dir(ROOT) / slug / "selection_log.json").read_text("utf-8"))
     except (OSError, ValueError):
         sel = None
     extra = loop_view.agents_did_extra_html(rep.get("prompt_gate"), sel)
@@ -1629,7 +1630,8 @@ def decision_log_panel(prog: dict) -> None:
         what = (f"{labels.get(f.get('field'), f.get('field'))} · "
                 f"{review.scope_label(f, _segments(), labels) or f.get('model') or 'all'}"
                 if f else labels.get(subj, subj))
-        rows.append({"fact": what, "decision": d["action"], "value": f.get("value", ""),
+        rows.append({"fact": what, "decision": d["action"],
+                     "value": review.value_with_scope({"value": f.get("value", "")}),
                      "reason": d["reason"], "by": d["who"], "id": subj})
     pick = st.selectbox("Show", ["all", "accept", "trim", "merge", "reject", "gap", "hold"],
                         key="dec_filter")
@@ -1661,8 +1663,8 @@ def decision_log_panel(prog: dict) -> None:
 
 
 EXCEPTIONS = ("Exceptions go to the user: a top fact is missing, a conflict the rules can't "
-              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or 2 "
-              "rounds without progress), or a step failed or isn't "
+              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or the "
+              "same failures again after another approach), or a step failed or isn't "
               "built. Everything else is decided by the pipeline and logged with its reason; the "
               "user can overrule any decision.")
 
@@ -1701,11 +1703,62 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
+def case_answer_box() -> None:
+    """The case answer from docs/case_answer.md in one highlighted box; a missing file is one
+    plain line, never a crash."""
+    doc = how_view.case_answer()
+    with st.container(key="wb-case"):
+        if doc is None:
+            st.write(how_view.MISSING)
+            return
+        title, sections = doc
+        st.subheader(title)
+        for heading, body in sections:
+            st.markdown(f"**{heading}**\n\n{body}")
+
+
+def you_and_agents() -> None:
+    """Two columns: the 3 things the user does, and each agent with its job and model."""
+    left, right = st.columns(2)
+    with left:
+        st.subheader(how_view.YOU_TITLE)
+        st.markdown("\n".join(f"{i}. **{how_view._md(t['title'])}.** {how_view._md(t['text'])}"
+                              for i, t in enumerate(how_view.THREE_THINGS, 1)))
+    with right:
+        st.subheader(how_view.AGENTS_TITLE)
+        agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
+        st.markdown("\n".join(f"- **{how_view._md(a)}** ({how_view._md(m)}): {how_view._md(job)}"
+                              for a, job, m in how_view.agent_rows(agents)))
+
+
+def build_loop_explained() -> None:
+    """The build loop for a reader with no context, all from code and config."""
+    cfg = _load_yaml(ROOT / "config" / "build.yaml")
+    st.subheader("The build loop, step by step")
+    st.caption("The page is written once. Then checks and fixes repeat until the page is "
+               "good, or the loop stops and asks.")
+    st.markdown("\n".join(f"{i}. {how_view.step_line(label, why)}" for i, (_, label, why)
+                          in enumerate(how_view.loop_step_rows(), 1)))
+    st.markdown("**Which check wins when they clash** (highest priority first)")
+    st.markdown(how_view.tiers_md(cfg))
+    st.markdown(how_view.rules_md(cfg))
+    st.markdown(how_view.rounds_line(_load_yaml(ROOT / "config" / "settings.yaml")))
+
+
+def trust_section() -> None:
+    st.subheader("Why you can trust it")
+    st.markdown("\n".join(f"- {t}" for t in how_view.trust_items(
+        _load_yaml(ROOT / "config" / "build.yaml"),
+        _load_yaml(ROOT / "config" / "models.yaml"))))
+
+
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
     st.title("The user defines the page and marks it live. Agents do the rest, log why, "
              "and stop only for exceptions.")
     st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
+    case_answer_box()
+    you_and_agents()
     runs = running_builds()
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
@@ -1720,22 +1773,14 @@ def how_it_works_screen() -> None:
                "brief facts, empty ones stay gaps, and the build goes on.")
     with st.container(key="wb-pipeline"):
         st.graphviz_chart(loop_view.overview_dot(marked))
-    st.markdown("**Last run's checks**")
-    names = {p["slug"]: p.get("name") or p["slug"]
-             for p in programmes()}
-    gate_runs = {}
-    for f in sorted(PAGES.glob("*/step_gates.json")):
-        try:
-            gate_runs[names.get(f.parent.name, f.parent.name)] = json.loads(f.read_text("utf-8"))
-        except (OSError, ValueError):
-            continue
-    st.html(loop_view.gate_results_html(gate_runs))
+    build_loop_explained()
     st.subheader("2 · Inside the build loop")
     st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
     with st.container(key="wb-loop"):
         st.graphviz_chart(loop_view.loop_dot(marked))
     st.subheader("3 · A check still open after the loop goes to")
     st.html(loop_view.routes_html(loop_view.route_rows()))
+    trust_section()
     st.caption("Also: the refresh loop (make refresh, off by default) re-checks saved pages and "
                "rebuilds only a page whose sources changed. Not built: A/B tests and "
                "personalisation (cut in the reset, 2026-12-02).")
@@ -2071,8 +2116,8 @@ def system_screen() -> None:
         st.info("None yet.")
 
 
-SCREENS = {"pages": ("Overview", overview_screen), "workspace": ("Page workspace", workspace_screen),
-           "how": ("How it works", how_it_works_screen),
+SCREENS = {"how": ("How it works", how_it_works_screen),
+           "pages": ("Overview", overview_screen), "workspace": ("Page workspace", workspace_screen),
            "rules": ("Rules & knowledge", rules_screen), "system": ("System", system_screen)}
 
 st.html(theme.workbench_css(theme.load_tokens()))     # IU tokens from templates/page.css
@@ -2087,7 +2132,7 @@ if not st.session_state.get("_nav_from_url"):
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
-screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "pages"
+screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
 nav_slot = st.sidebar.empty()
 
 

@@ -60,8 +60,14 @@ def slots() -> set[str]:
 SLOT_PREFIXES = ("role:", "model:")      # per-card slots (overview basics contract, 2026-12-04)
 
 
+def images_dir(root: Path = ROOT) -> Path:
+    """Where the pictures live under a root; every reader and writer goes through here
+    (tests/conftest.py redirects the checkout's own, so a test run never touches it)."""
+    return Path(root) / IMAGES
+
+
 def load_manifest(programme: str, root: Path = ROOT) -> dict | None:
-    path = root / IMAGES / programme / "manifest.json"
+    path = images_dir(root) / programme / "manifest.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
@@ -131,7 +137,7 @@ def image_problems(manifest: dict, root: Path = ROOT) -> list[str]:
     problems, cache = [], {}
     site = manifest.get("programme") == SITE
     known = {"logo"} if site else slots()
-    folder = root / IMAGES / manifest.get("programme", "")
+    folder = images_dir(root) / manifest.get("programme", "")
     seen = set()
     for e in manifest.get("images") or []:
         if e.get("slot") in seen:
@@ -253,7 +259,7 @@ def assets_template(root: Path = ROOT) -> str:
              "   Source: data/images/_site/manifest.json. #}"]
     site = load_manifest(SITE, root) or {}
     logo = next((e for e in site.get("images") or [] if e.get("slot") == "logo"), None)
-    logo_src = data_uri(root / IMAGES / SITE / logo["file"]) if logo else ""
+    logo_src = data_uri(images_dir(root) / SITE / logo["file"]) if logo else ""
     lines.append("{% set logo = " + _jinja_str(logo_src) + " %}")
     # The logo never appears without this banner (Stefan 2026-12-02): config/images.yaml
     # `case_banner` (moved from the removed tracking config, 2026-12-02).
@@ -269,7 +275,7 @@ def picture_slots(programme: str | None, root: Path = ROOT) -> dict:
     m = load_manifest(programme or "", root) if programme else None
     out = {}
     for e in (m or {}).get("images") or []:
-        f = root / IMAGES / programme / str(e.get("file") or "")
+        f = images_dir(root) / programme / str(e.get("file") or "")
         if e.get("slot") and e.get("file") and f.is_file():
             out[e["slot"]] = {"src": data_uri(f), "alt": e.get("alt") or "",
                               "ai": bool(e.get("ai_generated"))}
@@ -283,7 +289,7 @@ def fonts_css(root: Path = ROOT) -> str:
     for e in site.get("fonts") or []:
         out.append("@font-face{font-family:\"Source Sans Pro\";font-style:normal;"
                    f"font-weight:{e['weight']};font-display:swap;"
-                   f"src:url({data_uri(root / IMAGES / SITE / e['file'])}) format(\"woff2\")}}")
+                   f"src:url({data_uri(images_dir(root) / SITE / e['file'])}) format(\"woff2\")}}")
     return "\n".join(out) + "\n"
 
 

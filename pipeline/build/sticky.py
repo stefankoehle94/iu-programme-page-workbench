@@ -102,3 +102,71 @@ def apply(tone: list[dict], page: dict, memory: dict, hard_rules=()) -> tuple[li
         out.append(item)
     return out, {"changed": [i for i in page_texts if i in changed], "sticky_dropped": dropped,
                  "carried": carried}
+
+
+# ---------- sticky verdicts beyond tone (the per-check fix loop, the user 2026-12-06) ----------
+# After a fix, the judge reads only what changed: a sentence whose words, section and cited
+# facts are unchanged keeps the verdict it had; a copied value (fact box, table, blocks) keeps
+# its verdict while its text is the same. The judge gets the sections with a changed sentence
+# (whole, for coverage), the changed head lines and new copied values; nothing changed = no call.
+
+def _keys(page: dict, copied: dict[str, str]) -> dict[str, tuple]:
+    """id -> what makes the verdict reusable."""
+    out = {k: ("head", k, norm(page.get(k))) for k in ("title", "meta_description")}
+    hook = ((page.get("hero") or {}).get("hook") or {}).get("text")
+    if hook:
+        out["hook"] = ("head", "hook", norm(hook))
+    for sec in page.get("sections") or []:
+        for s in sec.get("sentences") or []:
+            out[s["id"]] = ("s", sec["key"], norm(s.get("text")),
+                            tuple(sorted(s.get("fact_ids") or [])), s.get("type"))
+    for vid, text in copied.items():
+        out[vid] = ("copied", vid, norm(text))
+    return out
+
+
+def verdict_memory(judge: dict, page: dict, copied: dict[str, str]) -> dict:
+    """What a complete judge answer said, keyed so a later page can reuse it."""
+    keys = _keys(page, copied)
+    items = {keys[v["id"]]: {k: x for k, x in v.items() if k != "id"}
+             for v in judge.get("sentences") or [] if v.get("id") in keys}
+    return {"items": items, "coverage": {c["section"]: dict(c) for c in judge.get("coverage") or []}}
+
+
+def judge_scope(page: dict, memory: dict, copied: dict[str, str]) -> dict:
+    """{send: ids the judge reads, changed: ids whose verdict is new, sections: section keys
+    sent}. Unchanged sentences in a sent section are read for context and keep their verdict."""
+    keys = _keys(page, copied)
+    known = memory.get("items") or {}
+    changed = [i for i, k in keys.items() if k not in known]
+    sections = []
+    for sec in page.get("sections") or []:
+        if any(s["id"] in changed for s in sec.get("sentences") or []):
+            sections.append(sec["key"])
+    send = [i for i, k in keys.items()
+            if i in changed or (k[0] == "s" and k[1] in sections)]
+    return {"send": send, "changed": changed, "sections": sections}
+
+
+def merge_verdicts(new: dict | None, page: dict, memory: dict, scope_: dict,
+                   copied: dict[str, str]) -> dict:
+    """The judge answer for the whole page: new verdicts for changed ids, the remembered ones
+    for the rest; coverage new for the sections sent; tone findings only from the new call
+    (sticky.apply carries the earlier ones)."""
+    keys = _keys(page, copied)
+    known = memory.get("items") or {}
+    got = {v["id"]: v for v in (new or {}).get("sentences") or []}
+    changed = set(scope_["changed"])
+    sents = []
+    for i, k in keys.items():
+        if i in changed:
+            if i in got:
+                sents.append(dict(got[i]))
+        elif k in known:
+            sents.append({"id": i, **known[k]})
+    cov = dict(memory.get("coverage") or {})
+    for c in (new or {}).get("coverage") or []:
+        if c.get("section") in scope_["sections"] or c.get("section") not in cov:
+            cov[c["section"]] = dict(c)
+    return {"sentences": sents, "coverage": list(cov.values()),
+            "tone": list((new or {}).get("tone") or [])}

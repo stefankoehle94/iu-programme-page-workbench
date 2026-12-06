@@ -146,7 +146,7 @@ def test_overview_says_when_the_user_file_is_broken(tmp_path, monkeypatch):
     (tmp_path / registry.USER_FILE).parent.mkdir(parents=True)
     (tmp_path / registry.USER_FILE).write_text("programmes: [broken")
     monkeypatch.setenv("WORKBENCH_ROOT", str(tmp_path))
-    at = _run(screen="overview")
+    at = _run(screen="pages")
     assert any("Programmes not shown" in w.value for w in at.warning)
 
 

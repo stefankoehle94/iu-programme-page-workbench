@@ -40,7 +40,7 @@ def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
     assert "Publish is local: no CMS is connected, nothing goes to iu.de." in t
     assert "Exceptions go to the user" in t and "No build is running." in t
     from pipeline.create import _max_rounds
-    assert f"({_max_rounds()} rounds, or 2 rounds without progress)" in t
+    assert f"({_max_rounds()} rounds, or the same failures again after another approach)" in t
     assert not [h for h in at.html if "wb-box" in h.proto.body or "wb-flow" in h.proto.body]
 
 
@@ -109,8 +109,9 @@ REPO = Path(__file__).resolve().parents[1]
 MODELS = read_yaml(REPO / "config/models.yaml")["agents"]
 # the box each agent runs in, written out once so a wrong mapping fails
 EXPECTED_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "write",
-                 "judge": "checks", "reviser": "revise", "fresh_check": "done"}
-CALL = re.compile(r'\["agents"\]\["([a-z_]+)"\]|\bmodels(?:\[|\.get\()\s*"([a-z_]+)"')
+                 "judge": "checks", "reviser": "revise", "fresh_check": "fresh_check"}
+CALL = re.compile(r'\["agents"\]\["([a-z_]+)"\]|\bmodels(?:\[|\.get\()\s*"([a-z_]+)"'
+                  r'|\.get\("agents"(?:, \{\})?\)\.get\("([a-z_]+)"\)')
 
 
 def _both(models=None):
@@ -138,7 +139,7 @@ def test_plant_a_quote_in_a_model_id_keeps_the_dot_valid():
 def test_every_agent_the_pipeline_calls_is_drawn_with_its_model():
     src = "\n".join(f.read_text(encoding="utf-8")
                     for d in ("pipeline", "app") for f in (REPO / d).rglob("*.py"))
-    used = {a or b for a, b in CALL.findall(src)} & set(MODELS)
+    used = {next(g for g in m if g) for m in CALL.findall(src)} & set(MODELS)
     assert {"extractor", "writer", "reviser", "judge", "request_agent", "fresh_check"} <= used
     assert loop_view.AGENT_NODE == EXPECTED_NODE
     dot = _both(MODELS)

@@ -1,13 +1,14 @@
 """The user (via Control, 2026-12-03): "build in evals to recheck everything and run loops
 until its release worthy without inventing anything", round cap "6 rounds".
-Part 1: release-worthy written down once; the loop runs until then, stops after 2 rounds
-without progress, caps at 6, keeps the best round, and never builds on an invented claim."""
+Part 1: release-worthy written down once; the loop runs until then, stops when the same
+failures come back after another approach, caps at max_rounds (10 since 2026-12-06), keeps the
+best round, and never builds on an invented claim (a hard gate: the patch is reverted)."""
 import json
 
 import yaml
 
 from pipeline.build.inputs import load_build_config
-from pipeline.build.loop import round_rank
+from pipeline.build import fix_loop
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import BAD_NUMBER, FakeRunner, run, with_sentence, failed
 
@@ -20,19 +21,20 @@ def test_release_worthy_is_written_down_once():
     rw = CFG["release_worthy"]
     assert rw["gates"] == "all" and rw["score"] == "target"
     assert rw["top_facts"] == "present_or_accepted_gap"
-    assert set(rw["nothing_invented"]) >= {"claims_cited", "facts_allowed", "numbers_in_facts",
-                                           "no_unsupported"}
+    for gate in ("claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported"):
+        assert fix_loop.tier(gate, CFG) == "hard_gate"      # an invented claim is never kept
 
 
-def test_round_cap_and_no_progress_stop_in_config():
-    assert SETTINGS["max_rounds"] == 6
-    assert CFG["loop"]["stop_after_no_progress"] == 2
+def test_round_cap_and_priority_order_in_config():
+    assert SETTINGS["max_rounds"] == 10
+    assert CFG["loop"]["tiers"] == ["hard_gate", "facts", "style_guide", "seo"]
 
 
-def test_plant_no_progress_stops_after_two_more_rounds(tmp_path):
+def test_plant_no_progress_stops_after_another_approach_was_tried(tmp_path):
     runner = FakeRunner(writer_outputs=[BAD_NUMBER], reviser_outputs=[BAD_NUMBER])
-    result = run(runner, tmp_path=tmp_path, max_rounds=6)
-    assert len(result["report"]["rounds"]) == 3          # round 1, then 2 without progress
+    result = run(runner, tmp_path=tmp_path, max_rounds=10)
+    assert len(result["report"]["rounds"]) == 3          # round 1, the same failures twice
+    assert runner.count("reviser") == 2
     assert result["status"] == "exception"
     assert "no progress" in result["report"]["stopped"]
 
@@ -44,12 +46,9 @@ def test_progress_keeps_the_loop_going(tmp_path):
     assert result["status"] == "auto_released" and len(result["report"]["rounds"]) == 3
 
 
-def test_invented_claims_rank_worst():
-    invented = round_rank(failed=["numbers_in_facts"], not_run=[], kw_missing=0, total=95,
-                          invented_gates=CFG["release_worthy"]["nothing_invented"])
-    clumsy = round_rank(failed=["tone_voice", "headings"], not_run=[], kw_missing=0, total=70,
-                        invented_gates=CFG["release_worthy"]["nothing_invented"])
-    assert clumsy < invented
+def test_invented_claims_outrank_clumsy_wording():
+    assert fix_loop.rank("numbers_in_facts", CFG) < fix_loop.rank("tone_voice", CFG) \
+        < fix_loop.rank("keyword_fit", CFG)
 
 
 def test_plant_a_rewrite_that_invents_is_rejected_and_the_next_round_starts_from_the_best(tmp_path):

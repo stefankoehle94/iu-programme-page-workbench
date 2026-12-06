@@ -170,10 +170,13 @@ class MovingJudge(FakeRunner):
         out = super().__call__(system=system, user=user, schema=schema, model=model)
         if "sentences" in out:
             k = sum(c["role"] == "judge" for c in self.calls) - 1
-            items = json.loads(user).get("sentences", [])
+            # a moving judge also "remembers" sentences it was not sent this time (round 2+
+            # payloads hold only changed text): it still finds something new in them
+            self.seen = {**getattr(self, "seen", {}),
+                         **{it["id"]: it for it in json.loads(user).get("sentences", [])}}
             out["tone"] = [{"rule": rule, "id": it["id"], "evidence": ev, "fix": "Einfacher sagen."}
                            for rule, ev in self.FINDS[min(k, len(self.FINDS) - 1)]
-                           for it in items if ev in (it.get("text") or "")]
+                           for it in self.seen.values() if ev in (it.get("text") or "")]
         return out
 
 

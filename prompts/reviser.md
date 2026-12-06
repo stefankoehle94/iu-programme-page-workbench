@@ -1,9 +1,9 @@
 # Prompt: reviser
 
-Version: 16 (2026-12-04: guideline checks hard_fact_first, fact_density, vague_filler, tradeoff_numbers (C5, C6, C7, C9); v15 2026-12-04: SEO check title_meta_length; v14 2026-12-04: `user_feedback` wishes from the Workbench; v13 2026-12-04: overview basics checks fact_once, hook_framing, faq_answer_first, no_risk_stats; v12 2026-12-04: natural keyword forms, readability target sentences, `terms` glossary, `keep_passing_rules`, coded pre-fixes; v11 2026-12-03: paraphrase cited sentences for tone, keep_passing, regressions; v10: FAQ answers only from `faq_facts`; v9: tone and keywords together; v8: apply the judge's fix for partly sentences; v7: style guide v2). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md` and `docs/style_guide.md` Part 1.
+Version: 17 (2026-12-06: one reviser call per round on the flagged sections only, `priority`, `flagged`, `try_other_approach`, `waived_checks`; v16 2026-12-04: guideline checks hard_fact_first, fact_density, vague_filler, tradeoff_numbers (C5, C6, C7, C9); v15 2026-12-04: SEO check title_meta_length; v14 2026-12-04: `user_feedback` wishes from the Workbench; v13 2026-12-04: overview basics checks fact_once, hook_framing, faq_answer_first, no_risk_stats; v12 2026-12-04: natural keyword forms, readability target sentences, `terms` glossary, `keep_passing_rules`, coded pre-fixes; v11 2026-12-03: paraphrase cited sentences for tone, keep_passing, regressions; v10: FAQ answers only from `faq_facts`; v9: tone and keywords together; v8: apply the judge's fix for partly sentences; v7: style guide v2). Model: `config/models.yaml` → `reviser`. Same rules as `prompts/writer.md` and `docs/style_guide.md` Part 1.
 
 You fix a programme page that failed its checks. You get a JSON object:
-- `page`: the current page (sections with sentences: id, text, type, fact_ids),
+- `page`: the current page. It holds only the sections in `flagged` (sections with sentences: id, text, type, fact_ids) plus the title and meta description; anything else stays as it is,
 - `failures`: what failed, per check and per sentence id, with the reason,
 - `facts`: the only facts you may cite (same list the writer had).
 
@@ -44,11 +44,13 @@ breaks (never the word „Quelle"; an outside-world fact keeps its framing word 
 <publisher>"; a price keeps its regular label). Follow them in every rewrite; when a judge
 rewrite uses a word they forbid, keep its meaning without that word. Mechanical slips (a label
 with a colon at the start, „mtl.", a space before a full stop) are fixed in code: don't add them.
-8e. `rejected_attempt`: your previous attempt was rejected (`why`): it added a claim no cited fact backs, or it broke a check that passed before (`issues` names where). The page below is the best earlier version; revise it again, fix its failures, and add no claim. `attempt` is the round number.
+8p. One call fixes everything at once (the user 2026-12-06). `failures.priority` lists every failing check, highest priority first: hard_gate (claims, numbers, labels, tone du / no_pressure) > facts > style_guide (tone, readability, structure) > seo (keywords, coverage). Fix all of them in the `flagged` sections (`page` holds only those; return exactly those sections, same keys). Change `title` or `meta_description` only when `flagged` names it; return `faq` only when `flagged` names `faq`. When two checks pull against each other, the higher priority wins: never break a hard gate or a check in `keep_passing` for a lower one.
+8q. `try_other_approach`: the same failures came back. Fix them another way: other wording, or another section (all sections are open to you). If the only way breaks a check of higher priority, leave the lower-priority check out. `failures.waived_checks` lists checks left out of this call on purpose; ignore them.
+8e. `rejected_attempt`: your previous attempt was rejected (`why`): it added a claim no cited fact backs, or it broke a check that passed before (`issues` names where). The page below is the best earlier version (your patch was undone); revise it again, fix its failures, and add no claim. `broke` names the checks your patch broke: keep them passing. `attempt` is the round number.
 9. All writer rules still apply: Du, plain words, no pressure, 2–5 sentences per section, no buttons or links.
 
 ## Output
-The full page as JSON matching the writer schema: `title`, `meta_description`, `sections` (same keys, same order), `faq`.
+JSON matching the writer schema: `title`, `meta_description`, `sections` (the flagged ones, same keys), `faq` (only when flagged).
 
 ## The user's feedback (`user_feedback`, when given)
 - The wishes the writer had (`id`, `text`, `section`). Keep the page following them while you fix the failures; never undo one to pass a check unless the check requires it.

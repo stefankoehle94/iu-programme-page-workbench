@@ -415,7 +415,8 @@ def image_log(programme: str, root) -> list[dict]:
     log says why (gate images_logged): [{slot, source_url, logged, why}]."""
     import json
     from pathlib import Path
-    d = Path(root) / "data" / "images" / programme
+    from pipeline.images.reuse import images_dir
+    d = images_dir(root) / programme
     mf = d / "manifest.json"
     if not mf.exists():
         return []

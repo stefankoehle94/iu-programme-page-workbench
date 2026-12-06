@@ -26,6 +26,12 @@ USER_FILE = "data/registry/programmes.yaml"       # programmes added in the Work
 _SLUG = __import__("re").compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
+def user_path(root) -> Path:
+    """Where the Workbench's own programme list lives (tests/conftest.py redirects the
+    checkout's own, so a test run never reads or writes the live list)."""
+    return Path(root) / USER_FILE
+
+
 def _read(path: Path) -> tuple[list[dict], str]:
     """(entries, problem). A missing file is empty; a broken one, or entries left out (no valid
     slug, a slug twice), are reported in the problem, never silently."""
@@ -66,7 +72,7 @@ def programme_list(root=ROOT) -> list[dict]:
     A broken config raises (as before); a broken user file is left out and reported by
     problems(). Every reader goes through here; tests/test_hygiene.py fails on any other."""
     merged: dict[str, dict] = {p["slug"]: dict(p) for p in config_programmes(root)}
-    for p in _read(Path(root) / USER_FILE)[0]:
+    for p in _read(user_path(root))[0]:
         merged[p["slug"]] = {**merged.get(p["slug"], {}), **p}
     return list(merged.values())
 
@@ -76,9 +82,9 @@ def files_version(root=ROOT) -> tuple:
     A cache of anything read from the programmes keys on this, so a programme added in the
     chat is seen at once, without a restart (Control 2026-12-05)."""
     out = []
-    for rel in (CONFIG_FILE, USER_FILE):
+    for path in (Path(root) / CONFIG_FILE, user_path(root)):
         try:
-            st = (Path(root) / rel).stat()
+            st = path.stat()
             out.append((st.st_mtime_ns, st.st_size))
         except OSError:
             out.append(None)
@@ -91,7 +97,7 @@ def programme(slug: str, root=ROOT) -> dict | None:
 
 def problems(root=ROOT) -> list[str]:
     """What can't be read in the programme files (the Workbench says it, once)."""
-    return [m for rel in (CONFIG_FILE, USER_FILE) if (m := _read(Path(root) / rel)[1])]
+    return [m for path in (Path(root) / CONFIG_FILE, user_path(root)) if (m := _read(path)[1])]
 
 
 def add_user_programme(root, entry: dict) -> Path:
@@ -102,7 +108,7 @@ def add_user_programme(root, entry: dict) -> Path:
         raise ValueError(f"not a valid slug: {slug!r}")
     if programme(slug, root) is not None:
         raise ValueError(f"'{slug}' already exists")
-    path = Path(root) / USER_FILE
+    path = user_path(root)
     rows, problem = _read(path)
     if problem:
         raise ValueError(f"{problem}; not changed")
@@ -115,7 +121,7 @@ def copy_to_user(root, slug: str) -> Path:
     entry = next((p for p in _read(Path(root) / CONFIG_FILE)[0] if p["slug"] == slug), None)
     if entry is None:
         raise ValueError(f"'{slug}' is not in {CONFIG_FILE}")
-    path = Path(root) / USER_FILE
+    path = user_path(root)
     rows, problem = _read(path)
     if problem:
         raise ValueError(f"{problem}; not changed")

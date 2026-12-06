@@ -116,7 +116,7 @@ def test_chip_link_without_screen_opens_workspace_and_closing_chip_closes():
 @pytest.mark.parametrize("qp", [{}, {"screen": "<junk>"}, {"step": "nope"}])
 def test_plant_junk_url_falls_back_safely(qp):
     n = resolve_nav(qp, KEYS, STEPS)
-    assert n["screen"] == "pages" and n["open_step"] is None
+    assert n["screen"] == "how" and n["open_step"] is None
 
 
 def test_nav_link_to_workspace_carries_the_open_step():

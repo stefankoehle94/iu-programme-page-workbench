@@ -1,5 +1,5 @@
 """The build loop as a Mermaid diagram, generated from the loop's own step list
-(pipeline/build/loop.py LOOP_STEPS, LOOP_EDGES). Control 2026-12-03: no LangGraph.
+(pipeline/build/fix_loop.py LOOP_STEPS, LOOP_EDGES). Control 2026-12-03: no LangGraph.
 
     .venv/bin/python -m pipeline.build.loop_diagram     prints the Mermaid text
 
@@ -7,7 +7,7 @@ Not stored in docs/: the Workbench draws it from the code each time (app/loop_vi
 """
 from __future__ import annotations
 
-from pipeline.build.loop import LOOP_EDGES, LOOP_STEPS
+from pipeline.build.fix_loop import LOOP_EDGES, LOOP_STEPS
 
 ENDS = {"start": "Start", "done": "Done"}
 

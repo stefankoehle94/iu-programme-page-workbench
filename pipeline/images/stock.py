@@ -110,9 +110,9 @@ def _write_atomic(path: Path, text: str) -> None:
 def _flux(provider, slots, programme, root, env, http, today, log, chosen) -> str | None:
     """Fills `chosen`; returns a not-run reason (the daily cap) or None. Every call is counted
     BEFORE it is sent: a failed call may still cost Neurons (code review 2026-12-03)."""
-    path = root / reuse.IMAGES / LEDGER
+    path = reuse.images_dir(root) / LEDGER
     cap = int(provider.get("max_per_day") or 0)
-    folder = root / reuse.IMAGES / programme
+    folder = reuse.images_dir(root) / programme
     url = provider["url"].format(account=env[provider["key_env"][0]])
     headers = {"Authorization": f"Bearer {env[provider['key_env'][1]]}"}
     for slot in slots:

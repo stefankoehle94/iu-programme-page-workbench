@@ -6,7 +6,7 @@ import json
 
 from pipeline.build.gates import check_numbers
 from tests.planted_errors.build import fixtures as fx
-from tests.test_build_loop import FakeRunner, run
+from tests.test_build_loop import FakeRunner, run, with_sentence
 
 
 def reviser_payloads(runner):
@@ -14,7 +14,10 @@ def reviser_payloads(runner):
 
 
 def test_plant_partly_in_round_one_gets_a_reviser_round_with_the_judge_fix(tmp_path):
-    runner = FakeRunner(verdicts=[{3: "partly"}, {}])            # s3 = the price sentence
+    # the reviser words the price sentence again (the judge's fix); only that sentence is judged
+    reworded = with_sentence(fx.good_writer_output(), "Regulär kostet das Fernstudium 359 € im Monat.",
+                             text="Regulär kostet das Fernstudium 359 € monatlich.")
+    runner = FakeRunner(reviser_outputs=[reworded], verdicts=[{3: "partly"}, {}])   # s3 = price
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
     rounds = result["report"]["rounds"]
     assert len(rounds) == 2 and runner.count("reviser") == 1
