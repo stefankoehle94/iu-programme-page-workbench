@@ -13,7 +13,7 @@
 ## Global Constraints
 - Primary button label is always „Studienplatz sichern"; only the secondary changes by stage: exploring → brochure, comparing → advisor (Studienberatung), deciding → none. Only exception: the E-swap test arm (§7a.2).
 - Interests: `default`, `no_abitur`, `working_professional`, `career_changer`, `first_degree` (Master only, needs `admission_first_degree`), `cost`. Stages: `exploring`, `comparing`, `deciding`. No school-leaver interest.
-- Precedence: visitor choice > saved profile > link params > referrer category > default. Stage only moves up within a visit.
+- Precedence: saved profile > link params > referrer category > default. The visitor never picks an interest (spec decision 11): no chips, no „ändern", no „Angepasst" label. Stage only moves up within a visit.
 - A variation never removes a section or fact; the `lead` section is on every view.
 - Default view stays live per segment until the user approves a personalised winner (decision 10).
 - Nothing written to browser storage before „Ja"; „Ja"/„Nein" equal size, colour, position, first layer.
@@ -26,7 +26,7 @@
 - Workbench layout changes (Part E) are shown to the user as a mockup and need their OK before building (memory: no silent UI changes; links, not radios, for navigation).
 
 ## Review Focus
-1. A programme whose facts meet no interest's `needs` → only the default view exists, no „Angepasst" label, view checks run on the default (status pass/fail, never not_run). Test in Task A2 and B1.
+1. A programme whose facts meet no interest's `needs` → only the default view exists, view checks run on the default (status pass/fail, never not_run). Test in Task A2 and B1.
 2. Unknown or hostile `?intent=` / `?stage=` / `?ch=` values (e.g. `?intent=<script>`) → default view, 200, raw value never echoed or stored. Test in Task A4 and C1.
 3. A referrer with personal data in path or query (`https://mail.example/?to=a@b.de`) → only the category is kept. Test in Task A4 and C3.
 4. A fact removed after the build, so an interest's `needs` no longer holds → that interest resolves to default and `variant_spec_fits` fails with the reason. Test in Task B2.
@@ -119,13 +119,13 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 **Interfaces:**
 - Produces:
   - `referrer_category(referrer: str | None, spec: dict) -> str` (host only; returns one of the five categories).
-  - `place(signals: dict, spec: dict, page: dict) -> dict` with `{"interest", "stage", "channel", "reasons": [str]}`. `signals` keys: `intent`, `stage`, `ch`, `referrer`, `choice`, `profile`, `lead_token` (any may be missing; a valid `lead_token` = known lead → `deciding`). Unknown values ignored with a reason; interests not in the page's variants fall back to `default` with reason.
+  - `place(signals: dict, spec: dict, page: dict) -> dict` with `{"interest", "stage", "channel", "reasons": [str]}`. `signals` keys: `intent`, `stage`, `ch`, `referrer`, `profile`, `lead_token` (any may be missing; a valid `lead_token` = known lead → `deciding`). Unknown values ignored with a reason; interests not in the page's variants fall back to `default` with reason.
   - `resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None = None) -> dict`: deep copy without `variants`, with `page["view"] = {"interest", "stage", "arms", "personalised": bool}`; hero hook = chosen alternative; section given by `move_up` placed directly after `hero`; model cards ordered; interactive = chosen slot; `page["cta"]["secondary"]` = stage alternative. `arms` set any test-group slot (`slot_tool`, `lead_form_steps`, `sticky_bar`, `cta_swap`); for `slot_tool` the arm overrides the interest (§7a.4). `cta_swap: swapped` makes the brochure the primary and „Studienplatz sichern" the secondary (E-swap only).
   - `reachable_views(page: dict) -> list[tuple[str, str]]`: every (interest, stage) pair with the interest in `hero_hook` alternatives.
   - `ViewKey = tuple[str, str]`.
 
 - [ ] **Step 1: Write failing tests**
-  - place: `test_choice_beats_link` (`intent=cost`, `choice=no_abitur` → `no_abitur`); `test_ai_referrer_starts_comparing` (`referrer="https://chatgpt.com/c/123"` → channel `ai_assistant`, stage `comparing`); `test_brand_email_is_deciding` (`ch=email` → `deciding`); `test_hostile_values_ignored` (`intent="<script>"` → `default`, reason text has no `<`) (Review Focus 2); `test_referrer_query_not_kept` (Review Focus 3: result contains no part of the URL besides the category).
+  - place: `test_ai_referrer_starts_comparing` (`referrer="https://chatgpt.com/c/123"` → channel `ai_assistant`, stage `comparing`); `test_brand_email_is_deciding` (`ch=email` → `deciding`); `test_hostile_values_ignored` (`intent="<script>"` → `default`, reason text has no `<`) (Review Focus 2); `test_referrer_query_not_kept` (Review Focus 3: result contains no part of the URL besides the category).
   - resolve: `test_one_alternative_per_slot` (no `variants` key in output); `test_move_up_after_hero`; `test_all_sections_kept` (section keys equal default's as a set, `lead` included at `deciding`); `test_default_view_not_personalised` (`view.personalised is False`); `test_arm_beats_interest_slot` (`arms={"slot_tool": "boxes"}`, interest `cost` → kind `boxes`); `test_reachable_views_count` (2 interests met + default → 9); `test_lead_token_is_deciding`; `test_cta_swap_arm_swaps_roles`.
 - [ ] **Step 2:** run → FAIL.
 - [ ] **Step 3:** Implement. `resolve` must be pure (no file or clock access).
@@ -138,7 +138,7 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 
 **Files:**
 - Create: `pipeline/personalise/view_checks.py`
-- Modify: `pipeline/build/gates.py:725` (`run_gates` returns `[not_run("variants_unresolved", "gate", "the page still holds all variations; checks run on resolved views")]` when `"variants" in page`), callers `pipeline/build/loop.py:1350`, `pipeline/build/command.py:401`, `pipeline/build/evals.py:47` (call `run_view_gates` instead), `pipeline/build/render.py` (renders `page["view"]` label line and secondary CTA from `page["cta"]["secondary"]`)
+- Modify: `pipeline/build/gates.py:725` (`run_gates` returns `[not_run("variants_unresolved", "gate", "the page still holds all variations; checks run on resolved views")]` when `"variants" in page`), callers `pipeline/build/loop.py:1350`, `pipeline/build/command.py:401`, `pipeline/build/evals.py:47` (call `run_view_gates` instead), `pipeline/build/render.py` (renders the secondary CTA from `page["cta"]["secondary"]`)
 - Test: `tests/test_personalise_view_checks.py`, planted `tests/planted_errors/personalise/two_hooks_visible.json`
 
 **Interfaces:**
@@ -147,7 +147,7 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 
 - [ ] **Step 1: Write failing tests**
   - `test_unresolved_page_is_not_run` (status `not_run`, never pass);
-  - `test_two_hooks_visible_fails` (planted: HTML with two `data-hook` elements → `hook_chips`/`one_primary_cta`-style duplicate check fails);
+  - `test_two_hooks_visible_fails` (planted: HTML with two `data-hook` elements → a duplicate-hook check fails);
   - `test_issue_names_view` (a view with a broken secondary CTA → issue starts `view cost × comparing:`);
   - `test_default_only_page_runs` (Review Focus 1: page with only default → each result pass or fail, none `not_run`, `input["views"] == 3`);
   - `test_page_without_variants_unchanged` (same results as plain `run_gates`).
@@ -167,14 +167,12 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 - Produces (all `-> CheckResult`, kind `gate`):
   - `check_same_facts_every_view(default_view: dict, views: dict[ViewKey, dict])`: every view has the default's section keys and cited fact ids.
   - `check_variant_spec_fits(page: dict, spec: dict, facts_by_id: dict)`: every rule names an existing section/model; every served interest still meets `needs` with today's facts.
-  - `check_personalised_label(views_html: dict[ViewKey, str])`: a personalised view has the element `[data-personalised]` with text starting „Angepasst an Deine Suche" and an `a[data-change-interest]`; the default view has none.
 
 - [ ] **Step 1: Write failing tests** (test-engineer: planted error + known-good each)
   - planted `rule_drops_recognition` → `same_facts_every_view` fails naming `recognition`;
   - planted `move_up_typo` (`costs`) → `variant_spec_fits` fails;
   - `test_fact_removed_after_build` (Review Focus 4): `admission_ohne_abitur` gone from facts → `variant_spec_fits` fails "no_abitur: fact admission_ohne_abitur missing";
-  - planted `reordered_without_label` → `personalised_label` fails;
-  - known-good fixture page → all three pass.
+  - known-good fixture page → both pass.
   - `one_primary_cta` per view: exactly one primary; its label must be „Studienplatz sichern" unless the view's `arms.cta_swap == "swapped"`. Planted: brochure primary without the arm → fail.
 - [ ] **Step 2:** run → FAIL. **Step 3:** implement. **Step 4:** run + `tests/test_check_catalogue.py` → PASS. **Step 5:** commit `Variation checks with planted errors`.
 
@@ -190,18 +188,18 @@ def test_primary_never_changes(): next_step(req, pt)["key"] == "secure_place" fo
 
 ### Task C1: Server resolves the view per request
 
-**Files:** Modify `pipeline/serve/server.py` (`do_GET` for `/p/<slug>/`: read `intent`, `stage`, `ch`, `choice` query params + `Referer` header → `place` → live-map check → `resolve` → `render`), `templates/programme.html.j2` (`<link rel="canonical">` to `/p/<slug>/`; label line + „ändern" links when `view.personalised`); Create `pipeline/personalise/live.py`; Test `tests/test_serve_personalise.py`
+**Files:** Modify `pipeline/serve/server.py` (`do_GET` for `/p/<slug>/`: read `intent`, `stage`, `ch` query params + `Referer` header → `place` → live-map check → `resolve` → `render`), `templates/programme.html.j2` (`<link rel="canonical">` to `/p/<slug>/`); Create `pipeline/personalise/live.py`; Test `tests/test_serve_personalise.py`
 
 **Interfaces:**
 - Produces: `live_segments(root: Path, slug: str) -> set[str]` reading `data/pages/<slug>/live_variants.json` (`{"interests": [..]}`; missing file = empty set). An interest not in it is served the default view (decision 10) unless an experiment assigns its arm (Part D).
 - [ ] Step 1 tests: `test_no_params_serves_default`; `test_live_interest_served_personalised`; `test_not_live_interest_serves_default`; `test_hostile_param_200_default_not_echoed` (Review Focus 2); `test_canonical_link_present`; `test_no_set_cookie_header`. Step 2 FAIL. Step 3 implement (pre-render nothing; render per request is fine locally). Step 4 PASS with `tests/test_serve*.py`. Step 5 commit.
 
-### Task C2: Page script: consent bar, chips, in-visit changes
+### Task C2: Page script: consent bar, in-visit changes
 
 **Files:** Create `templates/personalise.js` (inlined by the template); Modify `templates/programme.html.j2`, `templates/page.css`; Test `tests/test_personalise_js.py` (headless: reuse `pipeline/browser.py`)
 
-**Interfaces:** Page markup contract: sections carry `data-section="<key>"`; model cards `data-model="<name>"`; chips `button[data-chip="<interest>"]`; consent bar `#consent` with `button[data-consent="ja"]` and `button[data-consent="nein"]`; storage key `iu_profile` (only after „Ja"; JSON `{visitor_id, interest, stage, finder, model, visits, saved_at}`, dropped when older than 30 days).
-- [ ] Step 1 tests: `test_no_storage_before_ja` and `test_nein_writes_nothing` (Review Focus 5: storage empty after load, after „Nein", after chip click); `test_buttons_equal` (same computed width, height, background); `test_chip_reorders_without_reload` (hook text unchanged, `admission` section moves after hero); `test_stage_only_moves_up`; `test_cost_table_opened_moves_to_comparing`; `test_model_link_opened_moves_to_comparing`; `test_finder_done_moves_to_deciding`; `test_footer_link_reopens_consent` (choosing „Nein" there deletes `iu_profile`); `test_ja_saves_profile_and_return_visit_uses_it`. Step 2 FAIL. Step 3 implement. Step 4 PASS. Step 5 commit.
+**Interfaces:** Page markup contract: sections carry `data-section="<key>"`; model cards `data-model="<name>"`; consent bar `#consent` with `button[data-consent="ja"]` and `button[data-consent="nein"]`; storage key `iu_profile` (only after „Ja"; JSON `{visitor_id, interest, stage, finder, model, visits, saved_at}`, dropped when older than 30 days).
+- [ ] Step 1 tests: `test_no_storage_before_ja` and `test_nein_writes_nothing` (Review Focus 5: storage empty after load, after „Nein", after a section is opened); `test_buttons_equal` (same computed width, height, background); `test_section_open_reorders_without_reload` (hook text unchanged, stage moves up, secondary button changes); `test_stage_only_moves_up`; `test_cost_table_opened_moves_to_comparing`; `test_model_link_opened_moves_to_comparing`; `test_finder_done_moves_to_deciding`; `test_footer_link_reopens_consent` (choosing „Nein" there deletes `iu_profile`); `test_ja_saves_profile_and_return_visit_uses_it`. Step 2 FAIL. Step 3 implement. Step 4 PASS. Step 5 commit.
 
 ### Task C3: Local tracker and `/event`
 

@@ -26,7 +26,7 @@ without ever changing what is true, and we must be able to **learn** whether a c
 6. Each variation must be A/B-testable; we must be able to learn what works.
 7. Triggers must be clear and testable in the Workbench; How it works explains personalisation.
 8. After research (2026-12-06), accepted: AI-assistant visitors start at *comparing*; read the
-   referrer **host only** and keep only its category; the visitor's own choice beats our guess.
+   referrer **host only** and keep only its category; the visitor's own choice beats our guess (superseded by decision 11).
 9. Defaults accepted with "write the design doc": follow-up emails designed (§10) but built later;
    the user approves every winner while visitors are simulated; retention 90 days (anonymous
    events), 30 days (consented profile), leads until deleted.
@@ -34,6 +34,10 @@ without ever changing what is true, and we must be able to **learn** whether a c
     challenger in each segment's first test and goes live when the user approves its win.
     The **Studienplatz mock form uses the same fields as iu.de's own "Studienplatz sichern" form**,
     extracted as facts like everything else (missing = gap, never invented).
+11. User 2026-12-06 (after Part A): **the visitor never picks an interest.** The interest comes
+    only from the search question and the link the visitor uses (`?intent` from the keyword map,
+    ad, email). No chips, no „ändern", no „Angepasst …" label; the finder sets model and stage,
+    never the interest. Simpler page, nothing to explain.
 
 ## 3. Goals, non-goals, anti-goals
 **Goals**
@@ -86,8 +90,7 @@ traffic per segment than we will have; plain A/B with a fixed rule gives a defen
 | `?intent=` | link on an ad, search result (keyword map), email | interest |
 | `?stage=`, `?ch=` | same links | stage, channel |
 | referrer **host only** → category (search, ai_assistant, social, email, none) | request header; the full URL is never stored | channel |
-| chips „Was ist Dir wichtig?" | visitor clicks | interest (visitor-declared) |
-| finder answers | visitor | interest, model, stage |
+| finder answers | visitor | model, stage |
 | sections opened (cost table, model link) | visitor | stage |
 | saved profile | level 1, after consent | interest, stage, model |
 | known lead | level 2/3 personal link | stage = deciding |
@@ -97,7 +100,7 @@ traffic per segment than we will have; plain A/B with a fixed rule gives a defen
 `admission_first_degree`, Master only, so it is skipped on Bachelor pages), **`cost` (new value)**.
 **Stages:** `exploring`, `comparing`, `deciding`.
 
-**Precedence (highest first):** visitor's own choice (chips, finder, "ändern") > saved profile >
+**Precedence (highest first, decision 11):** saved profile (an interest that came from an earlier link) >
 link parameters > referrer category > default. The stage **only moves up** within a visit.
 
 **Starting stage by entry:**
@@ -128,7 +131,7 @@ first layer (LG München I 2022, OLG Köln 2024). „Nein" gives exactly the sam
 written to the browser before „Ja". A footer link reopens the choice.
 
 **What each data point may change:** see the flowchart agreed in the session (2026-12-06):
-link and chips → hook, order, model card, slot; stage → secondary button; finder → model card,
+link → hook, order, model card, slot; stage → secondary button; finder → model card,
 slot result, form pre-fill; saved profile → the same again on the next visit; lead data → form
 pre-fill (and later emails). Anonymous events change nothing per visitor; they feed A/B results only.
 
@@ -190,11 +193,10 @@ interest's `needs` is left to the builder, but must use existing fact fields onl
 - The local server reads the signals, resolves and serves the view. A visitor never receives
   unused alternatives in the HTML. No `?intent` = default view (what search engines see);
   `?intent` URLs carry a canonical link to the plain page URL.
-- **In-visit changes** (chips, finder, opened sections) only reorder sections, swap the model-card
+- **In-visit changes** (finder, opened sections) only reorder sections, swap the model-card
   order and the secondary button, in the page's own JS. The hook is chosen once at load, so the
   page never jumps and every reachable view is a checked view.
-- Every page view shows „Angepasst an Deine Suche: … · ändern" when anything differs from the
-  default; „ändern" lets the visitor pick another interest or the default.
+- No „Angepasst …" label and no „ändern" link (decision 11): the visitor cannot change the interest.
 
 ### 6.6 Checks: variations included, never seen as a whole
 - **Views, not the raw page.** Whole-page checks run on resolved views only. The pipeline renders
@@ -211,7 +213,6 @@ interest's `needs` is left to the builder, but must use existing fact fields onl
   |---|---|---|
   | `same_facts_every_view` | a view lacks a section or fact id the default has | rule that drops `recognition` |
   | `variant_spec_fits` | a rule names a section/model/fact that doesn't exist, or a skipped interest is served | `move_up: costs` (typo) |
-  | `personalised_label` | a view differs from default without the „Angepasst …" line, or „ändern" is broken | view with reordered sections, no label |
   | `no_layout_shift` | Lighthouse CLS > 0.1 on 2–3 resolved views | swap after first paint |
   | `privacy_local` | a request leaves 127.0.0.1, browser storage written before „Ja", an event field not on the allowlist, a full referrer stored | event with `email` field |
   | `one_reminder_max` (with emails, later) | more than one reminder per application | two reminders queued |
@@ -220,9 +221,9 @@ interest's `needs` is left to the builder, but must use existing fact fields onl
 ### 6.7 Tracking (local, own tracker)
 Reuse the tag's `pipeline/tracking/events.py` pattern: allowlisted fields only, anything else
 rejects the event; personal-looking values rejected; server adds time and `simulated`.
-- **Events:** `page_view`, `section_reached`, `cta_click` (known labels only), `chip_picked`,
+- **Events:** `page_view`, `section_reached`, `cta_click` (known labels only),
   `finder_done`, `slot_used`, `form_step`, `form_submit` (brochure | studienplatz), `consent`
-  (ja | nein), `personalisation_changed`.
+  (ja | nein).
 - **Common fields:** page, view (interest, stage, arms), channel category, view_id (random per page
   view), visitor_id only at level 1.
 - `POST /event` on the local server; opt-out link in the footer stops events for that page view.
@@ -236,8 +237,7 @@ rejects the event; personal-looking values rejected; server adds time and `simul
   computed; runs once; two-sided two-proportion z-test, alpha 0.05, power 0.8, guardrail tolerance
   0.02; below minimum = *not enough visitors* (never pass).
 - **First test per segment:** default view (live) vs personalised view (challenger). Until the user
-  approves a win, `resolve()` serves the default to that segment outside the test; the
-  „Angepasst …" label appears only on personalised views.
+  approves a win, `resolve()` serves the default to that segment outside the test.
 - **One test per segment and slot at a time.**
 - **Known tests ready:** interactive slot finder vs calculator vs boxes; U2 2-step vs 1-step lead
   form; E-swap primary/secondary; K4 mobile sticky bar; per-interest hook vs default hook.
@@ -274,7 +274,7 @@ Text and pictures generated from config where possible, so the explanation stays
 ## 7. Research basis (2026-12-06; not legal advice, a lawyer must confirm before real traffic)
 - Message match (hook matching the search) lifted conversions 31.4% in one vendor test (Unbounce /
   Campaign Monitor): directional only.
-- Privacy-first personalisation = contextual + visitor-declared data, first-party only (multiple
+- Privacy-first personalisation = contextual data, first-party only (here: no visitor-declared interest, decision 11) (multiple
   2026 vendor guides; Chrome retired most Privacy Sandbox APIs in 2025).
 - AI-assistant referrals: small share, convert higher (Microsoft Clarity, Seer, Ahrefs; numbers vary).
 - Bandits need traffic; A/B is clearer for small segments (Optimizely, Adobe).
@@ -295,9 +295,8 @@ Text and pictures generated from config where possible, so the explanation stays
    only the secondary *button* next to the primary disappears.
 4. **Slot conflict:** inside a running slot test, the test arm decides the slot kind; the interest
    only sets the preset if the arm is the finder. Outside a test, the interest decides.
-5. **Mid-visit change** (chip, „ändern"): no reload; JS reorders sections, model cards and the
-   secondary button; the hook stays as loaded (§6.5). „ändern" to a different interest offers a
-   reload link that loads that interest's view, so the visitor can get its hook on purpose.
+5. **Mid-visit change** (finder done, section opened): no reload; JS reorders sections, model cards and the
+   secondary button; the hook stays as loaded (§6.5).
 
 ## 8. Left to the builder
 Module and file names; exact `needs` fields per interest (existing fact fields only); exact
