@@ -602,20 +602,11 @@ def workspace_screen() -> None:
             page_data_panel(progs[slug], nested=True)
 
 
-def _pick(view: str | None = None, arm: dict | None = None) -> None:
-    """A cell or an arm chip was clicked (runs before the fragment reruns): keep the choice in
-    session_state and in the URL, with no browser reload. view = "interest.stage"."""
-    ss, qp = st.session_state, st.query_params
-    if view is not None:
-        ss["pz_view"] = view
-        qp["view"] = view
-    if arm is not None:
-        text = "".join(f"{k}={v}" for k, v in arm.items()) or None
-        ss["pz_arm"] = text
-        if text:
-            qp["arm"] = text
-        elif "arm" in qp:
-            del qp["arm"]
+def _pick(view: str) -> None:
+    """A cell was clicked (runs before the fragment reruns): keep the choice in session_state
+    and in the URL, with no browser reload. view = "interest.stage"."""
+    st.session_state["pz_view"] = view
+    st.query_params["view"] = view
 
 
 def _map_grid(m: dict) -> None:
@@ -688,21 +679,17 @@ def page_and_versions(prog: dict, row: dict) -> None:
         return fail("the variation spec could not be read", e)
     try:
         pt = load_page_types(ROOT)
-        interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
-                                                        st.session_state.get("pz_arm"))
+        interest, stage = variants_view.pick_view(page, st.session_state.get("pz_view"))
         from pipeline.serve.server import _keyword_map
         kwmap = _keyword_map(ROOT, slug)
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report, recheck, page_sha), slug=slug,
-                                      selected=(interest, stage), arms=arms, page_types=pt,
-                                      keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None)
-        cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
-                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"))
-        preview = variants_view.preview_html(page, interest, stage, arms, spec)
+                                      selected=(interest, stage), page_types=pt,
+                                      keyword_map=kwmap if isinstance(kwmap, list) else None)
+        cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt)
+        preview = variants_view.highlighted_preview_html(page, interest, stage, spec)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
         return fail("the personalisation view could not be built", e)
-    arm_txt = "".join(f" [{k}={v}]" for k, v in arms.items())
-    page_preview(prog, row, version=(preview, f"{interest} × {stage}{arm_txt}"))
+    page_preview(prog, row, version=(preview, f"{interest} × {stage}"))
     st.subheader("Personalisation")
     st.caption("One version per interest and stage. Click a cell to see exactly that version. "
                "Everything here is read from config/personalisation.yaml and this page's variants.")
@@ -710,46 +697,9 @@ def page_and_versions(prog: dict, row: dict) -> None:
         st.html(variants_view.notes_html(m))
     with st.container(key="wb-pzgrid"):
         _map_grid(m)
-    left, right = st.columns(2, gap="medium")
-    with left:
-        st.html(variants_view.conditions_html(cond))
-        with st.container(key="wb-pzarms"):
-            chips = variants_view.arm_chips(page, spec, m["arm_fails"])
-            for col, (label, target) in zip(st.columns(len(chips)), chips):
-                col.button(label, key=f"{'pzasel' if target == arms else 'pza'}-"
-                                      f"{next(iter(target), '')}-{next(iter(target.values()), '')}",
-                           on_click=_pick, kwargs={"arm": target})
-    with right:
-        path = variants_view.try_path(slug, interest, stage)
-        st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"
-                + "</p>")
-        port = _serve_port()
-        if leads_view.server_up(port):
-            st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
-        else:
-            st.caption("The local page server is not running; start it on the System screen.")
-        def run_try() -> None:                      # runs before the rerun, so the map highlights at once
-            ss = st.session_state
-            try:
-                res = variants_view.try_link(ss.get(f"pz_url_{slug}"), ss.get(f"pz_ref_{slug}"), page, spec,
-                                             keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                             live=live_segments(ROOT, slug))
-                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: (res["interest"], res["stage"])}
-                ss["pz_try_res"] = (slug, res)
-            except Exception as e:                  # noqa: BLE001 - a card on the next run, never a crash
-                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: None}
-                ss["pz_try_res"] = (slug, {"error": f"{type(e).__name__}: {e}"})
-        with st.form(f"pz_try_{slug}", border=False):
-            st.caption("Try a link: paste a URL and, if you like, where the visitor came from.")
-            st.text_input("Link", placeholder="/p/" + slug + "/?intent=cost", key=f"pz_url_{slug}")
-            st.text_input("Came from (optional)", placeholder="https://chatgpt.com/", key=f"pz_ref_{slug}")
-            st.form_submit_button("Try", on_click=run_try)
-        got = st.session_state.get("pz_try_res")
-        if got and got[0] == slug:
-            if "error" in got[1]:
-                card("the link could not be tried", RuntimeError(got[1]["error"]))
-            else:
-                st.html(variants_view.try_result_html(got[1], slug))
+    st.html(variants_view.conditions_html(cond))
+    if any(variants_view.changes_vs_default(page, interest, stage).values()):
+        st.caption("The light-yellow parts in the preview are what this version changes against the default view.")
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -2372,7 +2322,7 @@ if not st.session_state.get("_nav_from_url"):
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
-                            pz_view=nav["view"], pz_arm=nav["arm"])
+                            pz_view=nav["view"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
@@ -2388,9 +2338,7 @@ def draw_nav() -> None:
                                **({"pid": pid} if pid else {}),
                                **({"step": step} if step and screen == "workspace" else {}),
                                **({"view": st.session_state["pz_view"]}
-                                  if screen == "workspace" and page and st.session_state.get("pz_view") else {}),
-                               **({"arm": st.session_state["pz_arm"]}
-                                  if screen == "workspace" and page and st.session_state.get("pz_arm") else {})})
+                                  if screen == "workspace" and page and st.session_state.get("pz_view") else {})})
     nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
                                  page, step))
 
