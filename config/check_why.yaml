@@ -13,9 +13,11 @@ price_label: A price is shown only as the labelled regular price, „Regulärer 
   a promotion without a label would mislead.
 top_facts: Every page is built around the five questions that decide the choice; the fields that answer them are listed in config/settings.yaml
   top_facts.
-tone_voice: 'Principle 2 (German, Du, plain words) and the no-pressure rule: no fake urgency, scarcity or deadline
-  (docs/style_guide.md, rule 7).'
-readability: 'Principle 2: plain words; target score 60 or more on the Flesch-Amstad reading-ease scale (docs/style_guide.md).'
+tone_voice: "Principle 2 (German, Du, plain words) and the no-pressure rule: no fake urgency, scarcity or deadline
+  (docs/style_guide.md, rule 7). The user 2026-12-07: only real breaks block (formal address to the reader, pressure, an
+  unsupported claim); style points are notes for the writer, and a programme name or IU's own term in a cited fact is never a
+  failure (config/build.yaml tone_voice.blocking_kinds)."
+readability: 'Principle 2: plain words; target score 50 or more on the Flesch-Amstad reading-ease scale (docs/style_guide.md).'
 keywords_on_page: The planned keywords are how people find the page; a keyword with no backing fact is skipped, never
   written around (docs/keyword_loop.md).
 title_meta_h1: The page title and the main heading (H1) carry the main keyword, so people and search engines see what the page is about (docs/seo_rules.md).

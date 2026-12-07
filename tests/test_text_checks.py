@@ -43,7 +43,7 @@ def test_load_rules_reads_real_config(rules):
     """load_rules() returns the lists from config/text_rules.yaml."""
     assert "Sie" in rules["formal_address"]
     assert "limitiert" in rules["pressure_phrases"]
-    assert rules["readability"]["target_min"] == 60
+    assert rules["readability"]["target_min"] == 50
 
 
 def test_check_result_fields():

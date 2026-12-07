@@ -30,6 +30,7 @@ def test_reviser_gets_readability_score_target_and_hardest_paragraphs(tmp_path):
     run(runner, tmp_path=tmp_path, max_rounds=2)
     rev = json.loads(next(c for c in runner.calls if c["role"] == "reviser")["user"])
     r = rev["failures"]["readability"]
-    assert r["target"] == 60 and isinstance(r["score"], float)
+    from pipeline.checks.text import load_rules
+    assert r["target"] == load_rules()["readability"]["target_min"] and isinstance(r["score"], float)
     assert r["hardest"] and all({"text", "score"} <= set(p) for p in r["hardest"])
     assert len(r["hardest"]) <= 3

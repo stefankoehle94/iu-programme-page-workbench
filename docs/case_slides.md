@@ -46,6 +46,9 @@ graphic: build_loop
 **Four kinds of checks, most important first.**
 - Must-pass rules (hard gates): nothing invented, informal "Du", no pressure, prices labelled.
   Why: trust; a misleading page costs more than it earns. [given]
+  - Tone only blocks real breaks (Sie to the reader, pressure, an unsupported claim); other style
+    points are notes, and a programme name is never changed. [built] (config/build.yaml
+    tone_voice, pipeline/build/tone_kinds.py) Readability target 50. [given] (the user, 2026-12-07)
 - Facts: every sentence backed, a final read-through. Why: more qualified sign-ups. Style guide:
   plain words, one clear next step. Why: more people take that step. [given]
 - Being found in Google (SEO): keywords, title, search-result text. Why: not the main driver

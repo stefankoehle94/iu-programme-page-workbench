@@ -6,16 +6,19 @@ until the target is met or the rounds run out; then the report says what was tri
 import pytest
 
 from pipeline.build import loop
+from pipeline.checks.text import load_rules
 from tests.planted_errors.build import fixtures as fx
 from tests.test_build_loop import FakeRunner, run
 
-HARD = ("Die Studienorganisation ermöglicht eine individuelle Gestaltung Deiner Lernzeiten, "
-        "sodass Du berufliche Verpflichtungen und akademische Anforderungen miteinander "
-        "vereinbaren kannst.")
+# below the target (50, the user 2026-12-07) even with the best sentence splitting: out of reach
+HARD = ("Die Studienorganisationsflexibilität ermöglicht individualisierte "
+        "Lernzeitgestaltungsmöglichkeiten, sodass berufstätige Studierende Berufsverpflichtungen "
+        "und Studienanforderungen miteinander vereinbarungsfähig halten.")
+TARGET = load_rules()["readability"]["target_min"]
 
 
 # long sentences of short words: below target but reachable by splitting sentences
-LONG = "Du lernst " + " ".join(["Themen, Fragen, Methoden und Ideen"] * 24) + " in Ruhe."
+LONG = "Du lernst " + " ".join(["Themen, Fragen, Methoden und Ideen"] * 40) + " in Ruhe."
 
 
 def long_output():
@@ -46,10 +49,10 @@ def test_plant_low_readability_alone_gets_a_reviser_round(tmp_path):
     runner = FakeRunner(writer_outputs=[hard_output()])      # reviser: the good, easy output
     result = run(runner, tmp_path=tmp_path)
     rounds = result["report"]["rounds"]
-    assert rounds[0]["failed"] == [] and _prose(rounds[0]) < 60   # passes gates, reads hard
+    assert rounds[0]["failed"] == [] and _prose(rounds[0]) < TARGET   # passes gates, reads hard
     assert runner.count("reviser") == 1
     assert result["status"] == "auto_released" and result["report"]["passed_round"] == 2
-    assert _prose(rounds[1]) >= 60
+    assert _prose(rounds[1]) >= TARGET
 
 
 def test_the_reviser_is_told_to_fix_readability(tmp_path):
@@ -85,7 +88,7 @@ def test_when_rounds_run_out_the_report_says_what_was_tried(tmp_path):
     runner = FakeRunner(writer_outputs=[hard_output()], reviser_outputs=[hard_output()])
     result = run(runner, tmp_path=tmp_path, max_rounds=2)
     unmet = result["report"]["readability_unmet"]
-    assert unmet["target"] == 60 and unmet["score"] < 60
+    assert unmet["target"] == TARGET and unmet["score"] < TARGET
     assert [r["score"] for r in unmet["tried"]] == [_prose(r) for r in result["report"]["rounds"]]
 
 

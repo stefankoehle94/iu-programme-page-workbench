@@ -28,6 +28,7 @@ from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, 
                                    writer_input)
 from pipeline.build.render import render
 from pipeline.build import fix_loop, sticky, terms as glossary_terms
+from pipeline.build import tone_kinds
 from pipeline.build.tone_prefix import prefix_page
 
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, fixed_terms, load_glossary, load_rules, readability_reach
@@ -928,7 +929,7 @@ def _tone_split(g, hard_rules) -> dict:
         return {"hard": list(g.issues), "soft": []}
     out = {"hard": [], "soft": []}
     for f, issue in zip(found, g.issues):
-        out["hard" if f.get("rule") in hard_rules else "soft"].append(issue)
+        out["hard" if tone_kinds.is_hard(f, hard_rules) else "soft"].append(issue)
     return out
 
 
@@ -1015,8 +1016,11 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
                       "config/settings.yaml top_facts"),
         "keyword_fit": (f"{len(wanted)} must_appear keywords", "data/keywords/<slug>.json"),
     }.get(g.name, (g.name, "-"))
-    extra = ({"findings": [{k: f.get(k) for k in ("rule", "source", "id", "evidence", "fix")}
-                           for f in (g.input or {}).get("findings") or []]}
+    extra = ({"findings": [{k: f.get(k) for k in ("rule", "kind", "source", "id", "evidence", "fix")}
+                           for f in (g.input or {}).get("findings") or []],
+              # style notes never block; ignored = a programme name or IU's own wording
+              "advisory": list((g.input or {}).get("advisory") or []),
+              "ignored": list((g.input or {}).get("ignored") or [])}
              if g.name == "tone_voice" and isinstance(g.input, dict) else {})
     labels = ({"view_labels": g.input["view_labels"]}
               if isinstance(g.input, dict) and g.input.get("view_labels") else {})
@@ -1215,6 +1219,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         report.setdefault("terms", []).append(glossary_terms.fact_id(usable_new[0]))
     tone_cfg = build_cfg.get("tone_voice") or {}
     hard_rules = tuple(tone_cfg.get("hard_rules") or ("du", "no_pressure"))
+    blocking = tone_kinds.blocking_kinds(build_cfg)
     plan = (keyword_plan(keyword_map, usable, build_cfg["sections"],
                          all_facts=fact_doc.get("facts") or [], decisions=decisions)
             if keyword_map is not None else None)
@@ -1301,10 +1306,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         if g.name != "tone_voice":
             return [g.name]
         found = (g.input or {}).get("findings") if isinstance(g.input, dict) else None
-        rules_hit = {f.get("rule") for f in found or []}
-        out = (["tone_hard"] if rules_hit & set(hard_rules) else []) + (
-            ["tone_voice"] if (rules_hit - set(hard_rules)) or not rules_hit else [])
-        return out
+        hard = [tone_kinds.is_hard(f, hard_rules) for f in found or []]
+        return (["tone_hard"] if any(hard) else []) + (
+            ["tone_voice"] if not all(hard) or not hard else [])
 
     def note_readability(sc: dict, page: dict | None = None, failed=()) -> None:
         """The kept round still reads too hard after every round: say what was tried, the 3
@@ -1385,17 +1389,20 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                     if x["verdict"] in ("unsupported", "framing_has_claim")]
         tone = check_tone_voice(r["html"], rules, glossary, v,
                                 (build_cfg.get("tone_voice") or {}).get("judge_rules")
-                                or TONE_JUDGE_RULES, programme.get("name"))
+                                or TONE_JUDGE_RULES, programme.get("name"), blocking)
         # only a hard rule blocks here (Control 2026-12-04): every sentence was already judged
         # in full when it was written or changed; a soft finding of this second read is a note
         notes = []
         for f in (tone.input or {}).get("findings") or [] if status(tone) == "fail" else []:
             line = f"tone {f['rule']} ({f['source']}): '{f['evidence']}'" + (
                 f" – {f['fix']}" if f.get("fix") else "")
-            if f["source"] == "code" or f["rule"] in hard_rules:
+            if tone_kinds.is_hard(f, hard_rules):
                 findings.append(line)
             else:
                 notes.append(line)
+        notes += [f"style note ({a['rule']}): '{a['evidence']}'" + (
+            f" – {a['fix']}" if a.get("fix") else "")
+            for a in (tone.input or {}).get("advisory") or []]
         fc = {"round": r["n"], "agree": not findings, "findings": findings, "notes": notes,
               "partly": [x["id"] for x in v["sentences"] if x["verdict"] == "partly"]}
         report.setdefault("fresh_checks", []).append(fc)
@@ -1436,7 +1443,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         if first:
             calls["reviser"] += 1
             out = agents.revise(runner, models["reviser"],
-                                {"page": _page_for_reviser(revise_from["page"]),
+                                {"programme": programme["name"],
+                                 "page": _page_for_reviser(revise_from["page"]),
                                  "failures": revise_from["failures"], "facts": writer_facts,
                                  **extras()})
             out = _keep_given_hooks(out, revise_from["page"])
@@ -1595,10 +1603,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         # "explain X" only with a glossary definition, else a plainer word (2026-12-04)
         verdict["tone"], explain_log = glossary_terms.rewrite_explain_fixes(
             verdict.get("tone") or [], terms)
+        # IU's own term inside a cited fact never counts as a tone failure (2026-12-07)
+        verdict["tone"] = tone_kinds.mark_iu_wording(verdict["tone"], page, facts_by_id, blocking)
         sticky_log = None
         if base is not None:
             verdict["tone"], sticky_log = sticky.apply(verdict["tone"], page,
-                                                       base["tone_memory"], hard_rules)
+                                                       base["tone_memory"], hard_rules, blocking)
         dropped = []
         if judged:
             page, dropped, verdict = _drop_unsupported_values(page, verdict)
@@ -1622,7 +1632,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         tone_g = next((g for g in gates if g.name == "tone_voice"), None)
         tone_findings = [f for f in ((tone_g.input or {}).get("findings") or [] if tone_g else [])
                          if f.get("source") == "judge"]
-        for f in tone_findings:
+        # a style note that quotes a keyword counts here too: tone wins over keywords, though a
+        # note never blocks (the user 2026-12-07)
+        for f in tone_findings + list((tone_g.input or {}).get("advisory") or [] if tone_g else []):
             for k in (keyword_map or {}).get("keywords") or []:
                 kwd = (k.get("keyword") or "").strip()
                 if (kwd and k.get("must_appear") and kwd not in skipped
@@ -1788,6 +1800,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                      if x.get("rule") == "keyword_chain"]
         if rewrites:
             f["tone_rewrites"] = rewrites
+        # style notes: the reviser may improve them, never has to (the user 2026-12-07)
+        notes = [{"id": x.get("id"), "evidence": x["evidence"], "kind": x.get("kind"),
+                  "rewrite": x.get("fix")}
+                 for x in ((tone_g.input or {}).get("advisory") or [] if tone_g else [])]
+        if notes:
+            f["tone_notes"] = notes
         # The reviser gets only what it can change: checks on code-built parts (config
         # diagnose.code_owned) stay in the round report but aren't sent (review 2026-12-02).
         f["diagnosis"] = [i for i in rnd["diagnosis"] if i["name"] not in code_owned]
@@ -1897,7 +1915,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                      "because": rejected["broke"], "reason": reason}
             report["conflicts"].append(entry)
             fix_loop.log_conflict(conflicts_log, {"slug": programme["slug"], **entry})
-        payload = {"page": fix_loop.partial_page(_page_for_reviser(base["page"]), flagged,
+        payload = {"programme": programme["name"],     # written exactly as given (8r)
+                   "page": fix_loop.partial_page(_page_for_reviser(base["page"]), flagged,
                                                   base["out"].get("faq")),
                    "failures": failures, "facts": writer_facts, **extras(), "attempt": n,
                    "flagged": flagged,
@@ -1925,7 +1944,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         tone_g = next((g for g in r["gates"] if g.name == "tone_voice"), None)
         hard_found = [f for f in ((tone_g.input or {}).get("findings") or []
                                   if tone_g is not None and isinstance(tone_g.input, dict) else [])
-                      if f.get("rule") in hard_rules]
+                      if tone_kinds.is_hard(f, hard_rules)]
         if ("tone_hard" in r["failing"] and r["judged"] and not base["judged"]
                 and "tone_hard" not in failing_old and hard_found
                 and all(f.get("source") == "judge" for f in hard_found)):
@@ -1934,6 +1953,13 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         keep, why = res["keep"], res["reason"]
         new_stand = fix_loop.standing(set(r["failing"]) - unknown, r["sc"]["total"], build_cfg)
         old_stand = fix_loop.standing(failing_old, base["sc"]["total"], build_cfg)
+        # a programme name is a name: a patch that declines or rewrites it is undone, whatever
+        # else it fixed (the user 2026-12-07)
+        name_hit = tone_kinds.altered_name(base["page"], r["page"], programme["name"])
+        if name_hit:
+            keep = False
+            why = (f"the patch changed the programme name „{programme['name']}“ "
+                   f"({', '.join(name_hit)}); it is written exactly as given")
         if keep and fix_loop.worse(new_stand, old_stand):
             keep, why = False, "the page got worse (the score never drops)"
         r["improved"] = keep and fix_loop.better(new_stand, old_stand)
@@ -1951,6 +1977,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             last_pair.update(entry)
         if not keep:
             rnd["rejected"] = (f"{why}" + (f": {', '.join(res['broke'])}" if res["broke"] else ""))
+            if name_hit:
+                rnd["name_changed"] = name_hit
             rnd["broke"] = res["broke"]
             gates = {g.name: g for g in r["gates"]}
 
@@ -1961,6 +1989,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                                        and status(gate_of(b)) == "fail" else [])}
                                for b in res["broke"]],
                     "instruction": (
+                        f"Your last attempt changed the programme name. Write „{programme['name']}“ "
+                        "exactly as given, never inflected, declined or reworded; build the "
+                        "sentence around it instead. Revise the page below again and fix its "
+                        "failures." if name_hit else
                         "Your last attempt " + (f"broke {', '.join(res['broke'])}" if res["broke"]
                                                 else "made the page worse")
                         + " (a check of equal or higher priority than what it fixed). Revise "

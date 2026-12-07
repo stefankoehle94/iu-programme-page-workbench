@@ -19,6 +19,30 @@ def route(item: dict, cfg: dict) -> str:
     return (cfg.get("routing") or {}).get(owner, "pipeline_team")
 
 
+REBUILD_TEXT = "Nothing to decide: click Rebuild and the reviser fixes it."
+
+
+def recommendation(item: dict) -> dict:
+    """The agents' recommendation for ONE open check: always one of its own ways out, never
+    "Rebuild fixes it" for something a rebuild cannot fix (Control 2026-12-07). Its way out is
+    not a rebuild (edit a rule, open the facts, accept …), or it is a rebuild but the loop
+    already tried and stopped on it (item["stalled"], item["blocked_by"]).
+    -> {text, button, label}"""
+    act = item.get("user_action") or {}
+    button, label = act.get("button") or "rebuild", act.get("label") or "Rebuild the page"
+    blocked = item.get("blocked_by")
+    why = (f"fixing it breaks {blocked}, which ranks higher" if blocked else
+           "the agents already tried it and stopped" if item.get("stalled") else None)
+    if button == "rebuild":
+        if not (blocked or item.get("stalled")):
+            return {"text": REBUILD_TEXT, "button": "rebuild", "label": "Rebuild this page"}
+        return {"text": f"{label}: the agents already tried and stopped on it ({why}), so a "
+                        "Rebuild may repeat it; the sentences under “What the agents tried” "
+                        "say where.", "button": "rebuild", "label": label}
+    return {"text": f"{label}: a Rebuild would not fix it" + (f" ({why})." if why else "."),
+            "button": button, "label": label}
+
+
 def _rounds(report: dict) -> list[dict]:
     out, prev = [], None
     for r in report.get("rounds") or []:
@@ -58,8 +82,10 @@ def stop_card(report: dict, cfg: dict) -> dict | None:
             "rounds": _rounds(report),
             "routes": {i["name"]: route(i, cfg) for i in items},
             # one user action per open check (job 1, the user 2026-12-06)
-            "open": [{"check": i["name"], "action": dict(i["user_action"])} for i in items],
+            "open": [{"check": i["name"], "action": dict(i["user_action"]),
+                      "recommendation": recommendation(i)["text"]} for i in items],
             "action": action}
+    card["recommendation"] = recommendation(first or {})["text"]
     esc = report.get("escalation")
     if esc:               # the loop gave up on a conflict: say which pair, and why
         card["conflict"] = esc.get("conflict")

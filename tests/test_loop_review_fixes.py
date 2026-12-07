@@ -192,8 +192,9 @@ class ToneOnKeyword(FakeRunner):
     def __call__(self, **kw):
         out = super().__call__(**kw)
         if out.get("sentences") is not None and self.count("judge") == 2:
-            out["tone"] = [{"rule": "style", "id": "s3", "evidence": "359 € monatlich",
-                            "fix": "Sag es einfacher."}]
+            # a blocking kind: only a blocking finding can break a check and be reverted
+            out["tone"] = [{"rule": "style", "kind": "unsupported_claim", "id": "s3",
+                            "evidence": "359 € monatlich", "fix": "Sag es einfacher."}]
         return out
 
 
@@ -202,7 +203,7 @@ def test_8_a_reverted_round_leaves_no_skipped_keyword(tmp_path):
     runner = ToneOnKeyword(writer_outputs=[out_with(GOOD_NO_KW)], reviser_outputs=[good()])
     res = run(runner, tmp_path=tmp_path, keyword_map=km, max_rounds=2)
     r2 = res["report"]["rounds"][1]
-    assert r2["guard"]["keep"] is False and "tone_voice" in r2["guard"]["broke"]
+    assert r2["guard"]["keep"] is False and "tone_hard" in r2["guard"]["broke"]
     assert res["report"]["keywords_skipped"] == []
 
 
@@ -248,8 +249,8 @@ class ToneFindings(FakeRunner):
 
 def test_mf1_an_unjudged_round_does_not_make_unread_sentences_unchanged(tmp_path):
     jargon = with_sentence(out_with(BAD_NUMBER_KW), CAREER, text="Ganzheitliche Kompetenzen und Synergien.")
-    finding = {"rule": "jargon", "id": "s5", "evidence": "Ganzheitliche Kompetenzen",
-               "fix": "Sag es einfacher."}
+    finding = {"rule": "jargon", "kind": "unsupported_claim", "id": "s5",
+               "evidence": "Ganzheitliche Kompetenzen", "fix": "Sag es einfacher."}
     runner = ToneFindings([finding], writer_outputs=[jargon], reviser_outputs=[good()])
     res = go(runner, tmp_path, max_rounds=2)
     r2 = res["report"]["rounds"][1]
@@ -327,17 +328,16 @@ def _tone_gate(text):
     from pipeline.build.gates import check_tone_voice
     from pipeline.checks.text import load_glossary, load_rules
     html = f"<html lang='de'><body><main><p>{text}</p></main></body></html>"
-    return check_tone_voice(html, load_rules(), load_glossary(), {"tone": [
-        {"rule": "jargon", "id": "s1", "evidence": "Synergien", "fix": "x"}]})
+    return check_tone_voice(html, load_rules(), load_glossary(), {"tone": []})
 
 
 def test_sf3_tone_split_on_a_real_tone_gate():
     from pipeline.build.loop import _tone_split
-    g = _tone_gate("Sie können Synergien nutzen. Nur heute!")
+    g = _tone_gate("Sie können Teilzeit 1 nutzen. Nur heute!")
     got = _tone_split(g, ("du", "no_pressure"))
     assert got["hard"] and all("Du" in i or "ressure" in i or "Sie" in i or "heute" in i
                                for i in got["hard"])
-    assert got["soft"] and any("Synergien" in i for i in got["soft"])
+    assert got["soft"] and any("Teilzeit 1" in i for i in got["soft"])   # a code glossary rule
     assert len(got["hard"]) + len(got["soft"]) == len(g.issues)
 
 

@@ -2,7 +2,7 @@
   "slug": "klangoekologie",
   "tldr": [
     "Main keyword \"klangökologie studieren\" (no volume data): not run: no decision log.",
-    "First deciding question: \"Was machst Du mit Klangökologie?\".",
+    "First deciding question: \"Was machst Du nach dem Studium Klangökologie?\".",
     "Facts: 13 used, 15 usable, 22 gaps.",
     "Score 93.2 (quality 90.3, SEO 100, target 80): auto_released.",
     "Open exception: none."
@@ -84,16 +84,16 @@
     },
     {
       "section": "why",
-      "heading": "Was machst Du mit Klangökologie?",
+      "heading": "Was machst Du nach dem Studium Klangökologie?",
       "why": "answers deciding question #1 in config order",
-      "question": "Was machst Du mit Klangökologie?",
+      "question": "Was machst Du nach dem Studium Klangökologie?",
       "fact_ids": [],
       "chosen": {
         "facts": [],
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }
@@ -117,7 +117,7 @@
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }
@@ -145,9 +145,9 @@
     },
     {
       "section": "cost_time",
-      "heading": "Was kostet Klangökologie und wie lange dauert es?",
+      "heading": "Was kostet das Studium Klangökologie und wie lange dauert es?",
       "why": "answers deciding question #3 in config order",
-      "question": "Was kostet Klangökologie und wie lange dauert es?",
+      "question": "Was kostet das Studium Klangökologie und wie lange dauert es?",
       "fact_ids": [
         "f_p_voll",
         "f_d_dual",
@@ -192,7 +192,7 @@
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }
@@ -216,16 +216,16 @@
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }
     },
     {
       "section": "content",
-      "heading": "Was lernst Du in Klangökologie?",
+      "heading": "Was lernst Du im Studium Klangökologie?",
       "why": "answers deciding question #5 in config order",
-      "question": "Was lernst Du in Klangökologie?",
+      "question": "Was lernst Du im Studium Klangökologie?",
       "fact_ids": [
         "f_c1"
       ],
@@ -240,16 +240,16 @@
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }
     },
     {
       "section": "recognition",
-      "heading": "Ist der Abschluss in Klangökologie anerkannt?",
+      "heading": "Ist das Studium Klangökologie anerkannt?",
       "why": "answers deciding question #6 in config order",
-      "question": "Ist der Abschluss in Klangökologie anerkannt?",
+      "question": "Ist das Studium Klangökologie anerkannt?",
       "fact_ids": [
         "f_recog"
       ],
@@ -264,7 +264,7 @@
         "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
-          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60."
+          "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
         ],
         "heading_why": "template words all backed by the base heading, heading_words or this section's keywords"
       }

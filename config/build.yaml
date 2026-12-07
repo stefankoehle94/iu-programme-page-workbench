@@ -22,15 +22,15 @@ h1_nouns: [Studium, Fernstudium, Bachelor, Master, Abitur, Vollzeit, Teilzeit, D
 # pipeline/build/blocks.py, never from a model. question: true = decision coverage.
 sections:
   - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
-  - {key: why,         heading: "Was machst Du danach?",            heading_template: "Was machst Du mit {programme}?",               question: true,  fields: [career_roles, career_fields, next_degree, career_pay, career_demand, career_future]}   # automation-risk numbers never reach the writer (no_risk_stats)
+  - {key: why,         heading: "Was machst Du danach?",            heading_template: "Was machst Du nach dem Studium {programme}?",     question: true,  fields: [career_roles, career_fields, next_degree, career_pay, career_demand, career_future]}   # automation-risk numbers never reach the writer (no_risk_stats)
   - {key: why_iu,      heading: "Warum an der IU?",                 heading_template: "Warum {programme} an der IU?",                 question: true,  fields: [nc, trial_month, study_start, locations]}   # 3–5 offer facts, one per sentence; each field in ONE section (fact_once)
   # one card per study model (code) plus a short block per model, only from that model's own
   # facts, each ending with its live iu.de page (the user, 2026-12-03); the interactive slot below
   - {key: models,      heading: "Welches Studienmodell passt zu Dir?", question: false, models_only: true, fields: [study_models, learning_method, practice]}
-  - {key: cost_time,   heading: "Was kostet es und wie lange dauert es?", heading_template: "Was kostet {programme} und wie lange dauert es?", question: true, fields: [price, duration, weekly_hours, funding, public_funding, exam_format]}   # ONE table (code; it also shows each model's start) + 2–3 sentences
+  - {key: cost_time,   heading: "Was kostet es und wie lange dauert es?", heading_template: "Was kostet das Studium {programme} und wie lange dauert es?", question: true, fields: [price, duration, weekly_hours, funding, public_funding, exam_format]}   # ONE table (code; it also shows each model's start) + 2–3 sentences
   - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree]}   # nc: why_iu
-  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du in {programme}?",                question: true,  fields: [contents, specialisations, modules_per_semester, semester_abroad]}   # practice: models
-  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist der Abschluss in {programme} anerkannt?",   question: true,  fields: [state_recognition, accreditation, ects, professional_recognition]}   # ECTS only here (R1); the degree is the hero's
+  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du im Studium {programme}?",             question: true,  fields: [contents, specialisations, modules_per_semester, semester_abroad]}   # practice: models
+  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist das Studium {programme} anerkannt?",            question: true,  fields: [state_recognition, accreditation, ects, professional_recognition]}   # ECTS only here (R1); the degree is the hero's
   - {key: lead,        heading: "Hol Dir die Broschüre",            question: false, fields: []}   # what you get (brochure_contents) + 2-step form, mock (code)
   - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # questions people ask (data/questions, `faq` below) + faq keywords; answers only from facts
   - {key: contact,     heading: "Noch Fragen?",                     question: false, fields: []}   # Studienberatung and channels from contact_channels (code)
@@ -69,8 +69,11 @@ end_section: contact
 # Headings with the programme name (Stefan: "Yes, option A", 2026-12-02). A question section's
 # heading_template is used only when every word of it (besides {programme}) is in its plain
 # heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
+# The programme name inside a template is never inflected (the user 2026-12-07: "the names are
+# names and nothing should alter that"): every template reads correctly with the name as it is
+# (nominative, as an apposition: "im Studium Beispielfach"), never "in Beispielfach".
 # question_words: a deciding-question heading must start with one of these (gate "headings").
-heading_words: [welche, hat, in, mit, das, der, die]
+heading_words: [welche, hat, in, im, mit, das, dem, nach, der, die, studium]
 question_words: [was, warum, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]
 
 # Outside-world facts (authority external, e.g. BERUFENET careers, bafög.de) are said as such,
@@ -157,6 +160,13 @@ tone_voice:
   # sentence that changed, except these hard rules, which count anywhere; the fresh check
   # before release blocks only on them (soft findings there are notes in the report).
   hard_rules: [du, no_pressure]
+  # What a judge finding is worth (the user 2026-12-07: "the judge blocks only real breaks";
+  # pipeline/build/tone_kinds.py). Each finding carries a `kind`. Only these block: formal
+  # address to the reader, pressure, a false or unsupported claim. Every other kind (style:
+  # word choice, jargon, rhythm, filler) goes into the report and into the reviser's notes and
+  # never fails tone_voice. A style point on the programme name, or on a word that is IU's own
+  # term inside a fact the sentence cites, is ignored (listed as "ignored" in the report).
+  blocking_kinds: [formal_address, pressure, unsupported_claim]
   rubric:
     du: "Du/Dein, never Sie/Ihr (also not in a quote the page repeats)."
     no_pressure: "No urgency, scarcity, promises a source can't back or sales words (Jetzt!, nur heute, garantiert, einzigartig, unschlagbar)."
@@ -337,16 +347,16 @@ checks:
     group: tone_voice
     members: [tone_voice]
     ui_line: "The page sounds like IU's style guide: Du, no pressure, plain words."
-    threshold: "0 findings (code rules and the judge's rubric, each with evidence on the page)"
+    threshold: "0 blocking findings: the code rules, and the judge's formal address, pressure or unsupported claim, each with evidence on the page; style notes never block"
     pass_example: "„Du kannst jederzeit starten.“"
-    fail_example: "„Sie können …“, „nur heute“, „ganzheitliche Kompetenzen“"
+    fail_example: "„Sie können …“ (to the reader), „nur heute“"
     owner: writer
   readability:
     label: "Easy to read"
     group: readability
     members: [readability]
     ui_line: "Our sentences are easy to read."
-    threshold: "Flesch-Amstad at least 60 on our own sentences (config text_rules.yaml readability.target_min)"
+    threshold: "Flesch-Amstad at least 50 on our own sentences (config text_rules.yaml readability.target_min)"
     pass_example: "Short main clauses, everyday words."
     fail_example: "Long noun chains, 25-word sentences."
     owner: writer

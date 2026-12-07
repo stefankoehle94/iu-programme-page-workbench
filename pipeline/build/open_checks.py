@@ -87,6 +87,7 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
     n_rounds = len(report.get("rounds") or [])
     gates = [g for g in (final or {}).get("gates") or [] if g.get("status") in ("fail", "not_run")]
     page_status = report.get("status") or (report.get("decision") or {}).get("status")
+    conflict = (report.get("escalation") or {}).get("conflict") or {}
     for g in gates:
         name, st = g["name"], g["status"]
         fix = fixes.get(name) or {"owner": "writer",
@@ -98,6 +99,7 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
         changed = (" → ".join(str(c) for c in counts) + " issue(s) over "
                    f"{len(counts)} round(s)") if counts else "not tried"
         last = (g.get("issues") or ["no detail"])[-1]
+        stalled = False         # the loop tried and stopped: a Rebuild alone won't fix it
         gaps = list((report.get("decision") or {}).get("top_fact_gaps") or [])
         if st == "not_run":
             why = f"it could not run: {last.removeprefix('not run: ')}"
@@ -108,6 +110,7 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
             why = (f"the page was released after {n_rounds} round(s); this check doesn't block "
                    f"the release, so no more rounds were spent on it; still: {last}")
         elif owner == "writer" and "no progress" in str(report.get("stopped") or ""):
+            stalled = True
             why = (f"{n_rounds} round(s) of revising, the last ones without progress "
                    f"({report['stopped']}); still: {last}")
         elif owner == "writer" and n_rounds < max_rounds:
@@ -115,6 +118,7 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
             why = (f"the pipeline stopped after {n_rounds} of {max_rounds} rounds although the "
                    f"reviser could fix it: {last}")
         elif owner == "writer":
+            stalled = True
             why = f"{len(counts)} round(s) of writing and revising did not fix it; still: {last}"
         elif owner == "code":
             why = f"this part is built by code from config, the reviser can't change it: {last}"
@@ -129,6 +133,13 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
         item = {"name": name, "group": _group_of(name, build_cfg), "status": st, "owner": owner,
                 "tried": tried, "changed": changed, "why_not_fixed": why,
                 "user_action": act, "also": also}
+        # the check whose fix the facts tier (or another higher check) kept undoing
+        fixed = "tone_voice" if str(conflict.get("fixed")).startswith("tone") else conflict.get("fixed")
+        if st == "fail" and fixed == name and conflict.get("broke"):
+            item["blocked_by"] = conflict["broke"]
+            stalled = True
+        if stalled:
+            item["stalled"] = True
         if name == "tone_voice" and st == "fail":
             # tone reaches the user only with the sentence and the facts it cites
             # (the user 2026-12-03); a paraphrase keeps the value (Control 2026-12-03)

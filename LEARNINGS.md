@@ -152,3 +152,8 @@
 - Two coders in one working tree must commit by explicit path; otherwise one commit swallows the other's half-done edits.
 - A gate the user can't satisfy yet (live list before Part D) makes an end-to-end test look broken; give a local, logged switch instead of telling them to edit files.
 
+## Tone & voice and readability (2026-12-07)
+- A check that fails on something the page may not change (a programme name in a code-owned heading, a word IU's own fact carries) can never pass: for each judge finding ask "can the reviser change this without breaking a higher check?" and make the answer a kind (blocking, note, ignored), not a retry.
+- A stop card's recommendation must come from the same open item as its "Ways out": a template line ("Rebuild fixes it") written for the common case contradicted the card when the way out was "Edit the style rule".
+- A target that failed every build (readability 60) was a config decision, not a loop bug: the out-of-reach numbers (ASL needed 6.7 at 60) said so; the fix was one config line the user approved.
+

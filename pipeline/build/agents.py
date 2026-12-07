@@ -55,7 +55,12 @@ JUDGE_SCHEMA = {
         "tone": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
             "required": ["rule", "id", "evidence", "fix"],
+            # `kind` (2026-12-07): what the finding is worth. formal_address, pressure and
+            # unsupported_claim block; style never does. Optional so an older answer still
+            # validates: it then takes the kind of its rule (pipeline/build/tone_kinds.py).
             "properties": {"rule": {"type": "string"}, "id": {"type": "string"},
+                           "kind": {"enum": ["formal_address", "pressure", "unsupported_claim",
+                                             "style"]},
                            "evidence": {"type": "string", "minLength": 1},
                            "fix": {"type": "string"}}}},
         "sentences": {"type": "array", "items": {

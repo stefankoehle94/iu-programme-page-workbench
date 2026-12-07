@@ -137,8 +137,12 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
     if button == "report_bug" or item.get("owner") in ("pipeline", "pipeline_error"):
         return {"recommendation": "Report it: this is a pipeline bug, not yours.",
                 "missing": missing, "label": plain(label, fields) or "Report it", "button": "report_bug"}
-    return {"recommendation": "Nothing to decide: click Rebuild and the reviser fixes it.",
-            "missing": missing, "label": "Rebuild this page", "button": "rebuild"}
+    # the recommendation is one of the row's own ways out: never "Rebuild fixes it" for a check
+    # whose way out is another button, or one the loop already failed to fix (2026-12-07)
+    from pipeline.build.stop_card import recommendation
+    rec = recommendation(item)
+    return {"recommendation": rec["text"], "missing": missing,
+            "label": plain(rec["label"], fields), "button": rec["button"]}
 
 
 def lines_html(a: dict) -> str:

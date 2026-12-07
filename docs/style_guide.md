@@ -34,6 +34,8 @@ Each rule: one line, why (source), a good and a bad German example.
 - Gut: „Du kannst jederzeit starten."
 - Schlecht: „Sie können jederzeit starten."
 
+- Judge findings (the user 2026-12-07): only a formal address to the reader ("Sie müssen …" about a programme is not one), pressure and an unsupported claim block. Every other style point is a note for the writer. A programme name is never inflected, declined or flagged, and a word that is IU's own term inside a cited fact is never a failure.
+
 ### 2. Answer first
 **Rule:** Each section opens with the direct answer to its heading's question, in one sentence; details follow.
 **Why:** Readers skim and stop early; the inverted pyramid keeps the point for those who leave after one sentence (R-NNG-PYRAMID, R-NNG-F).
@@ -41,7 +43,7 @@ Each rule: one line, why (source), a good and a bad German example.
 - Schlecht: „Der Zugang zum Studium ist vielfältig geregelt und hängt von verschiedenen Faktoren ab …"
 
 ### 3. Keep sentences short (score: readability)
-- Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 60.
+- Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07).
 **Why:** Concise text tested 58 % more usable, the combined concise-scannable-objective version 124 % (R-NNG-CSO); German readability indices weigh sentence length and nesting (R-HOHENHEIM).
 - Gut: „Du lernst Methoden der Beratung. Du übst sie in Fallbeispielen."
 - Schlecht: „Durch die Kombination professionsspezifischer und transdisziplinärer Wissenschaftsbestände erhältst Du einen Abschluss, der Dich befähigt …"

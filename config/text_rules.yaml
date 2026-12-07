@@ -58,9 +58,9 @@ cta:
   max_primary: 3
 
 # Readability (score, not a gate). Flesch-Amstad: 0–100, higher = easier.
-readability:        # DRAFT thresholds
+readability:
   formula: flesch_amstad
-  target_min: 60    # roughly "mittelschwer"; Stefan to confirm
+  target_min: 50    # lowered from 60 by the user 2026-12-07 ("ok"): 60 failed every build
   # Out of reach (Control 2026-12-03): when the subject's words are so long that the target
   # needs sentences shorter than this many words on average, the loop stops revising for
   # readability and reports the numbers (pipeline/checks/text.readability_reach). Our call:

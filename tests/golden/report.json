@@ -126,7 +126,7 @@
       "readability": {
         "prose_score": 76.5,
         "prose_score_all_words": 71.3,
-        "page_score": 59.0,
+        "page_score": 58.1,
         "prose_words": 54,
         "copied_words": 45
       },
@@ -286,6 +286,8 @@
           "input": "config/text_rules.yaml, docs/glossary.yaml, config/build.yaml tone_voice",
           "checked": "visible text, title, meta + the judge's tone findings",
           "findings": [],
+          "advisory": [],
+          "ignored": [],
           "view_labels": [
             "view cost × comparing",
             "view cost × deciding",
@@ -1778,9 +1780,9 @@
               "owner": "writer",
               "pipeline_error": false,
               "ui_line": "The page sounds like IU's style guide: Du, no pressure, plain words.",
-              "threshold": "0 findings (code rules and the judge's rubric, each with evidence on the page)",
+              "threshold": "0 blocking findings: the code rules, and the judge's formal address, pressure or unsupported claim, each with evidence on the page; style notes never block",
               "pass_example": "„Du kannst jederzeit starten.“",
-              "fail_example": "„Sie können …“, „nur heute“, „ganzheitliche Kompetenzen“"
+              "fail_example": "„Sie können …“ (to the reader), „nur heute“"
             },
             {
               "name": "hook_framing",
@@ -1883,14 +1885,14 @@
                   "name": "readability",
                   "kind": "score",
                   "score": 76.5,
-                  "target": 60,
+                  "target": 50,
                   "status": "pass"
                 }
               ],
               "owner": "writer",
               "pipeline_error": false,
               "ui_line": "Our sentences are easy to read.",
-              "threshold": "Flesch-Amstad at least 60 on our own sentences (config text_rules.yaml readability.target_min)",
+              "threshold": "Flesch-Amstad at least 50 on our own sentences (config text_rules.yaml readability.target_min)",
               "pass_example": "Short main clauses, everyday words.",
               "fail_example": "Long noun chains, 25-word sentences."
             }
@@ -2297,7 +2299,7 @@
   "headings": [
     {
       "section": "why",
-      "heading": "Was machst Du mit Klangökologie?",
+      "heading": "Was machst Du nach dem Studium Klangökologie?",
       "template_used": true,
       "why": "template words all backed by the base heading, heading_words or this section's keywords"
     },
@@ -2309,7 +2311,7 @@
     },
     {
       "section": "cost_time",
-      "heading": "Was kostet Klangökologie und wie lange dauert es?",
+      "heading": "Was kostet das Studium Klangökologie und wie lange dauert es?",
       "template_used": true,
       "why": "template words all backed by the base heading, heading_words or this section's keywords"
     },
@@ -2321,13 +2323,13 @@
     },
     {
       "section": "content",
-      "heading": "Was lernst Du in Klangökologie?",
+      "heading": "Was lernst Du im Studium Klangökologie?",
       "template_used": true,
       "why": "template words all backed by the base heading, heading_words or this section's keywords"
     },
     {
       "section": "recognition",
-      "heading": "Ist der Abschluss in Klangökologie anerkannt?",
+      "heading": "Ist das Studium Klangökologie anerkannt?",
       "template_used": true,
       "why": "template words all backed by the base heading, heading_words or this section's keywords"
     }
@@ -3069,10 +3071,10 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "9e98423251cb4ea3",
+    "config/build.yaml": "1b9c0dfa34685c90",
     "config/settings.yaml": "33da901b443956b1",
     "config/models.yaml": "a7c906d45df0b2c8",
-    "config/text_rules.yaml": "2688a7aa69748e51",
+    "config/text_rules.yaml": "2c94ee3aa7ca9338",
     "config/sources.yaml": "d4ab411a2e5e01cf",
     "config/fact_fields.yaml": "704f6f8068567cc4",
     "docs/glossary.yaml": "0a6ab887dd4f6965",

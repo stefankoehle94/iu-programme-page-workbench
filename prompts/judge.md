@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 17 (2026-12-07: `topic` verdict on alternative hooks; v16 2026-12-06: `partial` payloads; v15 2026-12-05: `not_for_models`; v14 2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 18 (2026-12-07: tone findings carry a `kind` and only real breaks block, programme names are never a finding, IU's own terms are not jargon; v17 2026-12-07: `topic` verdict on alternative hooks; v16 2026-12-06: `partial` payloads; v15 2026-12-05: `not_for_models`; v14 2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -40,6 +40,11 @@ Check every sentence, the title and the meta description against `tone_rubric` (
 `config/build.yaml` tone_voice, based on `docs/style_guide.md`). Each key is a rule; its text says
 what fits. List only what does NOT fit, one finding per problem:
 - `rule`: the rubric key it breaks (only keys from `tone_rubric`).
+- `kind`: what the finding is worth (the user 2026-12-07: "the judge blocks only real breaks"). Exactly one of:
+  - `formal_address`: Sie/Ihr/Ihnen/Ihre that addresses the reader. Only this. "Sie müssen …" about programmes, institutions, universities or any third party ("Viele Studiengänge haben einen NC. Sie müssen …") is not address to the reader: it is no `formal_address`; leave it out or, if the sentence is truly clumsy, list it as `style`.
+  - `pressure`: urgency, scarcity, a promise no source can back, sales words.
+  - `unsupported_claim`: the sentence states something false or that no cited fact supports. Rare here: support is judged per sentence above; use it only for a claim the wording adds.
+  - `style`: everything else (word choice, jargon, rhythm, filler, a keyword fragment, a plainer word). A `style` finding never blocks the release; it goes to the writer as a note. Be sparing: list the few that would really help a reader.
 - `id`: the sentence id (`title`, `meta_description`, `s3`, …).
 - `evidence`: the exact words from that sentence that break the rule, copied character for
   character. A finding without evidence that is on the page is thrown away.
@@ -60,9 +65,11 @@ in the sentence verdicts. Always list these, even when the code also checks them
 - a keyword fragment: a search phrase stuck into a sentence as a label or a run of nouns
   instead of normal German ("Die Kosten für das X Studium:", "Dein X Studium:", "Der X Studium
   Start") is a `style` finding (evidence: the fragment).
-A keyword in its natural form is normal German and never a finding: „Studium der Sozialen
-Arbeit", „Angewandte Ethik studieren", „Fernstudium in Angewandter Ethik" (inflected name, genitive,
-other word order). Only the bare noun chain („das Studium Angewandte Ethik") is a `style` finding.
+A keyword in its natural form is normal German and never a finding: „Angewandte Ethik studieren",
+„Du studierst Angewandte Ethik", other word order, the name untouched. Only the bare noun chain
+inside a body sentence („das Studium Angewandte Ethik") is a `style` finding.
+**Programme names are names** (the user 2026-12-07): the programme's name in the payload (e.g. „Beispielfach") is never inflected, declined or rewritten, so never list it or a span that only contains it as a finding ("in Beispielfach" is fine). A real break next to the name (pressure, Sie) is still listed, with the break as evidence.
+**IU's own wording is not jargon**: a word that stands in a cited fact's quote („Kompetenzen" in the contents quote) is IU's term for what it teaches. Do not list it, not even as `style`; the page may not change a word its quote carries.
 Support and tone are judged apart: the address form, the wording and a keyword fragment are
 never a reason for `partly`; if the content matches the quotes, the verdict is `supported` and
 the wording problem goes here. The programme's own name in a sentence is not a claim the quote

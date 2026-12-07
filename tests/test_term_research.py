@@ -216,7 +216,8 @@ def _with_term_sentence():
 
 def test_a_researched_term_is_used_by_the_reviser_in_the_same_build(tmp_path):
     rs, _ = researcher(tmp_path)
-    runner = ExplainJudge(writer_outputs=[_with_term_sentence()])
+    # a style note alone never starts a reviser round (2026-12-07): a partly sentence does
+    runner = ExplainJudge(writer_outputs=[_with_term_sentence()], verdicts=[{2: "partly"}, {}])
     result = run(runner, tmp_path=tmp_path, max_rounds=2, research=rs)
     tr = result["report"]["term_research"]
     assert tr[0]["term"] == "Microlearning" and tr[0]["result"] == "found"

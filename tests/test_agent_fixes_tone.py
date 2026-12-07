@@ -57,15 +57,30 @@ class JargonJudge(FakeRunner):
         return out
 
 
-def test_eval_source_jargon_ends_tone_pass_with_claims_still_backed(tmp_path):
+def test_eval_source_jargon_is_a_note_that_never_blocks_the_release(tmp_path):
+    """The user 2026-12-07: word choice and jargon are style points: in the report, never a
+    failure (the 4 Dec build failed tone in all 6 rounds on them)."""
     runner = JargonJudge(writer_outputs=[jargon_output()], reviser_outputs=[fx.good_writer_output()])
+    result = run(runner, tmp_path=tmp_path, max_rounds=4)
+    first = result["report"]["rounds"][0]
+    tone = next(g for g in first["gates"] if g["name"] == "tone_voice")
+    assert tone["status"] == "pass" and first["failed"] == []
+    assert {a["evidence"] for a in tone["advisory"]} >= set(JARGON)
+    assert result["status"] == "auto_released"
+    assert all("tone_voice" not in r["failed"] for r in result["report"]["rounds"])
+
+
+def test_eval_source_jargon_notes_reach_the_reviser_when_it_runs_anyway(tmp_path):
+    runner = JargonJudge(writer_outputs=[jargon_output()], reviser_outputs=[fx.good_writer_output()],
+                         verdicts=[{4: "partly"}, {}])
     result = run(runner, tmp_path=tmp_path, max_rounds=4)
     last = result["report"]["rounds"][-1]
     st = {g["name"]: g["status"] for g in last["gates"]}
     assert st["tone_voice"] == "pass" and st["claims_cited"] == "pass", st
     assert result["status"] == "auto_released"
     rw = [json.loads(c["user"]) for c in runner.calls if c["role"] == "reviser"][0]["failures"]
-    assert {r["evidence"] for r in rw["tone_rewrites"]} >= set(JARGON)
+    assert {r["evidence"] for r in rw["tone_notes"]} >= set(JARGON)
+    assert "tone_rewrites" not in rw
 
 
 def test_the_old_institution_name_is_replaced_by_code_before_the_judge(tmp_path):

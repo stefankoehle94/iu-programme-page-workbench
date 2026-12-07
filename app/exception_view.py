@@ -230,7 +230,12 @@ def _advice(exc: dict, fields, sources_cfg: dict, c: dict, research=None) -> dic
                 "missing": f"Search volumes for {n} keyword{'s' if n != 1 else ''}." if n else ""}
     oc = [o for o in ev.get("open_checks") or [] if isinstance(o, dict)]
     if oc:
-        return {"recommendation": "Nothing to decide here: click Rebuild and the reviser works on it.",
+        # one of the open checks' own ways out; Rebuild only when a rebuild can fix them all
+        from pipeline.build.stop_card import REBUILD_TEXT, recommendation
+        recs = [recommendation(o) for o in oc]
+        hard = next((r for r in recs if r["text"] != REBUILD_TEXT), None)
+        return {"recommendation": hard["text"] if hard else
+                "Nothing to decide here: click Rebuild and the reviser works on it.",
                 "missing": "; ".join(dict.fromkeys(_plain_text(_name(o), fields) for o in oc)) + " still fail."}
     return {"recommendation": "Decide with the buttons below; your reason is logged.",
             "missing": _plain_text(exc["reason"], fields) if exc.get("reason") else ""}

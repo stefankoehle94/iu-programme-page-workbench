@@ -30,12 +30,12 @@ this page gets fixed.
 ### Tone & voice
 | Check | UI line | Measures | Threshold | Pass | Fail | Kind | Agents fix |
 |---|---|---|---|---|---|---|---|
-| tone_voice | The page sounds like IU's style guide. | code rules: formal address mid-sentence, pressure/banned phrases, forbidden glossary terms; judge rubric findings (du, no_pressure, plain_words, jargon, style) with evidence on the page | 0 findings | „Du kannst jederzeit starten." | „Sie können …", „nur heute", „Credit Points", „ganzheitliche Kompetenzen" | gate | yes |
+| tone_voice | The page sounds like IU's style guide. | code rules: formal address mid-sentence, pressure/banned phrases, forbidden glossary terms; judge rubric findings with evidence on the page; only formal address to the reader, pressure and an unsupported claim block, style points are notes (the user 2026-12-07); a programme name and IU's own term in a cited fact never count | 0 blocking findings | „Du kannst jederzeit starten." | „Sie können …" (to the reader), „nur heute", „Credit Points" | gate | yes |
 
 ### Readability
 | Check | UI line | Measures | Threshold | Pass | Fail | Kind | Agents fix |
 |---|---|---|---|---|---|---|---|
-| readability | Our sentences are easy to read. | Flesch-Amstad on our own sentences (not copied IU values) | ≥ 60 (config text_rules readability.target_min) | short main clauses, everyday words | long noun chains, 25-word sentences | score; below target after all rounds → released with card "Accept this readability" | yes |
+| readability | Our sentences are easy to read. | Flesch-Amstad on our own sentences (not copied IU values) | ≥ 50 (config text_rules readability.target_min) | short main clauses, everyday words | long noun chains, 25-word sentences | score; below target after all rounds → released with card "Accept this readability" | yes |
 
 ### SEO & keywords
 | Check | UI line | Measures | Threshold | Pass | Fail | Kind | Agents fix |

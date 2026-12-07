@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 
 from pipeline.checks.text import (CheckResult, check_du, check_glossary, check_one_primary_cta,
                                   check_pressure, load_glossary, load_rules, status)
+from pipeline.build import tone_kinds
 from pipeline.checks.text import _page_texts
 from pipeline.checks.text import not_run as _shared_not_run
 from pipeline.fetch import tier_for
@@ -663,16 +664,22 @@ def _evidence_on_page(evidence: str, page_text: str) -> bool:
 
 
 def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
-                     judge_rules=TONE_JUDGE_RULES, programme_name: str | None = None) -> CheckResult:
+                     judge_rules=TONE_JUDGE_RULES, programme_name: str | None = None,
+                     blocking_kinds=tone_kinds.DEFAULT_BLOCKING) -> CheckResult:
     """One gate for tone and voice (docs/style_guide.md). Code rules run as before and stay
     enforceable: du (formal address), no_pressure (phrase lists), plain_words (glossary). The
     judge's rubric findings (judge["tone"]) count only with evidence that is on the page and a
-    rule from `judge_rules`; others are dropped and listed. No judge answer: style_fit not_run."""
+    rule from `judge_rules`; others are dropped and listed. Of those, only a finding whose kind
+    is in `blocking_kinds` (formal address, pressure, an unsupported claim) fails the gate; the
+    rest are style notes (input["advisory"], never blocking), and a style point on the
+    programme name or on IU's own wording is ignored (input["ignored"]; pipeline/build/
+    tone_kinds.py). No judge answer: style_fit not_run."""
     texts = [t for t in _page_texts(html) if t]
     if not texts:
         return not_run("tone_voice", "gate", "the page has no visible text")
     page_text = _squash(" ".join(texts))
     subs, findings, issues, warnings, hits, dropped = [], [], [], [], [], []
+    advisory, ignored = [], []
     for name, result in (("du", check_du(html, rules)), ("no_pressure", check_pressure(html, rules)),
                          ("plain_words", check_glossary(html, glossary))):
         st = status(result)
@@ -694,7 +701,8 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
                      "checked": f"{len(chains)} bare noun chain(s) with „{programme_name}“"})
         for c in chains:
             fix = (f"Schreib es als normales Deutsch und behalte die Wörter: „Studium der …“, "
-                   f"„{programme_name} studieren“ oder „Fernstudium in …“ (Name gebeugt).")
+                   f"„{programme_name} studieren“ oder „Du studierst {programme_name}“. Der Name "
+                   "bleibt wörtlich, wie er ist.")
             findings.append({"rule": "keyword_chain", "source": "code", "evidence": c,
                              "issue": f"'{c}'", "fix": fix})
             issues.append(f"{TONE_LABELS['keyword_chain']}: '{c}' – {fix}")
@@ -706,29 +714,45 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
         kept = 0
         for f in judge["tone"]:
             ev = str((f or {}).get("evidence") or "").strip()
+            kind = tone_kinds.kind_of(f or {})
             if (f or {}).get("rule") not in set(judge_rules):
                 dropped.append({**f, "why": f"unknown rule {f.get('rule')!r}"})
             elif not _evidence_on_page(ev, page_text):
                 dropped.append({**f, "why": "evidence is not on the page"})
+            elif kind not in set(blocking_kinds):
+                item = {"rule": f["rule"], "kind": kind, "evidence": ev, "fix": f.get("fix"),
+                        "id": f.get("id")}
+                if tone_kinds.names_programme(ev, programme_name):
+                    ignored.append({**item, "why": "ignored: programme name (a name is never "
+                                                   "changed and never fails a check)"})
+                elif f.get("ignore"):
+                    ignored.append({**item, "why": f"ignored: {f['ignore']}"})
+                else:
+                    advisory.append({**item, "why": "style note: never blocks"})
             else:
                 kept += 1
-                findings.append({"rule": f["rule"], "source": "judge", "evidence": ev,
-                                 "issue": f"'{ev}'", "fix": f.get("fix"), "id": f.get("id")})
+                findings.append({"rule": f["rule"], "kind": kind, "source": "judge",
+                                 "evidence": ev, "issue": f"'{ev}'", "fix": f.get("fix"),
+                                 "id": f.get("id")})
                 issues.append(f"{TONE_LABELS.get(f['rule'], f['rule'])} (judge): '{ev}'"
                               + (f" – {f['fix']}" if f.get("fix") else ""))
                 hits.append(ev)
         warnings += [f"judge finding dropped ({d['why']}): '{d.get('evidence', '')}'"
                      for d in dropped]
+        warnings += [f"style note (judge, never blocks): '{a['evidence']}'"
+                     + (f" – {a['fix']}" if a.get("fix") else "") for a in advisory]
         subs.append({"rule": "style_fit", "label": TONE_LABELS["style_fit"],
                      "status": "fail" if kept else "pass", "source": "judge",
-                     "checked": f"{len(judge['tone'])} judge finding(s), {kept} with evidence "
-                                "on the page"})
+                     "checked": f"{len(judge['tone'])} judge finding(s): {kept} blocking, "
+                                f"{len(advisory)} style note(s), {len(ignored)} ignored, "
+                                f"{len(dropped)} dropped"})
     st = "fail" if issues else "not_run" if any(x["status"] == "not_run" for x in subs) else "pass"
     if st == "not_run":                 # never a silent pass: say which rule could not run
         issues = [f"not run: {x['label']}: {x['checked']}" for x in subs if x["status"] == "not_run"]
     return CheckResult("tone_voice", "gate", st == "pass", None, issues, warnings, hits,
                        status=st,
-                       input={"rules": subs, "findings": findings, "dropped": dropped},
+                       input={"rules": subs, "findings": findings, "dropped": dropped,
+                              "advisory": advisory, "ignored": ignored},
                        checked="; ".join(f"{x['label']}: {x['status']}" for x in subs))
 
 
@@ -765,7 +789,8 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
             _safe(check_no_proof_on_page, html),
             _safe(check_tone_voice, html, rules, glossary, judge,
                              ((build_cfg or {}).get("tone_voice") or {}).get("judge_rules")
-                             or TONE_JUDGE_RULES, programme_name),
+                             or TONE_JUDGE_RULES, programme_name,
+                             tone_kinds.blocking_kinds(build_cfg)),
             _safe(check_one_primary_cta, html, rules),
             _safe(check_no_keyword_stuffing, page, html, keyword_map, stuffing_max),
             _safe(check_keyword_placement, page, html, keyword_map),

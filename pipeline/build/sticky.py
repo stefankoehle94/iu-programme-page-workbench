@@ -14,6 +14,7 @@ they are code-made and handled by route_tone_cells.
 """
 from __future__ import annotations
 
+from pipeline.build import tone_kinds
 
 CELL_PREFIXES = ("box:", "table:")
 
@@ -53,8 +54,8 @@ def remember(findings: list[dict], page: dict) -> dict:
         loc = _locate(f, page_texts)
         if loc is None:
             continue
-        kept.append({"rule": f.get("rule"), "evidence": f.get("evidence"), "fix": f.get("fix"),
-                     "text": norm(page_texts[loc])})
+        kept.append({"rule": f.get("rule"), "kind": f.get("kind"), "evidence": f.get("evidence"),
+                     "fix": f.get("fix"), "text": norm(page_texts[loc])})
     return {"texts": sorted({norm(t) for t in page_texts.values() if t}), "findings": kept}
 
 
@@ -69,11 +70,13 @@ def scope(page: dict, memory: dict) -> dict:
     by_text = {norm(t): i for i, t in texts(page).items()}
     return {"changed_ids": changed_ids(page, memory),
             "earlier_findings": [{"id": by_text.get(f["text"]), "rule": f["rule"],
-                                  "evidence": f["evidence"], "fix": f["fix"]}
+                                  "kind": f.get("kind"), "evidence": f["evidence"],
+                                  "fix": f["fix"]}
                                  for f in memory.get("findings") or []]}
 
 
-def apply(tone: list[dict], page: dict, memory: dict, hard_rules=()) -> tuple[list[dict], dict]:
+def apply(tone: list[dict], page: dict, memory: dict, hard_rules=(),
+          blocking=tone_kinds.DEFAULT_BLOCKING) -> tuple[list[dict], dict]:
     """The tone findings that count this round, and a log of what sticky judging did."""
     page_texts = texts(page)
     changed = set(changed_ids(page, memory))
@@ -82,8 +85,10 @@ def apply(tone: list[dict], page: dict, memory: dict, hard_rules=()) -> tuple[li
     for f in tone or []:
         sid = str(f.get("id") or "")
         loc = _locate(f, page_texts)
+        # a hard rule (du, no_pressure) or a blocking kind (formal address, pressure, an
+        # unsupported claim) counts anywhere; a style point only in text that changed
         if (sid.startswith(CELL_PREFIXES) or f.get("rule") in hard or loc is None
-                or loc in changed):
+                or loc in changed or tone_kinds.is_blocking(f, blocking)):
             out.append(f)
         else:
             dropped.append({**f, "why": "unchanged sentence: its earlier verdict stands"})
@@ -97,7 +102,8 @@ def apply(tone: list[dict], page: dict, memory: dict, hard_rules=()) -> tuple[li
             continue                              # the sentence changed or is gone: re-judged
         if (norm(f["evidence"]), sid) in have:
             continue
-        item = {"rule": f["rule"], "id": sid, "evidence": f["evidence"], "fix": f["fix"]}
+        item = {"rule": f["rule"], "id": sid, "evidence": f["evidence"], "fix": f["fix"],
+                **({"kind": f["kind"]} if f.get("kind") else {})}
         carried.append(item)
         out.append(item)
     return out, {"changed": [i for i in page_texts if i in changed], "sticky_dropped": dropped,

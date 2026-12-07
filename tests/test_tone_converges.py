@@ -181,19 +181,22 @@ class MovingJudge(FakeRunner):
 
 
 def test_eval_a_moving_target_judge_still_converges(tmp_path):
+    """Style findings are notes (2026-12-07), so a judge that keeps finding new ones in old text
+    can no longer hold a page back; a partly sentence gives it one reviser round, in which
+    sticky judging still drops the new finding in text nobody touched."""
     fixed = with_sentence(fx.good_writer_output(), CAREER,
                           text="Du kannst in sozialen Einrichtungen beraten und betreuen.")
-    runner = MovingJudge(reviser_outputs=[fixed])
+    runner = MovingJudge(reviser_outputs=[fixed], verdicts=[{7: "partly"}, {}])
     result = run(runner, tmp_path=tmp_path, max_rounds=4)
     rounds = result["report"]["rounds"]
-    st = {g["name"]: g["status"] for g in rounds[1]["gates"]}
-    assert st["tone_voice"] == "pass", rounds[1]["gates"]
+    assert all(g["status"] == "pass" for r in rounds for g in r["gates"]
+               if g["name"] == "tone_voice")
     assert rounds[1]["tone_sticky"]["sticky_dropped"], "the new finding in old text is logged"
     assert result["status"] == "auto_released" and len(rounds) == 2
     # round 2's judge was told what to look at
     second = json.loads([c for c in runner.calls if c["role"] == "judge"][1]["user"])
-    assert second["tone_scope"]["changed_ids"] and second["tone_scope"]["earlier_findings"]
-    # the fresh check's soft finding is a note, not a block
+    assert second["tone_scope"]["changed_ids"] and second["tone_scope"]["earlier_findings"] == []
+    # the fresh check lists style notes as notes, not a block
     fc = result["report"]["fresh_check"]
     assert fc["agree"] and fc["notes"]
 

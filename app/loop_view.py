@@ -377,7 +377,9 @@ AGENT_JOB = {
     "request_agent": "Talks with the user in the Workbench chat and turns the request into a page brief.",
     "extractor": "Reads the saved sources and pulls out facts, each with a word-for-word quote (verbatim quote).",
     "writer": "Writes the page from the facts, in the style guide.",
-    "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
+    "judge": "Checks that every claim is backed by its facts and the page follows the rules. Only real "
+             "breaks block the release (Sie to the reader, pressure, an unsupported claim); "
+             "style points are notes for the fixer.",
     "reviser": "Rewrites only the sections the checks marked as failed, one call per try (round).",
     "fresh_check": "Reads the finished page again as a new reader with no memory of earlier tries "
                    "(fresh context) before it can be released.",
