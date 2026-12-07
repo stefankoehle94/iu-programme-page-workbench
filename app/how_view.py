@@ -97,9 +97,11 @@ INPUT_NEEDED = [
      "text": "In the Workbench chat: say which page you want, new or improved.",
      "points_to": ("app.request_agent", "Chat")},
     {"title": "Answer the missing-facts card",
-     "text": "When key facts (top facts) are still missing after research, the system stops before "
-             "writing and shows one card that asks for each missing IU fact; empty answers stay "
-             "gaps (left empty).",
+     "text": "When key facts (top facts) are still missing after research, the system still writes "
+             "and checks the page (the missing facts show as gaps, never guessed) and lists one card "
+             "that asks for each missing IU fact; empty answers stay gaps (left empty). Every "
+             "issue on the page is then resolved or accepted with your reason; when none is open "
+             "the page is released without a rebuild.",
      "points_to": ("pipeline.step_gates", "missing_fact_fields")},
     {"title": "Answer a stop card",
      "text": "One question when the write-and-check cycle (loop) is stuck, for example upload the "

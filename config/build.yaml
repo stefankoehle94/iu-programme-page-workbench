@@ -750,11 +750,6 @@ checks:
     owner: measure
     needs_lighthouse: true     # off with config/lighthouse.yaml enabled: false (the user 2026-12-07)
 
-# Checks about a wrong or unproven fact on the page (the user 2026-12-07: "fact errors must be
-# fixed"): Resolve only, never "Accept with a reason". Every other check can be accepted.
-# (pipeline/build/accepted.py never_accept; the Workbench shows no Accept button for these.)
-never_accept: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, external_framing]
-
 # What happens to a check that is still open after the build (the user, 2026-12-02): who can fix
 # it (owner) and the ONE thing the user can do, with its Workbench button.
 #   writer   the writer/reviser rounds fix it; open only after every round was spent

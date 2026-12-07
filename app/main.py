@@ -31,7 +31,7 @@ from pipeline import decisions as decisionlog  # noqa: E402
 from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
-from app import (variants_view, advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (issues_view, variants_view, advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -762,7 +762,11 @@ def page_detail(prog: dict, row: dict) -> None:
     gmap = page_checks.group_map(bcfg)
     checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
     groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
-    needs = [c for g in groups for c in g["rows"] if advice.needs_user(c)]   # the user's decisions only
+    from pipeline.build import issues
+    eff0 = issues_view.effective_for(slug, ROOT, rep) or {"issues": []}
+    done = {i["name"] for i in eff0["issues"] if i["state"] == "accepted"}   # accepted: not "needs you"
+    needs = [c for g in groups for c in g["rows"]
+             if advice.needs_user(c) and c["name"] not in done]    # the user's decisions only
     built = rep.get("built_at") if isinstance(rep, dict) else None
     # one header sentence; the rest under "Read more about this page" (design doc §2)
     st.html(page_checks.page_sentence(row["status"], _open_count(row, rep, checks, row["page_id"]), len(needs),
@@ -786,6 +790,13 @@ def page_detail(prog: dict, row: dict) -> None:
     pid = row["page_id"]
     rep = rep if isinstance(rep, dict) else {}
     what_the_agents_did(slug, rep, bcfg)
+    eff = issues_view.effective_for(slug, ROOT, rep) or {"issues": []}
+    if eff.get("how") == "settled" and issues.settle(
+            DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json"):
+        st.rerun()                  # every issue resolved or accepted: released, no rebuild
+    by_issue = {i["id"]: i for i in eff["issues"]}
+    st.html(issues_view.header_html(eff))
+    _issue_actions(slug, pid, rep, bcfg, eff, row, {c["name"] for c in needs})
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
     try:
@@ -815,7 +826,8 @@ def page_detail(prog: dict, row: dict) -> None:
     from app.missing_facts import covered_fields, folded
     covered = covered_fields(row["open_items"])        # single gap cards folded into the one card
     items = [e for e in row["open_items"]
-             if not loop_view.superseded(e, rep, stop_enabled=stop_leads) and not folded(e, covered)]
+             if not loop_view.superseded(e, rep, stop_enabled=stop_leads) and not folded(e, covered)
+             and e.get("exception_kind") not in ("step_failed", "not_built")]   # in the issue list
     # R1: one primary per screen. The stop card's (enabled) action or something that waits
     # leads; else the first check that needs the user; else Rebuild this page.
     first_need = (None if items or stop_leads else
@@ -872,8 +884,10 @@ def page_detail(prog: dict, row: dict) -> None:
         st.html(page_checks.not_implemented_html(off_rows))
     ordered = [c for g in groups for c in g["rows"]]
     for c in needs:                                   # NEEDS YOU: only the user's decisions
-        _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents)
-    agents = [c for c in ordered if c["status"] in ("fail", "not_run", "note") and c not in needs]
+        _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents,
+                      (rep, bcfg, eff, by_issue))
+    agents = [c for c in ordered if c["status"] in ("fail", "not_run", "note") and c not in needs
+              and not _accepted(by_issue, c["name"])]
     if agents:                                        # the user 2026-12-03: not the user's work
         with st.expander(f"The agents handle these · {len(agents)}"):
             st.caption("Not your work: Rebuild runs the reviser and the checks again on these.")
@@ -1165,8 +1179,71 @@ def source_checks_tab() -> None:
         _overrule_buttons([r], "sc")
 
 
+def _accepted(by_issue: dict, name: str) -> bool:
+    return (by_issue.get(f"check:{name}") or {}).get("state") == "accepted"
+
+
+def _accept_box(slug: str, pid: str, i: dict, rep: dict, bcfg: dict, eff: dict, key: str) -> None:
+    """Accept one issue with the reason the user types (logged as a decision). A fact error has
+    no such box: Resolve only (pipeline/build/accepted.py FACT_ERRORS)."""
+    from pipeline.build import issues
+    if not i.get("acceptable"):
+        st.caption("A wrong or unproven fact, or a Write that made no page, can't be accepted: "
+                   "fix it with the button above.")
+        return
+    with st.popover("Accept with a reason", key=f"{key}-acc",
+                    help="Leaves the issue as it is and logs your reason. It holds only while "
+                         "the facts, keywords and page text stay the same."):
+        reason = st.text_input("Your reason", key=f"{key}-why", max_chars=300,
+                               placeholder="Why this is fine (logged)")
+        if st.button("Accept", key=f"{key}-go", disabled=not reason.strip()):
+            try:
+                if i["kind"] == "check":
+                    issues.accept_check(DECISIONS, slug, rep, i["name"], reason, page_id=pid,
+                                        build_cfg=bcfg, inputs_fp=eff.get("inputs_fp"))
+                elif i["kind"] == "step":
+                    issues.accept_step(DECISIONS, slug, i["name"], reason)
+                else:
+                    issues.accept_fact(DECISIONS, slug, i["name"], reason)
+            except ValueError as err:
+                st.error(f"Not accepted: {err}")
+                return
+            st.rerun()          # the page header recomputes; all settled = released, no rebuild
+
+
+def _issue_actions(slug: str, pid: str, rep: dict, bcfg: dict, eff: dict, page_row: dict,
+                   shown: set) -> None:
+    """The open facts and steps of the page's issue list, each with its Resolve and its Accept,
+    and the open checks the rows below don't act on (the agents' own: Rebuild; every open
+    check can be accepted). A check that needs you has its row, with Accept, below."""
+    row = {"programme": slug, "open_items": page_row["open_items"]}
+    for i in eff.get("issues") or []:
+        if i["state"] != "open" or (i["kind"] == "check" and i["name"] in shown):
+            continue
+        with st.container(key=f"wb-issue-{i['id']}"):
+            text, act = st.columns([3, 2], vertical_alignment="center")
+            text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
+                      f"<b>{escape(issues_view.KIND_WORD.get(i['kind'], ''))} · "
+                      f"{escape(str(i['name']))}</b>: {escape(str(i['reason']))}</p>")
+            with act:
+                key = f"is-{i['id']}"
+                if i["kind"] == "step":
+                    _open_action("rebuild", i["action"].get("label") or "Try again",
+                                 {"name": i["name"]}, row, pid, key, "secondary")
+                elif i["kind"] == "check":
+                    button = i["action"].get("button")
+                    _open_action(button if button in page_checks.ACTIONS else "rebuild",
+                                 i["action"].get("label") or "Rebuild this page",
+                                 {"name": i["name"], "open": i["item"]}, row, pid, key, "secondary")
+                else:
+                    st.caption("Resolve: answer it in the card below, or run the page again "
+                               "after adding the source.")
+                _accept_box(slug, pid, i, rep, bcfg, eff, key)
+
+
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
-                  kind: str = "secondary", sents: dict | None = None) -> None:
+                  kind: str = "secondary", sents: dict | None = None,
+                  accept_ctx: tuple | None = None) -> None:
     """One visible line (tag · name · one-sentence reason) with its button right under it;
     what the agents tried, why it still fails, what the button does and what the check
     measures sit under Read more (the user's decision 1, 2026-12-03; R4, R10). The build
@@ -1189,6 +1266,11 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
     _check_buttons(c, row, pid, x, kind)
     for m in c.get("more_open") or []:              # a second open part of the same row
         _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
+    if accept_ctx:                                  # Resolve above, Accept (with a reason) here
+        rep_, bcfg_, eff_, by_ = accept_ctx
+        i = by_.get(f"check:{c['name']}")
+        if i and i["state"] == "open":
+            _accept_box(row["programme"], pid, i, rep_, bcfg_, eff_, f"fc-{c['name']}")
     st.html(page_checks.read_more_html(c, x, keywords=kws, sentences=sents))
 
 
@@ -1949,12 +2031,14 @@ def how_it_works_screen() -> None:
     with st.expander("1 · From request to live page: the steps and how each is checked"):
         st.subheader("1 · From request to live page")
         st.caption("The whole system (pipeline) in one row. Each step is done once. After each step "
-                   "before Write, an automatic check asks: is this good enough to go on? A step is "
+                   "before Write, an automatic check asks: is this good enough? A step is "
                    "done again only after something changed: Facts, whose research looks only for "
-                   "the missing facts on new sources. Research never stops the build: a programme "
-                   "needs no iu.de page. Key facts (top facts) still missing: the build stops before "
-                   "Write with ONE card that asks you for each; your answers become brief facts, "
-                   "empty ones stay gaps (left empty), and the build goes on.")
+                   "the missing facts on new sources. No check stops the build: every build "
+                   "reaches Write and the checks, and a step that fell short becomes an issue on "
+                   "the page (a programme needs no iu.de page). Key facts (top facts) still "
+                   "missing show as gaps on the page and as ONE card that asks you for each; your "
+                   "answers become brief facts, empty ones stay gaps (left empty). Every issue "
+                   "is resolved or accepted with your reason; then the page is released.")
         with st.container(key="wb-pipeline"):
             st.graphviz_chart(loop_view.overview_dot(marked))
         step_evals_table()

@@ -67,9 +67,12 @@ def test_a_later_decision_on_the_same_check_replaces_the_accept():
     assert names(d) == set()
 
 
-def test_only_checks_whose_fix_is_an_accept_button_can_be_accepted():
-    """A gate like claims_cited can never be accepted away."""
-    assert names([accept("claims_cited", inputs=FP)], build_cfg=fx.real_build_cfg()) == set()
+def test_every_check_but_a_fact_error_can_be_accepted():
+    """2026-12-07 (was: only accept_* checks): a gate like claims_cited can never be accepted
+    away; any other check can, with the user's reason."""
+    cfg = fx.real_build_cfg()
+    assert names([accept("claims_cited", inputs=FP)], build_cfg=cfg) == set()
+    assert names([accept("tone_voice", inputs=FP)], build_cfg=cfg) == {"tone_voice"}
 
 
 def test_the_fingerprint_changes_with_facts_or_keywords(tmp_path):

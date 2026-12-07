@@ -10,9 +10,9 @@ evidence.page is this page (or missing), and
   - evidence.inputs equals the current fingerprint, or
   - it has no evidence.inputs, was made after the last build, and that build had the same
     fingerprint (the Workbench accepts what it was shown).
-With build_cfg, every check can be accepted (the user 2026-12-07: resolve or accept) except the
-fact-correctness gates in config build.yaml `never_accept` (claims_cited, ...): a wrong or
-unproven fact on the page is fixed, never accepted. An accept that also names evidence.page_text
+Every check can be accepted (the user 2026-12-07: resolve or accept) except the fact-correctness
+gates in FACT_ERRORS (claims_cited, ...): a wrong or unproven fact on the page is fixed, never
+accepted. An accept that also names evidence.page_text
 holds only while the page text is that text (loop.build_page).
 """
 from __future__ import annotations
@@ -37,9 +37,15 @@ def _when(text) -> datetime | None:
         return None
 
 
-def never_accept(build_cfg: dict | None) -> set[str]:
-    """The checks about a wrong or unproven fact on the page: they have Resolve only."""
-    return {str(n) for n in ((build_cfg or {}).get("never_accept") or [])}
+# The checks about a wrong or unproven fact on the page (the user 2026-12-07: "fact errors must be
+# fixed"): Resolve only, never "Accept with a reason". Every other check can be accepted. A
+# code list on purpose: config/build.yaml is a gated file (a change re-runs the prompt gate).
+FACT_ERRORS = ("claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
+               "external_framing")
+
+
+def never_accept() -> set[str]:
+    return set(FACT_ERRORS)
 
 
 def page_text_fingerprint(text: str | None) -> str | None:
@@ -54,7 +60,7 @@ def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
     """Entries {name, decision_id, reason, scope, fingerprint}. scope "page_text" (config
     check_fixes accept_scope): the accept names the previous page text; the build keeps it only
     if the new page has that same text (see loop.build_page)."""
-    blocked = never_accept(build_cfg)
+    blocked = never_accept()
     latest: dict[str, dict] = {}
     for d in decisions or []:
         subject = str(d.get("subject") or "")

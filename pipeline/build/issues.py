@@ -15,7 +15,7 @@ An issue is one of
 Each has a state: open | accepted. Resolve = its own action (config build.yaml check_fixes, the
 missing-facts form, Run again); Accept = the user's reason, logged as a decision (subject
 "check:<name>", "step:<step>"; a fact gap uses the existing top-fact-gap accept, so the build
-honours it). A fact error (config build.yaml never_accept) can't be accepted. An accepted check
+honours it). A fact error (pipeline/build/accepted.py FACT_ERRORS) can't be accepted. An accepted check
 holds only while the page's inputs / page text are unchanged (pipeline/build/accepted.py).
 
 effective(): when every issue is accepted or resolved, the page is green WITHOUT a rebuild
@@ -30,7 +30,6 @@ from pathlib import Path
 from pipeline.build.accepted import never_accept
 from pipeline.decisions import append_decision, load_decisions, open_exceptions
 
-RUN_ISSUE_KINDS = ("step_failed", "not_built", "missing_facts")
 VERDICT_KINDS = ("release_blocked", "hard_fail_3x")     # summaries of the report, not issues
 # a block the issue list can explain (report decision.blocked_by -> the issues that cover it)
 COVERS = {"top_fact_gap": ("fact",), "not_run": ("check",), "gates": ("check",)}
@@ -90,7 +89,7 @@ def _check_accepts(decisions: list[dict], report: dict, build_cfg: dict, page_id
             latest[d["subject"].removeprefix("check:")] = d          # file order = time order
     return {n: d for n, d in latest.items()
             if d.get("who") == "user" and d.get("action") == "accept"
-            and n not in never_accept(build_cfg)
+            and n not in never_accept()
             and _accept_holds(d, report, n, build_cfg, page_id, inputs_fp)}
 
 
@@ -169,7 +168,7 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
         a = ok.get(n)
         out.append({"id": f"check:{n}", "kind": "check", "name": n,
                     "state": "accepted" if a else "open",
-                    "acceptable": n not in never_accept(cfg),
+                    "acceptable": n not in never_accept(),
                     "reason": it.get("why_not_fixed") or "", "action": act,
                     "also": [x for x in it.get("also") or [] if isinstance(x, dict)],
                     "item": it, "card": None,
@@ -182,7 +181,7 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
         a = ok.get(n)
         fix = fixes.get(n) or {}
         out.append({"id": f"check:{n}", "kind": "check", "name": n,
-                    "state": "accepted" if a else "open", "acceptable": n not in never_accept(cfg),
+                    "state": "accepted" if a else "open", "acceptable": n not in never_accept(),
                     "reason": "" if a else "The facts, keywords or page text changed since you "
                     "accepted this: it is open again. Rebuild the page.",
                     "action": (fix.get("action") if a else {"label": "Rebuild the page",
@@ -241,7 +240,7 @@ def _reason(text) -> str:
 def accept_check(decisions_dir: Path, slug: str, report: dict, name: str, reason, *, page_id: str,
                  build_cfg: dict, inputs_fp: str | None = None, who: str = "user") -> dict:
     """Log the user's accept of an open check. A fact error (never_accept) is refused."""
-    if name in never_accept(build_cfg):
+    if name in never_accept():
         raise ValueError(f"{name} is about a wrong or unproven fact: it can't be accepted, only "
                          "fixed")
     reason = _reason(reason)

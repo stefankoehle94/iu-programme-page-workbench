@@ -1,5 +1,6 @@
-"""ONE missing-facts card before Write (the user 2026-12-04). pipeline/create.py stops before
-Write with an exception of kind missing_facts whose evidence lists each missing top fact
+"""ONE missing-facts card (the user 2026-12-04). pipeline/create.py logs an exception of kind
+missing_facts after the Facts step (Write still runs and the page shows the gaps, 2026-12-07: it
+is an issue in the page's issue list) whose evidence lists each missing top fact
 {key, label, authority, question}. The card asks each question with its own answer field.
 
 apply(root, slug, card, answers)
@@ -7,8 +8,8 @@ apply(root, slug, card, answers)
     role (System), in the user's own words: never changed, never invented
   - an empty answer to an IU field stays a gap the user accepts by saving: the build goes on
     without it. An outside-world fact (authority external) is only shown: it can't be typed in
-    and is never accepted here; the agents keep researching it (pipeline/create.py stops for
-    this card only while an IU field is missing)
+    and is never accepted here; the agents keep researching it (pipeline/create.py logs this
+    card only while an IU field is missing)
   - the card is closed; the caller starts the create run again
 Nothing is written when an answer is refused (too long, markup).
 """

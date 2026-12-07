@@ -204,9 +204,10 @@ def test_a_fact_error_can_not_be_accepted_resolve_only(dec, name):
 
 
 def test_every_other_check_can_be_accepted():
-    for n in CFG["check_fixes"]:
-        assert (n in CFG["never_accept"]) == (not issues.never_accept(CFG).isdisjoint({n}))
-    assert {"tone_voice", "readability", "keyword_fit", "headings"}.isdisjoint(CFG["never_accept"])
+    never = issues.never_accept()
+    assert never == {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
+                     "external_framing"} <= set(CFG["check_fixes"])
+    assert {"tone_voice", "readability", "keyword_fit", "headings"}.isdisjoint(never)
 
 
 # ---------- (e) an accept holds only while the page is the same ----------
@@ -272,3 +273,78 @@ def test_an_accept_tied_to_the_page_text_is_kept_by_the_build_with_it():
          "evidence": {"check": "tone_voice", "inputs": FP, "page_text": TXT, "page": PID}}
     (a,) = accepted_checks([d], PID, FP, build_cfg=CFG)
     assert a["page_text"] == TXT
+
+
+# ---------- the Workbench reads the same answer (no rebuild, no runner) ----------
+
+def _page_root(tmp_path, blocked_by="gates", open_checks=(), **extra):
+    d = tmp_path / "data/pages/p"
+    d.mkdir(parents=True)
+    (d / "default.html").write_text("<html><body>p</body></html>")
+    (d / "report.json").write_text(json.dumps({
+        "status": "exception", "built_at": "2026-12-07T10:00:00+00:00", "kept_round": 1,
+        "page_text_fp": TXT, "accept_inputs": None, "rounds": [{"score": {"total": 90}, "gates": []}],
+        "decision": {"status": "exception", "reason": "held", "blocked_by": blocked_by,
+                     "top_fact_gaps": []},
+        "open_checks": list(open_checks), **extra}))
+    return tmp_path
+
+
+def _accept_in(root, name, reason="fine", **ev):
+    from pipeline.build.accepted import inputs_fingerprint
+    fp = inputs_fingerprint(root / "data/facts/p.json", root / "data/keywords/p.json")
+    append_decision(root / "data/decisions", "p", step="write", subject=f"check:{name}",
+                    action="accept", who="user", reason=reason,
+                    evidence={"check": name, "page": "p__overview", "inputs": fp,
+                              "page_text": TXT, **ev})
+
+
+def test_the_programme_row_turns_released_when_every_issue_is_accepted(tmp_path):
+    from app.pages_index import programme_rows
+    root = _page_root(tmp_path, open_checks=[item("tone_voice", "edit_rule")])
+    # the report's accept_inputs is the fingerprint of the (here missing) facts + keywords files
+    from pipeline.build.accepted import inputs_fingerprint
+    fp = inputs_fingerprint(root / "data/facts/p.json", root / "data/keywords/p.json")
+    rp = root / "data/pages/p/report.json"
+    rp.write_text(json.dumps({**json.loads(rp.read_text()), "accept_inputs": fp}))
+    prog = [{"slug": "p", "name": "P"}]
+    assert programme_rows(prog, root)[0]["status"] == "held back"
+    _accept_in(root, "tone_voice")
+    assert programme_rows(prog, root)[0]["status"] == "released"
+    from app import page_picker
+    assert page_picker.our_pages("p", root, None, [], None)[0]["status"] == "auto_released"
+
+
+def test_plant_the_row_stays_held_back_for_an_accepted_fact_error(tmp_path):
+    from app.pages_index import programme_rows
+    root = _page_root(tmp_path, open_checks=[item("claims_cited")])
+    _accept_in(root, "claims_cited", reason="forged")
+    assert programme_rows([{"slug": "p", "name": "P"}], root)[0]["status"] == "held back"
+
+
+# ---------- the page workspace shows the list and the Accept ----------
+
+from tests.test_sixth_programme import SLUG, _run, _text, root  # noqa: E402,F401
+
+
+def _workspace_report(root, checks):
+    p = root / "data/pages" / SLUG / "report.json"
+    r = json.loads(p.read_text())
+    r["open_checks"] = checks
+    r["decision"] = {**r["decision"], "blocked_by": "gates"}
+    p.write_text(json.dumps(r))
+
+
+def test_page_workspace_lists_issues_with_accept_and_no_accept_for_a_fact_error(root):  # noqa: F811
+    _workspace_report(root, [item("tone_voice", "edit_rule"), item("claims_cited")])
+    append_decision(root / "data/decisions", SLUG, step="write", subject="run:write",
+                    action="exception", exception_kind="step_failed",
+                    reason="Images failed (exit 1): bad", evidence={"step": "images"})
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    t = _text(at)
+    assert "3 open issues" in t and "Step · images" in t
+    assert "Check · tone_voice: open" in t and "Check · claims_cited: open" in t
+    pops = [p.proto.popover.label for p in at.get("popover")]
+    assert pops.count("Accept with a reason") == 2             # the step and tone_voice only
+    assert "can't be accepted" in t                           # claims_cited: Resolve only
+    assert "Try again" in [b.label for b in at.button]        # the step's Resolve

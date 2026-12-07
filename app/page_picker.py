@@ -110,6 +110,12 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
             continue
         rep = _report(path.parent) if built else {}
         dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
+        status = ((idx.get("status") if isinstance(idx.get("status"), str) else None)
+                  or rep.get("status") or dec.get("status"))
+        if ptype == "overview" and built and status in ("auto_released", "exception"):
+            from app import issues_view          # every issue resolved or accepted = released
+            eff = issues_view.effective_for(slug, root, rep)
+            status = (eff or {}).get("status") or status
         label = ("Overview" if ptype == "overview" else
                  review.scope_label({"scope": scope}, seg, labels) or ptype.replace("_", " "))
         out.append({"key": f"{ptype}:{scope}", "label": label, "page_type": ptype,
@@ -117,8 +123,7 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
                     else None,
                     "switch": None,
                     "scope": scope, "path": path, "built": built,
-                    "status": (idx.get("status") if isinstance(idx.get("status"), str) else None)
-                    or rep.get("status") or dec.get("status"),
+                    "status": status,
                     "score": idx["score"] if isinstance(idx.get("score"), (int, float))
                     and not isinstance(idx.get("score"), bool)
                     and math.isfinite(idx["score"]) else _score(rep),

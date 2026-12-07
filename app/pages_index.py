@@ -73,6 +73,11 @@ def programme_rows(progs: list[dict], root=ROOT) -> list[dict]:
         dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
         st = rep.get("status") or dec.get("status")
         log, broken = _log(slug, root)
+        if built and st in ("auto_released", "exception") and not broken:
+            # every issue resolved or accepted = released, with no rebuild (2026-12-07)
+            from app import issues_view
+            eff = issues_view.effective_for(slug, root, rep, log)
+            st = (eff or {}).get("status") or st
         rows.append({
             "programme": slug, "name": prog.get("name") or slug, "degree": prog.get("degree") or "",
             "page_id": f"{slug}__overview", "built": built, "path": path if built else None,
@@ -80,7 +85,7 @@ def programme_rows(progs: list[dict], root=ROOT) -> list[dict]:
                        else "status unknown"),
             "score": _score(rep) if built else None, "built_at": rep.get("built_at"),
             "reason": dec.get("reason") or "",
-            "blockers": _blockers(rep, root) if built else [],
+            "blockers": _blockers(rep, root) if built and st != "auto_released" else [],
             "open_items": exception_view.merge_causes(open_exceptions(log)),
             "log_broken": broken, "url": prog.get("hub_url") or None,
             # kept for screens that read a page row
