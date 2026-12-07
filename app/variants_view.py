@@ -133,8 +133,37 @@ def _cell_state(c: dict, interest: str, stage: str, checked: set[str]) -> tuple[
     return "pass", 0, False
 
 
-def results_from_report(report) -> list[dict]:
-    """The kept round's check results of a report.json as plain {name, status, issues} rows;
+def _when(text):
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def _layout_shift_row(report, recheck) -> dict | None:
+    """The layout-shift gate's latest word on the page's views: the Lighthouse audit in
+    report.json, or recheck.json's row when that is newer (a recheck audits again)."""
+    row, at = None, None
+    lh = report.get("lighthouse") if isinstance(report, dict) else None
+    ls = lh.get("no_layout_shift") if isinstance(lh, dict) else None
+    if isinstance(ls, dict) and ls.get("status") in ("pass", "fail", "not_run"):
+        row, at = {"name": "no_layout_shift", "status": ls["status"],
+                   "issues": [str(i) for i in ls.get("issues") or []]}, _when(lh.get("at"))
+    for c in (recheck.get("checks") or []) if isinstance(recheck, dict) else []:
+        if isinstance(c, dict) and c.get("name") == "no_layout_shift" \
+                and c.get("status") in ("pass", "fail", "not_run"):
+            t = _when(recheck.get("checked_at"))
+            if row is None or (t is not None and (at is None or t > at)):
+                row = {"name": "no_layout_shift", "status": c["status"],
+                       "issues": [str(i) for i in c.get("issues") or []]}
+    return row
+
+
+def results_from_report(report, recheck=None) -> list[dict]:
+    """The kept round's check results of a report.json as plain {name, status, issues} rows,
+    plus the layout-shift gate (report.json's Lighthouse audit, or recheck.json when newer);
     [] when there is no usable report or no recorded kept round (every cell then reads "not run")."""
     from app.loop_view import kept_round
     rnd = kept_round(report) if isinstance(report, dict) else None
@@ -144,7 +173,8 @@ def results_from_report(report) -> list[dict]:
             out.append({"name": g["name"], "status": _status_of(g),
                         "issues": [str(i) for i in g.get("issues") or []],
                         "view_labels": g.get("view_labels")})
-    return out
+    shift = _layout_shift_row(report, recheck) if rnd else None
+    return out + [shift] if shift else out
 
 
 # ---------- the map ----------

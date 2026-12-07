@@ -671,3 +671,47 @@ def test_a_hostile_live_param_is_ignored(root, page):   # noqa: F811
     body = _html(_run(root, screen="workspace", page=SLUG, pz_live="<script>x</script>"))
     assert "<script>x" not in body and not _live_file(root).exists()
     assert resolve_nav({"pz_live": "../x", "pz_unlive": "a b"}, {"how": 1}, set())["live"] is None
+
+
+# ---------- Task F 3: the layout gate reaches the journey map ----------
+
+def _kept(passing=True):
+    return {"kept_round": 1, "rounds": [{"round": 1, "gates": [
+        {"name": "du", "status": "pass", "issues": [], "view_labels": ALL_LABELS}]}]}
+
+
+def _by(page, rep, recheck=None):
+    res = VV.results_from_report(rep, recheck)
+    return {(c["interest"], c["stage"]): c["status"] for c in cells(jm(page, results=res))}
+
+
+def test_layout_shift_in_one_view_marks_that_cell_failed(page):
+    rep = {**_kept(), "lighthouse": {"at": "2026-12-07T10:00:00+00:00", "no_layout_shift": {
+        "status": "fail", "issues": ["view cost × deciding (mobile): layout shift 0.3 is above 0.1"]}}}
+    by = _by(page, rep)
+    assert by[("cost", "deciding")] == "fail"          # RED before: the map never read the gate
+    assert by[("cost", "exploring")] == "pass"
+
+
+def test_a_newer_passing_recheck_clears_the_cell_and_an_older_one_does_not(page):
+    rep = {**_kept(), "lighthouse": {"at": "2026-12-07T10:00:00+00:00", "no_layout_shift": {
+        "status": "fail", "issues": ["view cost × deciding (mobile): layout shift 0.3 is above 0.1"]}}}
+    newer = {"checked_at": "2026-12-07T11:00:00+00:00",
+             "checks": [{"name": "no_layout_shift", "status": "pass", "issues": []}]}
+    older = {**newer, "checked_at": "2026-12-07T09:00:00+00:00"}
+    assert _by(page, rep, newer)[("cost", "deciding")] == "pass"
+    assert _by(page, rep, older)[("cost", "deciding")] == "fail"
+    # a newer failing recheck turns a passing report's cell red
+    ok = {**_kept(), "lighthouse": {"at": "2026-12-07T08:00:00+00:00",
+                                    "no_layout_shift": {"status": "pass", "issues": []}}}
+    bad = {"checked_at": "2026-12-07T09:00:00+00:00", "checks": [{
+        "name": "no_layout_shift", "status": "fail",
+        "issues": ["view cost × deciding (desktop): layout shift 0.4 is above 0.1"]}]}
+    assert _by(page, ok, bad)[("cost", "deciding")] == "fail"
+
+
+def test_a_layout_gate_that_did_not_run_never_turns_a_cell_into_a_pass_or_a_fail(page):
+    rep = {**_kept(), "lighthouse": {"no_layout_shift": {"status": "not_run", "issues": []}},}
+    assert set(_by(page, rep).values()) == {"pass"}     # other checks decide; not_run is no tick
+    bad_recheck = {"checked_at": "x", "checks": "oops"}
+    assert VV.results_from_report(_kept(), bad_recheck) == VV.results_from_report(_kept())
