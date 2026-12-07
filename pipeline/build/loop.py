@@ -1704,10 +1704,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                            "status": "not_run" if status(seo_now) == "not_run"
                            or seo_now.score is None
                            else "pass" if seo_now.score >= 100 else "fail"})
+        from pipeline.lighthouse import without_switched_off
+        shown_cfg = without_switched_off(build_cfg)       # Lighthouse off: its rows are not "not run"
         rnd["groups"] = group_checks(
             [{"name": g["name"], "status": g["status"]} for g in rnd["gates"]]
             + [{k: v for k, v in r.items()} for r in score_rows],
-            build_cfg.get("check_groups") or [], build_cfg.get("checks"), "variants" in page)
+            shown_cfg.get("check_groups") or [], shown_cfg.get("checks"), "variants" in page)
         rnd["refinement"] = refinement(page, build_cfg)
         rnd["diagnosis"] = diagnose(rnd, page, build_cfg, rules, settings)
         weak = weak_sections(rnd["refinement"], build_cfg)

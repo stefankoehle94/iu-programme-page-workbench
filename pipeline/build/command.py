@@ -412,11 +412,14 @@ def recheck_page(page_id: str, *, root: Path = ROOT, lighthouse: bool = True,
                        min_fit=kw_cfg.get("min_fit"), fit=fit, build_cfg=build_cfg,
                        programme_name=programmes[slug]["name"]) + [fit]
     lh_note = "not asked"
-    if lighthouse:
+    from pipeline.lighthouse import lighthouse_enabled, load_lighthouse_config
+    cfg = load_lighthouse_config()
+    if lighthouse and not lighthouse_enabled(cfg):     # switched off (the user 2026-12-07): no audit,
+        lh_note = "switched off"                       # no row, no gate; never "not run"
+    elif lighthouse:
         from pipeline.checks.lighthouse import (check_lighthouse, check_no_layout_shift,
                                                 load_result)
-        from pipeline.lighthouse import audit_built_page, load_lighthouse_config
-        cfg = load_lighthouse_config()
+        from pipeline.lighthouse import audit_built_page
         base = root / "data" / "pages" / slug
         rel = "" if folder == base else str(folder.relative_to(base))
         try:
@@ -494,7 +497,9 @@ def layout_gate_without_audit(page_id: str, root: Path | None = None) -> bool:
     is on disk (a result of another page or live set is "not run"), so a page with variations
     gets the "Layout not checked" card instead of silence. True when report.json changed."""
     from pipeline.checks.lighthouse import check_no_layout_shift, load_result
-    from pipeline.lighthouse import load_lighthouse_config
+    from pipeline.lighthouse import lighthouse_enabled, load_lighthouse_config
+    if not lighthouse_enabled():        # switched off: nothing was meant to run, no card opens
+        return False
     root = Path(root or ROOT)
     slug, entry = _page_entry(page_id, root)
     folder = _page_folder(entry, root)
@@ -643,13 +648,16 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
     failures; a revised page that is no longer released is thrown away (the earlier page is
     kept). The result goes into report.json["lighthouse"]; logged with request_id."""
     from pipeline.checks.lighthouse import check_lighthouse, check_no_layout_shift, load_result
-    from pipeline.lighthouse import audit_built_page, load_lighthouse_config
+    from pipeline.lighthouse import audit_built_page, lighthouse_enabled, load_lighthouse_config
     root = Path(root)
     slug, entry = _page_entry(page_id, root)
     folder = _page_folder(entry, root)
     if not (folder / "report.json").is_file():
         raise ValueError(f"{page_id} is not built")
     cfg = load_lighthouse_config()
+    if not lighthouse_enabled(cfg):     # switched off (the user 2026-12-07): no audit, no fix round,
+        return {"request_id": page_id, "status": "switched_off", "audit": "switched off",  # no log
+                "fixable": [], "revised": None}
     base = root / "data" / "pages" / slug
     rel = "" if folder == base else str(folder.relative_to(base))
 

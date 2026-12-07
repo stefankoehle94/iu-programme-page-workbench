@@ -1,6 +1,13 @@
 # Lighthouse on every built page, locally (user request 2026-12-02). Run: make lighthouse.
 # Lighthouse is pinned in package.json (npm ci). It uses Playwright's Chromium.
 
+# Master switch (the user 2026-12-07: "put them on the side under a 'not implemented' flag and
+# dont run them"). false = Lighthouse and the layout-shift gate (no_layout_shift) run nowhere
+# (build, recheck, lighthouse_fix); the two checks are listed as "Not implemented", never "not
+# run", never block a release, and the "Layout not checked" card does not open. true = the
+# old behaviour. The code stays (kept for docs/lighthouse.md).
+enabled: false
+
 form_factors: [mobile, desktop]
 categories: [performance, accessibility, best-practices, seo]
 

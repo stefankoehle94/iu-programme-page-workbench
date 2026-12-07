@@ -1,4 +1,5 @@
 """Lighthouse on every built page, locally (user request 2026-12-02). Config: config/lighthouse.yaml.
+Switched off since 2026-12-07 (`enabled: false`); the code is kept for docs/lighthouse.md.
 
 A local server serves each overview page exactly as built at /audit/<slug>/, Lighthouse
 (pinned in package.json, run with Playwright's Chromium) checks it for mobile and desktop, and
@@ -36,6 +37,40 @@ METRICS = {"lcp_ms": "largest-contentful-paint", "cls": "cumulative-layout-shift
 
 def load_lighthouse_config(path: Path | None = None) -> dict:
     return load_yaml(path or CONFIG)
+
+
+def lighthouse_enabled(cfg: dict | None = None) -> bool:
+    """The master switch (config/lighthouse.yaml `enabled`, the user 2026-12-07). Off = Lighthouse
+    and the layout-shift gate run nowhere and their checks are listed as "Not implemented".
+    A config without the key keeps the old behaviour (on). Every reader goes through here."""
+    cfg = cfg if isinstance(cfg, dict) else load_lighthouse_config()
+    return cfg.get("enabled", True) is not False
+
+
+def not_implemented_rows(build_cfg: dict | None) -> list[dict]:
+    """The catalogue rows (build.yaml `checks`, flag needs_lighthouse) that are switched off:
+    [{key, label}] in catalogue order; [] while Lighthouse is on."""
+    if lighthouse_enabled():
+        return []
+    return [{"key": k, "label": str(c.get("label") or k)}
+            for k, c in ((build_cfg or {}).get("checks") or {}).items()
+            if isinstance(c, dict) and c.get("needs_lighthouse")]
+
+
+def without_switched_off(build_cfg: dict) -> dict:
+    """build_cfg without the switched-off catalogue rows and without the check groups they leave
+    empty, so they are neither run, nor "not run", nor counted. Unchanged while Lighthouse is on."""
+    off = {r["key"] for r in not_implemented_rows(build_cfg)}
+    if not off:
+        return build_cfg
+    groups = []
+    for g in build_cfg.get("check_groups") or []:
+        keep = [c for c in g.get("checks") or [] if c not in off]
+        if keep or not (g.get("checks") or []):
+            groups.append({**g, "checks": keep})
+    return {**build_cfg,
+            "checks": {k: c for k, c in (build_cfg.get("checks") or {}).items() if k not in off},
+            "check_groups": groups}
 
 
 def find_chrome(cfg: dict, env: dict | None = None) -> str | None:
@@ -386,6 +421,9 @@ def main(argv=None) -> int:
     ap.add_argument("--programme", help="only this programme slug")
     a = ap.parse_args(argv)
     cfg = load_lighthouse_config()
+    if not lighthouse_enabled(cfg):
+        print("Lighthouse is switched off (config/lighthouse.yaml enabled: false): not run.")
+        return 0
     if not LIGHTHOUSE_BIN.exists():
         print("Lighthouse is not installed: run `npm ci` (or `make setup`).")
         return 2

@@ -270,6 +270,7 @@ def test_workbench_row_maps_an_unknown_status_to_not_run_and_follows_the_catalog
     from pipeline.build.inputs import load_build_config
     doc = _doc(tmp_path, cfg)
     bcfg = load_build_config()
+    cfg = {**cfg, "enabled": True}           # the shipped config has Lighthouse switched off
     rows = collapse([r for r in check_rows({}, doc, cfg, has_variants=True)
                      if r["name"] != "build_checks"], bcfg)
     assert not [r for r in rows if r.get("name") == "no_layout_shift"]        # passes: hidden
