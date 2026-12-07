@@ -44,6 +44,12 @@ def keyword_check(html: str, slug: str, keywords_dir: Path | None = None,
     """The keyword check for one page. 'No research yet' and 'the user dropped every
     keyword' are both 'not run', each with its own reason."""
     from pipeline.checks.text import check_keywords, not_run
+    from pipeline.decisions import safe_slug
+    try:
+        safe_slug(slug)
+    except ValueError:      # a saved page or pattern without a programme: nothing to look for
+        return not_run("keywords", "score", "this page has no programme, so there are no "
+                       "keywords to look for", {})
     kws = page_keywords(slug, keywords_dir, decisions)
     picked = [k for k in _keyword_file(slug, keywords_dir).get("keywords", []) if k.get("keyword")]
     if not kws and picked:
