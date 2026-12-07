@@ -31,7 +31,7 @@ from pipeline import decisions as decisionlog  # noqa: E402
 from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
-from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (variants_view, advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -597,9 +597,59 @@ def workspace_screen() -> None:
     if slug and rows[slug]["built"]:          # full content width; R3: preview, then detail
         st.subheader("The page")
         page_preview(progs[slug], rows[slug])
+        personalisation_section(slug, rows[slug])
         why_this_page(slug)
         with st.expander("Inputs"):                                      # decision 5
             page_data_panel(progs[slug], nested=True)
+
+
+def personalisation_section(slug: str, row: dict) -> None:
+    """Journey map with one link per view (task E1, mockup approved 2026-12-06): only for a
+    built page whose page.json has `variants`. Nothing is drawn for any other page, and a
+    page.json or spec that cannot be read draws nothing (never a guess)."""
+    from pipeline.build.request import load_page_types
+    from pipeline.build.safe_path import segment
+    try:
+        folder = PAGES / segment(slug)
+        page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
+        spec = read_yaml(ROOT / "config" / "personalisation.yaml")
+        if not (isinstance(page, dict) and page.get("variants") and isinstance(spec, dict)):
+            return
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8")) \
+            if (folder / "report.json").is_file() else {}
+    except (OSError, ValueError):
+        return
+    interest, stage, arms = variants_view.pick_view(page, st.session_state.get("view"),
+                                                    st.session_state.get("arm"))
+    st.subheader("Personalisation")
+    st.caption("One version per interest and stage. Click a cell to see exactly that version. "
+               "Everything here is read from config/personalisation.yaml and this page's variants.")
+    try:
+        m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
+                                      selected=(interest, stage), arms=arms,
+                                      page_types=load_page_types(ROOT))
+        cond = variants_view.view_conditions(spec, interest, stage, page=page,
+                                             page_types=load_page_types(ROOT))
+        preview = variants_view.preview_html(page, interest, stage, arms)
+    except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
+        st.html(f"<p class='wb-notrun'>not run: the personalisation view could not be built "  # html-safe: type name and message escaped
+                f"({escape(type(e).__name__)}: {escape(str(e))}).</p>")
+        return
+    st.html(variants_view.map_html(m))
+    left, right = st.columns(2, gap="medium")
+    with left:
+        st.html(variants_view.conditions_html(cond))
+        st.html("<p class='wb-small'><b>Test arms</b> (A/B, preview only)</p>"
+                + variants_view.arms_html(page, slug, interest, stage, arms))  # html-safe: built with escape()
+        path = variants_view.try_path(slug, interest, stage)
+        st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code></p>")
+        port = _serve_port()
+        if leads_view.server_up(port):
+            st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
+        else:
+            st.caption("The local page server is not running; start it on the System screen.")
+    with right:
+        show_annotated(preview, "", slug, f"{slug}-view")
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -2159,7 +2209,8 @@ if not st.session_state.get("_nav_from_url"):
                             {s["key"] for s in workflow.load_steps()})
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
-                            ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"])
+                            ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
+                            view=nav["view"], arm=nav["arm"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
@@ -2173,7 +2224,11 @@ def draw_nav() -> None:
     pid = st.session_state.get("pid") if screen == "workspace" else None
     st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
                                **({"pid": pid} if pid else {}),
-                               **({"step": step} if step and screen == "workspace" else {})})
+                               **({"step": step} if step and screen == "workspace" else {}),
+                               **({"view": st.session_state["view"]}
+                                  if screen == "workspace" and page and st.session_state.get("view") else {}),
+                               **({"arm": st.session_state["arm"]}
+                                  if screen == "workspace" and page and st.session_state.get("arm") else {})})
     nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
                                  page, step))
 
