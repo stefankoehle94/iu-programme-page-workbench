@@ -8,7 +8,7 @@ interests:
     needs: []
     # fallback: the default hook when the judge still finds a claim in the writer's at the end
     # (2026-12-07: "begleite sie in schwierigen Lebenslagen" held a page back). A question,
-    # no claim; {programme} = the name, verbatim.
+    # no claim; {programme} = the name, verbatim. Wording approved by the user 2026-12-07 ("keep it and approve it").
     hook: {topic: "the programme in general", from_fields: [], fallback: "Du willst {programme} studieren?"}
     move_up: null
     model_first: {rule: none}
