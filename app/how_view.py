@@ -333,7 +333,8 @@ def journey_dot() -> str:
 def data_loop_dot() -> str:
     """Top: the refresh loop (built). Below: the planned learning loop through the live page."""
     return _dot("TB", [
-        _n("change", "iu.de or an official\\nsource changes", _AGENT),
+        # "daily check" sits in the box: as a label on the return line, the line struck it through
+        _n("change", "Daily check: iu.de or\\nan official source changes", _AGENT),
         _n("rebuild", "Rebuild from new facts,\\ncheck again", _AGENT),
         _n("ok", "Person approves", _PERSON),
         _n("live", "Live page", _AGENT),
@@ -344,7 +345,7 @@ def data_loop_dot() -> str:
         '  { rank=same; win; ab; track; }',
         '  change -> rebuild -> ok -> live [penwidth=1.5];',
         # from the boxes' top edges, so the return line arcs above them instead of through them
-        '  change:n -> live:n [dir=back, label="daily check", constraint=false];',
+        '  change:n -> live:n [dir=back, constraint=false];',
         '  live -> track [style=dashed];',
         '  ab -> track [style=dashed, dir=back];',
         '  win -> ab [style=dashed, dir=back];',
