@@ -208,7 +208,7 @@ def test_plant_gate_still_failing_is_an_issue_and_write_runs(tmp_path):
     out = run(tmp_path, r, all_ok(seo={"check": gate([bad(retry=False, reason="no primary keyword")]),
                                        "tries": 2}))
     assert r.calls == ["research", "facts", "images", "seo", "write"]      # no retry, Write runs
-    assert out["stopped_at"] is None
+    assert out["stopped_at"] == "write"          # released by the checks, but the issue is open
     ex = next(e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))
               if e["exception_kind"] == "step_failed")
     assert "no primary keyword" in ex["reason"] and ex["evidence"]["gate"]["ok"] is False
@@ -218,7 +218,7 @@ def test_retries_stop_at_the_configured_tries(tmp_path):
     r = FakeRunner()
     out = run(tmp_path, r, all_ok(images={"check": gate([bad()]), "tries": 2}))
     assert r.calls == ["research", "facts", "images", "images", "images", "seo", "write"]
-    assert out["stopped_at"] is None            # no stop: the images issue is listed (2026-12-07)
+    assert out["stopped_at"] == "write"         # no stop before Write; the images issue is listed
 
 
 def test_gate_results_are_saved_for_the_workbench(tmp_path):
@@ -350,7 +350,7 @@ def test_real_gates_re_run_only_facts():
 def test_images_exit_1_is_not_re_run(tmp_path):
     r = FakeRunner({"images": 1})
     out = run(tmp_path, r, all_ok(images={"check": gate([OK]), "tries": 1}))
-    assert r.calls.count("images") == 1 and "write" in r.calls and out["stopped_at"] is None
+    assert r.calls.count("images") == 1 and "write" in r.calls and out["stopped_at"] == "write"
 
 
 def test_plant_missing_top_facts_are_one_open_card_and_write_still_runs(tmp_path):

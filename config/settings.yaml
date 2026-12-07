@@ -21,6 +21,11 @@ top_facts_if_present: [professional_recognition]
 # now"). One adapter; "mock" writes data/leads/<programme>.jsonl with "mock": true and nothing
 # leaves the computer. port: the local test server (python -m pipeline.run serve), 127.0.0.1 only.
 leads: {adapter: mock, path: data/leads, port: 8520}
+# Checks about a wrong or unproven fact on the page (the user 2026-12-07: "fact errors must be
+# fixed"): Resolve only, never "Accept with a reason"; every other check can be accepted.
+# (pipeline/build/accepted.py; a missing or broken list falls back to the same names.)
+never_accept: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, external_framing,
+               same_facts_every_view, no_risk_stats, price_label]
 # Step gates (the user 2026-12-04): after each step before Write, a coded "good enough?" check
 # (pipeline/step_gates.py). A step runs again only after something changed (the user
 # 2026-12-04: retrying with the same input is not allowed): only Facts, whose research brings

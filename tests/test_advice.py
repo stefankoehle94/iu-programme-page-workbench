@@ -61,7 +61,6 @@ def test_writer_check_is_the_agents_work():
     a = advice.for_check(row, FIELDS, HOSTS, research=NF)
     assert a["recommendation"] == "Nothing to decide: click Rebuild and the reviser fixes it."
     assert a["missing"] == "A number on the page (2022) is not in the cited facts."
-    assert not advice.needs_user(row)
 
 
 def test_plant_missing_never_shows_ids_or_paths():
@@ -69,15 +68,6 @@ def test_plant_missing_never_shows_ids_or_paths():
            "issues": ["s7: see docs/style_guide.md rule 3: too long"], "open": None}
     a = advice.for_check(row, FIELDS, HOSTS, research=NF)
     assert "s7" not in a["missing"] and "docs/" not in a["missing"] and ".md" not in a["missing"]
-
-
-def test_needs_user_only_for_decisions_the_user_can_make():
-    assert advice.needs_user(_top("top fact is a gap: price"))
-    assert advice.needs_user({"name": "keyword_minimum", "status": "fail",
-                              "open": {"user_action": {"button": "accept_keyword_skip"}}})
-    assert not advice.needs_user({"name": "tone_voice", "status": "fail",
-                                  "open": {"user_action": {"button": "edit_rule"}}})
-    assert not advice.needs_user({"name": "support", "status": "note"})
 
 
 def test_plain_replaces_keys_paths_and_ids():
@@ -170,11 +160,6 @@ def test_two_gaps_name_both_fields():
     row["issues"].append("top fact is a gap: price")
     a = advice.for_check(row, FIELDS, HOSTS, NF)
     assert "Staatliche Anerkennung" in a["recommendation"] and "Preis" in a["recommendation"]
-
-
-def test_gap_row_without_an_open_item_is_still_the_users():
-    assert advice.needs_user({"name": "top_facts", "status": "fail",
-                              "issues": ["top fact is a gap: price"], "open": None})
 
 
 def test_plant_stop_card_speaks_in_labels_and_the_official_page(root):  # noqa: F811

@@ -464,10 +464,18 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
                 status, reason = (rep.get("status") or decision.get("status"),
                                   decision.get("reason", ""))
     if status == "auto_released":
+        if issue_keys:
+            # the build released it, but this run has open issues (a failed step, a missing fact):
+            # nothing to publish yet. The card comes when every issue is resolved or accepted
+            # (pipeline/build/issues.settle); the issue cards stay open.
+            log("▶ Released by the checks, but issues from the steps are open: no publish card yet")
+            _close_run_exceptions(decisions_dir, slug, keep=fb_keep)
+            return {"status": "exception", "stopped_at": "write", "outputs": outputs}
         _exception(decisions_dir, slug, "write", "ready_to_publish",
                    f"The page passed every check and was released ({reason}). Publish it?",
                    {"report": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
-                    else str(path), "open_checks": rep.get("open_checks") or []}, keep=fb_keep)
+                    else str(path), "built_at": rep.get("built_at"),
+                    "open_checks": rep.get("open_checks") or []}, keep=fb_keep)
         return {"status": "ready_to_publish", "stopped_at": None, "outputs": outputs}
     rounds = rep.get("rounds") or []
     kept = next((r for r in rounds if r.get("round") == rep.get("kept_round")),

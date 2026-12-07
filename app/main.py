@@ -752,6 +752,12 @@ def page_detail(prog: dict, row: dict) -> None:
     if not lighthouse_enabled() and isinstance(open_items, list):   # switched off: nothing to act on
         open_items = [i for i in open_items if not (isinstance(i, dict)
                                                     and i.get("name") in page_checks.SWITCHED_OFF)]
+    # the page's one issue list (pipeline/build/issues.py): only a real issue is an open item here;
+    # a check that doesn't apply (not run, not required) stays a quiet row (2026-12-07 B2)
+    eff = issues_view.effective_for(slug, ROOT, rep, page_id=row["page_id"]) or {"issues": []}
+    check_issue = {i["name"]: i for i in eff["issues"] if i["kind"] == "check"}
+    if isinstance(open_items, list):
+        open_items = [i for i in open_items if isinstance(i, dict) and i.get("name") in check_issue]
     checks = page_checks.merge_open(checks, open_items)
     try:
         bcfg = load_yaml("config/build.yaml")
@@ -763,10 +769,14 @@ def page_detail(prog: dict, row: dict) -> None:
     checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
     groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
     from pipeline.build import issues
-    eff0 = issues_view.effective_for(slug, ROOT, rep) or {"issues": []}
-    done = {i["name"] for i in eff0["issues"] if i["state"] == "accepted"}   # accepted: not "needs you"
+    # every open check issue is shown ONCE, as its check row with its own Resolve and Accept
+    # (_failed_check); the row of a catalogue group also carries its further open members
+    def _members(c):
+        return [c["name"]] + [m["name"] for m in c.get("more_open") or []]
     needs = [c for g in groups for c in g["rows"]
-             if advice.needs_user(c) and c["name"] not in done]    # the user's decisions only
+             if any((check_issue.get(n) or {}).get("state") == "open" for n in _members(c))]
+    row_names = {n for g in groups for c in g["rows"] for n in _members(c)}
+    done = {n for n, i in check_issue.items() if i["state"] == "accepted"}   # accepted: not open
     built = rep.get("built_at") if isinstance(rep, dict) else None
     # one header sentence; the rest under "Read more about this page" (design doc §2)
     st.html(page_checks.page_sentence(row["status"], _open_count(row, rep, checks, row["page_id"]), len(needs),
@@ -790,14 +800,12 @@ def page_detail(prog: dict, row: dict) -> None:
     pid = row["page_id"]
     rep = rep if isinstance(rep, dict) else {}
     what_the_agents_did(slug, rep, bcfg)
-    eff = issues_view.effective_for(slug, ROOT, rep) or {"issues": []}
-    if eff.get("how") == "settled" and issues.settle(
-            DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json"):
+    if issues.settle(DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json"):
         st.rerun()                  # every issue resolved or accepted: released, no rebuild
     by_issue = {i["id"]: i for i in eff["issues"]}
     if eff["issues"]:
         st.html(issues_view.header_html(eff))
-    _issue_actions(slug, pid, rep, bcfg, eff, row, {c["name"] for c in needs})
+    _issue_actions(slug, pid, rep, bcfg, eff, row, row_names)
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
     try:
@@ -828,7 +836,7 @@ def page_detail(prog: dict, row: dict) -> None:
     covered = covered_fields(row["open_items"])        # single gap cards folded into the one card
     items = [e for e in row["open_items"]
              if not loop_view.superseded(e, rep, stop_enabled=stop_leads) and not folded(e, covered)
-             and e.get("exception_kind") not in ("step_failed", "not_built")]   # in the issue list
+             and not _in_issue_list(e, eff)]
     # R1: one primary per screen. The stop card's (enabled) action or something that waits
     # leads; else the first check that needs the user; else Rebuild this page.
     first_need = (None if items or stop_leads else
@@ -888,7 +896,7 @@ def page_detail(prog: dict, row: dict) -> None:
         _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents,
                       (rep, bcfg, eff, by_issue))
     agents = [c for c in ordered if c["status"] in ("fail", "not_run", "note") and c not in needs
-              and not _accepted(by_issue, c["name"])]
+              and not any(n in done for n in _members(c))]
     if agents:                                        # the user 2026-12-03: not the user's work
         with st.expander(f"The agents handle these · {len(agents)}"):
             st.caption("Not your work: Rebuild runs the reviser and the checks again on these.")
@@ -1180,8 +1188,17 @@ def source_checks_tab() -> None:
         _overrule_buttons([r], "sc")
 
 
-def _accepted(by_issue: dict, name: str) -> bool:
-    return (by_issue.get(f"check:{name}") or {}).get("state") == "accepted"
+def _in_issue_list(e: dict, eff: dict) -> bool:
+    """A decision-log card the page's issue list already shows (a failed step, a missing fact)."""
+    kind = e.get("exception_kind")
+    if kind in ("step_failed", "not_built"):
+        return True
+    if kind in ("missing_facts", "top_fact_gap"):
+        fields = ({f.get("key") for f in (e.get("evidence") or {}).get("fields") or []
+                   if isinstance(f, dict)} if kind == "missing_facts" else
+                  {(e.get("evidence") or {}).get("field") or str(e.get("subject", "")).removeprefix("field:")})
+        return bool(fields & {i["name"] for i in eff.get("issues") or [] if i["kind"] == "fact"})
+    return False
 
 
 def _accept_box(slug: str, pid: str, i: dict, rep: dict, bcfg: dict, eff: dict, key: str) -> None:
@@ -1213,33 +1230,52 @@ def _accept_box(slug: str, pid: str, i: dict, rep: dict, bcfg: dict, eff: dict, 
 
 
 def _issue_actions(slug: str, pid: str, rep: dict, bcfg: dict, eff: dict, page_row: dict,
-                   shown: set) -> None:
-    """The open facts and steps of the page's issue list, each with its Resolve and its Accept,
-    and the open checks the rows below don't act on (the agents' own: Rebuild; every open
-    check can be accepted). A check that needs you has its row, with Accept, below."""
+                   row_names: set) -> None:
+    """The open facts and steps of the page's issue list (and a score issue that has no check
+    row), each once, with its Resolve and its Accept. An open check is its row below
+    (_failed_check). A missing fact is answered in the missing-facts form (one per card), else
+    researched again or proven with an upload."""
     row = {"programme": slug, "open_items": page_row["open_items"]}
+    labels = {f["key"]: f.get("label") or f["key"] for f in _cfg("config/fact_fields.yaml").get("fields") or []}
+    forms = set()
     for i in eff.get("issues") or []:
-        if i["state"] != "open" or (i["kind"] == "check" and i["name"] in shown):
+        if i["state"] != "open" or (i["kind"] == "check" and i["name"] in row_names):
             continue
+        card = i.get("card") or {}
+        key = f"is-{card.get('id') or i['id']}-{i['name']}"
         with st.container(key=f"wb-issue-{i['id']}"):
             text, act = st.columns([3, 2], vertical_alignment="center")
+            name = labels.get(i["name"], page_checks.NAMES.get(i["name"], i["name"])) \
+                if i["kind"] != "step" else i["name"].capitalize()
             text.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Needs you')} "
-                      f"<b>{escape(issues_view.KIND_WORD.get(i['kind'], ''))} · "
-                      f"{escape(str(i['name']))}</b>: {escape(str(i['reason']))}</p>")
+                      f"<b>{escape(issues_view.KIND_WORD.get(i['kind'], ''))} · {escape(str(name))}</b>: "
+                      f"{escape(str(i['reason']))}</p>")
             with act:
-                key = f"is-{(i.get('card') or {}).get('id') or i['id']}"
                 if i["kind"] == "step":
                     _open_action("rebuild", i["action"].get("label") or "Try again",
                                  {"name": i["name"]}, row, pid, key, "secondary")
-                elif i["kind"] == "check":
-                    button = i["action"].get("button")
-                    _open_action(button if button in page_checks.ACTIONS else "rebuild",
-                                 i["action"].get("label") or "Rebuild this page",
-                                 {"name": i["name"], "open": i["item"]}, row, pid, key, "secondary")
+                elif i["kind"] == "check":      # e.g. the score target: no check row of its own
+                    _open_action("rebuild", i["action"].get("label") or "Rebuild the page",
+                                 {"name": i["name"]}, row, pid, key, "secondary")
                 else:
-                    st.caption("Resolve: answer it in the card below, or run the page again "
-                               "after adding the source.")
+                    ask = card.get("exception_kind") == "missing_facts" and any(
+                        f.get("key") == i["name"] and f.get("authority") != "external"
+                        for f in (card.get("evidence") or {}).get("fields") or [])
+                    if ask:
+                        st.caption("Resolve: answer it in the form below.")
+                    else:
+                        _open_action("rebuild", "Research again", {"name": i["name"]}, row, pid,
+                                     key, "secondary")
+                        _open_action("upload_source", "Upload the page that shows it",
+                                     {"name": i["name"], "issues": [f"top fact is a gap: {i['name']}"]},
+                                     row, pid, f"{key}-up", "secondary")
                 _accept_box(slug, pid, i, rep, bcfg, eff, key)
+        if i["kind"] == "fact" and card.get("exception_kind") == "missing_facts" \
+                and card["id"] not in forms and any(
+                    f.get("authority") != "external" for f in (card.get("evidence") or {}).get("fields") or []):
+            forms.add(card["id"])
+            with st.container(key=f"wb-exc-pd-{card['id']}"):
+                _missing_facts_form(slug, card, f"pd-{card['id']}", False)
 
 
 def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
@@ -1269,9 +1305,10 @@ def _failed_check(c: dict, row: dict, pid: str, group_of: dict | None = None,
         _check_buttons(m, row, pid, page_checks.explain_open(m["open"]))
     if accept_ctx:                                  # Resolve above, Accept (with a reason) here
         rep_, bcfg_, eff_, by_ = accept_ctx
-        i = by_.get(f"check:{c['name']}")
-        if i and i["state"] == "open":
-            _accept_box(row["programme"], pid, i, rep_, bcfg_, eff_, f"fc-{c['name']}")
+        for part in [c] + list(c.get("more_open") or []):
+            i = by_.get(f"check:{part['name']}")
+            if i and i["state"] == "open":
+                _accept_box(row["programme"], pid, i, rep_, bcfg_, eff_, f"fc-{part['name']}")
     st.html(page_checks.read_more_html(c, x, keywords=kws, sentences=sents))
 
 

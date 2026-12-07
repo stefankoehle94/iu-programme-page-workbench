@@ -162,10 +162,15 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
     # ---- checks
     ok = _check_accepts(decisions, report, cfg, page_id, inputs_fp)
     gap_fields = {i["name"] for i in out if i["kind"] == "fact"}
+    required = cfg.get("required_checks")
+    excused = {e.get("check") for e in dec.get("excused_not_run") or [] if isinstance(e, dict)}
     for it in report.get("open_checks") or []:
         if not isinstance(it, dict) or not it.get("name"):
             continue
         n = it["name"]
+        if it.get("status") == "not_run" and (n in excused or (
+                required is not None and n not in required)):
+            continue          # it doesn't apply to this page (or its gap decides): not an issue
         if n == "top_facts" and gap_fields:               # the fact issues are this check
             continue
         act = it.get("user_action") if isinstance(it.get("user_action"), dict) else {}
@@ -195,39 +200,56 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
     return out
 
 
+def _score_total(report: dict):
+    rounds = report.get("rounds") or []
+    kept = report.get("kept_round") or report.get("passed_round") or len(rounds)
+    return ((rounds[kept - 1].get("score") or {}).get("total")
+            if rounds and isinstance(kept, int) and 0 < kept <= len(rounds) else None)
+
+
 def effective(report: dict | None, decisions: list[dict] | None, *, slug: str, page_id: str,
               inputs_fp: str | None = None, build_cfg: dict | None = None,
               target_score: float | None = None) -> dict:
-    """{status, green, how, issues, open}. status is the report's own status, or "auto_released"
-    when the build blocked the page and every issue is now accepted or resolved. how: "build" |
-    "settled" | None."""
+    """{status, green, how, issues, open, built_at}. status is the report's own status, or
+    "auto_released" when the build blocked the page and every issue is now accepted or resolved.
+    A page the build released is shown released only while no step, fact or stale accept is open (a
+    card it was released with, such as readability, is listed but doesn't block). how: "build" | "settled" | None."""
     report = report if isinstance(report, dict) else {}
+    cfg = build_cfg or {}
     dec = report.get("decision") if isinstance(report.get("decision"), dict) else {}
     status = report.get("status") or dec.get("status")
     items = issue_list(report, decisions, slug=slug, page_id=page_id, inputs_fp=inputs_fp,
-                       build_cfg=build_cfg)
+                       build_cfg=cfg)
+    res = {"status": status, "green": False, "how": None, "issues": items,
+           "built_at": report.get("built_at")}
+    blocked = status == "exception" and COVERS.get(dec.get("blocked_by"))
+    total = _score_total(report)
+    if blocked and target_score is not None and isinstance(total, (int, float)) \
+            and total < target_score and not any(i["state"] == "open" for i in items):
+        # every listed issue is settled but the score still isn't there: its own issue (M2)
+        a = _check_accepts(decisions or [], report, cfg, page_id, inputs_fp).get("score_target")
+        items.append({"id": "check:score_target", "kind": "check", "name": "score_target",
+                      "state": "accepted" if a else "open", "acceptable": True,
+                      "reason": f"The score is {total:g}, the target is {target_score:g}.",
+                      "action": {"label": "Rebuild the page", "button": "rebuild"}, "also": [],
+                      "item": None, "card": None,
+                      "accepted": {"decision_id": a.get("id"), "reason": a.get("reason")} if a else None})
     open_ = [i for i in items if i["state"] == "open"]
-    run_open = [i for i in open_ if i["kind"] in ("step", "fact")]
-    res = {"status": status, "green": False, "how": None, "issues": items, "open": len(open_)}
+    res["open"] = len(open_)
     if status == "auto_released":
-        # what the build released stays released, unless a step or a fact is still an open issue
-        if not run_open:
-            res.update(green=True, how="build")
-        else:
+        # the build released it, and a card it released with (readability) doesn't block. What
+        # does: an open step or fact, or an accept that no longer holds (changed text / inputs)
+        stops = [i for i in open_ if i["kind"] != "check" or i["item"] is None]
+        res["blocks_release"] = [i["id"] for i in stops]
+        if stops:
             res["status"] = "exception"
+        else:
+            res.update(green=True, how="build")
         return res
-    covers = COVERS.get(dec.get("blocked_by"))
-    if status != "exception" or not covers or open_ or not any(i["kind"] in covers for i in items):
+    if not blocked or open_ or not any(i["kind"] in blocked for i in items):
         return res
     if (report.get("fresh_check") or {}).get("agree") is False:
         return res                                        # the fresh read still disagrees
-    if target_score is not None and not any(i["name"] == "readability" for i in items):
-        rounds = report.get("rounds") or []
-        kept = report.get("kept_round") or report.get("passed_round") or len(rounds)
-        total = ((rounds[kept - 1].get("score") or {}).get("total")
-                 if rounds and isinstance(kept, int) and 0 < kept <= len(rounds) else None)
-        if not isinstance(total, (int, float)) or total < target_score:
-            return res                                    # the score isn't there: not green
     res.update(status="auto_released", green=True, how="settled")
     return res
 
@@ -286,11 +308,27 @@ def accept_fact(decisions_dir: Path, slug: str, field: str, reason, *, who: str 
                            evidence={"accepted": f"fact:{field}"})
 
 
+def _covered(log: list[dict], built_at) -> bool:
+    """A ready-to-publish card for THIS build exists (open or closed: published, declined)."""
+    built = _when(built_at)
+    for d in log:
+        if d.get("action") != "exception" or d.get("exception_kind") != "ready_to_publish":
+            continue
+        if (d.get("evidence") or {}).get("built_at") == built_at:
+            return True
+        at = _when(d.get("at"))
+        if built and at and at >= built:
+            return True
+    return False
+
+
 def settle(decisions_dir: Path, slug: str, eff: dict, *, report_path: str = "") -> bool:
-    """When effective() says the page is green by the user's decisions (how == "settled"): close
-    the verdict cards (release_blocked, hard_fail_3x) and open ONE "ready to publish" card, as a
-    build that released the page would. Idempotent. Returns whether it logged anything."""
-    if not (eff.get("green") and eff.get("how") == "settled"):
+    """When the page is green and the user's decisions made it so (some issue is accepted): close
+    the verdict cards (release_blocked, hard_fail_3x) and open ONE "ready to publish" card for
+    this build, as a build that released the page would. Idempotent: a card for this build,
+    open or closed, is never made twice. Returns whether it logged anything."""
+    items = eff.get("issues") or []
+    if not eff.get("green") or not items or all(i["state"] == "open" for i in items):
         return False
     log = load_decisions(decisions_dir, slug)
     live = open_exceptions(log)
@@ -300,16 +338,16 @@ def settle(decisions_dir: Path, slug: str, eff: dict, *, report_path: str = "") 
             append_decision(decisions_dir, slug, step=e["step"], subject=e["subject"],
                             action="resolve", who="pipeline", overrules=e["id"],
                             reason="Every issue is resolved or accepted: the page is released.",
-                            evidence={"issues": [i["id"] for i in eff["issues"]]})
+                            evidence={"issues": [i["id"] for i in items]})
             did = True
-    if not any(e.get("exception_kind") == "ready_to_publish" for e in live):
+    if not _covered(log, eff.get("built_at")):
         append_decision(decisions_dir, slug, step="write", subject="run:write", action="exception",
                         exception_kind="ready_to_publish", who="pipeline",
                         reason="Every issue on the page is resolved or accepted, so it is "
                                "released without a rebuild. Publish it?",
-                        evidence={"report": report_path, "issues": [
-                            {"id": i["id"], "state": i["state"],
-                             "reason": (i.get("accepted") or {}).get("reason")}
-                            for i in eff["issues"]]})
+                        evidence={"report": report_path, "built_at": eff.get("built_at"),
+                                  "issues": [{"id": i["id"], "state": i["state"],
+                                              "reason": (i.get("accepted") or {}).get("reason")}
+                                             for i in items]})
         did = True
     return did

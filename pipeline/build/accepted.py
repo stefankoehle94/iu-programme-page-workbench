@@ -11,7 +11,7 @@ evidence.page is this page (or missing), and
   - it has no evidence.inputs, was made after the last build, and that build had the same
     fingerprint (the Workbench accepts what it was shown).
 Every check can be accepted (the user 2026-12-07: resolve or accept) except the fact-correctness
-gates in FACT_ERRORS (claims_cited, ...): a wrong or unproven fact on the page is fixed, never
+gates in config/settings.yaml never_accept (claims_cited, ...): a wrong or unproven fact on the page is fixed, never
 accepted. An accept that also names evidence.page_text
 holds only while the page text is that text (loop.build_page).
 """
@@ -38,14 +38,23 @@ def _when(text) -> datetime | None:
 
 
 # The checks about a wrong or unproven fact on the page (the user 2026-12-07: "fact errors must be
-# fixed"): Resolve only, never "Accept with a reason". Every other check can be accepted. A
-# code list on purpose: config/build.yaml is a gated file (a change re-runs the prompt gate).
+# fixed"): Resolve only, never "Accept with a reason". Every other check can be accepted. The list
+# is config/settings.yaml `never_accept` (not build.yaml: that file is prompt-gated). A missing or
+# invalid list falls back to this one, never to "everything can be accepted".
 FACT_ERRORS = ("claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-               "external_framing")
+               "external_framing", "same_facts_every_view", "no_risk_stats", "price_label")
+SETTINGS = Path(__file__).resolve().parents[2] / "config" / "settings.yaml"
 
 
-def never_accept() -> set[str]:
-    return set(FACT_ERRORS)
+def never_accept(settings_path: Path | None = None) -> set[str]:
+    from pipeline.util import load_yaml
+    try:
+        listed = load_yaml(settings_path or SETTINGS).get("never_accept")
+    except Exception:                                  # noqa: BLE001 - any broken config: the default
+        listed = None
+    if not isinstance(listed, list) or not listed or not all(isinstance(x, str) and x for x in listed):
+        return set(FACT_ERRORS)
+    return set(listed)
 
 
 def page_text_fingerprint(text: str | None) -> str | None:

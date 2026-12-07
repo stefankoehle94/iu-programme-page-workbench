@@ -5,7 +5,6 @@
       recommendation: the one way out, one sentence; missing: what's missing, one sentence;
       label/button: the action for that way out (the field's own wording: an external fact is
       proven by an official page, never "the IU page")
-  needs_user(row) -> only decisions the user can make (a source, a gap, an accept)
   plain(text, fields) -> no field keys, no file paths, no sentence ids
   why_lines(text, fields) -> at most 3 short plain lines
 Template text from the report only; no model.
@@ -14,8 +13,6 @@ from __future__ import annotations
 
 import re
 
-USER_BUTTONS = {"upload_source", "accept_gap", "accept_keyword_skip", "accept_readability",
-                "open_facts", "report_bug"}      # a pipeline bug: only a person can report it
 _PATH = re.compile(r"\b[\w./-]*?([\w-]+)\.(?:md|ya?ml|json|py)\b")
 _SID = re.compile(r"\b(?:box:|table:)?s\d+\s*:\s*")
 _GAP = re.compile(r"\bgap: ([a-z_]+)")
@@ -72,17 +69,6 @@ def untried(field: str, research) -> bool:
     """Has research not looked for this field yet? (no result recorded for it)"""
     res = ((research or {}).get("results") or {}) if isinstance(research, dict) else {}
     return not isinstance(res.get(field), dict) or not res[field].get("status")
-
-
-def needs_user(row) -> bool:
-    """The user's decision: a missing fact (a gap, with or without an open item) or an action
-    only a person can take. Everything else the agents redo on Rebuild."""
-    if row.get("status") not in ("fail", "not_run"):
-        return False
-    if _fields_of(row):
-        return True
-    act = ((row.get("open") or {}).get("user_action") or {}) if isinstance(row.get("open"), dict) else {}
-    return act.get("button") in USER_BUTTONS
 
 
 def _missing(row, fields) -> str:

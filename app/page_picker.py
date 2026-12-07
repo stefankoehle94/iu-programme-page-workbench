@@ -112,9 +112,10 @@ def our_pages(slug: str, root, layers, sources: list[dict], page_types: dict | N
         dec = rep.get("decision") if isinstance(rep.get("decision"), dict) else {}
         status = ((idx.get("status") if isinstance(idx.get("status"), str) else None)
                   or rep.get("status") or dec.get("status"))
-        if ptype == "overview" and built and status in ("auto_released", "exception"):
+        if built and status in ("auto_released", "exception"):
             from app import issues_view          # every issue resolved or accepted = released
-            eff = issues_view.effective_for(slug, root, rep)
+            eff = issues_view.effective_for(slug, root, rep, page_id=idx.get("request_id")
+                                             if isinstance(idx.get("request_id"), str) else None)
             status = (eff or {}).get("status") or status
         label = ("Overview" if ptype == "overview" else
                  review.scope_label({"scope": scope}, seg, labels) or ptype.replace("_", " "))

@@ -206,8 +206,20 @@ def test_a_fact_error_can_not_be_accepted_resolve_only(dec, name):
 def test_every_other_check_can_be_accepted():
     never = issues.never_accept()
     assert never == {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
-                     "external_framing"} <= set(CFG["check_fixes"])
+                     "external_framing", "same_facts_every_view", "no_risk_stats", "price_label"}
+    assert never <= set(CFG["check_fixes"])
     assert {"tone_voice", "readability", "keyword_fit", "headings"}.isdisjoint(never)
+
+
+def test_a_missing_or_broken_never_accept_list_falls_back_to_the_same_list(tmp_path):
+    from pipeline.build.accepted import FACT_ERRORS, never_accept
+    for body in (None, "never_accept: []", "x: [", "never_accept: oops", "never_accept: [1, 2]"):
+        f = tmp_path / "s.yaml"
+        if body is not None:
+            f.write_text(body)
+        assert never_accept(f if body is not None else tmp_path / "nope.yaml") == set(FACT_ERRORS)
+    f.write_text("never_accept: [only_this]")
+    assert never_accept(f) == {"only_this"}
 
 
 # ---------- (e) an accept holds only while the page is the same ----------
@@ -342,9 +354,152 @@ def test_page_workspace_lists_issues_with_accept_and_no_accept_for_a_fact_error(
                     reason="Images failed (exit 1): bad", evidence={"step": "images"})
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     t = _text(at)
-    assert "3 open issues" in t and "Step · images" in t
-    assert "Check · tone_voice: open" in t and "Check · claims_cited: open" in t
+    assert "3 open issues" in t and "Step · Images" in t
+    assert "Tone &amp; voice" in t or "Tone & voice" in t
+    assert "Every claim is backed" in t     # plain labels, no raw ids
+    assert "Check · tone_voice" not in t                            # each issue once, no id list
     pops = [p.proto.popover.label for p in at.get("popover")]
     assert pops.count("Accept with a reason") == 2             # the step and tone_voice only
     assert "can't be accepted" in t                           # claims_cited: Resolve only
     assert "Try again" in [b.label for b in at.button]        # the step's Resolve
+
+
+# ================= fix round 1 (2026-12-07 review) =================
+
+def test_c1_an_accept_for_other_page_text_does_not_release_a_page_that_still_fails(tmp_path):
+    """PLANT C1: accepted on text A; the rebuild made text B and the check still fails: the page
+    is NOT released and the check is an open check again."""
+    from tests.test_accepted_checks import _missing_keywords_map
+    from tests.test_build_loop import FakeRunner as BuildRunner, run as build_run
+    stale = [{"name": "keyword_minimum", "decision_id": "d1", "reason": "ok",
+              "page_text": "sha256:text-A"}]
+    r = build_run(BuildRunner(), tmp_path=tmp_path, keyword_map=_missing_keywords_map(),
+                  accepted=stale)
+    assert r["status"] == "exception"
+    assert r["report"]["decision"]["blocked_by"] == "gates"
+    assert "keyword_minimum" in {c["name"] for c in r["report"]["open_checks"]}
+    assert r["report"]["accepted_checks"] == []
+
+
+def test_c1_an_accept_for_this_page_text_still_releases(tmp_path):
+    from tests.test_accepted_checks import _missing_keywords_map
+    from tests.test_build_loop import FakeRunner as BuildRunner, run as build_run
+    first = build_run(BuildRunner(), tmp_path=tmp_path, keyword_map=_missing_keywords_map(),
+                      accepted=[{"name": "keyword_minimum", "decision_id": "d1", "reason": "ok"}])
+    fp = first["report"]["page_text_fp"]
+    again = build_run(BuildRunner(), tmp_path=tmp_path, keyword_map=_missing_keywords_map(),
+                      accepted=[{"name": "keyword_minimum", "decision_id": "d1", "reason": "ok",
+                                 "page_text": fp}])
+    assert again["status"] == "auto_released"
+
+
+def test_c1_a_released_report_with_a_stale_accept_is_not_green(dec):
+    r = rep(status="auto_released", blocked_by=None,
+            accepted_checks=[{"name": "tone_voice", "decision_id": "d1", "reason": "ok"}])
+    d = [{"id": "d1", "at": "2026-12-07T09:00:00Z", "who": "user", "action": "accept",
+          "subject": "check:tone_voice", "reason": "ok",
+          "evidence": {"check": "tone_voice", "page": PID, "inputs": FP, "page_text": "sha256:old"}}]
+    got = eff(r, d)
+    assert got["green"] is False and got["status"] == "exception"
+    ok = [{**d[0], "evidence": {**d[0]["evidence"], "page_text": TXT}}]
+    assert eff(r, ok)["green"] is True
+
+
+def test_i1_settle_is_idempotent_even_after_the_card_is_closed(dec):
+    r = rep([item("readability", "accept_readability")])
+    issues.accept_check(dec, "x", r, "readability", "ok", page_id=PID, build_cfg=CFG, inputs_fp=FP)
+    e = eff(r, log(dec))
+    assert issues.settle(dec, "x", e) is True
+    assert [x["exception_kind"] for x in log(dec) if x["action"] == "exception"] == ["ready_to_publish"]
+    card = open_exceptions(log(dec))[0]
+    assert card["evidence"]["built_at"] == r["built_at"]
+    append_decision(dec, "x", step="write", subject="run:write", action="resolve", who="user",
+                    overrules=card["id"], reason="published", evidence={})
+    assert issues.settle(dec, "x", eff(r, log(dec))) is False          # viewed again: no new card
+    assert len([x for x in log(dec) if x.get("exception_kind") == "ready_to_publish"]) == 1
+
+
+def test_i3_a_released_build_with_an_open_step_issue_makes_no_publish_card(tmp_path):
+    report(tmp_path, "auto_released")
+    out = go(tmp_path, FakeRunner({"seo": 2}))
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["step_failed"] and out["status"] == "exception"
+
+
+def test_i4_every_open_fact_issue_has_a_working_action_in_the_page(root):  # noqa: F811
+    p = root / "data/pages" / SLUG / "report.json"
+    r = json.loads(p.read_text())
+    r["decision"] = {**r["decision"], "blocked_by": "top_fact_gap", "top_fact_gaps": ["price", "state_recognition"]}
+    p.write_text(json.dumps(r))
+    append_decision(root / "data/decisions", SLUG, step="facts", subject="run:facts", action="exception",
+                    exception_kind="missing_facts", reason="Missing facts before writing: Price",
+                    evidence={"step": "facts", "fields": [
+                        {"key": "price", "label": "Price", "authority": "iu", "question": "Price?"},
+                        {"key": "state_recognition", "label": "Recognition", "authority": "external",
+                         "question": "Recognised?"}]})
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    assert at.get("form_submit_button")                               # price: the answer form
+    keys = [b.key or "" for b in at.button]
+    assert any(k.startswith("is-") and k.endswith("state_recognition") for k in keys)  # external: research again
+    assert sum(k.endswith("price") for k in keys) == 0               # the answered-by-form fact: no second button
+
+
+def test_m1_a_broken_decision_log_is_never_green(tmp_path):
+    from app import issues_view
+    root = _page_root(tmp_path, open_checks=[item("tone_voice", "edit_rule")])
+    (root / "data/decisions").mkdir(parents=True)
+    (root / "data/decisions/p.jsonl").write_text("{broken\n")
+    assert issues_view.effective_for("p", root, json.loads((root / "data/pages/p/report.json").read_text())) is None
+
+
+def test_m2_the_score_below_target_is_its_own_acceptable_issue(dec):
+    r = rep([item("readability", "accept_readability")], rounds=[{"score": {"total": 70}, "gates": []}],
+            kept_round=1)
+    issues.accept_check(dec, "x", r, "readability", "ok", page_id=PID, build_cfg=CFG, inputs_fp=FP)
+    e = issues.effective(r, log(dec), slug="x", page_id=PID, inputs_fp=FP, build_cfg=CFG,
+                         target_score=80)
+    assert e["green"] is False
+    assert [(i["id"], i["state"], i["acceptable"]) for i in e["issues"]][-1] == \
+        ("check:score_target", "open", True)
+    issues.accept_check(dec, "x", r, "score_target", "70 is fine here", page_id=PID, build_cfg=CFG,
+                        inputs_fp=FP)
+    e = issues.effective(r, log(dec), slug="x", page_id=PID, inputs_fp=FP, build_cfg=CFG,
+                         target_score=80)
+    assert e["green"] is True
+
+
+def test_m4_effective_for_works_for_any_page_id(tmp_path):
+    from app import issues_view
+    root = _page_root(tmp_path, open_checks=[item("tone_voice", "edit_rule")])
+    r = json.loads((root / "data/pages/p/report.json").read_text())
+    from pipeline.build.accepted import inputs_fingerprint
+    fp = inputs_fingerprint(root / "data/facts/p.json", root / "data/keywords/p.json")
+    r["accept_inputs"] = fp
+    append_decision(root / "data/decisions", "p", step="write", subject="check:tone_voice",
+                    action="accept", who="user", reason="ok",
+                    evidence={"check": "tone_voice", "page": "p__study_model__vollzeit",
+                              "inputs": fp, "page_text": TXT})
+    assert issues_view.effective_for("p", root, r, page_id="p__study_model__vollzeit")["green"] is True
+    assert issues_view.effective_for("p", root, r)["green"] is False        # another page's accept
+
+
+def test_b2_a_check_that_does_not_apply_is_not_an_issue_unless_required():
+    r = rep([item("external_framing", status="not_run"), item("faq_answer_first", status="not_run"),
+             item("headings", status="not_run"), item("keyword_fit", status="not_run")])
+    got = {i["name"]: i for i in eff(r, [])["issues"]}
+    assert set(got) == {"headings", "keyword_fit"}               # only the required ones
+    assert got["headings"]["acceptable"] is True
+    r2 = rep([item("price_label", status="not_run")])
+    assert eff(r2, [])["issues"][0]["acceptable"] is False       # required fact check: Resolve only
+
+
+def test_b1_b3_the_badge_and_the_list_agree_and_each_issue_shows_once(root):  # noqa: F811
+    p = root / "data/pages" / SLUG / "report.json"
+    r = json.loads(p.read_text())
+    r["status"] = r["decision"]["status"] = "auto_released"
+    r["open_checks"] = [item("external_framing", status="not_run"),
+                        item("faq_answer_first", status="not_run")]
+    p.write_text(json.dumps(r))
+    at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
+    t = _text(at)
+    assert "open issue" not in t and "Check · " not in t         # none of them is an issue

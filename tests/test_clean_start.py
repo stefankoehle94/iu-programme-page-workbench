@@ -113,6 +113,7 @@ def test_plant_no_brief_goes_on_to_write_which_makes_no_page(tmp_path, offline):
     (root / f"data/briefs/{cs.SLUG}.yaml").unlink()
     out = _create(root)
     assert out["stopped_at"] == "write"
+    assert not {f.name for f in _page_files(root)} & {"default.html", "page.json", "report.json"}
 
 
 def test_plant_a_crashing_step_stops_the_run_with_its_reason(tmp_path, offline):

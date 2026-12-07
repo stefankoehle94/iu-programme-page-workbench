@@ -1088,10 +1088,13 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     accepted = [a for a in accepted if (a.get("scope") != "page_text"
                 or (text_fp is not None and a.get("fingerprint") == text_fp))
                 and (not a.get("page_text") or a["page_text"] == text_fp)]
-    names = frozenset(a["name"] for a in accepted)
+    kept_names = frozenset(a["name"] for a in accepted)
+    dropped = names - kept_names           # accepts that were for other text: the check counts now
+    names = kept_names
     held = report.pop("readability_unmet_accepted", None)
     if held and "readability" not in names:
         report["readability_unmet"] = held          # new text: the card is open again
+    _reopen_dropped(result, report, dropped, build_cfg, bool(held and "readability" not in names))
     report["accepted_checks"] = accepted
     rounds = report.get("rounds") or []
     n = report.get("passed_round") or report.get("kept_round") or len(rounds)
@@ -1105,6 +1108,31 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     if card:
         report["stop_card"] = card
     return result
+
+
+def _reopen_dropped(result: dict, report: dict, dropped, build_cfg: dict, readability_held: bool) -> None:
+    """An accept the user made for other page text or inputs doesn't count for this page. The
+    build ran with it, so a page it released may still fail that check: then it is not released
+    (exception, blocked by the gates) and the check is open again (2026-12-07 review C1)."""
+    if result.get("status") != "auto_released" or not (dropped or readability_held):
+        return
+    rounds = report.get("rounds") or []
+    n = report.get("passed_round") or report.get("kept_round") or len(rounds)
+    final = rounds[n - 1] if rounds and 0 < n <= len(rounds) else {}
+    required = set(build_cfg.get("required_checks") or [])
+    open_ = sorted(g["name"] for g in final.get("gates") or []
+                   if g.get("name") in dropped and (g.get("status") == "fail" or (
+                       g.get("status") == "not_run" and g["name"] in required)))
+    if readability_held:
+        open_.append("readability")
+    if not open_:
+        return
+    reason = ("not released: you accepted " + ", ".join(open_) + " for other page text or other "
+              "facts and keywords; the page changed and it still fails")
+    result["status"] = "exception"
+    report["decision"] = {**(report.get("decision") or {}), "status": "exception",
+                          "reason": reason, "blocked_by": "gates", "diagnosis": []}
+    report["reason"] = reason
 
 
 def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build_cfg: dict,
