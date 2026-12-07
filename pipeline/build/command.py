@@ -544,6 +544,16 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
 FIX_FILES = ("page.json", "default.html", "report.json", "rationale.json", "rationale.md")
 
 
+def _lost_alternatives(before_page: dict, folder: Path) -> list[str]:
+    """Interests whose hero-hook alternative the page had before a fix and the new page lost."""
+    from pipeline.build.basics_checks import hook_entries
+    try:
+        after = json.loads((folder / "page.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return sorted(set(hook_entries(before_page)) - set(hook_entries(after)))
+
+
 def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> dict:
     """Audit ONE built page with Lighthouse (score, not a gate). When it fails on audits the
     writer can fix (config/lighthouse.yaml fixable_audits), the existing reviser gets
@@ -600,11 +610,14 @@ def lighthouse_fix(page_id: str, runner, *, root: Path = ROOT, audit=None) -> di
             restore()
             raise
         new = json.loads((folder / "report.json").read_text(encoding="utf-8")).get("status")
+        lost = _lost_alternatives(page, folder)
         worse = (old == "auto_released" and new != "auto_released") \
-            or not (folder / "default.html").is_file()
+            or not (folder / "default.html").is_file() or bool(lost)
         if worse:
             restore()
-            outcome["revised"] = f"thrown away ({new}); kept the earlier page"
+            outcome["revised"] = (f"thrown away ({new}"
+                                  + (f"; lost the hook alternative for {', '.join(lost)}" if lost else "")
+                                  + "); kept the earlier page")
         else:
             outcome["revised"] = f"kept ({new})"
             _log_built(slug, entry["request"], page_id, True, root)

@@ -490,6 +490,18 @@ def _out_hooks(out: dict) -> dict[str, str]:
     return {k: str(v).strip() for k, v in raw.items() if str(v or "").strip()}
 
 
+def _keep_given_hooks(out: dict, page: dict) -> dict:
+    """A reviser answer never drops an interest's hook: every hook of the page it revises that
+    the answer does not return stays as it was (an answer without any hook keeps them all)."""
+    from pipeline.build.basics_checks import hook_entries
+    hooks = _out_hooks(out)
+    missing = {name: str(h["text"]).strip() for name, h in hook_entries(page).items()
+               if name not in hooks}
+    if not missing:
+        return out
+    return {**out, "hooks": {**hooks, **missing}}
+
+
 def _hook_interests(usable: list[dict]) -> dict:
     """The writer's list of interests whose needs hold for this programme: each with its hook
     topic and the facts of its from_fields (spec §6.3). A broken spec = no list (default hook
@@ -1400,6 +1412,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                 {"page": _page_for_reviser(revise_from["page"]),
                                  "failures": revise_from["failures"], "facts": writer_facts,
                                  **extras()})
+            out = _keep_given_hooks(out, revise_from["page"])
         else:
             calls["writer"] += 1
             out = agents.write(runner, models["writer"], given)
