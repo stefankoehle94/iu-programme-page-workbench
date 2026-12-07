@@ -65,7 +65,8 @@ SWITCHED_OFF = ("lighthouse", "no_layout_shift")
 
 # checks that say "not run" only because the page has no such thing: not listed (the user,
 # 2026-12-07: "remove the checks that dont run"). Any other reason for "not run" still shows.
-NOTHING_TO_CHECK = {"finder_rules": "the page has no finder",
+NOTHING_TO_CHECK = {"finder_text": "the page has no finder",
+                    "finder_rules": "the page has no finder",
                     "tradeoff_numbers": "no trade-off word on the page"}
 
 

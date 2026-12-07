@@ -4,7 +4,8 @@ import pytest
 
 from app import page_checks, variants_view
 
-NOTHING = [("finder_rules", "not run: the page has no finder"),
+NOTHING = [("finder_text", "not run: the page has no finder or calculator"),
+           ("finder_rules", "not run: the page has no finder"),
            ("tradeoff_numbers", "not run: no trade-off word on the page")]
 
 
