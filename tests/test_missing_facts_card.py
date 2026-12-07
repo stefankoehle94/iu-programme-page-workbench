@@ -77,13 +77,12 @@ def test_plant_a_bad_answer_saves_nothing(root):
     assert open_exceptions(load_decisions(root / "data/decisions", "zz"))
 
 
-def test_default_role_is_set_once_under_system(root):
+def test_default_role_comes_from_config(root):
     assert briefs.default_role(root) == "IU Produktmanagement"
-    briefs.set_default_role(root, "IU Marketing")
-    assert briefs.default_role(root) == "IU Marketing"
-    with pytest.raises(ValueError):
-        briefs.set_default_role(root, "Max Mustermann")
-
+    cfg = root / "config/briefs.yaml"
+    cfg.write_text(cfg.read_text().replace("default_provided_by: IU Produktmanagement",
+                                           "default_provided_by: Max Mustermann"))
+    assert briefs.default_role(root) == "IU Produktmanagement"     # plant: not a role -> first role
 
 def test_plant_an_answered_gap_is_never_accepted_as_a_gap(root):
     from pipeline.build.loop import accepted_gaps

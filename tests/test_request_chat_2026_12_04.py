@@ -80,7 +80,9 @@ def test_no_role_question_the_default_role_is_used(root, monkeypatch):  # noqa: 
     cur = yaml.safe_load(cfgp.read_text())["programmes"]
     cfgp.write_text("programmes:\n" + "".join(
         f"  - slug: {p['slug']}\n    name: {p['name']}\n    degree: {p['degree']}\n" for p in cur))
-    briefs.set_default_role(root, "IU Marketing")
+    cfg = root / "config/briefs.yaml"
+    cfg.write_text(cfg.read_text().replace("default_provided_by: IU Produktmanagement",
+                                           "default_provided_by: IU Marketing"))
     chat = Chat([], HOSTS, runner=lambda **k: {}, model="m")
     chat.draft = {"kind": "new", "name": "Neufach", "degree": "B.A.",
                   "brief": {"price": "329 € im Monat"}}
@@ -91,10 +93,7 @@ def test_no_role_question_the_default_role_is_used(root, monkeypatch):  # noqa: 
     assert brief["provided_by"] == "IU Marketing"
 
 
-def test_system_sets_the_role_once(root):  # noqa: F811
+def test_system_has_no_role_picker(root):  # noqa: F811
     at = _run(screen="system")
-    box = next(s for s in at.selectbox if s.key == "sys-role")
-    assert box.value == "IU Produktmanagement"
-    box.select("IU Marketing").run()
-    next(b for b in at.button if b.key == "sys-role-save").click().run()
-    assert briefs.default_role(root) == "IU Marketing"
+    assert not [s for s in at.selectbox if s.key == "sys-role"]
+    assert not [b for b in at.button if b.key == "sys-role-save"]

@@ -113,3 +113,13 @@ def test_all_dropped_is_told_apart_from_no_research(tmp_path):
     assert status(r) == "not_run" and "dropped" in r.issues[0]
     r2 = keyword_check("<html><body><p>a</p></body></html>", "none", tmp_path, decisions=[])
     assert status(r2) == "not_run" and "no keyword map" in r2.issues[0]
+
+
+def test_plant_a_page_without_programme_gives_not_run_never_a_crash(tmp_path):
+    """Rules & knowledge 2026-12-07: a saved pattern/source without meta.programme crashed
+    every tab (safe_slug('')). It must give 'not run' with a reason, never pass."""
+    from app.keywords import keyword_check
+    for slug in ("", None, "../x"):
+        r = keyword_check("<html><body><p>a</p></body></html>", slug, tmp_path)
+        assert r.status == "not_run"
+        assert "programme" in " ".join(r.issues)
