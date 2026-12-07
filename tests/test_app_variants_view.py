@@ -126,12 +126,13 @@ def test_cell_status_from_the_last_report(page):
 
 
 def test_results_from_report_reads_the_kept_round():
-    rep = {"kept_round": 1, "rounds": [{"gates": [
+    rep = {"kept_round": 1, "rounds": [{"round": 1, "gates": [
         {"name": "du", "status": "fail", "issues": ["in all views: x"]},
-        {"name": "links", "passed": True, "issues": []}]}, {"gates": []}]}
+        {"name": "links", "passed": True, "issues": []}]}, {"round": 2, "gates": []}]}
     res = VV.results_from_report(rep)
     assert [(r["name"], r["status"]) for r in res] == [("du", "fail"), ("links", "pass")]
     assert VV.results_from_report({}) == [] and VV.results_from_report(None) == []
+    assert VV.results_from_report({"rounds": rep["rounds"]}) == []        # no kept round recorded: none
 
 
 def test_stage_explainer_row_comes_from_the_stage_rules(page):
@@ -172,7 +173,7 @@ def test_view_conditions_text_from_config(page):
     assert "?intent=cost" in c["when_interest"] and "topic cost" in c["when_interest"]
     assert "?stage=comparing" in c["when_stage"] and "ai assistant" in c["when_stage"]
     assert c["changes"]["hook"] == "Hook cost"
-    assert "cost_time" in c["changes"]["order"] or "Kosten" in c["changes"]["order"]
+    assert "cost_time" in c["changes"]["order"]
     assert "calculator" in c["changes"]["tool"]
     assert PAGE_TYPES["next_steps"]["secure_place"]["label"] in c["changes"]["buttons"]
     assert PAGE_TYPES["next_steps"]["advisor"]["label"] in c["changes"]["buttons"]
@@ -305,3 +306,126 @@ def test_a_variants_block_that_cannot_be_resolved_shows_a_card_not_a_crash(root,
     _write_page(root, page)
     body = _html(_run(root, screen="workspace", page=SLUG, view="cost.exploring"))
     assert "<table class='wb-jmap'" not in body
+
+
+# ---------- fix round 1 ----------
+
+def _res(name, status, *issues):
+    return {"name": name, "status": status, "issues": list(issues)}
+
+
+def test_a_not_run_gate_never_shows_a_tick(page):
+    for r in (_res("same_facts_every_view", "not_run", "not run: no sections to compare"),
+              _res("views_unbuilt", "not_run", "not run: no view of the page could be built")):
+        st_ = {c["status"] for c in cells(jm(page, results=[_res("du", "pass"), r]))}
+        assert st_ == {"not_run"} and "✓" not in VV.map_html(jm(page, results=[_res("du", "pass"), r]))
+
+
+def test_a_crashed_view_is_not_run_only_in_its_own_cell(page):
+    r = _res("links", "not_run", "not run: view cost × deciding could not be built (KeyError: 'x')")
+    by = {(c["interest"], c["stage"]): c["status"] for c in cells(jm(page, results=[_res("du", "pass"), r]))}
+    assert by[("cost", "deciding")] == "not_run"
+    assert by[("cost", "comparing")] == "pass" and by[("default", "exploring")] == "pass"
+
+
+def test_spec_fit_issue_counts_on_its_interest_row(page):
+    r = _res("variant_spec_fits", "fail", "cost: move_up 'x' is not a section of the page")
+    by = {(c["interest"], c["stage"]): c for c in cells(jm(page, results=[r]))}
+    assert by[("cost", "exploring")]["status"] == "fail" and by[("cost", "exploring")]["fails"] >= 1
+    assert by[("no_abitur", "exploring")]["fails"] == 0 or by[("no_abitur", "exploring")]["status"] == "pass"
+
+
+def test_page_wide_failures_get_a_line_and_no_all_green(page):
+    r = [_res("top_facts", "fail", "Abschluss missing"), _res("keyword_fit", "fail", "too low"), _res("du", "pass")]
+    m = jm(page, results=r)
+    assert m["page_wide"] == ["top_facts", "keyword_fit"]
+    assert "2 page-wide checks failing" in VV.map_html(m)
+    assert all(c["status"] == "fail" for c in cells(m))
+
+
+def test_arm_view_failure_shows_on_its_chip(page):
+    r = [_res("one_primary_cta", "fail", "view default × exploring [cta_swap=swapped]: two primaries")]
+    m = jm(page, results=r)
+    assert m["arm_fails"]["cta_swap=swapped"] == 1 and m["arm_fails"]["sticky_bar=on"] == 0
+    html = VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
+    assert "✗ 1" in html
+    assert {c["status"] for c in cells(m)} == {"pass"}                 # arm views are no cells
+
+
+def test_live_condition_and_try_note(page):
+    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live=set())
+    assert c["live"] is False and "default page until this interest is live" in c["try_note"]
+    assert "Live for this programme: <b>no</b>" in VV.conditions_html(c)
+    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live={"cost"})
+    assert c["live"] is True and c["try_note"] == ""
+    assert VV.view_conditions(SPEC, DEFAULT, "exploring", page_types=PAGE_TYPES, live=set())["live"] is True
+
+
+def test_workspace_reads_live_from_the_root(root, page):   # noqa: F811
+    _write_page(root, page)
+    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
+    assert "Live for this programme: <b>no</b>" in body and "until this interest is live" in body
+    (root / "data" / "pages" / SLUG / "live_variants.json").write_text(json.dumps({"interests": ["cost"]}))
+    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
+    assert "Live for this programme: <b>yes</b>" in body and "until this interest is live" not in body
+
+
+def test_a_broken_spec_file_shows_a_not_run_card(root, page):   # noqa: F811
+    _write_page(root, page)
+    (root / "config" / "personalisation.yaml").write_text("interests: [unclosed\n  - : :")
+    body = _html(_run(root, screen="workspace", page=SLUG))
+    assert "not run: the variation spec could not be read" in body
+    assert "<table class='wb-jmap'" not in body
+
+
+def test_mockup_texts(page):
+    m = jm(page)
+    by = {(c["interest"], c["stage"]): c["text"] for c in cells(m)}
+    assert by[("cost", "comparing")] == f"cost · {PAGE_TYPES['next_steps']['advisor']['label']}"
+    assert by[("default", "deciding")] == "default · no 2nd button"
+    html = VV.conditions_html(VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES))
+    assert "Conditions for this version: cost × comparing" in html
+    assert "<b>Interest cost</b> when:" in html and "<b>Stage comparing</b> when:" in html
+    assert "Test arms" in html
+
+
+def test_row_header_shows_an_example_keyword_only_when_the_map_has_one(page):
+    kw = [{"keyword": "soziale arbeit studium kosten", "topic": "cost"},
+          {"keyword": "soziale arbeit ohne abitur", "topic": "admission"}]
+    rows = {r["interest"]: r for r in jm(page, keyword_map=kw)["rows"]}
+    assert rows["cost"]["entry"]["examples"] == ["soziale arbeit studium kosten"]
+    assert rows["no_abitur"]["entry"]["examples"] == ["soziale arbeit ohne abitur"]
+    assert "e.g. „soziale arbeit studium kosten“" in VV.map_html(jm(page, keyword_map=kw))
+    assert jm(page)["rows"][1]["entry"]["examples"] == []
+    assert jm(page, keyword_map=[{"keyword": "x", "topic": "basics"}])["rows"][1]["entry"]["examples"] == []
+
+
+def test_arm_labels_come_from_config_and_chips_sit_in_the_box(page):
+    labels = {(a["slot"], a["arm"]): a["label"] for a in VV.arm_links(page, SPEC)}
+    assert labels[("cta_swap", "swapped")] == SPEC["test_slot_labels"]["cta_swap"]["swapped"]
+    spec = copy.deepcopy(SPEC)
+    spec["test_slot_labels"]["cta_swap"]["swapped"] = "Brochure first"
+    assert "Brochure first" in VV.conditions_html(
+        VV.view_conditions(spec, "cost", "comparing", page_types=PAGE_TYPES),
+        VV.arms_html(page, "x", "cost", "comparing", {}, spec))
+    html = VV.conditions_html(VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES),
+                              VV.arms_html(page, "x", "cost", "comparing", {}, SPEC))
+    assert html.index("wb-jarms") < html.rindex("</div>") and "standard" in html
+
+
+def test_conditions_follow_the_selected_arm():
+    cfg = BUILD_CFG["cta"]
+    c = VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES, build_cfg=BUILD_CFG,
+                           arms={"cta_swap": "swapped"})
+    assert f"Primary: {cfg['secondary']['label']} · Secondary: {cfg['label']}" in c["changes"]["buttons"]
+    c = VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES, build_cfg=BUILD_CFG,
+                           arms={"slot_tool": "boxes"})
+    assert "boxes" in c["changes"]["tool"]
+
+
+def test_views_not_in_the_spec_get_a_warning(page):
+    spec = copy.deepcopy(SPEC)
+    del spec["interests"]["cost"]
+    m = jm(page, spec=spec)
+    assert any(v.startswith("cost × ") for v in m["off_spec"])
+    assert "not in config/personalisation.yaml" in VV.map_html(m)

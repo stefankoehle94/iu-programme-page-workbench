@@ -65,6 +65,13 @@ test_slots:
   sticky_bar: ["off", "on"]        # K4
   cta_swap: [standard, swapped]    # E-swap
 
+# Readable names of the test arms for the Workbench journey map (app/variants_view.py).
+test_slot_labels:
+  slot_tool: {finder: "finder tool", calculator: "calculator tool", boxes: "model boxes"}
+  lead_form_steps: {"1": "1-step form"}
+  sticky_bar: {"on": "sticky bar"}
+  cta_swap: {swapped: "CTA swapped"}
+
 # §6.1 as data. Referrer: host only (the full URL is never stored). Category by host suffix.
 signals:
   referrer_categories:

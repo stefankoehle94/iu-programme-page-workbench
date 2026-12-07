@@ -62,34 +62,65 @@ def _status_of(r) -> str:
     return "pass" if _get(r, "passed") else "fail"
 
 
-def _fails(results: list, interest: str, stage: str) -> int:
-    """Failing issues that name this view: "view i × s: …", "views a, b: …" or "in all views: …"."""
-    label = f"{interest} × {stage}"
-    n = 0
+_VIEWISH = re.compile(r"\bviews? [^\s:,]+ ×|in all views")
+
+
+def _names_view(issue: str, label: str) -> bool:
+    """The issue names the view `label` ("i × s"; an arm view carries "[slot=arm]")."""
+    if issue.startswith("in all views:"):
+        return True
+    if issue.startswith("views ") and ":" in issue:
+        return label in [v.strip() for v in issue[len("views "):issue.index(":")].split(", ")]
+    return bool(re.search(rf"view {re.escape(label)}(?= |:|,|\)|$)", issue)) and \
+        not re.search(rf"view {re.escape(label)} \[", issue)
+
+
+def _arm_label(slot: str, arm: str) -> str:
+    return f"default × {STAGES[0]} [{slot}={arm}]"
+
+
+def _classify(results: list, interests: set) -> dict:
+    """Sort every non-pass issue: onto views ("view"), onto an interest row ("<interest>: …",
+    "row") or page-wide ("wide": no view named). Keys: fail, not_run -> [(check, issue, kind)]."""
+    out: dict = {"fail": [], "not_run": []}
     for r in results:
-        if _status_of(r) != "fail":
+        st = _status_of(r)
+        if st == "pass":
             continue
-        for issue in _get(r, "issues") or []:
-            issue = str(issue)
-            if issue.startswith("in all views:") or issue.startswith(f"view {label}:"):
-                n += 1
-            elif issue.startswith("views ") and ":" in issue:
-                if label in [v.strip() for v in issue[len("views "):issue.index(":")].split(", ")]:
-                    n += 1
-    return n
+        for i in [str(x) for x in _get(r, "issues") or []] or [""]:
+            kind = ("row" if ": " in i and i.split(": ", 1)[0] in interests
+                    else "view" if _VIEWISH.search(i) else "wide")
+            out[st].append((str(_get(r, "name") or ""), i, kind))
+    return out
+
+
+def _wide_fails(c: dict) -> list[str]:
+    return list(dict.fromkeys(n for n, _, k in c["fail"] if k == "wide"))
+
+
+def _cell_state(c: dict, interest: str, stage: str, have_results: bool) -> tuple[str, int]:
+    label = f"{interest} × {stage}"
+    fails = sum(1 for _, i, k in c["fail"] if (k == "row" and i.split(": ", 1)[0] == interest)
+                or (k == "view" and _names_view(i, label)))
+    wide = len(_wide_fails(c))
+    if fails or wide:
+        return "fail", fails + wide
+    if not have_results:
+        return "not_run", 0
+    # a check that did not run in this view, or in no view in particular, is never a pass
+    if any(k == "wide" or _names_view(i, label) or (k == "row" and i.split(": ", 1)[0] == interest)
+           for _, i, k in c["not_run"]):
+        return "not_run", 0
+    return "pass", 0
 
 
 def results_from_report(report) -> list[dict]:
     """The kept round's check results of a report.json as plain {name, status, issues} rows;
-    [] when there is no usable report (every cell then reads "not run")."""
-    rounds = [r for r in (report or {}).get("rounds") or [] if isinstance(r, dict)] \
-        if isinstance(report, dict) and isinstance(report.get("rounds"), list) else []
-    if not rounds:
-        return []
-    kept = report.get("passed_round") or report.get("kept_round") or len(rounds)
-    kept = kept if isinstance(kept, int) and 0 < kept <= len(rounds) else len(rounds)
+    [] when there is no usable report or no recorded kept round (every cell then reads "not run")."""
+    from app.loop_view import kept_round
+    rnd = kept_round(report) if isinstance(report, dict) else None
     out = []
-    for g in rounds[kept - 1].get("gates") or []:
+    for g in (rnd or {}).get("gates") or []:
         if isinstance(g, dict) and isinstance(g.get("name"), str):
             out.append({"name": g["name"], "status": _status_of(g),
                         "issues": [str(i) for i in g.get("issues") or []]})
@@ -103,32 +134,60 @@ def _href(slug: str, interest: str, stage: str, arms: dict | None) -> str:
     return f"?screen=workspace&page={quote(slug, safe='')}&view={quote(interest, safe='')}.{quote(stage, safe='')}{arm}"
 
 
+def _norm(text) -> str:
+    return " ".join(text.lower().split()) if isinstance(text, str) else ""
+
+
+def _examples(spec: dict, interest: str, keyword_map) -> list[str]:
+    """One example keyword per ad row of this interest: the first row of the programme's keyword
+    map with that topic (and the row's `contains`). None found: nothing is shown."""
+    out = []
+    for row in spec.get("ad_keyword_interest") or []:
+        if isinstance(row, dict) and row.get("interest") == interest:
+            hit = next((r.get("keyword") for r in keyword_map or [] if isinstance(r, dict)
+                        and r.get("topic") == row.get("topic") and isinstance(r.get("keyword"), str)
+                        and _norm(row.get("contains")) in _norm(r["keyword"])), None)
+            if hit:
+                out.append(hit)
+    return out
+
+
 def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", selected=None,
-                arms: dict | None = None, page_types: dict | None = None) -> dict:
+                arms: dict | None = None, page_types: dict | None = None,
+                keyword_map: list | None = None) -> dict:
     pt = _page_types(page_types)
     stages = list((spec.get("stages") or {}))
+    interests = set(spec.get("interests") or {})
     reach = set(reachable_views(page))
     skipped = {s.get("interest"): s.get("reason") for s in (page.get("variants") or {}).get("skipped") or []
                if isinstance(s, dict)}
+    cls = _classify(results, interests)
     cols = [{"key": s, "label": f"{n} · {_words(s).capitalize()}",
              "secondary": _stage_secondary(spec, pt, s)} for n, s in enumerate(stages, 1)]
     rows = []
     for interest in (spec.get("interests") or {}):
         row = {"interest": interest, "cells": [], "skipped": None,
                "entry": {"intent": None if interest == DEFAULT else f"?intent={interest}",
-                         "ads": _ad_rows(spec, interest)}}
+                         "ads": _ad_rows(spec, interest),
+                         "examples": _examples(spec, interest, keyword_map)}}
         built = [s for s in stages if (interest, s) in reach]
         if not built:
             row["skipped"] = str(skipped.get(interest) or _GAP)
         for s in built:
-            fails = _fails(results, interest, s)
+            status, fails = _cell_state(cls, interest, s, bool(results))
             row["cells"].append({
-                "interest": interest, "stage": s, "fails": fails,
-                "status": "fail" if fails else ("pass" if results else "not_run"),
+                "interest": interest, "stage": s, "fails": fails, "status": status,
+                "text": f"{interest} · {_stage_secondary(spec, pt, s) or 'no 2nd button'}",
                 "selected": tuple(selected or ()) == (interest, s),
                 "href": _href(slug, interest, s, arms)})
         rows.append(row)
-    return {"stages": cols, "rows": rows, "explainer": _explainer(spec)}
+    arm_fails = {}
+    for a in arm_links(page):
+        label = _arm_label(a["slot"], a["arm"])
+        arm_fails[f"{a['slot']}={a['arm']}"] = sum(1 for _, i, k in cls["fail"] if k == "view" and _names_view(i, label))
+    off = sorted(f"{i} × {s}" for i, s in reach if i not in interests or s not in stages)
+    return {"stages": cols, "rows": rows, "explainer": _explainer(spec), "arm_fails": arm_fails,
+            "page_wide": _wide_fails(cls), "off_spec": off}
 
 
 def _explainer(spec: dict) -> list[str]:
@@ -153,6 +212,13 @@ def _status_html(c: dict) -> str:
 
 
 def map_html(m: dict) -> str:
+    notes = ""
+    if m.get("page_wide"):
+        notes += (f"<p class='wb-small'><span class='wb-jbad'>{len(m['page_wide'])} page-wide checks failing</span>: "
+                  f"{escape(', '.join(m['page_wide']))} (they apply to every version).</p>")  # html-safe: names escaped, count is a number
+    if m.get("off_spec"):
+        notes += ("<p class='wb-small'>Warning: these views are on the page but not in "
+                  f"config/personalisation.yaml, so they have no cell: {escape(', '.join(m['off_spec']))}.</p>")  # html-safe: escaped
     head = "<th>How the visitor arrives → interest</th>" + "".join(
         f"<th class='wb-jstage'>{escape(s['label'])}<small>"
         f"{escape('secondary: ' + s['secondary'] if s['secondary'] else 'no secondary')}</small></th>"
@@ -164,6 +230,8 @@ def map_html(m: dict) -> str:
             ent += f"<br><code>{escape(r['entry']['intent'])}</code>"
         for ad in r["entry"]["ads"]:
             ent += f"<br>ad keyword {escape(ad)}"
+        for ex in r["entry"].get("examples") or []:
+            ent += f"<br>e.g. „{escape(ex)}“"
         if r["interest"] == DEFAULT:
             ent += "<br>no signal; the page Google sees"
         row = f"<tr><td class='wb-jentry'>{ent}</td>"  # html-safe: ent is built above with escape()
@@ -179,19 +247,22 @@ def map_html(m: dict) -> str:
                     continue
                 row += (f"<td><a class='wb-jcell{' wb-jon' if c['selected'] else ''}' "
                         f"href='{escape(c['href'], quote=True)}' target='_self'>"
-                        f"{escape(c['interest'])} × {escape(c['stage'])}<br>{_status_html(c)}</a></td>")  # html-safe: status html is built from numbers and fixed words
+                        f"{escape(c['text'])}<br>{_status_html(c)}</a></td>")  # html-safe: status html is built from numbers and fixed words
         body += f"{row}</tr>"  # html-safe: row is built above with escape()
     why = "<br>".join(escape(x) for x in m["explainer"])
     body += (f"<tr><td class='wb-jentry' colspan='{len(m['stages']) + 1}'><b>Stage comes from:</b><br>"
              f"{why}<br>The stage only moves up.</td></tr>")  # html-safe: lines escaped above
-    return f"<table class='wb-jmap'><tr>{head}</tr>{body}</table>"  # html-safe: head and body are built with escape()
+    return f"{notes}<table class='wb-jmap'><tr>{head}</tr>{body}</table>"  # html-safe: notes, head and body are built with escape()
 
 
 # ---------- the conditions of one view ----------
 
 def view_conditions(spec: dict, interest: str, stage: str, *, page: dict | None = None,
-                    page_types: dict | None = None) -> dict:
+                    page_types: dict | None = None, arms: dict | None = None,
+                    build_cfg: dict | None = None, live=None) -> dict:
+    """live: the programme's live interests (live_segments); None = not known (nothing said)."""
     pt = _page_types(page_types)
+    arms = arms or {}
     rules = (spec.get("signals") or {}).get("stage_rules") or {}
     rule = (spec.get("interests") or {}).get(interest) or {}
     ads = _ad_rows(spec, interest)
@@ -215,31 +286,50 @@ def view_conditions(spec: dict, interest: str, stage: str, *, page: dict | None 
         slot = rule.get("slot") or {}
         preset = ", ".join(f"{k} = {v}" for k, v in (slot.get("preset") or {}).items())
         tool = str(slot.get("kind") or "as the page has it") + (f" (pre-filled: {preset})" if preset else "")
-    primary = (_step(pt, "secure_place") or {}).get("label")
-    sec = _stage_secondary(spec, pt, stage)
-    primary = primary or "the page's own"
-    buttons = f"Primary: {primary} · Secondary: {sec or 'none (no 2nd button)'}"
-    return {"when_interest": when_i, "when_stage": when_s,
+    primary = (_step(pt, "secure_place") or {}).get("label") or "the page's own"
+    sec = _stage_secondary(spec, pt, stage) or "none (no 2nd button)"
+    cta = (build_cfg or {}).get("cta") or {}
+    if arms.get("cta_swap") == "swapped" and (cta.get("secondary") or {}).get("label"):
+        # E-swap: the brochure becomes the primary, the standard primary the secondary
+        primary, sec = cta["secondary"]["label"], cta.get("label") or primary
+    if arms.get("slot_tool"):
+        tool = f"{arms['slot_tool']} (test arm)"
+    arm_note = [arm_label(spec, k, v) for k, v in arms.items()]
+    live_now = interest == DEFAULT or (None if live is None else interest in live)
+    return {"interest": interest, "stage": stage,
+            "when_interest": when_i, "when_stage": when_s,
             "changes": {"hook": hook or (f"about: {(rule.get('hook') or {}).get('topic')}" if rule else
                                          "the page's own hook"),
-                        "order": order, "tool": tool, "buttons": buttons},
-            "never_changes": list(NEVER_CHANGES)}
+                        "order": order, "tool": tool, "buttons": f"Primary: {primary} · Secondary: {sec}"},
+            "arm_note": arm_note, "never_changes": list(NEVER_CHANGES),
+            "live": live_now,
+            "try_note": ("serves the default page until this interest is live" if live_now is False else "")}
 
 
-def conditions_html(c: dict) -> str:
+def conditions_html(c: dict, arms_block: str = "") -> str:
     ch = c["changes"]
     items = "".join(f"<li>{escape(label)}: {escape(str(v))}</li>" for label, v in (
         ("Hook", ch["hook"]), ("Section order", ch["order"]), ("Tool", ch["tool"]), ("Buttons", ch["buttons"])))
-    return ("<div class='wb-jbox'><b>Conditions for this version</b><ul>"
-            f"<li><b>Interest</b> when: {escape(c['when_interest'])}</li>"
-            f"<li><b>Stage</b> when: {escape(c['when_stage'])}</li></ul>"
+    live = "" if c.get("live") is None else \
+        f"<li>Live for this programme: <b>{'yes' if c['live'] else 'no'}</b></li>"
+    note = f"<br>Test arm: {escape(', '.join(c['arm_note']))}" if c.get("arm_note") else ""
+    return ("<div class='wb-jbox'>"
+            f"<b>Conditions for this version: {escape(c['interest'])} × {escape(c['stage'])}</b><ul>"
+            f"<li><b>Interest {escape(c['interest'])}</b> when: {escape(c['when_interest'])}</li>"
+            f"<li><b>Stage {escape(c['stage'])}</b> when: {escape(c['when_stage'])}</li>{live}</ul>"
             f"<b>What changes</b><ul>{items}</ul>"
-            f"<b>Never changes:</b> {escape(', '.join(c['never_changes']))}.</div>")  # html-safe: every dynamic part is escaped
+            f"<b>Never changes:</b> {escape(', '.join(c['never_changes']))}.{note}<br><br>"
+            f"<b>Test arms</b> (A/B, preview only):{arms_block}</div>")  # html-safe: every dynamic part is escaped; arms_block comes from arms_html
 
 
 # ---------- test arms, choosing a view, preview ----------
 
-def arm_links(page: dict) -> list[dict]:
+def arm_label(spec: dict, slot: str, arm: str) -> str:
+    """Readable arm name: config/personalisation.yaml test_slot_labels, else slot and value."""
+    return str(((spec.get("test_slot_labels") or {}).get(slot) or {}).get(str(arm)) or f"{_words(slot)}: {arm}")
+
+
+def arm_links(page: dict, spec: dict | None = None) -> list[dict]:
     """The non-default test arms the page holds: {slot, arm, label}. Preview only."""
     slots = (page.get("variants") or {}).get("slots") or {}
     out = []
@@ -252,7 +342,7 @@ def arm_links(page: dict) -> list[dict]:
             arms = [a for a in (slot.get("alternatives") or {}) if a != DEFAULT]
         else:
             continue
-        out += [{"slot": name, "arm": str(a), "label": f"{_words(name)}: {a}"} for a in arms]
+        out += [{"slot": name, "arm": str(a), "label": arm_label(spec or {}, name, str(a))} for a in arms]
     return out
 
 
@@ -272,13 +362,16 @@ def pick_view(page: dict, view, arm) -> tuple[str, str, dict]:
     return interest, stage, arms
 
 
-def arms_html(page: dict, slug: str, interest: str, stage: str, arms: dict) -> str:
-    def link(label, target):
+def arms_html(page: dict, slug: str, interest: str, stage: str, arms: dict, spec: dict | None = None,
+              arm_fails: dict | None = None) -> str:
+    def link(label, target, fails=0):
         on = " wb-jon" if target == arms else ""
+        bad = f" <span class='wb-jbad'>✗ {int(fails)}</span>" if fails else ""
         return (f"<a class='wb-jarm{escape(on)}' href='{escape(_href(slug, interest, stage, target), quote=True)}' "
-                f"target='_self'>{escape(label)}</a>")
+                f"target='_self'>{escape(label)}{bad}</a>")  # html-safe: bad is a fixed word and a number
     return "<div class='wb-jarms'>" + link("standard", {}) + "".join(
-        link(a["label"], {a["slot"]: a["arm"]}) for a in arm_links(page)) + "</div>"  # html-safe: links escaped in link()
+        link(a["label"], {a["slot"]: a["arm"]}, (arm_fails or {}).get(f"{a['slot']}={a['arm']}", 0))
+        for a in arm_links(page, spec)) + "</div>"  # html-safe: links escaped in link()
 
 
 def preview_html(page: dict, interest: str, stage: str, arms: dict) -> str:

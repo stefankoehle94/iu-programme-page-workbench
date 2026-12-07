@@ -605,44 +605,60 @@ def workspace_screen() -> None:
 
 def personalisation_section(slug: str, row: dict) -> None:
     """Journey map with one link per view (task E1, mockup approved 2026-12-06): only for a
-    built page whose page.json has `variants`. Nothing is drawn for any other page, and a
-    page.json or spec that cannot be read draws nothing (never a guess)."""
+    built page whose page.json has `variants`. Any other page, or an unreadable page.json,
+    draws nothing; an unreadable spec or a view that cannot be built draws a not-run card."""
     from pipeline.build.request import load_page_types
     from pipeline.build.safe_path import segment
+    from pipeline.personalise.live import live_segments
+    from pipeline.personalise.spec import load_spec
     try:
         folder = PAGES / segment(slug)
         page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
-        spec = read_yaml(ROOT / "config" / "personalisation.yaml")
-        if not (isinstance(page, dict) and page.get("variants") and isinstance(spec, dict)):
-            return
         report = json.loads((folder / "report.json").read_text(encoding="utf-8")) \
             if (folder / "report.json").is_file() else {}
     except (OSError, ValueError):
         return
-    interest, stage, arms = variants_view.pick_view(page, st.session_state.get("view"),
-                                                    st.session_state.get("arm"))
+    if not (isinstance(page, dict) and page.get("variants")):
+        return
     st.subheader("Personalisation")
     st.caption("One version per interest and stage. Click a cell to see exactly that version. "
                "Everything here is read from config/personalisation.yaml and this page's variants.")
+
+    def card(what: str, e: Exception) -> None:
+        st.html(f"<p class='wb-notrun'>not run: {escape(what)} "  # html-safe: type name and message escaped
+                f"({escape(type(e).__name__)}: {escape(str(e))}).</p>")
     try:
+        spec = load_spec(ROOT / "config" / "personalisation.yaml")
+        if not isinstance(spec, dict):
+            raise ValueError("the spec is not a mapping")
+    except Exception as e:                      # noqa: BLE001 - YAML, OS or shape errors: a card, never a crash
+        return card("the variation spec could not be read", e)
+    try:
+        pt = load_page_types(ROOT)
+        interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
+                                                        st.session_state.get("pz_arm"))
+        try:
+            kwmap = json.loads((ROOT / "data" / "keywords" / f"{segment(slug)}.json")
+                               .read_text(encoding="utf-8")).get("keywords")
+        except (OSError, ValueError, AttributeError):
+            kwmap = None
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
-                                      selected=(interest, stage), arms=arms,
-                                      page_types=load_page_types(ROOT))
-        cond = variants_view.view_conditions(spec, interest, stage, page=page,
-                                             page_types=load_page_types(ROOT))
+                                      selected=(interest, stage), arms=arms, page_types=pt,
+                                      keyword_map=kwmap if isinstance(kwmap, list) else None)
+        cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
+                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
+                                             live=live_segments(ROOT, slug))
         preview = variants_view.preview_html(page, interest, stage, arms)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
-        st.html(f"<p class='wb-notrun'>not run: the personalisation view could not be built "  # html-safe: type name and message escaped
-                f"({escape(type(e).__name__)}: {escape(str(e))}).</p>")
-        return
+        return card("the personalisation view could not be built", e)
     st.html(variants_view.map_html(m))
     left, right = st.columns(2, gap="medium")
     with left:
-        st.html(variants_view.conditions_html(cond))
-        st.html("<p class='wb-small'><b>Test arms</b> (A/B, preview only)</p>"
-                + variants_view.arms_html(page, slug, interest, stage, arms))  # html-safe: built with escape()
+        st.html(variants_view.conditions_html(cond, variants_view.arms_html(
+            page, slug, interest, stage, arms, spec, m["arm_fails"])))
         path = variants_view.try_path(slug, interest, stage)
-        st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code></p>")
+        st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"
+                + (f"<br>{escape(cond['try_note'])}" if cond["try_note"] else "") + "</p>")
         port = _serve_port()
         if leads_view.server_up(port):
             st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
@@ -2239,7 +2255,7 @@ if not st.session_state.get("_nav_from_url"):
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
-                            view=nav["view"], arm=nav["arm"])
+                            pz_view=nav["view"], pz_arm=nav["arm"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
@@ -2254,10 +2270,10 @@ def draw_nav() -> None:
     st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
                                **({"pid": pid} if pid else {}),
                                **({"step": step} if step and screen == "workspace" else {}),
-                               **({"view": st.session_state["view"]}
-                                  if screen == "workspace" and page and st.session_state.get("view") else {}),
-                               **({"arm": st.session_state["arm"]}
-                                  if screen == "workspace" and page and st.session_state.get("arm") else {})})
+                               **({"view": st.session_state["pz_view"]}
+                                  if screen == "workspace" and page and st.session_state.get("pz_view") else {}),
+                               **({"arm": st.session_state["pz_arm"]}
+                                  if screen == "workspace" and page and st.session_state.get("pz_arm") else {})})
     nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
                                  page, step))
 
