@@ -160,6 +160,11 @@ a.wb-jcell{display:block;padding:8px;border:1px solid var(--wb-gray-200);border-
 a.wb-jcell:hover{border-color:var(--wb-text)}
 a.wb-jcell.wb-jon,a.wb-jarm.wb-jon{border:2px solid var(--wb-text);background:var(--wb-accent-light)}
 a.wb-jcell.wb-jtried{outline:2px dashed var(--wb-text);outline-offset:2px}
+.st-key-wb-pzgrid button,.st-key-wb-pzarms button{font-size:12px;min-height:44px;text-align:left;border:1px solid var(--wb-gray-200);border-radius:6px}
+[class*="st-key-pzcsel-"] button,[class*="st-key-pzasel-"] button{border:2px solid var(--wb-text);background:var(--wb-accent-light);color:var(--wb-text)}
+.wb-jstage{background:var(--wb-accent-light);border-radius:6px;text-align:center;font:700 14px/1.4 var(--wb-font)}
+.wb-jstage small{display:block;font-weight:400;color:var(--wb-muted)}
+.wb-jskip{font-size:12px;color:var(--wb-muted);border:1px dashed var(--wb-gray-200);border-radius:6px;padding:8px}
 .wb-jok{color:var(--wb-success);font-weight:700}.wb-jbad{color:var(--wb-error);font-weight:700}
 .wb-jnr{color:var(--wb-muted)}
 td.wb-jskip{font-size:12px;color:var(--wb-muted);border:1px dashed var(--wb-gray-200);border-radius:6px;padding:8px}
@@ -185,9 +190,6 @@ def resolve_nav(qp: dict, screens, steps) -> dict:
             # personalisation journey map: only the shape is checked here; the page decides
             # whether the view / arm is real (app.variants_view.pick_view)
             "view": qp.get("view") if re.fullmatch(r"[a-z0-9_]+\.[a-z0-9_]+", str(qp.get("view"))) else None,
-            # E1b: mark / unmark an interest live (applied once, then dropped from the URL)
-            "live": qp.get("pz_live") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_live"))) else None,
-            "unlive": qp.get("pz_unlive") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_unlive"))) else None,
             "arm": qp.get("arm") if re.fullmatch(r"[a-z0-9_]+=[A-Za-z0-9_-]+", str(qp.get("arm"))) else None}
 
 

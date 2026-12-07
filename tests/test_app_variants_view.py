@@ -272,12 +272,17 @@ def _html(at) -> str:
     return "\n".join(h.proto.body for h in at.html)
 
 
+def _selected(at) -> list[str]:
+    return [b.key.replace("pzcsel-", "pzc-") for b in at.button if b.key and b.key.startswith("pzcsel-")]
+
+
 def test_workspace_shows_the_map_for_a_page_with_variants(root, page):   # noqa: F811
     _write_page(root, page)
     at = _run(root, screen="workspace", page=SLUG)
     body = _html(at)
-    assert "<table class='wb-jmap'" in body and "<a class='wb-jcell" in body
-    assert not at.sidebar.radio and not at.radio
+    cells = [b for b in at.button if b.key and b.key.startswith("pzc")]
+    assert len(cells) == len(reachable_views(page))                     # one button per view, no link
+    assert "<a class='wb-jcell" not in body and not at.sidebar.radio and not at.radio
 
 
 def test_workspace_without_variants_shows_nothing_new(root, page):   # noqa: F811
@@ -293,10 +298,10 @@ def test_workspace_without_variants_shows_nothing_new(root, page):   # noqa: F81
 def test_view_param_selects_the_cell_and_junk_falls_back(root, page):   # noqa: F811
     _write_page(root, page)
     body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert body.count("wb-jcell wb-jon") == 1
+    assert _selected(_run(root, screen="workspace", page=SLUG, view="cost.comparing")) == ["pzc-cost-comparing"]
     assert "?intent=cost&amp;stage=comparing</code>" in body            # the try-a-link line
-    junk = _html(_run(root, screen="workspace", page=SLUG, view="x.y", arm="zz=1"))
-    assert junk.count("wb-jcell wb-jon") == 1 and "?stage=exploring</code>" in junk
+    junk_at = _run(root, screen="workspace", page=SLUG, view="x.y", arm="zz=1")
+    assert _selected(junk_at) == ["pzc-default-exploring"] and "?stage=exploring</code>" in _html(junk_at)
 
 
 def test_a_broken_page_json_does_not_crash_the_workspace(root):   # noqa: F811
@@ -370,24 +375,6 @@ def test_arm_view_failure_shows_on_its_chip(page):
     html = VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
     assert "✗ 1" in html
     assert {c["status"] for c in cells(m)} == {"pass"}                 # arm views are no cells
-
-
-def test_live_condition_and_try_note(page):
-    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live=set())
-    assert c["live"] is False and "default page until this interest is live" in c["try_note"]
-    assert "Live for this programme: <b>no</b>" in VV.conditions_html(c)
-    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live={"cost"})
-    assert c["live"] is True and c["try_note"] == ""
-    assert VV.view_conditions(SPEC, DEFAULT, "exploring", page_types=PAGE_TYPES, live=set())["live"] is True
-
-
-def test_workspace_reads_live_from_the_root(root, page):   # noqa: F811
-    _write_page(root, page)
-    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert "Live for this programme: <b>no</b>" in body and "until this interest is live" in body
-    (root / "data" / "pages" / SLUG / "live_variants.json").write_text(json.dumps({"interests": ["cost"]}))
-    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert "Live for this programme: <b>yes</b>" in body and "until this interest is live" not in body
 
 
 def test_a_broken_spec_file_shows_a_not_run_card(root, page):   # noqa: F811
@@ -552,7 +539,8 @@ def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
     at.run()
     assert not at.exception, at.exception
     body = _html(at)
-    assert "This link shows: default · comparing" in body and "wb-jtried" in body
+    assert "This link shows: default · comparing" in body
+    assert "tried" in next(b for b in at.button if b.key == "pzc-default-comparing").label
     assert "<script>x" not in body
     assert at.session_state["pz_tried"] == {SLUG: ("default", "comparing")}      # keyed by page
 
@@ -590,27 +578,13 @@ def test_skipped_row_failure_is_on_its_row_only_and_counts_checks(page):
     assert row["skipped_fails"] == 1 and m["page_wide"] == []
 
 
-# ---------- E1b: mark an interest live (local test only) ----------
+# ---------- F7: no Mark live in the Workbench; the server's live gate stays ----------
 
-from pipeline.decisions import load_decisions  # noqa: E402
 from pipeline.personalise.live import live_segments, set_live  # noqa: E402
 
 
 def _live_file(root):                 # noqa: F811
     return root / "data" / "pages" / SLUG / "live_variants.json"
-
-
-def test_row_header_has_mark_and_unmark_links_only_for_offered_interests(page):
-    m = jm(page, slug="musterfach", live={"cost"})
-    rows = {r["interest"]: r for r in m["rows"]}
-    assert rows["cost"]["live"] is True and rows["no_abitur"]["live"] is False
-    assert rows["default"]["live"] is None and rows["career_changer"]["live"] is None and rows["first_degree"]["live"] is None   # skipped row
-    html = VV.map_html(m)
-    assert "href='?screen=workspace&amp;page=musterfach&amp;pz_unlive=cost'" in html and ">Unmark<" in html
-    assert "pz_live=no_abitur" in html and ">Mark live (local test only)<" in html
-    assert "pz_live=default" not in html and "pz_live=career_changer" not in html
-    assert "Live: yes" in html and "Live: no" in html and "<button" not in html
-    assert "pz_live" not in VV.map_html(jm(page, slug="musterfach"))     # live unknown: no link
 
 
 def test_set_live_writes_sorted_keeps_other_keys_and_refuses_bad_input(root, page):   # noqa: F811
@@ -634,45 +608,6 @@ def test_set_live_creates_the_file_when_missing(root, page):   # noqa: F811
     _write_page(root, page)
     _live_file(root).unlink(missing_ok=True)
     assert set_live(root, SLUG, "cost", True) == {"cost"} and live_segments(root, SLUG) == {"cost"}
-
-
-def test_live_link_marks_logs_and_a_reload_does_not_toggle(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    at = _run(root, screen="workspace", page=SLUG, pz_live="cost")
-    assert live_segments(root, SLUG) == {"cost"}
-    body = _html(at)
-    assert "Live: yes" in body and ">Unmark<" in body and "cost is now live (local test only)" in body
-    assert "pz_live" not in "".join(f"{k}={v}" for k, v in at.query_params.items())
-    log = load_decisions(root / "data" / "decisions", SLUG)
-    assert log[-1]["subject"] == "live:cost" and log[-1]["who"] == "user" \
-        and log[-1]["reason"] == "local test: marked cost live by the user"
-    n = len(log)
-    # a plain reload of the URL the app now shows changes nothing and logs nothing
-    _run(root, **{k: v for k, v in at.query_params.items()})
-    assert live_segments(root, SLUG) == {"cost"} and len(load_decisions(root / "data" / "decisions", SLUG)) == n
-    # the unmark link
-    _run(root, screen="workspace", page=SLUG, pz_unlive="cost")
-    assert live_segments(root, SLUG) == set()
-    assert load_decisions(root / "data" / "decisions", SLUG)[-1]["action"] == "unmark_live"
-
-
-def test_live_link_for_an_interest_the_page_does_not_offer_is_refused(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    for bad in ("career_changer", "default", "nope"):
-        body = _html(_run(root, screen="workspace", page=SLUG, pz_live=bad))
-        assert "not run: mark live" in body
-    assert not _live_file(root).exists()
-    assert not any(d["subject"].startswith("live:") for d in load_decisions(root / "data" / "decisions", SLUG))
-
-
-def test_a_hostile_live_param_is_ignored(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    body = _html(_run(root, screen="workspace", page=SLUG, pz_live="<script>x</script>"))
-    assert "<script>x" not in body and not _live_file(root).exists()
-    assert resolve_nav({"pz_live": "../x", "pz_unlive": "a b"}, {"how": 1}, set())["live"] is None
 
 
 # ---------- Task F 3: the layout gate reaches the journey map ----------
@@ -717,3 +652,60 @@ def test_a_layout_gate_that_did_not_run_never_turns_a_cell_into_a_pass_or_a_fail
     assert set(_by(page, rep).values()) == {"pass"}     # other checks decide; not_run is no tick
     bad_recheck = {"checked_at": "x", "checks": "oops"}
     assert VV.results_from_report(_kept(), bad_recheck) == VV.results_from_report(_kept())
+
+
+# ---------- feedback F5: one preview, and it shows the selected version ----------
+
+def _srcdocs(at) -> list[str]:
+    return [i.proto.srcdoc for i in at.get("iframe")]
+
+
+def test_one_preview_that_follows_the_selected_version(root, page):   # noqa: F811
+    _write_page(root, page)
+    default = _srcdocs(_run(root, screen="workspace", page=SLUG))
+    cost = _srcdocs(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
+    assert len(default) == 1 and len(cost) == 1                   # never a second preview
+    assert "Hook cost" in cost[0] and "Hook cost" not in default[0]
+
+
+def test_a_page_without_variants_keeps_its_one_plain_preview(root, page):   # noqa: F811
+    page.pop("variants")
+    _write_page(root, page)
+    assert len(_srcdocs(_run(root, screen="workspace", page=SLUG))) == 1
+
+
+# ---------- feedback F6: picking a version updates in place, no reload ----------
+
+def test_clicking_a_cell_changes_the_preview_without_a_navigation(root, page):   # noqa: F811
+    _write_page(root, page)
+    at = _run(root, screen="workspace", page=SLUG)
+    assert "Hook cost" not in _srcdocs(at)[0]
+    next(b for b in at.button if b.key == "pzc-cost-comparing").click()
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["pz_view"] == "cost.comparing"              # same session: no new page load
+    assert at.query_params["view"] == "cost.comparing"                   # a shared link opens it
+    assert _selected(at) == ["pzc-cost-comparing"]
+    assert len(_srcdocs(at)) == 1 and "Hook cost" in _srcdocs(at)[0]
+
+
+def test_clicking_an_arm_chip_keeps_the_view_and_sets_the_arm(root, page):   # noqa: F811
+    _write_page(root, page)
+    at = _run(root, screen="workspace", page=SLUG, view="cost.comparing")
+    chip = next(b for b in at.button if b.key and b.key.startswith("pza-") and b.key != "pza--")
+    chip.click()
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["pz_view"] == "cost.comparing" and "=" in at.session_state["pz_arm"]
+    assert at.query_params["arm"] == at.session_state["pz_arm"]
+
+
+def test_the_workbench_has_no_mark_live_ui_and_ignores_the_old_link(root, page):   # noqa: F811
+    _write_page(root, page)
+    _live_file(root).unlink(missing_ok=True)
+    at = _run(root, screen="workspace", page=SLUG, view="cost.comparing", pz_live="cost")
+    body = _html(at) + " ".join(b.label for b in at.button)
+    for gone in ("Mark live", "Unmark", "Live: ", "Live for this programme", "Changed since marked live",
+                 "until this interest is live"):
+        assert gone not in body
+    assert not _live_file(root).exists()                                # the old URL param does nothing

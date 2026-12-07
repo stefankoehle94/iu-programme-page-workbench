@@ -596,21 +596,65 @@ def workspace_screen() -> None:
         page_detail(progs[slug], rows[slug])
     if slug and rows[slug]["built"]:          # full content width; R3: preview, then detail
         st.subheader("The page")
-        page_preview(progs[slug], rows[slug])
-        personalisation_section(slug, rows[slug])
+        page_and_versions(progs[slug], rows[slug])
         why_this_page(slug)
         with st.expander("Inputs"):                                      # decision 5
             page_data_panel(progs[slug], nested=True)
 
 
-def personalisation_section(slug: str, row: dict) -> None:
-    """Journey map with one link per view (task E1, mockup approved 2026-12-06): only for a
-    built page whose page.json has `variants`. Any other page, or an unreadable page.json,
-    draws nothing; an unreadable spec or a view that cannot be built draws a not-run card."""
+def _pick(view: str | None = None, arm: dict | None = None) -> None:
+    """A cell or an arm chip was clicked (runs before the fragment reruns): keep the choice in
+    session_state and in the URL, with no browser reload. view = "interest.stage"."""
+    ss, qp = st.session_state, st.query_params
+    if view is not None:
+        ss["pz_view"] = view
+        qp["view"] = view
+    if arm is not None:
+        text = "".join(f"{k}={v}" for k, v in arm.items()) or None
+        ss["pz_arm"] = text
+        if text:
+            qp["arm"] = text
+        elif "arm" in qp:
+            del qp["arm"]
+
+
+def _map_grid(m: dict) -> None:
+    """The journey map as a grid of columns: the row header as text, one button per view."""
+    widths = [2] + [3] * len(m["stages"])
+    for col, head in zip(st.columns(widths), [None] + m["stages"]):
+        col.html("<b>How the visitor arrives → interest</b>" if head is None
+                 else f"<div class='wb-jstage'>{variants_view.stage_head_html(head)}</div>")  # html-safe: escaped in stage_head_html
+    for r in m["rows"]:
+        cols = st.columns(widths if r["skipped"] is None else [2, 3 * len(m["stages"])])
+        cols[0].html(f"<div class='wb-jentry'>{variants_view.entry_html(r)}</div>")  # html-safe: escaped in entry_html
+        if r["skipped"] is not None:
+            cols[1].html(f"<div class='wb-jskip'>{variants_view.skipped_html(r)}</div>")  # html-safe: escaped in skipped_html
+            continue
+        by = {c["stage"]: c for c in r["cells"]}
+        for col, stg in zip(cols[1:], m["stages"]):
+            c = by.get(stg["key"])
+            if c is None:
+                col.html("<div class='wb-jskip'>no view</div>")
+                continue
+            col.button(variants_view.cell_label(c),    # the selected one: key "pzcsel-", outlined by CSS (R1: one primary)
+                       key=f"{'pzcsel' if c['selected'] else 'pzc'}-{c['interest']}-{c['stage']}",
+                       on_click=_pick, kwargs={"view": variants_view.view_value(c)})
+    st.html(f"<div class='wb-jentry'>{variants_view.explainer_html(m)}</div>")  # html-safe: escaped in explainer_html
+
+
+@st.fragment
+def page_and_versions(prog: dict, row: dict) -> None:
+    """The one preview, then (for a page whose page.json has `variants`) the journey map with
+    one cell per view. The preview shows the selected version (default x exploring = today's
+    page). Any other page, or an unreadable page.json, gets the plain preview and no map; an
+    unreadable spec or a view that cannot be built draws a not-run card under the plain preview.
+    A fragment: picking a cell or an arm changes only this block (no browser reload); the choice
+    lives in session_state and in the URL (?view=, ?arm=), so a shared link opens the same version."""
     from pipeline.build.request import load_page_types
     from pipeline.build.safe_path import segment
-    from pipeline.personalise.live import changed_live, live_segments
+    from pipeline.personalise.live import live_segments
     from pipeline.personalise.spec import load_spec
+    slug = prog["slug"]
     try:
         folder = PAGES / segment(slug)
         page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
@@ -624,31 +668,24 @@ def personalisation_section(slug: str, row: dict) -> None:
         except (OSError, ValueError):
             recheck = None                      # no recheck, or an unreadable one: the report alone
     except (OSError, ValueError):
-        return
+        return page_preview(prog, row)
     if not (isinstance(page, dict) and page.get("variants")):
-        return
-    st.subheader("Personalisation")
-    st.caption("One version per interest and stage. Click a cell to see exactly that version. "
-               "Everything here is read from config/personalisation.yaml and this page's variants.")
+        return page_preview(prog, row)
 
     def card(what: str, e: Exception) -> None:
         st.html(f"<p class='wb-notrun'>not run: {escape(what)} "  # html-safe: type name and message escaped
                 f"({escape(type(e).__name__)}: {escape(str(e))}).</p>")
+
+    def fail(what: str, e: Exception) -> None:   # the plain preview, then the card
+        page_preview(prog, row)
+        st.subheader("Personalisation")
+        card(what, e)
     try:
         spec = load_spec(ROOT / "config" / "personalisation.yaml")
         if not isinstance(spec, dict):
             raise ValueError("the spec is not a mapping")
     except Exception as e:                      # noqa: BLE001 - YAML, OS or shape errors: a card, never a crash
-        return card("the variation spec could not be read", e)
-    notice = ""
-    todo = st.session_state.get("pz_live_todo")
-    if todo and todo[0] == slug:                # E1b: once per page load; the URL is rewritten without it
-        st.session_state["pz_live_todo"] = None
-        pid = f"{slug}__overview"
-        notice = variants_view.apply_live(
-            ROOT, slug, todo[1], todo[2],      # the live set changed: audit the views again
-            recheck=lambda: start_run(f"recheck-{pid}",
-                                      [PY, "-m", "pipeline.run", "recheck", "--page", pid]))
+        return fail("the variation spec could not be read", e)
     try:
         pt = load_page_types(ROOT)
         interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
@@ -658,25 +695,34 @@ def personalisation_section(slug: str, row: dict) -> None:
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report, recheck, page_sha), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,
-                                      live=live_segments(ROOT, slug),
-                                      changed=changed_live(PAGES / segment(slug)))
+                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None)
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
-                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
-                                             live=live_segments(ROOT, slug))
+                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"))
         preview = variants_view.preview_html(page, interest, stage, arms, spec)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
-        return card("the personalisation view could not be built", e)
-    st.html(variants_view.map_html(m))
-    if notice:
-        st.html(f"<p class='wb-notrun'>{escape(notice)}</p>")  # html-safe: escaped
+        return fail("the personalisation view could not be built", e)
+    arm_txt = "".join(f" [{k}={v}]" for k, v in arms.items())
+    page_preview(prog, row, version=(preview, f"{interest} × {stage}{arm_txt}"))
+    st.subheader("Personalisation")
+    st.caption("One version per interest and stage. Click a cell to see exactly that version. "
+               "Everything here is read from config/personalisation.yaml and this page's variants.")
+    if variants_view.notes_html(m):
+        st.html(variants_view.notes_html(m))
+    with st.container(key="wb-pzgrid"):
+        _map_grid(m)
     left, right = st.columns(2, gap="medium")
     with left:
-        st.html(variants_view.conditions_html(cond, variants_view.arms_html(
-            page, slug, interest, stage, arms, spec, m["arm_fails"])))
+        st.html(variants_view.conditions_html(cond))
+        with st.container(key="wb-pzarms"):
+            chips = variants_view.arm_chips(page, spec, m["arm_fails"])
+            for col, (label, target) in zip(st.columns(len(chips)), chips):
+                col.button(label, key=f"{'pzasel' if target == arms else 'pza'}-"
+                                      f"{next(iter(target), '')}-{next(iter(target.values()), '')}",
+                           on_click=_pick, kwargs={"arm": target})
+    with right:
         path = variants_view.try_path(slug, interest, stage)
         st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"
-                + (f"<br>{escape(cond['try_note'])}" if cond["try_note"] else "") + "</p>")
+                + "</p>")
         port = _serve_port()
         if leads_view.server_up(port):
             st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
@@ -704,8 +750,6 @@ def personalisation_section(slug: str, row: dict) -> None:
                 card("the link could not be tried", RuntimeError(got[1]["error"]))
             else:
                 st.html(variants_view.try_result_html(got[1], slug))
-    with right:
-        show_annotated(preview, "", slug, f"{slug}-view")
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -1340,9 +1384,10 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
         st.caption("No action is known for this check.")
 
 
-def page_preview(prog: dict, row: dict) -> None:
+def page_preview(prog: dict, row: dict, version: tuple[str, str] | None = None) -> None:
     """Full width; the only dropdown left: ours, today's iu.de page, or side by side. No check
-    bar on top (reset checklist 15): the checks are in the panel above."""
+    bar on top (reset checklist 15): the checks are in the panel above. `version` = (html, name)
+    of the selected personalised version: shown as "Our page" instead of the default page."""
     slug = prog["slug"]
     own = [s for s in data.list_sources(SOURCES) if s["programme"] == slug and s["status"] == "ok"]
     hub = page_picker._norm(prog.get("hub_url"))
@@ -1351,7 +1396,9 @@ def page_preview(prog: dict, row: dict) -> None:
                         key=f"view-{row['page_id']}", label_visibility="collapsed")
 
     def ours():
-        show_annotated(row["path"].read_text(encoding="utf-8"), "", slug, row["page_id"])
+        if version:
+            st.caption(f"Showing the version: {version[1]}")
+        show_annotated(version[0] if version else row["path"].read_text(encoding="utf-8"), "", slug, row["page_id"])
 
     def theirs():
         if not before:
@@ -2314,9 +2361,7 @@ if not st.session_state.get("_nav_from_url"):
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
-                            pz_view=nav["view"], pz_arm=nav["arm"],
-                            pz_live_todo=((nav["page"], nav["live"] or nav["unlive"], bool(nav["live"]))
-                                          if nav["page"] and (nav["live"] or nav["unlive"]) else None))
+                            pz_view=nav["view"], pz_arm=nav["arm"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
