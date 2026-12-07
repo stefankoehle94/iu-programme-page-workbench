@@ -2,10 +2,13 @@
 needed, the agent table, the evals per create step, the build loop step by step, the checks and
 why you can trust it. Everything is read from code and files: LOOP_STEPS / LOOP_WHY
 (pipeline/build/fix_loop.py), AGENT_* and STEP_EVALS (app/loop_view.py), config/build.yaml,
-config/settings.yaml, config/models.yaml, docs/case_answer.md and docs/loop_proof.yaml.
+config/settings.yaml, config/models.yaml, docs/case_slides.md and docs/loop_proof.yaml.
 
-  case_answer(path)        (title, [(heading, markdown)]) from the doc, or None if it is missing
-                           or unreadable; sections are split at "## "
+  case_slides(path)        [(title, markdown, graphic key or None)] from the doc, or None if it
+                           is missing or unreadable; slides are split at "## "
+  slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed,
+                           {interests} {stages} {top_facts} filled in from config
+  GRAPHICS / flow_html     the pictures a slide names with "graphic: <key>": Workbench chips, names from code
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
   step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
@@ -17,6 +20,7 @@ config/settings.yaml, config/models.yaml, docs/case_answer.md and docs/loop_proo
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from app.page_checks import NAMES
@@ -24,9 +28,9 @@ from pipeline.build import fix_loop
 from pipeline.util import load_yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_DOC = ROOT / "docs" / "case_answer.md"
+CASE_DOC = ROOT / "docs" / "case_slides.md"
 PROOF = ROOT / "docs" / "loop_proof.yaml"
-MISSING = "The case answer (docs/case_answer.md) could not be read, so it is not shown."
+MISSING = "The case slides (docs/case_slides.md) could not be read, so they are not shown."
 NR = "not recorded"
 
 TIER_NAMES = {"hard_gate": "Hard gates", "facts": "Facts", "style_guide": "Style guide",
@@ -108,28 +112,127 @@ def step_eval_rows() -> list[tuple[str, list[tuple[str, str, str, str]]]]:
     return [(STEP_LABEL[s], list(loop_view.STEP_EVALS.get(s, []))) for s in STEP_ORDER]
 
 
-def case_answer(path: Path | None = None):
-    """(title, [(heading, body)]) from the markdown doc; None when it cannot be read."""
+def case_slides(path: Path | None = None):
+    """[(title, body, graphic)] from the markdown doc, one per "## " section; None when it cannot
+    be read or has no slide. A line "graphic: <key>" is taken out of the body."""
     try:
         text = Path(path or CASE_DOC).read_text("utf-8")
     except (OSError, ValueError):
         return None
-    lines, title, sections, cur = [], None, [], None
-    in_comment = False
+    cur, slides, in_comment = None, [], False
     for line in text.splitlines():
         if in_comment or line.lstrip().startswith("<!--"):
             in_comment = "-->" not in line
-            continue
-        if line.startswith("## "):
-            cur = (line[3:].strip(), [])
-            sections.append(cur)
-        elif line.startswith("# ") and title is None:
-            title = line[2:].strip()
+        elif line.startswith("## "):
+            cur = {"title": line[3:].strip(), "lines": [], "graphic": None}
+            slides.append(cur)
+        elif cur is not None and line.startswith("graphic:"):
+            cur["graphic"] = line.split(":", 1)[1].strip()
         elif cur is not None:
-            cur[1].append(line)
-    out = [(h, "\n".join(b).strip()) for h, b in sections]
-    out = [(h, b) for h, b in out if h and b]
-    return (title or "The case and our answer", out) if out else None
+            cur["lines"].append(line)
+    out = [(c["title"], "\n".join(c["lines"]).strip(), c["graphic"]) for c in slides]
+    out = [x for x in out if x[0] and x[1]]
+    return out or None
+
+
+_LABEL = re.compile(r"\s*\**\[(?:built|being built|planned|given)\]\**")
+_SOURCE = re.compile(r"\s*\([^()]*(?:\b(?:docs|config|pipeline|app|tests|transcripts)/|LEARNINGS\.md)[^()]*\)")
+
+
+# plain words for the config keys a slide lists (a key without a label fails a test)
+INTEREST_LABELS = {"default": "default", "no_abitur": "no Abitur", "working_professional": "working professional",
+                   "career_changer": "career changer", "first_degree": "first degree", "cost": "cost"}
+TOP_FACT_LABELS = {"admission_abitur": "admission", "price": "price", "duration": "duration",
+                   "state_recognition": "recognition", "degree": "degree"}
+
+
+def slide_fill() -> dict[str, str]:
+    """{interests} {stages} {top_facts} of a slide, read from config in the config's order."""
+    spec = load_yaml(ROOT / "config" / "personalisation.yaml")
+    top = (load_yaml(ROOT / "config" / "settings.yaml") or {}).get("top_facts") or []
+    words = lambda keys, labels: ", ".join(labels.get(k, k) for k in keys)    # noqa: E731
+    return {"interests": words(spec["interests"], INTEREST_LABELS), "stages": ", ".join(spec["stages"]),
+            "top_facts": words(top, TOP_FACT_LABELS)}
+
+
+def slide_text(body: str) -> str:
+    """What the slide shows: the labels and the file paths in parentheses stay in the doc only."""
+    text = re.sub(r"[ \t]+\n", "\n", _SOURCE.sub("", _LABEL.sub("", body)))
+    for key, value in slide_fill().items():
+        text = text.replace("{" + key + "}", value)
+    return text
+
+
+# The slide pictures: rows of Workbench chips (app/theme.py .wb-slideflow / .wb-chip), every name read
+# from code or config so a picture follows the system. kind: "you" = the user acts, "agent" = an
+# agent or code step, "planned" = not built yet (dashed, like a not-built step elsewhere).
+def _how_items() -> list[tuple[str, str, str]]:
+    """Define → the create steps before Write (with their agents) → the build loop (its agents and
+    the check tiers in priority order) → the user's exceptions and Publish."""
+    from app.loop_view import AGENT_NODE
+    from pipeline.create import STEP_LABEL, STEP_ORDER
+    agents = {node: a.replace("_", " ") for a, node in AGENT_NODE.items()}
+    steps = " → ".join(STEP_LABEL[s] + (f" ({agents[f'step:{s}']})" if f"step:{s}" in agents else "")
+                       for s in STEP_ORDER if s != "write")
+    loop = ", ".join(a for node, a in agents.items() if node in fix_loop.LOOP_STEPS or node == "fresh_check")
+    tiers = " › ".join(tier_name(t) for t in ((load_yaml(ROOT / "config" / "build.yaml") or {})
+                                              .get("loop") or {}).get("tiers") or [])
+    return [("You define the page", "Workbench chat (" + agents.get("define", "chat") + ")", "you"),
+            ("Research and facts", steps, "agent"),
+            ("Build loop", f"{loop}\nchecks: {tiers}", "agent"),
+            ("You: exceptions, then Publish", "a stop card only when agents can't settle it", "you")]
+
+
+# plain words for the personalisation config keys the journey picture shows (a test fails on a
+# key without words, so a new channel or event shows up here)
+ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
+               "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
+               "model_ad": "a study-model ad", "brand_search": "a search for IU",
+               "known_lead": "a known lead", "cost_table_opened": "opens the cost table",
+               "model_link_opened": "opens a study model", "finder_finished": "finishes the study finder"}
+SECOND_WORDS = {"brochure": "second button: brochure", "advisor": "second button: talk to an advisor",
+                "none": "only the main button: Studienplatz sichern"}
+
+
+def _journey_items() -> list[tuple[str, str, str]]:
+    """One chip per stage in config/personalisation.yaml: how a visitor arrives there and what the
+    page shows them."""
+    spec = load_yaml(ROOT / "config" / "personalisation.yaml") or {}
+    rules = (spec.get("signals") or {}).get("stage_rules") or {}
+    out = []
+    for stage, rule in (spec.get("stages") or {}).items():
+        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items() if v == stage]
+        moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
+        lines = []
+        if came:
+            lines.append("arrives from " + ", ".join(came))
+        if moved:
+            lines.append("or " + " / ".join(moved))
+        second = str((rule or {}).get("secondary") or "none")
+        lines.append("page: " + SECOND_WORDS.get(second, second))
+        out.append((stage.capitalize(), "\n".join(lines), "agent"))
+    return out
+
+
+def _data_items() -> list[tuple[str, str, str]]:
+    return [("Page live", "Publish (local)", "you"),
+            ("Refresh loop", "re-checks sources, rebuilds what changed", "agent"),
+            ("Tracker", "planned: local, simulated visitors", "planned"),
+            ("A/B tests", "planned: experiments", "planned"),
+            ("You approve the winner", "planned", "planned")]
+
+
+GRAPHICS = {"how": _how_items, "journey": _journey_items, "data_loop": _data_items}
+
+
+def flow_html(items: list[tuple[str, str, str]]) -> str:
+    """One row of chips joined by arrows; all text escaped."""
+    from html import escape
+    cls = {"you": "wb-chip wb-you", "agent": "wb-chip", "planned": "wb-chip wb-nb"}
+    chips = [f'<div class="{cls.get(k, "wb-chip")}"><b>{escape(t)}</b>'
+             f'<span>{"<br>".join(escape(x) for x in sub.split(chr(10)))}</span></div>'
+             for t, sub, k in items]
+    return '<div class="wb-slideflow">' + '<i class="wb-arrow">→</i>'.join(chips) + "</div>"
 
 
 def tier_name(tier: str) -> str:

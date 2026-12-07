@@ -44,7 +44,7 @@ evals: {gate_on_change: true, judge_min_pass_rate: 0.9}
 chat_evals:
   pass_rate: 0.9
 
-# How it works screen (the user 2026-12-06): the case block on top (docs/case_answer.md) can be
+# How it works screen (the user 2026-12-06): the case block on top (docs/case_slides.md) can be
 # removed for any audience by setting this to false; the rest of the screen stays.
 how_it_works:
   case_block: true

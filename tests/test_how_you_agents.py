@@ -122,7 +122,7 @@ def test_screen_order_and_content(root):  # noqa: F811
     (table,) = at.table
     assert list(table.value.columns) == list(how_view.AGENT_COLUMNS)
     assert table.value.to_dict("records") == expected
-    case = _first(items, how_view.case_answer()[0])
+    case = _first(items, how_view.case_slides()[0][0])
     you = _first(items, how_view.INPUT_TITLE)
     agents = _first(items, how_view.AGENTS_TITLE)
     p1 = _first(items, "The whole pipeline")

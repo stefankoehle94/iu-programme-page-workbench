@@ -1,6 +1,6 @@
 ---
 name: update-how-it-works
-description: Use after a change to the pipeline, the Workbench, config, prompts or a plan (or when asked "update How it works") to bring the Workbench's How it works screen and docs/case_answer.md back in line with the code. Invent nothing.
+description: Use after a change to the pipeline, the Workbench, config, prompts or a plan (or when asked "update How it works") to bring the Workbench's How it works screen and docs/case_slides.md back in line with the code. Invent nothing.
 ---
 
 # Update How it works
@@ -9,7 +9,7 @@ The How it works screen (app/main.py `how_it_works_screen`) has two kinds of con
 - **Generated from code/config** (agents table, pipeline and loop pictures, checks list, trust lines): app/loop_view.py
   (`AGENT_JOB`, `AGENT_WHY`, `AGENT_EVALS`, `AGENT_FAILS`, `STEP_EVALS`, `MERGED`), app/how_view.py, config/check_why.yaml.
   These follow the code by themselves; the drift tests say when an entry is missing.
-- **Hand-written:** docs/case_answer.md (the case block). Every claim carries a label: [built], [being built], [planned]
+- **Hand-written:** docs/case_slides.md (the case block, seven slides; the screen hides the labels and the paths in parentheses). Every claim carries a label: [built], [being built], [planned]
   (names its plan file), [given] (the user's own statement). This is the part that goes stale.
 
 Rule above all: invent nothing. A claim you cannot trace to code, config, a committed plan or the user's words is dropped.
@@ -22,7 +22,7 @@ Rule above all: invent nothing. A claim you cannot trace to code, config, a comm
    `.venv/bin/python -m pytest -q tests/test_how_it_works_v2.py tests/test_how_you_agents.py tests/test_how_view.py tests/test_how_it_works_pipeline.py tests/test_agents_graph_view.py`
    A failure names what is missing (a new agent, step, check, loop move, eval module path). Add the entry in the
    dict or config it names, from the code; never loosen a test to make it pass.
-3. **Re-check the case doc.** In docs/case_answer.md, find every claim that cites a changed file (search the file
+3. **Re-check the case doc.** In docs/case_slides.md, find every claim that cites a changed file (search the file
    names from step 1). Read the changed code and fix the sentence or its label so it says what the code does now.
 4. **Flip labels.** For each [planned] / [being built] claim, open the plan it names and look up the task's commit
    subject (the plan's "Commit `…`" line). If `git log --oneline --grep "<subject>"` finds it, the work landed:
