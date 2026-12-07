@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import functools
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 import sys
 from pathlib import Path
 
@@ -800,7 +800,13 @@ def page_detail(prog: dict, row: dict) -> None:
     pid = row["page_id"]
     rep = rep if isinstance(rep, dict) else {}
     what_the_agents_did(slug, rep, bcfg)
-    if issues.settle(DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json"):
+    try:
+        mtime = datetime.fromtimestamp(row["path"].parent.joinpath("report.json").stat().st_mtime,
+                                       timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except OSError:
+        mtime = None
+    if issues.settle(DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json",
+                     report_mtime=mtime):
         st.rerun()                  # every issue resolved or accepted: released, no rebuild
     by_issue = {i["id"]: i for i in eff["issues"]}
     if eff["issues"]:

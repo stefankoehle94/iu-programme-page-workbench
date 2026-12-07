@@ -444,7 +444,8 @@ def cmd_create(a) -> int:
         from pipeline.build import command
         command._log_built(slug, entry["request"], a.page, True, ROOT)
     print(f"Create page {slug}: {out['status']}"
-          + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else ""))
+          + (f" (stopped at {out['stopped_at']})" if out["stopped_at"] else "")
+          + (" (held back: open issues)" if out.get("held") else ""))
     # a stop before Write means no new page: never ok (Control 2026-12-03)
     return 1 if out["stopped_at"] not in (None, "write") else 0
 

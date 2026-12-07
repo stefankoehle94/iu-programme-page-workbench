@@ -193,6 +193,7 @@ def card_context(exc: dict, programme: str, sections: list[dict], fields: list[d
     c = {**c, **_advice(exc, fields, sources_cfg, c, research)}
     c["why_lines"] = _why_lines(c["why_not"], fields)
     c["tried"] = [_plain_text(t, fields) for t in c["tried"]]
+    c["kind"] = exc.get("exception_kind")
     return {**c, "ways": ways} if ways else c
 
 
@@ -328,6 +329,9 @@ def card_html(c: dict, shown: int = 3, title: str | None = None) -> str:
     headline above it: a line that only repeats it (or each other) is left out (the user
     2026-12-04: the same sentence 3 times on one card)."""
     from html import escape
+    if c.get("kind") == "ready_to_publish":   # nothing failed: only what the user can do (2026-12-07)
+        return ("<dl class='wb-check wb-card-ctx'><dt>Ways out</dt><dd><ul>"
+                + "".join(f"<li>{escape(w)}</li>" for w in c.get("ways") or []) + "</ul></dd></dl>")
     tried = c.get("tried") or ["not recorded"]
     why = c.get("why_lines") or [c.get("why_not") or "not recorded"]
     missing = c.get("missing")

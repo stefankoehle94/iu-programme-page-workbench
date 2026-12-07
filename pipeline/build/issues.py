@@ -311,21 +311,24 @@ def accept_fact(decisions_dir: Path, slug: str, field: str, reason, *, who: str 
                            evidence={"accepted": f"fact:{field}"})
 
 
-def _covered(log: list[dict], built_at) -> bool:
-    """A ready-to-publish card for THIS build exists (open or closed: published, declined)."""
-    built = _when(built_at)
+def _covered(log: list[dict], built_at, report_mtime=None) -> bool:
+    """A ready-to-publish card for THIS build exists (open or closed: published, declined). A
+    card names its build in evidence.built_at; without a built_at on the report, a card logged
+    after the report file was written counts (never an older card)."""
+    since = _when(built_at) or _when(report_mtime)
     for d in log:
         if d.get("action") != "exception" or d.get("exception_kind") != "ready_to_publish":
             continue
-        if (d.get("evidence") or {}).get("built_at") == built_at:
+        if built_at and (d.get("evidence") or {}).get("built_at") == built_at:
             return True
         at = _when(d.get("at"))
-        if built and at and at >= built:
+        if since and at and at >= since:
             return True
     return False
 
 
-def settle(decisions_dir: Path, slug: str, eff: dict, *, report_path: str = "") -> bool:
+def settle(decisions_dir: Path, slug: str, eff: dict, *, report_path: str = "",
+           report_mtime: str | None = None) -> bool:
     """When the page is green and the user's decisions made it so (some issue is accepted): close
     the verdict cards (release_blocked, hard_fail_3x) and open ONE "ready to publish" card for
     this build, as a build that released the page would. Idempotent: a card for this build,
@@ -343,7 +346,8 @@ def settle(decisions_dir: Path, slug: str, eff: dict, *, report_path: str = "") 
                             reason="Every issue is resolved or accepted: the page is released.",
                             evidence={"issues": [i["id"] for i in items]})
             did = True
-    if not _covered(log, eff.get("built_at")):
+    if not any(e.get("exception_kind") == "ready_to_publish" for e in live) \
+            and not _covered(log, eff.get("built_at"), report_mtime):
         append_decision(decisions_dir, slug, step="write", subject="run:write", action="exception",
                         exception_kind="ready_to_publish", who="pipeline",
                         reason="Every issue on the page is resolved or accepted, so it is "

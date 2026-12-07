@@ -503,3 +503,58 @@ def test_b1_b3_the_badge_and_the_list_agree_and_each_issue_shows_once(root):  # 
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     t = _text(at)
     assert "open issue" not in t and "Check · " not in t         # none of them is an issue
+
+
+# ================= fix round 2 =================
+
+def test_r2_1_a_fact_asked_in_the_feedback_also_holds_back_the_publish_card(tmp_path, monkeypatch):
+    """PLANT: the build released the page, but a fact the user asked for stays unanswered (the
+    feedback's missing-facts card): no publish card, the run is held, not stopped."""
+    import pipeline.create as c
+    report(tmp_path, "auto_released")
+
+    def card(slug, d, asked, keep=()):
+        e = c._exception(d, slug, "facts", "missing_facts", "Facts you asked for: Price",
+                         {"step": "feedback", "fields": []}, keep=keep)
+        return ((e["subject"], e["exception_kind"], e["reason"]),)
+    monkeypatch.setattr(c, "_requested_card", card)
+    out = go(tmp_path, FakeRunner())
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert kinds == ["missing_facts"] and out["held"] is True and out["stopped_at"] is None
+
+
+def test_r2_2_a_held_back_release_never_reads_as_a_write_stop(tmp_path):
+    report(tmp_path, "auto_released")
+    out = go(tmp_path, FakeRunner({"seo": 2}))
+    assert out["held"] is True and out["stopped_at"] is None
+    from app import loop_view
+    assert loop_view.stale_run({}, {"done": True, "stopped_at": out["stopped_at"]}) is None
+
+
+def test_r2_3_without_a_built_at_an_older_card_does_not_cover_the_report(dec):
+    r = {**rep([item("readability", "accept_readability")]), "built_at": None}
+    old = append_decision(dec, "x", step="write", subject="run:write", action="exception",
+                          exception_kind="ready_to_publish", reason="old build",
+                          evidence={}, at="2026-12-07T08:00:00Z")
+    append_decision(dec, "x", step="write", subject="run:write", action="resolve", who="user",
+                    overrules=old["id"], reason="published", evidence={}, at="2026-12-07T08:05:00Z")
+    issues.accept_check(dec, "x", r, "readability", "ok", page_id=PID, build_cfg=CFG, inputs_fp=FP)
+    e = eff(r, log(dec))
+    # the report file was written at 09:00, after the old card: the old card doesn't count
+    assert issues.settle(dec, "x", e, report_mtime="2026-12-07T09:00:00Z") is True
+    assert issues.settle(dec, "x", e, report_mtime="2026-12-07T09:00:00Z") is False
+    assert len([d for d in log(dec) if d.get("exception_kind") == "ready_to_publish"]) == 2
+
+
+def test_r2_4_a_ready_to_publish_card_shows_no_failure_sections():
+    from app.exception_view import card_context, card_html
+    e = {"id": "d1", "step": "write", "subject": "run:write", "action": "exception",
+         "exception_kind": "ready_to_publish", "reason": "Every issue is resolved. Publish it?",
+         "evidence": {}}
+    h = card_html(card_context(e, "P", [], [], None, {}, [], ["Approve: ok", "Reject: no"]),
+                  title=e["reason"])
+    assert "Ways out" in h and "Approve" in h
+    for gone in ("Why it didn't work", "What the agents tried", "all the pipeline recorded", "not recorded"):
+        assert gone not in h
+    stuck = {**e, "exception_kind": "release_blocked", "reason": "Not released"}
+    assert "Why it didn't work" in card_html(card_context(stuck, "P", [], [], None, {}, []))

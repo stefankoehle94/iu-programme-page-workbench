@@ -75,7 +75,7 @@ def test_failed_step_is_an_issue_and_write_still_runs(tmp_path, failing):
     kinds = {e["exception_kind"]: e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))}
     assert kinds["step_failed"]["evidence"]["step"] == failing
     assert "ready_to_publish" not in kinds        # no publish card while an issue is open (I3)
-    assert out["status"] == "exception" and out["stopped_at"] == "write"
+    assert out["status"] == "exception" and out["stopped_at"] is None and out["held"] is True
 
 
 def test_not_built_step_is_an_issue_not_a_pass(tmp_path):
