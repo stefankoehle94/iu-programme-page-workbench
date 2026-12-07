@@ -1708,7 +1708,7 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
-SLIDE_HEIGHT = 480   # px: the longest slide (How we do it) at a 1280 px window; lower it when slides get shorter
+SLIDE_HEIGHT = 495   # px: the longest slide (How we do it) at a 1280 px window; lower it when slides get shorter
 
 
 def case_answer_box() -> None:
@@ -1726,9 +1726,9 @@ def case_answer_box() -> None:
         title, body, graphic = slides[n]
         with st.container(height=SLIDE_HEIGHT, border=False):     # same size on every slide
             st.subheader(title)
-            st.markdown(how_view.slide_text(body))
-            if graphic in how_view.GRAPHICS:
+            if graphic in how_view.GRAPHICS:                  # the picture first, then the words
                 st.html(how_view.flow_html(how_view.GRAPHICS[graphic]()))  # html-safe: flow_html escapes every text
+            st.markdown(how_view.slide_text(body))
 
         def go(step: int) -> None:
             st.session_state["case_slide"] = min(max(n + step, 0), last)

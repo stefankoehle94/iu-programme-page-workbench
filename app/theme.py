@@ -84,6 +84,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-slideflow .wb-chip{flex:1 1 0;min-width:0;padding:10px 12px;background:var(--wb-bg);border-color:var(--wb-gray-200)}
 .wb-slideflow .wb-chip.wb-you{background:var(--wb-accent);border-color:var(--wb-text)}
 .wb-slideflow .wb-chip.wb-nb{border-color:var(--wb-gray-200)}
+.st-key-wb-case-nav [data-testid=stCaptionContainer],.st-key-wb-case-nav [data-testid=stCaptionContainer] p{margin:0;padding:0;line-height:1}
 .wb-arrow{align-self:center;font-style:normal;font-weight:700;color:var(--wb-text)}
 .wb-chip:hover{border-color:var(--wb-text)}
 .st-key-wb-pipeline,.st-key-wb-loop{overflow:auto;max-height:85vh;border:1px solid var(--wb-gray-200);border-radius:12px;padding:8px}

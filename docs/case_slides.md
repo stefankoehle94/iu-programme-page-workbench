@@ -63,17 +63,18 @@ these are our assumptions.
 - Pages are structured data (one JSON file per page), so a headless CMS (e.g. Storyblok,
   Contentful) can take them in easily. [given]
 
-## Who the page is for
+## Who the page is for and their journey
 graphic: journey
-- Deciders ask five things: can I get in, afford it, manage it alongside my life, is it
-  recognised, where does it lead. [given] The top facts ({top_facts}) are checked on every page.
-  [built] (config/settings.yaml)
-- People search for what to study and why, so their questions change along the journey. [given]
-- The code can pick a view from a visitor's interest and stage, and every view is checked; not
-  served yet. [built] (pipeline/personalise/place.py, pipeline/personalise/view_checks.py)
+- People deciding what and where to study. They start with a question on Google, in an ad or an
+  AI chat, not with "IU". [given] Every page answers the top facts ({top_facts}). [built]
+  (config/settings.yaml)
+- The question sets the interest: hook, first section, study-model order and tool change. The
+  stage sets the second button and only moves up. Facts and the main button never change. [built]
+  (config/personalisation.yaml, pipeline/personalise/resolve.py)
   - Interests: {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
-- Planned: serving the right view per visitor, the consent bar and the Workbench views. [planned]
-  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C to E)
+- Every view is checked before release. Planned: serving views to visitors, a consent bar,
+  tracking, and tests where a personalised view must beat the default page. [built]
+  (pipeline/personalise/view_checks.py) [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C to E)
 
 ## Data and improving over time
 graphic: data_loop

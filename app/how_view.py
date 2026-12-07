@@ -185,22 +185,26 @@ def _how_items() -> list[tuple[str, str, str]]:
 ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
                "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
                "model_ad": "a study-model ad", "brand_search": "a search for IU",
-               "known_lead": "a known lead", "cost_table_opened": "opens the cost table",
-               "model_link_opened": "opens a study model", "finder_finished": "finishes the study finder"}
+               "known_lead": "a known lead", "cost_table_opened": "opened the costs",
+               "model_link_opened": "opened a study model", "finder_finished": "finished the study finder"}
 SECOND_WORDS = {"brochure": "brochure button", "advisor": "advisor button",
                 "none": "only Studienplatz sichern"}
 
 
 def _journey_items() -> list[tuple[str, str, str]]:
-    """One chip per stage in config/personalisation.yaml: an example of how a visitor arrives
-    there, and what the page shows them."""
+    """One chip per stage in config/personalisation.yaml: how a visitor arrives, what the page
+    shows them, and what moves them on to the next stage."""
     spec = load_yaml(ROOT / "config" / "personalisation.yaml") or {}
-    start = ((spec.get("signals") or {}).get("stage_rules") or {}).get("start") or {}
+    rules = (spec.get("signals") or {}).get("stage_rules") or {}
     out = []
     for stage, rule in (spec.get("stages") or {}).items():
-        came = [ENTRY_WORDS.get(k, k) for k, v in start.items() if v == stage and k != "none"]
+        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items()
+                if v == stage and k != "none"][:2]
+        moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
         second = str((rule or {}).get("secondary") or "none")
-        lines = (["e.g. from " + came[0]] if came else []) + ["page: " + SECOND_WORDS.get(second, second)]
+        lines = (["from " + " or ".join(came)] if came else []) \
+            + (["or after: " + " / ".join(moved)] if moved else []) \
+            + ["page: " + SECOND_WORDS.get(second, second)]
         out.append((stage.capitalize(), "\n".join(lines), "agent"))
     return out
 
