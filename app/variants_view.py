@@ -99,6 +99,11 @@ def _wide_fails(c: dict) -> list[str]:
     return list(dict.fromkeys(n for n, _, k in c["fail"] if k == "wide"))
 
 
+def _wide_not_run(c: dict) -> list[str]:
+    """Checks that did not run on the whole page (no view named): inputs missing, e.g. the stand date."""
+    return list(dict.fromkeys(n for n, _, k in c["not_run"] if k == "wide"))
+
+
 def _checked_labels(results: list) -> set[str]:
     """The view labels ("view i × s") the checks of this report say they looked at."""
     out: set[str] = set()
@@ -111,7 +116,8 @@ def _checked_labels(results: list) -> set[str]:
 
 def _cell_state(c: dict, interest: str, stage: str, checked: set[str]) -> tuple[str, int, bool]:
     """(status, the view's own failing checks, a page-wide check fails too). A cell is a tick
-    only when a check names its view as looked at (`checked`): else it is "not run"."""
+    only when a check names its view as looked at (`checked`) and no not-run names that view:
+    else it is "not run". Page-wide not-run checks do not grey a cell (they have their own line)."""
     label = f"{interest} × {stage}"
     fails = len({n for n, i, k in c["fail"] if (k == "row" and i.split(": ", 1)[0] == interest)
                  or (k == "view" and _names_view(i, label))})
@@ -121,7 +127,7 @@ def _cell_state(c: dict, interest: str, stage: str, checked: set[str]) -> tuple[
     if f"view {label}" not in checked:
         return "not_run", 0, False
     # a check that did not run in this view, or in no view in particular, is never a pass
-    if any(k == "wide" or _names_view(i, label) or (k == "row" and i.split(": ", 1)[0] == interest)
+    if any(_names_view(i, label) or (k == "row" and i.split(": ", 1)[0] == interest)
            for _, i, k in c["not_run"]):
         return "not_run", 0, False
     return "pass", 0, False
@@ -196,7 +202,7 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
         for s in built:
             status, fails, wide = _cell_state(cls, interest, s, checked)
             row["cells"].append({
-                "interest": interest, "stage": s, "fails": fails, "wide": wide, "status": status,
+                "interest": interest, "stage": s, "fails": fails, "wide": wide, "wide_nr": len(_wide_not_run(cls)), "status": status,
                 "text": f"{interest} · {_stage_secondary(spec, pt, s) or 'no 2nd button'}",
                 "selected": tuple(selected or ()) == (interest, s),
                 "tried": tuple(tried or ()) == (interest, s),
@@ -211,7 +217,8 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
             "not_run" if any(k == "view" and _names_view(i, label) for _, i, k in cls["not_run"]) else 0)
     off = sorted(f"{i} × {s}" for i, s in reach if i not in interests or s not in stages)
     return {"stages": cols, "rows": rows, "explainer": _explainer(spec), "arm_fails": arm_fails,
-            "page_wide": list(dict.fromkeys(_wide_fails(cls))), "off_spec": off}
+            "page_wide": list(dict.fromkeys(_wide_fails(cls))),
+            "page_not_run": _wide_not_run(cls), "off_spec": off}
 
 
 def _explainer(spec: dict) -> list[str]:
@@ -231,10 +238,14 @@ def _status_html(c: dict) -> str:
     if c["status"] == "fail":
         own = f"{int(c['fails'])} failing" if c["fails"] else ""
         both = " + " if c["fails"] and c.get("wide") else ""
-        return f"<span class='wb-jbad'>✗ {own}{both}{'page-wide' if c.get('wide') else ''}</span>"  # html-safe: own and both are a number and fixed words
-    if c["status"] == "pass":
-        return "<span class='wb-jok'>✓ pass</span>"
-    return "<span class='wb-jnr'>not run</span>"
+        out = f"<span class='wb-jbad'>✗ {own}{both}{'page-wide' if c.get('wide') else ''}</span>"  # html-safe: own and both are a number and fixed words
+    elif c["status"] == "pass":
+        out = "<span class='wb-jok'>✓ pass</span>"
+    else:
+        out = "<span class='wb-jnr'>not run</span>"
+    if c.get("wide_nr"):
+        out += f" <span class='wb-jnr'>· page-wide: {int(c['wide_nr'])} not run</span>"  # html-safe: a number and fixed words
+    return out
 
 
 def map_html(m: dict) -> str:
@@ -242,6 +253,9 @@ def map_html(m: dict) -> str:
     if m.get("page_wide"):
         notes += (f"<p class='wb-small'><span class='wb-jbad'>{len(m['page_wide'])} page-wide checks failing</span>: "
                   f"{escape(', '.join(m['page_wide']))} (they apply to every version).</p>")  # html-safe: names escaped, count is a number
+    if m.get("page_not_run"):
+        notes += (f"<p class='wb-small'><span class='wb-jnr'>{len(m['page_not_run'])} checks not run on the whole page</span>: "
+                  f"{escape(', '.join(m['page_not_run']))} (an input is missing; the cells below are not greyed by this).</p>")  # html-safe: names escaped, count is a number
     if m.get("off_spec"):
         notes += ("<p class='wb-small'>Warning: these views are on the page but not in "
                   f"config/personalisation.yaml, so they have no cell: {escape(', '.join(m['off_spec']))}.</p>")  # html-safe: escaped

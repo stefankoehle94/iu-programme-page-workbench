@@ -318,11 +318,27 @@ def _res(name, status, *issues):
     return {"name": name, "status": status, "issues": list(issues), "view_labels": ALL_LABELS}
 
 
-def test_a_not_run_gate_never_shows_a_tick(page):
-    for r in (_res("same_facts_every_view", "not_run", "not run: no sections to compare"),
-              _res("views_unbuilt", "not_run", "not run: no view of the page could be built")):
-        st_ = {c["status"] for c in cells(jm(page, results=[_res("du", "pass"), r]))}
-        assert st_ == {"not_run"} and "✓" not in VV.map_html(jm(page, results=[_res("du", "pass"), r]))
+def test_page_wide_not_run_checks_do_not_grey_the_cells(page):
+    """Adapted from the old all-grey rule: 13 checks not run on the whole page (inputs missing)
+    go in their own line and a marker; the covered, passing views keep their tick."""
+    wide = [_res(f"check_{n}", "not_run", "not run: input missing") for n in range(13)]
+    m = jm(page, results=[_res("du", "pass")] + wide)
+    assert {c["status"] for c in cells(m)} == {"pass"} and len(m["page_not_run"]) == 13
+    html = VV.map_html(m)
+    assert "13 checks not run on the whole page" in html
+    assert html.count("· page-wide: 13 not run") == len(cells(m)) and "✓ pass" in html
+
+
+def test_a_not_run_naming_a_view_greys_that_cell_only(page):
+    r = _res("links", "not_run", "not run: view cost × deciding could not be built (X)")
+    by = {(c["interest"], c["stage"]): c["status"] for c in cells(jm(page, results=[_res("du", "pass"), r]))}
+    assert by[("cost", "deciding")] == "not_run" and by[("cost", "comparing")] == "pass"
+
+
+def test_a_view_no_check_covered_is_not_run_never_a_tick(page):
+    r = [{"name": "du", "status": "pass", "issues": [], "view_labels": ["view cost × deciding"]}]
+    by = {(c["interest"], c["stage"]): c["status"] for c in cells(jm(page, results=r))}
+    assert by[("cost", "deciding")] == "pass" and by[("cost", "comparing")] == "not_run"
 
 
 def test_a_crashed_view_is_not_run_only_in_its_own_cell(page):
