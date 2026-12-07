@@ -1,0 +1,14 @@
+{
+  "id": "src_web-arbeitsagentur-de_entgeltatlas_beruf_59555",
+  "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59555",
+  "fetched_at": "2026-12-07T16:03:44Z",
+  "hash": "sha256:5e8f40742a992c54639d6290e22b409fa807117f5961358d2035502ecebfa30f",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "wirtschaftspsychologie",
+  "rule": "entgeltatlas_occupation",
+  "term": "Wirtschaftspsychologie",
+  "job": "Wirtschaftspsychologe/-psychologin",
+  "job_id": "59555",
+  "fetch_method": "browser"
+}

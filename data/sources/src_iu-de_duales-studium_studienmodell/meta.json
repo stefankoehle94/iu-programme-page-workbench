@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_duales-studium_studienmodell",
+  "url": "https://www.iu.de/duales-studium/studienmodell/",
+  "fetched_at": "2026-12-05T23:43:39Z",
+  "hash": "sha256:c8e7b97f1ea23bad0c45347247ab82dcdde4804fd2f8d9438302928efc2b6f97",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "time_model",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

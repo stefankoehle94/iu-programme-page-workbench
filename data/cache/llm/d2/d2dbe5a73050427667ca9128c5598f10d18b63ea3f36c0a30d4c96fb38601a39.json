@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Gleiche Aussage wie das Zitat f1 (Fernstudium, Vollzeit, 36 Monate); nur die Wortstellung ist anders.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

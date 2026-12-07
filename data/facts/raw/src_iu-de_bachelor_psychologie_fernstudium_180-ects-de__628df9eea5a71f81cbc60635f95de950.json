@@ -1,0 +1,50 @@
+[
+  {
+    "field": "price",
+    "value": "379 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "price",
+    "value": "329 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "price",
+    "value": "249 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas",
+    "model": "Fernstudium Vollzeit"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo",
+    "model": "Fernstudium Teilzeit I"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo",
+    "model": "Fernstudium Teilzeit II"
+  },
+  {
+    "field": "trial_month",
+    "value": "Probemonat; Gebühren nur bei Fortführung des Studiums",
+    "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  }
+]

@@ -1,0 +1,165 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt die Berufsfelder Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "Der Abschnitt hat keinen Satz, die Frage bleibt offen.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die Tabelle nennt die Preise für beide Modelle, aber die Dauer nur für das Fernstudium. Der Fließtext nennt keinen Betrag, und s4 hat keinen Beleg.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Nennt Abitur oder Fachabitur als Zugang.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Sagt klar, dass der Abschluss staatlich anerkannt ist.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Allgemeiner Titel ohne prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Nennt nur Themen (Zugang, Kosten, Dauer) und keine Werte; keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Der Hook sagt etwas über den Beruf („Du begleitest Menschen …“), und keine zitierte Angabe stützt das. Schreib eine Hook-Zeile ohne Aussage, zum Beispiel eine Frage.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt den Abschluss Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Gibt das Zitat sinngemäß wieder: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Das Zitat nennt 359 € im Monat, sagt aber nicht, dass der Betrag „fest“ ist. Nenn den regulären Betrag (359 €) und streich „festen“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s4",
+    "reason": "Das Zitat nennt nur 36, 48 oder 72 Monate und sagt nichts über den Zeitaufwand pro Woche. Streich den Satz oder nenn nur die Dauer.",
+    "verdict": "unsupported"
+   },
+   {
+    "id": "s5",
+    "reason": "Das Zitat nennt Zugang mit Abitur oder Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Wörtlich wie im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Einladung ohne Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "Die Angabe zum Abschluss gilt laut Zitat ohne Einschränkung auf ein Studienmodell, also für alle: B.A.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Das Zitat nennt für das Fernstudium 36, 48 oder 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "Das Zitat nennt 699 €. Der Nachweis sagt price_kind regular, und das Label nennt den regulären Preis.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "Das Zitat nennt den regulären Preis von 359 €. Der Nachweis sagt regular, und das Label passt dazu.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Das Zitat nennt 699 €. Der Nachweis sagt regular, und das Label passt dazu.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Das Zitat nennt für das Fernstudium 36, 48 oder 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Das Zitat nennt den regulären Preis von 359 €. Label und Nachweis passen dazu.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "Die Angabe zum Abschluss gilt laut Zitat für alle Studienmodelle: B.A.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "Das Zitat nennt die Dauer nur für das Fernstudium, der Chip sagt aber „alle Studienmodelle“. Schreib „(Fernstudium)“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "Das Zitat nennt den Preis nur für das Fernstudium, der Chip sagt aber „alle Studienmodelle“. Außerdem fehlt das Label „Regulärer Preis“. Schreib „Regulärer Preis pro Monat (Fernstudium): 359 €“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Das Zitat sagt, dass der Abschluss staatlich anerkannt ist, ohne Einschränkung auf ein Studienmodell.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Alles Wichtige im Überblick",
+    "fix": "Nenn das Studium im Titel, zum Beispiel „Testprogramm (B.A.) studieren: Kosten, Dauer, Zugang“.",
+    "id": "title",
+    "rule": "style"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium",
+    "fix": "Nenn den Studiengang und einen konkreten Wert, zum Beispiel „Testprogramm (B.A.): Zugang mit Abitur oder Fachabitur, Fernstudium regulär 359 € im Monat“.",
+    "id": "meta_description",
+    "rule": "style"
+   },
+   {
+    "evidence": "einen festen Betrag",
+    "fix": "Nenn den Betrag: „Regulär zahlst Du im Fernstudium 359 € im Monat.“",
+    "id": "s3",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Schreib das deutsche Wort: „Anerkennung: Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

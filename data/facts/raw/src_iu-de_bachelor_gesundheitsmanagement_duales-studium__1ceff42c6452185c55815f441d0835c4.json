@@ -1,0 +1,122 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "Dein Duales Studium Gesundheitsmanagement (B.A.)",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
+    "quote": "Duales Studium: Gemeinsam lernen in Lehrveranstaltungen grundsätzlich am Campus Virtuelles Duales Studium: Gemeinsam lernen in virtuellen Live-Lehrveranstaltungen – ortsunabhängig Duales myStudium:",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": ": 7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 oder 210 ECTS-Punkte je nach Studienmodell",
+    "quote": "7 Semester, 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "1. April und 1. Oktober",
+    "quote": "Studienstart 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "Ab Oktober 2027",
+    "quote": "Ab Oktober 2027 Virtuelles Duales Studium: Gesundheitsmanagement",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "0€ für Studierende; Praxispartner übernimmt Studiengebühren",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert als duales Präsenzstudium",
+    "quote": "Akkreditiert : Als duales Präsenzstudium.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert als duales Fernstudium",
+    "quote": "Virtuell Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen. Akkreditiert : Als duales Fernstudium.",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditiert als duales Fernstudium",
+    "quote": "Virtueller Campus Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen. Akkreditiert : Als duales Fernstudium.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner",
+    "quote": "Praxis: 20 h/Woche bei Deinem Praxispartner.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Geteilte Woche: 2 Tage Theorie, 3 Tage Praxis",
+    "quote": "Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche vor Ort, vereinzelt online",
+    "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort – vereinzelt auch online per Live-Videokonferenz.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Virtuelle Live-Lehrveranstaltungen zu festen Terminen an zwei Tagen pro Woche",
+    "quote": "Du lernst die Theorie in strukturierten, interaktiven Live-Lehrveranstaltungen: virtuell, zu festen Terminen an zwei Tagen pro Woche.",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Eigenständig und onlinebasiert über myCampus mit KI-Lernassistent Syntea",
+    "quote": "Du lernst die Theorie eigenständig und onlinebasiert über die digitale Lernplattfom myCampus",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Optionale wöchentliche Online-Begleitveranstaltungen",
+    "quote": "Optionale Begleitveranstaltungen unterstützen Dich bei der Wissensvertiefung – wöchentlich online per Live-Videokonferenz.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "contents",
+    "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
+    "quote": "ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Digitale Business-Modelle und Abrechnungssysteme",
+    "quote": "Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+    "quote": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben, Krankenversicherungen",
+    "quote": "als Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben sowie bei Krankenversicherungen.",
+    "model": null
+  }
+]

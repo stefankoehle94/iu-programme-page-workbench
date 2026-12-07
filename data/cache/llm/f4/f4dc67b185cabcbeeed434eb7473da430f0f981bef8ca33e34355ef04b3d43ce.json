@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "price",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit\ntime-clock-circle\n42 Monate\nDein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.\n0 €\nmtl.",
+    "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit\ntime-clock-circle\n42 Monate",
+    "value": "42 Monate (Vollzeit)"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

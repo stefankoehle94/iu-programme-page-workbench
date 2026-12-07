@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-fernstudium-de_lp_bachelor_psychologie",
+  "url": "https://www.iu-fernstudium.de/lp/bachelor/psychologie/",
+  "fetched_at": "2026-12-07T12:08:26Z",
+  "hash": "sha256:7801dd35c4de06e345be2a8b49a1bc03f87196b7ba0ee54ca0a576ea9d9d0f23",
+  "tier": "baseline",
+  "baseline_for": "psychologie",
+  "role": "baseline",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

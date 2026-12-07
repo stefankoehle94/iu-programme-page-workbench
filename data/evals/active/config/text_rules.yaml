@@ -1,0 +1,97 @@
+# Word lists and thresholds for the text checks (Handover §3.3, §3.4, §5.4).
+# STATUS: approved by Stefan 2026-12-01 as a starting point. Changes only via the
+# rule-improvement loop (Handover §3.5): proposal -> Stefan's OK -> test -> config.
+# Matching is on whole words/phrases. Pressure/banned phrases: case-insensitive.
+# Formal address: case-sensitive (only capitalised forms are formal).
+
+# Formal address (Sie). Gate: a capitalised form in the middle of a sentence fails.
+# At the start of a sentence "Sie"/"Ihr" can also mean "they"/"her", so there it is
+# only a warning for the judge.
+formal_address:
+  - Sie
+  - Ihnen
+  - Ihr
+  - Ihre
+  - Ihrem
+  - Ihren
+  - Ihrer
+  - Ihres
+
+# Pressure and fake urgency/scarcity (principle 4, Handover §5.4). Gate.
+pressure_phrases:
+  - nur heute
+  - jetzt sofort
+  - letzte Chance
+  - solange der Vorrat reicht
+  - begrenzte Plätze
+  - limitiert
+  - läuft ab
+  - nicht verpassen
+  - verpasse nicht
+  - zögere nicht
+  - schnell sein
+  - sichere Dir jetzt
+  - Angebot endet
+
+# Phrases that promise what no source can back (style guide). Gate.
+banned_phrases:
+  - absolut krisensicher
+  - 100 % flexibel
+  - 100% flexibel
+
+# Phrases that are only sometimes a problem: a warning for the judge, never a fail.
+# Moved here from the gate lists by Stefan on 2026-12-01 (false-alarm risk).
+warning_phrases:
+  - nur noch
+  - nur bis
+  - garantiert
+
+# Abbreviations whose dots do not end a sentence (readability, Du check).
+abbreviations: ["z. B.", "d. h.", "u. a.", "z. T.", "ca.", "bzw.", "inkl.", "evtl.", "ggf.", "etc.", "usw.", "Nr.", "max.", "min.", "vgl."]
+
+# Primary CTA marking in our own pages: <a|button data-cta="primary">. Gate: one label and one
+# target, 1 to max_primary times (the user via Control, 2026-12-03: "Yes, same CTA up to 3×":
+# hero, after cost, end of page).
+cta:
+  attribute: data-cta
+  primary_value: primary
+  max_primary: 3
+
+# Readability (score, not a gate). Flesch-Amstad: 0–100, higher = easier.
+readability:
+  formula: flesch_amstad
+  target_min: 50    # lowered from 60 by the user 2026-12-07 ("ok"): 60 failed every build
+  # Out of reach (Control 2026-12-03): when the subject's words are so long that the target
+  # needs sentences shorter than this many words on average, the loop stops revising for
+  # readability and reports the numbers (pipeline/checks/text.readability_reach). Our call:
+  # 7 words is about the shortest German sentence that still carries one fact.
+  min_reachable_asl: 7
+  # Fixed terms (the user 2026-12-03: "Leave fixed terms out", then option 2 "Only fact values +
+  # glossary"): left out of syllables per word, never from whole quotes. Code:
+  # pipeline/checks/text.fixed_terms (fact-value and glossary words, syllable floor below).
+  fixed_terms_from: [programme_name, fact_values, glossary]
+  # Value and glossary words count as fixed only from this many syllables. 4, because real fact
+  # values are often whole sentences and the user named Studium and Monate (3 syllables) as
+  # words that count normally; Studiengebühren, Sozialarbeiter, Zugangsberechtigung stay fixed.
+  fixed_terms_min_syllables: 4
+
+# SEO basics (score, not a gate). Language check for the meta description:
+# German if German signals (stopwords + words with ä/ö/ü/ß) >= English stopwords
+# and there is at least one German signal.
+seo:
+  language: de
+  points_per_item: 20   # DRAFT: 5 items x 20 = 100
+  german_stopwords: [der, die, das, und, ist, du, dein, deine, dich, dir, mit, für, im, in, zu, ein, eine, den, dem, von, auf, nicht, studium, studiere]
+  english_stopwords: [the, and, for, of, to, your, you, with, in, on, is, are, study]
+  # SEO checks (Control 2026-12-04, the user: "Yes"; docs/seo_rules.md). House limits, not
+  # Google rules (Google truncates; it sets no limit): change them here, no code change.
+  title_max_chars: 60
+  meta_description_max_chars: 155
+  # link texts that don't say where a link goes (check internal_links); compared whole
+  vague_anchors: [hier, mehr, "hier klicken", "klick hier", "mehr erfahren", "mehr lesen", weiter, weiterlesen, link, "zum link"]
+
+# Guideline update 2026-12-04 (C7, C9; pipeline/build/guide_checks.py). Matched at a word start
+# ("vielfältig" hits "vielfältige"), case-insensitive.
+vague_filler: [vielfältig, zahlreich, diverse, spannend, optimal, individuell, "Türen offen", "Türen öffnen", abwechslungsreich, einzigartig, ideale]
+# a sentence with one of these words also needs a number (hours, months, euros)
+tradeoff_words: [flexibel, flexible, flexiblen, flexibler, flexibles, Flexibilität]

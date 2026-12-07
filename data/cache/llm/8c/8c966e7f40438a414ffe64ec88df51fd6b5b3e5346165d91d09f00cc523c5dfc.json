@@ -1,0 +1,142 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Only one general sentence on fields of work; there are no concrete jobs or tasks.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so it does not answer why to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Both regular prices are given, but the duration is only given for the Fernstudium, not the Duales Studium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Names the access requirement: Abitur oder Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "States clearly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topics; it makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Question, topic list and invitation; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Question only; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "B.A. degree matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plainer wording of the quote: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Regular price of 359 € a month for the Fernstudium, labelled as regular and backed by price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "'Starten mit Abitur oder Fachabitur' says the same as the quote 'Zugang mit Abitur oder Fachabitur'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Invitation only; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact is not limited to one study model, so it holds for all models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "36, 48 or 72 months, correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € with the regular label; the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € with the regular label; the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € with the regular label; the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Duration matches the quote and is limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € with the regular label; the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact holds for all models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The duration quote covers only the Fernstudium but the chip states it for all models. Write 'Dauer (Fernstudium)' or cite a duration for each model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The price quote covers only the Fernstudium but the chip states it for all models, and it doesn't say the price is the regular one. Write 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches the quote and is not limited to one model.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Zugang, Kosten, Dauer und Abschluss.",
+    "fix": "Use a full sentence instead of a list of nouns, e.g. „Hier liest Du, wie Du zugelassen wirst, was das Studium kostet und wie lange es dauert.“",
+    "id": "meta_description",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

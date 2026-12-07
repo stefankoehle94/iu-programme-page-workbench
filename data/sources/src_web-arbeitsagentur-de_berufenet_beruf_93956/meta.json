@@ -1,0 +1,12 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+  "fetched_at": "2026-12-07T16:03:17Z",
+  "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "gesundheitsmanagement",
+  "rule": "berufenet_study_subject",
+  "term": "Gesundheitsmanagement",
+  "fetch_method": "browser"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "soziale-arbeit",
+  "fields": [
+    "state_recognition"
+  ],
+  "ran_facts_step": true,
+  "facts_exit": 0,
+  "results": {
+    "state_recognition": {
+      "status": "not_found",
+      "reason": "allowed official sources checked, no matching statement"
+    }
+  },
+  "at": "2026-12-07T12:15:08+00:00"
+}

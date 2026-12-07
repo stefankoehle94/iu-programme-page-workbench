@@ -1,0 +1,14 @@
+{
+  "id": "src_web-arbeitsagentur-de_entgeltatlas_beruf_59293",
+  "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59293",
+  "fetched_at": "2026-12-07T16:03:44Z",
+  "hash": "sha256:5f80b7068e084e9628c77a57c5a032c7265897beed94ff7ea398df0ec234e33c",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "gesundheitsmanagement",
+  "rule": "entgeltatlas_occupation",
+  "term": "Gesundheitsmanagement",
+  "job": "Gesundheitsmanager/in",
+  "job_id": "59293",
+  "fetch_method": "browser"
+}

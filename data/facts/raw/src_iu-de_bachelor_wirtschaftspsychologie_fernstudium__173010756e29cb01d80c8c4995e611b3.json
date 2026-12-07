@@ -1,0 +1,80 @@
+[
+  {
+    "field": "degree",
+    "value": "B.Sc.",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate (je nach Vollzeit- oder Teilzeitmodell)",
+    "quote": "Je nach Vollzeit- oder Teilzeitmodell dauert der Bachelor in der Regel\n36, 48 oder 72 Monate",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium in Vollzeit oder Teilzeit",
+    "quote": "Je nach Vollzeit- oder Teilzeitmodell dauert der Bachelor in der Regel",
+    "model": null
+  },
+  {
+    "field": "price",
+    "value": "Ab 249 Euro im Monat, abhängig vom Zeitmodell",
+    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen; Gebühren nur bei Weitermachen",
+    "quote": "1 Monat kostenlos testen\n. Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": null
+  },
+  {
+    "field": "study_start",
+    "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+    "quote": "Start\nab\nheute\nmit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": null
+  },
+  {
+    "field": "exam_format",
+    "value": "online oder am Prüfungszentrum, je nach Modul",
+    "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Online-Campus mit Lernmaterialien, Lehrveranstaltungen und digitalen Services",
+    "quote": "Online-Campus\ngreifst Du auf\nLernmaterialien, Lehrveranstaltungen\nund\ndigitale Services\nzu",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden",
+    "quote": "Du beschäftigst Dich mit\nArbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management\nund\npsychologischen Methoden",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung",
+    "quote": "Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Praktikum: Psychologische Anwendungsbereiche (30 ECTS) im Wahlpflichtmodul C",
+    "quote": "Praktikum: Psychologische Anwendungsbereiche\n30",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Personalwesen, Marketing, Marktforschung, Organisationsentwicklung, Beratung, Change Management",
+    "quote": "Mögliche Tätigkeiten liegen in\nPersonalwesen, Marketing, Marktforschung, Organisationsentwicklung, Beratung\noder\nChange Management",
+    "model": null
+  }
+]

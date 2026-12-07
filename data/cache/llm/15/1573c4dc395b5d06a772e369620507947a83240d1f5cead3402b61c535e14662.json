@@ -1,0 +1,473 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields (BA), the median pay with an explanation of 'Median', and three IU role profiles.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Concrete reasons: no NC, flexible or fixed start dates, a free trial month, many locations.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Fernstudium prices and the Teilzeit durations are there, but the Vollzeit duration (36 Monate) is never stated, the prose says only 'dauert länger', and there is no price for the Duales myStudium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur/Fachabitur and without Abitur for both models.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Basics, focus topics and example specialisations.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives the B.A. and the ECTS points, but never says directly whether the degree is state-recognised or accredited.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topic, no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists what the page covers; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Question plus a general description of the subject; nothing about IU a reader could rely on.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question about studying without Abitur; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "A question about studying part-time alongside a job; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "A question about a new direction (Projekte, Gründung, Unternehmensführung); no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "A question about cost and funding; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names Betriebswirtschaftslehre (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Quote: je nach Studienort Duales Studium oder Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Fernstudium quote names a Vollzeit and a Teilzeit model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "BA quote lists Controlling, Personalwesen, Logistik, Marketing among the function areas; publisher named correctly; not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Median 7.958 € for Betriebswirt/in (Hochschule), hoch komplexe Tätigkeiten; publisher and Stand 2025 match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the BA definition: 50 % have a lower pay.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Word for word the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote: jederzeit zu Deinem Wunschtermin (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote: 1. April, 1. Oktober for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Quote: teste uns 1 Monat unverbindlich (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Berlin, Köln, München and the Virtueller Campus are in the location list; 'etwa' marks it as a selection.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Quote shows a Duales Studium for Bachelor Betriebswirtschaftslehre.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Quote: two days a week, sometimes online by live video.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Quote names Fallstudien, Analysen, Projektaufgaben in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote: Wahlpflichtmodul D, if you choose the Praktikum.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "0 € with the Praxispartner paying the fees; evidence says price_kind regular and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Teilzeit takes 48/72 months instead of 36, at a medium or low pace; matches the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Close paraphrase of the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Matches the quote for the duales Bachelorstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote accepts the Fachabitur only with both its school part and its practical part; the sentence drops that condition. Add '(schulischer und praktischer Teil)'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "Both quotes accept a Meisterbrief or an Aufstiegsfortbildung in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Matches the quote; the condition 'im erlernten Beruf' follows right away in s23.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote: Berufserfahrung im erlernten Beruf.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Quote: Fachwissen in wirtschaftswissenschaftlichen Grundlagen und Methoden.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Quote: Know-how in Nachhaltigkeit, Digitalisierung, Künstliche Intelligenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "All three are in the list of specialisations.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Quote: B.A., 180 ECTS-Punkte (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "KMK quote: 25 to at most 30 hours per credit point; publisher named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "180 ECTS for the Duales Studium and 210 for the Duales myStudium, as in the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Matches the quote and answers who can study (dual model).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Quote names the fachgebundene Hochschulreife for entry without an exam; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: the question also asks 'Gibt es einen NC?', and the answer never says that there is no NC. Add the NC fact (Nein, the IU has no NC).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Word for word the quote; answers the admission part.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Word for word the quote; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Word for word the quote; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Quote: entry without Abitur is possible based on a vocational qualification; answers yes/no with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the quote, including 'in Vollzeit'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The dual FAQ quote lists the Meister:innenbrief as an option without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
+    "reason": "B.A. is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28",
+    "reason": "The quote lists the two models on the dual page only. Labelled '(alle Studienmodelle)', the box reads as the full list, which leaves out the Fernstudium. Limit it to the dual track or add the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Quote shows the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Quote shows the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152",
+    "reason": "0 € is labelled regular and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
+    "reason": "1 April and 1 October as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "48 Monate as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € is the struck-through regular price; it is labelled regular and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "Matches the Fernstudium start quote, which covers Teilzeit I too.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "72 Monate as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € is the struck-through regular price, labelled regular, with price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € is the struck-through regular price, labelled regular, with price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-myStudium_599ae3",
+    "reason": "7 Semester as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
+    "reason": "B.A. is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_betriebswirtschaftslehre_award_all_f8046e",
+    "reason": "Award name matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "reason": "The trial month holds only for the Fernstudium, but the label says '(alle Studienmodelle)'. Label it Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_betriebswirtschaftslehre_career_roles_all_74bca1",
+    "reason": "Word for word the IU role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_betriebswirtschaftslehre_career_roles_all_6201d3",
+    "reason": "Word for word the IU role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_betriebswirtschaftslehre_career_roles_all_8adc6d",
+    "reason": "Word for word the IU role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "72 Monate as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "48 Monate as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_betriebswirtschaftslehre_brochure_contents_all_54b582",
+    "reason": "Matches the brochure quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_betriebswirtschaftslehre_contact_channels_all_ad0c82",
+    "reason": "Matches the contact quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "BWL studieren ohne Abitur",
+    "fix": "Normales Deutsch: „Auch ohne Abitur kannst Du im Fernstudium BWL studieren, etwa mit Meisterbrief oder Aufstiegsfortbildung.“",
+    "id": "s21",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Das dauert länger, bei geringerem Lerntempo",
+    "fix": "Zahlen nennen: „Vollzeit dauert 36 Monate, Teilzeit I 48 und Teilzeit II 72 Monate.“",
+    "id": "s17",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit allgemeiner Hochschulreife",
+    "fix": "Die Ja/Nein-Frage nach dem NC mit „Nein, die IU hat keinen NC.“ beginnen und dann die Voraussetzungen nennen.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur)",
+    "fix": "Diese Antwort wiederholt s40 wörtlich; eine der beiden FAQ-Antworten streichen oder zusammenlegen.",
+    "id": "s42",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Aus Sicht der Seite schreiben: „ins Bachelorstudium an der IU“.",
+    "id": "s41",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "mind.",
+    "fix": "„mindestens“ ausschreiben.",
+    "id": "s45",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "ein BWL Studium",
+    "fix": "Mit Bindestrich schreiben: „ein BWL-Studium“.",
+    "id": "hook:cost",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle):",
+    "fix": "Internen Feldnamen entfernen, nur „Award Top Hochschule 2026“ zeigen.",
+    "id": "proof:f_src_iu-de_bachelor_betriebswirtschaftslehre_award_all_f8046e",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "trial_month (alle Studienmodelle):",
+    "fix": "Internen Feldnamen entfernen: „Fernstudium: 1 Monat unverbindlich testen“.",
+    "id": "note:f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

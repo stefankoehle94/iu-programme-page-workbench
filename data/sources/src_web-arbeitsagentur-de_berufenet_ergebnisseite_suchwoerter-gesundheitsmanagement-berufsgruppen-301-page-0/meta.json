@@ -1,0 +1,11 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_ergebnisseite_suchwoerter-gesundheitsmanagement-berufsgruppen-301-page-0",
+  "url": "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter=Gesundheitsmanagement&berufsgruppen=301&page=0",
+  "fetched_at": "2026-12-07T16:03:11Z",
+  "hash": "sha256:077374a02a471077958701ec5beb9860dd950a5a4ba64598272059e72f7c8baa",
+  "tier": 2,
+  "role": "search",
+  "for_programme": "gesundheitsmanagement",
+  "rule": "berufenet_study_subject",
+  "fetch_method": "browser"
+}

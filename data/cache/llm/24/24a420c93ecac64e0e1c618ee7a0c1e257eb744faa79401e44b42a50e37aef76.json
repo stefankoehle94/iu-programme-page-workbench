@@ -1,0 +1,132 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the job fields (Beratung, Betreuung, Leitung in sozialen Einrichtungen), though only in one sentence.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences on the page, so 'Warum an der IU?' goes unanswered.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "The monthly regular price is given for Fernstudium and Duales Studium, but there is nothing on how long the programme takes.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Topic label with no checkable claim about the programme. Note: it promises 'Dauer', but the page has no duration fact (see tone).",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Describes what the page covers and states no programme fact. Note: it names 'Dauer', which the page doesn't cover (see tone).",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "A question to the reader with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote says the degree is the Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "A plain paraphrase of the quote: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € a month for the Fernstudium, the sentence says 'Regulär', and the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "An invitation to think it over, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote says admission is possible with Abitur or Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same wording as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "An invitation to read on, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model limit and no not_for_models, so 'alle Studienmodelle' holds and B.A. matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "The quote gives 699 € a month for the Duales Studium, the label names the regular price, and the evidence says price_kind regular (struck-through markup).",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "The quote gives 699 € a month for the Duales Studium, the regular label is shown, and the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact has no model limit, and B.A. matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "The quote says the degree is staatlich anerkannt and has no model limit. The English label is a tone issue, not a support issue.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Use the German label 'Anerkennung' instead of the internal field name 'recognition'.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Dauer",
+    "fix": "Remove 'Dauer' from the title until the page has a duration fact, or add the duration with its source.",
+    "id": "title",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   },
+   {
+    "evidence": "Zugang, Kosten und Dauer",
+    "fix": "Only name topics the page covers, e.g. 'Zugang, Kosten und Anerkennung', or add the duration with its source.",
+    "id": "meta_description",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

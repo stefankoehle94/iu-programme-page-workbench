@@ -1,0 +1,118 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete work fields: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so nothing says why to study this at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Regular monthly prices for Fernstudium and Duales Studium are given, but the duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says that Abitur or Fachabitur gives access.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says plainly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topics (Zugang, Kosten, Dauer) and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Question, topic list and invitation; no claim a reader could check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Hook is a plain question with no number, claim or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names the degree Bachelor of Arts (B.A.) word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plain-word paraphrase of the quote: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote gives 359 € a month as the regular Fernstudium price; price_kind regular, the label names the regular price and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Quote: Zugang mit Abitur oder Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Same wording as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Invitation to read on; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The quote gives the B.A. for the programme and isn't tied to one study model, so 'alle Studienmodelle' holds.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "Quote gives 699 € a month for the Duales Studium; evidence price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Quote gives 699 € a month for the Duales Studium; evidence price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The quote gives the B.A. for the programme and isn't tied to one study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Quote says the degree is staatlich anerkannt and isn't tied to one study model. The English label 'recognition' is a tone problem.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Englisches Feld-Label durch deutsches Wort ersetzen: „Anerkennung (alle Studienmodelle): Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Der Abschluss ist staatlich anerkannt.",
+    "fix": "C2: Einen kurzen Halbsatz ergänzen, was das für Dich heißt, aber nur, wenn ein Fakt das belegt; sonst so lassen.",
+    "id": "s5",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

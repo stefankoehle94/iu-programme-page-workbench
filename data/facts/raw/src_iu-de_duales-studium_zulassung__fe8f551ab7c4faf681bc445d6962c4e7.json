@@ -1,0 +1,50 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Mit allgemeiner oder fachgebundener Hochschulreife direkte Zulassung zum dualen Bachelorstudium",
+    "quote": "allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur)\nkannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
+    "quote": "abgeschlossene mindestens zweijährige Berufsausbildung*\nmindestens drei Jahre Berufserfahrung** im erlernten Beruf",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Berufliche Qualifikation muss fachlich zum Studiengang passen; Start mit Probestudium",
+    "quote": "zu Deinem angestrebten Studiengang\npassen. Du startest zunächst ein „Probestudium“ an der IU.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mit abgeschlossener Meisterprüfung",
+    "quote": "Wenn Du erfolgreich eine\nMeister:innenprüfung abgeschlossen\nhast, kannst Du ins duale Studium starten.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mit Fortbildung als staatlich geprüfte:r Techniker:in oder Betriebswirt:in",
+    "quote": "abgeschlossenen Fortbildung als staatlich geprüfte:r Techniker:in oder staatlich geprüfte:r Betriebswirt:in\nkannst Du an der IU starten.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Mediendesign und Architektur: neben Hochschulzugangsberechtigung gestalterische Eignungsprüfung gem. § 68 (2) ThürHG",
+    "quote": "In den Studiengängen Mediendesign und Architektur müssen wir neben Deiner Hochschulzugangsberechtigung gem. § 68 (2) ThürHG ebenso prüfen",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus – stattdessen sprechen wir mit Dir persönlich",
+    "model": null
+  },
+  {
+    "field": "public_funding",
+    "value": "Mediendesign und Architektur: BAföG-förderfähig erst nach Bestehen der Eingangsprüfung",
+    "quote": "Bitte beachte, dass Dein Studium erst nach Bestehen der Eingangsprüfung BAföG förderfähig ist!",
+    "model": "Duales Studium"
+  }
+]

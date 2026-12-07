@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-fernstudium-de_lp_bachelor_wirtschaftspsychologie",
+  "url": "https://www.iu-fernstudium.de/lp/bachelor/wirtschaftspsychologie/",
+  "fetched_at": "2026-12-07T12:55:08Z",
+  "hash": "sha256:db40d7263fde3d8ce697d4feeea235fecd7668dcc7e13d963384d89ba203555f",
+  "tier": "baseline",
+  "baseline_for": "wirtschaftspsychologie",
+  "role": "baseline",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

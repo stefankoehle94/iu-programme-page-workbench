@@ -1,0 +1,35 @@
+{
+  "slug": "psychologie",
+  "fields": [
+    "admission_first_degree",
+    "career_future",
+    "professional_recognition",
+    "semester_abroad",
+    "state_recognition"
+  ],
+  "ran_facts_step": true,
+  "facts_exit": 0,
+  "results": {
+    "admission_first_degree": {
+      "status": "not_found",
+      "reason": "IU's own owner pages were read again; none states it"
+    },
+    "career_future": {
+      "status": "not_found",
+      "reason": "allowed official sources checked, no matching statement"
+    },
+    "professional_recognition": {
+      "status": "not_found",
+      "reason": "allowed official sources checked, no matching statement"
+    },
+    "semester_abroad": {
+      "status": "not_found",
+      "reason": "IU's own owner pages were read again; none states it"
+    },
+    "state_recognition": {
+      "status": "not_found",
+      "reason": "allowed official sources checked, no matching statement"
+    }
+  },
+  "at": "2026-12-07T12:12:10+00:00"
+}

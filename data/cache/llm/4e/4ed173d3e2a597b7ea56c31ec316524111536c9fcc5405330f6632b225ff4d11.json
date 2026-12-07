@@ -1,0 +1,63 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete fields of work (Beratung, Betreuung, Leitung in sozialen Einrichtungen), so it answers what you can do with the degree. It is short but answers the question.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives the regular monthly price for the Fernstudium but doesn't say how long the programme takes. s5 only asks the reader to think about their time instead of stating the duration.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "meta_description",
+    "reason": "Only lists the topics (Zugang, Kosten, Dauer) and makes no claim a reader could check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, with no claim, number or promise. It is the default hook, so it gets no topic.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s2",
+    "reason": "Matches the cited career_fields quote word for word: Beratung, Betreuung, Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Invitation to think about it; adds no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote says the Fernstudium costs 359 € a month at the regular price. The evidence is price_kind regular, the label names the regular price and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Invitation only, with no claim. But the section still gives no duration (see coverage).",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Überleg Dir auch, wie viel Zeit Du hast.",
+    "fix": "Streich den Satz. Er steht da, wo die Seite die Studiendauer nennen sollte, und sagt nichts Konkretes.",
+    "id": "s5",
+    "rule": "style"
+   },
+   {
+    "evidence": "Überleg Dir, welche Aufgabe Dich reizt.",
+    "fix": "Streich den leeren Satz. Der Abschnitt ist mit den genannten Tätigkeitsfeldern vollständig.",
+    "id": "s3",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

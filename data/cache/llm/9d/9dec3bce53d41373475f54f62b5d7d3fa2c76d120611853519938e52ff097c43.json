@@ -1,0 +1,67 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "value": "Abitur oder Fachabitur"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst",
+    "value": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "value": "36, 48 oder 72 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "dauert in der Regel 7 Semester.",
+    "value": "in der Regel 7 Semester"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.",
+    "value": "Bachelor of Arts (B.A.)"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Sozialmanagement , Digital Skills , Leitungsfunktionen in sozialen Einrichtungen , Sozialwirtschaft und Sozialökonomie oder Soziale Ungleichheit und Diversität",
+    "value": "Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Deinen Soziale Arbeit Bachelor kannst Du in verschiedenen Studienformen studieren.",
+    "value": "Fernstudium und Duales Studium"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "egal, ob in Einrichtungen der Sozialen Arbeit, im öffentlichen Dienst, im ambulanten Kontext oder bei Unternehmen bzw. Trägern der Sozialen Arbeit.",
+    "value": "Einrichtungen der Sozialen Arbeit, öffentlicher Dienst, ambulanter Kontext, Unternehmen bzw. Träger der Sozialen Arbeit"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "solltest Du das Anerkennungspraktikum erfolgreich absolviert haben.",
+    "value": "Anerkennungspraktikum für den Titel Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

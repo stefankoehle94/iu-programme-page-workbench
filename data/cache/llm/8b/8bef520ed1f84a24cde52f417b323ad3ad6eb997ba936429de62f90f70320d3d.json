@@ -1,0 +1,467 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt Berufsfelder, typische Rollen und ein Mediangehalt mit Quelle.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Konkrete Gründe: kein NC, freier Start, Probemonat und Starttermine.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "yes",
+    "reason": "Reguläre Monatspreise und Dauer je Zeitmodell sowie Finanzierung im dualen Studium und über Stipendien.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Zugang mit Abitur oder Fachabitur und ohne Abitur (Meisterbrief, Berufsausbildung mit Berufserfahrung).",
+    "section": "admission"
+   },
+   {
+    "answer": "partly",
+    "reason": "Nur die Orientierung an der DGP und die Spezialisierungen; keine Module oder Themen des Studiums.",
+    "section": "content"
+   },
+   {
+    "answer": "no",
+    "reason": "Nennt nur 180 ECTS; nichts zu staatlicher Anerkennung oder Akkreditierung.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Titel nennt nur die Themen der Seite, keine Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Kündigt nur Inhalte an, keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "„begleite sie in schwierigen Lebenslagen“ verspricht eine Berufstätigkeit; Hook ohne Berufsversprechen formulieren, z. B. als Frage nach dem Interesse an Menschen.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "Frage und Überleitung ohne eigene Aussage.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Reine Frage ohne Aussage.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Einladung ohne prüfbare Aussage; es geht um eine neue Richtung.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Verweist nur auf Kosten und Finanzierung, nennt keine Zahl.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt den Bachelor of Science Psychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Das Zitat der Fernstudium-Seite nennt Vollzeit oder berufsbegleitend.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Klinische Psychologie und die Behandlung von Depressionen stehen im Zitat der BA; das wird nicht als IU-Ergebnis dargestellt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Jugend- und Familienhilfe sowie Konflikte in Schule und Familie stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Das Zitat beschränkt die 5.336 € auf die Berufsgattung „klinische Psychologie – hoch komplexe Tätigkeiten“; der Satz gibt den Wert für alle Psychologen an. Diese Einschränkung in denselben Satz schreiben.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s6",
+    "reason": "Die Berufsgattung steht genau so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Die Definition des Medians (50 % verdienen weniger) steht im Zitat der BA.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Das Zitat sagt: keiner der IU-Studiengänge ist mit NC belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "„jederzeit zu Deinem Wunschtermin“ steht im Zitat zum Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "„1 Monat unverbindlich“ testen steht im Zitat zum Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Das Zitat versieht die Termine mit Fußnoten (*, **) und dem Zusatz „für ausgewählte Studiengänge“; der Satz lässt diese Einschränkungen weg. Die Bedingungen nennen oder nur das Belegte sagen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s12",
+    "reason": "Interaktive Online-Lehrveranstaltungen und Online-Campus stehen im Zitat; „online studieren“ ist eine Umschreibung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Zeit- und ortsunabhängig, Online-Campus und Lern-KI Syntea stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Campus, „grundsätzlich“ und feste Termine stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "„in den Spezialisierungen i.d.R live virtuelle Lehre“ steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Regulärer Preis von 259 € mtl. für Teilzeit II; die Evidenz bestätigt price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Niedriges Lerntempo in Teilzeit II und höheres in Vollzeit stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Steht fast wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "„eventuell“ fügt eine Einschränkung hinzu, die das Zitat nicht hat; das Zitat sagt nur, dass die IU eigene Stipendien wie das IU Stipendium anbietet.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s20",
+    "reason": "„Auch ohne Abitur kannst Du Psychologie studieren“ gilt laut Zitaten nur für das Fernstudium; den ersten Satzteil auf das Fernstudium beschränken.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "Ausbildung von mindestens zwei Jahren und drei Jahre Berufserfahrung in Vollzeit stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Das Zitat verlangt beim Fachabitur den schulischen und den praktischen Teil; diese Bedingung fehlt im Satz.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s23",
+    "reason": "Das Zitat sagt „kannst … zugelassen werden“; der Satz macht daraus eine feste Zusage („wirst … zugelassen“). „kannst … zugelassen werden“ schreiben.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s24",
+    "reason": "Die Orientierung an den Empfehlungen der DGP steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Beide Spezialisierungen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Diese Spezialisierung steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "„B.Sc., 180 ECTS-Punkte“ steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "25 bis max. 30 Stunden pro Leistungspunkt laut KMK.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Doesn't answer the question: Gefragt ist nach Standorten, der Satz nennt Studienmodelle.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Steht im Zitat und beantwortet die Frage für das duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Die fachgebundene Hochschulreife und der Einstieg ohne Prüfung stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Das Zitat belegt eine monatliche Zahlung von regulär 399 € (Evidenz: regular) und beantwortet damit die Frage nach Raten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Beide regulären Monatspreise stimmen mit den Zitaten überein; die Evidenz ist jeweils regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: Gefragt ist nach einer Vergütung durch den Praxispartner; der Satz nennt ein Marktgehalt für Psychologen. Laut IU-Zitat zahlen viele Praxispartner eine Vergütung oder Aufwandsentschädigung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: Gefragt ist nach Förderung für Eltern im Fernstudium; der Satz beschreibt BAföG allgemein.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: Gefragt ist nach einer Online-Bibliothek; der Satz beschreibt die Präsenzlehre im dualen Studium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: Wochenplan und Termine sagen nichts über eine Online-Bibliothek.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: Die BA nennt ein weiterführendes Fach, sagt aber nicht, ob man an der IU einen Master machen kann.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: Kein Bezug zu einem Master an der IU.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: Gefragt ist nach den Begleitveranstaltungen; der Satz beschreibt die Ausrichtung des ganzen Studiums.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: Die Spezialisierungen sind keine Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Die Aufstiegsfortbildung steht im Zitat zum Fernstudium; der Satz beginnt mit „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Steht sinngemäß im Zitat, inklusive „viele“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Regulärer Preis von 399 € mtl. für Vollzeit; die Evidenz ist regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf",
+    "reason": "Der Bachelor of Science steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
+    "reason": "Steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Das Zitat nennt das IU Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "48 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Als regulärer Preis gekennzeichnet, die Evidenz ist regular, 344 € stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "„ab heute“ steht nicht im Zitat, und das Zitat gilt fürs ganze Fernstudium, nicht nur für Teilzeit I; „ab heute“ streichen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "72 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Als regulärer Preis gekennzeichnet, die Evidenz ist regular, 259 € stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+    "reason": "36 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Als regulärer Preis gekennzeichnet, die Evidenz ist regular, 399 € stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf",
+    "reason": "Der Bachelor of Science steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+    "reason": "36 Monate gelten laut Zitat nur für das Fernstudium in Vollzeit, der Chip sagt „alle Studienmodelle“; als „Fernstudium Vollzeit“ kennzeichnen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Nicht als regulärer Preis gekennzeichnet; außerdem gilt der Preis nur für Fernstudium Teilzeit II, nicht für alle Studienmodelle.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_psychologie_award_all_f8046e",
+    "reason": "Steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "reason": "Die Kennzeichnung „alle Studienmodelle“ widerspricht dem Zitat, das nur das Fernstudium betrifft; als „Fernstudium“ kennzeichnen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_734a82",
+    "reason": "Gibt das IU-Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_d963d1",
+    "reason": "Gibt das IU-Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_ee9f9f",
+    "reason": "Gibt das IU-Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43",
+    "reason": "Steht so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "72 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "48 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+    "reason": "36 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_psychologie_brochure_contents_all_54b582",
+    "reason": "Steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_psychologie_contact_channels_all_ad0c82",
+    "reason": "Steht wörtlich im Zitat.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Ohne NC:",
+    "fix": "Label streichen und als normalen Satz schreiben: „Keiner der Studiengänge an der IU hat einen NC.“",
+    "id": "s8",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dein Studium finanzieren kannst Du eventuell",
+    "fix": "Normale Wortstellung ohne Einschränkung: „Du kannst Dein Studium auch über Stipendien wie das IU Stipendium finanzieren.“",
+    "id": "s19",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesagentur für Arbeit (Stand 2025)",
+    "fix": "Auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, z. B. „Ja, viele Praxispartner zahlen eine Vergütung oder Aufwandsentschädigung.“",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Typisch für BAföG ist",
+    "fix": "Mit „Ja“ oder „Nein“ beginnen und die Frage nach Förderung für Eltern direkt beantworten.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Dualen Studium finden",
+    "fix": "Mit „Ja“ oder „Nein“ beginnen und die Frage nach der Online-Bibliothek beantworten.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesagentur für Arbeit ist",
+    "fix": "Mit „Ja“ oder „Nein“ beginnen und sagen, ob ein Master an der IU möglich ist.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

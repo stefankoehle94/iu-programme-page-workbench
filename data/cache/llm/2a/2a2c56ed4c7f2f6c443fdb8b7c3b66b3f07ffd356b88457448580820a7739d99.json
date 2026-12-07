@@ -1,0 +1,97 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Wie möchtest Du Betriebswirtschaftslehre (B.A.) studieren?",
+    "value": "B.A."
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Fernstudium / Duales Studium",
+    "value": "Fernstudium, Duales Studium"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Die IU verzichtet komplett auf einen Numerus Clausus (NC).",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance",
+    "value": "Zugang mit Abitur oder Fachabitur"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "wenn Du einen Meisterbrief besitzt, eine Aufstiegsfortbildung (z. B. als IHK-Fachwirt:in) absolviert hast oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "value": "Mit Meisterbrief, Aufstiegsfortbildung oder mindestens zweijähriger Berufsausbildung plus mindestens drei Jahren Berufserfahrung"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "value": "36, 48 oder 72 Monate (je nach Zeitmodell)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "dauert in der Regel 7 Semester. Falls Du mehr Zeit und Semester für Dein Studium benötigst",
+    "value": "in der Regel 7 Semester"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Jederzeit starten:\nAb heute oder zum Wunschtermin.",
+    "value": "Ab heute oder zum Wunschtermin"
+   },
+   {
+    "field": "practice",
+    "model": "Fernstudium",
+    "quote": "Projektkurse & echte Cases ab Tag 1.",
+    "value": "Projektkurse und Cases ab Tag 1"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "Sammle praktische Erfahrung im Unternehmen.",
+    "value": "Praktische Erfahrung im Unternehmen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen",
+    "value": "Virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "An einem der 20+ Studienorte oder virtuell.",
+    "value": "Theorie an einem der 20+ Studienorte oder virtuell"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Logistik, im Marketing, im E-Commerce, in der Industrie, in der Finanzdienstleistung und so weiter.",
+    "value": "Logistik, Marketing, E-Commerce, Industrie, Finanzdienstleistung"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Als Assistenz der Geschäftsleitung unterstützt Du Deine:n Vorgesetzte:n bei strategischen Entscheidungen",
+    "value": "Projektmitarbeiter:in, Unternehmensgründer:in, Assistenz der Geschäftsleitung (Auszug)"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Du erlangst sowohl ein breites Fachwissen in\nwirtschaftswissenschaftlichen Grundlagen und Methoden\nals auch spezifisches Know-how in Themengebieten wie\nNachhaltigkeit\n,\nDigitalisierung\n,\nKünstliche Intelligenz",
+    "value": "Wirtschaftswissenschaftliche Grundlagen und Methoden; Nachhaltigkeit, Digitalisierung, Künstliche Intelligenz, Ethik, Internationalität"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

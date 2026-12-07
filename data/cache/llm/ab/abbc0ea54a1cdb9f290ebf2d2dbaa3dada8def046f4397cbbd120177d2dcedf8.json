@@ -1,0 +1,546 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Betriebswirtschaftslehre ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, ein Einstieg ist aufgrund beruflicher Qualifikation möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium zählt etwa eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
+      ],
+      "text": "Im Dualen Studium zählt zum Beispiel auch ein Meisterbrief.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "An welchen Standorten kann ich studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
+      ],
+      "text": "Beim dualen Bachelor hängt Dein mögliches Studienmodell vom Studienort ab.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
+      ],
+      "text": "Zur Wahl stehen je nach Ort das Duale Studium oder das Duale myStudium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Im Fernstudium reicht auch die fachgebundene Hochschulreife für den Einstieg ohne Prüfung.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich die Studiengebühren in Raten bezahlen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium ist der reguläre Preis als Monatsbetrag angegeben: in Vollzeit 399 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152"
+      ],
+      "text": "Im Dualen Studium zahlst Du regulär 0€, weil Dein Praxispartner die Gebühren übernimmt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Bekomme ich von meinem Praxispartner ein Gehalt?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) liegt das Medianentgelt für „Betriebswirt/in (Hochschule)“ bei 7.958 €, bei hoch komplexen Tätigkeiten.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Eine allgemeine Möglichkeit ist typischerweise BAföG: Der Staat fördert damit die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Bietet die IU eine Online-Bibliothek an?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Im Dualen Studium hast Du an zwei Tagen pro Woche Lehrveranstaltungen in kleinen Gruppen vor Ort.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Vereinzelt finden sie auch online per Live-Videokonferenz statt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was bringt mir die Anerkennung meiner Vorleistungen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+      ],
+      "text": "Laut Bundesagentur für Arbeit helfen Betriebswirte und -wirtinnen bei wirtschaftlichen Entscheidungen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+      ],
+      "text": "Typisch sind dabei laut Bundesagentur für Arbeit Bereiche wie Organisation, Einkauf oder Vertrieb.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "hooks": {
+   "career_changer": "Neue Richtung gesucht, rund um Projekte, Gründung und Unternehmensführung?",
+   "cost": "Was kostet ein BWL Studium, und wie kannst Du es finanzieren?",
+   "default": "Wie treffen Unternehmen ihre Entscheidungen? Genau darum dreht sich die Betriebswirtschaft.",
+   "no_abitur": "Du willst BWL studieren ohne Abitur? Dann zählt Dein beruflicher Weg.",
+   "working_professional": "Du hast einen Job und willst nebenbei BWL in Teilzeit studieren?"
+  },
+  "meta_description": "Du willst BWL studieren? Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f"
+      ],
+      "text": "Du studierst Betriebswirtschaftslehre mit dem Abschluss B.A.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
+      ],
+      "text": "Je nach Studienort gibt es das Duale Studium oder das Duale myStudium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_all_4b8031"
+      ],
+      "text": "Im Fernstudium wählst Du zwischen Vollzeit und Teilzeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+      ],
+      "text": "Typische Berufsfelder sind laut Bundesagentur für Arbeit etwa Controlling, Personalwesen, Logistik oder Marketing.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für „Betriebswirt/in (Hochschule)“ 7.958 € bei hoch komplexen Tätigkeiten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Median heißt laut Bundesagentur für Arbeit: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why_iu",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
+      ],
+      "text": "Die IU verzichtet komplett auf einen Numerus Clausus (NC).",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
+      ],
+      "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5"
+      ],
+      "text": "Im Dualen Studium beginnst Du am 1. April oder am 1. Oktober.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
+      ],
+      "text": "Das Fernstudium kannst Du 1 Monat unverbindlich testen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_locations_Duales-Studium_ce548d"
+      ],
+      "text": "Das Duale Studium gibt es etwa in Berlin, Köln, München oder am Virtuellen Campus.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "models",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19"
+      ],
+      "text": "Betriebswirtschaftslehre kannst Du als Duales Studium absolvieren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Im Dualen Studium hast Du an zwei Tagen pro Woche Lehrveranstaltungen, vereinzelt auch online.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "text": "Im Fernstudium arbeitest Du mit wirtschaftlichen Fallstudien, Analysen und Projektaufgaben.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_practice_Fernstudium_555251"
+      ],
+      "text": "Im Fernstudium kannst Du Dich im Wahlpflichtmodul D für ein Praktikum entscheiden.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_1695c4"
+      ],
+      "text": "Das Duale Studium kostet Dich regulär 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+      ],
+      "text": "Im Fernstudium kannst Du in Teilzeit studieren: Das dauert länger, bei geringerem Lerntempo.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Die IU hält außerdem eigene Stipendien bereit, wie das IU Stipendium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du im Dualen Studium direkt zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium steigst Du mit Abitur oder Fachabitur sofort und ohne Prüfung ein.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Im Fernstudium kannst Du auch BWL studieren ohne Abitur, etwa mit Meisterbrief oder Aufstiegsfortbildung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+      ],
+      "text": "Im Dualen Studium reicht auch eine mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
+      ],
+      "text": "Diese Berufserfahrung musst Du im erlernten Beruf gesammelt haben.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "content",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_contents_all_449bce"
+      ],
+      "text": "Du lernst wirtschaftswissenschaftliche Grundlagen und Methoden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_contents_all_449bce"
+      ],
+      "text": "Dazu kommt Know-how zu Themen wie Nachhaltigkeit, Digitalisierung und Künstliche Intelligenz.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_specialisations_all_08ef38"
+      ],
+      "text": "Spezialisierungen sind zum Beispiel Accounting & Controlling, Digital Business oder Logistikmanagement.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+      ],
+      "text": "Das Fernstudium führt zum B.A. mit 180 ECTS-Punkten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:ects"
+      ],
+      "text": "Laut Kultusministerkonferenz rechnet man je ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-Studium_04bb7e",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d"
+      ],
+      "text": "Das Duale Studium hat 180 ECTS-Punkte, das Duale myStudium 210.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "lead",
+    "sentences": []
+   },
+   {
+    "key": "faq",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
+      ],
+      "text": "Beim dualen Bachelor hängt Dein mögliches Studienmodell vom Studienort ab.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
+      ],
+      "text": "Zur Wahl stehen je nach Ort das Duale Studium oder das Duale myStudium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Im Fernstudium reicht auch die fachgebundene Hochschulreife für den Einstieg ohne Prüfung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium ist der reguläre Preis als Monatsbetrag angegeben: in Vollzeit 399 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152"
+      ],
+      "text": "Im Dualen Studium zahlst Du regulär 0€, weil Dein Praxispartner die Gebühren übernimmt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) liegt das Medianentgelt für „Betriebswirt/in (Hochschule)“ bei 7.958 €, bei hoch komplexen Tätigkeiten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Eine allgemeine Möglichkeit ist typischerweise BAföG: Der Staat fördert damit die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Im Dualen Studium hast Du an zwei Tagen pro Woche Lehrveranstaltungen in kleinen Gruppen vor Ort.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Vereinzelt finden sie auch online per Live-Videokonferenz statt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+      ],
+      "text": "Laut Bundesagentur für Arbeit helfen Betriebswirte und -wirtinnen bei wirtschaftlichen Entscheidungen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+      ],
+      "text": "Typisch sind dabei laut Bundesagentur für Arbeit Bereiche wie Organisation, Einkauf oder Vertrieb.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, ein Einstieg ist aufgrund beruflicher Qualifikation möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium zählt etwa eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
+      ],
+      "text": "Im Dualen Studium zählt zum Beispiel auch ein Meisterbrief.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "sentences": []
+   }
+  ],
+  "title": "BWL studieren: Betriebswirtschaftslehre im Überblick"
+ },
+ "model": "claude-sonnet-5-5"
+}

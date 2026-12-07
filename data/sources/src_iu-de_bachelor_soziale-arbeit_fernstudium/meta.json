@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+  "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+  "fetched_at": "2026-12-03T11:01:31Z",
+  "hash": "sha256:774b54ae9026a9188b14a2a9a954209ae33dbce7679ddaca692061344e0f60b2",
+  "tier": 1,
+  "programme": "soziale-arbeit",
+  "role": "model",
+  "model": "fernstudium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

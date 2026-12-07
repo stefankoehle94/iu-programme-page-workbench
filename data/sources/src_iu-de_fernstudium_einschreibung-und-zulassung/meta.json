@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_fernstudium_einschreibung-und-zulassung",
+  "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+  "fetched_at": "2026-12-05T23:43:25Z",
+  "hash": "sha256:a921851235366aadb22eda674a295def45f23a5e34a850cf8378399f9ec65455",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "admission",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

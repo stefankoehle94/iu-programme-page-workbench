@@ -1,0 +1,49 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
+    "value": "Mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife Einstieg ins Bachelorstudium ohne Prüfung"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Dazu brauchst Du einfach nur: Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder",
+    "value": "Meisterbrief oder Aufstiegsfortbildung (z.B. IHK-Fachwirt:in)"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*: Je nachdem, was Du studieren möchtest",
+    "value": "Mind. 2-jährige Berufsausbildung und mind. 3 Jahre Berufserfahrung (Vollzeit); Probestudium oder anderer Nachweis der Studierfähigkeit"
+   },
+   {
+    "field": "trial_month",
+    "model": "Fernstudium",
+    "quote": "Du hast die Möglichkeit, unser Angebot einen Monat lang kostenlos zu testen",
+    "value": "1 Monat kostenlos testen; Gebühren für den Probemonat nur bei Entscheidung für die IU"
+   },
+   {
+    "field": "funding",
+    "model": "Fernstudium",
+    "quote": "unterstützen wir Dich mit einer Förderung von 3.000 Euro, die auf Deine monatliche Studiengebühr angerechnet wird.",
+    "value": "First Gen-Förderung: 3.000 Euro, auf die monatliche Studiengebühr angerechnet"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "So kannst Du schon heute – oder zu Deinem Wunschtermin – als Gasthörer:in beginnen",
+    "value": "Comfort Start: heute oder zum Wunschtermin als Gasthörer:in"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+    "value": "Classic Start: frühestens in 10 Tagen als immatrikulierte:r Studierende:r, nach Prüfung der Dokumente"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

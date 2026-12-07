@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Die Quelle nennt 36 Monate, der Satz sagt 24 Monate – das widerspricht der Quelle; Dauer auf 36 Monate korrigieren.",
+    "verdict": "unsupported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

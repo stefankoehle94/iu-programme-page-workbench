@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "The section gives the regular monthly price and the possible lengths of the Fernstudium, so it answers both parts of the heading's question.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € per month as the regular Fernstudium price (price_kind regular, label 'Regulärer Preis pro Monat'), and the sentence marks it as regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The cited fact is for the Fernstudium model and its quote gives 36, 48 or 72 months; the sentence says the same for the Fernstudium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

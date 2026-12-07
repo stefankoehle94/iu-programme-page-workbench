@@ -1,0 +1,14 @@
+{
+  "id": "src_wissenschaftsrat-de_download_2021_8813-21-pdf_blob-publicationfile-v-8",
+  "url": "https://www.wissenschaftsrat.de/download/2021/8813-21.pdf?__blob=publicationFile&v=8",
+  "fetched_at": "2026-12-04T09:26:00Z",
+  "hash": "sha256:513633907e7893e1051bf47954f3053772920444e348777469e1c11c206dce99",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": null,
+  "rule": "wissenschaftsrat_institution",
+  "http_status": 200,
+  "fetch_method": "httpx",
+  "content_type": "application/pdf",
+  "pdf_hash": "sha256:327c75c3d4860e3472d5b350fab99e2a52dcffd0439206f940570e5dd653e92d"
+}

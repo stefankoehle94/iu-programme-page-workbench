@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.",
+    "value": "Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
+    "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialpädagogen pädagogische Aufgaben"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

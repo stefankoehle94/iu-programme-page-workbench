@@ -1,0 +1,124 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Matches the BAföG quote word for word, but doesn't answer the question: it never says whether dual students can get BAföG. Answer that, or drop the FAQ item if no fact covers it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Matches the study-models quote, but doesn't answer the question: it names the dual study models and says nothing about BAföG eligibility.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "The quote says the IU deliberately has no NC, and the sentence answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "The quotes show regular monthly fees for all three Fernstudium time models, and the sentence marks them as regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € and 259 € are the regular monthly prices in the quotes (price_kind regular), and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the Duales Studium quote, but doesn't answer the question: it describes when classes happen and never says whether attendance is required. It also covers only one study model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the study-models quote, but doesn't answer the question: it names no city and says only „je nach Studienort“. It also repeats s32 word for word.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "The Fernstudium Vollzeit quote gives 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quotes give 48 months for Teilzeit I and 72 months for Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Both quotes say 7 semesters, one for each dual study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "The Bundesagentur für Arbeit quote names Erziehungs- und Beratungsarbeit in der Jugend- und Familienhilfe, and the sentence states it as an outside-world fact, not as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote gives a median pay of 4.997 € for highly complex tasks, and the publisher and the 2025 date are backed by the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quotes name Coaching, Beratung, Supervision and Psychosoziale Beratung und Therapie as further steps (weiterführend), and the publisher is backed by the metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The quote names fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The quote names interkulturelle and betriebswirtschaftliche Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The quote says people without Abitur can start the Bachelor programme based on their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The Fernstudium quote names a training of at least two years followed by at least three years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The quote gives 399 € a month for Vollzeit, the evidence marks it as the regular price, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The quotes give 344 € (Teilzeit I) and 259 € (Teilzeit II) a month, the evidence marks both as regular prices, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote says the Duales Studium costs 0 € because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“, aber nur, wenn ein Fakt die Antwort trägt.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Duales Studium:",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ und schreib dann einen ganzen Satz statt eines Labels, z. B. „Im Dualen Studium hast Du an zwei Tagen pro Woche Lehrveranstaltungen am Campus …“.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

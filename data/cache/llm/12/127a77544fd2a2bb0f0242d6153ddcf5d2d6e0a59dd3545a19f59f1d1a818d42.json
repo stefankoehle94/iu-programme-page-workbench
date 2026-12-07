@@ -1,0 +1,139 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "professional_recognition",
+    "model": null,
+    "quote": "Mit Deinem Abschluss erhältst Du die Berufsbezeichnung „Staatlich anerkannte:r Sozialarbeiter:in und Sozialpädagog:in“",
+    "value": "Staatlich anerkannte:r Sozialarbeiter:in und Sozialpädagog:in"
+   },
+   {
+    "field": "professional_recognition",
+    "model": null,
+    "quote": "muss Deine praktische Tätigkeit – als fester Bestandteil Deines Dualen Studiums – während 100 Tagen von einer akademisch qualifizierten Fachkraft bei Deinem Praxispartner begleitet werden.",
+    "value": "Voraussetzung: praktische Tätigkeit beim Praxispartner während 100 Tagen von akademisch qualifizierter Fachkraft begleitet"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "1. April, 1. Oktober"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
+    "value": "Als duales Präsenzstudium (Duales Studium) bzw. duales Fernstudium (Duales myStudium) akkreditiert"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert .",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "value": "Systemakkreditiert; alle Studiengänge einzeln akkreditiert mit Siegel des Akkreditierungsrates"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .",
+    "value": "Duales Studium, Duales myStudium"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Geteilte Woche: Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis.",
+    "value": "Geteilte Woche: 2 Tage Theorie, 3 Tage Praxis"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Duales Studium : Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online per Live-Videokonferenz"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Selbstständige Theorie online über myCampus mit Lernmaterialien und KI-Lernassistent Syntea"
+   },
+   {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "0€ für Studierende; Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht",
+    "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Die traditionellen Einsatzorte sind ähnlich wie die von Erzieher:innen, also beispielsweise Kinderkrippen, (Integrations-) Kindertagesstätten, heilpädagogische Einrichtungen, Horte und Ganztagsschulen sowie Familienzentren.",
+    "value": "Kindheitspädagogik, z. B. Kinderkrippen, Kindertagesstätten, heilpädagogische Einrichtungen, Horte, Ganztagsschulen, Familienzentren"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
+    "value": "Handlungsfeld Schule: Schulsozialarbeit, Schulbegleitung, Ganztagsbildung"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Beispielsweise unterstützt Du im sozialpsychiatrischen Dienst Menschen mit Suchterkrankungen oder psychischen Erkrankungen und deren Angehörige.",
+    "value": "Soziale Arbeit mit Erwachsenen: u. a. sozialpsychiatrischer Dienst, Behinderten- und Senior:innenarbeit"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

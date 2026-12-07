@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und Palliativpatienten und -patientinnen.",
+    "value": "klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.",
+    "value": "Jugend- und Familienhilfe: Konflikte im sozialen Zusammenleben begleiten, z.B. in Schule, Ausbildung und Familie"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.",
+    "value": "untersuchen, wie Medien auf Menschen wirken"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.",
+    "value": "posttraumatische Belastungsstörungen vorbeugen, Untersuchungen in der Gerichtsmedizin durchführen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

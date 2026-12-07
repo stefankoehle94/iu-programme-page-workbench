@@ -1,0 +1,486 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Berufsfelder und Medianentgelt kommen von der BA, dazu kommen konkrete Rollen.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Konkrete Gründe: kein NC, drei Standorte, Starttermine, Probemonat im Fernstudium.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die Kosten sind klar. Bei der Dauer fehlen zwei Zahlen: Fernstudium Vollzeit (36 Monate) wird nur als „kürzer“ umschrieben, und die Dauer des Dualen Studiums (7 Semester laut ECTS-Fakt) steht nirgends.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die Wege ohne Abitur sind gut erklärt. Der Regelfall mit Abitur oder Fachabitur steht nur im FAQ, nicht in diesem Abschnitt.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Nennt Module, Schwerpunktwahl, Wahlpflichtbereiche und das Auslandssemester.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Nur ECTS-Punkte und ihre Bedeutung. Ob der Abschluss staatlich anerkannt oder akkreditiert ist, sagt der Abschnitt nicht.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Titel nennt nur Themen, keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Einladung und Themenliste, keine Behauptung.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Frage und Einladung ohne Behauptung.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "Passt zum Thema „ohne Abitur“, aber „schau auf Deinen beruflichen Weg“ sagt indirekt, dass der Beruf den Zugang öffnet. Das ist eine Aussage zur Zulassung. Lieber neutral fragen, z. B. „Du hast kein Abitur? Hier erfährst Du, welche Wege es gibt.“",
+    "topic": "on_topic",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Frage zum Studieren neben dem Job, ohne Behauptung.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Frage nach einer neuen Richtung plus Einladung, ohne Behauptung.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Fragt nach Kosten und Finanzierung, ohne Zahl oder Versprechen.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt den Bachelor of Arts Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Beide Zitate belegen Duales Studium und Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Das Zitat nennt Virtuelles Duales Studium und Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Laut BA-Zitat übernehmen Gesundheitsmanager*innen Aufgaben in Prävention und Gesundheitsförderung. Die BA wird korrekt genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Gesundheitsberichterstattung und Evaluation stehen im selben BA-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Das Zitat nennt Gesundheitsförderung in Betrieben, Schulen und Gemeinden. Kindergärten wegzulassen ist zulässig.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Das Zitat nennt den Median von 5.651 € für Gesundheitsmanager/in. Herausgeber BA und Stand 2025 kommen aus den Metadaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Das Zitat definiert den Median so: 50 % verdienen weniger. Die BA ist der Herausgeber.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Das Zitat sagt: keiner der Studiengänge ist mit NC belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Das Zitat nennt Hamburg, Leipzig und München für das Duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Das Zitat nennt den Start am 1. April und am 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Das Zitat sagt: jederzeit zu Deinem Wunschtermin.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Das Zitat sagt: teste uns 1 Monat unverbindlich, im Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Das Zitat nennt Lehrveranstaltungen an zwei Tagen pro Woche.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Das Zitat nennt kleine Gruppen vor Ort und vereinzelt Live-Videokonferenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Das Zitat nennt die Online-Lernplattform myCampus im Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Das Zitat nennt digitale Skripte, interaktive E-Books und Lernvideos.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Das Zitat nennt das integrierte Praktikum oder alternativ praxisnahe Module.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Das Zitat sagt: 0 €, weil der Praxispartner die Studiengebühren übernimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Teilzeit II dauert 72 statt 36 Monate und kostet regulär 259 statt 399 € pro Monat. Preisart „regular“ ist belegt, „regulär“ steht im Satz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Das Zitat sagt nur, dass die IU eigene Stipendien hat, etwa das IU Stipendium. Dass Du damit Dein Studium finanzieren kannst, sagt es nicht. Besser: „Die IU hat eigene Stipendien, etwa das IU Stipendium.“",
+    "verdict": "partly"
+   },
+   {
+    "id": "s22",
+    "reason": "„Viele Interessent*innen ohne Abitur“ wird zu „oft“: eine treue Umschreibung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Das Zitat nennt mindestens zwei Jahre Ausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Das Zitat nennt Meisterbrief oder Aufstiegsfortbildung als Alternative.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Laut den Zitaten ist ein Einstieg ohne (Fach-)Abitur möglich, der Meister:innenbrief ist eine der Voraussetzungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Alle drei Inhalte stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Projektmanagement, Marketing sowie Ökonomie und Markt stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Das Zitat nennt die Wahl eines fachlichen Schwerpunkts in höheren Semestern.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Das Zitat nennt je zwei Wahlpflichtmodule in den Bereichen A, B und C.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Das Zitat sagt: Auslandssemester optional, im Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Das Zitat nennt 180 ECTS-Punkte im Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Das Zitat nennt 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Laut KMK-Zitat sind es 25 bis höchstens 30 Stunden pro Leistungspunkt. Die KMK wird als Herausgeber genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Laut Zitat ist mit Abitur oder Fach-Abitur eine direkte Zulassung zum dualen Bachelor möglich. Das beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Laut Zitat ist der Einstieg sofort und ohne Prüfung möglich. Das beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Beide Inhalte stehen im Zitat und beantworten die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Beide Module stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Das Zitat nennt Meisterbrief oder Aufstiegsfortbildung. Die Antwort beginnt mit „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Das Zitat nennt die Ausbildung plus drei Jahre Berufserfahrung im erlernten Beruf.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Regulär 259 € bis 399 € pro Monat, Preisart „regular“ ist belegt, „regulär“ steht im Satz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Das Zitat sagt: 0 €, weil der Praxispartner die Gebühren übernimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Das Zitat nennt den Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171",
+    "reason": "Das Zitat nennt alle drei dualen Modelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Das Zitat nennt das Duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Das Zitat nennt das Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Das Zitat nennt 48 Monate für Teilzeit I.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Das Zitat nennt 72 Monate für Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € ist laut Markup der durchgestrichene reguläre Preis. Das Label „Regulärer Preis“ ist belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € ist der reguläre Preis laut Evidence. Das Label passt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € ist der reguläre Preis laut Evidence. Das Label passt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
+    "reason": "Das Zitat nennt 180 oder 210 ECTS je nach Modell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "Das Zitat nennt 180 ECTS-Punkte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Das Zitat nennt 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Regulärer Preis 344 € ist durch Evidence und Label belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "Das Zitat gilt für das ganze Fernstudium, also auch für Teilzeit I.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Das Zitat nennt 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Regulärer Preis 259 € ist belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Regulärer Preis 399 € ist belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Das Zitat nennt den Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "reason": "Der Text gibt das Zitat „Award Top Hochschule 2026“ wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "reason": "Wörtliche Wiedergabe des IU-Zitats. Der Ton wird separat bewertet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "reason": "Wörtliche Wiedergabe des IU-Zitats.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa",
+    "reason": "Wörtliche Wiedergabe des IU-Zitats.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+    "reason": "Das Zitat nennt zwei Tage pro Woche vor Ort und vereinzelt online.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+    "reason": "Das Zitat nennt den 1. April und den 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893",
+    "reason": "Das Zitat nennt myCampus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Das Zitat nennt 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Das Zitat nennt 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_gesundheitsmanagement_brochure_contents_all_54b582",
+    "reason": "Die drei Inhalte der Broschüre stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_gesundheitsmanagement_contact_channels_all_ad0c82",
+    "reason": "Alle Kontaktwege und die Nummer stehen im Zitat.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Du bist das strategische Mastermind im Gesundheitswesen",
+    "fix": "Sachlich beschreiben, was die Rolle tut: „Du sammelst Kennzahlen und leitest daraus Empfehlungen für das Krankenhausmanagement ab.“",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "Setze Deinen Anspruch auf Exzellenz in die Praxis um und gestalte Hochleistungsmedizin mit einem starken Team im Rücken.",
+    "fix": "Diesen Werbesatz streichen und nur die Aufgaben der Rolle nennen.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "Dreh- und Angelpunkt für frische Ideen",
+    "fix": "Konkret sagen, was ein:e Referent:in tut, z. B. „Du setzt neue Gesetze in der Praxis um.“",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Gesundheitsmanagement im Studium:",
+    "fix": "Ohne Etikett formulieren: „Was kostet Dich das Studium, und wie kannst Du es finanzieren?“",
+    "id": "hook:cost",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dein Material im Fernstudium sind",
+    "fix": "Grammatik korrigieren: „Im Fernstudium lernst Du etwa mit digitalen Skripten, interaktiven E-Books und Lernvideos.“",
+    "id": "s17",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dual gibt es auch",
+    "fix": "Plainer: „Das Duale Studium gibt es auch als Virtuelles Duales Studium und als Duales myStudium.“",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "dauert Teilzeit II länger als Vollzeit, kostet aber regulär weniger im Monat",
+    "fix": "Die Zahlen nennen: „Teilzeit II dauert 72 statt 36 Monate und kostet regulär 259 € statt 399 € im Monat.“",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle)",
+    "fix": "Deutsches Label verwenden, z. B. „Auszeichnung:“ statt „award“.",
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

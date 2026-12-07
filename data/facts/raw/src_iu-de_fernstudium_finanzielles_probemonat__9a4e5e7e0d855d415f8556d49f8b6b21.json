@@ -1,0 +1,20 @@
+[
+  {
+    "field": "trial_month",
+    "value": "1 Monat Probemonat, in dieser Zeit kostenloser Rücktritt möglich",
+    "quote": "Probiere Dein Wunschstudium an der IU Internationalen Hochschule (IU) einen Monat lang in vollem Umfang aus – in dieser Zeit kannst Du kostenlos davon zurücktreten",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "trial_month",
+    "value": "Gebühren für den Probemonat werden nach dessen Ablauf berechnet",
+    "quote": "Die Gebühren für den Probemonat werden Dir nach Ablauf desselben berechnet.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Comfort Start: Start als Gasthörer:in heute oder zum Wunschtermin",
+    "quote": "Mit dem Comfort Start hast Du die Möglichkeit, schon heute – oder zu Deinem Wunschtermin – als Gasthörer:in loszulegen.",
+    "model": "Fernstudium"
+  }
+]

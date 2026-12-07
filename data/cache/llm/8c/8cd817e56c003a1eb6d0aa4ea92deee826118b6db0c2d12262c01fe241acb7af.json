@@ -1,0 +1,165 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names the job areas: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so it gives no reason to choose the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "The table gives regular prices for both models, but the duration only for Fernstudium. s3 leaves out the amount and s4 is unsupported.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "partly",
+    "reason": "Only the path with Abitur or Fachabitur is named. Other ways in are not covered.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "s6 says clearly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Adds no checkable information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists topics only and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "The hook promises a job activity („Du begleitest Menschen …“). A hook must carry no career claim, so write a neutral line or a question.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "s1",
+    "reason": "B.A. matches the quote „Bachelor of Arts (B.A.)“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Beratung, Betreuung and Leitung in sozialen Einrichtungen match the quote, in plainer words.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives the regular price of 359 €, but the sentence leaves out the amount and adds „fest“, which the quote doesn't say. State 359 € and drop „fest“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote only gives 36, 48 or 72 months. It says nothing about weekly hours. Use the durations instead.",
+    "verdict": "unsupported"
+   },
+   {
+    "id": "s5",
+    "reason": "Abitur or Fachabitur matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same words as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "An invitation with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact holds for all models (model null). B.A. matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "The durations are limited to Fernstudium, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "Labelled as the regular price, the evidence says price_kind regular, and 699 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "Labelled as the regular price, the evidence says price_kind regular, and 359 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Labelled as the regular price, the evidence says price_kind regular, and 699 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "The durations are limited to Fernstudium and match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Labelled as the regular price, the evidence says price_kind regular, and 359 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact holds for all models. B.A. matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote limits the duration to Fernstudium, but the chip says „alle Studienmodelle“. Label it Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The quote is the Fernstudium price only, and the chip has no regular-price label. Label it „Regulärer Preis pro Monat (Fernstudium): 359 €“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "„Staatlich anerkannt“ matches the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Alles Wichtige im Überblick",
+    "fix": "Nenne das Programm vorn, z. B. „Testprogramm studieren: Abschluss, Kosten und Dauer“.",
+    "id": "title",
+    "rule": "style"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium",
+    "fix": "Nenne das Programm und den Abschluss vorn, z. B. „Testprogramm (B.A.) studieren: Zugang, Kosten und Dauer“.",
+    "id": "meta_description",
+    "rule": "style"
+   },
+   {
+    "evidence": "einen festen Betrag",
+    "fix": "Nenne die Zahl: „Regulär zahlst Du im Fernstudium 359 € im Monat.“",
+    "id": "s3",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Schreib das deutsche Wort „Anerkennung“ statt „recognition“.",
+    "id": "proof:f_recog",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

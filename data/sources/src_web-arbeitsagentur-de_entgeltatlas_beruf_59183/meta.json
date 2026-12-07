@@ -1,0 +1,14 @@
+{
+  "id": "src_web-arbeitsagentur-de_entgeltatlas_beruf_59183",
+  "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59183",
+  "fetched_at": "2026-12-07T15:37:09Z",
+  "hash": "sha256:acfcf2b2355e2c4fcdcdcfd7956ea59561f27aaed6559bc910707833aa4199ca",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "betriebswirtschaftslehre",
+  "rule": "entgeltatlas_occupation",
+  "term": "Betriebswirtschaftslehre",
+  "job": "Betriebswirt/in (Hochschule)",
+  "job_id": "59183",
+  "fetch_method": "browser"
+}

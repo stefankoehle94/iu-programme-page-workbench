@@ -1,0 +1,11 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_ergebnisseite_suchwoerter-soziale-20arbeit-berufsgruppen-301-page-0",
+  "url": "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter=Soziale%20Arbeit&berufsgruppen=301&page=0",
+  "fetched_at": "2026-12-07T14:39:34Z",
+  "hash": "sha256:7493cb42e6ed8fe7f00ee50b3b78869ffd87d0195c51e011b39b31df7b9709be",
+  "tier": 2,
+  "role": "search",
+  "for_programme": "soziale-arbeit",
+  "rule": "berufenet_study_subject",
+  "fetch_method": "browser"
+}

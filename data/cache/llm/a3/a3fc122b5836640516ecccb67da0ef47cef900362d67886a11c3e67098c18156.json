@@ -1,0 +1,168 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Cost and duration are concrete for the Duales Studium (0€, 7 Semester), but for the Fernstudium the section only compares Teilzeit II with Vollzeit and gives no months or monthly prices.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur or Fach-Abitur and entry without Abitur, with concrete conditions for the Fernstudium and the Duales Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s19",
+    "reason": "The quote names 0€ for the Duales Studium and says the Praxispartner pays the fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The Duales Studium quote says 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "72 vs. 36 months and regular monthly prices of 259 € vs. 399 € back 'longer but regularly cheaper'. The regular label and the evidence are there.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "The quote says IU offers its own scholarships, such as the IU Stipendium. Applying this to the programme is a plain paraphrase.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "This matches the quote: Abitur or Fach-Abitur gives direct admission to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "'oft' paraphrases the quote's 'viele Interessent*innen … die Möglichkeit' via professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The Fernstudium quote names a 2-year apprenticeship plus 3 years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "The Fernstudium quote says that alternatively a Meisterbrief or an Aufstiegsfortbildung is accepted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "The Meister:innenbrief quote is a bare list fragment that doesn't link it to entry without (Fach-)Abitur. Cite the full list sentence that names the Meister:innenbrief as an entry requirement.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the quote and answers the admission question for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Word for word the Fernstudium quote, and it answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the quote and answers who can study (with Abitur or Fach-Abitur).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "A faithful paraphrase of the Fernstudium quote (sofort und ohne Prüfung). It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: the NC part is not addressed. Say whether there is a NC (only if a fact backs it).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: the NC part is not addressed. Say whether there is a NC (only if a fact backs it).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: it states the admission requirements, not how the application works or whether there are deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: it states the admission requirements, not how the application works or whether there are deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question: it describes the Fernstudium internship and practice modules, not how to prepare to apply to a Praxisunternehmen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question: it states the admission requirements, not what the Bewerbungsportal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question: it states the admission requirements, not what the Bewerbungsportal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question: the NC part is not addressed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Doesn't answer the question: the NC part is not addressed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "Both contents are in the contents quote ('unter anderem'), and the sentence answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both modules are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote starts with 'Dazu' and doesn't itself say this is entry without Abitur. Cite the quote 'Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung' together with the ohne-Abitur sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s51",
+    "reason": "The Duales Studium quote names a 2-year apprenticeship plus 3 years of work experience in the learned profession, and the sentence answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Only Vollzeit (399 €) and Teilzeit II (259 €) are cited, but 'je nach Zeitmodell' covers all Fernstudium time models. Name the two models with their regular prices, or cite all models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s53",
+    "reason": "Matches the quote: 0€, because the Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "fix": "Schreib einen vollständigen Satz, z. B. „Im Fernstudium kannst Du Dein Wissen in einem integrierten Praktikum (30 ECTS-Punkte) vertiefen.“",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

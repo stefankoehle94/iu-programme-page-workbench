@@ -1,0 +1,145 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur/Fachabitur and without Abitur (Meisterbrief, Aufstiegsfortbildung, training plus work experience) for both the Fernstudium and the Duales Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question with no claim. It is about studying without Abitur, which is the hook's topic.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote: with Abitur or Fach-Abitur you can be admitted directly to the dual Bachelor's programme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Quote: with Abitur or Fachabitur you start the Fernstudium „sofort und ohne Prüfung“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Both Fernstudium quotes give Meisterbrief or Aufstiegsfortbildung as the alternative route into the programme („Alternativ akzeptieren wir auch …“).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote: completed vocational training of at least two years plus at least three years of work experience. The condition „im erlernten Beruf“ follows straight after in s23.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote: the work experience must be „im erlernten Beruf“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question: it asks which locations, and the sentence only names the study models without any location. Name the locations, or tell the reader where to find them, using a cited fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: the quote only shows that a Fernstudium exists and says nothing about locations. Drop this sentence from the location answer or move it to a fitting question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Matches the dual-programme quote word for word and answers „Wer kann an der IU studieren?“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Quote names „fachgebundenen Hochschulreife“ as a way into the Fernstudium „ohne Prüfung“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Quote: 399 € mtl. for Vollzeit. The evidence says price_kind regular, the label names the regular price, and the sentence says „regulär“. Monthly payment answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Quotes: 344 € (Teilzeit I) and 259 € (Teilzeit II) per month. The evidence says regular for both, and „regulär“ is in the sentence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: it asks about pay from the Praxispartner, and the sentence is about an optional internship module. Answer with a fact about pay in the dual programme, or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: it asks about grants for parents in the Fernstudium, and the sentence gives only general BAföG information. Answer the parents/Fernstudium point with a cited fact, or change the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: it asks about an online library, and the sentence describes the teaching methods. Use a fact about the library, or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: it asks whether IU offers a Master's, and the sentence gives a general further-study option from the Bundesagentur für Arbeit. Answer with an IU fact about its Master's programmes.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: an external further-study option says nothing about a Master's at IU. Use an IU fact or drop it from this answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Quote: people without Abitur can get in on the basis of their professional qualification. The answer opens with „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Fernstudium quote: at least two years of training followed by at least three years of work experience in Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The dual-programme quote lists the Meister:innenbrief as an entry route without Abitur.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Laut Bundesministerium für Bildung (BAföG.de)",
+    "fix": "Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, z. B. „Ja, laut Bundesministerium für Bildung (BAföG.de) …“.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesagentur für Arbeit",
+    "fix": "Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "weiterführend möglich",
+    "fix": "Klarer sagen, z. B. „Als weiteres Studium nach dem Bachelor nennt die Bundesagentur für Arbeit Betriebswirtschaftslehre oder Business Administration.“",
+    "id": "s39",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "weiterführend möglich",
+    "fix": "Klarer sagen, z. B. „Auch Handelsbetriebswirtschaft nennt sie als weiteres Studium nach dem Bachelor.“",
+    "id": "s40",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

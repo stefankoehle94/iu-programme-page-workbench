@@ -1,0 +1,206 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Psychologie ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Ja, im Fernstudium ist das zum Beispiel mit einer Aufstiegsfortbildung möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Viele Interessierte ohne Abitur können aufgrund ihrer beruflichen Qualifikation ins Bachelorprogramm einsteigen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Studium Psychologie?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Regulär kostet das Fernstudium in Vollzeit 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_63f484"
+      ],
+      "text": "Im Dualen Studium übernimmt Dein Praxispartner die Studiengebühren.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "An welchen Standorten kann ich studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062"
+      ],
+      "text": "Im Dualen Studium finden Deine Lehrveranstaltungen grundsätzlich an einem IU Campus statt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43"
+      ],
+      "text": "Im Fernstudium lernst Du zeit- und ortsunabhängig.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Im Fernstudium gilt auch die fachgebundene Hochschulreife für den Einstieg ohne Prüfung.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich die Studiengebühren in Raten bezahlen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium zahlst Du monatlich: in Vollzeit regulär 399 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Bekomme ich von meinem Praxispartner ein Gehalt?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_63f484"
+      ],
+      "text": "Ja, im Dualen Studium zahlen viele Praxispartner zusätzlich eine Vergütung oder Aufwandsentschädigung.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "meta_description": "Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.",
+  "sections": [
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "In Teilzeit II dauert das Fernstudium 72 Monate und kostet regulär 259 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3"
+      ],
+      "text": "Im Fernstudium ist das Lerntempo in Teilzeit II niedrig, in Vollzeit höher.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_e0fdaa"
+      ],
+      "text": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren an der IU komplett.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Die IU hält auch eigene Stipendien für Dich bereit, wie das IU Stipendium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab"
+      ],
+      "text": "Den Start für Dein Studium in Psychologie kannst Du im Fernstudium jederzeit zum Wunschtermin legen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "content",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_specialisations_all_0b9edf"
+      ],
+      "text": "Du kannst Dich wahlweise spezialisieren, etwa in Klinische Psychologie oder Pädagogische Psychologie.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_specialisations_all_0b9edf"
+      ],
+      "text": "Auch Arbeits-, Betriebs- und Organisationspsychologie steht zur Wahl.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_contents_all_9e07c5"
+      ],
+      "text": "Die Inhalte orientieren sich an den Empfehlungen der Deutschen Gesellschaft für Psychologie (DGP).",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+      ],
+      "text": "Im Fernstudium umfasst der B.Sc. 180 ECTS-Punkte.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:ects"
+      ],
+      "text": "Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Psychologie studieren: Inhalte, Berufsfelder, Kosten"
+ },
+ "model": "claude-sonnet-5-5"
+}

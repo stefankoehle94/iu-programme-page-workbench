@@ -1,0 +1,145 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Studienmodell & Abschluss B.A., 180 ECTS-Punkte",
+    "value": "B.A."
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "Studienmodell & Abschluss B.A., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "value": "36 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate",
+    "value": "48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate",
+    "value": "72 Monate"
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.",
+    "value": "351 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.",
+    "value": "308 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl.",
+    "value": "235 € 259 € mtl."
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
+    "value": "1 Monat Probemonat; Gebühren nur bei Fortführung"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Als Gasthörer:in mit Comfort Start – oder jederzeit zu Deinem Wunschtermin.",
+    "value": "ab heute mit Comfort Start oder zum Wunschtermin"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "kannst Du Dein Wunschstudium starten – ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen",
+    "value": "Direkteinstieg mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife (schulischer und praktischer Teil)"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. 2-jährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung (Vollzeit)"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "value": "Studiengang staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 169216",
+    "value": "akkreditiert, AR-Siegel, ZFU: 169216"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+    "value": "Prüfungen online oder am Prüfungszentrum (je nach Modul)"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Mögliche Tätigkeitsfelder liegen in Beratung, Kinder- und Jugendhilfe, Sozialdiensten, Bildungsarbeit, Integration oder sozialen Organisationen",
+    "value": "Beratung, Kinder- und Jugendhilfe, Sozialdienste, Bildungsarbeit, Integration, soziale Organisationen"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "widmest Du Dich den Theorien, Konzepten und Methoden der Sozialen Arbeit, sowie theoretischen Inhalten ihrer Bezugswissenschaften",
+    "value": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften (u. a. Psychologie, Soziologie)"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
+    "value": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Für die staatliche Anerkennung ist ein Praktikum im Umfang von 100 Tagen notwendig.",
+    "value": "Praktikum von 100 Tagen für die staatliche Anerkennung notwendig"
+   },
+   {
+    "field": "learning_method",
+    "model": null,
+    "quote": "Über den Online-Campus greifst Du auf Lernmaterialien, Lehrveranstaltungen und digitale Services zu",
+    "value": "Online-Campus mit Lernmaterialien, Lehrveranstaltungen und digitalen Services"
+   },
+   {
+    "field": "semester_abroad",
+    "model": null,
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt.",
+    "value": "optional"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Im Fernstudium kannst Du über Deine Studiendauer selbst entscheiden : Im Vollzeit-Bachelor studierst Du 36 Monate",
+    "value": "Vollzeit, Teilzeit I, Teilzeit II"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

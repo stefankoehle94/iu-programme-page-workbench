@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt die regulären 359 € im Monat nur für das Fernstudium, der Satz nennt sie aber für das ganze Studium. Schreib „Im Fernstudium kostet das Studium regulär 359 € im Monat.“ Außerdem fehlt dem Preis der Nachweis „price_kind: regular“ und das Label „Regulärer Preis …“.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

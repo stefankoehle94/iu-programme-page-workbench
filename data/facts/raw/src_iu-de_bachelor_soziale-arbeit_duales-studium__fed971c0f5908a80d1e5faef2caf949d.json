@@ -1,0 +1,98 @@
+[
+  {
+    "field": "degree",
+    "model": null,
+    "quote": "Abschluss : B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in"
+  },
+  {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "7 Semester"
+  },
+  {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "value": "180 ECTS"
+  },
+  {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+  },
+  {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+  },
+  {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+  },
+  {
+    "field": "practice",
+    "model": null,
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche bei Praxispartner"
+  },
+  {
+    "field": "study_models",
+    "model": null,
+    "quote": "Im Dualen Studium oder im Dualen myStudium",
+    "value": "Duales Studium, Duales myStudium"
+  },
+  {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert.",
+    "value": "IU ist staatlich anerkannt"
+  },
+  {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
+    "value": "Systemakkreditiert; Studiengang als duales Präsenzstudium (Duales Studium) bzw. duales Fernstudium (myStudium) akkreditiert"
+  },
+  {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren (0€)"
+  },
+  {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online"
+  },
+  {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Selbstständige Online-Theorie über myCampus, optionale Begleitveranstaltungen online"
+  },
+  {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
+    "value": "Kindheitspädagogik, Handlungsfeld Schule, Soziale Arbeit mit Erwachsenen"
+  },
+  {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "quote": "Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft",
+    "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; Psychologie, Ethik und Recht"
+  }
+]

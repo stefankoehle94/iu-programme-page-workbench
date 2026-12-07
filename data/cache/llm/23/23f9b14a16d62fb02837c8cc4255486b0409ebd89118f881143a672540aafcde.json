@@ -1,0 +1,199 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule ist eine private, aber staatlich anerkannte und systemakkreditierte Hochschule.",
+    "value": "private, staatlich anerkannte Hochschule"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle von der IU angebotenen Studiengänge werden bis zum jeweiligen Studienstart akkreditiert und tragen das Siegel des deutschen Akkreditierungsrates.",
+    "value": "Studiengänge werden bis zum Studienstart akkreditiert, Siegel des Akkreditierungsrates"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Auch das Verfahren zur Systemreakkreditierung hat die IU mit Beschluss des Akkreditierungsrates vom 23.09.2025 erfolgreich durchlaufen und ist somit für weitere acht Jahre systemakkreditiert.",
+    "value": "Systemreakkreditierung mit Beschluss vom 23.09.2025, weitere acht Jahre"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "2021 wurden wir vom Wissenschaftsrat für fünf Jahre reakkreditiert",
+    "value": "Institutionelle Reakkreditierung durch den Wissenschaftsrat 2021 für fünf Jahre"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle unsere Studienprogramme sowie Einzeltrainings sind durch die ZFU zugelassen.",
+    "value": "Fernstudienprogramme durch die ZFU zugelassen"
+   },
+   {
+    "field": "accreditation",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Die Studiengänge im Virtuellen Dualen Studium sind derzeit im Akkreditierungsprozess.",
+    "value": "derzeit im Akkreditierungsprozess"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "erfüllt die Voraussetzungen für viele Förderungen – zum Beispiel das Deutschlandstipendium oder BAföG, sofern die Vorgaben erfüllt sind.",
+    "value": "Voraussetzungen für viele Förderungen, z. B. Deutschlandstipendium oder BAföG, sofern Vorgaben erfüllt"
+   },
+   {
+    "field": "funding",
+    "model": null,
+    "quote": "Die IU hält eigene Stipendien für Dich bereit, wie das IU Stipendium.",
+    "value": "eigene Stipendien, z. B. IU Stipendium"
+   },
+   {
+    "field": "exam_format",
+    "model": "Fernstudium",
+    "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten",
+    "value": "100% online; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten"
+   },
+   {
+    "field": "exam_format",
+    "model": "Duales Studium",
+    "quote": "Vor Ort an IU-Standorten",
+    "value": "Vor Ort an IU-Standorten"
+   },
+   {
+    "field": "exam_format",
+    "model": "Virtuelles Duales Studium",
+    "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten.",
+    "value": "100% online; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten"
+   },
+   {
+    "field": "exam_format",
+    "model": "Duales myStudium",
+    "quote": "100% online – flexibel zu Deiner Zeit; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten.",
+    "value": "100% online; alternativ vor Ort an IU-Standorten, in Prüfungszentren oder an Goethe-Instituten"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Jederzeit möglich nach erstmaligen Studienstart",
+    "value": "Jederzeit möglich nach erstmaligem Studienstart"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales Studium",
+    "quote": "Jedes Semester: 1. April und 1.Oktober",
+    "value": "1. April und 1. Oktober"
+   },
+   {
+    "field": "study_start",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge****)",
+    "value": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge)"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales myStudium",
+    "quote": "Jedes Semester: 1. April und 1.Oktober",
+    "value": "1. April und 1. Oktober"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "Vollzeit und Teilzeit, Semester und ECTS-Punkte je nach Studiengang und Abschlussgrad",
+    "value": "Vollzeit und Teilzeit, Semester je nach Studiengang und Abschlussgrad"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+    "value": "Vollzeit, 7 Semester; Architektur 8 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
+    "value": "Vollzeit, 7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+    "value": "Vollzeit, 7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte), Architektur 8 Semester (180 ECTS-Punkte)",
+    "value": "180 ECTS-Punkte"
+   },
+   {
+    "field": "ects",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Vollzeit, 7 Semester (180 ECTS-Punkte)",
+    "value": "180 ECTS-Punkte"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit, 7 Semester (210 ECTS-Punkte)",
+    "value": "210 ECTS-Punkte"
+   },
+   {
+    "field": "practice",
+    "model": "Fernstudium",
+    "quote": "Praxis\nnicht integriert",
+    "value": "nicht integriert"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "Ausnahme: Studiengang Architektur 24 Stunden pro Woche Praxiserfahrung",
+    "value": "20 Stunden pro Woche beim Praxispartner; Architektur 24 Stunden"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "20 Stunden pro Woche Praxiserfahrung",
+    "value": "20 Stunden pro Woche Praxiserfahrung"
+   },
+   {
+    "field": "practice",
+    "model": "Virtuelles Duales Studium",
+    "quote": "ja, beim Praxispartner",
+    "value": "ja, beim Praxispartner"
+   },
+   {
+    "field": "practice",
+    "model": "Duales myStudium",
+    "quote": "20 Stunden pro Woche Praxiserfahrung\nbeim Praxispartner-Unternehmen",
+    "value": "20 Stunden pro Woche beim Praxispartner-Unternehmen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Selbstständige Aneignung der Theorie über\nLernplattform myCampus",
+    "value": "Theorie im Selbststudium über Lernplattform myCampus"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Theoretische Wissensvermittlung\nin den Lehrveranstaltungen an zwei Tagen pro Woche\nam Campus",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus"
+   },
+   {
+    "field": "learning_method",
+    "model": "Virtuelles Duales Studium",
+    "quote": "in virtuellen, interaktiven\nLive-Lehrveranstaltungen per Videokonferenz",
+    "value": "virtuelle Live-Lehrveranstaltungen per Videokonferenz"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Selbstständige Aneignung der Theorie über die digitale Lernplattform myCampus mit innovativen Lernmaterialien",
+    "value": "Theorie im Selbststudium über myCampus, optionale wöchentliche Online-Begleitveranstaltungen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

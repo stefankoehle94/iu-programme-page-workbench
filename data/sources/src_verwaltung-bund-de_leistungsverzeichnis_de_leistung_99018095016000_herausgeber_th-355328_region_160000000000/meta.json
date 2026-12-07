@@ -1,0 +1,12 @@
+{
+  "id": "src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000",
+  "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99018095016000/herausgeber/TH-355328/region/160000000000",
+  "fetched_at": "2026-12-04T09:26:02Z",
+  "hash": "sha256:f281cf912968946d334795d7a61db0555f0972eeb8549eb8085695b52f413b10",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": null,
+  "rule": "bundesportal_sozialberufe_th",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

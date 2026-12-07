@@ -1,0 +1,130 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt konkrete Tätigkeiten und Einsatzorte nach dem Studium (Beratung, Betreuung, Leitung in sozialen Einrichtungen).",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "Der Abschnitt hat keinen Satz, die Frage nach der IU bleibt unbeantwortet.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Preise stehen für Fernstudium und Duales Studium, die Dauer nur für das Fernstudium. Die Dauer des Dualen Studiums fehlt.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Sagt klar, dass man mit Abitur oder Fachabitur zugelassen wird.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Sagt klar, dass der Abschluss staatlich anerkannt ist.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Der Titel nennt den Abschluss „B.A.“. Das kann man prüfen, ist also eine Aussage, auch wenn f_deg sie belegt. Belege sie mit f_deg oder lass sie im Titel weg.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Die Meta-Beschreibung nennt Zugang (Abitur/Fachabitur) und den Preis 359 €. Das sind prüfbare Aussagen in einem Framing-Satz. Belege sie mit f_abitur und f_price_fern oder formuliere ohne Fakten.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook",
+    "reason": "Eine Frage ohne Aussage, Zahl oder Versprechen.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt Bachelor of Arts (B.A.) als Abschluss.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Gibt das Zitat in eigenen Worten wieder: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Regulärer Preis von 359 € pro Monat im Fernstudium. Das Zitat, das Label und price_kind regular stimmen überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Das Zitat nennt den Zugang mit Abitur oder Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Gleicher Wortlaut wie das Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Eine Einladung ohne Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "Das Zitat ist an kein Studienmodell gebunden. „Alle Studienmodelle“ und B.A. sind also belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "36, 48 oder 72 Monate, auf das Fernstudium bezogen wie im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € im Dualen Studium. Das Label nennt den regulären Preis, price_kind regular belegt das.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € im Fernstudium. Das Label nennt den regulären Preis, price_kind regular belegt das.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € im Dualen Studium. Das Label nennt den regulären Preis, price_kind regular belegt das.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Gleiche Dauer und gleiches Studienmodell wie im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € im Fernstudium. Das Label nennt den regulären Preis, price_kind regular belegt das.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Chip sagt aber „alle Studienmodelle“. Schreib „Fernstudium“ statt „alle Studienmodelle“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Chip sagt aber „alle Studienmodelle“. Außerdem fehlt das Label „regulär“. Schreib „Regulärer Preis pro Monat (Fernstudium): 359 €“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Das Zitat ist an kein Studienmodell gebunden und sagt „staatlich anerkannt“.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

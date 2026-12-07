@@ -1,0 +1,112 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s35",
+    "reason": "The content matches the quote, but it doesn't answer the question: it asks how to get into the Fernstudium with a nursing qualification and no (Fach-)Abitur, and the sentence talks about entry with Abitur. Answer with the cited rule for entry without Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "The content matches the quote, but it doesn't answer the question: it asks what the Bewerbungsportal is for, and the sentence gives the study start. Move it under a question about the start date, or answer with a fact about the portal.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "The dates match the quote (1. April, 1. Oktober), but it doesn't answer the question: it asks what the Bewerbungsportal is for, not when the course starts.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Matches the quote: with Hochschulreife or Fachhochschulreife you start the Fernstudium right away with no exam. It answers the admission question for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Matches the quote: with Abitur or Fach-Abitur you can be admitted straight to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote: none of the IU's programmes has an NC. It answers the NC part of the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Matches the quote on direct admission to the dual Bachelor with Abitur or Fach-Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The content and the publisher match the quote, but it doesn't answer the question: it asks whether accreditation matters for state funding, and the sentence only says what BAföG pays for. Answer with a fact about accreditation and funding, or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "The regular price of 399 € a month matches the quote, its price_kind and its label, but it doesn't answer the question: it asks when the IU collects the fees, not how much they are.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "The regular price of 344 € a month matches the quote, but it doesn't answer the question: it asks when the fees are collected, not how much they are.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "The regular price of 259 € a month matches the quote, but it doesn't answer the question: it asks when the fees are collected, not how much they are.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Matches the quote: no IU programme has an NC. It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Matches the quote on entry to the Fernstudium with Hochschulreife or Fachhochschulreife. It answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Both contents ('Medizin für Nichtmediziner:innen', 'Gesundheit und Prävention') are named in the quote, which also says 'unter anderem'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both modules are named word for word in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote (field admission_ohne_abitur, Fernstudium) names Meisterbrief and Aufstiegsfortbildung as the way in without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Matches the quote: at least a two-year vocational training plus at least three years of work in that job, for the dual programme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Only the 259 € and 399 € prices are cited. To say every time model lies 'zwischen' them, also cite the Teilzeit I price (344 €), or name just the two models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s53",
+    "reason": "Matches the quote: 0 € for the dual programme because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Die Frage ist eine Ja/Nein-Frage: Beginne die Antwort mit „Ja“ oder „Nein“, wenn ein Fakt das trägt, oder stelle den Satz unter eine passende Frage.",
+    "id": "s42",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

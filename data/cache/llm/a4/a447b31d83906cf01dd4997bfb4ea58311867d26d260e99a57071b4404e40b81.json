@@ -1,0 +1,35 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section gives both prices (Fernstudium and Duales Studium) but only the Fernstudium duration. The length of the Duales Studium is missing, so add it if there is a cited fact for it.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "The quote gives the regular Fernstudium price of 359 € a month. The evidence has price_kind regular and the regular-price label, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote, cited for the Fernstudium model, gives 36, 48 or 72 months. The sentence limits this to the Fernstudium, so the scope matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote gives 699 € a month for the Duales Studium. The evidence has price_kind regular and the regular-price label, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "An invitation to think it over. It makes no claim a reader could check.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

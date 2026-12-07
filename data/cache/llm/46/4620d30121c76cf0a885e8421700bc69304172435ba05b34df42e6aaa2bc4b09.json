@@ -1,0 +1,153 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names concrete fields of work: Beratung, Betreuung, Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentence. Nothing says why to study the programme at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Prices for both models and the Fernstudium durations are given. The duration of the Duales Studium is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "s5 names the entry route: Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "s6 says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Lists the topics only and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Framing line states degree, state recognition and price (359 €). These are checkable claims with no cited facts. Cite f_deg, f_recog and f_price_fern, or remove the claims.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook",
+    "reason": "A question with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Matches f_deg word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Paraphrase of f_career (Beratung, Betreuung, Leitung in sozialen Einrichtungen) with the same meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Matches f_price_fern. The price is marked regular (price_kind regular, label regular) and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "f_dur (Fernstudium) gives three durations: 36, 48 or 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches f_abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches f_recog word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "An invitation with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "f_deg has no study model, so it holds for all models: B.A.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Correctly limited to the Fernstudium, as in f_dur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € matches the quote. The evidence says price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € matches the quote. Evidence and label say regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € matches the quote. Evidence and label say regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Correctly limited to the Fernstudium, as in f_dur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € matches the quote. Evidence and label say regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "f_deg has no study model, so it holds for all models: B.A.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "f_dur only covers the Fernstudium, but the chip says „alle Studienmodelle“. Limit it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "f_price_fern is the Fernstudium price only, but the chip says „alle Studienmodelle“, and it doesn't say the price is the regular one. Write „Regulärer Preis pro Monat (Fernstudium): 359 €“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "f_recog has no study model, so state recognition holds for all models.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "drei mögliche Laufzeiten",
+    "fix": "Nenne die Zahlen statt sie zu umschreiben: „Das Fernstudium dauert 36, 48 oder 72 Monate – Du wählst, wie schnell Du studierst.“",
+    "id": "s4",
+    "rule": "style"
+   },
+   {
+    "evidence": "Testprogramm:",
+    "fix": "Kein Programmname als Etikett vor dem Doppelpunkt; schreib einen ganzen Satz, z. B. „Studiere Testprogramm bis zum Bachelor of Arts (B.A.), staatlich anerkannt.“",
+    "id": "meta_description",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

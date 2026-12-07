@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "The career fact is stated as an IU outcome. The quote is a general fact about the outside world (authority: external): it says social workers work in counselling, not that the reader will. Write something like „Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung.“",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

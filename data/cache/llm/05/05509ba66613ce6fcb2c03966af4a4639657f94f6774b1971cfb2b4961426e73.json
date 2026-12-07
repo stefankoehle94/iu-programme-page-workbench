@@ -1,0 +1,263 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields (klinische Psychologie, Jugend- und Familienhilfe) and the median pay, with the term explained.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: no NC, start any time in the Fernstudium, a fixed date for the Duales Studium.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Cost is answered (259 €, Praxispartner, Stipendien), but the length is missing: give 72 Monate for Teilzeit II and 36 Monate for Vollzeit from the quotes.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers Abitur/Fachabitur, Meisterbrief, and vocational training plus work experience, for both study models.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Question to the reader; carries no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Clinical psychology treats mental disorders such as depression, as the BA quote says; publisher named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Quote names the field and says psychologists 'begleiten Konflikte' there, but not that it is 'typisch'; drop 'Typische' and say what they do there.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s5",
+    "reason": "Median 5.336 € for this occupational group matches the quote; publisher and data_as_of 2025 are backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Median definition matches the BA quote (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Quote: none of IU's programmes has a NC.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote backs starting the Fernstudium at any time on the date you choose.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote lists two start dates for the Duales Studium (1. Oktober and 1. April, with footnoted conditions); the sentence suggests 1. Oktober is the only one.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s14",
+    "reason": "259 € a month for Teilzeit II; the evidence says price_kind regular, the label is the regular price and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quotes say low pace for Teilzeit II and higher pace for Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Quote: test 1 month unverbindlich in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Matches the quote: the Praxispartner pays all study fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Quotes back studying without Abitur in the Fernstudium with a Meisterbrief.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Matches the quote: at least 2 years of vocational training plus at least 3 years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Plain paraphrase of the quote: with Abitur or Fachabitur you start without an exam.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Matches the dual admission quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question: names no locations; say the Fernstudium has no fixed location only if a fact backs that, or move the sentence.",
+    "topic": "on_topic",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the quote and answers who may study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Quote includes the fachgebundene Hochschulreife for entry without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: talks about clinical psychology careers, not about recognition of prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: talks about a career field, not about recognition of prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: gives dual admission rules, not who can help with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question (study advice); also 'unser Bachelorstudium' covers the whole programme, while the quote only covers the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: general BAföG fact, nothing on funding specifically for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: gives admission rules, doesn't explain the Bewerbungsmappengenerator.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question (Bewerbungsmappengenerator); also states a Fernstudium-only fact for the whole programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Answers only half of the question: says nothing about the NC; start with 'Nein' using the NC fact from s7.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Says nothing about the NC; 'unser Bachelorstudium' covers the whole programme, while the quote only covers the Fernstudium; name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote and answers the admission question for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Quote holds only for the Fernstudium; the sentence says 'unser Bachelorstudium' without naming the study model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Quote: an Aufstiegsfortbildung is accepted in the Fernstudium; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Paraphrase of the quote; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "399 € a month for Vollzeit, regular per the evidence, and the sentence says 'Regulär'; answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the quote; answers the cost question for the Duales Studium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "mit Konflikten in Schule und Familie",
+    "fix": "Sag, was man dort tut: „In der Jugend- und Familienhilfe begleiten Psychologinnen und Psychologen Konflikte in Schule, Ausbildung und Familie.“",
+    "id": "s4",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "behandeln sie",
+    "fix": "Nenne, wer behandelt: „behandeln Psychologinnen und Psychologen“.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib aus Sicht der Seite und nenne das Modell: „in das Bachelorstudium im Fernstudium“.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib „in das Bachelorstudium im Fernstudium“.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib „in das Bachelorstudium im Fernstudium“.",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib „in das Bachelorstudium im Fernstudium“.",
+    "id": "s41",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Antworte auf die Ja/Nein-Frage zuerst mit „Ja“ oder „Nein“.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Beginne mit „Nein, keiner der Studiengänge an der IU hat einen NC.“ und nenne danach die Voraussetzungen.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

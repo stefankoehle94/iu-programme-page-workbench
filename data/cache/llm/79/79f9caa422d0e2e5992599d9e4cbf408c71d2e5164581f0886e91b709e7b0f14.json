@@ -1,0 +1,181 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Says who can study with and without Abitur, for both the Fernstudium and the dual study.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "The quote names the degree as Wirtschaftspsychologie (B.Sc.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "The quotes name Duales myStudium, the Fernstudium and its Vollzeit and Teilzeit models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Abitur or Fachabitur (schulischer und praktischer Teil) without an exam for the Fernstudium, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Direct admission to the dual study with Abitur or Fach-Abitur, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Studying without Abitur in the Fernstudium with an apprenticeship and work experience, as the quote says; s22 gives the details.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "At least a two-year apprenticeship plus at least three years of full-time work, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "The quote is only a list (Meister:innenbrief, Techniker:in, Betriebswirt:in) and doesn't itself say these allow admission without Abitur. Cite a quote that states the admission rule.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question: it asks what recognising prior learning gets you, but the answer describes the job of business psychologists. Answer the question or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question (recognition of prior learning); the sentence describes HR tasks in the job.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "For the Fernstudium the quote requires the full Fachabitur (schulischer und praktischer Teil); the sentence leaves out this condition. Add it for the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: it asks who can help with choosing a programme, but the answer is about admission.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question (help with choosing a programme). The quote also holds only for the Fernstudium, but the sentence doesn't name it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: it asks what the Bewerbungsmappengenerator is, but the answer is about admission.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question (Bewerbungsmappengenerator). The quote also holds only for the Fernstudium, but the sentence doesn't name it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: it asks about grants or funding for parents in the Fernstudium, but the answer is general BAföG information. The content itself is backed (publisher named correctly).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Admission to the dual study with Abitur or Fach-Abitur, word for word from the quote. The NC part of the question stays unanswered, though.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote holds only for the Fernstudium, but the sentence doesn't name it and reads as true for the whole programme. Add 'im Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Word for word from the quote; answers the question for the dual study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "The quote holds only for the Fernstudium, but the sentence doesn't name it. Add 'im Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Word for word from the quote for the dual study. The NC part of the question stays unanswered.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quote holds only for the Fernstudium, but the sentence doesn't name it. Add 'im Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "The quote says entry into the Bachelor without Abitur is possible based on professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The quote says a Meisterbrief or an Aufstiegsfortbildung is accepted in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "399 € per month is labelled 'Regulär', and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "344 € and 259 € are labelled 'regulär', and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "0 € because the practice partner pays, labelled 'regulär'; the evidence has price_kind regular.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Die Ja/Nein-Frage mit „Ja“ oder „Nein“ beantworten, dann die BAföG-Info nennen.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit",
+    "fix": "Die Frage nach dem NC mit „Ja“ oder „Nein“ beginnen, dann die Zulassung nennen.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit",
+    "fix": "Die Frage nach dem NC mit „Ja“ oder „Nein“ beginnen, dann die Zulassung nennen.",
+    "id": "s42",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Statt „unser Bachelorstudium“ schreiben: „ins Fernstudium“.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "bspw.",
+    "fix": "Abkürzung ausschreiben: „zum Beispiel“.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

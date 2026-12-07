@@ -1,0 +1,114 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "The quote names online study with digital learning materials and case analyses, and the sentence answers how studying on the virtual campus works.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Reflective tasks and practice-based projects are in the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "The quote says IU deliberately has no Numerus Clausus, which answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "The quotes show monthly fees for the distance-learning models, the evidence marks them as regular, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € and 259 € match the regular monthly prices of the three time models, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question. The quote only covers choosing between an internship and elective modules, not what the practice partner and the supervision must meet. Answer the question or move the sentence to a matching FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "7 semesters and 180 ECTS for the Duales Studium are in the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "7 semesters and 210 ECTS for the Duales myStudium are in the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote says the full-time distance programme lasts 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "48 months for Teilzeit I and 72 months for Teilzeit II are in the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Both quotes give 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The Bundesagentur für Arbeit is named as the source; educational and counselling work in youth and family services is in the quote; it isn't stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The median of 4.997 € for highly complex tasks matches; the publisher and the date (Stand 2025) match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Coaching, counselling, supervision and psychosocial counselling and therapy are in the quotes as further options, with the Bundesagentur für Arbeit named as the source.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The quote names „fachwissenschaftliche Grundlagen“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Intercultural and business skills are in the quote; the reworded form keeps the meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote says entry into the bachelor programme without Abitur is possible based on professional qualifications.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The quote gives at least two years of vocational training and at least three years of full-time work experience; the sentence limits it to the distance programme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "399 € a month is the regular price for full-time distance study, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "344 € and 259 € are the regular monthly prices for Teilzeit I and II, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "The quote says students pay 0 € in the Duales Studium because the practice partner covers the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,21 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Matches quote f8 (Fernstudium can start anytime). The formal address is a tone issue and doesn't affect support.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Sie",
+    "fix": "Sprich die Leser*innen mit „du“ an: „Du kannst das Fernstudium jederzeit beginnen.“",
+    "id": "s1",
+    "rule": "du"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

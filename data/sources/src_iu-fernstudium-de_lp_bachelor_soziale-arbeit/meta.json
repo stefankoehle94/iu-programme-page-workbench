@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-fernstudium-de_lp_bachelor_soziale-arbeit",
+  "url": "https://www.iu-fernstudium.de/lp/bachelor/soziale-arbeit/",
+  "fetched_at": "2026-12-03T11:01:34Z",
+  "hash": "sha256:d3c64770c6e9d3b1e0ff416a9704b4e155e2749da778cc6eb6e5c490e7409606",
+  "tier": "baseline",
+  "baseline_for": "soziale-arbeit",
+  "role": "baseline",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

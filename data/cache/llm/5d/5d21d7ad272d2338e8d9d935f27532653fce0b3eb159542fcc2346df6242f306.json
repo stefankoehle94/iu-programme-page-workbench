@@ -1,0 +1,553 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields, a median pay with publisher and date, and three concrete IU career roles.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: no NC, a flexible start and a trial month in the Fernstudium, dual start dates and locations.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives regular monthly prices for all Fernstudium models, 0€ in the Duales Studium, scholarships, and durations in the table. Only the 36-month Vollzeit duration is missing from the table and appears in the FAQ instead.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers admission with Abitur for both models and the routes without Abitur for the Fernstudium. The dual route without Abitur is only in the FAQ.",
+    "section": "admission"
+   },
+   {
+    "answer": "partly",
+    "reason": "Names only broad foundations, elective areas and the semester abroad, with no core subjects or modules. A reader gets little idea of what is actually taught.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "The section gives only ECTS points. It never says whether the degree is accredited or state-recognised, even though the hero has an 'Erstakkreditierung' fact that could answer this.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title lists topics only and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Announces what the page covers and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Describes the field in general terms, with no number, admission, cost or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question about studying without Abitur. It makes no claim that this is possible.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "A question addressed to people with a job, so it is about studying alongside work. No claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "A question about a new career direction. No claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "A question about cost and funding. It gives no figure.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names the Bachelor of Arts Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Both models are backed by their page titles.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Matches the quote: depending on the study location, Duales Studium or Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Rehabilitation, Strafvollzug and Jugend-/Familienhilfe are the quote's examples. It is stated as a fact about the profession, not as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Schools, Horte and Kitas with pedagogical tasks match the quote. The publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "4.997 € median, with the publisher and Stand 2025 taken from the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "The quote limits the value to the occupational group 'hoch komplexe Tätigkeiten'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "A faithful paraphrase of the quote's median definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Verbatim from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "The quote says 'jederzeit zu Deinem Wunschtermin', and the sentence limits it to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "The quote says '1 Monat unverbindlich', and the sentence limits it to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Start dates 1 April and 1 October, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "All the named cities and the Virtueller Campus are in the quote's list. 'etwa' marks them as a selection.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Two days a week on campus, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "'vereinzelt online per Live-Videokonferenz', as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Online study with digital learning materials and case analyses, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Reflective tasks and practice-based projects are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "A paraphrase of the quote (internship or modules of Wahlpflichtbereich D).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "0€ because the practice partner pays the fees, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "72 vs 36 months and a regular 259 € vs 399 € a month. The price evidence is regular and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "The quote says the IU offers its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Direct admission with Abitur or Fach-Abitur to the dual Bachelor, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "'sofort und ohne Prüfung' with Abitur or Fachabitur, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Meisterbrief or Aufstiegsfortbildung are accepted in the Fernstudium, as both quotes say.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "At least two years of training plus at least three years of full-time work experience, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "A paraphrase of the contents quote. 'Kompetenzen' is IU's own word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "These areas are in the specialisations quote, and 'unter anderem' is kept.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "The rest of the specialisations list from the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "The quote says the semester abroad is optional, and the sentence limits it to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "'B.A., 180 ECTS-Punkte' on the Fernstudium page.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "25 to 30 hours per credit point, as in the KMK quote. The publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote gives 180 ECTS for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "The quote gives 210 ECTS for the Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: it describes the online Fernstudium, while the Virtueller Campus is a place to study the dual programme. Answer about the Virtueller Campus, or change the question to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: these are Fernstudium methods, not how studying at the Virtueller Campus works.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Answers the NC question from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "A regular 399 € a month for Fernstudium Vollzeit. The evidence is regular, the sentence says 'regulär' and it answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "A regular 344 € (TZ I) and 259 € (TZ II). The evidence is regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Verbatim from the quote, and it answers the question about practice parts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Verbatim from the quote, and it answers the duration question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Verbatim from the quote, and it answers the duration question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "36 months full-time, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "48 and 72 months, as in the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both models last 7 semesters, as in the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Outside-world fact stated as an IU outcome: in answer to 'Welche Berufsperspektiven bietet das Fernstudium', a Federal Employment Agency fact appears without naming the agency. Write 'Laut Bundesagentur für Arbeit …' and present it as a description of the profession.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "4.997 €, hoch komplexe Tätigkeiten, BA, Stand 2025. Everything is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both further-training fields marked 'weiterführend' in the BA quotes. The publisher is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "A paraphrase of the contents quote, and it answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both quotes allow entry without Abitur through vocational qualification, in the Fernstudium and the Duales Studium. It opens with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Two years of training plus three years in the trained profession, as in the quote. 'etwa' marks it as one of several options.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "A regular 399 € a month with regular evidence, and it answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "A regular 344 € and 259 € with regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "The practice partner pays and the student pays 0€, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "The quote names the Bachelor of Arts. B.A. is only the abbreviation.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Backed by the page title.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Backed by the page title.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 semesters, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 semesters, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Labelled as the regular price. The evidence shows 344 € struck through, price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Labelled as the regular price, with regular evidence (259 €).",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Labelled as the regular price, with regular evidence (399 €).",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "180 ECTS, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "210 ECTS, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 semesters, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "1 April and 1 October, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Labelled as the regular price, with regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Labelled as the regular price, with regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Labelled as the regular price, with regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 semesters, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "The quote names the Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_user_state_recognition_abd786da",
+    "reason": "'Erstakkreditierung' matches the user-approved quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_soziale-arbeit_award_all_f8046e",
+    "reason": "'Award Top Hochschule 2026', as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_16941e",
+    "reason": "The label '(alle Studienmodelle)' applies the trial month to every model, but the quote covers only the Fernstudium. Label it '(Fernstudium)'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_809938",
+    "reason": "Verbatim from the IU career role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_27c89a",
+    "reason": "Verbatim from the IU career role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_63403f",
+    "reason": "Verbatim from the IU career role quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 semesters, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "Start dates as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+    "reason": "All four elements are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_soziale-arbeit_brochure_contents_all_54b582",
+    "reason": "The brochure contents match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_soziale-arbeit_contact_channels_all_ad0c82",
+    "reason": "The contact channels and phone number match the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Soziale Arbeit studieren ohne Abitur",
+    "fix": "Natürliche Wortstellung: „Du willst ohne Abitur Soziale Arbeit studieren …?“",
+    "id": "hook:no_abitur",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Ein weiterer Weg dort:",
+    "fix": "Als ganzen Satz schreiben: „Im Fernstudium geht es auch mit einer mindestens zweijährigen Ausbildung und danach mindestens drei Jahren Berufserfahrung in Vollzeit.“",
+    "id": "s25",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dual reichen etwa mindestens zweijährige Berufsausbildung",
+    "fix": "Mit Artikel und Subjekt: „Im Dualen Studium reicht zum Beispiel eine mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung im erlernten Beruf.“",
+    "id": "s50",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Englischen Feldnamen durch ein deutsches Label ersetzen, z. B. „Akkreditierung:“.",
+    "id": "proof:f_user_state_recognition_abd786da",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

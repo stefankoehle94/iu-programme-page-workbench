@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "meta_description",
+    "reason": "Question plus a pointer to what the page covers (Zugang, Kosten, Dauer); it states no checkable fact about the programme.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

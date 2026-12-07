@@ -1,0 +1,150 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the subject foundations, the competencies, concrete specialisations and the optional semester abroad, so a prospective student knows what the programme teaches.",
+    "section": "content"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s25",
+    "reason": "Matches the contents quote: subject foundations plus intercultural and business competencies.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "These three specialisations appear in the quote, which also says „unter anderem“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Leitungsfunktionen in sozialen Einrichtungen and Sozialwirtschaft und Sozialökonomie both appear in the specialisations quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "The quote says the semester abroad is optional, and the sentence limits this correctly to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: the question asks about the virtual campus, but the answer describes on-campus days in the Duales Studium. Answer with a fact about how the virtual campus works, or drop it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Answers the NC question and matches the quote (the IU deliberately has no NC).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "All three Fernstudium price facts are regular monthly prices (price_kind regular), and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € and 259 € are the regular monthly prices of the three time models, and the sentence says „regulär“. „Sie“ refers to the fee, not the reader.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: the question asks what the Praxispartner and the supervision must meet, but the answer is about choosing between an internship and electives in the Fernstudium. Answer with a fact about what the Praxispartner must meet, or drop it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Repeats the quote word for word (7 semesters, 180 ECTS) for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Repeats the quote word for word (7 semesters, 210 ECTS) for the Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Fernstudium full-time: 36 months, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "48 months in Teilzeit I and 72 months in Teilzeit II, as the quotes say.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Both quotes say 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Names the Bundesagentur für Arbeit as publisher and paraphrases the outside-world fact without stating it as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Publisher, as-of date (2025), job group and 4.997 € all match the cited fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both further-step fields appear in the Bundesagentur für Arbeit quotes, marked as „weiterführend“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Subject foundations are in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Intercultural and business competencies are in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote says entry to the Bachelor programme is possible without Abitur on the basis of a vocational qualification. The sentence opens with „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Matches the Fernstudium admission quote (at least 2 years of vocational training plus at least 3 years of full-time work).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "399 € is the regular monthly price for Fernstudium Vollzeit, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "344 € and 259 € are the regular monthly prices for Teilzeit I and II, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Matches the funding quote: 0 €, because the Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "180 ECTS-Punkte",
+    "fix": "Erkläre ECTS mit der Definition: Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Weiterführend sind",
+    "fix": "Schreib klarer, dass es um Wege nach dem Studium geht, z. B. „Als weiteren Schritt nennt die Bundesagentur für Arbeit etwa …“.",
+    "id": "s44",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

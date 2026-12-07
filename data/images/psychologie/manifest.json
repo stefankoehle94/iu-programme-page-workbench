@@ -1,0 +1,58 @@
+{
+  "programme": "psychologie",
+  "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
+  "images": [
+    {
+      "slot": "hero",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Psychologie_psci4t.webp",
+      "source_id": "src_iu-de_bachelor_psychologie",
+      "section_id": null,
+      "alt": "Student unterhält sich mit Kommilitonen",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "1ab9a7b42435.jpg",
+      "sha256": "1301b1d33cb922c1aeb8d0f6d787bc66f1c118ef5268580a770cc20b36126f7f",
+      "fetched_at": "2026-12-07T12:10:52Z"
+    },
+    {
+      "slot": "role:1",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-3_zb3wvg.jpg",
+      "source_id": "src_iu-de_bachelor_psychologie",
+      "section_id": "v-3",
+      "alt": "Gruppe von Leuten bei einer Diskussion",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "0cc249c8e3f9.jpg",
+      "sha256": "9b28d655a459a5c8c320f03a18773f892a9a1bd3361245c11c9359ea5ec42b6a",
+      "fetched_at": "2026-12-07T12:10:53Z"
+    },
+    {
+      "slot": "role:2",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/04%20-%20Karriere/Bachelor/Psychologie/2010-psychologie-karriere-2_udqnyh.jpg",
+      "source_id": "src_iu-de_bachelor_psychologie",
+      "section_id": "v-3",
+      "alt": "Mann und Frau diskutieren auf Sitz-Säcken",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "877ea07c480c.jpg",
+      "sha256": "f9822759f1e8e8bb790386101819a0a3b257e48c7e63a75d00e6669914a775ec",
+      "fetched_at": "2026-12-07T12:10:54Z"
+    }
+  ],
+  "rules_version": "sha256:fcc42c536c258490",
+  "snapshots": {
+    "src_iu-de_bachelor_psychologie": "sha256:15344bccb5c0c40e97e6a11b3fd5d70fc5608f89d2dc089e2f9d913d51e8062b",
+    "src_iu-de_bachelor_psychologie_fernstudium": "sha256:e6da82c0a8ee94792909239d035f929a10546ec03576d815381564b3f7f02f18",
+    "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728"
+  }
+}

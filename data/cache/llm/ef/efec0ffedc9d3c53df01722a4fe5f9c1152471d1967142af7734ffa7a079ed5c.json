@@ -1,0 +1,159 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names task areas and places of work, plus the median pay with source and date.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Says 0€ for the Duales Studium and compares the Fernstudium models, but gives no month figures or concrete durations.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "A question about looking for a new direction; it matches the topic and makes no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote names Prävention and Gesundheitsförderung as tasks; the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote names Gesundheitsberichterstattung and Evaluation; the publisher is correct.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote (Betriebe, Schulen, Gemeinden, with 'etwa'); leaving out Kindergärten adds no claim.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "5.651 € Medianentgelt for Gesundheitsmanager/in; the publisher and Stand 2025 match data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Median = 50% earn less; this is a plain paraphrase of the quote and the terms definition.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "0€ in the Duales Studium because the Praxispartner pays the fees, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Teilzeit II 72 vs. Vollzeit 36 months; regular 259 € vs. 399 € a month; the evidence is price_kind regular and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote: the IU has its own Stipendien, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: it asks about entry with a Pflegeausbildung and without (Fach-)Abitur, but the answer covers entry with Abitur. Answer with the rules for entry without Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the quote for the Duales Studium and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the Fernstudium admission quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: it asks about recognition of earlier achievements, but the answer covers career fields. Replace it with a fact on what recognition brings.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: it asks about recognition of earlier achievements, but the answer covers career fields.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: it asks who helps with choosing a programme, but the answer covers admission with Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: it asks about funding for parents in the Fernstudium, but the answer covers BAföG for a first education in general.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: it asks what the Bewerbungsmappengenerator is, but the answer covers admission to the duales Studium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Quote: none of the IU's programmes has a NC.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Matches the Fernstudium admission quote and answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Both contents appear in the quote, with 'unter anderem'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Both modules appear in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Meisterbrief or Aufstiegsfortbildung for the Fernstudium without Abitur, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "An apprenticeship of at least two years plus three years of work experience, Duales Studium only, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Regular 259 € (Teilzeit II) to 399 € (Vollzeit) a month; it is labelled 'regulär' and price_kind is regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "0€ in the Duales Studium; the Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "dauert Teilzeit II länger als Vollzeit, kostet aber regulär weniger im Monat",
+    "fix": "Nenne die Zahlen: „Vollzeit dauert 36 Monate und kostet regulär 399 € im Monat, Teilzeit II dauert 72 Monate und kostet regulär 259 € im Monat.“",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

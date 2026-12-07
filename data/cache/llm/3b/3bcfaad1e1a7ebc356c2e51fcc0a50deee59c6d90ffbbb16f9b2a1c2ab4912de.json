@@ -1,0 +1,79 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "value": "Zugang mit Abitur oder Fachabitur"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Soziale Arbeit kannst Du ohne Abitur studieren, wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "value": "staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "Der Soziale Arbeit Bachelor im Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "value": "36, 48 oder 72 Monate (je nach Zeitmodell)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das duale Studium dauert in der Regel 7 Semester.",
+    "value": "in der Regel 7 Semester"
+   },
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.",
+    "value": "Bachelor of Arts (B.A.)"
+   },
+   {
+    "field": "professional_recognition",
+    "model": null,
+    "quote": "Zeitgleich mit Deinem akademischen Abschluss erhältst Du den Titel “ Staatlich anerkannte:r Sozialarbeiter:in bzw. Staatlich anerkannte:r Sozialpädagog:in ”, solltest Du das Anerkennungspraktikum erfolgreich absolviert haben.",
+    "value": "Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagog:in nach erfolgreichem Anerkennungspraktikum"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Dazu gehören unter anderem Sozialmanagement , Digital Skills , Leitungsfunktionen in sozialen Einrichtungen , Sozialwirtschaft und Sozialökonomie oder Soziale Ungleichheit und Diversität",
+    "value": "Wahlpflichtvertiefungen u. a. Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Neben fachwissenschaftlichen Grundlagen stärken wir Deine interkulturellen und betriebswirtschaftlichen Kompetenzen.",
+    "value": "Fachwissenschaftliche Grundlagen, interkulturelle und betriebswirtschaftliche Kompetenzen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "egal, ob in Einrichtungen der Sozialen Arbeit, im öffentlichen Dienst, im ambulanten Kontext oder bei Unternehmen bzw. Trägern der Sozialen Arbeit.",
+    "value": "Einrichtungen der Sozialen Arbeit, öffentlicher Dienst, ambulanter Kontext, Unternehmen bzw. Träger der Sozialen Arbeit"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "An folgenden Studienorten kannst Du den Soziale Arbeit Bachelor im Dualen Studium absolvieren: Aachen, Augsburg, Berlin, Bielefeld, Bonn, Braunschweig, Bremen,",
+    "value": "Fernstudium, Duales Studium (an Studienorten oder am Virtuellen Campus)"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen lässt sich Dein IU Studium vollkommen ortsunabhängig und 24/7 absolvieren.",
+    "value": "virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen, ortsunabhängig"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

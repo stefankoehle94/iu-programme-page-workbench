@@ -1,0 +1,149 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Explains entry without Abitur for the Fernstudium and the Duales Studium, but leaves out the regular entry with Abitur or Fachabitur.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Speaks to readers looking for a new direction, which is the topic. No claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote: many applicants without Abitur can enter the Bachelor on the basis of their professional qualification. 'oft' matches 'viele'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Fernstudium quote: at least 2 years of vocational training, then at least 3 years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Fernstudium quote accepts a Meisterbrief or an Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The two Duales Studium quotes together: entry without (Fach-)Abitur is possible, including with a Meister:innenbrief.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. The question asks about the Fernstudium with nursing training and no Abitur; the sentence is about the Duales Studium with Abitur. Use the Fernstudium 'ohne Abitur' facts.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question. It covers entry with Abitur, but the question is about entry without Abitur. Use the Fernstudium 'ohne Abitur' facts.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Duales Studium quote backs direct admission with Abitur or Fach-Abitur, and this answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Fernstudium quote backs entry with Hochschulreife or Fachhochschulreife, immediately and without an exam.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question. The question is about recognition of prior credits; the sentence describes the job tasks of health managers.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question. The question is about recognition of prior credits; the sentence describes where health managers work.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question. The question asks who can help with choosing a programme; the sentence repeats the Abitur admission rule.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question. The question asks who can help with choosing a programme; the sentence repeats the Fernstudium admission rule.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question. The question asks about funding for parents in the Fernstudium; the sentence only says in general what BAföG funds. Use a fact about parents or drop the FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question. The question asks what the Bewerbungsmappengenerator is; the sentence repeats the admission rule.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question. The question asks what the Bewerbungsmappengenerator is; the sentence repeats the admission rule.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the quote and answers the requirements part for the Duales Studium, but leaves the NC part of the question unanswered.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Matches the quote and answers the requirements part for the Fernstudium, but leaves the NC part of the question unanswered.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Both contents are named in the quote, which also says 'unter anderem'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Both modules are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Fernstudium quote: a Meisterbrief or an Aufstiegsfortbildung is enough. Opens with 'Ja' and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Duales Studium quote: at least 2 years of training plus at least 3 years of work in the trained job.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Both cited prices are regular and the sentence says 'regulär'. But 'zwischen … je nach Zeitmodell' covers models that aren't cited (e.g. Teilzeit I). Name the two models: Teilzeit II 259 €, Vollzeit 399 €.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s52",
+    "reason": "Quote: 0 € in the Duales Studium because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Bei einer Ja/Nein-Frage die Antwort mit „Ja“ oder „Nein“ beginnen – oder die FAQ streichen, wenn kein passender Fakt zu Eltern da ist.",
+    "id": "s42",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

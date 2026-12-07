@@ -1,0 +1,23 @@
+[
+  {
+    "layer": "programme",
+    "scope": "",
+    "url": "https://www.iu.de/bachelor/psychologie/",
+    "model": null,
+    "label": "Bachelor Psychologie"
+  },
+  {
+    "layer": "study_model",
+    "scope": "fernstudium",
+    "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Psychologie"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/180-ects-de",
+    "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Psychologie"
+  }
+]

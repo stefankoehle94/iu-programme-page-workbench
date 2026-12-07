@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "Learning materials and case analyses are in the Fernstudium quote, and the sentence answers how studying on the virtual campus works.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Reflective tasks and practice-based projects are in the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says the IU deliberately does without a NC, which answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "399 € a month in Fernstudium Vollzeit, marked as the regular price (price_kind regular). The answer opens with „Ja“. Note: the 'Wer zahlt diese?' part of the question is not answered in this answer.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "344 € (Teilzeit I) and 259 € (Teilzeit II) a month, both marked as the regular price, as the quotes show.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: the quote is about choosing between an internship and elective modules, not about what the practice partner and supervision must meet. It also leaves out that the quote only covers the Fernstudium. Answer with a fact about the practice partner's requirements, or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote word for word: 7 semesters, 180 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Matches the quote word for word: 7 semesters, 210 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote gives 36 months for the full-time Bachelor in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quotes give 48 months (Teilzeit I) and 72 months (Teilzeit II).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both quotes give 7 semesters for the Duales Studium and the Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Correct examples from the Bundesagentur für Arbeit quote, stated as typical for the job and not promised as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "4.997 € median pay for highly complex tasks. The publisher and the date (2025) match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both further-study fields come from the Bundesagentur für Arbeit quotes, and the sentence names the publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "A faithful paraphrase of the contents quote. „Kompetenzen“ is the IU's own term from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both quotes say entry without Abitur is possible with vocational training and work experience. „Mit beruflicher Qualifikation“ is a plain-language summary of that.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote requires a „abgeschlossene“ (completed) training of at least two years. The sentence drops „abgeschlossene“. Add it back.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s51",
+    "reason": "399 € a month in Fernstudium Vollzeit, marked as the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "344 € and 259 € a month, both marked as the regular price, as the quotes show.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "The quote: in the Duales Studium the practice partner pays the fees and you pay 0€.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

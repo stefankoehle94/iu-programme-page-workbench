@@ -1,0 +1,140 @@
+[
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Virtuelles Duales Studium (ab Oktober 2027), Duales myStudium",
+    "quote": "Kategorie Duales Studium Virtuelles Duales Studium Duales myStudium",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "0€ für Studierende; Studiengebühren übernimmt das Praxispartner-Unternehmen",
+    "quote": "Du studierst für 0€ – denn die Studiengebühren übernimmt Dein Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Studiengänge akkreditiert als Duales Präsenzstudium",
+    "quote": "Studiengänge im Studienmodell akkreditiert als Duales Präsenzstudium",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "accreditation",
+    "value": "akkreditiert als Duales Fernstudium (laut Vergleichstabelle)",
+    "quote": "Studiengänge im Studienmodell akkreditiert als Duales Präsenzstudium Duales Fernstudium Duales Fernstudium",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "accreditation",
+    "value": "Studiengänge derzeit im Akkreditierungsprozess",
+    "quote": "Die Studiengänge im Virtuellen Dualen Studium sind derzeit im Akkreditierungsprozess.",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "degree",
+    "value": "Bachelor of Arts, Bachelor of Science, Bachelor of Engineering",
+    "quote": "Bachelor of Science Bachelor of Science Bachelor of Science Bachelor of Engineering Bachelor of Engineering Bachelor of Engineering",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "ECTS-Punkte 180 180 210",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "ECTS-Punkte 180 180 210",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "ECTS-Punkte 180 180 210",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Ausnahme Architektur: 8 Semester)",
+    "quote": "Studiendauer 7 Semester* 7 Semester 7 Semester",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "Architektur: 8 Semester Regelstudienzeit",
+    "quote": "im Studiengang Architektur: Der Studienstart findet 1x im Jahr am 1. Oktober statt und die Regelstudienzeit beträgt 8 Semester",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "1. Oktober und 1. April (Architektur nur 1. Oktober)",
+    "quote": "Studienstart (2x im Jahr*) 1. Oktober Ab 1. Oktober 2027 (für ausgewählte Studiengänge**) 1. Oktober 1. April",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Ab 1. Oktober 2027 (ausgewählte Studiengänge), danach 2x im Jahr: April und Oktober",
+    "quote": "Ab 1. Oktober 2027 (für ausgewählte Studiengänge**) 1. Oktober 1. April Danach 2x im Jahr: April und Oktober",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "1. Oktober und 1. April",
+    "quote": "Studienstart (2x im Jahr*) 1. Oktober Ab 1. Oktober 2027 (für ausgewählte Studiengänge**) 1. Oktober 1. April Danach 2x im Jahr: April und Oktober 1. April",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio (exemplarisch)",
+    "quote": "Prüfungsformate (exemplarisch) Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio (exemplarisch)",
+    "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Projektpräsentation, Design Portfolio",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Präsentation, Design Portfolio (exemplarisch)",
+    "quote": "Klausur, Seminararbeit, Hausarbeit, Projektarbeit, Praxisreflexion, mündliche Prüfung, Fallstudie, Projektbericht, Präsentation, Design Portfolio",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "practice",
+    "value": "Geteilte Woche: 2 Tage Theorie, 3 Tage Praxis",
+    "quote": "Geteilte Woche: Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner (Ausnahme Architektur: 24 Stunden)",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Architektur: durchschnittlich 24 Stunden Praxis pro Woche",
+    "quote": "die durchschnittliche wöchentliche Praxiszeit beträgt 24 Stunden.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Überwiegend synchrone Präsenzlehre am Campus; Spezialisierungen i.d.R. live virtuell, Wahlpflichtbereiche mit Fernstudienmodulen",
+    "quote": "Überwiegender Anteil synchroner Präsenzlehre am Campus; in den Spezialisierungen i.d.R live virtuelle Lehre und in den Wahlpflichtbereichen Fernstudienmodule",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Live virtuelle Lehre; in Wahlpflichtbereichen auch Fernstudienmodule",
+    "quote": "Live virtuelle Lehre; in den Wahlpflichtbereichen auch Fernstudienmodule",
+    "model": "Virtuelles Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Überwiegend asynchrones Selbstlernen; Online-Live-Veranstaltungen (Learning Sprints) sowie Präsenz- und Onlineformate nach Flipped-Classroom-Konzept",
+    "quote": "Überwiegend asynchrone Selbstlernphasen; strukturierte Online-Live-Veranstaltungen (Learning Sprints) sowie vertiefende Präsenz- und Onlineformate gemäß dem Flipped-Classroom-Konzept.",
+    "model": "Duales myStudium"
+  }
+]

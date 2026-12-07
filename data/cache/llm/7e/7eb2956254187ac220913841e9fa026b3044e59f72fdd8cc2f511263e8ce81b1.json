@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit time-clock-circle 42 Monate",
+    "value": "42 Monate (Vollzeit)"
+   },
+   {
+    "field": "price",
+    "model": "Duales myStudium",
+    "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "value": "0 € mtl. (Vollzeit)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

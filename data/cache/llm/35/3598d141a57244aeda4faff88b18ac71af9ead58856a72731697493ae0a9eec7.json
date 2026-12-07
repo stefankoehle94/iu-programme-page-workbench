@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Die Aussage steht so im Zitat, beantwortet aber nicht die Frage. Gefragt ist der virtuelle Campus, die Antwort beschreibt die Präsenztage im Dualen Studium. Antworte mit einem Fakt zum virtuellen Campus oder ordne den Satz einer passenden Frage zu.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Das Zitat sagt, dass die IU bewusst auf einen NC verzichtet. Der Satz beantwortet die NC-Frage direkt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Die Zitate nennen monatliche Preise für das Fernstudium. Die Evidenz bestätigt sie als reguläre Preise, und der Satz sagt „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Die Beträge 399 €, 344 € und 259 € stimmen und sind als regulär benannt. Der zweite Teil der Frage („Wer zahlt diese?“) bleibt aber offen. Ergänze, wer zahlt, zum Beispiel mit dem Fakt aus s50 zum Praxispartner im Dualen Studium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Der Satz gibt das Zitat wörtlich wieder, beantwortet aber nicht die Frage. Gefragt sind die Anforderungen an Praxispartner und Anleitung, die Antwort handelt von der Wahl zwischen Praktikum und Wahlpflichtmodulen im Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Das Zitat nennt für das Duale Studium 7 Semester und 180 ECTS-Punkte. Damit beantwortet der Satz die Frage nach der Dauer.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Das Zitat nennt für Duales myStudium 7 Semester und 210 ECTS-Punkte. Damit beantwortet der Satz die Frage nach der Dauer.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Das Zitat nennt 36 Monate für den Vollzeit-Bachelor im Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Die Zitate nennen 48 Monate für Teilzeit I und 72 Monate für Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Beide Zitate nennen 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Der Satz gibt den externen Fakt mit Herausgeber (Bundesagentur für Arbeit) wieder und stellt ihn nicht als Ergebnis eines IU-Studiums dar. Das Zitat nennt Erziehungs- und Beratungsarbeit sowie die Jugend- und Familienhilfe.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Betrag, Berufsgattung („hoch komplexe Tätigkeiten“), Herausgeber und Stand 2025 sind durch den Fakt gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Beide weiterführenden Felder stehen in den Zitaten der Bundesagentur für Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Das Zitat nennt fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Das Zitat nennt interkulturelle und betriebswirtschaftliche Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Das Zitat sagt, dass ein Einstieg ins Bachelorprogramm auch ohne Abitur über die berufliche Qualifikation möglich ist. Die Antwort beginnt mit „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Die Bedingungen und das Studienmodell Fernstudium stimmen mit dem Zitat überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Laut Evidenz sind 399 € der reguläre Monatspreis für Vollzeit, und der Satz sagt „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Laut Evidenz sind 344 € und 259 € die regulären Monatspreise, und der Satz sagt „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Das Zitat nennt für das Duale Studium 0 €, weil der Praxispartner die Studiengebühren übernimmt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

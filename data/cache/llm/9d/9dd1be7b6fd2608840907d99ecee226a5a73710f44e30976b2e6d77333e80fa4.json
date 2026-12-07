@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Gives the regular monthly price for the Fernstudium, but nothing in the section says how long the programme takes or what other study models cost. Add the duration and the prices for the other models.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Question to the reader with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Amount, monthly basis, the Fernstudium scope and 'regulär' all match the quote, and the evidence carries price_kind regular with a regular-price label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Invitation to think it over; adds no checkable information.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,140 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names concrete work: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentence on the page, so the question 'Warum an der IU?' goes unanswered.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Regular prices are given for Fern and Dual, but the duration only for the Fernstudium; the Duales Studium has no duration.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "States that entry is possible with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "States plainly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title names the topics only and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Names the topics and invites the reader; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Invitation only; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The B.A. degree matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plainer wording of the quote's Beratung, Betreuung and Leitung in sozialen Einrichtungen; same meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The regular price of 359 € a month for the Fernstudium matches the quote, the evidence (price_kind regular) and the word 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "36, 48 or 72 months, correctly limited to the Fernstudium as the fact's model says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Entry with Abitur or Fachabitur matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "State recognition matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation only; adds no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The fact is not tied to a study model, so B.A. for all study models is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "The duration is correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € is labelled as the regular price, and the evidence has price_kind regular (strikethrough markup).",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € has the regular label and the regular evidence, and is limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Regular label and regular evidence are there; 699 € for the Duales Studium matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "The duration is correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Regular label and regular evidence are there; 359 € for the Fernstudium matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact is not tied to a study model; B.A. matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote gives the duration only for the Fernstudium, but the chip claims 'alle Studienmodelle'. Limit it to the Fernstudium or cite a duration for each model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The quote covers only the Fernstudium, but the chip says 'alle Studienmodelle'. It also lacks the regular label: write 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches the quote. The English label 'recognition' should still become 'Anerkennung' (a wording fix, not a support problem).",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

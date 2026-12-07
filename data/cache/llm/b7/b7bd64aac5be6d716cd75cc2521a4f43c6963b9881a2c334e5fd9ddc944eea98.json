@@ -1,0 +1,103 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete career fields and a median pay from the BA, with the term explained.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives a cost (Teilzeit II), funding and the start date, but never states how long the programme takes in months, only the pace. Add the duration from the duration facts (e.g. 36 or 72 months).",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers admission with Abitur/Fachabitur and the routes without Abitur for the Fernstudium, plus admission for the Duales Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "A question to the reader with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Clinical psychology and treating disorders such as depression are in the BA quote, and the sentence names the publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote names Jugend- und Familienhilfe as a field but never calls it 'typisch'. Drop 'Typisch ist auch' or write 'Ein weiteres Berufsfeld ist …'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s5",
+    "reason": "The occupation, the occupation group, 5.336 € and the BA as publisher match the quote. 'Stand 2025' matches data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "A faithful paraphrase of the BA definition (50 % earn less), with the publisher named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Evidence says price_kind regular, the label names the regular price and the sentence says 'Regulär'. 259 € a month for Teilzeit II matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "A low pace for Teilzeit II and a higher pace for Vollzeit are both in the cited quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Matches the funding quote and is limited to Duales Studium as the quote is.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Matches the quote almost word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "'jederzeit zu Deinem Wunschtermin' is in the quote and the sentence limits it to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Both quotes back studying without Abitur with a Meisterbrief in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "The vocational training plus work experience route matches the FAQ quote, including 'mind.' and 'Vollzeit'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Entry without an exam with Abitur or Fachabitur (school and practical part) in the Fernstudium is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Direct admission with Abitur or Fach-Abitur in the Duales Studium matches the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Den Start für Dein Studium in Psychologie kannst Du",
+    "fix": "Sag den Kern zuerst und direkt: „Im Fernstudium startest Du jederzeit zu Deinem Wunschtermin.“",
+    "id": "s17",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

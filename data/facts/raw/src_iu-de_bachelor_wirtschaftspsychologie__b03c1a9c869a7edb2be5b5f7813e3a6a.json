@@ -1,0 +1,98 @@
+[
+  {
+    "field": "degree",
+    "value": "B.Sc.",
+    "quote": "Wie möchtest Du Wirtschaftspsychologie (B.Sc.) studieren?",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium, Duales Studium",
+    "quote": "Fernstudium / Duales Studium Bachelor Wirtschaftspsychologie (B.Sc.)",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC).",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zugang mit Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance, in unser Bachelorprogramm einzusteigen.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung",
+    "quote": "wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate (je nach Zeitmodell)",
+    "quote": "Fernstudium dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "duration",
+    "value": "in der Regel 7 Semester",
+    "quote": "Das duale Studium dauert in der Regel 7 Semester.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "study_start",
+    "value": "Ab heute oder zum Wunschtermin",
+    "quote": "Jederzeit starten: Ab heute oder zum Wunschtermin.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen",
+    "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Am Virtuellen Campus",
+    "quote": "Dualen Studium kannst Du am Virtuellen Campus, absolvieren, der Dein duales Studium deutschlandweit möglich macht.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "practice",
+    "value": "Praktische Erfahrung im Unternehmen",
+    "quote": "Praxis: Sammle praktische Erfahrung im Unternehmen.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "career_fields",
+    "value": "Organisationsentwicklung, Marketing, HR-Bereich",
+    "quote": "Ob in der Organisationsentwicklung, im Marketing oder im HR-Bereich",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Personalberater:in, Unternehmensberater:in, Coach/Mediator:in",
+    "quote": "Als Coach oder Mediator:in unterstützt Du Menschen und Organisationen dabei, ihre Potenziale zu entdecken und Konflikte zu lösen.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Psychologisches und betriebswirtschaftliches Fachwissen",
+    "quote": "Du bekommst psychologisches und betriebswirtschaftliches Fachwissen vermittelt, um komplexe Zusammenhänge innerhalb der Wirtschaft besser verstehen, interpretieren und gestalten zu können.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Module u. a. zu Psychologie und KI, Konsumentenverhalten, Organisationsentwicklung",
+    "quote": "Unter anderem in den Bereichen Psychologie und KI, Konsumentenverhalten sowie Organisationsentwicklung",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung",
+    "quote": "Führung und Karriereplanung , Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel , Psychologie der Kaufentscheidung sowie Coaching und Personalentwicklung.",
+    "model": null
+  }
+]

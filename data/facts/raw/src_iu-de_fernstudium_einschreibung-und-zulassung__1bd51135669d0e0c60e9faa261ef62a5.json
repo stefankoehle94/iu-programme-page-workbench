@@ -1,0 +1,44 @@
+[
+  {
+    "field": "admission_abitur",
+    "value": "Mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife Einstieg ins Bachelorstudium ohne Prüfung",
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief oder Aufstiegsfortbildung (z.B. IHK-Fachwirt:in)",
+    "quote": "Dazu brauchst Du einfach nur: Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mind. 2-jährige Berufsausbildung und mind. 3 Jahre Berufserfahrung (Vollzeit); Probestudium oder anderer Nachweis der Studierfähigkeit",
+    "quote": "Eine mind. zweijährige Berufsausbildung mit anschließend mind. 3 Jahren Berufserfahrung (in Vollzeit)*: Je nachdem, was Du studieren möchtest",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen; Gebühren für den Probemonat nur bei Entscheidung für die IU",
+    "quote": "Du hast die Möglichkeit, unser Angebot einen Monat lang kostenlos zu testen",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "funding",
+    "value": "First Gen-Förderung: 3.000 Euro, auf die monatliche Studiengebühr angerechnet",
+    "quote": "unterstützen wir Dich mit einer Förderung von 3.000 Euro, die auf Deine monatliche Studiengebühr angerechnet wird.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Comfort Start: heute oder zum Wunschtermin als Gasthörer:in",
+    "quote": "So kannst Du schon heute – oder zu Deinem Wunschtermin – als Gasthörer:in beginnen",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Classic Start: frühestens in 10 Tagen als immatrikulierte:r Studierende:r, nach Prüfung der Dokumente",
+    "quote": "Wenn Du erst später – frühestens in 10 Tagen – als immatrikulierte:r Studierende:r loslegen willst, entscheide Dich für den Classic Start.",
+    "model": "Fernstudium"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "layer": "programme",
+    "scope": "",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/",
+    "model": null,
+    "label": "Bachelor Betriebswirtschaftslehre"
+  },
+  {
+    "layer": "study_model",
+    "scope": "duales-studium",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+    "model": "Duales Studium",
+    "label": "Duales Studium Bachelor Betriebswirtschaftslehre"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/accounting-controlling",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+    "model": "Duales Studium",
+    "label": "Duales Studium Bachelor BWL – Spezialisierung Accounting & Controlling"
+  },
+  {
+    "layer": "study_model",
+    "scope": "fernstudium",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Betriebswirtschaftslehre"
+  },
+  {
+    "layer": "variant",
+    "scope": "fernstudium/180-ects-de",
+    "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Betriebswirtschaftslehre"
+  }
+]

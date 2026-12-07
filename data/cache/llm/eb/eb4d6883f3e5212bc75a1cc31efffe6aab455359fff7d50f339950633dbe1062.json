@@ -1,0 +1,89 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "The quote says the IU deliberately does without a NC, and 'Keinen' answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote gives 399 € a month for Fernstudium Vollzeit, and the evidence marks it as the regular price. The sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "344 € (Teilzeit I) and 259 € (Teilzeit II) a month match the quotes, both are regular prices, and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: the quote names two study models (Duales Studium, Duales myStudium), but the question asks for cities. Answer with the study locations if a fact names them; otherwise leave the sentence out of this question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "The quote for Fernstudium Vollzeit gives 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quotes give 48 months for Teilzeit I and 72 months for Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Both quotes give 7 semesters, one for Duales Studium and one for Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Describes the job in general, as the BA quote does (Erziehungs- und Beratungsarbeit, Rehabilitation, Jugend- und Familienhilfe). It is not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "4.997 € median for the 'hoch komplexe Tätigkeiten' group matches the quote. The publisher (Bundesagentur für Arbeit) and the date (2025) match the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both further fields match the quotes, and the sentence names the Bundesagentur für Arbeit as their source.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Paraphrases the contents quote; 'Kompetenzen' is IU's own word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Both quotes say studying without Abitur is possible with vocational training plus work experience. 'Mit beruflicher Qualifikation' is a fair plainer summary.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The quote requires a completed ('abgeschlossene') vocational training, and the sentence drops that. Write 'eine abgeschlossene, mindestens zweijährige Berufsausbildung'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "399 € a month for Fernstudium Vollzeit, a regular price, and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "344 € and 259 € a month match the regular-price quotes, and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The quote says the Praxispartner pays the fees and the student pays 0€. The sentence keeps this to the Duales Studium, as the quote does.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

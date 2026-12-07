@@ -1,0 +1,143 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names BA career fields (Prävention, Gesundheitsförderung, Berichterstattung, Evaluation, Betriebe/Schulen/Gemeinden) and the median pay.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Costs are clear (399 € Vollzeit, 0€ dual, Stipendien), but the duration is only compared ('länger') and no months are stated (e.g. 36 vs. 72 Monate).",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s4",
+    "reason": "Quote names Prävention und Gesundheitsförderung as tasks; BA is the cited publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Gesundheitsberichterstattung und Evaluation are in the same BA quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Quote names Gesundheitsförderung in Betrieben, Schulen oder Gemeinden; 'derselben Stelle' = BA, the cited publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Median 5.651 € for 'Gesundheitsmanager/in' is in the quote; publisher and Stand 2025 match publisher/data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Plain paraphrase of the BA definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "399 € mtl. for Fernstudium Vollzeit, evidence price_kind regular, sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Matches the quote: 0€, Praxispartner übernimmt die Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Teilzeit II 72 vs. Vollzeit 36 Monate, regular 259 € vs. 399 €: both comparisons backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote says the IU has its own Stipendien such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the dual-study admission quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Fernstudium quote: with Hochschulreife or Fachhochschulreife sofort und ohne Prüfung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Regular Vollzeit price 399 € mtl. with regular evidence; answers that fees exist.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "344 € (Teilzeit I) and 259 € (Teilzeit II) regular prices, labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "doesn't answer the question: it covers dual-study admission with Abitur, but the question asks about Fernstudium with Pflegeausbildung without Abitur. Use the Fernstudium no-Abitur fact instead.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "doesn't answer the question: it states admission with Abitur, but the question asks about admission without (Fach-)Abitur. Answer with the no-Abitur route.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Quote gives a monthly ('mtl.') regular price of 399 € for Vollzeit, so monthly payment is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "doesn't answer the question: the quote says BAföG supports the first education at Hochschulen but says nothing about dual students; the 'Ja' for dual students is not backed. Drop the 'Ja' or cite a fact about dual students.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Both contents are named in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Both modules are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Meisterbrief or Aufstiegsfortbildung are named as Fernstudium no-Abitur routes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote requires an 'abgeschlossene' Berufsausbildung; the sentence drops that condition. Add 'abgeschlossene'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "Range 259–399 € matches the regular Teilzeit II and Vollzeit prices; 'regulär' stated.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Matches the quote: 0€, Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "kostet Dich Vollzeit",
+    "fix": "Schreib normaler: „Im Fernstudium in Vollzeit zahlst Du regulär 399 € im Monat.“",
+    "id": "s19",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

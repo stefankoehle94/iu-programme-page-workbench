@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Wert 4.000 € und Herausgeber Bundesagentur für Arbeit stimmen, aber der Stand ist falsch: Der Fakt hat data_as_of 2025, nicht 2019. Bitte „Stand 2025“ schreiben.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

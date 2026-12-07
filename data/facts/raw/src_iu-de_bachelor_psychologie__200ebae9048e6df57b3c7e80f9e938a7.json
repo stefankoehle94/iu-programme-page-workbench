@@ -1,0 +1,86 @@
+[
+  {
+    "field": "degree",
+    "value": "B.Sc. (Bachelor of Science)",
+    "quote": "Mit Deinen erworbenen Fachkenntnissen bist Du nach dem Bachelor of Science Psychologie in der Lage",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "denn keiner unserer Studiengänge ist mit NC belegt.",
+    "model": null
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Zugang mit Abitur oder Fachabitur",
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mit Aufstiegsfortbildung, Meisterbrief oder mindestens zweijähriger Berufsausbildung plus mindestens drei Jahren Berufserfahrung",
+    "quote": "wenn Du eine Aufstiegsfortbildung (z B. als IHK-Fachwirt:in) absolviert hast, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate, je nach Zeitmodell",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "Jederzeit (ab heute oder zum Wunschtermin)",
+    "quote": "Jederzeit starten: Ab heute oder zum Wunschtermin.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium",
+    "quote": "Deinen Studiengang Psychologie kannst Du im Fernstudium studieren.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen",
+    "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "contents",
+    "value": "Orientiert an den Empfehlungen der DGP; Fokus auf methodische Kompetenzen und empirisch-wissenschaftliches Forschen",
+    "quote": "Inhaltlich orientiert sich unser Psychologie Bachelor of Science an den Empfehlungen der Deutschen Gesellschaft für Psychologie (DGP).",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Arbeits-, Betriebs- und Organisationspsychologie; Klinische Psychologie; Pädagogische Psychologie",
+    "quote": "Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie , Klinische Psychologie und Pädagogische Psychologie spezialisieren.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Berufsbezogenes Praktikum zum Ende des Studiums",
+    "quote": "Für einen erfolgreichen Abschluss in Psychologie absolvierst Du zum Ende hin ein berufsbezogenes Praktikum",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Personalwesen, Unternehmensberatung und Consulting",
+    "quote": "Du kannst im Personalwesen oder im Bereich Unternehmensberatung und Consulting arbeiten.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Psychologische Assistenz im klinischen Bereich",
+    "quote": "Im klinischen Bereich kannst Du als psychologische Assistenz bei der Behandlung und Betreuung von Patient:innen",
+    "model": null
+  },
+  {
+    "field": "professional_recognition",
+    "value": "Keine Approbation als Psychotherapeut:in, auch nicht nach entsprechendem Master",
+    "quote": "Das Studium Psychologie ermöglicht Dir keine Approbation als Psychotherapeut:in, – auch nicht, wenn danach ein entsprechender Masterstudiengang erfolgreich absolviert wird.",
+    "model": null
+  }
+]

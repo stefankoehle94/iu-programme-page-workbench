@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "The quote limits the 359 € regular monthly price to the Fernstudium, but the sentence states it for the whole programme. Write „Im Fernstudium kostet das Studium regulär 359 € im Monat.“ The price item also lacks the price gate's label and evidence (price_kind: \"regular\"), so the regular price can't be confirmed as labelled.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

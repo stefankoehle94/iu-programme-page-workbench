@@ -1,0 +1,70 @@
+{
+ "answer": {
+  "meta_description": "Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+      ],
+      "text": "Wirtschaftspsychologie studierst Du mit dem Abschluss B.Sc.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "text": "Es gibt das Duale myStudium und das Fernstudium in Vollzeit oder Teilzeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "models",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+      ],
+      "text": "Studierst Du Wirtschaftspsychologie im Fernstudium, greifst Du im Online-Campus auf Lernmaterialien und Lehrveranstaltungen zu.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_practice_Fernstudium_035af3"
+      ],
+      "text": "Im Fernstudium findest Du auch das „Praktikum: Psychologische Anwendungsbereiche“.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062"
+      ],
+      "text": "Im Dualen Studium lernst Du vor Ort am IU Campus, mit festen Terminen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c"
+      ],
+      "text": "Im Dualen Studium laufen Spezialisierungen in der Regel live virtuell, Wahlpflichtbereiche nutzen Fernstudienmodule.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
+      ],
+      "text": "Wirtschaftspsychologie gibt es als duales Studium im Modell Duales myStudium.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Wirtschaftspsychologie studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

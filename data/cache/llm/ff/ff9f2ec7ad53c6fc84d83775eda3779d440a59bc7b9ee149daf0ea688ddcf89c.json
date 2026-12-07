@@ -1,0 +1,117 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the fields of work: counselling, care and management in social institutions.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences on the page.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Prices for Fernstudium and Duales Studium are given, but the duration only for Fernstudium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "States access with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "States the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Names the topics of the page; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Announces topics only; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation without claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names Bachelor of Arts (B.A.) as the degree.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Matches the career_fields quote word for word (IU fact, not external).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote says 'Regulär' 359 € per month for Fernstudium; evidence price_kind regular, sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Duration fact is scoped to Fernstudium; 36, 48 or 72 months matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Quote: access with Abitur or Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Identical to the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation to read; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "Degree fact has no model limit, so 'alle Studienmodelle: B.A.' matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € per month for Duales Studium; labelled regular price with evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Same as box: regular label backed by price_kind regular evidence; amount matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "Degree B.A. for all models matches the unscoped quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches the quote; the field label wording is a tone issue only.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Statt des englischen Feldnamens ein deutsches Wort nutzen, z. B. „Anerkennung (alle Studienmodelle): staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

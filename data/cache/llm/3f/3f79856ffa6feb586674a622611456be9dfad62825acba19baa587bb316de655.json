@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote limits the regular price of 359 €/month to the Fernstudium; the sentence states it for the whole programme ('Das Studium'). Also no price label/evidence with price_kind 'regular' attached. Fix: 'Im Fernstudium kostet das Studium regulär 359 € im Monat.'",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_bachelor_psychologie",
+  "url": "https://www.iu.de/bachelor/psychologie/",
+  "fetched_at": "2026-12-07T12:08:10Z",
+  "hash": "sha256:15344bccb5c0c40e97e6a11b3fd5d70fc5608f89d2dc089e2f9d913d51e8062b",
+  "tier": 1,
+  "programme": "psychologie",
+  "role": "hub",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

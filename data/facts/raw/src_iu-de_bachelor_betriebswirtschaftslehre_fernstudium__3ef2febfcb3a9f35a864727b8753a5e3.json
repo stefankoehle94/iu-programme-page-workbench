@@ -1,0 +1,80 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "quote": "B.A., 180 ECTS-Punkte",
+    "model": null
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Du kannst aus verschiedenen Bachelorprogrammen mit 180 ECTS-Punkten wählen.",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "36, 48 oder 72 Monate (je nach Vollzeit- oder Teilzeitmodell)",
+    "quote": "Je nach Vollzeit- oder Teilzeitmodell dauert der Bachelor in der Regel 36, 48 oder 72 Monate",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "price",
+    "value": "Ab 249 Euro im Monat, abhängig vom Zeitmodell",
+    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen; Gebühren nur bei Fortsetzung",
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen . Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "study_start",
+    "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+    "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "je nach Modul online oder an einem Prüfungszentrum",
+    "quote": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Fernstudium: Vollzeit oder Teilzeit",
+    "quote": "Je nach Vollzeit- oder Teilzeitmodell dauert der Bachelor",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen",
+    "quote": "Du beschäftigst Dich mit Management, Marketing, Finance, Controlling, Personalwesen, Recht und weiteren zentralen Unternehmensfunktionen.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Drei weitere Spezialisierungen des Bachelors BWL",
+    "quote": "Den Bachelorstudiengang Betriebswirtschaftslehre bieten wir zusätzlich auch mit drei weiteren Spezialisierungen an",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Controlling, Marketing, Vertrieb, Personalwesen, Beratung, Projektsteuerung",
+    "quote": "Mögliche Tätigkeiten liegen in Controlling, Marketing, Vertrieb, Personalwesen, Beratung oder Projektsteuerung",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Wahlpflichtmodul D: Praktikum (30 ECTS) wählbar",
+    "quote": "Wahlpflichtmodul D - wenn Du Dich für das Praktikum entscheidest: Praktikum: Wirtschaft & Management 30",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Fallstudien, Analysen, Projektaufgaben, Transfer auf reale Unternehmensfragen",
+    "quote": "arbeitest Du mit wirtschaftlichen Fallstudien, Analysen, Projektaufgaben und dem Transfer auf reale Unternehmensfragen",
+    "model": "Fernstudium"
+  }
+]

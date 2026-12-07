@@ -1,0 +1,23 @@
+{
+  "run_at": "2026-12-03T16:22:09Z",
+  "programmes": {},
+  "iu_wide": [],
+  "independent": [
+    {
+      "url": "https://www.fernstudi.net/hilfe",
+      "id": "src_fernstudi-net_hilfe"
+    },
+    {
+      "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+      "id": "src_fernstudi-net_hilfe_limitstart-40"
+    },
+    {
+      "url": "https://www.fernstudi.net/hilfe?limitstart=80",
+      "id": "src_fernstudi-net_hilfe_limitstart-80"
+    }
+  ],
+  "failures": [],
+  "reused": [],
+  "changed": [],
+  "baseline_missing": []
+}

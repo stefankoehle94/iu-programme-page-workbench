@@ -1,0 +1,145 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete career fields (counselling, care, management in social institutions).",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences on the page, so the question is not answered.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Prices for both models are given, but duration only for the Fernstudium; the duration of the Duales Studium is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "States access with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "States that the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only lists topics and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists topics and invites the reader; makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Hook is a question with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Degree B.A. matches the quote exactly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plain-word paraphrase of the career quote (counselling, care, management in social institutions); IU-authority fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Regular Fernstudium price of 359 €/month matches the quote and the regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Duration fact belongs to the Fernstudium model; the 36/48/72 months match.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "699 €/month for the Duales Studium matches. The sentence says 'regulär', which the price_kind regular evidence backs.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Admission with Abitur or Fachabitur matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "State recognition matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Invitation only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. fact has no model limit, so 'alle Studienmodelle' holds.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Duration is correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "Labelled as the regular price; the evidence says price_kind regular; 699 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "Labelled as the regular price; the evidence says price_kind regular; 359 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Labelled as the regular price; the evidence says price_kind regular; 699 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Duration is correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Labelled as the regular price; the evidence says price_kind regular; 359 € matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. fact has no model limit, so 'alle Studienmodelle' holds.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The duration quote covers only the Fernstudium. Label the chip '(Fernstudium)' instead of 'alle Studienmodelle'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "Price covers only the Fernstudium, not all models, and it lacks the regular label. Write 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches the quote. The fact has no model limit.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

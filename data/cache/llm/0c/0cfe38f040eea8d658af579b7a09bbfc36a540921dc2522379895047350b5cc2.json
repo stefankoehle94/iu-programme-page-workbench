@@ -1,0 +1,37 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "price",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "0€ (Praxispartner übernimmt die Studiengebühren)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

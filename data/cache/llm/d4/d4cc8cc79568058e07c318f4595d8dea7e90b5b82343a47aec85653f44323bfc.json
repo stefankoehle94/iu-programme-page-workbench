@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing sentence makes a checkable career promise ('garantiert einen Job') with no cited fact. Remove the guarantee, or turn it into a fact sentence backed by a cited career fact that isn't presented as an IU outcome.",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

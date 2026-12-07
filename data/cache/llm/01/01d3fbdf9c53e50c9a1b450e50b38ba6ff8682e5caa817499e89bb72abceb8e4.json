@@ -1,0 +1,138 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Says who gets in with Abitur/Fachabitur and which ways in without Abitur exist, for each study model.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question with no claim, and it is about studying without Abitur.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote says Abitur or Fach-Abitur gives direct admission to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote says that in the Fernstudium, Abitur or Fachabitur lets you start right away without a test.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Both quotes name a Meisterbrief or an Aufstiegsfortbildung as a way into the Fernstudium without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "The quote names a finished training of at least two years plus at least three years of work. The condition 'im erlernten Beruf' follows right after in s23.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "The quote says the work experience must be 'im erlernten Beruf'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "The fact matches the quote, but it doesn't answer the question: it names no locations. Answer with the locations, or move this sentence to a question about study models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "The quote says Abitur or Fach-Abitur gives direct admission to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote names the fachgebundene Hochschulreife for starting the Fernstudium without a test.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "The regular price (399 €, labelled regular) is backed, but the sentence doesn't answer the question: it never says whether you can pay in instalments. Answer that first.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Both regular prices (344 €, 259 €) are labelled regular and backed by the evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote says the dual study costs 0€ because the Praxispartner pays the fees. The regular label is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "The median pay is backed with publisher and date, but it doesn't answer the question: it is about pay after graduation, not a salary from the Praxispartner during the dual study.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "The BAföG fact is backed, but it doesn't answer the question: it says nothing about scholarships or funding for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "The fact matches the quote, but it doesn't answer the question: it says nothing about an online library.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote says the IU does without a NC entirely. The sentence answers the question with Nein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: it describes what Betriebswirte do, not what recognising earlier credits brings you.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "The quote says entry without Abitur is possible based on vocational qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote names at least two years of training and then at least three years of full-time work for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The dual-study quote lists the Meister:innenbrief as a way in without Abitur.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Fernstudium beträgt",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ und sag dann, ob Ratenzahlung möglich ist.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Fernstudium arbeitest",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ und sag, ob es eine Online-Bibliothek gibt.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

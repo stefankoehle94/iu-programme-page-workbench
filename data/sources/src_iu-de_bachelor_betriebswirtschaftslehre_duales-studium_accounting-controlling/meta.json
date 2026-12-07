@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+  "fetched_at": "2026-12-07T12:23:02Z",
+  "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "accounting-controlling",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

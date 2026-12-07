@@ -1,0 +1,20 @@
+[
+  {
+    "field": "price",
+    "value": "0 € mtl.",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit)",
+    "quote": "Dauer: 7 Semester・210 ECTS Vollzeit (Theorie + Praxis)",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  }
+]

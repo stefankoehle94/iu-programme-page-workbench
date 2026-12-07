@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+  "fetched_at": "2026-12-07T12:23:08Z",
+  "hash": "sha256:c336122fee5b073b1b579f73a903cd0f9264d5b8feca2558fab0c19499a58ae5",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "model",
+  "model": "fernstudium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

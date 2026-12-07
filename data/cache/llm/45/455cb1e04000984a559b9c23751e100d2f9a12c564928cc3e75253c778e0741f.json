@@ -1,0 +1,91 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Bachelor Psychologie (B.Sc.) 180 ECTS-Punkte. Sprache: Deutsch.",
+    "value": "B.Sc."
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "B.Sc., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "duration",
+    "model": null,
+    "quote": "Je nach Zeitmodell 36, 48, 72 Monate",
+    "value": "36, 48, 72 Monate (je nach Zeitmodell)"
+   },
+   {
+    "field": "price",
+    "model": null,
+    "quote": "Ab 249 Euro im Monat, abhängig vom gewählten Zeitmodell",
+    "value": "ab 249 Euro im Monat, abhängig vom Zeitmodell"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Vollzeit oder Berufsbegleitend",
+    "value": "Fernstudium: Vollzeit oder berufsbegleitend"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin",
+    "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin"
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "1 Monat kostenlos testen . Gebühren dafür zahlst Du nur, wenn Du weitermachst.",
+    "value": "1 Monat kostenlos testen; Gebühren nur bei Fortsetzung"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Prüfungen online oder am nächsten Prüfungszentrum",
+    "value": "Prüfungen online oder am nächsten Prüfungszentrum"
+   },
+   {
+    "field": "learning_method",
+    "model": null,
+    "quote": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea",
+    "value": "zeit- und ortsunabhängig, interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea"
+   },
+   {
+    "field": "professional_recognition",
+    "model": null,
+    "quote": "Mit diesem Online Studium ist es nicht möglich, eine Approbation als Psychotherapeut:in zu erlangen.",
+    "value": "keine Approbation als Psychotherapeut:in möglich"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Neben den Grundlagen in allgemeiner und Entwicklungspsychologie sowie den praxisnahen Anwendungsfeldern der klinischen und Arbeits- und Organisationspsychologie",
+    "value": "Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+    "value": "u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "z. B. im Bereich der Arbeits- und Organisationspsychologie, testpsychologischen Diagnostik oder Forschung.",
+    "value": "Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Du kannst allerdings in den Bereich der klinischen Psychologie einsteigen und dort Deinen Klient:innen beratend zur Seite stehen.",
+    "value": "Beratung in der klinischen Psychologie (keine Behandlung als Psychotherapeut:in)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

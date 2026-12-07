@@ -1,0 +1,140 @@
+[
+  {
+    "field": "degree",
+    "value": "B.A.",
+    "model": null,
+    "quote": "Starte jetzt Dein Bachelor-Fernstudium Gesundheitsmanagement (B.A.)"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "model": null,
+    "quote": "B.A., 180 ECTS-Punkte"
+  },
+  {
+    "field": "duration",
+    "value": "36 Monate (Vollzeit)",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+  },
+  {
+    "field": "duration",
+    "value": "48 Monate (Teilzeit I)",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit"
+  },
+  {
+    "field": "duration",
+    "value": "72 Monate (Teilzeit II)",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität"
+  },
+  {
+    "field": "price",
+    "value": "351 € 399 € mtl.",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl."
+  },
+  {
+    "field": "price",
+    "value": "308 € 344 € mtl.",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl."
+  },
+  {
+    "field": "price",
+    "value": "235 € 259 € mtl.",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl."
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen; Gebühren nur bei Fortführung",
+    "model": null,
+    "quote": "Du kannst uns dann 1 Monat kostenlos testen . Gebühren dafür zahlst Du nur, wenn Du weitermachst."
+  },
+  {
+    "field": "study_start",
+    "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+    "model": null,
+    "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin"
+  },
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "model": null,
+    "quote": "ganz ohne NC, staatlich anerkannt, mit oder ohne allgemeines Abitur!"
+  },
+  {
+    "field": "admission_abitur",
+    "value": "Direkter Einstieg mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife",
+    "model": null,
+    "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du direkt in unser Bachelorstudium einsteigen"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung",
+    "model": null,
+    "quote": "Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder Eine mind. zweijährige anerkannte Berufsausbildung in Deutschland mit anschließend mind. 3 Jahren Berufserfahrung"
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG, Studienkredit und mehr (Finanzierungs-Check)",
+    "model": null,
+    "quote": "BAföG, Studienkredit und mehr — Du möchtest herausfinden, wie Deine Finanzierungsmöglichkeiten im Fernstudium aussehen?"
+  },
+  {
+    "field": "exam_format",
+    "value": "Prüfungen online oder am nächsten Prüfungszentrum",
+    "model": null,
+    "quote": "Lern-KI Syntea, Prüfungen online oder am nächsten Prüfungszentrum"
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt (ZFU: 158514c)",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 158514c"
+  },
+  {
+    "field": "accreditation",
+    "value": "akkreditiert, AR-Siegel",
+    "model": null,
+    "quote": "Studiengang ist staatlich anerkannt, akkreditiert & international angesehen, 180 ECTS - DE: AR-Siegel, ZFU: 158514c"
+  },
+  {
+    "field": "career_fields",
+    "value": "Verwaltung, Beratung, Qualitätsmanagement",
+    "model": null,
+    "quote": "von der Verwaltung über die Beratung bis hin zum Qualitätsmanagement."
+  },
+  {
+    "field": "contents",
+    "value": "u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I",
+    "model": null,
+    "quote": "Einführung in das Gesundheitsmanagement 5 Betriebswirtschaftslehre 5 Medizin für Nichtmediziner:innen I 5"
+  },
+  {
+    "field": "specialisations",
+    "value": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen",
+    "model": null,
+    "quote": "In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule."
+  },
+  {
+    "field": "practice",
+    "value": "Optionales integriertes Praktikum (30 ECTS) oder alternativ praxisnahe Module (30 ECTS)",
+    "model": null,
+    "quote": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen. Alternativ kannst Du Deine Expertise in praxisnahen Modulen (30 ECTS-Punkte) ausbauen."
+  },
+  {
+    "field": "semester_abroad",
+    "value": "optional",
+    "model": null,
+    "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt."
+  },
+  {
+    "field": "study_models",
+    "value": "Vollzeit oder berufsbegleitend",
+    "model": null,
+    "quote": "zeit- und ortsunabhängig mit 24/7 Online-Prüfungen in Voll- oder Teilzeit."
+  }
+]

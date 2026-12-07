@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Der Kern (Studium ohne Abitur) passt zum Zitat. Die Einschränkung „Unter bestimmten Voraussetzungen“ steht aber nicht im Zitat. Entweder streichen oder einen Fakt zitieren, der die Voraussetzungen nennt.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

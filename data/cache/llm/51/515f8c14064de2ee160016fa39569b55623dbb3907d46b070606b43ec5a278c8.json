@@ -1,0 +1,46 @@
+{
+ "answer": {
+  "hooks": {
+   "default": "Schau Dir in Ruhe an, was für Dich zählt."
+  },
+  "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer.",
+  "sections": [
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_career"
+      ],
+      "text": "Du arbeitest in Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [],
+      "text": "Überleg Dir, welche Aufgabe Dich reizt.",
+      "type": "framing"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_price_fern"
+      ],
+      "text": "Regulär zahlst Du im Fernstudium 359 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [],
+      "text": "Überleg Dir auch, wie viel Zeit Du hast.",
+      "type": "framing"
+     }
+    ]
+   }
+  ],
+  "title": "Testprogramm studieren: Zugang, Kosten, Dauer"
+ },
+ "model": "claude-sonnet-5-5"
+}

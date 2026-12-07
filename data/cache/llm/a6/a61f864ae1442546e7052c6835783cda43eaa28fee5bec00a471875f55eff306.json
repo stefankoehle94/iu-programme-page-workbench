@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Gives the regular monthly price for the Fernstudium only. It never says how long the programme takes, and s4 only asks the reader to think about time.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "meta_description",
+    "reason": "Names only the topics (Zugang, Kosten, Dauer) and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "A question to the reader with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Amount, model and 'regulär' match the quote; the evidence says price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Asks the reader to think about their time and makes no claim about duration or workload.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Alle wichtigen Infos zum Studium",
+    "fix": "Streich die leere Ankündigung und nenn eine Tatsache von der Seite, z. B. „Fernstudium Testprogramm: regulär 359 € im Monat – Zugang, Kosten und Dauer im Überblick.“",
+    "id": "meta_description",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

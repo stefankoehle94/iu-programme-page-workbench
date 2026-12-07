@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing-Satz verspricht einen garantierten Job – eine prüfbare Karriere-Zusage ohne zitierten Fakt; streichen oder als neutrale Überleitung ohne Aussage formulieren.",
+    "topic": "on_topic",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "garantiert einen Job",
+    "fix": "Kein Jobversprechen geben; z. B. neutral auf mögliche Berufsfelder verweisen, nur wenn ein zitierter Fakt sie belegt.",
+    "id": "s1",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

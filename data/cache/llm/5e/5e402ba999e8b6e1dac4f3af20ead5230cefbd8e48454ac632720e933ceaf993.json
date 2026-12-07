@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Inhalt passt genau zum Zitat f8 (Fernstudium jederzeit beginnen). Die Sie-Anrede wird als Tonfehler bewertet, nicht beim Inhalt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Sie",
+    "fix": "Sprich die Lesenden mit „du“ an: „Du kannst das Fernstudium jederzeit beginnen.“",
+    "id": "s1",
+    "kind": "formal_address",
+    "rule": "du"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

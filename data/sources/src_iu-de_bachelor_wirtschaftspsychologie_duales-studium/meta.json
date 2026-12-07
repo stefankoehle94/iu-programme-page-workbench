@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+  "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+  "fetched_at": "2026-12-07T12:54:53Z",
+  "hash": "sha256:b868f395517fcd88389b465f491f4627fbdfc1a2639fc7892dc4c98fdef867c3",
+  "tier": 1,
+  "programme": "wirtschaftspsychologie",
+  "role": "model",
+  "model": "duales-studium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

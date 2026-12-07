@@ -1,0 +1,230 @@
+[
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Bachelor: 399 €/mtl. (Gesamtkosten: 15.063 €)",
+    "quote": "Vollzeit: 399 €/mtl. (Gesamtkosten: 15.063 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Bachelor: 344 €/mtl. (Gesamtkosten: 17.211 €)",
+    "quote": "Teilzeit I: 344 €/mtl. (Gesamtkosten: 17.211 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Bachelor: 259 €/mtl. (Gesamtkosten: 19.347 €)",
+    "quote": "Teilzeit II: 259 €/mtl. (Gesamtkosten: 19.347 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 60 ECTS: Ab 729 €/mtl. (Gesamtkosten: ab 9.547 €)",
+    "quote": "Vollzeit: Ab 729 €/mtl. (Gesamtkosten: ab 9.547 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 60 ECTS: Ab 569 €/mtl. (Gesamtkosten: ab 11.041 €)",
+    "quote": "Teilzeit I: Ab 569 €/mtl. (Gesamtkosten: ab 11.041 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 60 ECTS: Ab 449 €/mtl. (Gesamtkosten: ab 11.575 €)",
+    "quote": "Teilzeit II: Ab 449 €/mtl. (Gesamtkosten: ab 11.575 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 90 ECTS: Ab 699 €/mtl. (Gesamtkosten: ab 13.381 €)",
+    "quote": "Vollzeit: Ab 699 €/mtl. (Gesamtkosten: ab 13.381 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 90 ECTS: Ab 549 €/mtl. (Gesamtkosten: ab 13.975 €)",
+    "quote": "Teilzeit I: Ab 549 €/mtl. (Gesamtkosten: ab 13.975 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 90 ECTS: Ab 399 €/mtl. (Gesamtkosten: ab 15.163 €)",
+    "quote": "Teilzeit II: Ab 399 €/mtl. (Gesamtkosten: ab 15.163 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 120 ECTS: Ab 499 €/mtl. (Gesamtkosten: ab 12.775 €)",
+    "quote": "Vollzeit: Ab 499 €/mtl. (Gesamtkosten: ab 12.775 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 120 ECTS: Ab 379 €/mtl. (Gesamtkosten: ab 14.443 €)",
+    "quote": "Teilzeit I: Ab 379 €/mtl. (Gesamtkosten: ab 14.443 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 120 ECTS: Ab 299 €/mtl. (Gesamtkosten: ab 15.151 €)",
+    "quote": "Teilzeit II: Ab 299 €/mtl. (Gesamtkosten: ab 15.151 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Weiterbildung Betriebswirt:in (IU-Varianten): 399 €/mtl. (Gesamtkosten: 7.881 €)",
+    "quote": "Vollzeit: 399 €/mtl. (Gesamtkosten: 7.881 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Weiterbildung Betriebswirt:in (IU-Varianten): 344 €/mtl. (Gesamtkosten: 8.955 €)",
+    "quote": "Teilzeit I: 344 €/mtl. (Gesamtkosten: 8.955 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Weiterbildung Betriebswirt:in (IU-Varianten): 259 €/mtl. (Gesamtkosten: 10.023 €)",
+    "quote": "Teilzeit II: 259 €/mtl. (Gesamtkosten: 10.023 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "Weiterbildung Ökonom:in (IU): 399 €/mtl. (Gesamtkosten: 4.290 €)",
+    "quote": "Vollzeit: 399 €/mtl. (Gesamtkosten: 4.290 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Weiterbildung Ökonom:in (IU): 344 €/mtl. (Gesamtkosten: 4.827 €)",
+    "quote": "Teilzeit I: 344 €/mtl. (Gesamtkosten: 4.827 €)"
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Weiterbildung Ökonom:in (IU): 259 €/mtl. (Gesamtkosten: 5.361 €)",
+    "quote": "Teilzeit II: 259 €/mtl. (Gesamtkosten: 5.361 €)"
+  },
+  {
+    "field": "trial_month",
+    "model": "Fernstudium",
+    "value": "1 Monat; Gebühren nur bei Fortführung",
+    "quote": "Du kannst Dein Fernstudium einen Monat lang unverbindlich ausprobieren. Gebühren für diesen Zeitraum fallen nur dann an, wenn Du Dich für uns entscheidest."
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Bachelor: 36 Monate",
+    "quote": "Vollzeit: 36 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Bachelor: 48 Monate",
+    "quote": "Teilzeit I: 48 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Bachelor: 72 Monate",
+    "quote": "Teilzeit II: 72 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 60 ECTS: 12 Monate",
+    "quote": "Vollzeit: 12 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 60 ECTS: 18 Monate",
+    "quote": "Teilzeit I: 18 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 60 ECTS: 24 Monate",
+    "quote": "Teilzeit II: 24 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 90 ECTS: 18 Monate",
+    "quote": "Vollzeit: 18 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 90 ECTS: 24 Monate",
+    "quote": "Teilzeit I: 24 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 90 ECTS: 36 Monate",
+    "quote": "Teilzeit II: 36 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Master/MBA 120 ECTS: 24 Monate",
+    "quote": "Vollzeit: 24 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Master/MBA 120 ECTS: 36 Monate",
+    "quote": "Teilzeit I: 36 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Master/MBA 120 ECTS: 48 Monate",
+    "quote": "Teilzeit II: 48 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Weiterbildung Betriebswirt:in (IU-Varianten): 18 Monate",
+    "quote": "IT-Betriebswirt:in (IU), Betriebswirt:in im Pflegemanagement (IU) Vollzeit: 18 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "Weiterbildung Ökonom:in (IU): 9 Monate",
+    "quote": "Ökonom:in (IU) Vollzeit: 9 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "Weiterbildung Ökonom:in (IU): 12 Monate",
+    "quote": "Ökonom:in (IU) Vollzeit: 9 Monate Teilzeit I: 12 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "Weiterbildung Ökonom:in (IU): 18 Monate",
+    "quote": "Ökonom:in (IU) Vollzeit: 9 Monate Teilzeit I: 12 Monate Teilzeit II: 18 Monate"
+  },
+  {
+    "field": "ects",
+    "model": null,
+    "value": "Master: 60, 90 oder 120 ECTS",
+    "quote": "60, 90 oder 120 ECTS-Punkte"
+  },
+  {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "value": "Online-Tutorien und persönliche Betreuung",
+    "quote": "Online-Tutorien und persönliche Betreuung"
+  },
+  {
+    "field": "study_models",
+    "model": null,
+    "value": "Vollzeit, Teilzeit I, Teilzeit II",
+    "quote": "Vollzeit: 36 Monate Teilzeit I: 48 Monate Teilzeit II: 72 Monate"
+  }
+]

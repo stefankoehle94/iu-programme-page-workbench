@@ -1,0 +1,12 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
+  "fetched_at": "2026-12-07T16:03:17Z",
+  "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "wirtschaftspsychologie",
+  "rule": "berufenet_study_subject",
+  "term": "Wirtschaftspsychologie",
+  "fetch_method": "browser"
+}

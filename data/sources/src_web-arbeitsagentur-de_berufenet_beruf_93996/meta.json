@@ -1,0 +1,12 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_93996",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
+  "fetched_at": "2026-12-07T15:36:41Z",
+  "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "betriebswirtschaftslehre",
+  "rule": "berufenet_study_subject",
+  "term": "Betriebswirtschaftslehre",
+  "fetch_method": "browser"
+}

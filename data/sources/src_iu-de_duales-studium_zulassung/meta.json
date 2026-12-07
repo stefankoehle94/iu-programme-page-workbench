@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_duales-studium_zulassung",
+  "url": "https://www.iu.de/duales-studium/zulassung/",
+  "fetched_at": "2026-12-05T23:43:27Z",
+  "hash": "sha256:26a1e09b136cab1c483103d38009f6f5d12743642c4a6e5ba066d642cfc6f698",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "admission",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

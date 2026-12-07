@@ -1,0 +1,155 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Covers admission with Abitur or Fachabitur for both the dual and distance models, and the routes without Abitur (work experience, Meister).",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s20",
+    "reason": "Quote says Abitur or Fach-Abitur gives direct admission to the dual bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote says Hochschulreife or Fachhochschulreife (schulischer und praktischer Teil) lets you start the Fernstudium right away without a test.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Plain rewording of 'viele Interessent*innen ohne Abitur' who can start based on their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote lists a completed training of at least two years plus at least three years of work in that job as one route ('etwa' keeps it as an example).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "The Fernstudium quote accepts a Meisterbrief or Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: the question is about the Fernstudium at 47 and what can be credited, but this gives the length of the Duales Studium. Answer with a fact on age or credit transfer in the Fernstudium, or move this sentence to the duration answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: gives the length of Duales myStudium, not whether the Fernstudium at 47 is worth it or what can be credited.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Quote: IU deliberately has no NC. Answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Regular monthly prices for the Fernstudium are backed (price_kind regular), and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € and 259 € are the regular monthly prices in the quotes and are marked 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: the question asks about several practice partners, but the sentence is about choosing between an internship and electives. The quote also limits this to the Fernstudium, and the sentence doesn't say so.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: the question asks about grants or funding for parents in the Fernstudium, but the sentence gives a general BAföG definition.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Quote: Vollzeit takes 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Quotes: Teilzeit I takes 48 months, Teilzeit II 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Both quotes give 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Bundesagentur quote names counselling and education work in Jugend- und Familienhilfe. It is named as the BA's statement, not as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The median of 4.997 € for complex tasks matches the quote, and the publisher and Stand 2025 match publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both further fields are in the BA quotes and are named as the BA's statement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Quote names fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Quote: intercultural and business skills are strengthened (Kompetenzen is IU's own word).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Quote: entry into the bachelor based on professional qualification is possible without Abitur. Opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Fernstudium quote: at least two years of training plus at least three years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "399 € is the regular monthly price for Vollzeit (price_kind regular), and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "344 € and 259 € are the regular monthly prices for Teilzeit I and II, marked 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Quote: 0€ in the Duales Studium because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Entscheide Dich",
+    "fix": "Die Frage ist eine Ja/Nein-Frage: Beginne die Antwort mit „Ja“ oder „Nein“, oder stelle die Antwort um, sodass sie die Frage beantwortet.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Die Frage ist eine Ja/Nein-Frage: Beginne die Antwort mit „Ja“ oder „Nein“ und sag dann, welche Förderung es gibt.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

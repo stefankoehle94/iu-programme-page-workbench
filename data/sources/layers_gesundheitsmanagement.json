@@ -1,0 +1,30 @@
+[
+  {
+    "layer": "programme",
+    "scope": "",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
+    "model": null,
+    "label": "Bachelor Gesundheits­management"
+  },
+  {
+    "layer": "study_model",
+    "scope": "duales-studium",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+    "model": "Duales Studium",
+    "label": "Duales Studium Bachelor Gesundheitsmanagement"
+  },
+  {
+    "layer": "variant",
+    "scope": "duales-studium/dms",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+    "model": "Duales Studium",
+    "label": "Duales myStudium Bachelor Gesundheitsmanagement"
+  },
+  {
+    "layer": "study_model",
+    "scope": "fernstudium",
+    "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
+    "model": "Fernstudium",
+    "label": "Fernstudium Bachelor Gesundheits­management"
+  }
+]

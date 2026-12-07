@@ -1,0 +1,89 @@
+{
+  "programme": "soziale-arbeit",
+  "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
+  "images": [
+    {
+      "slot": "hero",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Soziale-Arbeit_tuxal3.webp",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit",
+      "section_id": null,
+      "alt": "Frau mit Gruppe von Kindern",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "8f9c66290f99.jpg",
+      "sha256": "79b65cc84e42e1562bc2438d422c96564fb4ae8f5270c1cdf2a1641ae66ceab5",
+      "fetched_at": "2026-12-03T11:02:44Z"
+    },
+    {
+      "slot": "why_iu",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Soziale%20Arbeit/2010-soziale-arbeit-karriere-1_mkulxi.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "section_id": "v-12",
+      "alt": "Junge Frau kümmert sich um Seniorin im Rollstuhl",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "b74d10a31e46.jpg",
+      "sha256": "71e5b65ea1fc6aaa98fa9553d5a480993455cdbb552ea748ddfc0a308e649a02",
+      "fetched_at": "2026-12-03T11:02:47Z"
+    },
+    {
+      "slot": "content",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/21-duales-studium/podcast/DS_SA_Karriere-4.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "section_id": "v-11",
+      "alt": "Junger Sozialarbeiter mit Brille sitzt mit einem Grundschulkind am Tisch und unterstützt ihn bei Aufgaben",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "e570e680fdef.jpg",
+      "sha256": "ecd99b13b9dad56bf1c10d6dea78c9d4c8ed18fa3929ccd181661e77d0550d5f",
+      "fetched_at": "2026-12-03T11:02:46Z"
+    },
+    {
+      "slot": "model:Duales myStudium",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_2:1,g_face/duales-studium-soziale-arbeit_ip6syp.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "section_id": "studienmodelle",
+      "alt": "Duale Studentin im Bereich Pflege in sozialer Einrichtung",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "667aa2cb3cd2.jpg",
+      "sha256": "2d06bac60e613fd3bee04599fb4f47aed9de6ed2d3a63518fbb2d258a1d50e0e",
+      "fetched_at": "2026-12-03T11:02:45Z"
+    },
+    {
+      "slot": "model:Fernstudium",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/l_ai-label,fl_relative,w_0.08,a_0/fl_layer_apply,g_south_east,x_0,y_0/q_80/flexibel-studieren-03_z77izt.jpg",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "section_id": "v-7",
+      "alt": "Flexibel studieren: Studentin lernt am Laptop von Zuhause",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "419e6a17469e.jpg",
+      "sha256": "67831eac877c7627b78ecf8f98c336b7d5bcd0fc4ae43f2bf4335f477e86b0f5",
+      "fetched_at": "2026-12-05T23:49:14Z"
+    }
+  ],
+  "rules_version": "sha256:fcc42c536c258490",
+  "snapshots": {
+    "src_iu-de_bachelor_soziale-arbeit": "sha256:b2cca4493e1f6b3b0c3cb8aa6a408adf6a8ad4237abbd2fe84e6864646e121f1",
+    "src_iu-de_bachelor_soziale-arbeit_duales-studium": "sha256:71581cfb9a38a174612dbe924245c3f2df8788c1bc3edb43f4f601addb566048",
+    "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+    "src_iu-de_bachelor_soziale-arbeit_fernstudium": "sha256:774b54ae9026a9188b14a2a9a954209ae33dbce7679ddaca692061344e0f60b2"
+  }
+}

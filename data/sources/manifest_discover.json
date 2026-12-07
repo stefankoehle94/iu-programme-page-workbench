@@ -1,0 +1,20 @@
+{
+  "run_at": "2026-12-07T16:03:44Z",
+  "programmes": {},
+  "iu_wide": [],
+  "independent": [
+    {
+      "url": "https://job-futuromat.iab.de/?job=59293",
+      "id": null
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://job-futuromat.iab.de/?job=59293",
+      "reason": "robots.txt could not be read"
+    }
+  ],
+  "reused": [],
+  "changed": [],
+  "baseline_missing": []
+}

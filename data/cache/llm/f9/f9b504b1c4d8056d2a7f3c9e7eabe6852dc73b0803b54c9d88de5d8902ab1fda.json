@@ -1,0 +1,155 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the career fields: advice, care and leadership in social institutions.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "No sentence on the page answers why to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Both prices are in the table, but the body sentence has no amount, s4 is unsupported, and the duration is given only for the Fernstudium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says entry is possible with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Names the topics only; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Points to topics and invites the reader; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Says what the reader's work will be (supporting people who need help), which is a career claim. Use a neutral framing line or cite the career fact in a fact sentence.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names the Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plain paraphrase of the quote: advice, care and leadership in social institutions.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € a month, not a 'festen Betrag'. 'fest' adds a claim and the amount is missing. Write: 'Regulär kostet das Fernstudium 359 € im Monat.'",
+    "verdict": "partly"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote lists only 36, 48 or 72 months. Nothing about weekly workload. Drop it or state the durations.",
+    "verdict": "unsupported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches the quote: entry with Abitur or Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation; no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model limit, so B.A. holds for all models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "36, 48 or 72 months for the Fernstudium, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € for the Duales Studium. Labelled regular, and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € regular for the Fernstudium, with the regular label and regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € for the Duales Studium. Labelled regular, and the evidence has price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Matches the Fernstudium duration quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € regular for the Fernstudium, with the regular label and regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact has no model limit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote limits the duration to the Fernstudium, but the chip says 'alle Studienmodelle'. Write 'Dauer (Fernstudium): ab 36 Monaten'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "A Fernstudium-only price is shown for all models and without the regular label. Write 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Matches the recognition quote, which has no model limit.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "einen festen Betrag",
+    "fix": "Nenne den Betrag: „Regulär kostet das Fernstudium 359 € im Monat.“",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Schreib das Label auf Deutsch: „Anerkennung: Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

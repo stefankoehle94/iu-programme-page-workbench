@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_hochschule_faq",
+  "url": "https://www.iu.de/hochschule/faq/",
+  "fetched_at": "2026-12-05T23:43:43Z",
+  "hash": "sha256:834c7b4bc9a24d26b0a6414ade66001bf0f9e4c9a6fe8e7cbd5a7acb5b868e49",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "general",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

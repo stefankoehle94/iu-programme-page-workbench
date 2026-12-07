@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_bachelor_soziale-arbeit",
+  "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+  "fetched_at": "2026-12-03T11:01:18Z",
+  "hash": "sha256:b2cca4493e1f6b3b0c3cb8aa6a408adf6a8ad4237abbd2fe84e6864646e121f1",
+  "tier": 1,
+  "programme": "soziale-arbeit",
+  "role": "hub",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

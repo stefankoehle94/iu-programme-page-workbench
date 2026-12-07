@@ -1,0 +1,112 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s35",
+    "reason": "Repeats the dual-study admission quote word for word and answers the question about entry requirements.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Repeats the distance-learning admission quote word for word and answers the question about entry requirements.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Plain paraphrase of the dual-study admission quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The quote limits Fachhochschulreife to the full version (schulischer und praktischer Teil). The sentence drops that condition, so add it back.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: it covers the requirements but says nothing about a NC. Answer the NC part with a cited fact or drop it from the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: it covers the requirements but says nothing about a NC. Answer the NC part with a cited fact or drop it from the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: it is about admission requirements, not how to apply or deadlines. Cite a fact about the application process.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: it is about admission requirements, not how to apply or deadlines. Cite a fact about the application process.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question: the BAföG quote says nothing about accreditation. Cite a fact that links accreditation to state funding, or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question: it is about admission requirements, not what the application portal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question: it is about admission requirements, not what the application portal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question: it covers the requirements but says nothing about a NC.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Doesn't answer the question: it covers the requirements but says nothing about a NC.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "Both topics and 'unter anderem' are in the contents quote, and it answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both module names are in the quote, and it answers the question about contents.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Meisterbrief and Aufstiegsfortbildung are both in the distance-learning quote; 'etwa' fits the open list. Opens with Ja and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "The quote requires the training to be completed ('abgeschlossene'). Add that word.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s52",
+    "reason": "Both amounts are regular prices per the evidence, the sentence says 'regulär', and the endpoints match the Teilzeit II and Vollzeit quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Matches the quote: 0€, because the Praxispartner covers the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Diese Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen und dann einen belegten Satz zur Akkreditierung nachliefern.",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

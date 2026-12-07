@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Answers both parts of the question: the regular monthly price (359 €) and the choice of duration (36, 48 or 72 months), both for the Fernstudium.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Matches the quote (359 € a month, Fernstudium). The price evidence says price_kind regular, the label is 'Regulärer Preis pro Monat', and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Gives the quote's durations (36, 48 or 72 months) for the cited Fernstudium model. 'wählst Du' is a plain-word paraphrase of the quote's 'oder'.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

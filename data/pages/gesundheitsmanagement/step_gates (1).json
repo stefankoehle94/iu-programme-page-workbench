@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-07T12:43:35+00:00",
+ "gates": [
+  {
+   "step": "research",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "step": "facts",
+   "ok": false,
+   "tries_used": 1,
+   "reason": "top fact(s) missing: state_recognition",
+   "missing": [
+    "state_recognition"
+   ],
+   "history": [
+    {
+     "ok": false,
+     "missing": [
+      "state_recognition"
+     ],
+     "reason": "top fact(s) missing: state_recognition"
+    },
+    {
+     "ok": false,
+     "missing": [
+      "state_recognition"
+     ],
+     "reason": "top fact(s) missing: state_recognition"
+    }
+   ]
+  },
+  {
+   "step": "images",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "step": "seo",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

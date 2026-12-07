@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_duales-studium_finanzierung",
+  "url": "https://www.iu.de/duales-studium/finanzierung/",
+  "fetched_at": "2026-12-05T23:43:35Z",
+  "hash": "sha256:e718f0402736b47353dd897863db478de47e8fc4b4276234b5eaaab0eaa49931",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "cost",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "src_web-arbeitsagentur-de_entgeltatlas_beruf_58770",
+  "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/58770",
+  "fetched_at": "2026-12-07T15:47:38Z",
+  "hash": "sha256:d2f9f2e0bc2550a4314ae22cf4fa49f3a0c0a34ba2cd965ff0ad4630dce9159a",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "psychologie",
+  "rule": "entgeltatlas_occupation",
+  "term": "Psychologie",
+  "job": "Psychologe/Psychologin",
+  "job_id": "58770",
+  "fetch_method": "browser"
+}

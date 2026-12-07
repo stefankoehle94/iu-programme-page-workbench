@@ -1,0 +1,129 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Matches the Fernstudium quote; 'Wahlmodulen' is a plain paraphrase of 'Modulen des Wahlpflichtbereichs D' and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Quote backs that IU deliberately has no NC; 'Keinen' answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Fernstudium prices are monthly, and their evidence marks them as regular; the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "399 €, 344 € and 259 € a month match the regular prices of the three Fernstudium time models; the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: the question asks about studying fully from abroad without living in Germany, but the sentence lists the dual study models. Answer with a fact on studying from abroad or drop it from this FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: an optional semester abroad isn't the same as studying fully from abroad without living in Germany. The quote also only covers the Fernstudium, and the sentence doesn't say so.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Digital learning materials and case analyses in the Fernstudium are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Reflective tasks and practical projects are in the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "36 months in full-time Fernstudium matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "48 and 72 months for Teilzeit I and II match the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Both quotes give 7 semesters for the Duales Studium and the Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Attributed to the Bundesagentur für Arbeit and not stated as an IU outcome; the content matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Publisher, data date 2025, occupation, the 'hoch komplexe Tätigkeiten' scope and 4.997 € all match.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both further-training fields are in the BA quotes, attributed to the BA.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "'Fachwissenschaftliche Grundlagen' is in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Intercultural and business skills are in the quote; 'Kompetenzen' is IU's own word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote backs entry to the Bachelor programme without Abitur based on professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Fernstudium condition (at least 2 years of training plus 3 years of full-time work experience) matches the quote, and the sentence limits it to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "399 € is labelled as the regular Fernstudium full-time price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "344 € and 259 € are labelled as the regular Teilzeit I and II prices.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "0 € for the Duales Studium because the practice partner pays matches the quote, and the sentence limits it to the Duales Studium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Deinen Bachelor Soziale Arbeit",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Auslandssemester Optional,",
+    "fix": "Einen ganzen Satz schreiben, z. B. „Im Fernstudium ist ein Auslandssemester freiwillig.“",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,121 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Dein Duales Studium Betriebswirtschaftslehre (B.A.)",
+    "value": "B.A."
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Deinen Bachelor Betriebswirtschaftslehre kannst Du je nach Studienort in einem unserer beiden\nStudienmodelle\nabsolvieren: Im\nDualen Studium oder im Dualen myStudium",
+    "value": "Duales Studium, Duales myStudium (je nach Studienort)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell\nDuales Studium\ndauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell\nDuales myStudium\ndauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell\nDuales Studium\ndauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell\nDuales myStudium\ndauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": null,
+    "quote": "Studienbeginn\n2x im Jahr\nmöglich:\n1. April\n1. Oktober",
+    "value": "1. April und 1. Oktober"
+   },
+   {
+    "field": "price",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "0€"
+   },
+   {
+    "field": "funding",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt die Studiengebühren"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen"
+   },
+   {
+    "field": "practice",
+    "model": null,
+    "quote": "Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis.",
+    "value": "Fester Wochenplan: 2 Tage Theorie, 3 Tage Praxis"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales Studium",
+    "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort – vereinzelt auch online per Live-Videokonferenz.",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche vor Ort, vereinzelt online"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Du lernst die Theorie eigenständig und onlinebasiert über die digitale Lernplattfom myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Selbstständiges Online-Lernen über myCampus mit KI-Lernassistent Syntea"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als\nduales Präsenzstudium\nakkreditiert und im Studienmodell Duales myStudium als\nduales Fernstudium",
+    "value": "Akkreditiert als duales Präsenzstudium (Duales Studium) bzw. duales Fernstudium (Duales myStudium)"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist\nstaatlich anerkannt\nund\nsystemakkreditiert",
+    "value": "IU ist staatlich anerkannt und systemakkreditiert"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung",
+    "value": "Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
+    "value": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie\nBürgerlichem und Wirtschaftsrecht",
+    "value": "Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Je nach gewählter Spezialisierung arbeitest Du nach Deinem Abschluss zum Beispiel als ...\nAccountant bzw. Buchhalter:in",
+    "value": "Je nach Spezialisierung z. B. Accountant/Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

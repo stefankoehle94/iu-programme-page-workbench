@@ -1,0 +1,67 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "exam_format",
+    "model": "Fernstudium",
+    "quote": "Um Deine Klausur zu starten, verbindest Du Dich mit Deiner Prüfungsaufsicht, dem Proctor oder der Proctorin. Diese prüft per Video Deine Identität und Deinen Arbeitsplatz mit Equipment.",
+    "value": "Online-Klausuren mit Prüfungsaufsicht (Proctor) per Video"
+   },
+   {
+    "field": "exam_format",
+    "model": "Fernstudium",
+    "quote": "Dann nutze die Möglichkeit, Deine Klausuren einmal pro Monat Samstags klassisch vor Ort abzulegen.",
+    "value": "Präsenzklausuren am Prüfungszentrum, einmal pro Monat samstags"
+   },
+   {
+    "field": "exam_format",
+    "model": "Fernstudium",
+    "quote": "Dafür bieten wir Dir zahlreiche Prüfungsstandorte in Deutschland, Österreich und der Schweiz.",
+    "value": "Präsenzprüfungsstandorte in Deutschland, Österreich und der Schweiz"
+   },
+   {
+    "field": "exam_format",
+    "model": "Fernstudium",
+    "quote": "Du kannst Prüfungen ablegen, sobald Du den Studierendenstatus innehast. Als Gasthörer:in ist es nicht möglich, Prüfungen zu schreiben",
+    "value": "Prüfungen nur mit Studierendenstatus, nicht als Gasthörer:in"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Mit der innovativen E-Book-Version kannst Du auch digitale Notizen und interaktive Selbsttests machen.",
+    "value": "Digitale Studienskripte in Lektionen, E-Book mit digitalen Notizen und Selbsttests"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "mit Lernvideos, in denen zentrale Begriffe, Theorien, Formeln und Fallbeispiele aus Deinem Skript kurz und knapp erklärt werden.",
+    "value": "Lernvideos zu Begriffen, Theorien, Formeln und Fallbeispielen aus dem Skript"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "In der Intensive Live Session wird Dein Kurs in einer 90- bis 120-minütigen Videokonferenz intensiv behandelt.",
+    "value": "Intensive Live Sessions: 90- bis 120-minütige Videokonferenz, in der Regel abends 17–22 Uhr"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "In ausgewählten Kursen gibt es ein Repetitorium, also einen Fragenkatalog mit Aufgaben, der Dich auf Deine Klausur vorbereitet",
+    "value": "Repetitorien in ausgewählten Kursen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Die Learning Sprints teilen Deinen Kurs in sieben aufeinander aufbauende Lerneinheiten auf, die Dich in je 60 bis 90 Minuten",
+    "value": "Learning Sprints (ausgewählte Kurse): sieben Lerneinheiten à 60 bis 90 Minuten"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Für ausgewählte Kurse gibt es zudem Live-Sprechstunden, in denen Lehrkräfte Deine inhaltlichen und organisatorischen Fragen rund ums Studium beantworten.",
+    "value": "Vernetzung über Online-Campus und MS Teams; Live-Sprechstunden für ausgewählte Kurse"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

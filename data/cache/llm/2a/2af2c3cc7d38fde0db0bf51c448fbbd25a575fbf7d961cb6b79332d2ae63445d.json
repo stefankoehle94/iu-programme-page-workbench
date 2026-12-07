@@ -1,0 +1,536 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Die Kosten für Duales Studium und Fernstudium sind klar, die Kosten für das Duale myStudium fehlen.",
+    "section": "cost"
+   },
+   {
+    "answer": "yes",
+    "reason": "Abitur/Fachabitur, Wege ohne Abitur und kein NC sind konkret genannt.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Dauer, Wochenstunden, Starttermine sowie Online- bzw. Campusform sind je Modell genannt.",
+    "section": "time_model"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die staatliche Anerkennung der Hochschule (als IUBH, Stand 2021) und die ECTS sind genannt. Ob der IU-Abschluss zur staatlichen Anerkennung als Sozialarbeiter:in führt, bleibt offen: Die Regel gilt nur für Thüringen.",
+    "section": "recognition"
+   },
+   {
+    "answer": "partly",
+    "reason": "Vertiefungen und Lernform sind genannt, die Inhalte bleiben aber allgemein („fachwissenschaftliche Grundlagen“) und es fehlen konkrete Module.",
+    "section": "content"
+   },
+   {
+    "answer": "yes",
+    "reason": "Berufsfelder, Gehalt (Median), Automatisierungsrisiko und Weiterbildung sind mit Quelle genannt.",
+    "section": "career"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Überschrift ohne prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Nennt nur die Themen der Seite, keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt den Bachelor of Arts Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Das Zitat nennt beide Modelle je nach Studienort.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Das Zitat belegt das IU Fernstudium Bachelor Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Das Zitat nennt 0€ für das Duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Das Zitat sagt, dass der Praxispartner die Studiengebühren übernimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Regulärer Preis 399 € mtl. bei 36 Monaten, als regulär belegt und gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Regulärer Preis 344 € mtl. bei 48 Monaten, als regulär belegt und gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Regulärer Preis 259 € mtl. bei 72 Monaten, als regulär belegt und gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Das Zitat nennt Abitur oder Fachabitur als Zugangsberechtigung zum Bachelorprogramm.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Meisterbrief und staatlich geprüfte:r Techniker:in/Betriebswirt:in stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Ausbildung plus Berufserfahrung steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Das Zitat sagt, dass die IU bewusst auf einen NC verzichtet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Alle drei Laufzeiten stehen in den zitierten Fakten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Die Wochenstunden (ca. 25 bzw. ca. 15) stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Beide Zitate nennen 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Wunschtermin (Fernstudium) und 1. April/1. Oktober (Duales Studium) stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Online-Studium und Prüfungen je nach Modul online oder am Prüfungszentrum sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Das Zitat sowie Herausgeber und Stand (Wissenschaftsrat, 2021) stimmen überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Das Zitat sagt, dass die IUBH den Anforderungen des Wissenschaftsrats entspricht. Herausgeber und Stand stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "180/180/210 ECTS stehen je Modell in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Das Zitat nennt beide Berufsbezeichnungen. Herausgeber und Stand 2013 stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Qualifikationsrahmen und die Thüringer Hochschulen bzw. Berufsakademien stehen im Zitat. Herausgeber und Stand stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Entspricht dem Zitat zu Inhalten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Alle drei Vertiefungen stehen in der Liste des Zitats.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Zwei Tage pro Woche am Campus, vereinzelt online, steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Gibt das Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Praktikum oder Wahlpflichtbereich D zu Beginn und das optionale Auslandssemester sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Das Zitat der BA nennt Erziehungs- und Beratungsarbeit. Die Aussage ist als Berufsbild formuliert, nicht als IU-Versprechen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Jugend- und Familienhilfe, Rehabilitation und Schulen stehen in den BA-Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Medianentgelt 4.997 €, Berufsgattung, BA und Stand 2025 stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "9 % automatisierbare Aufgaben, IAB und Stand 2022 stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Beide weiterführenden Bereiche stehen bei der BA.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Meisterbrief als Weg ohne Abitur ist belegt und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Belegt und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Belegt und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "0€ und Übernahme durch den Praxispartner sind belegt. Beantwortet die Kostenfrage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Drei reguläre Preise, belegt und als regulär gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "7 Semester für beide dualen Modelle sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "36 Monate Vollzeit sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "48 und 72 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Die Laufzeiten sind belegt, aber der Satz beantwortet die Frage nicht (Studium mit 47, Anrechnung). Antwort zu Alter/Anrechnung belegen oder die Frage streichen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Inhaltlich belegt, beantwortet aber nicht die Frage nach Alter/Anrechnung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Das Prüfungsformat ist belegt, beantwortet aber nicht die Frage nach Alter/Anrechnung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Abitur/Fachabitur als Zugang ist belegt und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Gibt das Zitat wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Regulärer Preis 399 € belegt und gekennzeichnet. Beantwortet, dass Gebühren anfallen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Reguläre Preise 344 € und 259 € belegt und gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Online-Studium mit digitalen Lernmaterialien und Fallanalysen ist belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Das Zitat nennt Campus-Tage und vereinzelt Live-Videokonferenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Fachwissenschaftliche Grundlagen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Entspricht dem Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Einladung ohne prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "Bachelor of Arts ist belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+    "reason": "Das Zitat gilt nur für die dualen Modelle „je nach Studienort“. Unter „alle Studienmodelle“ fehlt das Fernstudium. Label einschränken und „je nach Studienort“ ergänzen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Belegt durch den Seitentitel.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Belegt durch den Seitentitel.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 Semester sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "36 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular (durchgestrichener Preis).",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "180 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "210 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "0€ und Übernahme durch den Praxispartner sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Als regulär gekennzeichnet, Evidenz price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 Semester sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "1. April und 1. Oktober sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "36 Monate sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5",
+    "reason": "„ab heute“ steht nicht im Zitat. Das Zitat nennt nur „Comfort Start“ als Gasthörer:in oder einen Wunschtermin. „ab heute“ streichen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "180 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "210 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS sind belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+    "reason": "Entspricht dem Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+    "reason": "Entspricht dem Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9",
+    "reason": "Gibt das Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_48a7b8",
+    "reason": "Das optionale Auslandssemester ist belegt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Soziale Arbeit Studium",
+    "fix": "Schreibe „Im Studium Soziale Arbeit“.",
+    "id": "s1",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Soziale Arbeit Fernstudium",
+    "fix": "Schreibe „Im Fernstudium Soziale Arbeit“.",
+    "id": "s13",
+    "rule": "style"
+   },
+   {
+    "evidence": "In Soziale Arbeit dauern",
+    "fix": "Schreibe „Im Studium Soziale Arbeit dauern …“ oder lass die Nennung des Fachs weg.",
+    "id": "s15",
+    "rule": "style"
+   },
+   {
+    "evidence": "„Qualifikationsrahmen Soziale Arbeit“",
+    "fix": "Erkläre kurz, was der Qualifikationsrahmen ist, und formuliere die Bedingungen als klare Voraussetzungen.",
+    "id": "s22",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Kompetenzen",
+    "fix": "Schreibe konkret, was Du lernst, z. B. „Du lernst, mit Menschen aus anderen Kulturen zu arbeiten und mit Budgets umzugehen“.",
+    "id": "s23",
+    "rule": "jargon"
+   },
+   {
+    "evidence": "Wahlpflichtbereich D",
+    "fix": "Erkläre kurz, was der Wahlpflichtbereich D ist (Module, die Du statt des Praktikums wählst).",
+    "id": "s27",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Medianentgelt",
+    "fix": "Erkläre den Begriff einmal: „Die Hälfte verdient mehr, die Hälfte weniger (monatlich, brutto)“.",
+    "id": "s30",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "schreibst oder machst Du Prüfungen",
+    "fix": "Schreibe „Je nach Modul legst Du Prüfungen online oder an einem Prüfungszentrum ab“.",
+    "id": "s43",
+    "rule": "style"
+   },
+   {
+    "evidence": "Kompetenzen",
+    "fix": "Nenne konkret, was Du in diesen Bereichen lernst, statt „Kompetenzen“.",
+    "id": "s51",
+    "rule": "jargon"
+   },
+   {
+    "evidence": "Comfort Start",
+    "fix": "Erkläre den Begriff kurz: Start als Gasthörer:in vor der festen Einschreibung.",
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

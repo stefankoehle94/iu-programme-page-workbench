@@ -1,0 +1,21 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Inhalt deckt sich mit f8 (Start jederzeit möglich); nur die Anrede weicht ab – das ist ein Ton-Befund, kein Faktenproblem.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Sie",
+    "fix": "Sprich die Leser*innen mit „du“ an: „Du kannst das Fernstudium jederzeit beginnen.“",
+    "id": "s1",
+    "rule": "du"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

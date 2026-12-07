@@ -1,0 +1,62 @@
+[
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mind. 2-jährige Berufsausbildung und anschließend mind. 3 Jahre Berufserfahrung (Vollzeit): Probestudium oder Eingangsprüfung",
+    "quote": "Wenn Du eine mindestens zweijährige Berufsausbildung und anschließend mindestens drei Jahre Berufserfahrung (in Vollzeit) nachweisen kannst, bist Du auf dem besten Weg zu Deinem Wunschstudium!",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Probestudium oder Eingangsprüfung, je nach Studienwunsch, Ausbildung und Berufstätigkeit",
+    "quote": "kannst Du direkt mit einem Probestudium starten oder die Hochschulzugangsberechtigung für Dein IU Wunschstudium durch eine Eingangsprüfung erhalten.",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Eingangsprüfung für fachfremdes Bachelorprogramm: mind. 2-jährige Berufsausbildung (mind. DQR 4) und mind. 3 Jahre Berufserfahrung (Vollzeit)",
+    "quote": "Beruflich qualifizierte Bewerber:innen mit einer mindestens 2-jährigen Berufsausbildung (mindestens DQR 4) und Berufserfahrung im Umfang von mindestens 3 Jahren (Vollzeit) können im Fernstudium nach erfolgreich absolvierter Eingangsprüfung zu einem fachfremden Bachelorprogramm zugelassen werden.",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Begabtenprüfung: mind. 25 Jahre, abgeschlossene Berufsausbildung, mind. fünf Jahre Berufspraxis",
+    "quote": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Aufstiegsfortbildung (mind. DQR 6): Nachweis der staatlichen Prüfung gilt als Hochschulzugangsberechtigung",
+    "quote": "Der schriftliche Nachweis, dass Du die staatliche Prüfung gemeistert hast, gilt als Hochschulzugangsberechtigung.",
+    "model": null
+  },
+  {
+    "field": "admission_legal_basis",
+    "value": "Bestandene Handwerksmeisterprüfung ersetzt die Hochschulreife",
+    "quote": "Wenn Du Deine Prüfung zum Handwerksmeister mit Erfolg abgeschlossen hast, ersetzt das eine klassische Hochschulreife.",
+    "model": null
+  },
+  {
+    "field": "nc",
+    "value": "Kein NC",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "Staatlich anerkannte Abschlüsse",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Akkreditierte Abschlüsse",
+    "quote": "Kein NC, staatlich anerkannte und akkreditierte Abschlüsse",
+    "model": null
+  },
+  {
+    "field": "funding",
+    "value": "Studiengebühren werden vom Praxispartner übernommen",
+    "quote": "Studiengebühren: werden vom Praxispartner übernommen",
+    "model": "Duales Studium"
+  }
+]

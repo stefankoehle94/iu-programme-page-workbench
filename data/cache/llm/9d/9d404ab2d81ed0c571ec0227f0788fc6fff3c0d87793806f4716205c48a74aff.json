@@ -1,0 +1,124 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: the quote backs that BAföG funds a first degree at Hochschulen, but the sentence doesn't say whether dual students can get BAföG.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote says the IU deliberately has no NC, and the sentence answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "The regular full-time price of 399 € per month is in the quote and labelled as regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The regular prices for Teilzeit I (344 €) and Teilzeit II (259 €) match the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: the quote backs two campus days per week, but the sentence doesn't say whether attendance is compulsory. Start with Ja/Nein only if a fact supports it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote says some classes are held online by live video conference.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The quote says the online degree works with digital learning materials. Online-Studium is the Fernstudium model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: no city is named. Also, 'beiden Studienmodelle' only covers the dual models, while the page also offers the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote gives 36 months full-time.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quotes give 48 months (Teilzeit I) and 72 months (Teilzeit II).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both quotes give 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Typical fields of work as the Bundesagentur's quote gives them. Not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The median pay of 4.997 € for highly complex work matches the quote. Publisher and Stand 2025 come from the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both further fields come from the Bundesagentur's quotes, and the source is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Paraphrase of the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both quotes say study without an Abitur is possible with vocational training plus work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote says 'abgeschlossene' Berufsausbildung. Add 'abgeschlossene' so the condition stays complete.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s51",
+    "reason": "Regular price of 399 € per month, labelled as regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Regular prices of 344 € and 259 € per month, labelled as regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "The quote says the practice partner pays the fees and you pay 0 €.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, wenn ein Fakt es stützt. Sonst eine Frage wählen, die der Fakt beantwortet.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Dualen Studium hast Du",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, wenn ein Fakt es stützt. Sonst eine Frage wählen, die der Fakt beantwortet.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

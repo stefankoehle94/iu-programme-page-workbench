@@ -1,0 +1,129 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names concrete work: counselling, care and leading in social institutions. It is thin, but it answers the question.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentence on the page, so the question 'Warum an der IU?' gets no answer.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "The Fernstudium gets both price and duration. The Duales Studium gets a price but no duration.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "s5 says that Abitur or Fachabitur gives entry.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "s6 says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topics (Zugang, Kosten, Dauer) and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Names the topics and invites the reader; no number, cost or quality claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Invitation only; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Degree B.A. matches the f_deg quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plainer wording of the quote: Beratung, Betreuung, Leitung in sozialen Einrichtungen. The fact is not external, so it is not an outside-world fact stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "359 € a month, Fernstudium, marked 'Regulär'. Matches the quote, and the evidence is price_kind regular with a regular-price label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "36, 48 or 72 months is backed by f_dur, which is tied to the Fernstudium model, and the sentence names that same model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Entry with Abitur or Fachabitur matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same wording as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation only; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. is backed. The fact has no study model, so 'alle Studienmodelle' adds nothing.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € a month in the Duales Studium matches the quote. The label names the regular price and the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € a month in the Duales Studium matches the quote. The label names the regular price and the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. is backed by f_deg, and that fact has no study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "'Staatlich anerkannt' matches the quote. The leaked English key 'recognition' is a wording problem, listed under tone.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Englischen Feldnamen ersetzen, z. B. „Abschluss (alle Studienmodelle): staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium",
+    "fix": "Füllwort streichen und konkret werden, z. B. „Testprogramm studieren: B.A., staatlich anerkannt, Zugang mit Abitur oder Fachabitur.“",
+    "id": "meta_description",
+    "rule": "style"
+   },
+   {
+    "evidence": "Der Abschluss ist staatlich anerkannt.",
+    "fix": "Kurz sagen, was das für Dich heißt; nur mit einem Fakt, den die Seite hat, sonst so lassen.",
+    "id": "s6",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

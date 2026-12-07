@@ -1,0 +1,383 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Soziale Arbeit ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, mit passender beruflicher Qualifikation ist der Einstieg ins Bachelorprogramm möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium zählt etwa eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Studium Soziale Arbeit?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Regulär kostet das Fernstudium in Vollzeit 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Im Dualen Studium zahlst Du 0€, weil Dein Praxispartner die Studiengebühren übernimmt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Soziale Arbeit im Fernstudium: Lohnt sich das und was kann angerechnet werden?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "Für Deine Abwägung zählt die Zeit: In Teilzeit II sind es 72 Monate mit ca. 15 Wochenstunden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8"
+      ],
+      "text": "In Teilzeit I sind es 48 Monate mit ca. 25 Stunden pro Woche.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd"
+      ],
+      "text": "Keinen, denn die IU verzichtet ganz bewusst auf einen Numerus Clausus.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Studiengebühren? Wer zahlt diese?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Ja, im Fernstudium gibt es regulär eine monatliche Studiengebühr.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Sie liegt regulär je nach Zeitmodell bei 399 €, 344 € oder 259 € monatlich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Eine allgemeine Förderung ist laut Bundesministerium für Bildung (BAföG.de) das BAföG für die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wie lange dauert das Soziale Arbeit Studium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776"
+      ],
+      "text": "Im Fernstudium dauert es in Vollzeit 36 Monate.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "In Teilzeit I sind es 48 Monate, in Teilzeit II 72 Monate.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+      ],
+      "text": "Das Duale Studium und das Duale myStudium dauern jeweils 7 Semester.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c"
+      ],
+      "text": "Typisch ist laut Bundesagentur für Arbeit Erziehungs- und Beratungsarbeit, etwa in der Jugend- und Familienhilfe.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Sozialarbeiter/in bei hoch komplexen Tätigkeiten 4.997 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624"
+      ],
+      "text": "Weiterführend nennt laut Bundesagentur für Arbeit etwa Coaching, Beratung, Supervision oder Psychosoziale Beratung und Therapie.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Welche Inhalte hat das Fernstudium Soziale Arbeit?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Auf dem Programm stehen fachwissenschaftliche Grundlagen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Außerdem stärkst Du Deine interkulturellen und betriebswirtschaftlichen Kompetenzen.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "meta_description": "Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.",
+  "sections": [
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium kommst Du mit Abitur oder Fachhochschulreife (schulischer und praktischer Teil) sofort und ohne Prüfung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Auch ohne Abitur kannst Du oft aufgrund Deiner beruflichen Qualifikation studieren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+      ],
+      "text": "Im Dualen Studium reicht etwa eine abgeschlossene, mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung im erlernten Beruf.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Für das Fernstudium genügt auch ein Meisterbrief oder eine Aufstiegsfortbildung.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "faq",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "Für Deine Abwägung zählt die Zeit: In Teilzeit II sind es 72 Monate mit ca. 15 Wochenstunden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8"
+      ],
+      "text": "In Teilzeit I sind es 48 Monate mit ca. 25 Stunden pro Woche.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd"
+      ],
+      "text": "Keinen, denn die IU verzichtet ganz bewusst auf einen Numerus Clausus.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Ja, im Fernstudium gibt es regulär eine monatliche Studiengebühr.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Sie liegt regulär je nach Zeitmodell bei 399 €, 344 € oder 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Eine allgemeine Förderung ist laut Bundesministerium für Bildung (BAföG.de) das BAföG für die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776"
+      ],
+      "text": "Im Fernstudium dauert es in Vollzeit 36 Monate.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "In Teilzeit I sind es 48 Monate, in Teilzeit II 72 Monate.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+      ],
+      "text": "Das Duale Studium und das Duale myStudium dauern jeweils 7 Semester.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c"
+      ],
+      "text": "Typisch ist laut Bundesagentur für Arbeit Erziehungs- und Beratungsarbeit, etwa in der Jugend- und Familienhilfe.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Sozialarbeiter/in bei hoch komplexen Tätigkeiten 4.997 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624"
+      ],
+      "text": "Weiterführend nennt laut Bundesagentur für Arbeit etwa Coaching, Beratung, Supervision oder Psychosoziale Beratung und Therapie.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Auf dem Programm stehen fachwissenschaftliche Grundlagen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Außerdem stärkst Du Deine interkulturellen und betriebswirtschaftlichen Kompetenzen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, mit passender beruflicher Qualifikation ist der Einstieg ins Bachelorprogramm möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium zählt etwa eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Regulär kostet das Fernstudium in Vollzeit 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Im Dualen Studium zahlst Du 0€, weil Dein Praxispartner die Studiengebühren übernimmt.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Soziale Arbeit studieren: Inhalte, Kosten, Zulassung"
+ },
+ "model": "claude-sonnet-5-5"
+}

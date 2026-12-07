@@ -1,0 +1,155 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete career fields: counselling, care and leadership in social institutions.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so the question is not answered.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "The table gives prices and the Fernstudium durations. But s3 leaves out the amount, s4 is unsupported, and there is no duration for the Duales Studium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says that Abitur or Fachabitur gives access.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Topic line only; it makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Invitation to read on; it makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Says what graduates will do (support people in need), which is a career claim. The hook must be a neutral opener without a claim.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote does not say the amount is „fest“. Drop „fest“ and give the regular amount from the quote: 359 € im Monat.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote only lists 36, 48 or 72 months. Nothing about weekly study time; drop the claim or state the durations.",
+    "verdict": "unsupported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches the quote: access with Abitur or Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation to read; it makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. is in the quote, and the fact is not limited to one study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Durations match, scoped to Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € matches, with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € matches, with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € matches, with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Durations match, scoped to Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € matches, with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. is in the quote, and the fact is not limited to one study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote is limited to Fernstudium, but the chip says „alle Studienmodelle“. Scope it to Fernstudium or use each model's own value.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The Fernstudium price is shown for „alle Studienmodelle“ and without the regular label. Scope it to Fernstudium and label it as the regular price.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "einen festen Betrag",
+    "fix": "Nenne den Betrag direkt: „Regulär zahlst Du im Fernstudium 359 € im Monat.“",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Ersetze den englischen Feldnamen durch „Anerkennung“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

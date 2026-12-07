@@ -1,0 +1,14 @@
+{
+  "id": "src_job-futuromat-iab-de_job-58775",
+  "url": "https://job-futuromat.iab.de/?job=58775",
+  "fetched_at": "2026-12-04T09:26:14Z",
+  "hash": "sha256:84c8bbc3c4904cb3a48f6b8c51ff7cbc365b64c8a255edb76076aaba3ea8518b",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "soziale-arbeit",
+  "rule": "iab_job_futuromat_occupation",
+  "term": "Soziale Arbeit",
+  "job": "Sozialarbeiter/in / Sozialpädagoge/-pädagogin",
+  "job_id": "58775",
+  "fetch_method": "browser"
+}

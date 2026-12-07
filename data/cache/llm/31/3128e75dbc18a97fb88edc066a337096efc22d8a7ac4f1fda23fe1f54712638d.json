@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing-Satz macht prüfbare Qualitätsaussagen („sehr beliebt“, „krisensicher“) ohne belegte Fakten. Entweder streichen oder als Fakt-Satz mit zitierten Quellen (z. B. Bewerberzahlen, Arbeitsmarktdaten) neu schreiben.",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "Dein Duales Studium Wirtschaftspsychologie (B.Sc.)",
+    "value": "B.Sc."
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Deinen Bachelor Wirtschaftspsychologie studierst Du im Studienmodell Duales myStudium",
+    "value": "Duales myStudium"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "study_start",
+    "model": "Duales myStudium",
+    "quote": "Studienbeginn\n2x im Jahr\nmöglich:\n1. April\n1. Oktober",
+    "value": "2x im Jahr: 1. April, 1. Oktober"
+   },
+   {
+    "field": "practice",
+    "model": "Duales myStudium",
+    "quote": "20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen"
+   },
+   {
+    "field": "practice",
+    "model": "Duales myStudium",
+    "quote": "Geteilte Woche:\nFester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis.",
+    "value": "Geteilte Woche: 2 Tage Theorie, 3 Tage Praxis"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Selbstständige Aneignung der Theorie über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "value": "Selbstständige Theorie über Lernplattform myCampus mit KI-Lernassistent Syntea"
+   },
+   {
+    "field": "learning_method",
+    "model": "Duales myStudium",
+    "quote": "Optionale Begleitveranstaltungen (wöchentlich online per Live-Videokonferenz)",
+    "value": "Optionale Begleitveranstaltungen, wöchentlich online per Live-Videokonferenz"
+   },
+   {
+    "field": "price",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "0€"
+   },
+   {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt Studiengebühren"
+   },
+   {
+    "field": "accreditation",
+    "model": "Duales myStudium",
+    "quote": "Der Studiengang ist im Studienmodell Duales myStudium als\nduales Fernstudium\nakkreditiert.",
+    "value": "Im Studienmodell Duales myStudium als duales Fernstudium akkreditiert"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "value": "IU systemakkreditiert; Studiengänge tragen das Siegel des Akkreditierungsrates"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Die IU Internationale Hochschule (IU) ist\nstaatlich anerkannt\nund\nsystemakkreditiert",
+    "value": "staatlich anerkannt"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "höheren Semestern\nhast Du die Möglichkeit, einen\nfachlichen Schwerpunkt\nzu wählen",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+    "value": "Psychologische Konzepte in der unternehmerischen Praxis, verbunden mit Managementfähigkeiten"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "z. B. in HR-Abteilungen, Unternehmensberatungen oder Marketingagenturen.",
+    "value": "z. B. HR-Abteilungen, Unternehmensberatungen, Marketingagenturen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

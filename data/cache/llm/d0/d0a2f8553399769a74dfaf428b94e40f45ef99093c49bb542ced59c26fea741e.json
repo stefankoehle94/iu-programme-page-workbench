@@ -1,0 +1,148 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Nennt Grundlagen, Kompetenzen und Schwerpunkte, aber keine konkreten Module. s27 ist eher ein Berufsfakt und s28 (Auslandssemester) ist kein Studieninhalt.",
+    "section": "content"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s25",
+    "reason": "Gibt das Zitat wieder: fachwissenschaftliche Grundlagen sowie interkulturelle und betriebswirtschaftliche Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Alle drei Schwerpunkte stehen im Zitat, und „unter anderem“ ist übernommen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Das Zitat sagt wörtlich, dass sozialpolitisches und sozialrechtliches Wissen es ermöglicht, Klient:innen zu vertreten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Das Zitat zum Fernstudium sagt, dass das Auslandssemester optional ist.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Gibt die Wahl zu Beginn zwischen Praktikum und Wahlpflichtmodulen in einfacheren Worten wieder und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Das Zitat bestätigt, dass es keinen NC gibt, und die Antwort passt zur Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Die regulären Monatspreise für das Fernstudium belegen eine monatliche Gebühr, und „regulär“ ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € und 259 € sind die regulären Preise pro Monat, und „regulär“ ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: Gefragt ist, ob man das Fernstudium ganz aus dem Ausland machen kann; der Satz nennt nur die dualen Studienmodelle. Bitte durch einen Fakt ersetzen, der genau diese Frage beantwortet.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: Ein optionales Auslandssemester sagt nichts darüber, ob man ohne Wohnsitz in Deutschland aus dem Ausland studieren kann.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Digitale Lernmaterialien und Fallanalysen stehen im Zitat zum Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Reflexive Aufgaben und praxisbezogene Projekte stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Das Zitat nennt 36 Monate für das Vollzeit-Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Die Zitate nennen 48 Monate für Teilzeit I und 72 Monate für Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Laut beiden Zitaten dauern beide dualen Modelle 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Der Fakt ist der Bundesagentur für Arbeit zugeschrieben und kein IU-Versprechen. Das Zitat nennt Erziehungs- und Beratungsarbeit in der Jugend- und Familienhilfe.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "4.997 € stehen im Zitat, und Herausgeber und Stand 2025 stimmen mit den Metadaten überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Beide weiterführenden Felder stehen in den Zitaten der Bundesagentur für Arbeit, und die Quelle ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Das Zitat nennt fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Das Zitat nennt die Stärkung interkultureller und betriebswirtschaftlicher Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Laut Zitat ist der Einstieg ins Bachelorprogramm mit beruflicher Qualifikation auch ohne Abitur möglich.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Das Zitat nennt mindestens 2 Jahre Ausbildung und danach mindestens 3 Jahre Berufserfahrung in Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "399 € ist der reguläre Monatspreis für Vollzeit, und „regulär“ ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "344 € und 259 € sind die regulären Monatspreise, und „regulär“ ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Laut Zitat sind es 0 €, weil der Praxispartner die Studiengebühren übernimmt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Auslandssemester Optional",
+    "fix": "Als ganzen deutschen Satz schreiben, z. B. „Ein Auslandssemester ist im Fernstudium freiwillig.“",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

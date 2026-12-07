@@ -1,0 +1,135 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the job fields: advising, care and leadership in social institutions.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences on the page, so the question gets no answer.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "The cost is answered (Fernstudium 359 €, Dual 699 € regular per month), but the duration is missing entirely.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says that admission works with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says that the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only lists topics and makes no claim about the programme. Note: the page gives no duration, so 'Dauer' promises something the page doesn't deliver.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Describes the page and makes no checkable claim about the programme. 'Dauer' is not covered on the page.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Degree B.A. matches f_deg word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plain paraphrase of f_career (Beratung, Betreuung, Leitung in sozialen Einrichtungen). It is the IU's own fact, not an external one.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "359 € per month for the Fernstudium, marked as 'regulär'. Matches the quote and price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Invitation with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s5",
+    "reason": "Admission with Abitur or Fachabitur matches f_abitur. 'starten' is a plain paraphrase of 'Zugang'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Identical to the f_recog quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. matches f_deg. The fact has no model, so it applies to all study models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € per month for the Duales Studium matches the quote. The label names the regular price, and the evidence says price_kind regular (struck-through markup).",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Same as the fact box: amount from the quote, label 'Regulärer Preis' backed by price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. for all study models matches f_deg, which has no model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition matches f_recog. The English field name is a tone issue, not a support issue.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Statt des englischen Feldnamens schreiben: „Abschluss (alle Studienmodelle): staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "rule": "style"
+   },
+   {
+    "evidence": "Lies in Ruhe nach, was zu Dir passt.",
+    "fix": "Im Kontaktbereich sagen, was der Leser tun kann, z. B. „Schreib uns Deine Frage.“, statt die Floskel aus Hero und Kosten zu wiederholen.",
+    "id": "s7",
+    "rule": "style"
+   },
+   {
+    "evidence": "Überleg Dir in Ruhe, was zu Deinem Alltag passt.",
+    "fix": "Floskel streichen oder konkret sagen, was der Leser vergleichen kann, z. B. „Vergleich die Monatspreise von Fernstudium und Dualem Studium.“",
+    "id": "s4",
+    "rule": "style"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium",
+    "fix": "Konkret nennen, was auf der Seite steht, z. B. „Testprogramm studieren: Zugang mit (Fach-)Abitur, Abschluss B.A., Preise pro Monat.“",
+    "id": "meta_description",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

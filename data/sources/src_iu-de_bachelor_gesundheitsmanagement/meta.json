@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_bachelor_gesundheitsmanagement",
+  "url": "https://www.iu.de/bachelor/gesundheitsmanagement/",
+  "fetched_at": "2026-12-07T12:40:30Z",
+  "hash": "sha256:32dc01870ace40e9f30ed9c1250d5d32b932118b27b4a3705dab081a916be50a",
+  "tier": 1,
+  "programme": "gesundheitsmanagement",
+  "role": "hub",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

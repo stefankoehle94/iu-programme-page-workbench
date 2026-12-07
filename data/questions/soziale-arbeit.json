@@ -1,0 +1,1006 @@
+{
+  "slug": "soziale-arbeit",
+  "generated_at": "2026-12-03T16:22:09+00:00",
+  "questions": [
+    {
+      "id": "q_570bd0cb58c9",
+      "question": "Wer kann an der IU studieren?",
+      "topic": "admission",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+          "retrieved_at": "2026-12-03T11:01:24Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 4,
+      "scope": "programme",
+      "fields": [
+        "admission_abitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_0de2ea091597",
+      "question": "Kann ich ein Fernstudium oder einen Fernlehrgang komplett aus dem Ausland machen - ohne Wohnsitz in Deutschland?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=80",
+          "retrieved_at": "2026-12-03T16:22:12Z"
+        }
+      ],
+      "seen": 3,
+      "scope": "general",
+      "fields": [
+        "study_models",
+        "semester_abroad"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_48a7b8"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_46b5fb596ef1",
+      "question": "Studium ohne Abitur: Muss meine Berufsausbildung zum Studiengang passen?",
+      "topic": "admission",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=80",
+          "retrieved_at": "2026-12-03T16:22:12Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "general",
+      "fields": [
+        "admission_abitur",
+        "admission_ohne_abitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_acf48d47e4b9",
+      "question": "Kann ich im Teilzeitstudium zwei Modulprüfungen auf Dezember und März aufteilen – oder ist März nur ein Nachholtermin?",
+      "topic": "exams",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "general",
+      "fields": [
+        "duration",
+        "exam_format",
+        "contents"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47",
+        "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_7f2017d72f58",
+      "question": "IU-Fernstudium: Welche Webcam empfiehlt sich für die Online-Prüfung?",
+      "topic": "exams",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=80",
+          "retrieved_at": "2026-12-03T16:22:12Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "general",
+      "fields": [
+        "exam_format",
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_67b9f1e2dc5d",
+      "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+      "topic": "family",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "general",
+      "fields": [
+        "public_funding"
+      ],
+      "fact_ids": [
+        "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_564dea0be32d",
+      "question": "Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "programme",
+      "fields": [
+        "duration",
+        "learning_method",
+        "exam_format",
+        "study_start"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_fa1f2871fa31",
+      "question": "Kann ich ein Fernstudium pausieren (Urlaubssemester/Beurlaubung) – wie lange und unter welchen Voraussetzungen?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "general",
+      "fields": [
+        "duration",
+        "admission_abitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_2bc33bea7a2d",
+      "question": "Welchen NC brauche ich, um Soziale Arbeit studieren zu können?",
+      "topic": "admission",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "nc"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_45b1f4f49750",
+      "question": "Kann ich ohne Abitur Soziale Arbeit studieren?",
+      "topic": "admission",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "admission_abitur",
+        "admission_ohne_abitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa",
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_1b0b309e9e10",
+      "question": "Studium oder Berufserfahrung?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "admission_ohne_abitur"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_7f9db6256177",
+      "question": "Was bringt die staatliche Anerkennung als Sozialarbeiter:in und Sozialpädagog:in?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "professional_recognition"
+      ],
+      "fact_ids": [
+        "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_b71105815250",
+      "question": "Gilt die Urkunde \"staatl. Anerkannte:r Sozialarbeiter:in und Sozialpädagog:in\" bundesweit?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "professional_recognition"
+      ],
+      "fact_ids": [
+        "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_22412ed92021",
+      "question": "Wie erhalte ich den Titel \"staatl. Anerkannte:r Sozialarbeiter:in und Sozialpädagog:in\"?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "professional_recognition"
+      ],
+      "fact_ids": [
+        "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_2c52655aebbf",
+      "question": "Was muss ich für die Urkunde \"Staatl. Anerkannte:r Sozialarbeiter:in und Sozialpädagog:in\" erfüllen?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "professional_recognition"
+      ],
+      "fact_ids": [
+        "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_a9f86e245fab",
+      "question": "Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?",
+      "topic": "career",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "career_fields",
+        "career_pay",
+        "career_future",
+        "next_degree",
+        "professional_recognition"
+      ],
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
+        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437",
+        "f_src_job-futuromat-iab-de_job-58775_career_future_all_d8ffe2",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624",
+        "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_8dae65532b4d",
+      "question": "Wie finde ich ein geeignetes Praxisunternehmen?",
+      "topic": "content",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "practice"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_22217124734a",
+      "question": "Welche Inhalte hat das Fernstudium Soziale Arbeit?",
+      "topic": "content",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "contents"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_4fa63378b6d6",
+      "question": "Welche Praxisanteile gibt es im Fernstudium Soziale Arbeit?",
+      "topic": "content",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "practice"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_133f0703f88d",
+      "question": "Wie sind die Erfahrungen mit Online-Prüfungen im Fernstudium?",
+      "topic": "exams",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "general",
+      "fields": [
+        "exam_format",
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_3908fe16af7f",
+      "question": "Welche Anforderungen müssen der Praxispartner und die Anleitung erfüllen?",
+      "topic": "job",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "practice"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_82c85982a355",
+      "question": "Können die Praxisphasen auch bei mehreren Praxispartnern absolviert werden?",
+      "topic": "job",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "practice"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_95fc2b8e2d11",
+      "question": "In welcher Stadt kann ich Soziale Arbeit studieren?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "study_models"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_d8347a1ca51a",
+      "question": "Wie läuft ein Studium am virtuellen Campus ab?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_4ff2751babb3",
+      "question": "Gibt es eine Anwesenheitspflicht?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_61807cb49195",
+      "question": "Was bedeutet berufsbegleitendes Studium?",
+      "topic": "lifestyle",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "general",
+      "fields": [
+        "duration",
+        "learning_method",
+        "exam_format",
+        "study_start"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_2ca708295dea",
+      "question": "Gibt es Studiengebühren? Wer zahlt diese?",
+      "topic": "money",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "price"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_af5927650db4",
+      "question": "Sind dual Studierende Bafög-berechtigt?",
+      "topic": "money",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "public_funding",
+        "study_models"
+      ],
+      "fact_ids": [
+        "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_18494f8b966d",
+      "question": "Kann ich Soziale Arbeit online studieren?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_7ff2bb01ef15",
+      "question": "Wie funktioniert das Online-Studium Soziale Arbeit?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "learning_method"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_182f80d018a4",
+      "question": "Wie lange dauert das Soziale Arbeit Studium?",
+      "topic": "time_per_week",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "duration"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_9aa485d62182",
+      "question": "Wie lange studiert man Soziale Arbeit?",
+      "topic": "time_per_week",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [
+        "duration"
+      ],
+      "fact_ids": [
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "status": "answerable",
+      "gap_reason": null,
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_0670e422caea",
+      "question": "Welcher Studiengang passt zu mir?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+          "retrieved_at": "2026-12-03T11:01:24Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        },
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 4,
+      "scope": "programme",
+      "fields": [],
+      "fact_ids": [],
+      "status": "gap",
+      "gap_reason": "no fact field answers this question",
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_98867859c993",
+      "question": "Kann ich ein Studium (z. B. Soziale Arbeit) durch die Ausbildung als Jugend- und Heimerzieher auf 2,5 Jahre verkürzen?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe",
+          "retrieved_at": "2026-12-03T16:22:10Z"
+        },
+        {
+          "kind": "forum",
+          "url": "https://www.fernstudi.net/hilfe?limitstart=40",
+          "retrieved_at": "2026-12-03T16:22:11Z"
+        }
+      ],
+      "seen": 2,
+      "scope": "programme",
+      "fields": [],
+      "fact_ids": [],
+      "status": "gap",
+      "gap_reason": "no fact field answers this question",
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_71358944877f",
+      "question": "Welche Eigenschaften muss man als Sozialarbeiter:in haben?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/",
+          "retrieved_at": "2026-12-03T11:01:18Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [],
+      "fact_ids": [],
+      "status": "gap",
+      "gap_reason": "no fact field answers this question",
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_4325220a2d88",
+      "question": "Gibt es einen Unterschied zwischen Sozialarbeiter:innen und Sozialpädagog:innen?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+          "retrieved_at": "2026-12-03T11:01:28Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [],
+      "fact_ids": [],
+      "status": "gap",
+      "gap_reason": "no fact field answers this question",
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    },
+    {
+      "id": "q_fc86b94d6014",
+      "question": "Welche Beweggründe solltest Du haben, um Soziale Arbeit zu studieren?",
+      "topic": "other",
+      "sources": [
+        {
+          "kind": "iu_faq",
+          "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+          "retrieved_at": "2026-12-03T11:01:31Z"
+        }
+      ],
+      "seen": 1,
+      "scope": "programme",
+      "fields": [],
+      "fact_ids": [],
+      "status": "gap",
+      "gap_reason": "no fact field answers this question",
+      "first_seen": "2026-12-03T16:22:09+00:00"
+    }
+  ],
+  "topics": {
+    "admission": 4,
+    "lifestyle": 7,
+    "exams": 3,
+    "family": 1,
+    "career": 6,
+    "content": 3,
+    "job": 2,
+    "money": 2,
+    "other": 7,
+    "time_per_week": 2
+  }
+}

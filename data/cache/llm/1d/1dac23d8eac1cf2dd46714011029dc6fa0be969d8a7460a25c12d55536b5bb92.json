@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Gives the regular monthly price for the Fernstudium, but says nothing about how long the programme takes or what the other study models cost. Add the duration from a cited fact.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Plain greeting with no claim, number or promise; fine as the default hook.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Amount, study model and 'regulär' match the quote, and the price evidence is price_kind regular with a regular label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "An invitation to think it over that adds no checkable information.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

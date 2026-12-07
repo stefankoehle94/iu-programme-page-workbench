@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "This is an outside-world fact stated as an IU outcome. The external quote says only that social workers work in counselling. Rewrite it as a typical field, e.g. „Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung.“, and drop the promise „Du wirst … arbeiten“.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

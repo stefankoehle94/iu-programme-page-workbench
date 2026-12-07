@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Gibt das Zitat zum Fernstudium wörtlich wieder und beantwortet, wie das Studium online abläuft.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Das Zitat sagt, dass die IU keinen NC verlangt. Der Satz beantwortet die NC-Frage direkt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Die regulären Monatspreise im Fernstudium belegen, dass es eine monatliche Gebühr gibt. „regulär“ ist genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "399 €, 344 € und 259 € sind laut Beleg die regulären Monatspreise für Vollzeit, Teilzeit I und Teilzeit II. Der Satz nennt sie als regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Beantwortet die Frage nicht: Gefragt sind die Anforderungen an Praxispartner und Anleitung, die Antwort nennt aber die Wahl zwischen Praktikum und Wahlpflichtmodulen. Die Antwort braucht einen Beleg zu diesen Anforderungen, sonst passt die Frage nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Dauer und ECTS-Punkte des Dualen Studiums stehen genau so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Dauer und ECTS-Punkte des Dualen myStudiums stehen genau so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "36 Monate im Fernstudium in Vollzeit stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "48 Monate in Teilzeit I und 72 Monate in Teilzeit II stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Beide Zitate nennen 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Mit „laut Bundesagentur für Arbeit“ als typisches Tätigkeitsfeld genannt, nicht als Versprechen der IU. Das Zitat nennt Erziehungs- und Beratungsarbeit in der Jugend- und Familienhilfe.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Herausgeber, Stand 2025, Berufsgattung mit hoch komplexen Tätigkeiten und 4.997 € passen zum Beleg.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Beide weiterführenden Bereiche stehen in den Zitaten der Bundesagentur für Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Das Zitat nennt fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Gibt den zweiten Teil des Inhaltszitats sinngemäß wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Das Zitat bestätigt den Einstieg ohne Abitur über eine berufliche Qualifikation. Die Antwort beginnt mit „Ja“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "„etwa“ macht die Bedingung aus dem Zitat zu einem Beispiel unter mehreren, das Zitat nennt sie als Voraussetzung. Streiche „etwa“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "399 € ist laut Beleg der reguläre Monatspreis in Vollzeit. Der Satz nennt ihn als regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "344 € und 259 € sind laut Beleg die regulären Monatspreise. Der Satz nennt sie als regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "0 € und die Übernahme der Gebühren durch den Praxispartner stehen für das Duale Studium im Zitat.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

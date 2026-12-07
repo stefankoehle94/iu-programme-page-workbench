@@ -1,0 +1,140 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the work areas: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so nothing says why to study this at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives the regular prices for both models but the duration only for the Fernstudium. The Duales Studium duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says access is possible with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says plainly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Names topics only (Zugang, Kosten, Dauer) and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Framing line states checkable facts (Bachelor of Arts, staatlich anerkannt, 359 €). Cite f_deg, f_recog and f_price_fern, or remove the facts.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook",
+    "reason": "A question with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Matches the f_deg quote word for word in meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "The quote says 'Du arbeitest … in sozialen Einrichtungen'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Beratung, Betreuung und Leitung are all in the f_career quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Regular price of 359 € a month for Fernstudium. The quote, price_kind regular and the word 'Regulär' all match.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches the f_abitur quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same as the f_recog quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "An invitation with no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model limit, so 'alle Studienmodelle' is backed. B.A. matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "36, 48 or 72 months for Fernstudium matches the f_dur quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € a month for the Duales Studium. Evidence price_kind is regular, and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Matches the f_dur quote, limited to Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € with the regular label and price_kind regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact has no model limit, so B.A. holds for all models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The f_dur quote covers only the Fernstudium, but the chip says 'alle Studienmodelle'. Change it to '(Fernstudium)' or cite a duration fact for the Duales Studium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The f_price_fern quote covers only the Fernstudium, but the chip says 'alle Studienmodelle'. The chip also lacks the regular label. Write 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition is in the f_recog quote, which has no model limit.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

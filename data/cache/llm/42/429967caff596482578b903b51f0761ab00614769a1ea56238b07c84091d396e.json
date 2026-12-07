@@ -1,0 +1,118 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete work after the degree: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so nothing answers why to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives prices for Fernstudium and Duales Studium, but a duration only for the Fernstudium. The dual duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says plainly that the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topics (Zugang, Kosten, Dauer) and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists the topics and invites the reader. No fact, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Default hook is an invitation with no claim. It has no interest_topic, so it gets no topic verdict.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote says the degree is the Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plain-word paraphrase of the quote: Beratung, Betreuung und Leitung in sozialen Einrichtungen. Meaning and scope are the same.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Matches the Fernstudium quote word for word. The price is marked regular (price_kind regular) and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The duration fact belongs to the Fernstudium model, and 36, 48 and 72 months match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote gives Zugang mit Abitur oder Fachabitur. The sentence says the same in plain words.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Same as the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation only, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model limit (model null), so B.A. holds for all study models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € matches the Dual quote. The evidence says price_kind regular (struck-through markup) and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € matches the Dual quote. The evidence says price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The quote gives B.A., and the fact has no model limit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "The quote says the degree is staatlich anerkannt, and the fact has no model limit. The English label is a tone issue (see tone).",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Englisches Feldlabel durch ein deutsches Wort ersetzen, z. B. „Anerkennung (alle Studienmodelle): Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,147 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the job fields: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no content, so nothing says why to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives prices for both models, but the duration only for the Fernstudium. The Duales Studium duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says that the Abitur or Fachabitur gives access.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only names the topics. It makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Invitation that lists topics. It makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "A question with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Matches the degree quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plainer wording of the quote: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Same as the quote, says 'Regulär', and the evidence is price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "36, 48 or 72 months, cited for the Fernstudium as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Plainer wording of 'Zugang mit Abitur oder Fachabitur'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the recognition quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation to read on, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. is in the quote, and the fact has no study-model limit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Values match, and the line is correctly limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € matches. The regular label is backed by the evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "359 € matches, labelled regular, and the evidence says regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € matches. The regular label is backed by the evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Values match, and the line is limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "359 € matches, labelled regular, and the evidence says regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. is in the quote, and the fact has no study-model limit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote limits the duration to the Fernstudium, but the chip says 'alle Studienmodelle'. Fix: limit it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The 359 € is the Fernstudium price but is shown for 'alle Studienmodelle', and the regular label is missing. Fix: 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Staatlich anerkannt matches the quote, and the fact has no study-model limit.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "36, 48 oder 72 Monate",
+    "fix": "C2: Sag, was die Zahlen für Dich bedeuten, z. B. „Je nach Zeitmodell dauert Dein Fernstudium 36, 48 oder 72 Monate – Du wählst, was zu Dir passt.“",
+    "id": "s4",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

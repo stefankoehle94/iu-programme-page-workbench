@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
+  "url": "https://www.iu.de/hochschule/wer-kann-an-der-iu-studieren/",
+  "fetched_at": "2026-12-05T23:43:21Z",
+  "hash": "sha256:00001a40aa2119f39898b9ec4ed86c2ca2a656a39182f9f2b354c09892b8474e",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "admission",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

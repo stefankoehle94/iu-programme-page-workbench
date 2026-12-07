@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing sentence makes checkable claims: 'sehr beliebt' (quality/popularity) and 'krisensicher' (career/job security). Drop both claims, or make this a fact sentence backed by a cited fact (e.g. labour-market data with publisher and date).",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

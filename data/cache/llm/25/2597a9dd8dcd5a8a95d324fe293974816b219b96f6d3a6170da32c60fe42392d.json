@@ -1,0 +1,174 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the job's tasks and fields (prevention, health promotion in companies, schools and communities) and the median pay with its publisher and date.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Says the dual study costs 0€ and that IU has scholarships, but gives no Fernstudium prices or durations as numbers, only 'länger' and 'weniger'. Add the regular monthly prices and the months per time model.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur and without it (training plus work experience, Meisterbrief, Aufstiegsfortbildung) for both study models.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Asks about a new direction and invites the reader to look around; it makes no claim and is about a career change.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s4",
+    "reason": "Prävention und Gesundheitsförderung is in the BA quote, and the sentence names the publisher as an outside-world fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Gesundheitsberichterstattung und Evaluation are in the same BA quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote: 'etwa' Betriebe, Schulen, Gemeinden (it leaves out Kindergärten, which is fine).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "The 5.651 € median for 'Gesundheitsmanager/in' is in the quote; the publisher and the date (2025) match the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "The quote defines the median as the point where 50% earn less; the sentence says the same in plainer words.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "0€ for the Duales Studium, paid by the Praxispartner, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Teilzeit II takes 72 months versus 36 for Vollzeit, and its regular monthly price is 259 € versus 399 €. The sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "The quote says IU offers its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Limited to the dual Bachelor, as the quote is; Abitur and Fach-Abitur allow direct admission.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "'oft' rewords the quote's 'viele Interessent*innen … die Möglichkeit'; entry through professional qualification is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Limited to the Fernstudium; the two-year training plus three years of full-time work matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Meisterbrief or Aufstiegsfortbildung as the alternative in the Fernstudium is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "The Duales Studium quotes list the Meister:innenbrief as one way in without (Fach-)Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the dual-study quote and answers who can study (with Abitur or Fach-Abitur).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Entry to the Fernstudium with (Fach-)Hochschulreife 'sofort und ohne Prüfung' matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The regular price of 399 € a month for Vollzeit is labelled 'regulär' and backed by price_kind regular; the sentence answers whether there are fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "344 € (Teilzeit I) and 259 € (Teilzeit II) are both labelled regular prices.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: the question asks about the Fernstudium without (Fach-)Abitur (with Pflegeausbildung), but the answer is about the dual study with Abitur. Answer with the Fernstudium rules without Abitur instead (Berufsausbildung + Berufserfahrung, Meisterbrief).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: it covers entry WITH Abitur, while the question asks about entry without. It also leaves out that the quote only holds for the Fernstudium. Replace it with the rule without Abitur and name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: the general BAföG fact says nothing about scholarships or funding specifically for parents in the Fernstudium. Answer the question or leave this FAQ out.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Both topics are named in the contents quote ('unter anderem').",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both modules are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Opens with 'Ja'; Meisterbrief or Aufstiegsfortbildung for the Fernstudium is in the quote and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The quote requires an 'abgeschlossene' (completed) two-year training. Add 'abgeschlossene' so the condition isn't looser than the source.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Both ends of the range, 259 € (Teilzeit II) and 399 € (Vollzeit), are labelled regular prices, and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "0€ in the Duales Studium, paid by the Praxispartner, matches the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib „das Bachelorstudium an der IU“ statt „unser Bachelorstudium“, denn die Seite spricht nicht als „wir“.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

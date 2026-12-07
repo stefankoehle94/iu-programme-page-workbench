@@ -1,0 +1,20 @@
+[
+  {
+    "field": "nc",
+    "value": "ohne NC",
+    "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)",
+    "model": null
+  },
+  {
+    "field": "admission_ohne_abitur",
+    "value": "Mit beruflicher Qualifikation und den richtigen Voraussetzungen im Fernstudium auch ohne Abitur möglich",
+    "quote": "Dank Deiner beruflichen Qualifikation kannst Du mit den richtigen Voraussetzungen sogar ohne Abitur durchstarten",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "exam_format",
+    "value": "Klausuren 24/7 online oder vor Ort (Master-Fernstudiengänge)",
+    "quote": "Deine Klausuren schreibst Du erst dann, wenn Du Dich bereit fühlst - 24/7 online oder vor Ort.",
+    "model": "Fernstudium"
+  }
+]

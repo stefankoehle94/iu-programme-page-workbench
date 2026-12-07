@@ -1,0 +1,99 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "Matches the quote, but it doesn't answer the question: the question asks about the Fernstudium at 47, whether it pays off and what can be credited, and this sentence gives the length of the Duales Studium. Answer the question with a fact about credit transfer, or move this sentence to the FAQ on study length.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the quote, but it doesn't answer the question: the length and ECTS points of the Duales myStudium say nothing about studying at 47 or about credit transfer. Move it to the FAQ on study length and answer the question with a fitting fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says the IU deliberately does without a NC, and the sentence answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The regular price of 399 € a month for Fernstudium Vollzeit is backed (price_kind regular, labelled 'regulär'), and the sentence answers whether there are fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The regular prices of 344 € (Teilzeit I) and 259 € (Teilzeit II) a month match the quotes and are labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: it describes BAföG in general, but the question asks about funding for parents in the Fernstudium, and the quote says nothing about either. Answer with a fact on parents or the Fernstudium, or say plainly that the page has nothing specific on this.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "36 months in Vollzeit matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "48 months (Teilzeit I) and 72 months (Teilzeit II) match the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Both quotes give 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "A typical outside-world fact from the Bundesagentur für Arbeit, correctly not stated as an IU outcome, and it answers the career question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The 4.997 € median for the occupational group with highly complex tasks matches the quote, and the publisher and data date are named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Both further-study fields are in the quotes, and the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "A faithful paraphrase of the contents quote ('Kompetenzen' is IU's own term).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both quotes allow study without the Abitur if you have a vocational qualification, for the Fernstudium and the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The quote requires a completed training of at least two years ('abgeschlossene'), and the sentence drops this condition. Write 'eine abgeschlossene, mindestens zweijährige Berufsausbildung'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s49",
+    "reason": "The regular price of 399 € a month for Fernstudium Vollzeit is backed and labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The regular prices of 344 € and 259 € a month match the quotes and are labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "The quote says you pay 0 € in the Duales Studium and the Praxispartner covers the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

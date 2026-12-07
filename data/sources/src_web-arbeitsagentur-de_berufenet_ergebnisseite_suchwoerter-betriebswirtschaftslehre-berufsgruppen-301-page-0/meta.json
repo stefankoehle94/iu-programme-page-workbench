@@ -1,0 +1,11 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_ergebnisseite_suchwoerter-betriebswirtschaftslehre-berufsgruppen-301-page-0",
+  "url": "https://web.arbeitsagentur.de/berufenet/ergebnisseite?suchwoerter=Betriebswirtschaftslehre&berufsgruppen=301&page=0",
+  "fetched_at": "2026-12-07T15:36:35Z",
+  "hash": "sha256:e524212a22eb68c77c7862702c18a62a572bd294ca2fe922634593490fb68bb7",
+  "tier": 2,
+  "role": "search",
+  "for_programme": "betriebswirtschaftslehre",
+  "rule": "berufenet_study_subject",
+  "fetch_method": "browser"
+}

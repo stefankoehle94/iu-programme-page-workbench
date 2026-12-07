@@ -1,0 +1,47 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Gives the regular monthly price and the possible durations, but only for the Fernstudium; check whether the other study models need their own values.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Only names the programme and the page topics; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "„(B.A.)“ states the degree, a fact a reader could check; drop it from the framing line or make it a fact sentence that cites the degree.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:default",
+    "reason": "A question addressed to the reader; adds no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Matches the quote: regular price, Fernstudium, 359 € a month; price_kind is regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote is cited for the Fernstudium and gives 36, 48 or 72 months; the sentence keeps that scope.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Du siehst, was zu Dir passt.",
+    "fix": "Streiche den leeren Satz oder sag konkret, was Du auf der Seite findest, z. B. „Hier findest Du Preis, Dauer und Zugang.“",
+    "id": "meta_description",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

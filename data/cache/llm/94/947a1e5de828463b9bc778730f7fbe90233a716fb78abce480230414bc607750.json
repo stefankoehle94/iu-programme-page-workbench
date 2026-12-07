@@ -1,0 +1,107 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s35",
+    "reason": "The quote backs it, but it doesn't answer the question. The question asks about studying without (Fach-)Abitur after nursing training, and the answer is about entry with Abitur. Answer with the Fernstudium entry route without Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the Duales Studium quote and names the study model. It answers who can be admitted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the Fernstudium quote and names the study model. It answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Repeats the Duales Studium quote word for word and answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Repeats the Fernstudium quote word for word. It answers the admission question, but it doesn't say this applies to the Fernstudium. Naming it would help.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Repeats the quote and answers the admission part. The NC part of the question is not covered here; add the NC fact (s45's quote) to this answer.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Repeats the quote and answers the admission part. The NC part is still open; add the NC fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote backs it, but it doesn't answer the question. The question asks how applying works and about deadlines, and the answer gives admission requirements. Use a fact about the application process or deadlines, or drop this FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "The quote backs it, but it doesn't answer the question. The question asks about the application process and deadlines, not about admission requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "The quote backs it, but it doesn't answer the question. The question asks how to prepare for applying to a practice partner, and the answer describes the Fernstudium internship or practice modules. Use a matching fact or drop this FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the quote: none of IU's programmes has an NC.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Matches the Fernstudium quote and names the study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both topics and 'unter anderem' are in the contents quote. It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Both module names are in the quote. It answers the question about contents.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The Fernstudium quote names Meisterbrief and Aufstiegsfortbildung as entry routes without Abitur. It answers the yes/no question and opens with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Matches the Duales Studium quote: at least two years of vocational training plus at least three years of work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Both amounts are backed as regular prices and labelled 'regulär'. But 'zwischen … je nach Zeitmodell' covers all time models, and only Teilzeit II and Vollzeit are cited. Name these two models with their prices, or also cite the other time models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s52",
+    "reason": "Matches the quote: 0 € in the Duales Studium because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "fix": "Einen ganzen Satz bilden, z. B. „Du kannst Dein Wissen in einem Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) vertiefen.“",
+    "id": "s44",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

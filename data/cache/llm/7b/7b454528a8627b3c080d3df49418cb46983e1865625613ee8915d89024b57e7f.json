@@ -1,0 +1,133 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Lade einfach eine Kopie Deiner Hochschulzugangsberechtigung in unserem IU Dokumentenportal hoch (z. B. (Fach-)Abitur, Aufstiegsfortbildung oder Ausbildungsurkunde, Bachelorurkunde/-zeugnis, Diplomurkunde).",
+    "value": "(Fach-)Abitur als Hochschulzugangsberechtigung für das Bachelorstudium"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst.",
+    "value": "mind. zweijährige Berufsausbildung und anschließend mind. drei Jahre Berufserfahrung (Vollzeit)"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung.",
+    "value": "alternativ Meisterbrief oder Aufstiegsfortbildung"
+   },
+   {
+    "field": "trial_month",
+    "model": "Fernstudium",
+    "quote": "Nach Deiner Immatrikulation kannst Du unser Fernstudium vier Wochen lang kostenlos und unverbindlich testen.",
+    "value": "4 Wochen kostenlos testen, in dieser Zeit kostenfrei kündbar"
+   },
+   {
+    "field": "public_funding",
+    "model": null,
+    "quote": "in dem wir Dir verschiedene Finanzierungshilfen (z.B. über BAföG), Förderungen und Stipendienprogramme vorstellen.",
+    "value": "Finanzierungshilfen z.B. über BAföG"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "Die Regelstudienzeit für den Bachelor beträgt 36 Monate.",
+    "value": "Bachelor: 36 Monate Regelstudienzeit"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "hast Du im Vorfeld die Möglichkeit, zwischen den verlängerten Studienzeiten von 48 oder 72 Monaten zu wählen.",
+    "value": "Bachelor: verlängerte Studienzeiten von 48 oder 72 Monaten wählbar"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "Die Regelstudienzeit für den Master beträgt in der Regel 24 Monate.",
+    "value": "Master: in der Regel 24 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "Auch hier bieten wir Teilzeitvarianten an, die 36 bzw. 48 Monate laufen.",
+    "value": "Master Teilzeit: 36 bzw. 48 Monate"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Feste Einschreibetermine oder starre Semesterstrukturen gibt es an der IU nicht: Bei uns kannst Du Dich jederzeit für Dein Fernstudium online bewerben.",
+    "value": "jederzeit, keine festen Einschreibetermine"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Beim Classic Start wählst Du ein Startdatum in der Zukunft – und kannst frühestens in 10 Tagen starten.",
+    "value": "Classic Start: Startdatum in der Zukunft, frühestens in 10 Tagen"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Beim Comfort Start kannst Du sofort beginnen (ab heute) oder Deinen Wunschtermin flexibel auswählen.",
+    "value": "Comfort Start: sofort (ab heute) oder Wunschtermin, zunächst als Gasthörer:in"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Prüfungen im IU Fernstudium absolvierst Du entweder „on demand“ (d.h. 24 Stunden täglich an 365 Tagen im Jahr) als Online-Klausur oder als Präsenzklausur",
+    "value": "Online-Klausur oder Präsenzklausur an einem Prüfungszentrum"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "ergibt sich die Klausurdauer aus den erworbenen ECTS-Punkten: Bei 5 ECTS im Modul dauert die Klausur beispielsweise 90 Minuten.",
+    "value": "Klausurdauer nach ECTS, z.B. 90 Minuten bei 5 ECTS"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "Du hast insgesamt drei Versuche, d.h., Du kannst Deine Prüfung zweimal wiederholen.",
+    "value": "drei Versuche je Prüfung"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "value": "Alle Studienprogramme staatlich anerkannt"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle unsere Studienprogramme sind staatlich anerkannt und akkreditiert.",
+    "value": "Alle Studienprogramme akkreditiert"
+   },
+   {
+    "field": "practice",
+    "model": "Fernstudium",
+    "quote": "musst Du für Dein Studium (mit Ausnahme des Pflichtpraktikums bei einigen Studiengängen wie z.B. dem Bachelor in Psychologie) an kein Studienzentrum kommen.",
+    "value": "Pflichtpraktikum bei einigen Studiengängen, z.B. Bachelor Psychologie"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Den Unterrichtsstoff vermitteln wir Dir über unsere Online-Lernplattform myCampus, die überall und jederzeit für Dich bereitsteht",
+    "value": "Online-Lernplattform myCampus"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Neben digitalen Skripten oder deren interaktiven E-Book-Versionen besteht Dein Studienmaterial z.B. aus hilfreichen Lernvideos.",
+    "value": "digitale Skripte bzw. interaktive E-Books, Lernvideos"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Daher kannst Du zwischen drei Zeitmodellen wechseln und Dir Deine Lerninhalte so individuell einteilen.",
+    "value": "drei Zeitmodelle: Vollzeit, Teilzeit I, Teilzeit II"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

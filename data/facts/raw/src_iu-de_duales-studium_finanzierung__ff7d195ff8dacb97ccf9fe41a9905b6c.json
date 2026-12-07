@@ -1,0 +1,20 @@
+[
+  {
+    "field": "nc",
+    "value": "Kein Numerus Clausus",
+    "quote": "Kein Numerus Clausus",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Praxispartner übernimmt die Studiengebühren an der IU komplett",
+    "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Je nach Branche und Unternehmen zusätzlich monatliches Gehalt",
+    "quote": "Je nach Branche und Unternehmen, in dem Du Deine Praxisphasen absolvierst, erhältst Du zusätzlich noch ein monatliches Gehalt dazu.",
+    "model": "Duales Studium"
+  }
+]

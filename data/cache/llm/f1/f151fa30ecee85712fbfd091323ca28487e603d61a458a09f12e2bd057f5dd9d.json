@@ -1,0 +1,145 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt die Berufsfelder: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "Der Abschnitt hat keine Sätze auf der Seite und beantwortet seine Frage nicht.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die Preise beider Modelle stehen da, die Dauer aber nur für das Fernstudium, nicht für das Duale Studium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Nennt den Zugang mit Abitur oder Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Sagt klar, dass der Abschluss staatlich anerkannt ist.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Nur Themenüberschrift, keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Kündigt Inhalte an, ohne Werte zu nennen.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "Frage ohne Aussage, Zahl oder Versprechen.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Abschluss B.A. steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Soziale Einrichtungen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Beratung, Betreuung und Leitung stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Regulärer Fernstudium-Preis 359 €/Monat steht im Zitat, als regulär gekennzeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Fakt gilt für das Fernstudium; 36, 48 oder 72 Monate stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Zugang mit Abitur oder Fachabitur steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Staatliche Anerkennung steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Einladung ohne Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. gilt laut Fakt ohne Einschränkung auf ein Studienmodell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Dauer korrekt dem Fernstudium zugeordnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "Evidence price_kind regular, Label nennt den regulären Preis, 699 € stimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "Evidence price_kind regular, Label nennt den regulären Preis, 359 € stimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Evidence price_kind regular, Label nennt den regulären Preis, 699 € stimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Dauer korrekt dem Fernstudium zugeordnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Evidence price_kind regular, Label nennt den regulären Preis, 359 € stimmt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. gilt laut Fakt für alle Studienmodelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Chip sagt 'alle Studienmodelle'. Auf Fernstudium einschränken oder die Dauer jedes Modells nennen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "Der Fernstudium-Preis steht hier für 'alle Studienmodelle' und ohne den Hinweis 'regulär'. Schreib 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "Staatliche Anerkennung steht wörtlich im Zitat.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

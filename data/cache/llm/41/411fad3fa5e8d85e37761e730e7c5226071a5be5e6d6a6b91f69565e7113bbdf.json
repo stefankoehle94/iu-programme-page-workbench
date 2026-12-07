@@ -1,0 +1,114 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Online study with digital materials and case analyses is in the Fernstudium quote, and it answers how studying on the virtual campus works.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Reflective tasks and practice-based projects are in the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "The quote says IU deliberately has no NC, which answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Regular monthly fees for the Fernstudium are backed (price_kind regular, labelled regular).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € and 259 € per month are the regular prices in the three quotes, and the sentence says 'regulär'. 'Sie' means the fee, not the reader.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "A choice at the start between an internship at a company or elective modules matches the Fernstudium quote. 'Wahlmodulen' is a plain paraphrase of 'Modulen des Wahlpflichtbereichs D'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "7 semesters and 180 ECTS for Duales Studium, word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "7 semesters and 210 ECTS for Duales myStudium, word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "36 months full-time in the Fernstudium is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "48 months (Teilzeit I) and 72 months (Teilzeit II) are both in the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Both dual models take 7 semesters, as both quotes say.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Counselling and educational work in youth and family services is in the BA quote. It is credited to the Bundesagentur, not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Median pay of 4.997 € for highly complex work is in the quote. The publisher and 'Stand 2025' match the fact's publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both further-study fields are in the BA quotes, credited to the Bundesagentur and marked 'weiterführend'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "'fachwissenschaftliche Grundlagen' is in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Intercultural and business skills are in the contents quote. 'Kompetenzen' is IU's own word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote says you can enter the Bachelor programme without Abitur based on professional qualification. The answer starts with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The quote gives this training plus work experience as the condition, but 'etwa' suggests there are other routes the quote doesn't name. Drop 'etwa'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s49",
+    "reason": "399 € per month is the regular full-time price (price_kind regular), and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "344 € and 259 € per month are the regular Teilzeit I and II prices, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "0 € in the Duales Studium because the practice partner pays the fees is word for word from the quote, and the sentence is limited to that model.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

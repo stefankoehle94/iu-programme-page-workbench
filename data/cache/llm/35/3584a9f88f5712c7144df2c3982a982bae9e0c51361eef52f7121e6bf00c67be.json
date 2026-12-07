@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Als framing markiert, verspricht aber einen sicheren Job (Karriere-Garantie), und kein Fakt belegt das. Garantie streichen oder als Faktsatz mit einem belegten Karriere-Fakt schreiben.",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

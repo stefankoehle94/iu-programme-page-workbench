@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Outside-world fact stated as an IU outcome: the external quote only says that Sozialarbeiter*innen work in counselling (Beratung). It is not a promise about where graduates will work. Rewrite it as a typical field, e.g. „Sozialarbeiter*innen arbeiten zum Beispiel in der Beratung.“",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

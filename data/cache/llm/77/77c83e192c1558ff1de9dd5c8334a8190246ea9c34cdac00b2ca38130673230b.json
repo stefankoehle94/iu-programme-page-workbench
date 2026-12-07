@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Die Prüfung hat ergeben, dass die IUBH den Anforderungen des Wissenschaftsrats an eine Hochschule entspricht.",
+    "value": "Die IUBH entspricht den Anforderungen des Wissenschaftsrats an eine Hochschule"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Der Wissenschaftsrat spricht eine Akkreditierung für fünf Jahre aus.",
+    "value": "Der Wissenschaftsrat spricht eine Akkreditierung für fünf Jahre aus"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Die Hochschule ist seit Dezember 2018 systemakkreditiert.",
+    "value": "Die Hochschule ist seit Dezember 2018 systemakkreditiert"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Alle zuvor eingeführten Studiengänge sind vor ihrer Einführung durch externe Agenturen akkreditiert worden.",
+    "value": "Alle zuvor eingeführten Studiengänge sind vor ihrer Einführung durch externe Agenturen akkreditiert worden"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

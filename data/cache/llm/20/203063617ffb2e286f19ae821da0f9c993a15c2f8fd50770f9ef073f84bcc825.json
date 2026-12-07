@@ -1,0 +1,143 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Covers dual study with Abitur and both models without Abitur. Entry to the Fernstudium with Abitur is missing from this section.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s22",
+    "reason": "Matches the quote: Abitur or Fach-Abitur gives direct admission to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Fair paraphrase of 'viele Interessent*innen ohne Abitur … aufgrund ihrer beruflichen Qualifikation'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Matches the Fernstudium quote: at least 2 years of training, then at least 3 years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Matches the Fernstudium quote: a Meisterbrief or an Aufstiegsfortbildung also counts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Both quotes together back entry to the dual study without (Fach-)Abitur with a Meister:innenbrief.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Verbatim quote, scoped to the dual Bachelor; it answers the admission question for that model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote only covers the Fernstudium, but the sentence does not name it ('unser Bachelorstudium'). Add 'Im Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the quote, scoped to the dual study, and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Plainer paraphrase of the Fernstudium quote, scoped correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: the NC part is not addressed, and no quote says anything about an NC.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question (NC not addressed). The Fernstudium-only fact is also stated without naming the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: it is about admission, not about how applying works or about deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question about how applying works or deadlines. The Fernstudium-only fact is also stated without naming the model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question about preparing to apply to a practice company. The Fernstudium-only practice fact is also stated without naming the model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question about what the application portal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question about the application portal. The Fernstudium-only fact is also stated without naming the model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question: the NC part is not addressed, and no quote says anything about an NC.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Doesn't answer the question (NC not addressed). The Fernstudium-only fact is also stated without naming the model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "Both contents are named in the quote; it answers what the programme covers.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both module names are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Ja-answer backed by the Fernstudium quote (Meisterbrief or Aufstiegsfortbildung), scoped correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Matches the dual-study quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Regular prices of 259 € (Teilzeit II) and 399 € (Vollzeit) with price_kind regular, and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Matches the quote: 0 € because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "fix": "Schreib einen ganzen Satz, z. B. „Im Fernstudium kannst Du Dein Wissen in einem Praktikum (30 ECTS-Punkte) vertiefen.“",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

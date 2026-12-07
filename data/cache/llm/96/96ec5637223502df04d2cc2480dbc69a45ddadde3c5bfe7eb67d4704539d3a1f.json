@@ -1,0 +1,503 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names job fields and roles and gives the median pay from the BA.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: no NC, three campus cities, start dates, start any time and a trial month for the Fernstudium.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Costs are clear (0€ dual, regular Fernstudium prices), but the section never says how long the Duales Studium takes (7 Semester) or how long the Fernstudium Vollzeit takes (36 Monate).",
+    "section": "cost_time"
+   },
+   {
+    "answer": "partly",
+    "reason": "Covers only the routes without Abitur; the normal route with Abitur/Fachabitur and 'kein NC' appear only in other sections.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Names modules, the Schwerpunkt, the Wahlpflichtbereiche and the optional semester abroad.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives only ECTS points and what one point means; it says nothing on accreditation or state recognition, so 'anerkannt?' stays open.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only lists the page's topics and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Invitation plus a list of topics, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Question and invitation only.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "'Dann schau auf Deinen beruflichen Weg' suggests your work history can get you admitted, which is an admission claim; keep it a pure question or invitation.",
+    "topic": "on_topic",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "A question to someone who has a job, so it is about studying alongside work; it makes no checkable claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "About a new direction; invitation only.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Question about costs and funding, with no amount or claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names Bachelor of Arts Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Both study model pages are cited.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote lists Virtuelles Duales Studium and Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "BA quote names Prävention und Gesundheitsförderung as tasks; publisher named correctly; general job fact, not an IU promise.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Same BA quote names Gesundheitsberichterstattung und Evaluation.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote (shortened list, 'etwa' kept).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Amount, job title, publisher and Stand 2025 all match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Plain paraphrase of the BA median definition.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Matches the quote 'keiner unserer Studiengänge ist mit NC belegt'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Locations and model match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Dates match the dual start quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Matches 'jederzeit zu Deinem Wunschtermin'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Matches 'teste uns 1 Monat unverbindlich' for Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Two days per week in Lehrveranstaltungen is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Small groups on site, sometimes live video, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "myCampus online platform for Fernstudium is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Skripte, E-Books and Lernvideos are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Integriertes Praktikum or praxisnahe Module, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "0€ and the Praxispartner paying the fees, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "72 vs 36 months and regular 259 € vs 399 € back the comparison; the price is labelled regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote only says IU offers its own scholarships such as the IU Stipendium; 'Dein Studium … finanzieren' goes further and implies they cover your study. Write that the IU has its own scholarships, e.g. the IU Stipendium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s22",
+    "reason": "'oft' paraphrases 'viele Interessent*innen … die Möglichkeit'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Training and experience conditions match the Fernstudium quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Meisterbrief or Aufstiegsfortbildung, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Dual quotes list Meister:innenbrief as one way in without (Fach-)Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "All three contents are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Projektmanagement, Marketing and Ökonomie und Markt are in the two quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Matches the quote; the fact holds for all models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the quote on Wahlpflichtbereich A, B, C.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Optional Auslandssemester in Fernstudium, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "180 ECTS for Fernstudium, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "180 or 210 depending on the model, as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "KMK quote gives 25 to max. 30 hours per credit point; publisher named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the dual admission quote and answers part of who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Leaves out the quote's condition that the Fachhochschulreife needs both the school part and the practical part ('schulischer und praktischer Teil'); add it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Verbatim quote; it answers the admission requirements, but the NC part of the question stays open (see tone).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Verbatim Fernstudium admission quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both contents are in the quote, and it answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Module names as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Fernstudium quote names Meisterbrief or Aufstiegsfortbildung; it answers with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Matches the dual quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Regular prices 259 € (TZ II) to 399 € (VZ) with regular evidence; labelled regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "0€ and the Praxispartner paying, as quoted; it answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Bachelor of Arts is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171",
+    "reason": "Labelled 'alle Studienmodelle' but lists only the three dual variants, so the Fernstudium is missing; label it as the dual variants.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Duales Studium page cited.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Fernstudium page cited.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Regular price with evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "The Fernstudium start fact also holds for Teilzeit I.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Regular price with evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Regular price with evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Bachelor of Arts is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "reason": "Award name matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "reason": "Verbatim IU quote (tone issue listed separately).",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "reason": "Verbatim IU quote (tone issue listed separately).",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa",
+    "reason": "Verbatim IU quote (tone issue listed separately).",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+    "reason": "Matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+    "reason": "Dates as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893",
+    "reason": "myCampus as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 months as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_gesundheitsmanagement_brochure_contents_all_54b582",
+    "reason": "Brochure contents as quoted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_gesundheitsmanagement_contact_channels_all_ad0c82",
+    "reason": "Contact channels as quoted.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Du bist das strategische Mastermind im Gesundheitswesen",
+    "fix": "Rolle sachlich beschreiben: „Du sammelst Kennzahlen und entwickelst daraus Handlungsempfehlungen.“ Kein Mastermind, keine Exzellenz.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "bist Du der Dreh- und Angelpunkt für frische Ideen",
+    "fix": "Nur die Aufgaben nennen, etwa Projektmanagement und die Umsetzung von Gesetzesänderungen, ohne Werbeversprechen.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "Bereite Dich darauf vor, die Zukunft des Pflegesektors aktiv mitzugestalten.",
+    "fix": "Satz streichen; die Aufgaben (Abläufe organisieren, rechtliche Verantwortung) reichen.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "Gesundheitsmanagement im Studium:",
+    "fix": "Als normalen Satz schreiben: „Was kostet es, Gesundheitsmanagement zu studieren, und wie finanzierst Du es?“",
+    "id": "hook:cost",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dual gibt es auch",
+    "fix": "Klarer: „Das Duale Studium gibt es auch als Virtuelles Duales Studium und als Duales myStudium.“",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "dauert Teilzeit II länger als Vollzeit, kostet aber regulär weniger im Monat",
+    "fix": "Die Zahlen nennen: Teilzeit II dauert 72 statt 36 Monate und kostet regulär 259 € statt 399 € im Monat.",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit allgemeiner Hochschulreife",
+    "fix": "Die Frage nach dem NC zuerst beantworten: mit „Nein, keiner der Studiengänge an der IU hat einen NC.“ beginnen, dann die Voraussetzungen nennen. Der Satz wiederholt außerdem s36 wörtlich.",
+    "id": "s45",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Nicht in der Wir-Form der IU schreiben: „in das Bachelorstudium der IU“.",
+    "id": "s46",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle):",
+    "fix": "Deutsches Label ohne Technikwort, z. B. „Auszeichnung: Top Hochschule 2026“.",
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

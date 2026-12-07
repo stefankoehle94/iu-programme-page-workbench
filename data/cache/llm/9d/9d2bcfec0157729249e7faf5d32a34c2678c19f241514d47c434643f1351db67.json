@@ -1,0 +1,165 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "It says the dual study costs 0€ and compares the Fernstudium models, but names no monthly amount and no duration in months; add the regular prices and the months.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "partly",
+    "reason": "It covers the ways in without Abitur in detail, but not the standard way in with Abitur or Fachabitur.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question about studying without Abitur; it makes no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "A question about a new career direction; it makes no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote says dual students pay 0€ because the Praxispartner covers the fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "72 vs 36 months and the regular 259 € vs 399 € per month are in the cited quotes, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote says the IU offers its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "„oft“ paraphrases the quote's „viele Interessent*innen“; entry via professional qualification is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Fernstudium quote: at least 2 years of training, then at least 3 years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Quote accepts a Meisterbrief or an Aufstiegsfortbildung as the alternative.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The dual quotes list the Meister:innenbrief as one way in without (Fach-)Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "doesn't answer the question: the quote backs myCampus access but says nothing about attendance; say directly whether attendance is required.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "doesn't answer the question: on-site classes on two days are backed, but whether attendance is mandatory isn't said.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Quote: with Abitur or Fach-Abitur you can be admitted directly to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Quote names Hochschulreife or Fachhochschulreife (schulischer und praktischer Teil) for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Quote: „sofort und ohne Prüfung“; s37 sets the Fernstudium context.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The regular price of 399 €/month for Vollzeit is labelled regulär and backed by price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The regular prices of 344 € (Teilzeit I) and 259 € (Teilzeit II) are labelled regulär and backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "doesn't answer the question: it asks about pay from the Praxispartner, the sentence gives a general median salary for the job; answer the question or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "doesn't answer the question: BAföG for first degrees isn't funding for parents in the Fernstudium; answer the parents part or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "doesn't answer the question: digital scripts and e-books are not an online library; answer whether there is one.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "doesn't answer the question: the quote only lists the subject as a further study option; it doesn't say whether a Master without a Bachelor is possible.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Both contents are named in the quote, along with „unter anderem“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Both modules are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "The Fernstudium quote names a Meisterbrief or an Aufstiegsfortbildung as a way in.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The dual quote: at least 2 years of training and at least 3 years of work in the trained job.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The range „zwischen 259 € und 399 €“ claims to cover every Zeitmodell, but only two models are cited; also cite Teilzeit I (344 €) or name the models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s50",
+    "reason": "Quote: 0€ in the dual study, because the Praxispartner covers the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Fernstudium steht",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen und dann sagen, ob Anwesenheit Pflicht ist.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

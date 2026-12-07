@@ -1,0 +1,160 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Covers admission with Abitur or Fachabitur, and without Abitur through work qualification or a Meisterbrief, for both study models.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question about studying without Abitur. It makes no claim and fits the topic.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote says that with Abitur or Fach-Abitur you can be admitted directly to the dual Bachelor's programme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote only counts a Fachabitur that has both the school part and the practical part. Add that condition („schulischer und praktischer Teil“).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "Both quotes accept a Meisterbrief or an Aufstiegsfortbildung for the Fernstudium without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Matches the quote: a training of at least two years plus at least three years of work experience. The next sentence (s23) adds „im erlernten Beruf“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "The quote says the work experience must be in the trained job („im erlernten Beruf“).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question. The question asks for locations, but the sentence only names the study models. Name the locations, or move the sentence under a question about study models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Matches the quote and is limited to the dual Bachelor's programme. It answers part of the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote names the fachgebundene Hochschulreife for starting without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question. The question asks what recognition of prior learning brings, but the sentence is about career fields for Betriebswirte. Move it or answer the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. A pay figure is no answer to what recognition of prior learning brings. Move the sentence to the career section.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question. The question asks who can help with choosing a programme, but the sentence is about admission. Answer with the advice options, or remove it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question. It is about admission, not about who can help with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question. It gives a general BAföG fact, not funding for parents in the Fernstudium. Answer the question or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question. It is about admission, not about what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question. It is about admission, not about what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote word for word and answers the admission part. The NC part of the question stays open.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Matches the quote word for word and answers the admission part.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Matches the quote word for word and answers the question for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Matches the quote word for word and answers the question for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The quote says people without Abitur can start based on their work qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the Fernstudium quote: at least two years of training, then at least three years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The Duales Studium quote names the Meister:innenbrief as a way in without Abitur.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "auch BWL studieren ohne Abitur",
+    "fix": "Natürliche Wortstellung: „Im Fernstudium kannst Du auch ohne Abitur BWL studieren, etwa mit …“",
+    "id": "s21",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Medianentgelt",
+    "fix": "Begriff mit der Definition erklären: Der Median ist der mittlere Wert – die Hälfte verdient weniger, die andere Hälfte mehr.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Allgemein fördert der Staat",
+    "fix": "Die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen und dann die Förderung nennen.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit allgemeiner Hochschulreife",
+    "fix": "Die Frage „Gibt es einen NC?“ mit „Ja“ oder „Nein“ eröffnen, danach die Voraussetzungen nennen.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

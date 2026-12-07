@@ -1,0 +1,148 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Der Abschnitt nennt laut BA Berufsfelder, Einsatzorte und das Medianentgelt und erklärt den Median.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die Kosten sind klar genannt (Fernstudium regulär, dual 0 €, Stipendien). Zur Dauer heißt es nur „Teilzeit II dauert länger als Vollzeit“, ohne Monate. Fix: die Dauer der Zeitmodelle nennen (z. B. 36 und 72 Monate).",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s4",
+    "reason": "Prävention und Gesundheitsförderung stehen im BA-Zitat als Aufgaben von Gesundheitsmanager*innen, und der Satz nennt die BA als Herausgeberin.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Gesundheitsberichterstattung und Evaluation stehen im selben BA-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Das Zitat nennt Betriebe, Schulen und Gemeinden. Das „etwa“ deckt ab, dass Kindergärten fehlen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Das Zitat nennt 5.651 € Medianentgelt für „Gesundheitsmanager/in“. Herausgeberin (BA) und Stand (2025) stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Der Satz gibt die BA-Definition des Medians (50 % verdienen weniger) richtig wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "„ab 259 €“ erklärt 259 € zum niedrigsten Preis im ganzen Fernstudium. Zitiert ist aber nur Teilzeit II. Fix: Zeitmodell nennen („in Teilzeit II regulär 259 €“) oder alle Zeitmodelle zitieren. Der Teil zu den 0 € im Dualen Studium ist belegt.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s20",
+    "reason": "Das Zitat sagt: Der Praxispartner übernimmt die Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "72 statt 36 Monate und 259 € statt 399 € regulär: Laut Zitaten dauert Teilzeit II länger und kostet weniger.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Das Zitat nennt eigene Stipendien der IU, etwa das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: Gefragt ist nach Pflegeausbildung ohne (Fach-)Abitur, der Satz spricht über den Einstieg mit Hochschulreife. Fix: die Zulassung ohne Abitur mit einem passenden zitierten Fakt beantworten.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Das ist der Wortlaut des Zitats zur dualen Zulassung mit Abitur oder Fach-Abitur, und er beantwortet „Wer kann an der IU studieren?“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Das Zitat sagt: mit Hochschul- oder Fachhochschulreife sofort und ohne Prüfung ins Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Vollzeit kostet regulär 399 € im Monat (price_kind regular). Damit ist die Frage nach Studiengebühren beantwortet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Teilzeit I 344 € und Teilzeit II 259 €, beide als regulärer Preis pro Monat belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: Gefragt ist nach dem Fernstudium mit Pflegeausbildung ohne (Fach-)Abitur, der Satz spricht über die duale Zulassung mit Abitur. Fix: die Voraussetzungen ohne Abitur im Fernstudium nennen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: Der Satz beschreibt den Einstieg mit Hochschulreife, gefragt ist nach dem Weg ohne (Fach-)Abitur mit Pflegeausbildung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "„399 € mtl.“ belegt, dass Du in Vollzeit monatlich regulär 399 € zahlst. Das beantwortet die Frage nach Raten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question: Der Satz sagt nur allgemein, was BAföG fördert, aber nicht, ob dual Studierende Anspruch haben. Fix: einen Fakt zum BAföG im dualen Studium zitieren oder die Frage streichen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Beide Inhalte stehen im Zitat, und „unter anderem“ ist übernommen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Beide Module stehen wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Das Zitat nennt für das Fernstudium Meisterbrief oder Aufstiegsfortbildung als Weg ohne Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Das Zitat nennt für das Duale Studium: mindestens zweijährige Ausbildung und mindestens drei Jahre Berufserfahrung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "„zwischen 259 € und 399 € je nach Zeitmodell“ behauptet die volle Preisspanne. Zitiert sind aber nur Teilzeit II und Vollzeit. Fix: auch den Preis von Teilzeit I zitieren, damit die Spanne belegt ist.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s50",
+    "reason": "Das Zitat sagt: 0 €, weil der Praxispartner die Studiengebühren übernimmt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Fernstudium gilt:",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen und dann den Weg ohne Abitur nennen.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

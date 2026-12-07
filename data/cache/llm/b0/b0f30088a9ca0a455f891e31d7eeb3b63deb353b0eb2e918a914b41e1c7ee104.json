@@ -1,0 +1,148 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt die Zulassung mit Abitur oder Fachabitur für beide Studienmodelle und die Wege ohne Abitur (Ausbildung plus Berufserfahrung, Meisterbrief, Aufstiegsfortbildung).",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s20",
+    "reason": "Abitur oder Fach-Abitur → direkte Zulassung zum dualen Bachelor steht so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Hochschulreife bzw. Fachhochschulreife (schulischer und praktischer Teil), Einstieg sofort und ohne Prüfung im Fernstudium: entspricht dem Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "„oft“ gibt „viele Interessent*innen … die Möglichkeit“ sinngemäß wieder; berufliche Qualifikation steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Zweijährige Ausbildung plus drei Jahre Berufserfahrung im erlernten Beruf ist eine der genannten Voraussetzungen; „etwa“ markiert es als Beispiel.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Meisterbrief oder Aufstiegsfortbildung wird laut Zitat für das Fernstudium akzeptiert.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: Die Frage betrifft Fernstudium mit 47 und Anrechnung, der Satz nennt die Dauer des Dualen Studiums. Ersetze ihn durch eine Antwort zu Anrechnung/Fernstudium oder streiche ihn hier.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: Dauer des Dualen myStudiums hat nichts mit Fernstudium mit 47 oder Anrechnung zu tun. Verschiebe oder streiche den Satz.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Verzicht auf NC steht wörtlich im Zitat und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Monatliche Gebühren im Fernstudium sind als reguläre Preise belegt und der Satz sagt „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "399 €, 344 € und 259 € sind die regulären Monatspreise für Vollzeit, Teilzeit I und Teilzeit II und als regulär benannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: Gefragt ist nach mehreren Praxispartnern, der Satz beschreibt die Wahl zwischen Praktikum und Wahlpflichtmodulen im Fernstudium. Außerdem sagt das Zitat „Modulen des Wahlpflichtbereichs D“, nicht frei wählbare „Wahlmodule“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: Gefragt ist nach Förderung speziell für Eltern im Fernstudium, der Satz nennt nur das BAföG für die erste Ausbildung allgemein.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "36 Monate in Vollzeit im Fernstudium steht im Zitat und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "48 Monate in Teilzeit I und 72 Monate in Teilzeit II stehen in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Beide dualen Modelle dauern laut Zitaten 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Erziehungs- und Beratungsarbeit in der Jugend- und Familienhilfe steht im Zitat und wird klar der Bundesagentur für Arbeit zugeschrieben, nicht als IU-Versprechen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Medianentgelt von 4.997 € für hoch komplexe Tätigkeiten mit Herausgeber und Stand 2025 wie im Fakt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Coaching, Beratung, Supervision und Psychosoziale Beratung und Therapie stehen als weiterführende Möglichkeiten in den Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Fachwissenschaftliche Grundlagen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Interkulturelle und betriebswirtschaftliche Kompetenzen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Einstieg ohne Abitur über berufliche Qualifikation ist laut Zitat möglich; „passender“ gibt die Bedingung wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Zweijährige Ausbildung und drei Jahre Berufserfahrung in Vollzeit für das Fernstudium wie im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Regulärer Monatspreis von 399 € für Vollzeit ist belegt und als regulär benannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Regulär 344 € für Teilzeit I und 259 € für Teilzeit II wie in den Belegen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "0 € im Dualen Studium, weil der Praxispartner die Gebühren übernimmt, steht im Zitat.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "180 ECTS-Punkte",
+    "fix": "Erkläre ECTS kurz mit der Definition: Für einen Leistungspunkt rechnet man laut Kultusministerkonferenz mit 25 bis 30 Stunden Arbeit.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

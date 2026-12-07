@@ -1,0 +1,13 @@
+{
+  "id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+  "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+  "fetched_at": "2026-12-07T12:54:56Z",
+  "hash": "sha256:7cda8dc0cbab664a956868240cd8901f7f87e8e26569deee54e8efc55382136e",
+  "tier": 1,
+  "programme": "wirtschaftspsychologie",
+  "role": "variant",
+  "model": "duales-studium",
+  "variant": "dms",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

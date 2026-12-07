@@ -1,0 +1,275 @@
+{
+  "programme": "psychologie",
+  "decided_at": "2026-12-07T12:10:55Z",
+  "keywords": [
+    {
+      "keyword": "psychologie studieren",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": 14800,
+      "volume_source": "dataforseo",
+      "target": "title",
+      "section": "head",
+      "priority": "primary",
+      "source": "template:{name} studieren",
+      "must_appear": true,
+      "decision_id": "d_6a64684a21bd",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "psychologie studium",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": 14800,
+      "volume_source": "dataforseo",
+      "target": "h1",
+      "section": "head",
+      "priority": "primary_variant",
+      "source": "template:{name} studium",
+      "must_appear": true,
+      "decision_id": "d_813707d1635f",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "psychologie studieren ohne abitur",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": 720,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "admission",
+      "priority": "secondary",
+      "source": "template:{name} studieren ohne abitur",
+      "must_appear": true,
+      "decision_id": "d_343f876c674f",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
+    },
+    {
+      "keyword": "psychologie studium start",
+      "topic": "time_model",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "cost_time",
+      "priority": "secondary",
+      "source": "template:{name} studium start",
+      "must_appear": true,
+      "decision_id": "d_3a92e7989ead",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab",
+        "f_src_iu-de_duales-studium_studienmodell_study_start_Duales-Studium_f597a9"
+      ]
+    },
+    {
+      "keyword": "psychologie fernstudium",
+      "topic": "study_model",
+      "search_intent": "commercial",
+      "volume": 3600,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "models",
+      "priority": "secondary",
+      "source": "template:{name} fernstudium",
+      "must_appear": true,
+      "decision_id": "d_8ed85ccdcc53",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "psychologie berufsfelder",
+      "topic": "career",
+      "search_intent": "informational",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "why",
+      "priority": "secondary",
+      "source": "template:{name} berufsfelder",
+      "must_appear": true,
+      "decision_id": "d_0b2003be8eac",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bf8dd3",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_f38b7b",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_5ea8ea",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_018460"
+      ]
+    },
+    {
+      "keyword": "psychologie studium ohne nc",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": 590,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:{name} studium ohne nc",
+      "must_appear": false,
+      "decision_id": "d_e8c43f2122af",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+      ]
+    },
+    {
+      "keyword": "Kann ich Psychologie ohne Abitur studieren?",
+      "topic": "admission",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "faq",
+      "section": "admission",
+      "priority": "long_tail",
+      "source": "template:Kann ich {Name} ohne Abitur studieren?",
+      "must_appear": true,
+      "decision_id": "d_51c184d3c48e",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      ]
+    },
+    {
+      "keyword": "psychologie fernstudium kostenlos testen",
+      "topic": "cost",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "cta",
+      "section": "contact",
+      "priority": "long_tail",
+      "source": "template:{name} fernstudium kostenlos testen",
+      "must_appear": false,
+      "decision_id": "d_558d9d2ded68",
+      "fact_ids": [
+        "f_src_iu-de_finanzielles_kosten_trial_month_Duales-Studium_f7f0c1",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
+      ]
+    },
+    {
+      "keyword": "psychologie studium neben dem beruf",
+      "topic": "time_model",
+      "search_intent": "transactional",
+      "volume": null,
+      "volume_source": "none",
+      "target": "section",
+      "section": "cost_time",
+      "priority": "long_tail",
+      "source": "template:{name} studium neben dem beruf",
+      "must_appear": false,
+      "decision_id": "d_cf383c645a3d",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc"
+      ]
+    },
+    {
+      "keyword": "psychologie studium kosten",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": 170,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "cost_time",
+      "priority": "long_tail",
+      "source": "template:{name} studium kosten",
+      "must_appear": false,
+      "decision_id": "d_5f0a3a11da4e",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
+    },
+    {
+      "keyword": "psychologie bachelor",
+      "topic": "basics",
+      "search_intent": "commercial",
+      "volume": 480,
+      "volume_source": "dataforseo",
+      "target": "meta",
+      "section": "head",
+      "priority": "long_tail",
+      "source": "template:{name} bachelor",
+      "must_appear": false,
+      "decision_id": "d_a54b2f514ff6",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf"
+      ]
+    },
+    {
+      "keyword": "psychologie online studieren",
+      "topic": "study_model",
+      "search_intent": "commercial",
+      "volume": 320,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "models",
+      "priority": "long_tail",
+      "source": "template:{name} online studieren",
+      "must_appear": false,
+      "decision_id": "d_a031f6def07a",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ]
+    },
+    {
+      "keyword": "Was kostet das Studium Psychologie?",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "faq",
+      "section": "cost_time",
+      "priority": "long_tail",
+      "source": "template:Was kostet das Studium {Name}?",
+      "must_appear": true,
+      "decision_id": "d_c65474cdc78d",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ]
+    },
+    {
+      "keyword": "psychologie studium finanzieren",
+      "topic": "cost",
+      "search_intent": "commercial",
+      "volume": null,
+      "volume_source": "dataforseo",
+      "target": "section",
+      "section": "cost_time",
+      "priority": "long_tail",
+      "source": "template:{name} studium finanzieren",
+      "must_appear": false,
+      "decision_id": "d_e59005e5fa91",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_63f484",
+        "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_e0fdaa",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_funding_Fernstudium_5f92a2",
+        "f_src_iu-de_finanzielles_kosten_funding_all_8b4188",
+        "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names fields of work (BA) and three concrete IU career roles.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: no NC, start dates, trial month, many locations incl. Virtueller Campus.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "yes",
+    "reason": "0 € dual, regular monthly prices per Fernstudium model, durations in the table, IU Stipendium.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers Abitur/Fachabitur and routes without Abitur for both dual and Fernstudium.",
+    "section": "admission"
+   },
+   {
+    "answer": "partly",
+    "reason": "Only general areas and specialisation options; no modules or concrete subjects a reader could picture.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives ECTS points and their workload but nothing on state recognition or accreditation of the degree.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Topic list only, no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Names topics the page covers, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "General description of the field, no number, admission, cost or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "Question about studying without Abitur; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Question about studying while having a job; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Addresses someone looking for a new direction; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Question about costs and funding; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names Bachelor of Arts Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Quote: je nach Studienort Duales Studium oder Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote 'IU Fernstudium | Bachelor Soziale Arbeit' backs the Fernstudium offer.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Matches BA quote, attributed to Bundesagentur für Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Fields listed with z.B. in the BA quote; follows the attribution in s4.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches BA quote on pedagogical tasks at Kitas, Horten, Schulen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Near-verbatim quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote: jederzeit zu Deinem Wunschtermin, Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote: teste uns 1 Monat unverbindlich, Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Quote: 2x im Jahr, 1. April, 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "All named locations and the Virtueller Campus are in the quote; 'etwa' marks a selection.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Quote: zwei Tage pro Woche am Campus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Quote: vereinzelt online per Live-Videokonferenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Quote: Online-Studium with digitale Lernmaterialien and Fallanalysen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote names reflexive Aufgaben and praxisbezogene Projekte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Paraphrase of the practice quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote: 0€, Praxispartner übernimmt Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Durations 48/72 > 36 months and regular prices 344/259 < 399 € are in the cited quotes with regular evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote: IU hält eigene Stipendien bereit, wie das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Quote: Abitur or Fach-Abitur, direkt zum dualen Bachelorstudium zugelassen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote: Hochschulreife or Fachhochschulreife (schulischer und praktischer Teil), sofort und ohne Prüfung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "'oft' matches 'viele Interessent*innen'; berufliche Qualifikation in quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "'etwa' reflects 'eine der folgenden Voraussetzungen'; conditions match.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Quote: akzeptieren auch Meisterbrief oder Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Matches contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Specialisations in quote, 'unter anderem' kept.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Remaining specialisations from the same quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Quote: Auslandssemester optional, Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Both quotes give 180 ECTS for Fernstudium and Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Quote: Duales myStudium 210 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "KMK quote: 25 – max. 30 Stunden per Leistungspunkt; publisher named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Verbatim quote; answers which practice parts the Fernstudium has.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "No NC per quote; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question in full: says 'Ja' only for the Fernstudium and never says who pays; add that in the Duales Studium the Praxispartner pays (0 € for you).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Regular prices 399/344/259 € with regular evidence; 'regulär' stated.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: it asks how to find a Praxisunternehmen, the answer repeats the Fernstudium choice between Praktikum and Wahlpflichtbereich D.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Verbatim quote; answers duration.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Verbatim quote; answers duration.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Quote: Vollzeit 36 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Quotes: Teilzeit I 48, Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Both quotes say 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "BA quote, attributed, not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Value 4.997 €, publisher and Stand 2025 match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both BA next_degree quotes say these fields are 'weiterführend'; attributed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Contents quote names fachwissenschaftliche Grundlagen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Contents quote: interkulturelle und betriebswirtschaftliche Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Quote: ohne Abitur via berufliche Qualifikation; opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Matches Fernstudium quote incl. Vollzeit condition.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Regular price 399 € with regular evidence, labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Regular prices 344/259 € with regular evidence, labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Quote: 0€, Praxispartner übernimmt Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "Quote names Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Quote names IU Duales Studium for the Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Quote names IU Fernstudium for the Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "Quote: 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "Quote: 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € is the struck-through regular price; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € is the struck-through regular price; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € is the struck-through regular price; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "Quote: 180 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "Quote: 210 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "Quote: 180 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "Quote: 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "Quote: 1. April, 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Regular price 344 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Regular price 259 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Regular price 399 € with regular evidence and label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "Quote: 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "Quote names Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "Labelled '(alle Studienmodelle)' but the 0 € fact holds only for the Duales Studium; the Fernstudium costs 259–399 € a month. Scope the label to Duales Studium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_soziale-arbeit_award_all_f8046e",
+    "reason": "Quote: Award Top Hochschule 2026.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_16941e",
+    "reason": "Labelled '(alle Studienmodelle)' but the trial month is a Fernstudium fact; scope the label to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_809938",
+    "reason": "Repeats the IU quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_27c89a",
+    "reason": "Repeats the IU quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_soziale-arbeit_career_roles_all_63403f",
+    "reason": "Repeats the IU quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+    "reason": "Matches quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "Quote: 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "Quote: 1. April, 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "Quote: 0€, Praxispartner übernimmt Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+    "reason": "All four elements in quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_soziale-arbeit_brochure_contents_all_54b582",
+    "reason": "Verbatim brochure contents.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_soziale-arbeit_contact_channels_all_ad0c82",
+    "reason": "Verbatim contact channels.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "die Kosten der Studiengebühren",
+    "fix": "Schreib einfach „Deine Studiengebühren“.",
+    "id": "s17",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "je nach Zeitmodell bei 399 €, 344 € oder 259 € monatlich",
+    "fix": "Ordne die Preise zu: „in Vollzeit 399 €, in Teilzeit I 344 €, in Teilzeit II 259 € im Monat“.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "mind. zweijährige",
+    "fix": "Schreib „mindestens“ aus statt „mind.“.",
+    "id": "s48",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "In Teilzeit dauert das Fernstudium länger, der reguläre Monatspreis ist dafür niedriger als in Vollzeit.",
+    "fix": "Nenn die Zahlen: 36, 48 oder 72 Monate bei regulär 399, 344 oder 259 € im Monat.",
+    "id": "s18",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle):",
+    "fix": "Ersetz das technische Feldlabel durch „Auszeichnung:“.",
+    "id": "proof:f_src_iu-de_bachelor_soziale-arbeit_award_all_f8046e",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "trial_month (alle Studienmodelle):",
+    "fix": "Ersetz das technische Feldlabel durch „Probemonat im Fernstudium:“.",
+    "id": "note:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_trial_month_Fernstudium_16941e",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Teilzeit II: 72 Monate (Teilzeit II)",
+    "fix": "Streich die doppelte Angabe: „Teilzeit II: 72 Monate“.",
+    "id": "card:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

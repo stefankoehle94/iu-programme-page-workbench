@@ -1,0 +1,1217 @@
+{
+  "programme": "wirtschaftspsychologie",
+  "title": "Wirtschaftspsychologie studieren: Inhalte, Kosten, Berufe",
+  "meta_description": "Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.",
+  "h1": "Wirtschaftspsychologie studieren",
+  "h1_subline": "Bachelor · B.Sc.",
+  "h1_fact_ids": [
+    "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+  ],
+  "fact_box": [
+    {
+      "field": "degree",
+      "label": "Abschluss",
+      "model": null,
+      "value": "B.Sc.",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": null,
+      "value": "Duales myStudium",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Duales myStudium",
+      "value": "Duales myStudium",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
+    },
+    {
+      "field": "study_models",
+      "label": "Angebotene Studienmodelle",
+      "model": "Fernstudium",
+      "value": "Fernstudium",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    },
+    {
+      "field": "price",
+      "label": "Regulärer Preis pro Monat",
+      "model": "Duales Studium",
+      "value": "0€",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "heading": null,
+      "sentences": [
+        {
+          "id": "s1",
+          "text": "Wirtschaftspsychologie studierst Du mit dem Abschluss B.Sc.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+          ]
+        },
+        {
+          "id": "s2",
+          "text": "Es gibt das Duale myStudium und das Fernstudium in Vollzeit oder Teilzeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "why",
+      "heading": "Was machst Du nach dem Studium Wirtschaftspsychologie?",
+      "sentences": [
+        {
+          "id": "s3",
+          "text": "Typische Berufsfelder in der Wirtschaftspsychologie sind laut Bundesagentur für Arbeit Personalwesen, Forschung und Erwachsenenbildung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f",
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b",
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3"
+          ]
+        },
+        {
+          "id": "s4",
+          "text": "Laut Bundesagentur für Arbeit wenden Wirtschaftspsychologen und Wirtschaftspsychologinnen psychologisches Wissen auf wirtschaftliche Fragen an.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff"
+          ]
+        },
+        {
+          "id": "s5",
+          "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Wirtschaftspsychologen und -psychologinnen 5.314 €.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+          "type": "fact",
+          "fact_ids": [
+            "term:median"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "why_iu",
+      "heading": "Warum Wirtschaftspsychologie an der IU?",
+      "sentences": [
+        {
+          "id": "s7",
+          "text": "Ein Studium ohne NC: Die IU verzichtet ganz bewusst auf einen Numerus Clausus.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "Im Fernstudium startest Du ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+          ]
+        },
+        {
+          "id": "s9",
+          "text": "Im Fernstudium kannst Du uns außerdem 1 Monat unverbindlich testen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
+          ]
+        },
+        {
+          "id": "s10",
+          "text": "Das Duale Studium ist vom kostenlosen Testmonat ausgenommen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_finanzielles_kosten_trial_month_Duales-Studium_f7f0c1"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "models",
+      "heading": "Welches Studienmodell passt zu Dir?",
+      "sentences": [
+        {
+          "id": "s11",
+          "text": "Wirtschaftspsychologie kannst Du im Fernstudium online studieren, mit Lehrveranstaltungen und Lernmaterialien im Online-Campus.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+          ]
+        },
+        {
+          "id": "s12",
+          "text": "Im Fernstudium findest Du auch das „Praktikum: Psychologische Anwendungsbereiche“.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_practice_Fernstudium_035af3"
+          ]
+        },
+        {
+          "id": "s13",
+          "text": "Im Dualen Studium lernst Du vor Ort am IU Campus, mit festen Terminen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062"
+          ]
+        },
+        {
+          "id": "s14",
+          "text": "Im Dualen Studium laufen Spezialisierungen in der Regel live virtuell, Wahlpflichtbereiche nutzen Fernstudienmodule.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c"
+          ]
+        },
+        {
+          "id": "s15",
+          "text": "Wirtschaftspsychologie gibt es als duales Studium im Modell Duales myStudium.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
+          ]
+        }
+      ],
+      "table": [],
+      "blocks": [
+        {
+          "model": "Fernstudium",
+          "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+          "sentence_ids": [
+            "s11",
+            "s12"
+          ]
+        },
+        {
+          "model": "Duales Studium",
+          "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+          "sentence_ids": [
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "model": "Duales myStudium",
+          "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+          "sentence_ids": [
+            "s15"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cost_time",
+      "heading": "Was kostet das Studium Wirtschaftspsychologie und wie lange dauert es?",
+      "sentences": [
+        {
+          "id": "s16",
+          "text": "Im Dualen Studium zahlst Du regulär 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48"
+          ]
+        },
+        {
+          "id": "s17",
+          "text": "Wenn Du Wirtschaftspsychologie in Teilzeit studierst, dauert das Fernstudium länger, kostet aber regulär weniger pro Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
+          ]
+        },
+        {
+          "id": "s18",
+          "text": "Um Dein Wirtschaftspsychologie-Studium zu finanzieren, gibt es eigene Stipendien wie das IU Stipendium.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+          ]
+        }
+      ],
+      "table": [
+        {
+          "model": "Fernstudium Teilzeit I",
+          "field": "duration",
+          "label": "Dauer",
+          "value": "48 Monate (Teilzeit I)",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+        },
+        {
+          "model": "Fernstudium Teilzeit I",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "344 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523"
+        },
+        {
+          "model": "Fernstudium Teilzeit I",
+          "field": "study_start",
+          "label": "Start",
+          "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        },
+        {
+          "model": "Fernstudium Teilzeit II",
+          "field": "duration",
+          "label": "Dauer",
+          "value": "72 Monate (Teilzeit II)",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
+        },
+        {
+          "model": "Fernstudium Teilzeit II",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "259 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+        },
+        {
+          "model": "Fernstudium Vollzeit",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "399 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+        },
+        {
+          "model": "Duales Studium",
+          "field": "price",
+          "label": "Regulärer Preis pro Monat",
+          "value": "0€",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+        }
+      ]
+    },
+    {
+      "key": "admission",
+      "heading": "Kann ich Wirtschaftspsychologie studieren?",
+      "sentences": [
+        {
+          "id": "s19",
+          "text": "Ja, mit Abitur oder Fachabitur (schulischer und praktischer Teil) steigst Du ohne Prüfung ins Fernstudium ein.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+          ]
+        },
+        {
+          "id": "s20",
+          "text": "Im Dualen Studium kannst Du damit direkt zugelassen werden, also mit Abitur oder Fach-Abitur.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+          ]
+        },
+        {
+          "id": "s21",
+          "text": "Ohne Abitur kannst Du im Fernstudium mit Berufsausbildung und Berufserfahrung studieren.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+          ]
+        },
+        {
+          "id": "s22",
+          "text": "Dafür zählen im Fernstudium mindestens zweijährige Ausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+          ]
+        },
+        {
+          "id": "s23",
+          "text": "Im Dualen Studium geht es ohne Abitur etwa mit Meisterbrief oder als staatlich geprüfte:r Techniker:in.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "content",
+      "heading": "Was lernst Du im Studium Wirtschaftspsychologie?",
+      "sentences": [
+        {
+          "id": "s24",
+          "text": "Du lernst psychologisches und betriebswirtschaftliches Fachwissen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_fa9cf2"
+          ]
+        },
+        {
+          "id": "s25",
+          "text": "Damit sollst Du Zusammenhänge in der Wirtschaft besser verstehen, deuten und gestalten können.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_fa9cf2"
+          ]
+        },
+        {
+          "id": "s26",
+          "text": "Themen sind unter anderem Psychologie und KI, Konsumentenverhalten sowie Organisationsentwicklung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_55e13f"
+          ]
+        },
+        {
+          "id": "s27",
+          "text": "Spezialisieren kannst Du Dich etwa auf Führung und Karriereplanung oder Psychologie der Kaufentscheidung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_specialisations_all_8b83cd"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "recognition",
+      "heading": "Ist das Studium Wirtschaftspsychologie anerkannt?",
+      "sentences": [
+        {
+          "id": "s28",
+          "text": "Im Fernstudium umfasst der B.Sc. 180 ECTS-Punkte.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+          ]
+        },
+        {
+          "id": "s29",
+          "text": "Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+          "type": "fact",
+          "fact_ids": [
+            "term:ects"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "lead",
+      "heading": "Hol Dir die Broschüre",
+      "sentences": [],
+      "table": []
+    },
+    {
+      "key": "faq",
+      "heading": "Häufige Fragen",
+      "sentences": [
+        {
+          "id": "s32",
+          "text": "Mit Abitur oder Fachabitur kannst Du im Fernstudium und im Dualen Studium einsteigen.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+          ]
+        },
+        {
+          "id": "s44",
+          "text": "Ja, ein Einstieg ins Bachelorprogramm ist aufgrund beruflicher Qualifikation auch ohne Abitur möglich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+          ]
+        },
+        {
+          "id": "s45",
+          "text": "Im Fernstudium akzeptiert die IU zum Beispiel einen Meisterbrief oder eine Aufstiegsfortbildung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+          ]
+        },
+        {
+          "id": "s46",
+          "text": "Regulär kostet das Fernstudium in Vollzeit 399 € im Monat.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+          ]
+        },
+        {
+          "id": "s47",
+          "text": "In Teilzeit I sind es regulär 344 € monatlich, in Teilzeit II 259 €.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+          ]
+        },
+        {
+          "id": "s48",
+          "text": "Im Dualen Studium liegt Dein regulärer Preis bei 0€, weil der Praxispartner zahlt.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Wer kann an der IU studieren?",
+          "sentence_ids": [
+            "s32"
+          ]
+        },
+        {
+          "question": "Kann ich Wirtschaftspsychologie ohne Abitur studieren?",
+          "sentence_ids": [
+            "s44",
+            "s45"
+          ]
+        },
+        {
+          "question": "Was kostet das Studium Wirtschaftspsychologie?",
+          "sentence_ids": [
+            "s46",
+            "s47",
+            "s48"
+          ]
+        }
+      ],
+      "table": []
+    },
+    {
+      "key": "contact",
+      "heading": "Noch Fragen?",
+      "sentences": [],
+      "table": []
+    }
+  ],
+  "cta": {
+    "label": "Studienplatz sichern",
+    "href": "#",
+    "places": [
+      "hero",
+      "cost_time",
+      "contact"
+    ],
+    "secondary": {
+      "label": "Studienbroschüre anfordern",
+      "href": "#",
+      "places": [
+        "hero",
+        "lead"
+      ]
+    },
+    "sticky_bar": false
+  },
+  "model_links": {
+    "Duales Studium": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+    "Duales myStudium": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+    "Fernstudium": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/"
+  },
+  "faq_plan": [
+    {
+      "id": "q_cb68f5bfdcb8",
+      "question": "Was bringt mir die Anerkennung meiner Vorleistungen?",
+      "fact_ids": [
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b",
+        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_b7ab16",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_0cf3ce"
+      ]
+    },
+    {
+      "id": "q_570bd0cb58c9",
+      "question": "Wer kann an der IU studieren?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ]
+    },
+    {
+      "id": "q_4d926a649775",
+      "question": "Ich bin unsicher bei der Studienwahl. Wer kann mir helfen?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ]
+    },
+    {
+      "id": "q_e6c8c1577dd6",
+      "question": "Was ist der Bewerbungsmappengenerator?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab",
+        "f_src_iu-de_duales-studium_studienmodell_study_start_Duales-Studium_f597a9"
+      ]
+    },
+    {
+      "id": "q_67b9f1e2dc5d",
+      "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+      "fact_ids": [
+        "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ]
+    },
+    {
+      "id": "q_3afb5fcdd6c5",
+      "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd"
+      ]
+    },
+    {
+      "id": "q_bbd1817df5d3",
+      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ]
+    },
+    {
+      "id": "q_65fae8d3a341",
+      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen? Gibt es einen NC?",
+      "fact_ids": [
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd"
+      ]
+    }
+  ],
+  "hero": {
+    "hook": {
+      "text": "Du willst verstehen, wie Menschen in der Wirtschaft denken und entscheiden?"
+    },
+    "chips": [
+      {
+        "label": "Abschluss",
+        "value": "B.Sc.",
+        "fact_ids": [
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+        ]
+      }
+    ],
+    "proof": [
+      {
+        "kind": "award",
+        "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_award_all_f8046e",
+        "label": "Award Top Hochschule 2026"
+      }
+    ],
+    "note": {
+      "text": "Fernstudium: 1 Monat unverbindlich testen",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
+    }
+  },
+  "model_cards": [
+    {
+      "model": "Duales myStudium",
+      "href": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+      "what": "",
+      "who": "",
+      "bullets": [],
+      "image": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
+      ],
+      "what_id": null,
+      "who_id": null,
+      "bullet_ids": []
+    },
+    {
+      "model": "Fernstudium",
+      "href": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+      "what": "Online-Campus mit Lernmaterialien, Lehrveranstaltungen und digitalen Services",
+      "who": "",
+      "bullets": [
+        "Teilzeit II: 72 Monate (Teilzeit II)",
+        "Teilzeit I: 48 Monate (Teilzeit I)"
+      ],
+      "image": "model:Fernstudium",
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+      ],
+      "what_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b",
+      "who_id": null,
+      "bullet_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+      ]
+    }
+  ],
+  "interactive": {
+    "kind": "finder",
+    "questions": []
+  },
+  "cost_time": {
+    "rows": [
+      {
+        "model": "Fernstudium",
+        "time_model": "Teilzeit I",
+        "duration": {
+          "value": "48 Monate (Teilzeit I)",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+        },
+        "weekly_hours": null,
+        "price": {
+          "value": "344 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523"
+        },
+        "start": {
+          "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        },
+        "fact_ids": [
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        ]
+      },
+      {
+        "model": "Fernstudium",
+        "time_model": "Teilzeit II",
+        "duration": {
+          "value": "72 Monate (Teilzeit II)",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
+        },
+        "weekly_hours": null,
+        "price": {
+          "value": "259 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+        },
+        "start": {
+          "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        },
+        "fact_ids": [
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        ]
+      },
+      {
+        "model": "Fernstudium",
+        "time_model": "Vollzeit",
+        "duration": null,
+        "weekly_hours": null,
+        "price": {
+          "value": "399 € mtl.",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+        },
+        "start": {
+          "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        },
+        "fact_ids": [
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
+        ]
+      },
+      {
+        "model": "Duales Studium",
+        "time_model": "",
+        "duration": null,
+        "weekly_hours": null,
+        "price": {
+          "value": "0€",
+          "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+        },
+        "start": null,
+        "fact_ids": [
+          "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+        ]
+      }
+    ]
+  },
+  "role_cards": [
+    {
+      "role": "Personalberater:in",
+      "text": "Als Personalberater:in bist Du Expert:in für Talente . Du rekrutierst passende Kandidat:innen, führst Bewerbungsgespräche sowie Einstellungstests durch und sorgst dafür, dass Unternehmen und Bewerber:innen perfekt zusammenfinden. Mit Deinem Wissen erstellst Du fundierte Personalgutachten und unterstützt Unternehmen dabei, die besten Köpfe für ihre Teams zu gewinnen. Dein Ziel: Menschen und Karrieren zusammenbringen - erfolgreich und mit Fingerspitzengefühl.",
+      "image": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_a9a2c4"
+      ]
+    },
+    {
+      "role": "Unternehmensberater:in",
+      "text": "Als Unternehmensberater:in nutzt Du Dein wirtschaftspsychologisches Know-how, um Unternehmen effizienter zu machen. Ob durch Mitarbeitermotivationstrainings, smarte Arbeitsplatzgestaltung oder die Evaluation der Mitarbeiterzufriedenheit – Du trägst aktiv dazu bei, Prozesse zu optimieren und das volle Potenzial von Teams auszuschöpfen. Dein Ziel: nachhaltige Lösungen schaffen und Unternehmen zukunftsfit machen.",
+      "image": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_12dfd9"
+      ]
+    },
+    {
+      "role": "Coach/Mediator:in",
+      "text": "Als Coach oder Mediator:in unterstützt Du Menschen und Organisationen dabei, ihre Potenziale zu entdecken und Konflikte zu lösen. Du begleitest sie bei der persönlichen Weiterentwicklung und hilfst, Kommunikations- und Arbeitsprozesse zu optimieren. Mit Deinem geschulten Wissen sorgst Du für nachhaltige Veränderungen und stärkst die Zusammenarbeit – immer mit dem Ziel, für alle Beteiligten die beste Lösung zu finden.",
+      "image": null,
+      "fact_ids": [
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_15fe74"
+      ]
+    }
+  ],
+  "lead": {
+    "contents": [
+      "Infos zu Studieninhalten & Wahlpflichtbereichen",
+      "Infos zu Karriereperspektiven",
+      "Infos zu Finanzierungsmöglichkeiten"
+    ],
+    "fact_ids": [
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_brochure_contents_all_54b582"
+    ]
+  },
+  "contact": {
+    "channels": [
+      {
+        "kind": "advice",
+        "label": "Studienberatung"
+      },
+      {
+        "kind": "callback",
+        "label": "Rückruf vereinbaren"
+      },
+      {
+        "kind": "email",
+        "label": "E-mail schreiben"
+      },
+      {
+        "kind": "phone",
+        "label": "Anrufen: +49 (0) 30 31198810"
+      },
+      {
+        "kind": "whatsapp",
+        "label": "Whatsapp schicken"
+      }
+    ],
+    "fact_ids": [
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_contact_channels_all_ad0c82"
+    ]
+  },
+  "variants": {
+    "slots": {
+      "hero_hook": {
+        "group": "interest",
+        "alternatives": {
+          "default": {
+            "text": "Du willst verstehen, wie Menschen in der Wirtschaft denken und entscheiden?"
+          },
+          "no_abitur": {
+            "text": "Du fragst Dich, ob Du Wirtschaftspsychologie ohne Abitur studieren kannst?"
+          },
+          "working_professional": {
+            "text": "Du möchtest neben dem Job Wirtschaftspsychologie in Teilzeit studieren?"
+          },
+          "career_changer": {
+            "text": "Du suchst eine neue berufliche Richtung rund um Menschen und Wirtschaft?"
+          },
+          "cost": {
+            "text": "Was kostet das Studium Wirtschaftspsychologie, und wie kannst Du es bezahlen?"
+          }
+        }
+      },
+      "slot_tool": {
+        "group": "interest",
+        "alternatives": {
+          "default": {
+            "kind": "finder",
+            "preset": {},
+            "block": {
+              "kind": "finder",
+              "questions": []
+            }
+          },
+          "no_abitur": {
+            "kind": "finder",
+            "preset": {
+              "abitur": "nein"
+            },
+            "block": {
+              "kind": "finder",
+              "questions": [],
+              "preset": {
+                "abitur": "nein"
+              }
+            }
+          },
+          "working_professional": {
+            "kind": "finder",
+            "preset": {
+              "working": "ja"
+            },
+            "block": {
+              "kind": "finder",
+              "questions": [],
+              "preset": {
+                "working": "ja"
+              }
+            }
+          },
+          "career_changer": {
+            "kind": "finder",
+            "preset": {},
+            "block": {
+              "kind": "finder",
+              "questions": [],
+              "preset": {}
+            }
+          },
+          "cost": {
+            "kind": "calculator",
+            "preset": {},
+            "block": {
+              "kind": "calculator",
+              "questions": [],
+              "rows": [
+                {
+                  "label": "Fernstudium Teilzeit I",
+                  "price": 344.0,
+                  "months": 48,
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+                    "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+                  ]
+                },
+                {
+                  "label": "Fernstudium Teilzeit II",
+                  "price": 259.0,
+                  "months": 72,
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+                    "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
+                  ]
+                }
+              ],
+              "preset": {}
+            }
+          }
+        },
+        "arm_blocks": {
+          "calculator": {
+            "kind": "calculator",
+            "questions": [],
+            "rows": [
+              {
+                "label": "Fernstudium Teilzeit I",
+                "price": 344.0,
+                "months": 48,
+                "fact_ids": [
+                  "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+                  "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
+                ]
+              },
+              {
+                "label": "Fernstudium Teilzeit II",
+                "price": 259.0,
+                "months": 72,
+                "fact_ids": [
+                  "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+                  "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
+                ]
+              }
+            ]
+          },
+          "boxes": {
+            "kind": "boxes",
+            "questions": []
+          }
+        }
+      },
+      "second_cta": {
+        "group": "stage",
+        "alternatives": {
+          "default": "brochure",
+          "exploring": "brochure",
+          "comparing": "advisor",
+          "deciding": "none"
+        }
+      },
+      "lead_form_steps": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": 2
+          },
+          "1": {
+            "value": 1
+          }
+        }
+      },
+      "sticky_bar": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": "off"
+          },
+          "on": {
+            "value": "on"
+          }
+        }
+      },
+      "cta_swap": {
+        "group": "test",
+        "alternatives": {
+          "default": {
+            "value": "standard"
+          },
+          "swapped": {
+            "value": "swapped"
+          }
+        }
+      }
+    },
+    "rules": {
+      "no_abitur": {
+        "move_up": "admission",
+        "model_first": [
+          "Fernstudium",
+          "Duales myStudium"
+        ]
+      },
+      "working_professional": {
+        "move_up": "cost_time",
+        "model_first": [
+          "Fernstudium",
+          "Duales myStudium"
+        ]
+      },
+      "career_changer": {
+        "move_up": "why",
+        "model_first": [
+          "Fernstudium",
+          "Duales myStudium"
+        ]
+      },
+      "cost": {
+        "move_up": "cost_time",
+        "model_first": [
+          "Fernstudium",
+          "Duales myStudium"
+        ]
+      }
+    },
+    "skipped": [
+      {
+        "interest": "first_degree",
+        "reason": "fact admission_first_degree missing"
+      },
+      {
+        "interest": "*",
+        "reason": "slot_tool arm finder: no finder questions from the facts"
+      }
+    ],
+    "steps": {
+      "brochure": {
+        "label": "Studienbroschüre anfordern",
+        "href": "#"
+      },
+      "advisor": {
+        "label": "Studienberatung vereinbaren",
+        "href": "#"
+      }
+    }
+  },
+  "images": [
+    {
+      "slot": "hero",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2601-Web-Medium-Hero-Bachelor-Wirtschaftspsychologie_olaaiy.webp",
+      "logged": true,
+      "why": "hero"
+    },
+    {
+      "slot": "model:Fernstudium",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Wirtschaftspsychologie/2010-wirtschaftspsychologie-karriere-1_lj2dfi.jpg",
+      "logged": true,
+      "why": "model:Fernstudium"
+    }
+  ],
+  "seo": {
+    "name": "Wirtschaftspsychologie",
+    "dates": {
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_fa9cf2": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_55e13f": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_specialisations_all_8b83cd": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_practice_Fernstudium_035af3": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e": "2026-12-07",
+      "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d": "2026-12-05",
+      "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2": "2026-12-05",
+      "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d": "2026-12-05",
+      "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062": "2026-12-05",
+      "f_src_iu-de_duales-studium_faq_exam_format_Duales-myStudium_983da0": "2026-12-05",
+      "f_src_iu-de_duales-studium_studienmodell_study_start_Duales-Studium_f597a9": "2026-12-05",
+      "f_src_iu-de_duales-studium_studienmodell_exam_format_Duales-Studium_f51d5d": "2026-12-05",
+      "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c": "2026-12-05",
+      "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45": "2026-12-05",
+      "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb": "2026-12-05",
+      "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389": "2026-12-05",
+      "f_src_iu-de_fernstudium_einschreibung-und-zulassung_funding_Fernstudium_5f92a2": "2026-12-05",
+      "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce": "2026-12-05",
+      "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98": "2026-12-05",
+      "f_src_iu-de_fernstudium_faq_exam_format_Fernstudium_18ee3b": "2026-12-05",
+      "f_src_iu-de_fernstudium_faq_exam_format_Fernstudium_ec6b0f": "2026-12-05",
+      "f_src_iu-de_fernstudium_faq_exam_format_Fernstudium_ce341e": "2026-12-05",
+      "f_src_iu-de_finanzielles_kosten_funding_all_8b4188": "2026-12-05",
+      "f_src_iu-de_finanzielles_kosten_trial_month_Duales-Studium_f7f0c1": "2026-12-05",
+      "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1": "2026-12-05",
+      "f_src_iu-de_hochschule_faq_exam_format_all_7cc2ca": "2026-12-05",
+      "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9": "2026-12-05",
+      "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76": "2026-12-05",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b": "2026-12-07",
+      "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_a9a2c4": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_12dfd9": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_15fe74": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_contact_channels_all_ad0c82": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_brochure_contents_all_54b582": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_award_all_f8046e": "2026-12-07",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_b7ab16": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_0cf3ce": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd": "2026-12-07"
+    },
+    "admission": [
+      {
+        "value": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen.",
+        "fact_id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      },
+      {
+        "value": "Du bist mindestens 25 Jahre alt, hast eine abgeschlossene Berufsausbildung und mindestens fünf Jahre Berufspraxis.",
+        "fact_id": "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76"
+      }
+    ]
+  },
+  "internal_links": [
+    {
+      "field": "admission_ohne_abitur",
+      "url": "https://www.iu.de/duales-studium/faq/",
+      "anchor": "Studieren ohne Abitur an der IU",
+      "fact_id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+      "section": "admission"
+    },
+    {
+      "field": "funding",
+      "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+      "anchor": "Finanzierung des Studiums an der IU",
+      "fact_id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_funding_Fernstudium_5f92a2",
+      "section": "cost_time"
+    },
+    {
+      "field": "trial_month",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "anchor": "Probemonat an der IU",
+      "fact_id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+      "section": "why_iu"
+    }
+  ],
+  "faq_left_out": [],
+  "faq_removed": [
+    "q_cb68f5bfdcb8",
+    "q_4d926a649775",
+    "q_e6c8c1577dd6",
+    "q_67b9f1e2dc5d",
+    "q_3afb5fcdd6c5",
+    "q_bbd1817df5d3",
+    "q_65fae8d3a341"
+  ],
+  "study_models": [
+    {
+      "model": "Duales Studium",
+      "family": "Duales Studium",
+      "duration": null,
+      "price": "0€",
+      "ects": null,
+      "fact_ids": {
+        "price": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+      },
+      "gaps": [
+        "duration",
+        "ects",
+        "practice",
+        "semester_abroad"
+      ],
+      "price_label": "Regulärer Preis pro Monat"
+    },
+    {
+      "model": "Duales myStudium",
+      "family": "Duales myStudium",
+      "duration": null,
+      "price": null,
+      "ects": null,
+      "fact_ids": {},
+      "gaps": [
+        "duration",
+        "ects",
+        "practice",
+        "price",
+        "semester_abroad"
+      ],
+      "price_label": null
+    }
+  ],
+  "eyebrow": {
+    "text": "Duales myStudium / Fernstudium",
+    "fact_ids": [
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
+      "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
+    ]
+  }
+}

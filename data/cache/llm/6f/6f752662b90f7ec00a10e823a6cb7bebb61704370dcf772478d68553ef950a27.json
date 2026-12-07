@@ -1,0 +1,119 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s32",
+    "reason": "Laut Zitat arbeitest Du im Online-Studium mit digitalen Lernmaterialien und Fallanalysen. Der Satz beantwortet die Frage nach dem virtuellen Campus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Reflexive Aufgaben und praxisbezogene Projekte stehen wörtlich im Zitat zur Lernmethode.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: Der Satz beschreibt Präsenztage beim Dualen Studium, gefragt ist nach dem virtuellen Campus. Streichen oder in eine passende FAQ verschieben.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Laut Zitat verzichtet die IU bewusst auf einen NC. Der Satz beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Die regulären Monatspreise im Fernstudium sind belegt und als regulär gekennzeichnet. Der Satz beantwortet, ob es Gebühren gibt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "399 €, 344 € und 259 € sind laut Evidenz reguläre Monatspreise, und der Satz sagt 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: Gefragt ist nach den Anforderungen an Praxispartner und Anleitung, der Satz nennt aber die Wahl zwischen Praktikum und Wahlpflichtmodulen. Eine Antwort mit Fakt zu den Anforderungen schreiben oder die Frage ändern.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Der Satz gibt das Zitat wörtlich wieder: 7 Semester, 180 ECTS-Punkte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Der Satz gibt das Zitat wörtlich wieder: 7 Semester, 210 ECTS-Punkte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Laut Zitat studierst Du im Fernstudium in Vollzeit 36 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Laut den Zitaten dauert Teilzeit I 48 Monate und Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Laut beiden Zitaten dauern beide Modelle 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Der Satz nennt die Bundesagentur für Arbeit als Herausgeberin, gibt den Inhalt des Zitats korrekt wieder und stellt ihn nicht als IU-Ergebnis dar.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Medianentgelt 4.997 € für hoch komplexe Tätigkeiten. Herausgeberin und Stand 2025 stimmen mit dem Fakt überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Laut Bundesagentur für Arbeit sind beide weiterführenden Bereiche belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Die fachwissenschaftlichen Grundlagen stehen im Inhalts-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Interkulturelle und betriebswirtschaftliche Kompetenzen stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Laut Zitat ist der Einstieg ins Bachelorprogramm ohne Abitur aufgrund beruflicher Qualifikation möglich. Der Satz beantwortet die Ja/Nein-Frage mit 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Die Bedingungen (mind. zweijährige Ausbildung, mind. drei Jahre Berufserfahrung in Vollzeit) entsprechen dem Zitat zum Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Die 399 € sind laut Evidenz der reguläre Monatspreis für Vollzeit, und der Satz sagt 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "344 € und 259 € sind laut Evidenz reguläre Monatspreise, und der Satz sagt 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Laut Zitat zahlst Du 0 €, weil der Praxispartner die Gebühren übernimmt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

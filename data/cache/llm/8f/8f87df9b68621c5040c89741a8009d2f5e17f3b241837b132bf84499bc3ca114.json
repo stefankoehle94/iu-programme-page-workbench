@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "meta_description": "Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+      ],
+      "text": "Wirtschaftspsychologie studierst Du mit dem Abschluss B.Sc.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86"
+      ],
+      "text": "Es gibt das Duale myStudium und das Fernstudium in Vollzeit oder Teilzeit.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Wirtschaftspsychologie studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

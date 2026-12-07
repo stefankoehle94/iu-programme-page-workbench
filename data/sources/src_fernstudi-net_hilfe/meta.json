@@ -1,0 +1,12 @@
+{
+  "id": "src_fernstudi-net_hilfe",
+  "url": "https://www.fernstudi.net/hilfe",
+  "fetched_at": "2026-12-03T16:22:10Z",
+  "hash": "sha256:9c4381fa75d94416203b796d32c040b35a98c62feac679c0bdbb228643874d02",
+  "tier": "questions",
+  "role": "questions",
+  "for_programme": null,
+  "rule": "fernstudi_hilfe",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

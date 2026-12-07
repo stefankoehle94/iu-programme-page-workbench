@@ -1,0 +1,134 @@
+[
+  {
+    "field": "professional_recognition",
+    "value": "Staatlich anerkannte:r Sozialarbeiter:in und Sozialpädagog:in",
+    "quote": "Mit Deinem Abschluss erhältst Du die Berufsbezeichnung „Staatlich anerkannte:r Sozialarbeiter:in und Sozialpädagog:in“",
+    "model": null
+  },
+  {
+    "field": "professional_recognition",
+    "value": "Voraussetzung: praktische Tätigkeit beim Praxispartner während 100 Tagen von akademisch qualifizierter Fachkraft begleitet",
+    "quote": "muss Deine praktische Tätigkeit – als fester Bestandteil Deines Dualen Studiums – während 100 Tagen von einer akademisch qualifizierten Fachkraft bei Deinem Praxispartner begleitet werden.",
+    "model": null
+  },
+  {
+    "field": "degree",
+    "value": "B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "quote": "Abschluss : B.A.; Staatlich anerkannte:r Sozialarbeiter:in bzw. Sozialpädagoge:in",
+    "model": null
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "study_start",
+    "value": "1. April, 1. Oktober",
+    "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Als duales Präsenzstudium (Duales Studium) bzw. duales Fernstudium (Duales myStudium) akkreditiert",
+    "quote": "Der Studiengang ist im Studienmodell Duales Studium als duales Präsenzstudium akkreditiert und im Studienmodell Duales myStudium als duales Fernstudium .",
+    "model": null
+  },
+  {
+    "field": "state_recognition",
+    "value": "staatlich anerkannt",
+    "quote": "Die IU Internationale Hochschule (IU) ist staatlich anerkannt und systemakkreditiert .",
+    "model": null
+  },
+  {
+    "field": "accreditation",
+    "value": "Systemakkreditiert; alle Studiengänge einzeln akkreditiert mit Siegel des Akkreditierungsrates",
+    "quote": "Alle Studiengänge werden einzeln akkreditiert, tragen das Siegel des Akkreditierungsrates und sind staatlich anerkannt.",
+    "model": null
+  },
+  {
+    "field": "study_models",
+    "value": "Duales Studium, Duales myStudium",
+    "quote": "Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "20 h/Woche beim Praxispartner-Unternehmen",
+    "quote": "Praxis : 20 h/Woche bei Deinem Praxispartner-Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Geteilte Woche: 2 Tage Theorie, 3 Tage Praxis",
+    "quote": "Geteilte Woche: Fester Wochenplan mit 2 Tagen Theorie und 3 Tagen Praxis.",
+    "model": null
+  },
+  {
+    "field": "learning_method",
+    "value": "Lehrveranstaltungen an zwei Tagen pro Woche am Campus, vereinzelt online per Live-Videokonferenz",
+    "quote": "Duales Studium : Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "learning_method",
+    "value": "Selbstständige Theorie online über myCampus mit Lernmaterialien und KI-Lernassistent Syntea",
+    "quote": "Selbstständige Aneignung der Theorie online über die digitale Lernplattform myCampus mit innovativen Lernmaterialien und persönlichem KI-Lernassistenten Syntea.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "funding",
+    "value": "0€ für Studierende; Praxispartner übernimmt Studiengebühren",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "contents",
+    "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht",
+    "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Kindheitspädagogik, z. B. Kinderkrippen, Kindertagesstätten, heilpädagogische Einrichtungen, Horte, Ganztagsschulen, Familienzentren",
+    "quote": "Die traditionellen Einsatzorte sind ähnlich wie die von Erzieher:innen, also beispielsweise Kinderkrippen, (Integrations-) Kindertagesstätten, heilpädagogische Einrichtungen, Horte und Ganztagsschulen sowie Familienzentren.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Handlungsfeld Schule: Schulsozialarbeit, Schulbegleitung, Ganztagsbildung",
+    "quote": "Typische Einsatzfelder sind die Schulsozialarbeit, die Schulbegleitung oder die Ganztagsbildung.",
+    "model": null
+  },
+  {
+    "field": "career_fields",
+    "value": "Soziale Arbeit mit Erwachsenen: u. a. sozialpsychiatrischer Dienst, Behinderten- und Senior:innenarbeit",
+    "quote": "Beispielsweise unterstützt Du im sozialpsychiatrischen Dienst Menschen mit Suchterkrankungen oder psychischen Erkrankungen und deren Angehörige.",
+    "model": null
+  }
+]

@@ -1,0 +1,135 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the work areas: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "This section has no sentences on the page.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Prices are given for both models, but the duration only for the Fernstudium. The Duales Studium duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Only names the topics. It makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Question plus a pointer to the topics. No claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook",
+    "reason": "A question to the reader with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Plainer wording of the quote: Beratung, Betreuung and Leitung in sozialen Einrichtungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Price is labelled regular, the evidence says price_kind regular, and 359 € a month for the Fernstudium matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote is the Fernstudium fact and gives 36, 48 or 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote says Zugang mit Abitur oder Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Word for word the same as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "An invitation with no information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The quote names the B.A. and is not limited to one study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_dur",
+    "reason": "Fernstudium duration matches the quote and is labelled with the right model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "The label names the regular price, the evidence says price_kind regular, and 699 € matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_fern",
+    "reason": "Regular label, regular evidence, and 359 € matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Regular label, regular evidence, and 699 € matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_dur",
+    "reason": "Fernstudium duration matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_fern",
+    "reason": "Regular label, regular evidence, and 359 € matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The quote names the B.A. and is not limited to one study model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_dur",
+    "reason": "The quote only covers the Fernstudium, but the chip says 'alle Studienmodelle'. Label it '(Fernstudium)'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_price_fern",
+    "reason": "The quote only covers the Fernstudium, but the chip says 'alle Studienmodelle', and it doesn't say the price is the regular one. Label it 'Regulärer Preis pro Monat (Fernstudium): 359 €'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "The quote says the degree is staatlich anerkannt and is not limited to one study model.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

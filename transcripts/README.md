@@ -1,7 +1,7 @@
 # Session logs
 
-One file per session: `YYYY-MM-DD_phaseN.md` with goal, what was built, what Stefan
-corrected, open issues, time spent.
+One file per session: `YYYY-MM-DD_phaseN.md` with goal, what was built, what the user
+decided or corrected, open issues, time spent.
 
 | Date | Phase | File | Outcome |
 |---|---|---|---|
@@ -25,3 +25,26 @@ corrected, open issues, time spent.
 | 2026-12-02 | 2h | [2026-12-02_phase2h_variant_sections.md](2026-12-02_phase2h_variant_sections.md) | course-plan modules and career roles per variant by rule; coverage per page; promo-elsewhere price fix |
 | 2026-12-02 | lighthouse | [2026-12-02_lighthouse.md](2026-12-02_lighthouse.md) | Lighthouse per page + iu.de copies, local, lab note, check "not run" if stale |
 | 2026-12-02 | reset | [2026-12-02_reset_facts.md](2026-12-02_reset_facts.md) | overview-only facts: module/career reader removed, one variant page per model (4 fields), overview_max per field |
+| 2026-12-02 | | [2026-12-02_part1_workbench.md](2026-12-02_part1_workbench.md) | Part 1 Workbench: Overview, page tree, request chat, 6th programme (IU · 1–3) |
+| 2026-12-02 | | [2026-12-02_phase2d_clean_state_summary.md](2026-12-02_phase2d_clean_state_summary.md) | Clean-state proof, 2026-12-02 |
+| 2026-12-02 | | [2026-12-02_phase4b.md](2026-12-02_phase4b.md) | Phase 4b: richer, referenced, IU-styled pages (in progress) |
+| 2026-12-02 | | [2026-12-02_phase5.md](2026-12-02_phase5.md) | Phase 5: five pages, comparison, sixth programme (2026-12-02) |
+| 2026-12-02 | | [2026-12-02_workbench_exception_cards.md](2026-12-02_workbench_exception_cards.md) | Workbench: spend card, publish gating, exception cards |
+| 2026-12-03 | | [2026-12-03_faq_questions.md](2026-12-03_faq_questions.md) | FAQ question research |
+| 2026-12-03 | | [2026-12-03_loop-steps.md](2026-12-03_loop-steps.md) | Build loop steps + "How the agents work" diagram (from the LangGraph trial) |
+| 2026-12-03 | | [2026-12-03_phaseA_copy_cta_checks.md](2026-12-03_phaseA_copy_cta_checks.md) | Phase A (page builder): copy rules, CTA placement, check catalogue, image sources |
+| 2026-12-03 | | [2026-12-03_phaseB_fact_model.md](2026-12-03_phaseB_fact_model.md) | Phase B: fact model in code (fact record, owner pages, career sources, fact count) |
+| 2026-12-03 | | [2026-12-03_phaseB_parts1-3.md](2026-12-03_phaseB_parts1-3.md) | Phase B, parts 1–3 (+ part 4 reader) · Build pages |
+| 2026-12-03 | | [2026-12-03_phaseB_workbench.md](2026-12-03_phaseB_workbench.md) | Phase B · Workbench design system (iu13) |
+| 2026-12-03 | | [2026-12-03_state_recognition.md](2026-12-03_state_recognition.md) | state_recognition research (after the first real soziale-arbeit run) |
+| 2026-12-04 | | [2026-12-04_basics_facts.md](2026-12-04_basics_facts.md) | Facts: overview-page basics (F1, F2) |
+| 2026-12-04 | | [2026-12-04_core_evals_facts.md](2026-12-04_core_evals_facts.md) | Core evals for facts: E3, E4, E5, E9 (Control task; the user approved "All core evals") |
+| 2026-12-04 | | [2026-12-04_source_evals.md](2026-12-04_source_evals.md) | Source evals (Control task, the user's decision) |
+| 2026-12-05 | | [2026-12-05_audit_facts_area.md](2026-12-05_audit_facts_area.md) | Code audit: fact-stage area (Control task, the user approved) |
+| 2026-12-06 | | [2026-12-06_job1_loop.md](2026-12-06_job1_loop.md) | Job 1: the check/fix loop (coder session, branch claude/per-check-fix-loop-4cc557) |
+| 2026-12-06 | | [2026-12-06_personalisation-A.md](2026-12-06_personalisation-A.md) | Personalisation Part A: spec, variants, hooks, resolve (branch claude/personalisation-build) |
+| 2026-12-06 | | [2026-12-06_personalisation-B.md](2026-12-06_personalisation-B.md) | Personalisation Part B: checks per resolved view (branch claude/personalisation-checks) |
+| 2026-12-06 | | [2026-12-06_simplify.md](2026-12-06_simplify.md) | Simplify job (before job 1) |
+| 2026-12-07 | | [2026-12-07_personalisation-C.md](2026-12-07_personalisation-C.md) | Personalisation Part C (serve, consent) + Workbench journey map and How it works (branch claude/personalisation-serve) |
+
+Start with [HOW_I_WORKED.md](HOW_I_WORKED.md) for the overview.

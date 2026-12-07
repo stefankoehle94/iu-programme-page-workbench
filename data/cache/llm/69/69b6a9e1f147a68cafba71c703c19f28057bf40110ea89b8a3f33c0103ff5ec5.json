@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Price and duration are given for the Fernstudium. For the Duales Studium the section only says 'mehr' instead of the cited 699 € a month, so the cost question stays half answered for that model.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Quote gives the regular Fernstudium price of 359 € per month, with evidence price_kind regular, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote for the Fernstudium model gives 36, 48 or 72 months, and the sentence limits this to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quotes give 699 € (dual, price_kind regular) and 359 € (Fernstudium, regular), so 'regulär mehr' is backed. Naming the 699 € would make it more concrete (see tone).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "An invitation to weigh the options. It adds no checkable information.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "mehr im Monat als im Fernstudium",
+    "fix": "Nenn den Betrag: „Regulär zahlst Du im Dualen Studium 699 € im Monat.“",
+    "id": "s5",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

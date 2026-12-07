@@ -1,0 +1,50 @@
+[
+  {
+    "field": "price",
+    "value": "Ab 259€/Monat (je nach Zeitmodell und Programm)",
+    "quote": "Fernstudium Ab 259€/Monat (je nach Zeitmodell und Programm)",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "price",
+    "value": "Ab 0€ (Finanzierung durch Praxispartner)",
+    "quote": "Duales Studium Ab 0€ - Finanzierung durch Deinen Praxispartner",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "Finanzierung durch den Praxispartner",
+    "quote": "Duales Studium Ab 0€ - Finanzierung durch Deinen Praxispartner",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "funding",
+    "value": "First Gen-Förderung: 3.000 Euro, angerechnet auf die monatliche Studiengebühr",
+    "quote": "unterstützen wir Dich mit einer Förderung von 3.000 Euro, die auf Deine monatliche Studiengebühr angerechnet wird.",
+    "model": null
+  },
+  {
+    "field": "trial_month",
+    "value": "1 Monat kostenlos testen",
+    "quote": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
+    "model": "Fernstudium"
+  },
+  {
+    "field": "trial_month",
+    "value": "vom kostenlosen Testmonat ausgenommen",
+    "quote": "1 Monat kostenlos testen (ausgenommen Duales Studium)",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "public_funding",
+    "value": "BAföG oder Studienkredite (z. B. KfW), je nach Einkommen und Lebenssituation; auch im Fernstudium",
+    "quote": "Je nach Einkommen und Lebenssituation kannst Du BAföG beantragen oder auf Studienkredite (z. B. KfW) zurückgreifen – auch im Fernstudium.",
+    "model": null
+  },
+  {
+    "field": "practice",
+    "value": "Mix aus Theorie und Praxis",
+    "quote": "Mix aus Theorie und Praxis",
+    "model": "Duales Studium"
+  }
+]

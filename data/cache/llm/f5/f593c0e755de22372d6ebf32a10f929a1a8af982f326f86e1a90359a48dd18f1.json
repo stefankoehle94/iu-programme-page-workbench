@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote 'Median: 4.000 €' (career_pay) backs the amount; publisher Bundesagentur für Arbeit and data_as_of 2025 match the fact's metadata; not stated as an IU outcome.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section gives the regular monthly price for the Fernstudium but not how long the programme takes, and no price for other study models. Add the length of study from a cited fact.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Matches the quote: the degree is Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote says the regular price for the Fernstudium is 359 € a month. The evidence is price_kind regular, the label is 'Regulärer Preis pro Monat' and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "An invitation to think it over, with no checkable claim.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

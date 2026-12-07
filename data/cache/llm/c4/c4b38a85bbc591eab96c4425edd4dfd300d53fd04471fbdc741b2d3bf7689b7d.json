@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Framing sentence makes checkable quality claims ('sehr beliebt', 'krisensicher') with no cited fact; drop the claims or turn it into a fact sentence backed by a cited quote.",
+    "verdict": "framing_has_claim"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

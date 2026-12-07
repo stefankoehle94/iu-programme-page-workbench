@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Amount (359 € im Monat), study model (Fernstudium) and 'regulär' all match quote f9; label and evidence are price_kind regular.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Die Kosten für das Testprogramm Studium:",
+    "fix": "Schreib einen normalen Satz, z. B.: „Im Fernstudium zahlst du für Testprogramm regulär 359 € im Monat.“",
+    "id": "s1",
+    "kind": "style",
+    "rule": "keyword_fragment"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

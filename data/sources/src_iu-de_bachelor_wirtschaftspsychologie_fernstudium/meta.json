@@ -1,0 +1,12 @@
+{
+  "id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
+  "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+  "fetched_at": "2026-12-07T12:55:02Z",
+  "hash": "sha256:4cbc42738f5be1cd2ced5292a1f63b9b4637ae64dbc4474db5360022ceff9d99",
+  "tier": 1,
+  "programme": "wirtschaftspsychologie",
+  "role": "model",
+  "model": "fernstudium",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

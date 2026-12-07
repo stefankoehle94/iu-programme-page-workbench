@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-07T15:47:48+00:00",
+ "gates": [
+  {
+   "step": "research",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "step": "facts",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "step": "images",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "step": "seo",
+   "ok": true,
+   "tries_used": 0,
+   "reason": "",
+   "missing": [],
+   "history": [
+    {
+     "ok": true,
+     "missing": [],
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

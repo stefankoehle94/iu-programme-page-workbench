@@ -1,0 +1,132 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s30",
+    "reason": "Matches the Duales-Studium quote, but doesn't answer the question: the quote says 'direkt zugelassen', not whether there is an admission test. Use the Fernstudium fact ('ohne Prüfung') and name the study model, or answer with a fact about tests.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Says 'ohne Prüfung', so it answers the test question, but the quote holds only for the Fernstudium. The sentence states it for 'unser Bachelorstudium' as a whole. Add 'Im Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Shortened version of the Duales-Studium quote; it keeps the study model and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Fernstudium quote names fachgebundene Hochschulreife and 'ohne Prüfung'; the model is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "doesn't answer the question: the question asks who helps with choosing a programme, and the answer is about admission with Abitur. Use a fact about study advice, or drop this FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "doesn't answer the question (help with choosing a programme); it is also stated for the whole Bachelor although the quote holds only for the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "doesn't answer the question: it asks about studying WITHOUT (Fach-)Abitur, and the answer covers admission WITH Abitur. Use the admission_ohne_abitur facts (as in s43–s45).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "doesn't answer the question (without Abitur); it is also stated for the whole Bachelor although the quote limits it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "doesn't answer the question: it asks about studying without Abitur, and the answer covers admission with Abitur. Use the admission_ohne_abitur facts.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "doesn't answer the question (without Abitur); it is also stated for the whole Bachelor although the quote limits it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Quote says IU verzichtet komplett auf NC; it answers the question with 'Nein'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "doesn't answer the question: it asks what the Bewerbungsmappengenerator is, and the answer covers admission with Abitur. Use a fact about the tool, or drop this FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "doesn't answer the question (Bewerbungsmappengenerator); it is also stated for the whole Bachelor although the quote limits it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Quote says entry without Abitur is possible based on beruflicher Qualifikation; it answers with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Fernstudium quote names a 2-year Ausbildung plus 3 years of full-time work experience; the model is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The Duales-Studium quote lists the Meister:innenbrief as an admission route without Abitur; the model is named.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s30",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Mit „Nein,“ beginnen, z. B. „Nein, im Fernstudium kannst Du mit Abitur oder Fachabitur ohne Prüfung einsteigen.“",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Mit „Ja“ beginnen und den Weg ohne Abitur nennen (berufliche Qualifikation).",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Mit „Ja“ beginnen und den Weg ohne Abitur nennen statt der Zulassung mit Abitur.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Mit „Ja“ beginnen und den Weg ohne Abitur nennen (berufliche Qualifikation).",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Mit „Ja“ beginnen und den Weg ohne Abitur nennen statt der Zulassung mit Abitur.",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

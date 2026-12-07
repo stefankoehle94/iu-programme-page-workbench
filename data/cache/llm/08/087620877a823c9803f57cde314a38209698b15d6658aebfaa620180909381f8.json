@@ -1,0 +1,150 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Explains admission with Abitur/Fachabitur and without Abitur for both Fernstudium and Duales Studium, with concrete conditions.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote names Wirtschaftspsychologie (B.Sc.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "The Vollzeit/Teilzeit quote comes from the Fernstudium page, but the sentence presents them as general models. Say that Vollzeit and Teilzeit are models of the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote: with Abitur/Fachabitur (schulischer und praktischer Teil) you enter without an exam; the fact is for the Fernstudium model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Quote: with Abitur or Fach-Abitur you can be admitted directly to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote: studying without Abitur is possible with Berufsausbildung and Berufserfahrung (Fernstudium fact).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote: at least two years of Ausbildung followed by at least three years of full-time Berufserfahrung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote lists Meister:innenbrief and staatlich geprüfte:r Techniker:in for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question: true per quote, but it doesn't say whether attendance is mandatory. Answer Ja/Nein only if a fact says so.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: online access doesn't say whether attendance is mandatory.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Quote backs direct admission with Abitur/Fach-Abitur to the Duales Studium; answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Quote backs entry without an exam with Abitur/Fachabitur for the Fernstudium; answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: the regular monthly price is backed, but nothing says whether paying in Raten is possible.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: the regular Teilzeit II price is backed, but nothing about paying in Raten.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: 0€ is backed, but it says nothing about paying in Raten.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: the median pay for the profession (BA, 2025) is backed, but the question asks about pay from the Praxispartner during the dual study.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: general BAföG support is backed, but the question asks about scholarships for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: the quote names learning materials and digital services, not an online library.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question: these BA further-study fields don't say whether you can do a Master at the IU.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: the quote describes the whole programme's content, not the Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote says 'viele Interessent*innen ohne Abitur' have the possibility. The sentence makes it general. Keep the limit, e.g. 'für viele'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Quote: IU also accepts a Meisterbrief or Aufstiegsfortbildung (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Regular price 399 € mtl. for Fernstudium Vollzeit, labelled regulär; answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Regular prices 344 € (Teilzeit I) and 259 € (Teilzeit II), labelled regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Quote: 0€ in the Duales Studium because the Praxispartner pays; labelled regulär.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Fernstudium zahlst",
+    "fix": "Diese Ja/Nein-Frage mit „Ja“ oder „Nein“ beantworten, aber nur, wenn ein Fakt die Ratenzahlung belegt; sonst eine Antwort wählen, die die Frage wirklich beantwortet.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, aber nur, wenn ein Fakt Förderung für Eltern im Fernstudium belegt.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

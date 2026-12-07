@@ -1,0 +1,115 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "degree",
+    "model": null,
+    "quote": "die nach ihrem Bachelor of Arts Gesundheitsmanagement lernen, wie sie Abläufe in Einrichtungen des Gesundheitswesens planen",
+    "value": "Bachelor of Arts (B.A.)"
+   },
+   {
+    "field": "nc",
+    "model": null,
+    "quote": "denn keiner unserer Studiengänge ist mit NC belegt.",
+    "value": "ohne NC"
+   },
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Neben der Zugangsberechtigung in Form eines Abiturs oder Fachabiturs haben auch Interessent:innen ohne Abitur die Chance",
+    "value": "Zugang mit Abitur oder Fachabitur"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "wenn Du staatlich geprüfte:r Techniker:in/Betriebswirt:in bist, einen Meisterbrief besitzt oder eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mitbringst.",
+    "value": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium",
+    "quote": "dauert 36, 48 oder 72 Monate, je nachdem, für welches Zeitmodell Du Dich entscheidest.",
+    "value": "36, 48 oder 72 Monate (je nach Zeitmodell)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "duale Studium\ndauert in der Regel 7 Semester.",
+    "value": "in der Regel 7 Semester"
+   },
+   {
+    "field": "study_start",
+    "model": "Fernstudium",
+    "quote": "Jederzeit starten:\nAb heute oder zum Wunschtermin.",
+    "value": "jederzeit (ab heute oder zum Wunschtermin)"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Fernstudium / Duales Studium",
+    "value": "Fernstudium, Duales Studium"
+   },
+   {
+    "field": "study_models",
+    "model": "Duales Studium",
+    "quote": "kannst Du den Gesundheitsmanagement Bachelor vor Ort am IU Campus an folgenden Studienorten studieren: Hamburg, Leipzig, München.",
+    "value": "Duales Studium vor Ort in Hamburg, Leipzig, München"
+   },
+   {
+    "field": "study_models",
+    "model": "Virtuelles Duales Studium",
+    "quote": "Unser Duales Studium kannst Du auch auch deutschlandweit ortsunabhängig\nvirtuell\nabsolvieren.",
+    "value": "Duales Studium auch virtuell, deutschlandweit ortsunabhängig"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Dank des virtuellen Lernformats mit interaktiven Online-Lehrveranstaltungen",
+    "value": "Virtuelles Lernformat mit interaktiven Online-Lehrveranstaltungen"
+   },
+   {
+    "field": "practice",
+    "model": "Fernstudium",
+    "quote": "Projektkurse & echte Cases ab Tag 1.",
+    "value": "Projektkurse und Cases"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "Sammle praktische Erfahrung im Unternehmen.",
+    "value": "Praktische Erfahrung im Unternehmen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "kannst Du als Gesundheitsexperte in der Verwaltung, im Personalwesen oder im Ausbildungssektor durchstarten.",
+    "value": "Verwaltung, Personalwesen, Ausbildungssektor im Gesundheitsbereich"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Referent:in bei Ärzte- und Pflegekammern oder Sozial- und Gesundheitsämtern/-ministerien",
+    "value": "z. B. zentrale Dienste im Krankenhaus; Referent:in bei Kammern oder Ämtern/Ministerien; ambulante und stationäre Pflege"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "in Modulen wie “Medizin für Nichtmediziner:innen”, “Ökonomie und Markt”, “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”.",
+    "value": "u. a. Medizin für Nichtmediziner:innen, Ökonomie und Markt, Interkulturelle und ethische Handlungskompetenzen, Marketing"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Inhalte des Studiums sind unter anderem\nMedizin für Nichtmediziner:innen\n,\nRecht im Gesundheitswesen\n,\nE-Health, Projektmanagement\noder\nGesundheit und Prävention",
+    "value": "u. a. Medizin für Nichtmediziner:innen, Recht im Gesundheitswesen, E-Health, Projektmanagement, Gesundheit und Prävention"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Im fünften Semester darfst Du für Dein Wahlpflichtmodul wählen zwischen Modulen wie “Angewandte Gesundheitspsychologie”, “Die therapeutische Niederlassung”, “Fitness- und Sportmanagement”, “Sozial- und Gesundheitspolitik”",
+    "value": "Wahlpflichtmodul im 5. Semester, z. B. Angewandte Gesundheitspsychologie, Die therapeutische Niederlassung, Fitness- und Sportmanagement, Sozial- und Gesundheitspolitik"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

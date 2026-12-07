@@ -1,0 +1,105 @@
+{
+ "answer": {
+  "hooks": {
+   "default": "Du begleitest Menschen, die Unterstützung brauchen."
+  },
+  "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_deg"
+      ],
+      "text": "Du schließt das Studium mit dem Abschluss B.A. ab.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_career"
+      ],
+      "text": "Du kannst in sozialen Einrichtungen beraten, betreuen und leiten.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why_iu",
+    "sentences": []
+   },
+   {
+    "key": "models",
+    "sentences": []
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_price_fern"
+      ],
+      "text": "Regulär zahlst Du im Fernstudium einen festen Betrag im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_dur"
+      ],
+      "text": "Je länger Du studierst, desto weniger Zeit brauchst Du pro Woche.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_abitur"
+      ],
+      "text": "Du kannst mit Abitur oder Fachabitur starten.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_recog"
+      ],
+      "text": "Der Abschluss ist staatlich anerkannt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "lead",
+    "sentences": []
+   },
+   {
+    "key": "faq",
+    "sentences": []
+   },
+   {
+    "key": "contact",
+    "sentences": [
+     {
+      "fact_ids": [],
+      "text": "Lies in Ruhe nach, was zu Dir passt.",
+      "type": "framing"
+     }
+    ]
+   }
+  ],
+  "title": "Testprogramm studieren: Zugang, Kosten, Dauer"
+ },
+ "model": "claude-sonnet-5-5"
+}

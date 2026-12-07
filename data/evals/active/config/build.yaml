@@ -1,0 +1,986 @@
+# Page build settings (Phase 4). Rules: docs/page_blueprint.md, docs/verification_rubric.md
+# (both approved by Stefan 2026-12-02). target_score, max_rounds and the 0.7/0.3 weights
+# live in config/settings.yaml.
+
+# Only facts with these statuses may appear on a page (Stefan, 2026-12-02).
+allowed_statuses: [approved, auto_accepted]
+
+# H1 (the user, 2026-12-02): the primary keyword as an exact phrase ("<Programme>
+# studieren"), built by code (pipeline/build/loop.h1_heading). Words of the programme name keep
+# its casing; h1_nouns are capitalised; the rest is lower case. The degree goes into the
+# subline ("Bachelor · B.A."), never between the keyword's words. Without a primary keyword
+# that names the programme: the h1 template (h1_short with a short_name in programmes.yaml).
+h1: "{name} studieren"
+h1_short: "{short} studieren: {name}"
+h1_subline: "{level} · {degree}"
+h1_nouns: [Studium, Fernstudium, Bachelor, Master, Abitur, Vollzeit, Teilzeit, Duales]
+
+# Section order: overview page basics (the user approved 2026-12-04; spec
+# docs/superpowers/specs/2026-12-04-overview-page-basics-design.md §4). Each section has one job,
+# the visitor's question; each fact is said once (gate fact_once). Code-built blocks (hero chips,
+# proof strip, model cards, the cost & time table, role cards, lead, contact) come from
+# pipeline/build/blocks.py, never from a model. question: true = decision coverage.
+sections:
+  - {key: hero,        heading: null,                               question: false, fields: [degree, study_models]}
+  - {key: why,         heading: "Was machst Du danach?",            heading_template: "Was machst Du nach dem Studium {programme}?",     question: true,  fields: [career_roles, career_fields, next_degree, career_pay, career_demand, career_future]}   # automation-risk numbers never reach the writer (no_risk_stats)
+  - {key: why_iu,      heading: "Warum an der IU?",                 heading_template: "Warum {programme} an der IU?",                 question: true,  fields: [nc, trial_month, study_start, locations]}   # 3–5 offer facts, one per sentence; each field in ONE section (fact_once)
+  # one card per study model (code) plus a short block per model, only from that model's own
+  # facts, each ending with its live iu.de page (the user, 2026-12-03); the interactive slot below
+  - {key: models,      heading: "Welches Studienmodell passt zu Dir?", question: false, models_only: true, fields: [study_models, learning_method, practice]}
+  - {key: cost_time,   heading: "Was kostet es und wie lange dauert es?", heading_template: "Was kostet das Studium {programme} und wie lange dauert es?", question: true, fields: [price, duration, weekly_hours, funding, public_funding, exam_format]}   # ONE table (code; it also shows each model's start) + 2–3 sentences
+  - {key: admission,   heading: "Kann ich das studieren?",          heading_template: "Kann ich {programme} studieren?",               question: true,  fields: [admission_abitur, admission_ohne_abitur, admission_first_degree]}   # nc: why_iu
+  - {key: content,     heading: "Was lernst Du?",                   heading_template: "Was lernst Du im Studium {programme}?",             question: true,  fields: [contents, specialisations, modules_per_semester, semester_abroad]}   # practice: models
+  - {key: recognition, heading: "Ist der Abschluss anerkannt?",     heading_template: "Ist das Studium {programme} anerkannt?",            question: true,  fields: [state_recognition, accreditation, ects, professional_recognition]}   # ECTS only here (R1); the degree is the hero's
+  - {key: lead,        heading: "Hol Dir die Broschüre",            question: false, fields: []}   # what you get (brochure_contents) + 2-step form, mock (code)
+  - {key: faq,         heading: "Häufige Fragen",                  question: false, fields: []}   # questions people ask (data/questions, `faq` below) + faq keywords; answers only from facts
+  - {key: contact,     heading: "Noch Fragen?",                     question: false, fields: []}   # Studienberatung and channels from contact_channels (code)
+
+# The overview basics blocks (pipeline/build/blocks.py) and their checks (basics_checks.py).
+basics: true
+# The study-model finder (spec §4.4): each option names the fact fields and words that put a
+# study model into it. A model enters an option only through such a fact; a question is asked only
+# when every study model is in some option and the options split them (a gap is never a „no").
+finder:
+  questions:
+    - id: work
+      text: "Willst Du während des Studiums in einem Unternehmen arbeiten?"
+      options:
+        - {label: "Ja", fields: [funding, practice], words: [Praxispartner]}
+        - {label: "Nein", fields: [learning_method], words: [online, "wann und wo"]}
+    - id: hours
+      text: "Wie viel Zeit hast Du pro Woche?"
+      from_values: weekly_hours
+# R2: the hero hook is framing; these words make it a claim or promise (style guide rules 4, 7)
+hook_claim_words: [garantiert, sicher, beste, bester, bestes, einzigartig, nummer 1, top, jetzt, sofort, versprochen]
+# R5: a FAQ question that starts with one of these is a yes/no question (answer: Ja / Nein first)
+faq_yes_no_openers: [kann, können, ist, sind, gibt, brauche, brauchst, brauchen, benötige, muss, musst, müssen, darf, darfst, dürfen, hat, habe, hast, haben, bekomme, bekommst, bekommen, werde, wird, werden, lohnt, zahlt, zählt, bin, geht, gilt, reicht, eignet, lässt, bietet]   # a question with „oder" is a choice, not yes/no
+# R7: no automation-risk statistic on an overview page (spec §4.2): facts of these fields, or a
+# career_* fact whose quote says this (the IAB Job-Futuromat number sits in career_future today)
+no_risk_stats_fields: [automation_risk]
+no_risk_stats_words: [von maschinen, automatisier, substituierbar, ersetzbar, ersetzt werden]
+# R6: while the lead adapter is a mock, the page never claims a real transfer
+mock_honest_words: [sicher übertragen, verschlüsselt übertragen, gesendet, übermittelt, an die IU geschickt]
+
+# Keyword maps saved before 2026-12-04 name the old sections: they map to the new ones.
+section_aliases: {cost: cost_time, time_model: cost_time, career: why, next_step: contact}
+# The section that always renders and closes the page with the primary CTA.
+end_section: contact
+
+# Headings with the programme name (Stefan: "Yes, option A", 2026-12-02). A question section's
+# heading_template is used only when every word of it (besides {programme}) is in its plain
+# heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
+# The programme name inside a template is never inflected (the user 2026-12-07: "the names are
+# names and nothing should alter that"): every template reads correctly with the name as it is
+# (nominative, as an apposition: "im Studium Beispielfach"), never "in Beispielfach". A heading
+# is exempt from the noun-chain rule (gate keyword_chain reads body sentences and the meta
+# description only), so "Studium {programme}" is fine here.
+# question_words: a deciding-question heading must start with one of these (gate "headings").
+heading_words: [welche, hat, in, im, mit, das, dem, nach, der, die, studium]
+question_words: [was, warum, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]
+
+# Outside-world facts (authority external, e.g. BERUFENET careers, bafög.de) are said as such,
+# never as an IU outcome or a promise to IU students (Control 2026-12-02). Gate
+# "external_framing": a sentence citing such a fact needs one require_any word and no forbid
+# phrase (case-insensitive, matched from a word start). Not required: not_run without such a
+# sentence; a failing one still blocks the release.
+external_framing:
+  fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition, term]
+  require_any:                       # per field (code review 2026-12-02: a BAföG fact reads
+    # "laut <publisher>" names the outside source, which frames it (Q1, style guide 6a;
+    # first real Rebuild 2026-12-03)
+    career_fields: [typisch, laut]   # naturally with "BAföG" itself, not with "typisch")
+    public_funding: [typisch, BAföG, laut]
+    next_degree: [typisch, weiterführend, möglich, laut]   # BERUFENET proves it (Stefan, 2026-12-02)
+    # Entgeltatlas / Engpassanalyse / IAB or BIBB (Facts, 2026-12-03): the sentence names its
+    # publisher ("laut Bundesagentur für Arbeit, Stand 2025"), style guide 6a, fact_model Q1.
+    career_pay: [laut]
+    career_demand: [laut]
+    career_future: [laut]
+    professional_recognition: [laut]   # "laut Freistaat Thüringen …" (Facts 2026-12-03)
+    term: [laut]                       # a glossary definition from KMK / BA (config/terms.yaml, 2026-12-04)
+  forbid: [IU, Absolvent, nach dem Studium, nach Deinem Studium, Du wirst, danach]
+
+# Prices (Stefan: "Regular price, labelled", 2026-12-02): a price is shown only when IU · 2's
+# price gate marked the fact as the regular amount (evidence.price_kind: regular), always with
+# this label. Discounts stay off the page. Gate "price_label".
+price_label:
+  fields: [price]
+  regular: "Regulärer Preis pro Monat"
+
+# Hero eyebrow (Control 2026-12-02): only study_models facts proposed by IU · 2's model-page
+# rule, one per model page; the combined list from one page never counts.
+eyebrow:
+  proposed_by: "rule:model_page"
+
+# Per-study-model tiles (page.json study_models): the fact-box fields each tile shows.
+study_models:
+  fields: [duration, price, ects]
+
+# The one primary CTA (one label, one target). places: the sections that show it, in page order
+# (the user via Control, 2026-12-03: "Yes, same CTA up to 3×": hero, after cost, end). A place
+# whose section has no text is skipped. The header keeps an outline (secondary) copy.
+# href "#" until Phase 7 adds the thank-you page. Gate: config/text_rules.yaml cta.max_primary.
+# The primary CTA (the user, 2026-12-03, Control question card: "Yes, Studienplatz sichern"):
+# „Studienplatz sichern" at the same 3 places; the brochure stays as a visible SECONDARY outline
+# button in the hero and at the end (data-cta="secondary", never a second primary). href "#"
+# until the thank-you page. Parked: a brochure pop-up (later, with tracking and A/B).
+cta:
+  label: "Studienplatz sichern"
+  href: "#"
+  places: [hero, cost_time, contact]
+  secondary:
+    label: "Studienbroschüre anfordern"
+    href: "#"
+    places: [hero, lead]
+  # K4 (guideline update 2026-12-04): a mobile sticky bar with the primary CTA is an A/B idea,
+  # not a default (docs/experiment_plan.md). Off; the page renders none while false.
+  sticky_bar: false
+
+# "Kurz und knapp" fact box right after the hero (Phase 4b step 2): built by code from usable
+# facts only, never by a model. A field without a usable fact is left out (it's a gap).
+# Removed from the overview (spec §4.5, 2026-12-04): its facts are the hero chips and the cost &
+# time table. show: false = page.json keeps no fact box; the fields stay for the study-model tiles.
+fact_box:
+  show: false
+  heading: "Kurz und knapp"
+  fields: [degree, study_models, duration, price, ects]
+
+# Checks that must actually run before a page can be auto-released (Stefan 2026-12-02:
+# no check passes without its input). A required check that is "not run" → exception.
+required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
+                  tone_voice, one_primary_cta, top_facts, keyword_fit,
+                  no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings,
+                  price_label]
+
+# Tone & voice (the user, 2026-12-02): ONE check for the style guide (docs/style_guide.md).
+# Du/Sie, no pressure and plain words (glossary) run inside it as code rules (still a gate);
+# the judge adds a rubric finding per sentence, each with evidence quoted from the page.
+# judge_rules: the rubric's rule names the judge may use; anything else is dropped.
+tone_voice:
+  judge_rules: [du, no_pressure, plain_words, jargon, style]
+  # Sticky judging (Control 2026-12-04): from round 2 on a judge finding counts only in a
+  # sentence that changed, except these hard rules, which count anywhere; the fresh check
+  # before release blocks only on them (soft findings there are notes in the report).
+  hard_rules: [du, no_pressure]
+  # What a judge finding is worth (the user 2026-12-07: "the judge blocks only real breaks";
+  # pipeline/build/tone_kinds.py). Each finding carries a `kind`. Only these block: formal
+  # address to the reader, pressure, a false or unsupported claim. Every other kind (style:
+  # word choice, jargon, rhythm, filler) goes into the report and into the reviser's notes and
+  # never fails tone_voice. A style point on the programme name, or on a word that is IU's own
+  # term inside a fact the sentence cites, is ignored (listed as "ignored" in the report).
+  blocking_kinds: [formal_address, pressure, unsupported_claim]
+  rubric:
+    du: "Du/Dein, never Sie/Ihr (also not in a quote the page repeats)."
+    no_pressure: "No urgency, scarcity, promises a source can't back or sales words (Jetzt!, nur heute, garantiert, einzigartig, unschlagbar)."
+    plain_words: "Everyday German words. A term the reader may not know: explain it only with its definition from `terms`; a term not in `terms` gets a plainer word or is dropped, never an explanation."
+    jargon: "No insider jargon (Kompetenzen, ganzheitlich, innovativ, Synergien)."
+    style: "Short, concrete sentences that say what the reader can do; no empty filler."
+
+# Release-worthy (the user 2026-12-03: "run loops until its release worthy without inventing
+# anything"), written down once. A page is released only when ALL hold:
+#   gates       every gate passes (a check the user accepted excepted)
+#   score       the weighted score reaches config/settings.yaml target_score
+#   top_facts   every top fact is on the page or is a gap the user accepted
+#   fresh check  a new reader of the whole page agrees (pipeline/build/loop.py)
+release_worthy:
+  gates: all
+  score: target
+  top_facts: present_or_accepted_gap
+
+# The build loop (the user 2026-12-06: faster rounds, less human intervention, more rounds OK;
+# pipeline/build/fix_loop.py). The writer writes once; every later round is ONE reviser call
+# that patches only the sections its failures point to. Every check is declared here:
+#   tier   its priority: hard_gate > facts > style_guide > seo (list `tiers`, highest first).
+#          A check not listed gets default_tier.
+#   cost   code = deterministic, llm = needs the judge (Opus). Code checks run first; the judge
+#          runs only when no hard gate failed in code, and reads only changed sentences.
+#   reads  the sections it reads: `all`, `head` (title, meta, hook) or section keys; `fields`
+#          the fact fields it reads. Where a check names no sentence, its sections are patched.
+# A patch that fixes a check but breaks another: a broken check of LOWER priority than the best
+# check fixed is kept and goes on the next round's list; EQUAL or HIGHER priority (any hard
+# gate always) is reverted and the next reviser call names it (data/conflicts.jsonl logs both).
+loop:
+  tiers: [hard_gate, facts, style_guide, seo]
+  default_tier: style_guide
+  checks:
+    # hard gates: an invented or unbacked claim, a wrong label, tone du / no_pressure
+    claims_cited:     {tier: hard_gate, cost: llm,  reads: [all], fields: []}
+    facts_allowed:    {tier: hard_gate, cost: code, reads: [all], fields: []}
+    numbers_in_facts: {tier: hard_gate, cost: code, reads: [all, head], fields: [price, duration, ects]}
+    no_unsupported:   {tier: hard_gate, cost: llm,  reads: [all], fields: []}
+    no_proof_on_page: {tier: hard_gate, cost: code, reads: [all], fields: []}
+    price_label:      {tier: hard_gate, cost: code, reads: [cost_time], fields: [price]}
+    external_framing: {tier: hard_gate, cost: code, reads: [why, cost_time, recognition], fields: [career_fields, public_funding, next_degree, career_pay, career_demand, career_future, professional_recognition, term]}
+    no_risk_stats:    {tier: hard_gate, cost: code, reads: [why], fields: [automation_risk]}
+    mock_honest:      {tier: hard_gate, cost: code, reads: [lead], fields: []}
+    tone_hard:        {tier: hard_gate, cost: code, reads: [all, head], fields: []}   # tone_voice findings of tone_voice.hard_rules (du, no_pressure)
+    # facts: sentences only partly backed, and what the fresh check finds in facts
+    partly_backed:    {tier: facts, cost: llm, reads: [all], fields: []}
+    fresh_check:      {tier: facts, cost: llm, reads: [all, head], fields: []}
+    # style guide: the rest of tone, readability, structure, weak sections
+    tone_voice:       {tier: style_guide, cost: llm,  reads: [all, head], fields: []}
+    hook_matches_interest: {tier: style_guide, cost: llm, reads: [head], fields: []}   # soft for alternative hooks (dropped, never blocks)
+    readability:      {tier: style_guide, cost: code, reads: [all], fields: []}
+    weak_sections:    {tier: style_guide, cost: code, reads: [all], fields: []}
+    headings:         {tier: style_guide, cost: code, reads: [all], fields: []}
+    no_visitor_age:   {tier: style_guide, cost: code, reads: [all, head], fields: []}
+    page_design:      {tier: style_guide, cost: code, reads: [all], fields: []}
+    one_primary_cta:  {tier: style_guide, cost: code, reads: [all], fields: []}
+    score:            {tier: style_guide, cost: llm,  reads: [all], fields: []}
+    # seo: keywords and coverage of the deciding questions
+    keyword_fit:        {tier: seo, cost: code, reads: [all, head], fields: []}
+    keyword_minimum:    {tier: seo, cost: code, reads: [all, head], fields: []}
+    keyword_placement:  {tier: seo, cost: code, reads: [all, head], fields: []}
+    no_keyword_stuffing: {tier: seo, cost: code, reads: [all], fields: []}
+    coverage:           {tier: seo, cost: llm,  reads: [all], fields: []}
+    title_meta_length:  {tier: seo, cost: code, reads: [head], fields: []}
+    heading_order:      {tier: seo, cost: code, reads: [all], fields: []}
+    internal_links:     {tier: seo, cost: code, reads: [all], fields: []}
+    image_alt:          {tier: seo, cost: code, reads: [all], fields: []}
+    structured_data:    {tier: seo, cost: code, reads: [all], fields: []}
+
+# The institution's name on the page comes from here, never from a source's old wording
+# (Control 2026-12-03: „IUBH Internationale Hochschule" was kept from a Wissenschaftsrat PDF).
+# Code replaces an old name (whole words): a multi-word old name -> name, a single word -> short.
+institution:
+  name: "IU Internationale Hochschule"
+  short: "IU"
+  old_names: ["IUBH Internationale Hochschule", "IUBH"]
+
+# FAQ from the questions people ask (the user via Control, 2026-12-03; pipeline/build/faq.py).
+# Facts researches data/questions/<slug>.json (IU FAQ pages, robots-allowed forums: question
+# text only); the build picks min–max answerable ones: a lifestyle_topics question always when a
+# fact answers it, then the most asked per topic, then the most asked. The file is researched
+# again after refresh_days; a question the user adds in the Workbench chat goes into it.
+faq:
+  min: 6
+  max: 8
+  lifestyle_topics: [lifestyle, job, family, time_per_week]
+  # topic importance (the user via Control, 2026-12-03): breaks ties in how often a question
+  # was asked and orders the topic coverage; follows the deciding questions
+  topic_order: [admission, money, lifestyle, job, family, time_per_week, duration, study_model,
+                recognition, career, content, exams, other]
+  refresh_days: 30
+
+# Check groups (the user, 2026-12-02: "group them"): every catalogue check in exactly one group,
+# in this order. The report shows each round's groups (status = worst member).
+check_groups:
+  - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest, stand_line, finder_text]}
+  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing, hard_fact_first, fact_density, vague_filler, no_visitor_age, tradeoff_numbers]}
+  - {key: readability, label: "Readability", checks: [readability]}
+  - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing, internal_links, heading_order, title_meta_length, structured_data, image_alt]}
+  - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged, lead_form, deciding_open, continue_cue, model_equal_weight, sticky_bars, finder_rules, hook_chips, cta_roles]}
+  - {key: variations, label: "Variations", checks: [same_facts_every_view, variant_spec_fits, hook_matches_interest, primary_cta_label, no_layout_shift]}
+  - {key: performance, label: "Performance", checks: [lighthouse]}
+
+# Check catalogue (the user via Control, 2026-12-03: "Yes, 13 checks" = docs/checks.md Part 2,
+# merges 1–5). What the Workbench shows; "Read more" reads ui_line, threshold, the examples and
+# owner from here. members = the code checks behind a row (they keep running, and every gate
+# still blocks on its own); the row's status is its worst member, a missing member = not run.
+# hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
+# as a pipeline error. Count: 44 rows, 29 visible (faq 2026-12-03; overview basics, SEO, guideline update 2026-12-04).
+# seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
+checks:
+  claims_backed:
+    label: "Every claim is backed"
+    group: facts_trust
+    members: [claims_cited, no_unsupported]
+    ui_line: "Every sentence says only what its facts say."
+    threshold: "0 uncited fact sentences, 0 framing sentences with a claim, 0 partly or unsupported verdicts"
+    pass_example: "„Das Studium dauert 36 Monate.“ cites the duration fact, and the judge finds it supported."
+    fail_example: "„Das Studium ist sehr beliebt.“ (a claim without a fact) or a sentence that adds „unter bestimmten Voraussetzungen“."
+    owner: writer
+  facts_allowed:
+    label: "Only verified facts"
+    group: facts_trust
+    members: [facts_allowed]
+    ui_line: "The page uses only verified facts from allowed sources."
+    threshold: "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host"
+    pass_example: "Cites an auto_accepted fact from www.iu.de."
+    fail_example: "Cites a needs_review fact."
+    owner: writer
+  numbers_in_facts:
+    label: "Numbers come from facts"
+    group: facts_trust
+    members: [numbers_in_facts]
+    ui_line: "Every number on the page is in a cited fact."
+    threshold: "0 numbers not in a cited fact"
+    pass_example: "„329 € im Monat“ with a fact quoting 329 €."
+    fail_example: "„299 € im Monat“ while the fact says 329 €."
+    owner: writer
+  external_framing:
+    label: "Outside facts said as such"
+    group: facts_trust
+    members: [external_framing]
+    ui_line: "Facts about the outside world (jobs, BAföG) are never said as an IU promise."
+    threshold: "Every sentence citing an outside-world fact has a framing word and no promise phrase (config build.yaml external_framing)"
+    pass_example: "„Typische Arbeitsfelder sind …“"
+    fail_example: "„Nach dem Studium wirst Du als … arbeiten.“"
+    owner: writer
+  price_label:
+    label: "Prices labelled as regular"
+    group: facts_trust
+    members: [price_label]
+    ui_line: "A price is shown only as the regular price."
+    threshold: "Every price sentence says „regulär“ and cites a fact marked price_kind regular"
+    pass_example: "„Regulär kostet das Fernstudium 329 € im Monat.“"
+    fail_example: "„Nur 249 €!“ (a promotion without label)"
+    owner: facts
+  top_facts:
+    label: "Top facts on the page"
+    group: facts_trust
+    members: [top_facts]
+    ui_line: "The 5 deciding facts are on the page: admission, price, duration, recognition, degree."
+    threshold: "Every top fact used, or a gap the user accepted (config settings.yaml top_facts)"
+    pass_example: "The price fact is in the cost section."
+    fail_example: "No usable price fact."
+    owner: facts
+  no_proof_on_page:
+    label: "No source text on the page"
+    group: facts_trust
+    members: [no_proof_on_page]
+    hidden_unless_fail: true
+    ui_line: "Sources stay in the report, not on the page."
+    threshold: "0 „Quelle:“ lines, footnote markers, hover titles or source sections"
+    pass_example: "A page without source text."
+    fail_example: "„Quelle: iu.de“ under a sentence."
+    owner: pipeline
+  tone_voice:
+    label: "Tone & voice"
+    group: tone_voice
+    members: [tone_voice]
+    ui_line: "The page sounds like IU's style guide: Du, no pressure, plain words."
+    threshold: "0 blocking findings: the code rules, and the judge's formal address, pressure or unsupported claim, each with evidence on the page; style notes never block"
+    pass_example: "„Du kannst jederzeit starten.“"
+    fail_example: "„Sie können …“ (to the reader), „nur heute“"
+    owner: writer
+  readability:
+    label: "Easy to read"
+    group: readability
+    members: [readability]
+    ui_line: "Our sentences are easy to read."
+    threshold: "Flesch-Amstad at least 50 on our own sentences (config text_rules.yaml readability.target_min)"
+    pass_example: "Short main clauses, everyday words."
+    fail_example: "Long noun chains, 25-word sentences."
+    owner: writer
+  keywords_on_page:
+    label: "Keywords on the page"
+    group: seo_keywords
+    members: [keyword_fit, keyword_minimum]
+    ui_line: "Enough planned keywords sit where they belong; each missing one gives its reason."
+    threshold: "At least 75 % of the keywords that have a backing fact (config build.yaml keywords.min_fit)"
+    pass_example: "6 of 7 placed, a cost keyword in the cost section."
+    fail_example: "3 of 7 placed."
+    owner: keywords
+  title_meta_h1:
+    label: "Title, meta and H1"
+    group: seo_keywords
+    members: [keyword_placement, seo]
+    ui_line: "Title and H1 carry the main keyword; title, German meta description, one H1, lang=de and no noindex are there."
+    threshold: "Primary keyword in the title and as an exact phrase in the H1; all 5 SEO basics present"
+    pass_example: "H1 „{Programm} studieren“, meta description in German."
+    fail_example: "H1 „{Programm} (B.A.) studieren“, or no meta description."
+    owner: writer
+  no_keyword_stuffing:
+    label: "No keyword stuffing"
+    group: seo_keywords
+    members: [no_keyword_stuffing]
+    ui_line: "No keyword is repeated too often."
+    threshold: "The same keyword at most 3 times per section, FAQ questions excluded (config build.yaml keywords.stuffing_max)"
+    pass_example: "1–2 times in a section."
+    fail_example: "5 times in one section."
+    owner: writer
+  internal_links:
+    label: "Links to the right IU pages"
+    group: seo_keywords
+    members: [internal_links]
+    ui_line: "Every study model page and the IU pages our facts come from are linked, with link text that says where it goes."
+    threshold: "A link to each study model page and each IU page named in build.yaml internal_links; no link text from text_rules.yaml seo.vague_anchors; every target a saved source or study model page"
+    pass_example: "„Mehr zum Fernstudium“, „Studieren ohne Abitur an der IU“."
+    fail_example: "„hier“, or a link to a page we never saved."
+    owner: code
+  heading_order:
+    label: "Headings in order"
+    group: seo_keywords
+    members: [heading_order]
+    ui_line: "One H1, then H2 → H3 without skipping a level."
+    threshold: "Exactly one h1 and it comes first; no skipped level"
+    pass_example: "H1, an H2 per section, H3 for cards."
+    fail_example: "An H2 followed by an H4."
+    owner: code
+  title_meta_length:
+    label: "Title and meta description fit"
+    group: seo_keywords
+    members: [title_meta_length]
+    ui_line: "Title and meta description are short enough to show in full."
+    threshold: "Title ≤ 60, meta description ≤ 155 characters (config text_rules.yaml seo)"
+    pass_example: "A 52-character title."
+    fail_example: "A 72-character title."
+    owner: writer
+  structured_data:
+    label: "Structured data from facts"
+    group: seo_keywords
+    members: [structured_data]
+    ui_line: "The page's JSON-LD (study programme, breadcrumb, FAQ) says only what the page shows, each value a fact."
+    threshold: "Valid JSON-LD of the types in build.yaml structured_data.types; every value equals a fact on the page or the visible FAQ word for word"
+    pass_example: "EducationalOccupationalProgram with the degree, the shortest duration and the regular prices from the table."
+    fail_example: "Course markup, or a price no fact on the page gives."
+    owner: code
+  image_alt:
+    label: "Pictures have alt text"
+    group: seo_keywords
+    members: [image_alt]
+    ui_line: "Every picture has IU's alt text, or is marked decorative with an empty alt."
+    threshold: "Every img has alt; empty alt only on a picture marked decorative"
+    pass_example: "alt „Frau lernt zu Hause am Laptop“."
+    fail_example: "A picture with no alt attribute."
+    owner: code
+  stand_line:
+    label: "Date of the facts shown"
+    group: facts_trust
+    members: [stand_line]
+    ui_line: "The page says when its facts were last checked, with IU as publisher and no person names."
+    threshold: "One line „Stand der Angaben: <Monat Jahr> · IU Internationale Hochschule“ from the newest check date of the cited facts"
+    pass_example: "„Stand der Angaben: November 2026 · IU Internationale Hochschule“"
+    fail_example: "No line, a wrong month, or a person's name"
+    owner: code
+    hidden_unless_fail: true
+  finder_text:
+    label: "Finder facts are page text too"
+    group: facts_trust
+    members: [finder_text]
+    ui_line: "Every fact the finder uses also shows outside it (cards, table, text)."
+    threshold: "Each fact id inside the finder also cited outside it"
+    pass_example: "The finder's „online“ answer is also on the Fernstudium card."
+    fail_example: "A fact only inside the finder."
+    owner: code
+    hidden_unless_fail: true
+  lead_form:
+    label: "Short, clear brochure form"
+    group: structure
+    members: [lead_form]
+    ui_line: "The brochure form asks only what it needs and helps while you type."
+    threshold: "≤ 4 required fields (config guide.lead_max_required), email type=email, one column, messages after leaving a field"
+    pass_example: "Interest, name and email; phone optional."
+    fail_example: "A required phone field, or errors while still typing."
+    owner: code
+    hidden_unless_fail: true
+  deciding_open:
+    label: "Deciding answers are open"
+    group: structure
+    members: [deciding_open]
+    ui_line: "Cost, admission, duration, recognition and career answers are never hidden in a closed box."
+    threshold: "No closed <details> in config guide.deciding_sections, except extra detail (job role details)"
+    pass_example: "The cost table is open; a job role's details fold out."
+    fail_example: "The cost table inside a closed box."
+    owner: code
+    hidden_unless_fail: true
+  continue_cue:
+    label: "The page shows it goes on"
+    group: structure
+    members: [continue_cue]
+    ui_line: "Right after the hero, the section links show there is more."
+    threshold: "A cue linking to the next section follows the hero; the hero isn't full screen height"
+    pass_example: "The section nav under the hero."
+    fail_example: "A full-screen hero with nothing under it."
+    owner: code
+    hidden_unless_fail: true
+  model_equal_weight:
+    label: "Study models with equal weight"
+    group: structure
+    members: [model_equal_weight]
+    ui_line: "Every study model card looks the same; no badge pushes one."
+    threshold: "One card style, one link style, no word from config guide.badge_words"
+    pass_example: "Two cards, same style."
+    fail_example: "„Beliebt“ on one card."
+    owner: code
+    hidden_unless_fail: true
+  sticky_bars:
+    label: "At most one sticky bar"
+    group: structure
+    members: [sticky_bars]
+    ui_line: "Only one bar stays on screen while scrolling; the mobile CTA bar is off."
+    threshold: "≤ config guide.max_sticky_bars sticky/fixed bars; a sticky CTA only when cta.sticky_bar is on"
+    pass_example: "The section nav only."
+    fail_example: "The nav and a CTA bar."
+    owner: code
+    hidden_unless_fail: true
+  finder_rules:
+    label: "Finder asks little, answers at once"
+    group: structure
+    members: [finder_rules]
+    ui_line: "The finder asks at most 4 questions, shows the answer at once and never asks for a name or email."
+    threshold: "≤ config guide.finder_max_questions questions; result on the page; no personal data"
+    pass_example: "2 questions, answer under them."
+    fail_example: "An email field in the finder."
+    owner: code
+    hidden_unless_fail: true
+  hard_fact_first:
+    label: "Hard fact first"
+    group: tone_voice
+    members: [hard_fact_first]
+    ui_line: "Each section starts with its most decisive fact, then what it means for you."
+    threshold: "The first sentence of each section in config guide.hard_fact_sections cites a fact"
+    pass_example: "„Das Fernstudium kostet regulär ab 259 € im Monat; …“"
+    fail_example: "A section starting „Der Weg ins Studium ist einfach.“"
+    owner: writer
+  fact_density:
+    label: "A fact in every paragraph"
+    group: tone_voice
+    members: [fact_density]
+    ui_line: "Every paragraph says at least one hard fact (number, date, name, place)."
+    threshold: "Each prose paragraph in config guide.density_sections cites a fact; a table or block counts as its section's fact; lead and contact exempt"
+    pass_example: "Two sentences, one with the duration."
+    fail_example: "A paragraph of framing only."
+    owner: writer
+  vague_filler:
+    label: "No vague filler"
+    group: tone_voice
+    members: [vague_filler]
+    ui_line: "No empty words like „vielfältig“ or „spannend“: the fact instead."
+    threshold: "No word from config text_rules.yaml vague_filler"
+    pass_example: "„Du berätst Familien und Schulen.“"
+    fail_example: "„Dich erwarten vielfältige Aufgaben.“"
+    owner: writer
+  no_visitor_age:
+    label: "No visitor's age"
+    group: tone_voice
+    members: [no_visitor_age]
+    ui_line: "No text names a person's age (mit 47, Mitte 40, 52-Jährige): ask in general."
+    threshold: "0 ages of a person in the page text, FAQ questions or any personalised hook (pattern in pipeline/personal_age.py; programme facts like ab 18 or 36 Monate are fine)"
+    pass_example: "„Lohnt sich ein Fernstudium neben dem Job?“"
+    fail_example: "„Das Fernstudium mit 47: Lohnt sich das?“"
+    owner: writer
+    hidden_unless_fail: true
+  hook_chips:
+    label: "Hook with its facts"
+    group: structure
+    members: [hook_chips]
+    ui_line: "The hook line always comes with the 3 fact chips right under it."
+    threshold: "The hook is followed directly by the chips"
+    pass_example: "Hook, then Abschluss, Dauer, Kosten."
+    fail_example: "A hook line alone."
+    owner: code
+    hidden_unless_fail: true
+  same_facts_every_view:
+    label: "Same facts in every variation"
+    group: variations
+    members: [same_facts_every_view]
+    ui_line: "Every variation shows the same sections and the same facts as the default; it only reorders and frames."
+    threshold: "Every view has all section keys and cited fact ids of the default view (the interactive tool is left out)"
+    pass_example: "The no-Abitur view moves Zulassung up; Anerkennung is still there."
+    fail_example: "A variation that drops the Anerkennung section."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  variant_spec_fits:
+    label: "Variations fit the spec and the facts"
+    group: variations
+    members: [variant_spec_fits]
+    ui_line: "Every variation rule points at a real section and model, and every shown interest still has the facts it needs."
+    threshold: "Rules name existing sections and models; every served interest meets its needs with today's facts; no skipped interest is served"
+    pass_example: "no_abitur is served and the fact admission_ohne_abitur exists."
+    fail_example: "no_abitur is served but admission_ohne_abitur is gone."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  hook_matches_interest:
+    label: "Each variation's hook speaks to its interest"
+    group: variations
+    members: [hook_matches_interest]
+    ui_line: "A personalised opening line is about its interest (cost: cost and funding), not something generic."
+    threshold: "The judge calls every alternative hook on_topic for its interest's hook topic (config personalisation.yaml interests.<name>.hook.topic); the default hook is always fine"
+    pass_example: "The cost hook talks about what studying costs and how to fund it."
+    fail_example: "A cost hook that only talks about flexibility."
+    owner: writer
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  primary_cta_label:
+    label: "Primary button label per variation"
+    group: variations
+    members: [primary_cta_label]
+    ui_line: "The primary button says „Studienplatz sichern“ in every variation, except in the brochure test arm."
+    threshold: "Label = config build.yaml cta.label; with the cta_swap arm = cta.secondary.label"
+    pass_example: "„Studienplatz sichern“ on the standard view."
+    fail_example: "The brochure label as primary without the swap arm."
+    owner: pipeline
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+  no_layout_shift:
+    label: "No layout shift in any variation"
+    group: variations
+    members: [no_layout_shift]
+    ui_line: "No variation makes the page jump while it loads."
+    threshold: "Layout shift (CLS) ≤ 0.1 in every audited view, mobile and desktop (config lighthouse.yaml thresholds.cls; views: lighthouse.yaml views)"
+    pass_example: "The cost view and the no-Abitur view both stay at 0."
+    fail_example: "A variation whose hook line is taller and pushes the page down (CLS 0.2)."
+    owner: measure
+    hidden_unless_fail: true
+    only_with_variants: true   # no row at all on a page without a variants block
+    needs_lighthouse: true     # off with config/lighthouse.yaml enabled: false (the user 2026-12-07)
+  tradeoff_numbers:
+    label: "Trade-offs in numbers"
+    group: tone_voice
+    members: [tradeoff_numbers]
+    ui_line: "„Flexibel“ always comes with the number that shows it."
+    threshold: "A sentence with a word from text_rules.yaml tradeoff_words has a number"
+    pass_example: "„flexibel: in Teilzeit 15 Stunden pro Woche“"
+    fail_example: "„Du studierst flexibel.“"
+    owner: writer
+  cta_roles:
+    label: "Buttons in their roles"
+    group: structure
+    members: [cta_roles]
+    ui_line: "One filled button type (Studienplatz sichern), the brochure as outline; cards, finder and contact use links or the form."
+    threshold: "Only data-cta primary/secondary; secondary outline; no two filled side by side; no button inside model cards, finder or contact"
+    pass_example: "Hero: filled primary, outline brochure."
+    fail_example: "A third „Beratung“ button, or a button on a model card."
+    owner: code
+    hidden_unless_fail: true
+  one_primary_cta:
+    label: "One clear next step"
+    group: structure
+    members: [one_primary_cta]
+    ui_line: "One next step: the same „Studienplatz sichern“ button, at most 3 times."
+    threshold: "1 to 3 primary buttons with one label and one target (config text_rules.yaml cta.max_primary)"
+    pass_example: "„Studienplatz sichern“ in the hero, after cost and at the end; „Studienbroschüre anfordern“ as an outline button beside it."
+    fail_example: "„Studienplatz sichern“ and „Studienbroschüre anfordern“ both as primary buttons."
+    owner: code
+  headings:
+    label: "Headings ask the visitor's question"
+    group: structure
+    members: [headings]
+    ui_line: "Each deciding section asks the visitor's question."
+    threshold: "Every question heading starts with a question word and ends with „?“"
+    pass_example: "„Welche Kosten hat das Studium {Programm}?“"
+    fail_example: "„Deine Zukunft. Startet sozial durch.“"
+    owner: code
+  page_design:
+    label: "IU page rules"
+    group: structure
+    members: [page_design]
+    hidden_unless_fail: true
+    ui_line: "Logo only with the case-study banner; the header button is an outline copy of the next step."
+    threshold: "0 problems"
+    pass_example: "Banner, logo and an outline header button."
+    fail_example: "Logo without the banner."
+    owner: pipeline
+  fact_once:
+    label: "Each fact said once"
+    group: structure
+    members: [fact_once]
+    ui_line: "Each fact is said in one section; tables and chips replace repeated sentences."
+    threshold: "0 facts cited by sentences in more than one section (FAQ excepted); no sentence repeats its own section's table value"
+    pass_example: "ECTS only under „Ist der Abschluss anerkannt?“."
+    fail_example: "180 ECTS in the hero, the models and the recognition section."
+    owner: writer
+  hook_framing:
+    label: "Hero hook is framing"
+    group: tone_voice
+    members: [hook_framing]
+    ui_line: "The hero's first line names what the field is about, with no number, claim or promise."
+    threshold: "No digit, no cited fact, no word from config build.yaml hook_claim_words"
+    pass_example: "„Du begleitest Menschen in schwierigen Lagen.“"
+    fail_example: "„Mit 180 ECTS garantiert in den Job.“"
+    owner: writer
+  faq_answer_first:
+    label: "FAQ answers come first"
+    group: structure
+    members: [faq_answer_first]
+    ui_line: "A yes/no question is answered with Ja or Nein first."
+    threshold: "Every FAQ question starting with a yes/no verb (build.yaml faq_yes_no_openers) is answered „Ja …“ or „Nein …“"
+    pass_example: "„Kann ich BAföG bekommen?“ – „Ja, …“"
+    fail_example: "„Kann ich BAföG bekommen?“ – „Das Studium ist …“"
+    owner: writer
+  no_risk_stats:
+    label: "No automation-risk numbers"
+    group: facts_trust
+    members: [no_risk_stats]
+    ui_line: "The overview page shows no automation-risk statistic: it reads as a warning and doesn't help decide."
+    threshold: "0 sentences citing a no_risk_stats_fields fact or a career fact about machines taking over tasks"
+    pass_example: "Pay and demand, framed with their publisher."
+    fail_example: "„Laut IAB könnten 9 % der Aufgaben von Maschinen erledigt werden.“"
+    owner: writer
+  layer_cards:
+    label: "A card for every study model"
+    group: structure
+    members: [layer_cards]
+    ui_line: "Every study model of the programme has a card with a link to its iu.de page."
+    threshold: "Cards on the page = study models in the facts, each with a link"
+    pass_example: "Fernstudium and Duales Studium, each a card with „Mehr zum …“."
+    fail_example: "Two study models, one card."
+    owner: code
+  mock_honest:
+    label: "The form says it is a test"
+    group: facts_trust
+    members: [mock_honest]
+    ui_line: "While the brochure form is a mock, the page never says data is sent or transferred securely."
+    threshold: "No word from build.yaml mock_honest_words while settings leads.adapter is mock"
+    pass_example: "„Testformular: Deine Angaben bleiben auf diesem Rechner.“"
+    fail_example: "„Deine Daten werden sicher übertragen.“"
+    owner: code
+    hidden_unless_fail: true
+  images_logged:
+    label: "Every picture has its reason"
+    group: structure
+    members: [images_logged]
+    ui_line: "Every picture on the page is an IU picture with an entry in the selection log saying why."
+    threshold: "Each picture slot used on the page has a manifest entry with source and reason"
+    pass_example: "Hero picture from the programme's iu.de page, reason logged."
+    fail_example: "A picture with no selection-log entry."
+    owner: code
+    hidden_unless_fail: true
+  faq:
+    label: "FAQ answers the questions people ask"
+    group: structure
+    members: [faq_questions]
+    ui_line: "The FAQ answers the most asked questions (lifestyle fit included), each only from its matched facts."
+    threshold: "Every picked question (config build.yaml faq: 6–8, answerable only) on the page; every answer cites only facts matched to its question"
+    pass_example: "„Kann ich das Studium neben dem Vollzeitjob schaffen?“ answered with the duration and learning-method facts."
+    fail_example: "A most-asked question left out, or an answer citing a fact that does not answer it."
+    owner: writer
+  lighthouse:
+    label: "Fast and accessible"
+    group: performance
+    members: [lighthouse]
+    ui_line: "Fast, accessible, findable (lab estimate)."
+    threshold: "Performance ≥ 0.9, accessibility ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml)"
+    pass_example: "All met."
+    fail_example: "An image without alt text."
+    owner: measure
+    needs_lighthouse: true     # off with config/lighthouse.yaml enabled: false (the user 2026-12-07)
+
+# What happens to a check that is still open after the build (the user, 2026-12-02): who can fix
+# it (owner) and the ONE thing the user can do, with its Workbench button.
+#   writer   the writer/reviser rounds fix it; open only after every round was spent
+#   code     built by code from config (templates, layout, CTA); the reviser can't change it
+#   facts    needs a fact the sources don't give
+#   keywords some keywords can't be placed (reasons per keyword)
+#   measure  measured after the build (Lighthouse), fixed by its own round
+#   pipeline only a pipeline bug can cause it (a rebuild would repeat it): reported, not the user's
+# {field} in a label is filled with the missing top-fact field(s).
+# accept_scope (accept_* buttons): what the user's accept is tied to; it reopens when that
+# changes. inputs (default) = facts + keyword map; page_text = the page's own sentences.
+check_fixes:
+  claims_cited:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  facts_allowed:     {owner: writer, action: {label: "Review the facts it cites", button: open_facts}}
+  numbers_in_facts:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_unsupported:    {owner: writer, action: {label: "Review the sentence and its fact", button: open_facts}}
+  no_proof_on_page:  {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  external_framing:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  price_label:       {owner: facts, action: {label: "Upload the IU page that shows the regular price", button: upload_source},
+                      also: [{label: "Accept as gap", button: accept_gap}]}
+  top_facts:         {owner: facts, action: {label: "Upload the IU page that shows the {field}", button: upload_source},
+                      also: [{label: "Accept as gap", button: accept_gap}]}
+  tone_voice:        {owner: writer, action: {label: "Edit the style rule", button: edit_rule}}
+  readability:       {owner: writer, action: {label: "Accept this readability", button: accept_readability},
+                      accept_scope: page_text}    # holds until the page text changes (the user, 2026-12-03)
+  keyword_fit:       {owner: keywords, action: {label: "Run the keyword step", button: run_keywords}}
+  keyword_minimum:   {owner: keywords, action: {label: "Accept the missing keywords as skipped", button: accept_keyword_skip}}
+  keyword_placement: {owner: writer, action: {label: "Run Create page again (new keywords, new page)", button: run_keywords}}
+  no_keyword_stuffing: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  seo:               {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  one_primary_cta:   {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
+  headings:          {owner: code, action: {label: "Edit the heading template", button: edit_rule}}
+  page_design:       {owner: code, action: {label: "Edit the page template rule", button: edit_rule}}
+  faq_questions:     {owner: writer, action: {label: "Add or check the questions in the Workbench chat", button: rebuild}}
+  fact_once:         {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  hook_framing:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  faq_answer_first:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_risk_stats:     {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  layer_cards:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  mock_honest:       {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  images_logged:     {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  # SEO checks (2026-12-04): links, JSON-LD, alt and heading order are built by code (a fail is a
+  # pipeline bug); title and meta length are the writer's (the reviser shortens them)
+  internal_links:    {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  heading_order:     {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  title_meta_length: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  structured_data:   {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  image_alt:         {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  # guideline update A–E (2026-12-04): code-built parts are a pipeline bug when they fail; copy is the writer's
+  stand_line: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  finder_text: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  lead_form: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  deciding_open: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  continue_cue: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  model_equal_weight: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  sticky_bars: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  finder_rules: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  hard_fact_first: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  fact_density: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  vague_filler: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_visitor_age: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  hook_chips: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  tradeoff_numbers: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  same_facts_every_view: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  variant_spec_fits: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  hook_matches_interest: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  primary_cta_label: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  no_layout_shift: {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
+  cta_roles: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
+  lighthouse:        {owner: measure, action: {label: "Run Lighthouse again", button: run_lighthouse}}
+
+# Routing (the user 2026-12-03, plan item 3): who fixes an open check, by its owner above.
+# reviser = the loop's own rounds; keywords_step = rerun the keyword plan (cached volumes,
+# no spend); facts_research = Facts researches allowed sources (hook agreed with Facts);
+# lighthouse_round = its own fix round; pipeline_team = a bug report. Only a source/host
+# approval or spend is the user's (the card's action for facts is a source upload).
+routing:
+  writer: reviser
+  keywords: keywords_step
+  facts: facts_research
+  measure: lighthouse_round
+  code: pipeline_team
+  pipeline: pipeline_team
+# The stop card's ONE action (plan item 7): the first open check in this owner order.
+stop_card_priority: [facts, keywords, measure, writer, code, pipeline_error, pipeline]
+
+# Rationale: the guideline rows (config guidelines above) that shaped each kind of section.
+rationale_guidelines:
+  question: [answer_first, short_sentences]
+  hero: [keyword_placement]
+  faq: [keywords]
+  contact: [cta_clarity]
+
+# Keywords (Phase 4b step 4). stuffing_max: the same keyword phrase at most this often in one
+# section (DRAFT, docs/seo_rules.md). FAQ questions don't count.
+# min_fit: keyword_fit must reach this % of the non-skipped must_appear keywords, or the page
+# goes back to the reviser; after max_rounds it is exception "keywords below minimum" (DRAFT,
+# Control 2026-12-02).
+keywords:
+  stuffing_max: 3
+  min_fit: 75
+  # filler tokens allowed between keyword words (a degree, "im", an article); brackets
+  # like "(B.A.)" don't count. pipeline/build/keyword_match.py (check-quality audit 2026-12-02)
+  max_gap: 3
+  # a compound that ENDS in one of these counts for it: "Fernstudium", "Teilzeitstudium" are a
+  # Studium, so "Fernstudium in Angewandter Ethik" hits "angewandte ethik studium" (Control
+  # 2026-12-04). Only head nouns listed here: "Fachabitur" is still not "Abitur".
+  compound_heads: [studium]
+
+# Guideline rows the reviser gets per failing check, quoted word for word from the rule docs
+# (pipeline/build/guidelines.py). A row that can't be found is sent as "not run: …".
+guidelines:
+  keywords:
+    - {doc: docs/seo_rules.md, contains: "Primary keyword in `<title>`"}
+    - {doc: docs/seo_rules.md, contains: "Long-tail keywords only where they help a visitor decide"}
+  keyword_placement:
+    - {doc: docs/seo_rules.md, contains: "Entity clarity: title and H1 name the programme"}
+  # Diagnose loop (2026-12-02): score parts and rubric checks. Only rows that exist in the docs.
+  readability:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  short_sentences:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  scannable:
+    - {doc: docs/style_guide.md, contains: "Short sentences, everyday words"}
+  coverage:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  answer_first:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  concrete_fact:
+    - {doc: docs/seo_rules.md, contains: "Direct answer first"}
+  cta_clarity:
+    - {doc: docs/style_guide.md, contains: "One primary CTA, one label, one target"}
+  headings:
+    - {doc: docs/seo_rules.md, contains: "Visitor-question headings"}
+
+# Diagnose loop: checks on parts built by code, not by the reviser (headings from templates,
+# the page layout, the CTA). They stay in the round report but aren't sent to the reviser.
+diagnose:
+  code_owned: [headings, page_design, one_primary_cta]
+
+# Refinement rubric (diagnose loop, 2026-12-02; DRAFT numbers from the writer rules): a question
+# section below min_section is "weak" and goes back to the reviser. Doesn't change the score.
+rubric:
+  max_words: 12
+  min_sentences: 2
+  max_sentences: 5
+  min_section: 75
+
+# Quality score parts (docs/verification_rubric.md §5). Must add up to 1.
+quality_weights:
+  support: 0.4
+  coverage: 0.3
+  readability: 0.2
+  glossary: 0.1
+
+# Phase 5 comparison (pipeline/compare.py): the same terms score the old iu.de page and the new
+# page. A deciding question counts as answered when one of its terms is in the visible text.
+# cta_terms find next-step links on a page without data-cta markup (the old page).
+compare:
+  questions:
+    admission: [Zulassung, Zugangsvoraussetzung, Voraussetzung, Abitur, Fachhochschulreife]
+    cost: ["€", Euro, Kosten, Studiengebühr]
+    time_model: [Monate, Semester, Vollzeit, Teilzeit, Fernstudium, Duales Studium]
+    recognition: [staatlich anerkannt, akkreditiert]
+    career: [Berufsfeld, Berufsfelder, Karriere, Einsatzgebiet, arbeiten als, Jobs]
+  # Not bare "Beratung": iu.de menus have topic links like "<Fach> und Beratung".
+  cta_terms: [bewerben, anmelden, einschreiben, Studienberatung, Beratungstermin,
+              Beratung vereinbaren, Infomaterial, Studienplatz sichern, anfordern, buchen]
+
+# A required check that could not run only because its input is a top-fact gap doesn't block as
+# "not run"; the top-fact gap decides and the user can accept it (the user 2026-12-02: a missing
+# price is "like a top-fact gap"). The check stays listed in decision.not_run.
+not_run_when_gap:
+  price_label: [price]
+
+# Words a title or meta description may use besides the programme name, the page's keywords
+# and backed study models / degree. When the judge calls such a text a claim, code overrules it
+# to framing_ok and logs round["judge_overruled"] (pipeline/build/loop._overrule_framing;
+# check-quality audit 2026-12-02). Empty or missing = nothing is overruled.
+framing_vocab: [infos, kosten, zeitmodell, prüfung, start, studium, beruf, studieren,
+                hier, findest, du, zu, und, dein, alles, über]
+# Words that make a title or meta a claim even when a page keyword holds them: the judge's
+# framing_has_claim then stands (code review 2026-12-02).
+framing_never: [kostenlos, gratis, günstig, ohne, nc, staatlich, anerkannt, akkreditiert,
+                garantiert, garantie, sicher, beste, schnell, schneller, jobgarantie, bafög]
+
+# Lighthouse after a released build (agreed with IU · 7, Control STEP 7): a score,
+# never a gate. A page failing only on audits the writer can fix (config/lighthouse.yaml
+# fixable_audits) gets this many reviser rounds from that page; a fix that un-releases a
+# page is thrown away. 0 = audit only.
+lighthouse_fix:
+  rounds: 1
+
+# Term research during a build (Control 2026-12-04, the user: "Yes"; pipeline/build/term_research.py).
+# A term the judge asks to explain without a glossary entry is looked up on approved hosts only:
+# saved snapshots first, then these sitemaps (hosts already approved in config/sources.yaml; no
+# host is added here). An approved page whose address holds every word of the term is fetched
+# through fetch_all (allowlist, robots.txt, hash) into data/glossary/sources; at most max_pages
+# per term. A sitemap index is followed one level, same host.
+term_research:
+  sitemaps: ["https://www.iu.de/sitemap.xml", "https://www.kmk.org/sitemap.xml"]
+  max_pages: 3
+
+# Internal links (SEO check internal_links, 2026-12-04): a link to the IU page a fact comes from,
+# for these fields only, with this link text (says where it goes). Never an invented URL: only a
+# fact's own iu.de source; the study model pages come from model_links (the model cards).
+internal_links:
+  fact_fields: [admission_ohne_abitur, funding, trial_month]
+  anchors:
+    admission_ohne_abitur: "Studieren ohne Abitur an der IU"
+    funding: "Finanzierung des Studiums an der IU"
+    trial_month: "Probemonat an der IU"
+
+# Structured data (SEO check structured_data, 2026-12-04; Control's research: Google's course
+# markup excludes degree overview pages, so no Course). JSON-LD built in code from the page's
+# facts (pipeline/build/seo.py). FAQPage is optional (FAQ rich results stopped in 2026) and only
+# word for word from the visible FAQ. Nothing here promises a rich result.
+structured_data:
+  types: [EducationalOccupationalProgram, BreadcrumbList, FAQPage]
+  faq_page: true
+  breadcrumb_home: {name: "Startseite", url: "https://www.iu.de/"}
+
+# Guideline update A–E (the user 2026-12-04: "Yes, send all"; docs/reviews/2026-12-04_guideline-
+# update-proposal.md; checks pipeline/build/guide_checks.py). Lists and limits only; no code.
+guide:
+  deciding_sections: [why, admission, cost_time, recognition]   # U3: never collapsed (config/page_types.yaml deciding_questions)
+  hard_fact_sections: [why, why_iu, admission, cost_time, content, recognition]   # C5: first sentence cites a fact
+  # C6 (Control's call 2026-12-04): prose paragraphs of these sections each cite a fact; a code-built
+  # table/block counts as its section's hard fact; lead and contact are exempt
+  density_sections: [why, why_iu, admission, content, recognition, faq]
+  badge_words: [Beliebt, Beliebteste, Empfohlen, Empfehlung, Bestseller, Top, Favorit]   # D3
+  max_sticky_bars: 1          # D7: at most one sticky/fixed bar (the section nav)
+  finder_max_questions: 4     # D10
+  lead_max_required: 4        # U1: interest, first name, last name, email (phone optional)

@@ -1,0 +1,529 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Die Preise für das Fernstudium und 0 € im Dualen Studium sind genannt, aber die Kosten des Dualen myStudiums fehlen.",
+    "section": "cost"
+   },
+   {
+    "answer": "yes",
+    "reason": "Abitur/Fachabitur, alle Wege ohne Abitur und der Verzicht auf einen NC sind genannt.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Dauer je Modell, Wochenstunden in Teilzeit und Starttermine sind genannt.",
+    "section": "time_model"
+   },
+   {
+    "answer": "partly",
+    "reason": "Die staatliche Anerkennung der Hochschule und die ECTS-Punkte sind genannt, eine Akkreditierung des Studiengangs selbst nicht.",
+    "section": "recognition"
+   },
+   {
+    "answer": "partly",
+    "reason": "„Grundlagen des Fachs“ ist vage; es werden nur einige Wahlthemen genannt, keine Kernmodule.",
+    "section": "content"
+   },
+   {
+    "answer": "yes",
+    "reason": "Berufsfelder, Gehalt, Automatisierbarkeit und Weiterbildung sind mit Quellen genannt.",
+    "section": "career"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Überschrift ohne prüfbare Angabe.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Nennt nur Themen der Seite, keine prüfbare Angabe.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Die Quelle nennt den Bachelor of Arts Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Beide Modelle und „je nach Studienort“ stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "210 und 180 ECTS-Punkte stehen je Modell in der Quelle; „Leistungspunkte“ ist eine einfachere Umschreibung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Die Quelle nennt „IU Fernstudium | Bachelor Soziale Arbeit“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "399 € mtl. ist laut Evidence der reguläre Preis (Vollzeit) und wird als „regulär“ bezeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "344 € als regulärer Preis und 48 Monate stehen für Teilzeit I in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "259 € als regulärer Preis und 72 Monate stehen für Teilzeit II in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "0 € und die Übernahme durch den Praxispartner stehen für das Duale Studium in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Die Quelle nennt Abitur oder Fachabitur als Zugangsberechtigung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Meisterbrief als Weg ohne Abitur steht in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Staatlich geprüfte:r Techniker:in/Betriebswirt:in steht in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Die Kombination aus Ausbildung und Berufserfahrung wird wörtlich übernommen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Die Quelle sagt, dass die IU bewusst auf einen NC verzichtet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "36 Monate in Vollzeit stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Stunden und Monate für Teilzeit I und II stimmen mit den Quellen überein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Die Quelle sagt „jederzeit zu Deinem Wunschtermin“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Beide Modelle dauern laut Quellen 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Die Quelle nennt 1. April und 1. Oktober für das Duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Zwei Tage pro Woche am Campus stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Die Quelle sagt „vereinzelt auch online“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Satz gibt die Quelle wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Digitale Lernmaterialien stehen in der Quelle (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Einfachere Umschreibung von Fallanalysen, reflexiven Aufgaben und praxisbezogenen Projekten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "IUBH ist der alte Name; 1999/2009 stehen in der Quelle; Wissenschaftsrat und Stand 2021 entsprechen Herausgeber und Datum.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Die Quelle sagt, dass die IUBH den Anforderungen des Wissenschaftsrats entspricht; Herausgeber und Datum stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "B.A. und 180/180/210 ECTS stehen je Modell in den Quellen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Die Quelle nennt fachwissenschaftliche Grundlagen sowie interkulturelle und betriebswirtschaftliche Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Sozialmanagement und Digital Skills stehen „unter anderem“ in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Beide Themen stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Die Quelle nennt die Wahl zu Beginn zwischen Praktikum und Wahlpflichtmodulen; „Wahlmodule“ ist eine einfachere Umschreibung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Die Quelle sagt „Auslandssemester Optional“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Die Quelle nennt nur Beispiele („z.B.“), nicht „typische“ Berufsfelder: „Typische“ streichen oder „zum Beispiel“ schreiben.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Die Quelle nennt pädagogische Aufgaben an Schulen; die Bundesagentur für Arbeit ist als Herausgeber genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Medianentgelt von 4.997 € bei hoch komplexen Tätigkeiten; Herausgeber und Stand 2025 stimmen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "9 % automatisierbar; IAB und Stand 2022 entsprechen Herausgeber und Datum.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Die Quelle nennt Coaching und Psychosoziale Beratung und Therapie als weiterführende Bildung; die Aussage ist der Bundesagentur zugeordnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Die Antwort auf die NC-Frage ist durch die Quelle gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Abitur/Fachabitur als Zugang steht in der Quelle und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Die Quelle sagt, dass auch Interessent:innen ohne Abitur die Chance haben.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "doesn't answer the question: Es wird keine Stadt bzw. kein Studienort genannt.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "doesn't answer the question: Es wird nicht gesagt, ob das Fernstudium ortsunabhängig ist oder in welchen Städten es angeboten wird.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "doesn't answer the question: Es wird nicht gesagt, ob dual Studierende BAföG bekommen können.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "doesn't answer the question: Campustage werden genannt, aber nicht, ob Anwesenheitspflicht besteht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "doesn't answer the question: Lernmaterialien sagen nichts über eine Anwesenheitspflicht aus.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "36, 48 und 72 Monate stehen in den Quellen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Beide Modelle dauern laut Quellen 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Meisterbrief und Techniker:in/Betriebswirt:in stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Ausbildung plus Berufserfahrung steht in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Fachwissenschaftliche Grundlagen stehen in der Quelle (gilt für alle Modelle).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Interkulturelle und betriebswirtschaftliche Kompetenzen stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Alle drei Beträge sind laut Evidence reguläre Preise und werden als „regulär“ bezeichnet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "0 € im Dualen Studium und die Übernahme durch den Praxispartner stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Einladung ohne prüfbare Angabe.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050",
+    "reason": "Die Quelle nennt den Bachelor of Arts Soziale Arbeit ohne Einschränkung auf ein Modell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9",
+    "reason": "Die Bedingung „je nach Studienort“ fehlt, und das Label „alle Studienmodelle“ lässt das Fernstudium weg: Bedingung ergänzen oder Label auf „Duale Modelle“ ändern.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Die Quelle nennt das IU Duale Studium Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Die Quelle nennt das IU Fernstudium Soziale Arbeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 Semester stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "36 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular (durchgestrichen 344 €).",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "180 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "210 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "0 € und die Übernahme durch den Praxispartner stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Als regulärer Preis bezeichnet; Evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+    "reason": "7 Semester stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
+    "reason": "7 Semester stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
+    "reason": "1. April und 1. Oktober stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "72 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "48 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "36 Monate stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5",
+    "reason": "„ab heute“ steht nicht in der Quelle, und dass der Comfort Start als Gasthörer:in erfolgt, fehlt: „Als Gasthörer:in mit Comfort Start oder jederzeit zum Wunschtermin“ schreiben.",
+    "verdict": "partly"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-Studium_04bb7e",
+    "reason": "180 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_ects_Duales-myStudium_607d1d",
+    "reason": "210 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "180 ECTS stehen in der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de",
+    "reason": "Gibt die Quelle wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+    "reason": "Gibt die Quelle wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9",
+    "reason": "Wörtlich aus der Quelle.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_48a7b8",
+    "reason": "„Optional“ steht in der Quelle.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Alles zum Studium",
+    "fix": "Leere Formel streichen und konkret sagen, was die Seite bietet, z. B. „Kosten, Zulassung und Dauer“.",
+    "id": "title",
+    "rule": "style"
+   },
+   {
+    "evidence": "Die Kosten für das Studium Soziale Arbeit",
+    "fix": "Keyword-Fragment ersetzen: „Im Fernstudium in Vollzeit zahlst Du regulär 399 € im Monat.“",
+    "id": "s5",
+    "rule": "style"
+   },
+   {
+    "evidence": "für Dein Studium Soziale Arbeit",
+    "fix": "Fragment streichen: „Im Dualen Studium zahlst Du 0 €, denn …“",
+    "id": "s8",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dein Fernstudium Soziale Arbeit",
+    "fix": "Natürlich formulieren: „Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.“",
+    "id": "s16",
+    "rule": "style"
+   },
+   {
+    "evidence": "hoch komplexen Tätigkeiten",
+    "fix": "Kurz erklären, was damit gemeint ist (z. B. Stellen mit Leitungs- oder Expertenaufgaben), und dazuschreiben, dass es ein Monatsgehalt (brutto) ist.",
+    "id": "s34",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Comfort Start",
+    "fix": "Einmal erklären, was der Comfort Start ist (Start als Gasthörer:in).",
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Wahlpflichtbereichs D",
+    "fix": "Einfacher schreiben: „oder Wahlmodulen“, oder kurz erklären, was Bereich D ist.",
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "reflexive Aufgaben",
+    "fix": "Wie im Fließtext „Aufgaben zum Nachdenken“ schreiben.",
+    "id": "table:f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

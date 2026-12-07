@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section answers the cost question, but only for the Fernstudium. It doesn't say how long the programme takes. Add the duration from a cited fact (s4 only hints at time) and the prices for the other study models, if facts for them exist.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "The default hook is a question to the reader. It has no number, promise or claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € a month for the Fernstudium as the regular price. The evidence says price_kind regular, the label is 'Regulärer Preis pro Monat', and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The sentence asks the reader to think about their own time. It makes no claim the reader could check, such as a duration or workload.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,105 @@
+{
+  "run_at": "2026-12-07T14:39:27Z",
+  "programmes": {
+    "soziale-arbeit": {
+      "hub": "src_iu-de_bachelor_soziale-arbeit",
+      "models": {
+        "duales-studium": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+        "fernstudium": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
+      },
+      "dropped_links": {
+        "hub_itself": 1,
+        "not_child_of_hub": 362,
+        "other_host": 15
+      },
+      "variants": {
+        "duales-studium": {
+          "dms": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms"
+        }
+      }
+    }
+  },
+  "iu_wide": [
+    {
+      "url": "https://www.iu.de/hochschule/wer-kann-an-der-iu-studieren/",
+      "id": "src_iu-de_hochschule_wer-kann-an-der-iu-studieren"
+    },
+    {
+      "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
+      "id": "src_iu-de_zulassung_studieren-ohne-abitur"
+    },
+    {
+      "url": "https://www.iu.de/fernstudium/einschreibung-und-zulassung/",
+      "id": "src_iu-de_fernstudium_einschreibung-und-zulassung"
+    },
+    {
+      "url": "https://www.iu.de/duales-studium/zulassung/",
+      "id": "src_iu-de_duales-studium_zulassung"
+    },
+    {
+      "url": "https://www.iu.de/finanzielles/kosten/",
+      "id": "src_iu-de_finanzielles_kosten"
+    },
+    {
+      "url": "https://www.iu.de/fernstudium/studienmodell-und-gebuehren/",
+      "id": "src_iu-de_fernstudium_studienmodell-und-gebuehren"
+    },
+    {
+      "url": "https://www.iu.de/fernstudium/finanzielles/probemonat/",
+      "id": "src_iu-de_fernstudium_finanzielles_probemonat"
+    },
+    {
+      "url": "https://www.iu.de/duales-studium/finanzierung/",
+      "id": "src_iu-de_duales-studium_finanzierung"
+    },
+    {
+      "url": "https://www.iu.de/fernstudium/lerntools-und-pruefungen/",
+      "id": "src_iu-de_fernstudium_lerntools-und-pruefungen"
+    },
+    {
+      "url": "https://www.iu.de/duales-studium/studienmodell/",
+      "id": "src_iu-de_duales-studium_studienmodell"
+    },
+    {
+      "url": "https://www.iu.de/hochschule/qualitaet/akkreditierung/",
+      "id": "src_iu-de_hochschule_qualitaet_akkreditierung"
+    },
+    {
+      "url": "https://www.iu.de/hochschule/faq/",
+      "id": "src_iu-de_hochschule_faq"
+    },
+    {
+      "url": "https://www.iu.de/fernstudium/faq/",
+      "id": "src_iu-de_fernstudium_faq"
+    },
+    {
+      "url": "https://www.iu.de/duales-studium/faq/",
+      "id": "src_iu-de_duales-studium_faq"
+    }
+  ],
+  "independent": [],
+  "failures": [],
+  "reused": [
+    "src_iu-de_bachelor_soziale-arbeit",
+    "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+    "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+    "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+    "src_iu-fernstudium-de_lp_bachelor_soziale-arbeit",
+    "src_iu-de_hochschule_wer-kann-an-der-iu-studieren",
+    "src_iu-de_zulassung_studieren-ohne-abitur",
+    "src_iu-de_fernstudium_einschreibung-und-zulassung",
+    "src_iu-de_duales-studium_zulassung",
+    "src_iu-de_finanzielles_kosten",
+    "src_iu-de_fernstudium_studienmodell-und-gebuehren",
+    "src_iu-de_fernstudium_finanzielles_probemonat",
+    "src_iu-de_duales-studium_finanzierung",
+    "src_iu-de_fernstudium_lerntools-und-pruefungen",
+    "src_iu-de_duales-studium_studienmodell",
+    "src_iu-de_hochschule_qualitaet_akkreditierung",
+    "src_iu-de_hochschule_faq",
+    "src_iu-de_fernstudium_faq",
+    "src_iu-de_duales-studium_faq"
+  ],
+  "changed": [],
+  "baseline_missing": []
+}

@@ -1,0 +1,511 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Nennt Berufsfelder und Medianentgelt laut BA sowie konkrete Rollen.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Nennt konkrete Gründe: kein NC, flexibler Start, Testmonat im Fernstudium, Starttermine im Dualen Studium.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Für das Fernstudium stehen Preise und Dauer da. Die Dauer des Dualen Studiums fehlt.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Behandelt die Zulassung mit und ohne Abitur, getrennt nach Fernstudium und Dualem Studium.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Nennt Fachwissen, Themen und Spezialisierungen.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Nennt nur 180 ECTS und den Arbeitsaufwand. Ob der Abschluss staatlich anerkannt oder akkreditiert ist, sagt der Abschnitt nicht.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Titel nennt nur Themen, keine prüfbare Aussage.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Kündigt Inhalte an, ohne Zahl oder Versprechen.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Reine Einstiegsfrage ohne Behauptung.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "Frage ohne Behauptung; es geht um das Studium ohne Abitur.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Frage ohne Behauptung; es geht um das Studium neben dem Job in Teilzeit.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Frage ohne Behauptung; es geht um eine neue berufliche Richtung.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Frage ohne Behauptung; es geht um Kosten und Finanzierung.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Das Zitat nennt den Abschluss B.Sc.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Das zweite Zitat nennt Vollzeit/Teilzeit, aber nicht das Wort Fernstudium. Zusätzlich das Fakt 'IU Fernstudium | Bachelor Wirtschaftspsychologie' zitieren.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s3",
+    "reason": "Personalwesen, Forschung und Erwachsenenbildung stehen in den BA-Zitaten; die BA ist als Herausgeberin genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Wörtlich im BA-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "5.314 € Medianentgelt, BA, Stand 2025: alles durch Zitat und data_as_of gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Die Erklärung gibt das Zitat sinngemäß wieder (50 % verdienen weniger).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Das Zitat sagt, dass die IU bewusst auf einen NC verzichtet.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Comfort Start ab heute oder Wunschtermin, laut Zitat fürs Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Laut Zitat kann man das Fernstudium 1 Monat unverbindlich testen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Im Zitat gibt es Sternchen-Bedingungen und den Zusatz 'Ab 1. Oktober 2027 (für ausgewählte Studiengänge)'. Der Satz lässt sie weg und sagt nicht, welcher Termin für welchen Studiengang gilt.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s11",
+    "reason": "Laut Zitat ist das Duale Studium vom kostenlosen Testmonat ausgenommen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Fernstudium-Angebot und Online-Campus mit Lehrveranstaltungen und Lernmaterialien sind gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Das Praktikum steht so im Fernstudium-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Campus vor Ort mit festen Terminen steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Gibt das Zitat sinngemäß wieder (i.d.R. live virtuell, Fernstudienmodule in den Wahlpflichtbereichen).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Das Zitat nennt Duales myStudium Wirtschaftspsychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "0 € und die Übernahme durch den Praxispartner stehen im Zitat; laut Evidenz ist es der reguläre Preis, und der Satz sagt 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Teilzeit 48/72 statt 36 Monate und regulär 344/259 € statt 399 €: durch die Zitate gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Das Zitat nennt eigene Stipendien der IU wie das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Laut Zitat gilt das Fachabitur nur mit schulischem und praktischem Teil. Diese Bedingung muss in den Satz.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "Laut Zitat sind Abitur oder Fach-Abitur der Weg zur direkten Zulassung im Dualen Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Laut Zitat geht es ohne Abitur mit Berufsausbildung und Berufserfahrung; die Mindestdauern stehen direkt in s23.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Mindestens zwei Jahre Ausbildung und drei Jahre Vollzeit-Berufserfahrung stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Das Zitat listet nur Meister:innenbrief und Techniker:in auf. Es sagt nicht, dass man damit ohne Abitur dual studieren kann. Ein Zitat mit diesem Zulassungs-Kontext zitieren.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s25",
+    "reason": "Psychologisches und betriebswirtschaftliches Fachwissen steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Gibt das Ziel aus dem Zitat sinngemäß wieder (verstehen, interpretieren, gestalten).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Die drei Themen stehen wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Beide Spezialisierungen stehen in der Liste im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Das Zitat nennt B.Sc. mit 180 ECTS-Punkten (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Laut KMK-Zitat 25 bis max. 30 Stunden pro Leistungspunkt; die KMK ist als Herausgeberin genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Der Inhalt ist gedeckt, aber doesn't answer the question: Ob es eine Anwesenheitspflicht gibt, sagt der Satz nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Der Inhalt ist gedeckt, aber doesn't answer the question: Zur Anwesenheitspflicht im Fernstudium sagt der Satz nichts.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Fürs Fernstudium gilt das Fachabitur laut Zitat nur mit schulischem und praktischem Teil. Diese Bedingung muss in den Satz.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "399 € regulär pro Monat ist gedeckt. Das 'Ja' zur Ratenzahlung steht in keinem Zitat; ein Monatspreis ist noch keine Ratenzahlung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "259 € ist laut Label und Evidenz der reguläre Monatspreis in Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Regulär 0 € im Dualen Studium, laut Zitat und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Der Wert ist gedeckt, aber doesn't answer the question: Das Medianentgelt im Beruf ist nicht das Gehalt vom Praxispartner während des Studiums.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "BAföG ist gedeckt, aber doesn't answer the question: Zu Förderung speziell für Eltern im Fernstudium steht nichts da.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Das 'typischerweise' steht nicht im Zitat und muss weg. Außerdem doesn't answer the question zu Eltern im Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Der Inhalt ist gedeckt, aber doesn't answer the question: Eine Online-Bibliothek nennt das Zitat nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "BA-Fächer sind gedeckt, aber doesn't answer the question: Ob die IU einen Master anbietet, sagt der Satz nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Der Inhalt ist gedeckt, aber doesn't answer the question: Das Zitat beschreibt das ganze Studium, nicht die Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Die Liste ist gedeckt, aber doesn't answer the question: Das sind Spezialisierungen, keine Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Laut Zitat ist ein Einstieg ohne Abitur aufgrund beruflicher Qualifikation möglich.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Meisterbrief oder Aufstiegsfortbildung stehen im Fernstudium-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Regulär 399 € pro Monat in Vollzeit, laut Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Regulär 344 € (Teilzeit I) und 259 € (Teilzeit II), laut Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Regulär 0 €, weil der Praxispartner zahlt: Das steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db",
+    "reason": "Das Zitat nennt B.Sc.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+    "reason": "Mit 'alle Studienmodelle' liest es sich, als gäbe es nur Duales myStudium. Das Zitat stammt aber von der Dual-Seite. Das Fernstudium ergänzen oder den Eintrag auf das Duale Studium begrenzen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
+    "reason": "Das Zitat nennt Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Das Zitat nennt IU Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+    "reason": "Ein regulärer Preis von 0 € mit passendem Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Laut Zitat 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Regulär 344 €: Label und Evidenz (durchgestrichener Preis) passen zusammen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "Der Fernstudium-Start gilt auch für Teilzeit I, laut Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Laut Zitat 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Regulär 259 €, mit Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "Laut Zitat 36 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Regulär 399 €, mit Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+    "reason": "Regulär 0 €, mit Label und Evidenz.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db",
+    "reason": "Das Zitat nennt B.Sc.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "Hier steht 'ab 36 Monaten' für alle Studienmodelle, belegt ist das aber nur fürs Fernstudium in Vollzeit. Den Eintrag aufs Fernstudium begrenzen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48",
+    "reason": "Der Wert ist ausdrücklich aufs Duale Studium begrenzt; 0 € sind gedeckt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_wirtschaftspsychologie_award_all_f8046e",
+    "reason": "Gibt das Zitat wörtlich wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "reason": "Der Text begrenzt den Testmonat aufs Fernstudium, wie das Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_a9a2c4",
+    "reason": "Gibt das IU-Zitat wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_12dfd9",
+    "reason": "Gibt das IU-Zitat wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_15fe74",
+    "reason": "Gibt das IU-Zitat wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b",
+    "reason": "Online-Campus mit Lernmaterialien, Lehrveranstaltungen und digitalen Services: steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Laut Zitat 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Laut Zitat 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "Laut Zitat 36 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_wirtschaftspsychologie_brochure_contents_all_54b582",
+    "reason": "Gibt die Broschüren-Inhalte aus dem Zitat wieder.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_wirtschaftspsychologie_contact_channels_all_ad0c82",
+    "reason": "Gibt die Kontaktwege aus dem Zitat wieder.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Dualen Studium finden",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut Bundesagentur für Arbeit (Stand 2025)",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Eine allgemeine Möglichkeit",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Fernstudium greifst Du",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Weiterführend sind",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s41",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse",
+    "fix": "Einen ganzen Satz schreiben, z. B. „Spezialisieren kannst Du Dich auf Führung und Karriereplanung, …“.",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "kannst Du damit direkt zugelassen werden, also mit Abitur oder Fach-Abitur",
+    "fix": "Die Bedingung nach vorn stellen: „Mit Abitur oder Fach-Abitur kannst Du im Dualen Studium direkt zugelassen werden.“",
+    "id": "s21",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dafür zählen im Fernstudium mindestens zweijährige Ausbildung",
+    "fix": "Als ganzen Satz schreiben: „Dafür brauchst Du eine mindestens zweijährige Ausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit.“",
+    "id": "s23",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

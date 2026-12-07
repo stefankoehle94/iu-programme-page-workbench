@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_zulassung_studieren-ohne-abitur",
+  "url": "https://www.iu.de/zulassung/studieren-ohne-abitur/",
+  "fetched_at": "2026-12-05T23:43:23Z",
+  "hash": "sha256:cc2def679236ad2ae2c74cb261a02f7a1be57ecc3a4d2d67f7adb212b5739441",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": "admission",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

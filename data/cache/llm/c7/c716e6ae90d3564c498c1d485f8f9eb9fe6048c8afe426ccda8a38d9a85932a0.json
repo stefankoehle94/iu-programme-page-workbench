@@ -1,0 +1,124 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "Matches the quote, but it doesn't answer the question: the question asks whether a distance-learning degree at 47 is worth it and what can be credited, and the answer gives the length of the dual programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the quote, but it doesn't answer the question about distance learning at 47 and credit transfer. Move it to the duration FAQ or answer with a fact on credit transfer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says the IU deliberately does without an NC, and the sentence answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The regular price of 399 € a month for full-time distance learning is backed by price_kind regular and marked „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The regular prices of 344 € and 259 € a month are backed by price_kind regular and marked „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The paraphrase matches the quote, but it doesn't answer the question: the question asks whether practice phases can be split across several practice partners.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "The general BAföG fact is backed and BAföG.de is named correctly, but it doesn't answer the question about scholarships or funding for parents studying at a distance.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "The quote backs 36 months for full-time study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quotes back 48 and 72 months for Teilzeit I and II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both quotes say 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "A plain paraphrase of the Bundesagentur für Arbeit quote, not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "The amount, job group, publisher and date (2025) match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Both quotes name these further options, and the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "A paraphrase of the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Both quotes back study without the Abitur through vocational training plus work experience. „Berufliche Qualifikation“ is a plain summary of that.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The quote names this as one of the options („etwa“), with the same conditions.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quotes list the Meister:innenbrief as an option for entering the dual programme without the Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "The regular price of 399 € a month is backed and marked „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "The regular prices of 344 € and 259 € a month are backed and marked „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "The quote says the practice partner pays the fees and the student pays 0 €.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Fernstudium wählst Du",
+    "fix": "Die Antwort auf diese Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, wenn ein Fakt das deckt. Sonst den Satz zu einer passenden Frage verschieben.",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Laut BAföG.de fördert",
+    "fix": "Die Antwort auf diese Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, wenn ein Fakt das deckt. Sonst den Satz zu einer passenden Frage verschieben.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,115 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "admission_abitur",
+    "model": null,
+    "quote": "Neben der „klassischen“ Zugangsberechtigung zu einem Hochschulstudium in Form eines Abiturs oder Fachabiturs",
+    "value": "Abitur oder Fachabitur als klassische Zugangsberechtigung"
+   },
+   {
+    "field": "admission_ohne_abitur",
+    "model": null,
+    "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen.",
+    "value": "Einstieg ins Bachelorprogramm aufgrund beruflicher Qualifikation möglich"
+   },
+   {
+    "field": "trial_month",
+    "model": "Fernstudium",
+    "quote": "Nach Deinem Vertragsstart kannst Du unser Fernstudium einen Monat lang kostenlos und unverbindlich testen.",
+    "value": "Ein Monat kostenlos testen, kostenfreie Kündigung in diesem Monat"
+   },
+   {
+    "field": "funding",
+    "model": "Duales Studium",
+    "quote": "Für dein duales Studium an der IU übernimmt Dein Praxispartner Deine Studiengebühren.",
+    "value": "Praxispartner übernimmt die Studiengebühren"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "value": "Bachelor: 36 Monate (Vollzeit); Master: 24 Monate (Vollzeit)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Die Regelstudienzeit im Bachelor beträgt in Vollzeit 36 Monate (Ausnahme im dualen Studium: 42 Monate).",
+    "value": "Bachelor: 42 Monate"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "besteht im Fernstudium die Möglichkeit, die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen.",
+    "value": "Bachelor: 48 Monate (Teilzeit 1)"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "besteht im Fernstudium die Möglichkeit, die verlängerte Studienzeit von 48 Monaten (Teilzeit 1) oder 72 Monaten (Teilzeit 2) bereits im Vorfeld zu wählen.",
+    "value": "Bachelor: 72 Monate (Teilzeit 2)"
+   },
+   {
+    "field": "duration",
+    "model": null,
+    "quote": "Die Regelstudienzeit für den Master beträgt 24 Monate in Vollzeit. Auch hier bieten wir Teilzeitvarianten an, die 36 und 48 Monate laufen.",
+    "value": "Master: 24 Monate (Vollzeit), Teilzeitvarianten 36 und 48 Monate"
+   },
+   {
+    "field": "duration",
+    "model": null,
+    "quote": "In jedem Zeitmodell kannst Du Dein Studium außerdem sowohl im Bachelor als auch im Master kostenfrei um 12 Monate verlängern.",
+    "value": "Kostenfreie Verlängerung um 12 Monate in jedem Zeitmodell"
+   },
+   {
+    "field": "exam_format",
+    "model": null,
+    "quote": "An unserem virtuellen Campus kannst Du außerdem bequem von zu Hause aus studieren und Deine Prüfungen online ablegen.",
+    "value": "Prüfungen online oder in Prüfzentren"
+   },
+   {
+    "field": "state_recognition",
+    "model": null,
+    "quote": "Du schließt das Studium je nach Studiengang mit dem staatlich anerkannt und akkreditierten Bachelor- oder Masterabschluss ab.",
+    "value": "Staatlich anerkannter Bachelor- oder Masterabschluss (je nach Studiengang)"
+   },
+   {
+    "field": "accreditation",
+    "model": null,
+    "quote": "Die IU wurde 2021 für einen Zeitraum von 5 Jahren reakkreditiert.",
+    "value": "IU 2021 für 5 Jahre reakkreditiert"
+   },
+   {
+    "field": "modules_per_semester",
+    "model": null,
+    "quote": "Bei einem Vollzeitstudium belegst Du dabei pro Semester Module im Umfang von 30 ECTS Punkten",
+    "value": "Vollzeit: Module im Umfang von 30 ECTS pro Semester"
+   },
+   {
+    "field": "practice",
+    "model": "Duales Studium",
+    "quote": "das duale Studium , bei dem Du rund die Hälfte Deiner Studienzeit im Unternehmen verbringst und die restliche Zeit am Campus.",
+    "value": "Rund die Hälfte der Studienzeit im Unternehmen"
+   },
+   {
+    "field": "learning_method",
+    "model": "Fernstudium",
+    "quote": "Im Fernstudium kannst Du unabhängig von Ort und Zeit zu 100% online und ohne jegliche Präsenzpflicht studieren.",
+    "value": "100% online, ohne Präsenzpflicht"
+   },
+   {
+    "field": "next_degree",
+    "model": null,
+    "quote": "die IU bietet Dir die Möglichkeit, einen Masterabschluss im IU Fernstudium anzuschließen.",
+    "value": "Master im IU Fernstudium"
+   },
+   {
+    "field": "study_models",
+    "model": null,
+    "quote": "Unsere Studiengänge können sowohl als Vollzeit- als auch als Teilzeitprogramm studiert werden.",
+    "value": "Vollzeit und Teilzeit"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

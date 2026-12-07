@@ -1,0 +1,198 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields (clinical psychology, youth and family support) and a median pay with its source.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Only no NC, the trial month and one start date. There is little on what sets the Psychologie programme at the IU apart.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Price and learning pace are there, but no length in months (e.g. 36 or 72 months), so 'wie lange dauert es' stays open.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur/Fachabitur and without Abitur, for both Fernstudium and Duales Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Open question to the reader; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote says clinical psychology treats mental disorders such as depression; the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote names Jugend- und Familienhilfe as a field but never calls it 'typisch'. Drop 'Typische'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote has no 'typischerweise'. Drop the hedge and just say 'begleitet man Konflikte, etwa in Schule und Familie'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s6",
+    "reason": "The median of 5.336 € for highly complex work in clinical psychology matches the quote. Publisher and Stand 2025 match publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Plainer paraphrase of the quote's median definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote: none of IU's programmes has a NC.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote: test for 1 month without obligation, Fernstudium model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "The quote names two start dates a year (1. Oktober and 1. April). The sentence makes 1. Oktober sound like the only one. Name both dates.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s15",
+    "reason": "Regular price of 259 € a month for Teilzeit II, with price_kind regular and the word 'Regulär' in the sentence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Quotes: Teilzeit II has a low learning pace, Vollzeit a higher one.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote: in the Fernstudium you can start at any time on the date you choose.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Quote: the practice partner pays all study fees at the IU in the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Matches the quote almost word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quotes cover entry without Abitur only for the Fernstudium. 'Psychologie studieren kannst Du auch ohne Abitur' reads as true for the whole programme. Limit the main clause to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "Matches the quote: at least 2 years of vocational training plus at least 3 years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote: with Abitur or Fachabitur you start without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote: with Abitur or Fach-Abitur you can be admitted directly to the dual bachelor's.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Doesn't answer the question. The question asks about campus locations, the answer gives study models. Answer it with a location fact, or move the sentence to another question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Matches the quote and answers part of 'Wer kann an der IU studieren?'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Quote: fachgebundene Hochschulreife counts for entry without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote gives a monthly price ('mtl.'), regular 399 € for Vollzeit, with the regular label. It answers the question about instalments.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Regular prices of 344 € (Teilzeit I) and 259 € (Teilzeit II) a month, both with price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. The question asks about funding for parents in the Fernstudium; the sentence only says what BAföG generally pays for. Answer with a fact about funding for parents, or drop this question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question. The question asks about a master's at the IU; the BA quote only lists further fields of study. Answer with an IU master's fact, or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question. Gender Studies as a further field (per the BA) says nothing about a master's at the IU.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question. The DGP orientation of the curriculum says nothing about what the Begleitveranstaltungen teach.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question. The specialisations are not the content of the Begleitveranstaltungen. The sentence is also incomplete and has no subject.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Quote: in the Fernstudium an Aufstiegsfortbildung is accepted. The answer opens with 'Ja' and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote: many applicants without Abitur can start based on their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Regular price of 399 € a month for Vollzeit, with the regular label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Quote: the practice partner pays the study fees in the Duales Studium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen und danach erst den Satz zum BAföG bringen.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

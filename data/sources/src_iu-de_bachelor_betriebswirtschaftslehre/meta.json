@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_bachelor_betriebswirtschaftslehre",
+  "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/",
+  "fetched_at": "2026-12-07T12:22:51Z",
+  "hash": "sha256:e5b981a95dfb6544dba73913a0940521c5072c29463e06bda8d2fec00bf3443a",
+  "tier": 1,
+  "programme": "betriebswirtschaftslehre",
+  "role": "hub",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

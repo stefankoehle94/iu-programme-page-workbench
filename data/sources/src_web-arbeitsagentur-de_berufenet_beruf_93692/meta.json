@@ -1,0 +1,12 @@
+{
+  "id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
+  "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
+  "fetched_at": "2026-12-07T15:47:11Z",
+  "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": "psychologie",
+  "rule": "berufenet_study_subject",
+  "term": "Psychologie",
+  "fetch_method": "browser"
+}

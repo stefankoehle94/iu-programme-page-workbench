@@ -1,0 +1,12 @@
+{
+  "id": "src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html",
+  "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
+  "fetched_at": "2026-12-07T16:03:25Z",
+  "hash": "sha256:0d9959acf6de921839969317d57c135dc8f1c065afc954b0bffd84abd11ef2b1",
+  "tier": 2,
+  "role": "independent",
+  "for_programme": null,
+  "rule": "bafoeg_was_wird_gefoerdert",
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

@@ -1,0 +1,48 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Cost is answered only for Fernstudium (359 € a month, regular price). The section doesn't say how long the programme takes.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only says what the page is about. It makes no claim a reader could check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Question to the reader with no number, promise or claim. Default hook, so no topic check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote backs 359 € a month for Fernstudium. The sentence says 'Regulär', and the evidence has price_kind regular with a regular-price label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Invitation to think about the budget. It adds no checkable information.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The quote names Bachelor of Arts (B.A.) with no study-model limit, so 'alle Studienmodelle' is covered.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Überleg Dir in Ruhe, welches Budget zu Dir passt.",
+    "fix": "Streich den Satz oder sag dem Leser direkt, was der Preis für ihn heißt, statt einen allgemeinen Rat zu geben.",
+    "id": "s4",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

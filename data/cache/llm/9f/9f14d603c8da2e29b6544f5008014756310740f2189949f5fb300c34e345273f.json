@@ -1,0 +1,134 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "The quote backs it, but it doesn't answer the question: it never says whether dual students can get BAföG. Answer with Ja or Nein, and only if a fact supports that.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote says the IU deliberately has no NC, and the sentence answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "The three regular monthly Fernstudium prices back a regular monthly fee in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "399 €, 344 € and 259 € are in the quotes, and the evidence marks them as regular prices; 'regulär' is stated.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Two campus days a week are in the quote, but it doesn't answer the question: it doesn't say whether attendance is compulsory.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says 'vereinzelt auch online per Live-Videokonferenz'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Digital learning materials are in the quote, but it doesn't answer the question: it says nothing about compulsory attendance in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "The quote backs the model depending on the study location, but it doesn't answer the question: it names no city.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote 'IU Fernstudium | Bachelor Soziale Arbeit' backs that it is offered as a Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The quote gives 36 months for the full-time Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "The quotes give 48 months for Teilzeit I and 72 months for Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Both quotes say 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quote and publisher back this, and it is stated as a typical field, not as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The amount and job category are in the quote; the publisher and 2025 date match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Both further-training fields are in the quotes and the publisher matches; the sentence has no subject, but that is only a wording problem.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The quote names 'fachwissenschaftlichen Grundlagen'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Intercultural and business 'Kompetenzen' are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "The quote backs entry into the bachelor programme on the basis of professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "The condition matches the Fernstudium quote exactly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "399 € is in the quote, the evidence marks it as a regular price, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "344 € and 259 € are in the quotes, the evidence marks them as regular prices, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "The quote says 0 € because the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Laut Bundesministerium für Bildung",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen – aber nur, wenn ein Fakt das stützt.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Dualen Studium hast Du",
+    "fix": "Die Antwort auf die Ja/Nein-Frage zur Anwesenheitspflicht mit „Ja“ oder „Nein“ beginnen, z. B. „Ja, im Dualen Studium hast Du …“.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

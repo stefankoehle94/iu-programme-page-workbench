@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Publisher and the 4.000 € median match, but the sentence says 'Stand 2019' while the fact's data_as_of is 2025: change to 'Stand 2025'.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

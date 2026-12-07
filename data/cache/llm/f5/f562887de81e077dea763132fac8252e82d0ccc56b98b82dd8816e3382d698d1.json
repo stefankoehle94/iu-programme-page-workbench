@@ -1,0 +1,207 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Welche Voraussetzungen gelten für ein Fernstudium im Gesundheitsmanagement mit Pflegeausbildung ohne (Fach-)Abitur?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium steigst Du mit Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ein.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium steigst Du mit Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ein.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was bringt mir die Anerkennung meiner Vorleistungen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577"
+      ],
+      "text": "Laut Bundesagentur für Arbeit sind Prävention und Gesundheitsförderung typische Aufgaben im Gesundheitsmanagement, ebenso Gesundheitsberichterstattung und Evaluation.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d"
+      ],
+      "text": "Laut Bundesagentur für Arbeit betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Ich bin unsicher bei der Studienwahl. Wer kann mir helfen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Laut BAföG.de fördert der Staat mit dem BAföG die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was ist der Bewerbungsmappengenerator?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
+      ],
+      "text": "Keiner der Studiengänge an der IU ist mit NC belegt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium steigst Du mit Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ein.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was beinhaltet das Studium Gesundheitsmanagement?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
+      ],
+      "text": "Zu den Inhalten zählen unter anderem Medizin für Nichtmediziner:innen sowie Gesundheit und Prävention.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c"
+      ],
+      "text": "Es gibt auch Module wie “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich Gesundheitsmanagement ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389"
+      ],
+      "text": "Ja, im Fernstudium ist das etwa mit einem Meisterbrief oder einer Aufstiegsfortbildung möglich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+      ],
+      "text": "Im Dualen Studium zählt auch eine mindestens zweijährige Berufsausbildung mit mindestens drei Jahren Berufserfahrung im erlernten Beruf.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Studium Gesundheitsmanagement?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Im Fernstudium zahlst Du regulär zwischen 259 € und 399 € im Monat, je nach Zeitmodell.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Im Dualen Studium zahlst Du 0€, weil Dein Praxispartner die Gebühren trägt.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "meta_description": "Du willst Gesundheitsmanagement studieren? Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.",
+  "sections": [
+   {
+    "key": "faq",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Ins Fernstudium steigst Du mit Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ein.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577"
+      ],
+      "text": "Laut Bundesagentur für Arbeit sind Prävention und Gesundheitsförderung typische Aufgaben im Gesundheitsmanagement, ebenso Gesundheitsberichterstattung und Evaluation.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d"
+      ],
+      "text": "Laut Bundesagentur für Arbeit betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Gesundheitsmanagement studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "The quote names the online study, digital learning materials and case analyses for the Fernstudium, and the sentence answers how studying on the virtual campus works.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote names reflective tasks and practice-based projects. It continues the answer about the virtual campus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says the IU deliberately does without a NC, which answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The Fernstudium Vollzeit price of 399 € a month has regular-price evidence and is labelled 'regulär'. Note: this FAQ answer never says who pays, which the question also asks.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Teilzeit I at 344 € and Teilzeit II at 259 € a month have regular-price evidence and are labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question: it asks what the Praxispartner and the Anleitung must meet, but the sentence is about choosing between an internship and Wahlpflichtbereich D. That choice is also only for the Fernstudium, which the sentence doesn't say. Answer with a fact on the Praxispartner requirements, or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Matches the quote word for word: Duales Studium, 7 semesters, 180 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Matches the quote word for word: Duales myStudium, 7 semesters, 210 ECTS.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote for Fernstudium Vollzeit says 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The quotes say 48 months for Teilzeit I and 72 months for Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Both quotes say 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Outside-world fact stated as an IU outcome: as the answer to 'Welche Berufsperspektiven bietet das Fernstudium', it reads as an outcome of the programme. The sentence also doesn't say who does this work. Write 'Laut Bundesagentur für Arbeit leisten Sozialarbeiter*innen …'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Matches the quote: the median pay for highly complex work in the Berufsgattung is 4.997 €. The publisher and 2025 date match the fact's own data.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Both quotes list these further degree paths, and the Bundesagentur für Arbeit is correctly named as the publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Close paraphrase of the contents quote: subject basics plus intercultural and business Kompetenzen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Both quotes say studying without Abitur is possible with vocational training and work experience. 'Berufliche Qualifikation' is a plain summary of that.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "The quote requires a completed ('abgeschlossene') vocational training of at least two years. The sentence drops 'abgeschlossene'; add it back.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s51",
+    "reason": "The Fernstudium Vollzeit price of 399 € a month has regular-price evidence and is labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Teilzeit I at 344 € and Teilzeit II at 259 € a month have regular-price evidence and are labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "The quote says the Praxispartner pays the fees and Du pay 0€ in the Duales Studium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

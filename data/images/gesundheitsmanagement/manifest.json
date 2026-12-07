@@ -1,0 +1,59 @@
+{
+  "programme": "gesundheitsmanagement",
+  "generated_by": "pipeline.images.select",
+  "mode": "snapshots",
+  "images": [
+    {
+      "slot": "hero",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iugroup/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,g_face/2602-Web-Medium-Hero-Bachelor-Gesundheitsmanagement_hkrxj2.webp",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement",
+      "section_id": null,
+      "alt": "Frau steht im Flur einer Gesundheitseinrichtung",
+      "alt_source": "iu",
+      "ai_generated": true,
+      "ai_basis": "IU's alt text says 'AI-generated'",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "5939f931a5aa.jpg",
+      "sha256": "432fd1bc57aae7fcb2da6e36c083ae5b24640a6c7610a109524e7fa83e46e3af",
+      "fetched_at": "2026-12-07T12:43:31Z"
+    },
+    {
+      "slot": "content",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Gesundheitsmanagement/2010-gesundheitsmanagement-karriere-1_a0x0bm.jpg",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "section_id": "v-12",
+      "alt": "Sportliche Frau beim Kursmanagement",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "c4d3cda8eb30.jpg",
+      "sha256": "b1bd8fd96e975b60dfc92f0a2331ceee8d94c7bab57e04a9ef8b22172dc27255",
+      "fetched_at": "2026-12-07T12:43:32Z"
+    },
+    {
+      "slot": "model:Virtuelles Duales Studium",
+      "origin": "snapshot",
+      "source_url": "https://res.cloudinary.com/iubh/image/upload/q_auto:eco,c_fill,dpr_auto,w_1220,f_jpg,ar_16:9/04%20-%20Karriere/Bachelor/Gesundheitsmanagement/2010-gesundheitsmanagement-karriere-3_mael7o.jpg",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "section_id": "v-11",
+      "alt": "Frau hält Vortrag vor Publikum",
+      "alt_source": "iu",
+      "ai_generated": false,
+      "ai_basis": "IU gives no AI label",
+      "rights": "reuse allowed by Stefan 2026-12-02 (IU's own image)",
+      "file": "d5f407166428.jpg",
+      "sha256": "1a639d17f0c558e36fde3fe0982f2a54dad92618c38c8298fbcf0d6932cb8900",
+      "fetched_at": "2026-12-07T12:43:33Z"
+    }
+  ],
+  "rules_version": "sha256:fcc42c536c258490",
+  "snapshots": {
+    "src_iu-de_bachelor_gesundheitsmanagement": "sha256:32dc01870ace40e9f30ed9c1250d5d32b932118b27b4a3705dab081a916be50a",
+    "src_iu-de_bachelor_gesundheitsmanagement_duales-studium": "sha256:a6a0492cc8aa193d292b0e99f20fd080fc12826eaebddfac2788b6973f7d1bd7",
+    "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms": "sha256:0d6a6eded7a4569189865a2e13131ce562c332d3af8c4b0959426808562db223",
+    "src_iu-de_bachelor_gesundheitsmanagement_fernstudium": "sha256:ae138974fd9565545ace64fbf2477d00a296403ba11bc74c33bf22104a6ae8df"
+  }
+}

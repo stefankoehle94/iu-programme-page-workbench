@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Das Zitat sagt nur „Du kannst auch ohne Abitur studieren.“ Die Einschränkung „Unter bestimmten Voraussetzungen“ steht nicht darin. Streiche sie oder belege die Voraussetzungen mit einem Fakt, der sie nennt.",
+    "verdict": "partly"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

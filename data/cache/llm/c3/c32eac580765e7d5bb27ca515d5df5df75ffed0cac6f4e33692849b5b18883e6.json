@@ -1,0 +1,506 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Soziale Arbeit ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "text": "Ja, das geht zum Beispiel mit einem Meisterbrief.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "text": "Es geht auch als staatlich geprüfte:r Techniker:in/Betriebswirt:in.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "text": "Oder Du bringst eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung mit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Soziale Arbeit Studium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Im Dualen Studium zahlst Du 0€, denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Im Fernstudium Vollzeit zahlst Du regulär 399 € im Monat.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wie lange dauert das Soziale Arbeit Studium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+      ],
+      "text": "Das Duale Studium und das Duale myStudium dauern 7 Semester.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776"
+      ],
+      "text": "Im Fernstudium sind es 36 Monate in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "In Teilzeit I sind es im Fernstudium 48 Monate, in Teilzeit II 72 Monate.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa"
+      ],
+      "text": "Ins Bachelorprogramm kommst Du mit Abitur oder Fachabitur.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa"
+      ],
+      "text": "Auch ohne Abitur hast Du die Chance einzusteigen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Studiengebühren? Wer zahlt diese?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium Vollzeit zahlst Du regulär 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Im Fernstudium Teilzeit I zahlst Du regulär 344 €, in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich Soziale Arbeit online studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "text": "Ja, im Fernstudium gibt es das Online-Studium Soziale Arbeit mit digitalen Lernmaterialien und Fallanalysen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de"
+      ],
+      "text": "Im Dualen Studium sind Lehrveranstaltungen dagegen nur vereinzelt online per Live-Videokonferenz, sonst am Campus.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Welche Inhalte hat das Fernstudium Soziale Arbeit?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Die IU stärkt Deine interkulturellen und betriebswirtschaftlichen Fähigkeiten.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5"
+      ],
+      "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "In Teilzeit II studierst Du 72 Monate, mit ca. 15 Stunden pro Woche.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47"
+      ],
+      "text": "Prüfungen sind je nach Modul online oder an einem Prüfungszentrum möglich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gilt die Urkunde \"staatl. Anerkannte:r Sozialarbeiter:in und Sozialpädagog:in\" bundesweit?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Laut Freistaat Thüringen im Bundesportal (Stand 2013) gilt für die staatliche Anerkennung: Der Bachelor-Abschluss muss bestimmte Bedingungen erfüllen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Laut Freistaat Thüringen (Stand 2013) zählen Abschlüsse an staatlichen oder staatlich anerkannten Hochschulen in Thüringen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Auch die Berufsakademien Eisenach und Gera sind dort genannt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Der Studiengang muss außerdem dem „Qualifikationsrahmen Soziale Arbeit“ von 2008 entsprechen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Können die Praxisphasen auch bei mehreren Praxispartnern absolviert werden?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "text": "Im Fernstudium entscheidest Du Dich zu Beginn zwischen einem Praktikum bei einem Unternehmen und Wahlmodulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "text": "Diese Module gehören zum Wahlpflichtbereich D.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "meta_description": "Du willst Soziale Arbeit studieren? Hier erfährst Du, was das Studium kostet, wie die Zulassung läuft und welche Berufsfelder es gibt.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_degree_all_e7e050"
+      ],
+      "text": "Im Studium Soziale Arbeit heißt Dein Abschluss Bachelor of Arts.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_models_all_1b97b9"
+      ],
+      "text": "Je nach Studienort wählst Du das Duale Studium oder das Duale myStudium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "text": "Den Bachelor Soziale Arbeit gibt es auch im IU Fernstudium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Die Kosten im Dualen Studium sind für Dich 0€.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Du musst die Studiengebühren dort nicht selbst finanzieren, denn Dein Praxispartner übernimmt sie.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Im Fernstudium Vollzeit zahlst Du regulär 399 € im Monat, bei 36 Monaten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523"
+      ],
+      "text": "Im Fernstudium Teilzeit I sind es regulär 344 € im Monat, bei 48 Monaten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Im Fernstudium Teilzeit II sind es regulär 259 € im Monat, bei 72 Monaten.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_abitur_all_4649aa"
+      ],
+      "text": "Ja, mit Abitur oder Fachabitur hast Du Zugang zum Bachelorprogramm.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "text": "Auch ohne Abitur geht es, etwa mit Meisterbrief oder als staatlich geprüfte:r Techniker:in/Betriebswirt:in.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_admission_ohne_abitur_all_255790"
+      ],
+      "text": "Möglich ist auch eine mindestens zweijährige Berufsausbildung und darauf aufbauend mindestens drei Jahre Berufserfahrung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd"
+      ],
+      "text": "Die IU verzichtet bewusst auf einen Numerus Clausus (NC).",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "time_model",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "Im Fernstudium Soziale Arbeit wählst Du 36 Monate Vollzeit, 48 Monate Teilzeit I oder 72 Monate Teilzeit II.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795"
+      ],
+      "text": "Im Fernstudium sind es in Teilzeit I ca. 25 Stunden pro Woche, in Teilzeit II ca. 15 Stunden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3"
+      ],
+      "text": "Duales Studium und Duales myStudium dauern jeweils 7 Semester.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_study_start_Fernstudium_7f3aa5",
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892"
+      ],
+      "text": "Dein Studium kann im Fernstudium jederzeit zum Wunschtermin starten, im Dualen Studium am 1. April oder 1. Oktober.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_exam_format_all_467a47"
+      ],
+      "text": "Im Fernstudium kannst Du Soziale Arbeit online studieren, Prüfungen sind je nach Modul online oder am Prüfungszentrum.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Laut Freistaat Thüringen im Bundesportal (Stand 2013) führen bestimmte Bachelor-Abschlüsse zu „staatlich anerkannte/r Sozialarbeiter/-in“ oder „Sozialpädagogin/-Sozialpädagoge“.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Laut Freistaat Thüringen im Bundesportal (Stand 2013) zählt dafür ein Abschluss an staatlichen oder staatlich anerkannten Hochschulen in Thüringen oder den Berufsakademien Eisenach und Gera.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Laut Freistaat Thüringen (Stand 2013) muss der Studiengang auch dem „Qualifikationsrahmen Soziale Arbeit“ von 2008 entsprechen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_verwaltung-bund-de_leistungsverzeichnis_de_leistung_99018095016000_herausgeber_th-355328_region_160000000000_professional_recognition_all_1fb03c"
+      ],
+      "text": "Beschlossen hat diesen Rahmen der Fachbereichstag Soziale Arbeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "content",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2"
+      ],
+      "text": "Im Studium Soziale Arbeit stärkst Du Deine interkulturellen und betriebswirtschaftlichen Fähigkeiten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_specialisations_all_b69a92"
+      ],
+      "text": "Vertiefen kannst Du zum Beispiel Sozialmanagement, Digital Skills oder Soziale Ungleichheit und Diversität.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_learning_method_Duales-Studium_0430de"
+      ],
+      "text": "Im Dualen Studium bist Du an zwei Tagen pro Woche am Campus, vereinzelt auch online.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0"
+      ],
+      "text": "Im Fernstudium nutzt Du digitales Material, analysierst Fallbeispiele und arbeitest an Projekten zur Praxis.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9"
+      ],
+      "text": "Im Fernstudium wählst Du zu Beginn: ein Praktikum bei einem Unternehmen oder Wahlmodule (Wahlpflichtbereich D).",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "career",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6"
+      ],
+      "text": "Typische Berufsfelder in der Sozialen Arbeit sind laut Bundesagentur für Arbeit etwa Jugend- und Familienhilfe, Rehabilitation und Schulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) liegt das mittlere Gehalt (Median) für „Sozialarbeiter/in / Sozialpädagoge/-pädagogin“ bei 4.997 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437"
+      ],
+      "text": "Der Wert gilt laut Bundesagentur für Arbeit (Stand 2025) für die Gruppe „hoch komplexe Tätigkeiten“.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_job-futuromat-iab-de_job-58775_career_future_all_d8ffe2"
+      ],
+      "text": "Laut Institut für Arbeitsmarkt- und Berufsforschung (IAB) (Stand 2022) könnten Maschinen 9% der typischen Aufgaben dieses Berufs vollständig ausführen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624"
+      ],
+      "text": "Als weiterführende Möglichkeiten nennt die Bundesagentur für Arbeit etwa „Coaching, Beratung, Supervision“ oder „Psychosoziale Beratung und Therapie“.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "faq",
+    "sentences": []
+   },
+   {
+    "key": "next_step",
+    "sentences": [
+     {
+      "fact_ids": [],
+      "text": "Hol Dir die Broschüre und schau Dir alles in Ruhe an.",
+      "type": "framing"
+     }
+    ]
+   }
+  ],
+  "title": "Soziale Arbeit studieren: Dein Studium im Überblick"
+ },
+ "model": "claude-sonnet-5-5"
+}

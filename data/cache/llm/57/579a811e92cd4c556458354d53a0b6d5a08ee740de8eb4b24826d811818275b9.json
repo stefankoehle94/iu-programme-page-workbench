@@ -1,0 +1,109 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s31",
+    "reason": "Plain paraphrase of the Fernstudium quote: at the start you choose between a Praktikum at a company or elective modules (Wahlpflichtbereich D). It answers the question about practical parts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Quote: the IU deliberately has no Numerus Clausus. The sentence answers the NC question directly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "All three Fernstudium price quotes show a monthly fee, and the sentence correctly calls it 'regulär'. Note: across s33/s34 the 'Wer zahlt diese?' part of the question is still not answered.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "399 €, 344 € and 259 € match the quotes (price_kind regular) and the sentence calls them regular. 'Sie' means the fee, not the reader.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: the quote is about choosing between a Praktikum and elective modules, not about how to find a company. The quote also only covers the Fernstudium, but the sentence names no study model. Answer how to find a company only if a fact covers it, otherwise drop this sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Quote names digital learning materials and case analyses for the online/Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Quote names reflective tasks and practice-based projects.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Fernstudium Vollzeit: 36 months, as in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Teilzeit I 48 months and Teilzeit II 72 months match the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Both quotes say 7 semesters for Duales Studium and Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Correctly attributed to the Bundesagentur für Arbeit as typical work. It is not stated as an IU outcome, and the example (Jugend- und Familienhilfe) is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Publisher, Stand 2025, job type and 4.997 € all match the cited fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both further options are in the BA quotes and correctly attributed. (Wording: 'nennt laut' is awkward, but this sentence is outside the tone scope.)",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Quote names fachwissenschaftliche Grundlagen as content.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Paraphrase of 'stärken wir Deine interkulturellen und betriebswirtschaftlichen Kompetenzen'. 'Kompetenzen' is IU's own word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Quote: people without Abitur can enter the Bachelor programme because of their professional qualification. It answers the yes/no question and opens with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Fernstudium condition (at least 2 years of training plus 3 years of full-time work experience) matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "399 € per month for Fernstudium Vollzeit, labelled regular, with regular price evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "344 € for Teilzeit I and 259 € for Teilzeit II, labelled regular, with regular price evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Quote: 0 € in the Duales Studium because the Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}
