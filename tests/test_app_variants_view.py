@@ -717,3 +717,23 @@ def test_a_layout_gate_that_did_not_run_never_turns_a_cell_into_a_pass_or_a_fail
     assert set(_by(page, rep).values()) == {"pass"}     # other checks decide; not_run is no tick
     bad_recheck = {"checked_at": "x", "checks": "oops"}
     assert VV.results_from_report(_kept(), bad_recheck) == VV.results_from_report(_kept())
+
+
+# ---------- feedback F5: one preview, and it shows the selected version ----------
+
+def _srcdocs(at) -> list[str]:
+    return [i.proto.srcdoc for i in at.get("iframe")]
+
+
+def test_one_preview_that_follows_the_selected_version(root, page):   # noqa: F811
+    _write_page(root, page)
+    default = _srcdocs(_run(root, screen="workspace", page=SLUG))
+    cost = _srcdocs(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
+    assert len(default) == 1 and len(cost) == 1                   # never a second preview
+    assert "Hook cost" in cost[0] and "Hook cost" not in default[0]
+
+
+def test_a_page_without_variants_keeps_its_one_plain_preview(root, page):   # noqa: F811
+    page.pop("variants")
+    _write_page(root, page)
+    assert len(_srcdocs(_run(root, screen="workspace", page=SLUG))) == 1
