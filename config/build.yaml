@@ -604,6 +604,7 @@ checks:
     owner: measure
     hidden_unless_fail: true
     only_with_variants: true   # no row at all on a page without a variants block
+    needs_lighthouse: true     # off with config/lighthouse.yaml enabled: false (the user 2026-12-07)
   tradeoff_numbers:
     label: "Trade-offs in numbers"
     group: tone_voice
@@ -734,6 +735,7 @@ checks:
     pass_example: "All met."
     fail_example: "An image without alt text."
     owner: measure
+    needs_lighthouse: true     # off with config/lighthouse.yaml enabled: false (the user 2026-12-07)
 
 # What happens to a check that is still open after the build (the user, 2026-12-02): who can fix
 # it (owner) and the ONE thing the user can do, with its Workbench button.

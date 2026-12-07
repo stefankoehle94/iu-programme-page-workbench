@@ -171,7 +171,8 @@ def results_from_report(report, recheck=None, page_sha256=None) -> list[dict]:
                         "view_labels": g.get("view_labels")})
     if page_sha256 and isinstance(recheck, dict) and recheck.get("page_sha256") != page_sha256:
         recheck = None                       # made on another version of the page: not its verdict
-    shift = _layout_shift_row(report, recheck) if rnd else None
+    from pipeline.lighthouse import lighthouse_enabled   # switched off (the user 2026-12-07): no row
+    shift = _layout_shift_row(report, recheck) if rnd and lighthouse_enabled() else None
     return out + [shift] if shift else out
 
 

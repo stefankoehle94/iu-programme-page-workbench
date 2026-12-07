@@ -388,6 +388,8 @@ def check_rows(cfg: dict, why: dict | None = None) -> tuple[list[tuple[str, list
     groups: dict[str, list[dict]] = {t: [] for t in tiers}
     hidden = 0
     why = why if why is not None else (load_yaml(CHECK_WHY) or {})
+    from pipeline.lighthouse import not_implemented_rows
+    off = {r["key"] for r in not_implemented_rows(cfg)}
     for key, row in ((cfg or {}).get("checks") or {}).items():
         if not isinstance(row, dict):
             continue
@@ -397,8 +399,11 @@ def check_rows(cfg: dict, why: dict | None = None) -> tuple[list[tuple[str, list
         members = row.get("members") or [key]
         best = min(fix_loop.rank(m, cfg) for m in members)
         t = tiers[best] if best < len(tiers) else "other"
+        what = PLAIN_CHECK_WHAT.get(key) or str(row.get("ui_line") or NR)
+        if key in off:      # Lighthouse switched off (the user 2026-12-07): listed, not running
+            what = f"Not implemented (switched off). {what}"
         groups.setdefault(t, []).append({"name": PLAIN_CHECK_NAMES.get(key) or str(row.get("label") or check_name(key)),
-                                         "what": PLAIN_CHECK_WHAT.get(key) or str(row.get("ui_line") or NR),
+                                         "what": what,
                                          "why": str(why.get(key) or NR)})
     return [(t, rows) for t, rows in groups.items() if rows], hidden
 

@@ -326,7 +326,10 @@ def cmd_build(args) -> int:
                 code, summary = command.rebuild_page(args.page, runner)
             else:
                 code, summary = command.build(args.programme, runner)
-        if code == 0 and not getattr(args, "no_lighthouse", False):
+        from pipeline.lighthouse import lighthouse_enabled
+        if code == 0 and not lighthouse_enabled():
+            summary += " · lighthouse switched off"     # no audit, no "Layout not checked" card
+        elif code == 0 and not getattr(args, "no_lighthouse", False):
             # Lighthouse on the released page (a score); fixable audits get one reviser round
             try:
                 lh = command.lighthouse_fix(f"{slug}__overview", runner)

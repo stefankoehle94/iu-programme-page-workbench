@@ -737,7 +737,8 @@ def page_detail(prog: dict, row: dict) -> None:
         has_variants = "variants" in json.loads((row["path"].parent / "page.json").read_text("utf-8"))
     except (OSError, ValueError, TypeError):
         has_variants = False
-    checks = page_checks.check_rows(rep, lh, load_yaml("config/lighthouse.yaml"), recheck, sha,
+    from pipeline.lighthouse import load_lighthouse_config
+    checks = page_checks.check_rows(rep, lh, load_lighthouse_config(), recheck, sha,
                                     has_variants=has_variants)
     try:                                   # sentence ids in findings -> the sentences themselves
         from pipeline.build.gates import _sentences
@@ -746,11 +747,18 @@ def page_detail(prog: dict, row: dict) -> None:
                  if isinstance(x, dict) and x.get("id")}
     except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
         sents = {}
-    checks = page_checks.merge_open(checks, (rep or {}).get("open_checks") if isinstance(rep, dict) else None)
+    open_items = (rep or {}).get("open_checks") if isinstance(rep, dict) else None
+    from pipeline.lighthouse import lighthouse_enabled, not_implemented_rows, without_switched_off
+    if not lighthouse_enabled() and isinstance(open_items, list):   # switched off: nothing to act on
+        open_items = [i for i in open_items if not (isinstance(i, dict)
+                                                    and i.get("name") in page_checks.SWITCHED_OFF)]
+    checks = page_checks.merge_open(checks, open_items)
     try:
         bcfg = load_yaml("config/build.yaml")
     except (OSError, yaml.YAMLError):
         bcfg = {}                            # no config: code names, built-in groups
+    off_rows = not_implemented_rows(bcfg)    # Lighthouse switched off: listed apart, not in groups
+    bcfg = without_switched_off(bcfg)
     gmap = page_checks.group_map(bcfg)
     checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
     groups = page_checks.grouped(checks, gmap, page_checks.group_order(bcfg))
@@ -860,6 +868,8 @@ def page_detail(prog: dict, row: dict) -> None:
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
     st.html(page_checks.overview_html(groups))          # every check and its state, visible
+    if off_rows:                                         # small, muted, outside the groups
+        st.html(page_checks.not_implemented_html(off_rows))
     ordered = [c for g in groups for c in g["rows"]]
     for c in needs:                                   # NEEDS YOU: only the user's decisions
         _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents)
@@ -877,6 +887,11 @@ def page_detail(prog: dict, row: dict) -> None:
         _page_actions(prog, row, pid, slug, not items and not stop_leads and first_need is None)
 
 
+def _lighthouse_on() -> bool:
+    from pipeline.lighthouse import lighthouse_enabled
+    return lighthouse_enabled()
+
+
 def _page_actions(prog: dict, row: dict, pid: str, slug: str, nothing_waits: bool) -> None:
     """The page's buttons, then the Improve chat and the live run log, under the title."""
     try:
@@ -888,8 +903,9 @@ def _page_actions(prog: dict, row: dict, pid: str, slug: str, nothing_waits: boo
                   help=REBUILD_HELP):
         start_run(f"rebuild-{pid}", _rebuild_argv(pid))
     if bar.button("Re-run checks on this page", key="pd-recheck",
-                  help="Runs every check again on the page as it is, Lighthouse included "
-                       "(about 40 s). No new text, no model call."):
+                  help="Runs every check again on the page as it is"
+                       + (", Lighthouse included (about 40 s)" if _lighthouse_on() else "")
+                       + ". No new text, no model call."):
         start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     port = _serve_port()
     if leads_view.server_up(port):              # the user 2026-12-04: "Yes, add both"
@@ -1255,8 +1271,9 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
         if st.button(label, key=key, type=kind, help=REBUILD_HELP):
             start_run(f"rebuild-{pid}", _rebuild_argv(pid))
     elif button == "run_lighthouse":
-        if st.button(label, key=key, type=kind, help="Runs every check again on the page as it is, "
-                                          "Lighthouse included (about 40 s). No new text."):
+        if st.button(label, key=key, type=kind, help="Runs every check again on the page as it is"
+                                          + (", Lighthouse included (about 40 s)" if _lighthouse_on() else "")
+                                          + ". No new text."):
             start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
     elif button == "run_keywords":
         if st.button(label, key=key, type=kind, help="Runs the whole process again, keyword step "

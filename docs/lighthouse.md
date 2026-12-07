@@ -1,5 +1,7 @@
 # Lighthouse on every page (user request 2026-12-02)
 
+> **Switched off (the user 2026-12-07).** `config/lighthouse.yaml` has `enabled: false`: Lighthouse and the layout-shift gate (`no_layout_shift`) run nowhere (build, recheck, Lighthouse fix round, `make lighthouse`). The Workbench lists both checks under "Not implemented"; they are not "not run" and never block a release. Set `enabled: true` to bring everything back below. The code is kept for this document.
+
 Lighthouse (Google's page checker) rates every built page for **performance, accessibility, best practices and SEO**, on **mobile and desktop**, plus three speed numbers: LCP (largest content shown), CLS (layout shift) and TBT (blocking time). It runs only on this computer.
 
 ## Run it

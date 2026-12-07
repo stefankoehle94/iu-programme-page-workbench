@@ -63,6 +63,27 @@ def _no_repo_source_approvals(monkeypatch, tmp_path_factory):
     monkeypatch.setattr(source_evals, "EVAL_DIR", tmp_path_factory.getbasetemp() / "source_evals")
 
 
+# modules that run against the config as shipped (Lighthouse switched off, the user 2026-12-07)
+_REAL_LIGHTHOUSE_CONFIG = {"tests.test_golden", "test_golden", "tests.test_lighthouse_off",
+                           "test_lighthouse_off"}
+
+
+@pytest.fixture(autouse=True)
+def _lighthouse_on_for_its_own_tests(request, monkeypatch, tmp_path_factory):
+    """config/lighthouse.yaml ships with `enabled: false`. The existing Lighthouse tests check the
+    code that stays in the repo, so they run against a copy of the config with the switch on; the
+    golden files and tests/test_lighthouse_off.py read the shipped file."""
+    if request.module.__name__ in _REAL_LIGHTHOUSE_CONFIG:
+        return
+    from pipeline import lighthouse
+    copy = tmp_path_factory.getbasetemp() / "lighthouse_on.yaml"
+    if not copy.exists():
+        text = lighthouse.CONFIG.read_text(encoding="utf-8")
+        assert "\nenabled: false\n" in text
+        copy.write_text(text.replace("\nenabled: false\n", "\nenabled: true\n"), encoding="utf-8")
+    monkeypatch.setattr(lighthouse, "CONFIG", copy)
+
+
 @pytest.fixture(autouse=True)
 def _no_agent_retry_pause(monkeypatch):
     """The agents' one retry after a bad answer waits 20 s in real runs; tests don't wait."""

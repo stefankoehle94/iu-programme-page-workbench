@@ -56,7 +56,7 @@ this page gets fixed.
 ### Performance
 | Check | UI line | Measures | Threshold | Pass | Fail | Kind | Agents fix |
 |---|---|---|---|---|---|---|---|
-| lighthouse | Fast, accessible, findable (lab estimate). | Lighthouse mobile + desktop: performance, accessibility, best practices, SEO, LCP, CLS, TBT | perf ≥ 0.9, a11y ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml) | all met | image without alt text | score (never a gate); fixable audits get 1 reviser round | partly (alt text, meta, link text) |
+| lighthouse | **Not implemented (switched off 2026-12-07, config/lighthouse.yaml `enabled`).** Fast, accessible, findable (lab estimate). | Lighthouse mobile + desktop: performance, accessibility, best practices, SEO, LCP, CLS, TBT | perf ≥ 0.9, a11y ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml) | all met | image without alt text | score (never a gate); fixable audits get 1 reviser round | partly (alt text, meta, link text) |
 
 Also in the report, not shown as checks: the quality score parts (support, coverage,
 readability, glossary) and the rationale check (every number in the "Why this page" text is

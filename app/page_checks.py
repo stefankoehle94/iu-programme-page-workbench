@@ -60,6 +60,20 @@ def _as_list(v) -> list:
     return [v] if isinstance(v, str) else list(v) if isinstance(v, (list, tuple)) else []
 
 
+# the code checks Lighthouse feeds; listed under "Not implemented" while it is switched off
+SWITCHED_OFF = ("lighthouse", "no_layout_shift")
+
+
+def not_implemented_html(rows: list[dict]) -> str:
+    """The small, muted "Not implemented" list at the foot of the checks block: the checks that
+    are switched off (config/lighthouse.yaml enabled: false). rows = [{key, label}]; '' for none.
+    They are not counted, not "not run", and never block a release. Escaped text."""
+    if not rows:
+        return ""
+    return ("<p class='wb-checked wb-not-implemented'>Not implemented (switched off): "
+            + _e(" · ".join(str(r["label"]) for r in rows)) + "</p>")
+
+
 def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -> dict:
     return {"name": name, "label": NAMES.get(name) or LABELS.get(name) or name.replace("_", " ").capitalize(),
             "status": status, "checked": checked, "why": why, "evidence": list(evidence),
@@ -122,13 +136,16 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
                     rows.append(_row(d["name"], "note", checked="score part",
                                      why=str(d.get("cause") or "")))
     from pipeline.checks.lighthouse import check_lighthouse
-    lh = check_lighthouse(lighthouse_result, lighthouse_cfg or {})
+    from pipeline.lighthouse import lighthouse_enabled
+    on = lighthouse_enabled(lighthouse_cfg or {})   # off (the user 2026-12-07): no row at all,
+    lh = check_lighthouse(lighthouse_result, lighthouse_cfg or {})   # listed as "Not implemented"
     st = lh.status if lh.status in ORDER else ("pass" if lh.passed else "fail")
     if st == "fail" and lh.kind == "score":
         st = "note"
-    rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
-                     why="; ".join(lh.issues) if st != "pass" else "", issues=lh.issues))
-    if has_variants:                       # a page with variations: the gate is never hidden
+    if on:
+        rows.append(_row("lighthouse", st, checked=lh.checked or "mobile + desktop",
+                         why="; ".join(lh.issues) if st != "pass" else "", issues=lh.issues))
+    if has_variants and on:                # a page with variations: the gate is never hidden
         from pipeline.checks.lighthouse import check_no_layout_shift
         ns = check_no_layout_shift(lighthouse_result if isinstance(lighthouse_result, dict) else None,
                                    lighthouse_cfg or {})
@@ -157,6 +174,8 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
             else:
                 rows.append(new)
             by[c["name"]] = new
+    if not on:                             # an older report or re-check may still carry them
+        rows = [r for r in rows if r["name"] not in SWITCHED_OFF]
     return sorted(rows, key=lambda r: ORDER.index(r["status"]))
 
 

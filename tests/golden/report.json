@@ -2197,50 +2197,8 @@
         {
           "key": "variations",
           "label": "Variations",
-          "status": "not_run",
-          "checks": [
-            {
-              "name": "no_layout_shift",
-              "label": "No layout shift in any variation",
-              "status": "not_run",
-              "members": [
-                {
-                  "name": "no_layout_shift",
-                  "status": "not_run"
-                }
-              ],
-              "owner": "measure",
-              "pipeline_error": true,
-              "ui_line": "No variation makes the page jump while it loads.",
-              "threshold": "Layout shift (CLS) ≤ 0.1 in every audited view, mobile and desktop (config lighthouse.yaml thresholds.cls; views: lighthouse.yaml views)",
-              "pass_example": "The cost view and the no-Abitur view both stay at 0.",
-              "fail_example": "A variation whose hook line is taller and pushes the page down (CLS 0.2)."
-            }
-          ]
-        },
-        {
-          "key": "performance",
-          "label": "Performance",
-          "status": "not_run",
-          "checks": [
-            {
-              "name": "lighthouse",
-              "label": "Fast and accessible",
-              "status": "not_run",
-              "members": [
-                {
-                  "name": "lighthouse",
-                  "status": "not_run"
-                }
-              ],
-              "owner": "measure",
-              "pipeline_error": false,
-              "ui_line": "Fast, accessible, findable (lab estimate).",
-              "threshold": "Performance ≥ 0.9, accessibility ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.95, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (config lighthouse.yaml)",
-              "pass_example": "All met.",
-              "fail_example": "An image without alt text."
-            }
-          ]
+          "status": "pass",
+          "checks": []
         }
       ],
       "refinement": {
@@ -3071,7 +3029,7 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "1b9c0dfa34685c90",
+    "config/build.yaml": "1c00addb331ddfc1",
     "config/settings.yaml": "33da901b443956b1",
     "config/models.yaml": "a7c906d45df0b2c8",
     "config/text_rules.yaml": "2c94ee3aa7ca9338",

@@ -1,4 +1,5 @@
-"""Lighthouse check on a built page (config/lighthouse.yaml). No run means "not run", never pass."""
+"""Lighthouse check on a built page (config/lighthouse.yaml). No run means "not run", never pass.
+Switched off since 2026-12-07 (`enabled: false`); kept for docs/lighthouse.md."""
 from __future__ import annotations
 
 import hashlib
