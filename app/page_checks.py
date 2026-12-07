@@ -60,18 +60,18 @@ def _as_list(v) -> list:
     return [v] if isinstance(v, str) else list(v) if isinstance(v, (list, tuple)) else []
 
 
-# the code checks Lighthouse feeds; listed under "Not implemented" while it is switched off
+# the code checks Lighthouse feeds; not shown while it is switched off
 SWITCHED_OFF = ("lighthouse", "no_layout_shift")
 
+# checks that say "not run" only because the page has no such thing: not listed (the user,
+# 2026-12-07: "remove the checks that dont run"). Any other reason for "not run" still shows.
+NOTHING_TO_CHECK = {"finder_rules": "the page has no finder",
+                    "tradeoff_numbers": "no trade-off word on the page"}
 
-def not_implemented_html(rows: list[dict]) -> str:
-    """The small, muted "Not implemented" list at the foot of the checks block: the checks that
-    are switched off (config/lighthouse.yaml enabled: false). rows = [{key, label}]; '' for none.
-    They are not counted, not "not run", and never block a release. Escaped text."""
-    if not rows:
-        return ""
-    return ("<p class='wb-checked wb-not-implemented'>Not implemented (switched off): "
-            + _e(" · ".join(str(r["label"]) for r in rows)) + "</p>")
+
+def nothing_to_check(name: str, status: str, issues) -> bool:
+    reason = NOTHING_TO_CHECK.get(name)
+    return bool(reason) and status == "not_run" and any(reason in str(i) for i in issues or [])
 
 
 def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -> dict:
@@ -138,7 +138,7 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
     from pipeline.checks.lighthouse import check_lighthouse
     from pipeline.lighthouse import lighthouse_enabled
     on = lighthouse_enabled(lighthouse_cfg or {})   # off (the user 2026-12-07): no row at all,
-    lh = check_lighthouse(lighthouse_result, lighthouse_cfg or {})   # listed as "Not implemented"
+    lh = check_lighthouse(lighthouse_result, lighthouse_cfg or {})   # not shown while off
     st = lh.status if lh.status in ORDER else ("pass" if lh.passed else "fail")
     if st == "fail" and lh.kind == "score":
         st = "note"
@@ -176,6 +176,7 @@ def check_rows(report: dict | None, lighthouse_result, lighthouse_cfg: dict,
             by[c["name"]] = new
     if not on:                             # an older report or re-check may still carry them
         rows = [r for r in rows if r["name"] not in SWITCHED_OFF]
+    rows = [r for r in rows if not nothing_to_check(r["name"], r["status"], r["issues"])]
     return sorted(rows, key=lambda r: ORDER.index(r["status"]))
 
 

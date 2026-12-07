@@ -611,7 +611,8 @@ def _map_grid(m: dict) -> None:
         col.html("<b>How the visitor arrives → interest</b>" if head is None
                  else f"<div class='wb-jstage'>{variants_view.stage_head_html(head)}</div>")  # html-safe: escaped in stage_head_html
     for r in m["rows"]:
-        cols = st.columns(widths if r["skipped"] is None else [2, 3 * len(m["stages"])])
+        cols = st.columns(widths if r["skipped"] is None else [2, 3 * len(m["stages"])],
+                          vertical_alignment="center")
         cols[0].html(f"<div class='wb-jentry'>{variants_view.entry_html(r)}</div>")  # html-safe: escaped in entry_html
         if r["skipped"] is not None:
             cols[1].html(f"<div class='wb-jskip'>{variants_view.skipped_html(r)}</div>")  # html-safe: escaped in skipped_html
@@ -625,7 +626,6 @@ def _map_grid(m: dict) -> None:
             col.button(variants_view.cell_label(c),    # the selected one: key "pzcsel-", outlined by CSS (R1: one primary)
                        key=f"{'pzcsel' if c['selected'] else 'pzc'}-{c['interest']}-{c['stage']}",
                        on_click=_pick, kwargs={"view": variants_view.view_value(c)})
-    st.html(f"<div class='wb-jentry'>{variants_view.explainer_html(m)}</div>")  # html-safe: escaped in explainer_html
 
 
 @st.fragment
@@ -684,15 +684,17 @@ def page_and_versions(prog: dict, row: dict) -> None:
         preview = variants_view.highlighted_preview_html(page, interest, stage, spec)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
         return fail("the personalisation view could not be built", e)
-    page_preview(prog, row, version=(preview, f"{interest} × {stage}"))
-    st.subheader("Personalisation")
-    st.caption("One version per interest and stage. Click a cell to see exactly that version. "
-               "Everything here is read from config/personalisation.yaml and this page's variants.")
+    # the map above the preview it steers, so picking and looking need no scrolling (2026-12-07)
+    st.caption("Personalisation: pick a version to preview it. Hover a name to see how a "
+               "visitor arrives there.")
     if variants_view.notes_html(m):
         st.html(variants_view.notes_html(m))
     with st.container(key="wb-pzgrid"):
         _map_grid(m)
-    st.html(variants_view.conditions_html(cond))
+    with st.expander(f"Conditions and rules · {interest} × {stage}"):
+        st.html(variants_view.conditions_html(cond))
+        st.html(f"<div class='wb-jentry'>{variants_view.explainer_html(m)}</div>")  # html-safe: escaped in explainer_html
+    page_preview(prog, row, version=(preview, f"{interest} × {stage}"))
     if any(variants_view.changes_vs_default(page, interest, stage).values()):
         st.caption("The light-yellow parts in the preview are what this version changes against the default view.")
 
@@ -743,7 +745,7 @@ def page_detail(prog: dict, row: dict) -> None:
     except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError):
         sents = {}
     open_items = (rep or {}).get("open_checks") if isinstance(rep, dict) else None
-    from pipeline.lighthouse import lighthouse_enabled, not_implemented_rows, without_switched_off
+    from pipeline.lighthouse import lighthouse_enabled, without_switched_off
     if not lighthouse_enabled() and isinstance(open_items, list):   # switched off: nothing to act on
         open_items = [i for i in open_items if not (isinstance(i, dict)
                                                     and i.get("name") in page_checks.SWITCHED_OFF)]
@@ -758,7 +760,6 @@ def page_detail(prog: dict, row: dict) -> None:
         bcfg = load_yaml("config/build.yaml")
     except (OSError, yaml.YAMLError):
         bcfg = {}                            # no config: code names, built-in groups
-    off_rows = not_implemented_rows(bcfg)    # Lighthouse switched off: listed apart, not in groups
     bcfg = without_switched_off(bcfg)
     gmap = page_checks.group_map(bcfg)
     checks = page_checks.collapse(checks, bcfg)          # one row per catalogue row
@@ -890,8 +891,6 @@ def page_detail(prog: dict, row: dict) -> None:
     st.subheader("Checks on this page")
     st.html(page_checks.summary_html(checks))
     st.html(page_checks.overview_html(groups))          # every check and its state, visible
-    if off_rows:                                         # small, muted, outside the groups
-        st.html(page_checks.not_implemented_html(off_rows))
     ordered = [c for g in groups for c in g["rows"]]
     for c in needs:                                   # NEEDS YOU: only the user's decisions
         _failed_check(c, row, pid, gmap, "primary" if c["name"] == first_need else "secondary", sents,

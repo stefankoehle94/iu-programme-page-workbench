@@ -159,7 +159,9 @@ a.wb-jcell{display:block;padding:8px;border:1px solid var(--wb-gray-200);border-
   text-decoration:none;color:var(--wb-text);font-size:12px;min-height:44px}
 a.wb-jcell:hover{border-color:var(--wb-text)}
 a.wb-jcell.wb-jon{border:2px solid var(--wb-text);background:var(--wb-accent-light)}
-.st-key-wb-pzgrid button{font-size:12px;min-height:44px;text-align:left;border:1px solid var(--wb-gray-200);border-radius:6px}
+.st-key-wb-pzgrid button{font-size:12px;min-height:28px;padding:2px 10px;width:100%;border:1px solid var(--wb-gray-200);border-radius:6px}
+.st-key-wb-pzgrid [data-testid="stVerticalBlock"]{gap:4px}
+.st-key-wb-pzgrid .wb-jentry{width:auto;padding:4px 8px}
 [class*="st-key-pzcsel-"] button{border:2px solid var(--wb-text);background:var(--wb-accent-light);color:var(--wb-text)}
 .wb-jstage{background:var(--wb-accent-light);border-radius:6px;text-align:center;font:700 14px/1.4 var(--wb-font)}
 .wb-jstage small{display:block;font-weight:400;color:var(--wb-muted)}

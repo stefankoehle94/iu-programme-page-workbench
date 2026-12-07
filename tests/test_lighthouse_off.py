@@ -2,7 +2,7 @@
 side under a 'not implemented' flag and dont run them"). config/lighthouse.yaml `enabled: false`
 as shipped. Off: nothing calls Lighthouse (build, recheck, lighthouse_fix, the CLI), the two
 checks are neither "not run" nor a blocker, the "Layout not checked" card never opens, and the
-Workbench lists both under "Not implemented". On: the old behaviour is back.
+Workbench page screen shows neither. On: the old behaviour is back.
 This module reads the config as shipped (tests/conftest.py); the switch-on tests use a copy."""
 import json
 
@@ -45,10 +45,6 @@ def test_both_rows_are_listed_as_not_implemented():
     from pipeline.build.inputs import load_build_config
     rows = lighthouse.not_implemented_rows(load_build_config())
     assert sorted(r["key"] for r in rows) == ["lighthouse", "no_layout_shift"]
-    html = page_checks.not_implemented_html(rows)
-    assert "Not implemented" in html and "Fast and accessible" in html \
-        and "No layout shift in any variation" in html
-    assert page_checks.not_implemented_html([]) == ""
 
 
 def test_switched_off_rows_are_not_in_groups_or_catalogue():

@@ -78,7 +78,11 @@ def test_columns_are_the_spec_stages_with_their_secondary_button(page):
 
 def test_rows_follow_config_order_and_skipped_interest_shows_its_reason(page):
     m = jm(page)
-    assert [r["interest"] for r in m["rows"]] == list(SPEC["interests"])
+    hidden = {i for i, r in SPEC["interests"].items() if (r or {}).get("hide_when_not_built")}
+    built = {r["interest"] for r in m["rows"] if r["skipped"] is None}
+    assert hidden - built                              # one is hidden here: no row, no reason
+    assert [r["interest"] for r in m["rows"]] == [i for i in SPEC["interests"]
+                                                  if i not in hidden - built]
     skipped = {s["interest"]: s["reason"] for s in page["variants"]["skipped"] if s["interest"] != "*"}
     assert skipped                                     # the fixture really skips some
     for r in m["rows"]:

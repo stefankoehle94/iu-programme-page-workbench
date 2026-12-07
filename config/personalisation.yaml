@@ -29,6 +29,7 @@ interests:
     model_first: {rule: most_flexible}
     slot: {kind: finder}
   first_degree:          # Master pages only: skipped on Bachelor pages (admission_first_degree is Master only)
+    hide_when_not_built: true     # no row on the map where it cannot be built
     needs: [{field: admission_first_degree}]
     hook: {topic: "building on a first degree", from_fields: [admission_first_degree]}
     move_up: admission
