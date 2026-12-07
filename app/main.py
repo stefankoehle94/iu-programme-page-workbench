@@ -2270,14 +2270,6 @@ def system_screen() -> None:
         if st.button(label, key=f"btn_{kind}"):
             start_run(kind, args)
         run_panel(kind)
-    st.subheader("Who gives the facts you type in")
-    roles = briefs.load_roles(ROOT / "config" / "briefs.yaml")
-    current = briefs.default_role(ROOT)
-    pick = st.selectbox("Role saved with facts typed in the chat or the missing-facts card "
-                        "(a role, never a name)", roles, index=roles.index(current), key="sys-role")
-    if st.button("Save the role", key="sys-role-save", disabled=pick == current):
-        briefs.set_default_role(ROOT, pick)
-        st.rerun()
     st.subheader("Local page server")
     port = _serve_port()
     state = leads_view.server_state(port)

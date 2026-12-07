@@ -7,8 +7,7 @@ provided_by_roles:
   - IU Marketing
   - IU Studienberatung
 # The role new brief facts are saved under when the user types them in the Workbench (the
-# request chat, the missing-facts card). Set once under System (data/workbench_settings.json
-# keeps the user's choice); this is the default (the user 2026-12-04).
+# request chat, the missing-facts card). Fixed here; no picker on screen (the user 2026-12-07).
 default_provided_by: IU Produktmanagement
 # The missing-facts card asks for each missing top fact with this question (German, like the
 # page); a field without one is asked as "<its label>?".
