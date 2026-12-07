@@ -104,12 +104,12 @@ def test_row_header_lists_the_entry_conditions_from_config(page):
     assert row["default"]["entry"]["intent"] is None
 
 
-def test_selected_cell_is_marked_and_arm_kept_in_links(page):
-    m = jm(page, slug="x", selected=("cost", "comparing"), arms={"cta_swap": "swapped"})
+def test_selected_cell_is_marked(page):
+    m = jm(page, slug="x", selected=("cost", "comparing"))
     on = [c for c in cells(m) if c["selected"]]
     assert [(c["interest"], c["stage"]) for c in on] == [("cost", "comparing")]
     assert "wb-jon" in VV.map_html(m)
-    assert all("arm=cta_swap=swapped" in c["href"] for c in cells(m))
+    assert all("arm=" not in c["href"] for c in cells(m))
 
 
 def test_cell_status_from_the_last_report(page):
@@ -202,44 +202,27 @@ def test_default_view_conditions_say_nothing_changes():
 
 # ---------- arms and choosing a view ----------
 
-def test_arm_links_list_the_test_arms_of_the_page(page):
-    arms = VV.arm_links(page)
-    pairs = {(a["slot"], a["arm"]) for a in arms}
-    assert ("cta_swap", "swapped") in pairs and ("sticky_bar", "on") in pairs
-    assert ("lead_form_steps", "1") in pairs
-    assert not any(a["arm"] == "standard" for a in arms)
-
-
-def test_pick_view_validates_against_reachable_views_and_arms(page):
-    assert VV.pick_view(page, "cost.comparing", "cta_swap=swapped") == ("cost", "comparing", {"cta_swap": "swapped"})
+def test_pick_view_validates_against_reachable_views(page):
+    assert VV.pick_view(page, "cost.comparing") == ("cost", "comparing")
     for junk in ("evil.comparing", "cost.nope", "cost", "../x", None, "", "working_professional.exploring"):
-        assert VV.pick_view(page, junk, None)[:2] == (DEFAULT, "exploring")
-    assert VV.pick_view(page, "cost.comparing", "cta_swap=bogus")[2] == {}
-    assert VV.pick_view(page, "cost.comparing", "nope=1")[2] == {}
+        assert VV.pick_view(page, junk) == (DEFAULT, "exploring")
 
 
-def test_nav_carries_view_and_arm_when_well_formed_and_drops_junk():
+def test_nav_carries_the_view_when_well_formed_and_drops_junk():
     keys, steps = {"workspace", "how"}, set()
-    n = resolve_nav({"screen": "workspace", "page": "x", "view": "cost.comparing",
-                     "arm": "cta_swap=swapped"}, keys, steps)
-    assert n["view"] == "cost.comparing" and n["arm"] == "cta_swap=swapped"
-    n = resolve_nav({"screen": "workspace", "page": "x", "view": "<script>", "arm": "a b"}, keys, steps)
-    assert n["view"] is None and n["arm"] is None
+    n = resolve_nav({"screen": "workspace", "page": "x", "view": "cost.comparing", "arm": "cta_swap=swapped"}, keys, steps)
+    assert n["view"] == "cost.comparing" and "arm" not in n                     # an old ?arm= is ignored
+    assert resolve_nav({"screen": "workspace", "page": "x", "view": "<script>"}, keys, steps)["view"] is None
 
 
 # ---------- the preview is exactly resolve() ----------
 
 def test_preview_html_is_exactly_the_resolved_view(page):
     from pipeline.build.render import render
-    html = VV.preview_html(page, "cost", "comparing", {"cta_swap": "swapped"})
+    html = VV.preview_html(page, "cost", "comparing")
     from pipeline.personalise.resolve import with_moves
-    assert html == render(with_moves(resolve(page, "cost", "comparing", {"cta_swap": "swapped"}), load_spec()))
-    assert "Hook cost" in html and "Hook cost" not in VV.preview_html(page, DEFAULT, "exploring", {})
-
-
-def test_try_link_path_uses_the_signals_of_the_view():
-    assert VV.try_path("musterfach", "cost", "comparing") == "/p/musterfach/?intent=cost&stage=comparing"
-    assert VV.try_path("musterfach", DEFAULT, "exploring") == "/p/musterfach/?stage=exploring"
+    assert html == render(with_moves(resolve(page, "cost", "comparing"), load_spec()))
+    assert "Hook cost" in html and "Hook cost" not in VV.preview_html(page, DEFAULT, "exploring")
 
 
 # ---------- escaping ----------
@@ -299,9 +282,9 @@ def test_view_param_selects_the_cell_and_junk_falls_back(root, page):   # noqa: 
     _write_page(root, page)
     body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
     assert _selected(_run(root, screen="workspace", page=SLUG, view="cost.comparing")) == ["pzc-cost-comparing"]
-    assert "?intent=cost&amp;stage=comparing</code>" in body            # the try-a-link line
-    junk_at = _run(root, screen="workspace", page=SLUG, view="x.y", arm="zz=1")
-    assert _selected(junk_at) == ["pzc-default-exploring"] and "?stage=exploring</code>" in _html(junk_at)
+    assert "Try a link" not in body and "Test arms" not in body       # link tester and arm picker are gone
+    junk_at = _run(root, screen="workspace", page=SLUG, view="x.y")
+    assert _selected(junk_at) == ["pzc-default-exploring"]
 
 
 def test_a_broken_page_json_does_not_crash_the_workspace(root):   # noqa: F811
@@ -368,15 +351,6 @@ def test_page_wide_failures_get_a_line_and_no_all_green(page):
     assert all(c["status"] == "fail" for c in cells(m))
 
 
-def test_arm_view_failure_shows_on_its_chip(page):
-    r = [_res("one_primary_cta", "fail", "view default × exploring [cta_swap=swapped]: two primaries")]
-    m = jm(page, results=r)
-    assert m["arm_fails"]["cta_swap=swapped"] == 1 and m["arm_fails"]["sticky_bar=on"] == 0
-    html = VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
-    assert "✗ 1" in html
-    assert {c["status"] for c in cells(m)} == {"pass"}                 # arm views are no cells
-
-
 def test_a_broken_spec_file_shows_a_not_run_card(root, page):   # noqa: F811
     _write_page(root, page)
     (root / "config" / "personalisation.yaml").write_text("interests: [unclosed\n  - : :")
@@ -393,7 +367,7 @@ def test_mockup_texts(page):
     html = VV.conditions_html(VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES))
     assert "Conditions for this version: cost × comparing" in html
     assert "<b>Interest cost</b> when:" in html and "<b>Stage comparing</b> when:" in html
-    assert "Test arms" in html
+    assert "Test arm" not in html and "A/B" not in html
 
 
 def test_row_header_shows_an_example_keyword_only_when_the_map_has_one(page):
@@ -405,29 +379,6 @@ def test_row_header_shows_an_example_keyword_only_when_the_map_has_one(page):
     assert "e.g. „soziale arbeit studium kosten“" in VV.map_html(jm(page, keyword_map=kw))
     assert jm(page)["rows"][1]["entry"]["examples"] == []
     assert jm(page, keyword_map=[{"keyword": "x", "topic": "basics"}])["rows"][1]["entry"]["examples"] == []
-
-
-def test_arm_labels_come_from_config_and_chips_sit_in_the_box(page):
-    labels = {(a["slot"], a["arm"]): a["label"] for a in VV.arm_links(page, SPEC)}
-    assert labels[("cta_swap", "swapped")] == SPEC["test_slot_labels"]["cta_swap"]["swapped"]
-    spec = copy.deepcopy(SPEC)
-    spec["test_slot_labels"]["cta_swap"]["swapped"] = "Brochure first"
-    assert "Brochure first" in VV.conditions_html(
-        VV.view_conditions(spec, "cost", "comparing", page_types=PAGE_TYPES),
-        VV.arms_html(page, "x", "cost", "comparing", {}, spec))
-    html = VV.conditions_html(VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES),
-                              VV.arms_html(page, "x", "cost", "comparing", {}, SPEC))
-    assert html.index("wb-jarms") < html.rindex("</div>") and "standard" in html
-
-
-def test_conditions_follow_the_selected_arm():
-    cfg = BUILD_CFG["cta"]
-    c = VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES, build_cfg=BUILD_CFG,
-                           arms={"cta_swap": "swapped"})
-    assert f"Primary: {cfg['secondary']['label']} · Secondary: {cfg['label']}" in c["changes"]["buttons"]
-    c = VV.view_conditions(SPEC, "cost", "comparing", page_types=PAGE_TYPES, build_cfg=BUILD_CFG,
-                           arms={"slot_tool": "boxes"})
-    assert "boxes" in c["changes"]["tool"]
 
 
 def test_views_not_in_the_spec_get_a_warning(page):
@@ -460,99 +411,20 @@ def test_cell_shows_own_count_and_page_wide_marker_separately(page):
     assert by[("default", "exploring")]["fails"] == 0 and by[("default", "exploring")]["wide"]
 
 
-def test_not_run_only_in_an_arm_view_marks_the_chip_not_run(page):
-    r = [_res("links", "not_run", "not run: view default × exploring [cta_swap=swapped] could not be built (X)"),
-         _res("du", "pass")]
-    m = jm(page, results=r)
-    assert m["arm_fails"]["cta_swap=swapped"] == "not_run" and m["arm_fails"]["sticky_bar=on"] == 0
-    assert "not run</span>" in VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
-    assert {c["status"] for c in cells(m)} == {"pass"}
-
-
 # ---------- E2: the trigger tester ----------
 
 KMAP = [{"keyword": "studium ohne abitur", "topic": "admission"},
         {"keyword": "was kostet ein fernstudium", "topic": "cost"}]
 
 
-def test_try_link_ai_referrer_is_comparing(page):
-    r = VV.try_link("/p/x/", "https://chatgpt.com/", page, SPEC)
-    assert (r["interest"], r["stage"]) == (DEFAULT, "comparing")
-    assert r["label"] == "default · comparing" and r["reasons"]
-
-
-def test_try_link_ad_keyword_gives_its_interest(page):
-    r = VV.try_link("https://iu.de/p/x/?utm_term=Studium%20ohne%20Abitur", None, page, SPEC, keyword_map=KMAP)
-    assert r["interest"] == "no_abitur"
-    assert any("ad keyword" in x for x in r["reasons"])
-
-
-def test_try_link_ad_keyword_without_map_says_so(page):
-    r = VV.try_link("?keyword=studium ohne abitur", None, page, SPEC, keyword_map=None)
-    assert r["interest"] == DEFAULT and any("keyword map missing" in x for x in r["reasons"])
-
-
-def test_try_link_intent_beats_keyword(page):
-    r = VV.try_link("/p/x/?intent=cost&keyword=studium+ohne+abitur", None, page, SPEC, keyword_map=KMAP)
-    assert r["interest"] == "cost"
-
-
-def test_try_link_hostile_params_default_with_reason_never_echoed(page):
-    evil = "<script>alert(1)</script>"
-    r = VV.try_link(f"/p/x/?intent={evil}&stage={evil}&ch={evil}&lt={evil}", evil, page, SPEC)
-    assert (r["interest"], r["stage"]) == (DEFAULT, "exploring")
-    assert r["reasons"] and evil not in "".join(r["reasons"]) and "<script" not in VV.try_result_html(r, "x")
-    assert any("checked on the server" in x for x in r["reasons"])
-
-
-@pytest.mark.parametrize("bad", [None, 5, "", "http://[bad", "?" + "a=1&" * 50, "x" * 100000])
-def test_try_link_garbage_never_raises(page, bad):
-    r = VV.try_link(bad, bad, page, SPEC)
-    assert r["interest"] in set(SPEC["interests"]) and r["stage"] in SPEC["stages"]
-
-
-def test_try_link_not_live_interest_falls_back(page):
-    r = VV.try_link("/p/x/?intent=cost", None, page, SPEC, live=set())
-    assert r["interest"] == DEFAULT and any("not live" in x for x in r["reasons"])
-    assert VV.try_link("/p/x/?intent=cost", None, page, SPEC, live={"cost"})["interest"] == "cost"
-
-
-def test_try_result_links_to_the_cell_and_escapes(page):
-    r = VV.try_link("/p/x/?intent=cost", None, page, SPEC)
-    h = VV.try_result_html(r, "a<b")
-    assert "view=cost.exploring" in h and "a<b" not in h
-
-
-def test_map_marks_the_tried_cell(page):
-    m = VV.journey_map(page, SPEC, [], slug="x", tried=("cost", "exploring"))
-    assert VV.map_html(m).count("wb-jtried") == 1
-
-
-def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
-    _write_page(root, page)
-    at = _run(root, screen="workspace", page=SLUG)
-    link = next(t for t in at.text_input if t.label == "Link")
-    ref = next(t for t in at.text_input if t.label == "Came from (optional)")
-    ref.set_value("https://chatgpt.com/")
-    link.set_value("<script>x</script>")
-    next(b for b in at.button if b.label == "Try").click()
-    at.run()
-    assert not at.exception, at.exception
-    body = _html(at)
-    assert "This link shows: default · comparing" in body
-    assert "tried" in next(b for b in at.button if b.key == "pzc-default-comparing").label
-    assert "<script>x" not in body
-    assert at.session_state["pz_tried"] == {SLUG: ("default", "comparing")}      # keyed by page
-
-
 def test_preview_carries_the_same_moves_as_the_server(page):
     def moves(html):
         return json.loads(re.search(r'id="iu-view"[^>]*>(.*?)</script>', html, re.S).group(1))["moves"]
     spec = load_spec()
-    assert moves(VV.preview_html(page, "cost", "comparing", {}, spec)) == \
+    assert moves(VV.preview_html(page, "cost", "comparing", spec)) == \
         spec["signals"]["stage_rules"]["moves_up"]
     spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "deciding"
-    assert moves(VV.preview_html(page, "cost", "comparing", {}, spec))["cost_table_opened"] == "deciding"
+    assert moves(VV.preview_html(page, "cost", "comparing", spec))["cost_table_opened"] == "deciding"
 
 
 def test_a_cell_is_a_tick_only_when_its_view_was_checked(page):
@@ -668,6 +540,13 @@ def test_one_preview_that_follows_the_selected_version(root, page):   # noqa: F8
     assert "Hook cost" in cost[0] and "Hook cost" not in default[0]
 
 
+def test_workbench_preview_highlights_a_chosen_version_only(root, page):   # noqa: F811
+    _write_page(root, page)
+    default = _srcdocs(_run(root, screen="workspace", page=SLUG))[0]
+    cost = _srcdocs(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))[0]
+    assert "wb-pz-hl" not in default and "#fff6c2" in cost
+
+
 def test_a_page_without_variants_keeps_its_one_plain_preview(root, page):   # noqa: F811
     page.pop("variants")
     _write_page(root, page)
@@ -689,17 +568,6 @@ def test_clicking_a_cell_changes_the_preview_without_a_navigation(root, page):  
     assert len(_srcdocs(at)) == 1 and "Hook cost" in _srcdocs(at)[0]
 
 
-def test_clicking_an_arm_chip_keeps_the_view_and_sets_the_arm(root, page):   # noqa: F811
-    _write_page(root, page)
-    at = _run(root, screen="workspace", page=SLUG, view="cost.comparing")
-    chip = next(b for b in at.button if b.key and b.key.startswith("pza-") and b.key != "pza--")
-    chip.click()
-    at.run()
-    assert not at.exception, at.exception
-    assert at.session_state["pz_view"] == "cost.comparing" and "=" in at.session_state["pz_arm"]
-    assert at.query_params["arm"] == at.session_state["pz_arm"]
-
-
 def test_the_workbench_has_no_mark_live_ui_and_ignores_the_old_link(root, page):   # noqa: F811
     _write_page(root, page)
     _live_file(root).unlink(missing_ok=True)
@@ -709,3 +577,56 @@ def test_the_workbench_has_no_mark_live_ui_and_ignores_the_old_link(root, page):
                  "until this interest is live"):
         assert gone not in body
     assert not _live_file(root).exists()                                # the old URL param does nothing
+
+
+# ---------- feedback: the version's changes are highlighted in the Workbench preview only ----------
+
+def _changes(page, interest, stage):
+    return VV.changes_vs_default(page, interest, stage)
+
+
+def test_default_view_has_no_changes_and_no_highlight(page):
+    assert _changes(page, DEFAULT, "exploring") == {"hook": False, "moved": [], "secondary": False, "tool": False}
+    assert "wb-pz-hl" not in VV.highlighted_preview_html(page, DEFAULT, "exploring", SPEC)
+
+
+def test_a_moved_section_and_a_new_hook_are_highlighted(page):
+    c = _changes(page, "cost", "comparing")
+    up = page["variants"]["rules"]["cost"]["move_up"]
+    assert c["hook"] is True and c["moved"] == [up]
+    html = VV.highlighted_preview_html(page, "cost", "comparing", SPEC)
+    assert "wb-pz-hl" in html and f'section[data-section="{up}"]' in html and "[data-hook]" in html
+    assert re.sub(r'<style id="wb-pz-hl">.*?</style>', "", html, flags=re.S) == \
+        VV.preview_html(page, "cost", "comparing", SPEC)             # the page itself is untouched
+
+
+def test_planted_a_hook_equal_to_the_default_gets_no_hook_highlight(page):
+    same = copy.deepcopy(page)
+    same["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]["text"] = same["hero"]["hook"]["text"]
+    c = _changes(same, "cost", "comparing")
+    assert c["hook"] is False and c["moved"]                          # the moved section still shows
+    assert "[data-hook]" not in VV.highlighted_preview_html(same, "cost", "comparing", SPEC)
+
+
+def test_a_second_button_or_tool_that_differs_is_highlighted_only_then(page):
+    c = _changes(page, DEFAULT, "comparing")                           # only the stage's button changes
+    assert c["secondary"] is True and c["hook"] is False and c["moved"] == []
+    assert 'section [data-cta="secondary"]' in VV.highlighted_preview_html(page, DEFAULT, "comparing", SPEC)
+    tool = copy.deepcopy(page)
+    alts = tool["variants"]["slots"]["slot_tool"]["alternatives"]
+    alts["cost"] = {"block": {"kind": "calculator", "rows": []}}
+    assert _changes(tool, "cost", "exploring")["tool"] is True
+    assert "[data-interactive]" in VV.highlighted_preview_html(tool, "cost", "exploring", SPEC)
+
+
+def test_highlight_css_never_carries_page_text_and_skips_odd_keys(page):
+    weird = copy.deepcopy(page)
+    weird["variants"]["rules"]["cost"]["move_up"] = "x\"]{}<script>"
+    weird["sections"].append({"key": "x\"]{}<script>", "heading": "h", "sentences": []})
+    html = VV.highlighted_preview_html(weird, "cost", "comparing", SPEC)
+    assert "<script>" not in html.split("</head>")[0].split('id="wb-pz-hl"')[-1]
+
+
+def test_served_page_has_no_highlight_markup(page):
+    from pipeline.serve.server import personalised_html
+    assert "wb-pz-hl" not in VV.preview_html(page, "cost", "comparing", SPEC)
