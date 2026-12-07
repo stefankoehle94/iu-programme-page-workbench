@@ -89,6 +89,7 @@
 |---|---|---|
 | claims_cited | pass | 8 sentences, 7 fact sentences |
 | facts_allowed | pass | 13 cited fact ids |
+| models_offered | pass | models_offered |
 | numbers_in_facts | pass | 8 sentences + title/meta + 5 fact-box values |
 | no_unsupported | pass | 25 judge verdicts on facts |
 | no_proof_on_page | pass | rendered HTML |

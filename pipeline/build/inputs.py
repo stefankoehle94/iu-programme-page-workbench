@@ -23,8 +23,13 @@ def load_build_config(path: Path | None = None) -> dict:
 def usable_facts(fact_doc: dict, allowed: set) -> list[dict]:
     """Facts whose status is allowed on a page (approved / auto_accepted by default). A
     statistic without data_as_of is rejected by the Facts gate at extraction, not here
-    (agreed with Facts 2026-12-03: other external facts have no date on purpose)."""
-    return [f for f in fact_doc.get("facts") or [] if f.get("status") in allowed]
+    (agreed with Facts 2026-12-03: other external facts have no date on purpose).
+    An IU-wide fact about a study model the programme doesn't offer is left out too
+    (facts.model_fact_problem; fact check 2026-12-07)."""
+    from pipeline.facts import model_fact_problem, offered_models
+    facts = [f for f in fact_doc.get("facts") or [] if f.get("status") in allowed]
+    offered = offered_models(facts)
+    return [f for f in facts if not model_fact_problem(f, offered)]
 
 
 def not_for_degree(degree) -> set:

@@ -1417,19 +1417,60 @@ def independent_checked(programme: str, sources_dir: Path, sources_cfg: dict,
 _OK = ("auto_accepted", "approved")
 
 
+def _iu_wide(f: dict) -> bool:
+    return f.get("owner") in ("iu_wide", "independent") or f.get("page_kind") in ("iu", "independent")
+
+
 def offered_models(facts: list[dict]) -> list[str]:
-    """The study models the programme offers: named in accepted study_models values, plus the
-    model of every accepted fact."""
+    """The study models the programme offers: named in the accepted study_models facts of the
+    programme's OWN pages. Without one: the models of its own pages' accepted facts. An IU-wide
+    fact never adds a model (fact check 2026-12-07: the general dual-study FAQ made a
+    Fernstudium-only programme look dual)."""
+    own = [f for f in facts if f.get("status") in _OK and not _iu_wide(f)]
     out: set[str] = set()
-    for f in facts:
-        if f.get("status") not in _OK:
-            continue
+    for f in own:
         if f.get("field") == "study_models":
             out |= _models_named(f.get("value", ""))
-        if f.get("model"):
-            out.add(f["model"])
+            if canonical_model(f.get("model")):
+                out.add(canonical_model(f["model"]))
+    own_models = {canonical_model(f["model"]) for f in own if canonical_model(f.get("model"))}
+    # the models of the programme's own pages are offered too, except the bare family name a
+    # page gets from its URL segment (/duales-studium/ = "Duales Studium") when study_models
+    # already names another model of that family (a myStudium-only programme)
+    families, url_names = {_family(o) for o in out}, set(MODEL_URL_SEGMENTS.values())
+    out |= {m for m in own_models
+            if m in out or m not in url_names or _family(m) not in families}
     order = {m: i for i, m in enumerate(MODEL_NAMES)}          # config order reads best
     return sorted(out, key=lambda m: (order.get(m, len(order)), m))
+
+
+def _related(a: str, b: str) -> bool:
+    """The same model, or one is a sub-model of the other ("Fernstudium" / "Fernstudium
+    Vollzeit")."""
+    return a == b or a.startswith(b + " ") or b.startswith(a + " ")
+
+
+def model_is_offered(model: str, offered: list[str]) -> bool:
+    return any(_related(model, o) for o in offered)
+
+
+FAMILY_WIDE_FIELDS = set(read_yaml(FIELDS_PATH).get("family_wide_fields") or [])
+
+
+def model_fact_problem(fact: dict, offered: list[str]) -> str | None:
+    """Why an IU-wide fact is not for this programme, or None. A fact without a model, or from
+    the programme's own pages, is always for it. An IU-wide fact about a model the programme
+    doesn't offer: out when the programme offers nothing of that family; within the family only
+    family_wide_fields stay (config/fact_fields.yaml)."""
+    model = canonical_model(fact.get("model"))
+    if not model or not _iu_wide(fact) or not offered or model_is_offered(model, offered):
+        return None
+    names = ", ".join(offered)
+    if _family(model) not in {_family(m) for m in offered}:
+        return f"IU-wide fact about {model}; this programme offers only {names}"
+    if fact.get("field") in FAMILY_WIDE_FIELDS:
+        return None
+    return f"IU-wide fact about {model} ({fact.get('field')}); this programme offers {names}"
 
 
 def model_gaps(facts: list[dict], fields: list[dict], offered: list[str]) -> list[dict]:

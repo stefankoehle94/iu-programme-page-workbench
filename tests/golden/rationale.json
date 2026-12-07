@@ -633,6 +633,11 @@
       "why": "13 cited fact ids"
     },
     {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
+    },
+    {
       "name": "numbers_in_facts",
       "status": "pass",
       "why": "8 sentences + title/meta + 5 fact-box values"

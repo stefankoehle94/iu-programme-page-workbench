@@ -25,6 +25,7 @@ LABELS = {"keyword_minimum": "Keyword minimum missed",
           "coverage": "A deciding question only partly answered",
           "readability": "Hard to read",
           "claims_cited": "A claim without a cited fact",
+          "models_offered": "A study model the programme doesn't offer",
           "external_framing": "Outside-world fact not framed as one"}
 
 

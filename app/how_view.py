@@ -43,6 +43,7 @@ TIER_NAMES = {"hard_gate": "Must-pass rules (hard gates)", "facts": "Facts", "st
 PLAIN_CHECK_NAMES = {
     "claims_backed": "Every claim is backed by a fact", "claims_cited": "Every claim names its facts",
     "no_unsupported": "Nothing unsupported", "facts_allowed": "Only verified facts",
+    "models_offered": "Only study models the programme offers",
     "numbers_in_facts": "Numbers come from facts",
     "external_framing": "Outside facts are never said as an IU promise",
     "price_label": "Prices labelled as regular", "top_facts": "Key facts on the page (top facts)",

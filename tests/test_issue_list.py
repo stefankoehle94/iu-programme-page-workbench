@@ -205,7 +205,7 @@ def test_a_fact_error_can_not_be_accepted_resolve_only(dec, name):
 
 def test_every_other_check_can_be_accepted():
     never = issues.never_accept()
-    assert never == {"claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
+    assert never == {"claims_cited", "facts_allowed", "models_offered", "numbers_in_facts", "no_unsupported",
                      "external_framing", "same_facts_every_view", "no_risk_stats", "price_label"}
     assert never <= set(CFG["check_fixes"])
     assert {"tone_voice", "readability", "keyword_fit", "headings"}.isdisjoint(never)

@@ -2,6 +2,7 @@
 
 claims_cited     every fact sentence cites ≥ 1 fact id (and the judge saw no hidden claim)
 facts_allowed    every cited id exists, has an allowed status, and its source host isn't blocked
+models_offered   every study model a sentence names or cites is one the programme offers
 numbers_in_facts every number in a sentence appears in the quote of a fact it cites
 no_unsupported   the judge found no unsupported sentence (Stefan 2026-12-02: always blocks)
 plus the text gates on the rendered HTML: tone_voice (Du, no pressure, plain words + the judge's
@@ -90,6 +91,46 @@ def check_facts_allowed(page: dict, facts_by_id: dict, allowed: set, source_urls
         if problem:
             issues.append(f"{where}: {problem}")
     return CheckResult("facts_allowed", "gate", not issues, None, issues)
+
+
+_FAMILY_WORDS = {"Duales": re.compile(r"(?<!\w)dual(?:e|en|er|es|em)?(?!\w)", re.IGNORECASE),
+                 "Fernstudium": re.compile(r"(?<!\w)fernstud\w*", re.IGNORECASE)}
+_SPECIFIC_MODELS = {"Duales myStudium": re.compile(r"(?<!\w)myStudium(?!\w)", re.IGNORECASE),
+                    "Virtuelles Duales Studium": re.compile(r"(?<!\w)virtuell\w*\s+dual\w*",
+                                                            re.IGNORECASE)}
+
+
+def check_models_offered(page: dict, facts_by_id: dict) -> CheckResult:
+    """Every study model a page names is one its programme offers (fact check 2026-12-07:
+    a Fernstudium-only programme said "Im Dualen Studium …"). Fails when a
+    sentence cites an IU-wide fact about a model the programme doesn't offer, names a model
+    family it doesn't offer (dual…, Fernstudium…), or names Duales myStudium / Virtuelles Duales
+    Studium without offering it. Offered = the programme's own study_models facts."""
+    from pipeline.facts import _family, model_fact_problem, offered_models
+    offered = offered_models(list(facts_by_id.values()))
+    if not offered:
+        return not_run("models_offered", "gate", "no study model of the programme's own pages")
+    families = {_family(m) for m in offered}
+    texts = [(s["id"], s.get("text") or "", s.get("fact_ids") or []) for s in _sentences(page)]
+    texts += [("title", page.get("title") or "", []), ("meta", page.get("meta_description") or "", []),
+              ("h1", page.get("h1") or "", page.get("h1_fact_ids") or [])]
+    from pipeline.build.basics_checks import hook_entries
+    texts += [(f"hook:{k}", str(v.get("text") or ""), v.get("fact_ids") or [])
+              for k, v in hook_entries(page).items()]
+    issues, names = [], ", ".join(offered)
+    for where, text, fids in texts:
+        for fid in fids:
+            problem = model_fact_problem(facts_by_id.get(fid) or {}, offered)
+            if problem:
+                issues.append(f"{where}: cites {fid}: {problem}: '{text}'")
+        for fam, pattern in _FAMILY_WORDS.items():
+            if fam not in families and pattern.search(text):
+                issues.append(f"{where}: names a study model the programme doesn't offer "
+                              f"(offers {names}): '{text}'")
+        for model, pattern in _SPECIFIC_MODELS.items():
+            if model not in offered and pattern.search(text):
+                issues.append(f"{where}: names {model}, the programme offers {names}: '{text}'")
+    return CheckResult("models_offered", "gate", not issues, None, issues)
 
 
 def _fact_numbers(fact: dict | None) -> set[str]:
@@ -793,6 +834,7 @@ def run_gates(page: dict, html: str, facts_by_id: dict, allowed: set, source_url
     glossary = glossary if glossary is not None else load_glossary()
     return [_safe(check_claims_cited, page, judge),
             _safe(check_facts_allowed, page, facts_by_id, allowed, source_urls, sources_cfg),
+            _safe(check_models_offered, page, facts_by_id),
             _safe(check_numbers, page, facts_by_id),
             _safe(check_no_unsupported, judge),
             _safe(check_no_proof_on_page, html),

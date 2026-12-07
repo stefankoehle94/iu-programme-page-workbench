@@ -36,3 +36,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-07 · sha256 d127296f8e46f331656c20535881b210e8818ef2a977e41f9ac3dbba8360d636 · merge of the Lighthouse switch-off (enabled: false) with the tone & voice / readability change: both re-snapshotted, re-taken on the merged code
 - 2026-12-07 · sha256 dd44677bf15a9dc017a7747e248b8c2e113921e07935bc4c1888c9f4d53a7462 · settings.yaml step_gates rework (record_only, no gate stops the run): report.json carries the settings hash
 - 2026-12-07 · sha256 ebfc1ef2ab7bd19454bf23c9c2bb825e59a0f6c9a2e3fe4d002f66c6c08ace38 · settings.yaml never_accept list added: report.json carries the settings hash
+- 2026-12-07 · sha256 6a3c97c9bb3f03a953463769e55872a387ee516dc6edd916621b0d06c3e7462c · New hard gate models_offered (fact check 2026-12-07): adds one passing row to report/rationale

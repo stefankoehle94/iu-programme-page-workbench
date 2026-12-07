@@ -90,6 +90,11 @@ institution_names: ["IU", "IUBH", "IU Internationale Hochschule", "IUBH Internat
 degree_levels:
   bachelor: ["B."]
   master: ["M."]
+# family_wide_fields (fact check 2026-12-07): an IU-wide fact about one study model may stay on
+# a programme that offers only ANOTHER model of the same family (e.g. Duales myStudium only) when
+# its field is true for the whole family. Other fields (learning_method, study_start, exam_format)
+# describe that one model and are left out. A family the programme doesn't offer: always out.
+family_wide_fields: [admission_abitur, admission_ohne_abitur, funding, trial_month]
 model_url_segments:
   fernstudium: Fernstudium
   duales-studium: Duales Studium

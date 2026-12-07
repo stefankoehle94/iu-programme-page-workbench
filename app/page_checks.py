@@ -25,6 +25,7 @@ NEXT = {"fail": "The page stays held back until this passes; it waits for you if
         "pass": "Nothing to do."}
 NAMES = {"keyword_minimum": "Keyword minimum", "keyword_fit": "Keyword fit", "readability": "Readability",
          "claims_cited": "Claims cited", "facts_allowed": "Facts allowed",
+         "models_offered": "Only offered study models",
          "numbers_in_facts": "Numbers in facts", "no_unsupported": "Nothing unsupported",
          "no_proof_on_page": "No proof on the page", "tone_voice": "Tone & voice",
          "du": "Du, never Sie",
@@ -304,7 +305,7 @@ def rows_html(rows: list[dict], sentences: dict | None = None) -> str:
 GROUP_ORDER = ["Facts & trust", "Tone & voice", "Readability", "SEO & keywords",
                "Structure & next step", "Performance"]
 GROUP_OF = {
-    **dict.fromkeys(["claims_cited", "facts_allowed", "numbers_in_facts", "no_unsupported",
+    **dict.fromkeys(["claims_cited", "facts_allowed", "models_offered", "numbers_in_facts", "no_unsupported",
                      "no_proof_on_page", "top_facts", "price_label", "external_framing", "support",
                      "fact_once", "mock_honest", "no_risk_stats"], "Facts & trust"),
     **dict.fromkeys(["du", "no_pressure", "glossary", "tone_voice", "style_guide_fit",

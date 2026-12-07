@@ -191,6 +191,34 @@
           ]
         },
         {
+          "name": "models_offered",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "models_offered",
+          "view_labels": [
+            "view cost × comparing",
+            "view cost × deciding",
+            "view cost × exploring",
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]",
+            "view working_professional × comparing",
+            "view working_professional × deciding",
+            "view working_professional × exploring"
+          ]
+        },
+        {
           "name": "numbers_in_facts",
           "kind": "gate",
           "passed": true,
@@ -1660,12 +1688,16 @@
                 {
                   "name": "facts_allowed",
                   "status": "pass"
+                },
+                {
+                  "name": "models_offered",
+                  "status": "pass"
                 }
               ],
               "owner": "writer",
               "pipeline_error": false,
-              "ui_line": "The page uses only verified facts from allowed sources.",
-              "threshold": "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host",
+              "ui_line": "The page uses only verified facts from allowed sources, and names only study models the programme offers.",
+              "threshold": "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host; 0 sentences naming or citing a study model the programme's own pages don't offer (fact check 2026-12-07)",
               "pass_example": "Cites an auto_accepted fact from www.iu.de.",
               "fail_example": "Cites a needs_review fact."
             },
@@ -3057,12 +3089,12 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "6d612bb8d3aac821",
-    "config/settings.yaml": "408d344d249e2c5a",
+    "config/build.yaml": "5061497f9c254680",
+    "config/settings.yaml": "202343f36e8aacf4",
     "config/models.yaml": "a7c906d45df0b2c8",
     "config/text_rules.yaml": "2c94ee3aa7ca9338",
     "config/sources.yaml": "d4ab411a2e5e01cf",
-    "config/fact_fields.yaml": "704f6f8068567cc4",
+    "config/fact_fields.yaml": "c19f2647ffb57674",
     "docs/glossary.yaml": "0a6ab887dd4f6965",
     "prompts/writer.md": null,
     "prompts/judge.md": null,
