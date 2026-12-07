@@ -24,12 +24,15 @@ leads: {adapter: mock, path: data/leads, port: 8520}
 # Step gates (the user 2026-12-04): after each step before Write, a coded "good enough?" check
 # (pipeline/step_gates.py). A step runs again only after something changed (the user
 # 2026-12-04: retrying with the same input is not allowed): only Facts, whose research brings
-# new sources. tries = re-runs. non_blocking = recorded, never a stop (research: a programme needs
-# no iu.de page). Facts still missing after research: the run stops before Write with ONE
-# missing-facts card that asks the user for each fact.
+# new sources. tries = re-runs. NO gate stops the run (the user 2026-12-07: every build reaches
+# Write and the check loop): a gate still not ok becomes an issue on the page (Facts: ONE
+# missing-facts card that asks the user for each fact; the page shows each as a gap, never an
+# invented value), and the checks that need the missing input show "not run". record_only =
+# the gate is saved but raises no issue of its own (research: a programme needs no iu.de page;
+# what is missing then shows up as missing facts).
 step_gates:
   tries: {research: 0, facts: 1, images: 0, seo: 0}
-  non_blocking: [research]
+  record_only: [research]
   # each gate in a few words, for the Workbench's How it works picture (pipeline/step_gates.py)
   labels: {research: "hub page saved intact", facts: "every top fact found",
            images: "picture list written", seo: "a main keyword"}

@@ -1,8 +1,12 @@
 """One "Create page" run (Stefan, 2026-12-02): the whole defined process for one page.
 
 research -> facts -> images -> keywords -> write + checks + revise -> release decision.
-Each step is the owner's own command, called unchanged. The run stops only for exceptions;
-every outcome is written to the decision log (data/decisions/<slug>.jsonl), where the
+Each step is the owner's own command, called unchanged. No step and no step gate stops the run
+(the user 2026-12-07: every build reaches Write and the check loop): a step that failed, is not
+built, or missed its gate (missing top facts, images, keywords) becomes an ISSUE (a decision-log
+card the page's one issue list shows, with its action: resolve it or accept it with a reason).
+Only a Write that produced no report stops: there is nothing to check, one card says "Try again".
+Every outcome is written to the decision log (data/decisions/<slug>.jsonl), where the
 Workbench exception inbox shows it.
 
 CLI: python -m pipeline.run create --programme <slug>
@@ -154,7 +158,7 @@ def _research_requested(slug, pages_dir, decisions_dir, research_fn, tried, log)
     return out
 
 
-def _requested_card(slug, decisions_dir, asked: dict) -> tuple:
+def _requested_card(slug, decisions_dir, asked: dict, keep: tuple = ()) -> tuple:
     """A requested IU fact research didn't find: the missing-facts card asks the user (it
     doesn't stop the run: the wording feedback still goes on the page). An outside-world fact
     stays with research; it is never typed in."""
@@ -169,7 +173,7 @@ def _requested_card(slug, decisions_dir, asked: dict) -> tuple:
     e = _exception(decisions_dir, slug, "facts", "missing_facts",
                    "Facts you asked for that the sources don't state: "
                    + ", ".join(f["label"] for f in fields),
-                   {"step": "feedback", "fields": fields, "research": asked})
+                   {"step": "feedback", "fields": fields, "research": asked}, keep=keep)
     return ((e["subject"], e["exception_kind"], e["reason"]),)   # the run's outcome keeps it
 
 
@@ -354,12 +358,24 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
     asked: dict = {}                   # facts the user asked for in the feedback chat
     if gates:                          # never show the last run's gate results as this run's
         (Path(pages_dir) / slug / "step_gates.json").unlink(missing_ok=True)
+    issue_keys: list[tuple] = []       # this run's issue cards (they stay open next to the verdict)
+
+    def issue(step, kind, reason, evidence) -> None:
+        """A step's problem is an issue, never a stop (plan 2026-12-07): its card stays open
+        beside the cards the rest of this run logs."""
+        e = _exception(decisions_dir, slug, step, kind, reason, evidence, keep=tuple(issue_keys))
+        issue_keys.append((e["subject"], e["exception_kind"], e["reason"]))
+
     for step in STEP_ORDER:
         if not built.get(step):
-            _exception(decisions_dir, slug, step, "not_built",
-                       f"{STEP_LABEL[step]} is not built yet, so the page can't be made "
-                       "properly. The run stopped here instead of skipping it.", {"step": step})
-            return _stopped(pages_dir, slug, step, outputs)
+            reason = (f"{STEP_LABEL[step]} is not built yet, so the page can't be made "
+                      "properly. The run went on without it; this is an issue, not a pass.")
+            if step == "write":                  # nothing to write and check: stop, one card
+                _exception(decisions_dir, slug, step, "not_built", reason, {"step": step},
+                           keep=tuple(issue_keys))
+                return _stopped(pages_dir, slug, step, outputs)
+            issue(step, "not_built", reason, {"step": step})
+            continue
         log(f"▶ {STEP_LABEL[step]}")
         if step == "write":
             asked = _research_requested(slug, pages_dir, decisions_dir, research_fn, tried, log)
@@ -382,42 +398,36 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
         if code in OK_CODES[step] and gate and not gate["ok"] and step == "facts":
             from pipeline.step_gates import missing_fact_fields
             asks = missing_fact_fields(gate["missing"])
-        # the card stops the run only while the user can answer something (an IU fact); an
-        # outside-world fact alone goes on to Write and stays a gap the agents keep researching
-        if any(f["authority"] != "external" for f in asks) and gates[step].get("blocking", True):
-            # top facts still missing after research: ONE card asks the user for each, before
-            # any writing (the user 2026-12-04); answers become brief facts, then the run goes on
-            fields = asks
-            _exception(decisions_dir, slug, step, "missing_facts",
-                       "Missing facts before writing: " + ", ".join(f["label"] for f in fields),
-                       {"step": step, "fields": fields, "gate": gate,
-                        **({"research": pre["results"]} if pre["results"] else {}),
-                        **({"research_error": pre["error"]} if pre["error"] else {})})
-            return _stopped(pages_dir, slug, step, outputs)
-        if code in OK_CODES[step] and gate and not gate["ok"] and step != "facts" \
-                and gates[step].get("blocking", True):
-            # still not good enough: stop before Write
-            _exception(decisions_dir, slug, step, "step_failed",
-                       f"{STEP_LABEL[step]} is not good enough to go on: {gate['reason']}"
-                       + (f" ({', '.join(gate['missing'][:5])})" if gate["missing"] else ""),
-                       {"step": step, "gate": gate})
-            return _stopped(pages_dir, slug, step, outputs)
+        raises = bool(gate) and gates[step].get("issue", True)
+        # a missing IU top fact is an issue the user can answer; an outside-world fact alone
+        # stays a gap the agents keep researching. Write goes on either way, the page shows the gap
+        if any(f["authority"] != "external" for f in asks) and raises:
+            issue(step, "missing_facts",
+                  "Missing facts before writing: " + ", ".join(f["label"] for f in asks),
+                  {"step": step, "fields": asks, "gate": gate,
+                   **({"research": pre["results"]} if pre["results"] else {}),
+                   **({"research_error": pre["error"]} if pre["error"] else {})})
+        elif code in OK_CODES[step] and gate and not gate["ok"] and step != "facts" and raises:
+            issue(step, "step_failed",
+                  f"{STEP_LABEL[step]} is not good enough: {gate['reason']}"
+                  + (f" ({', '.join(gate['missing'][:5])})" if gate["missing"] else ""),
+                  {"step": step, "gate": gate})
         if code not in OK_CODES[step]:
-            _exception(decisions_dir, slug, step, "step_failed",
-                       f"{STEP_LABEL[step]} failed (exit {code}): "
-                       f"{(out.strip().splitlines() or ['no output'])[-1][:200]}",
-                       {"step": step, "exit_code": code, **({"gate": gate} if gate else {})})
-            if step == "write":
+            issue(step, "step_failed",
+                  f"{STEP_LABEL[step]} failed (exit {code}): "
+                  f"{(out.strip().splitlines() or ['no output'])[-1][:200]}",
+                  {"step": step, "exit_code": code, **({"gate": gate} if gate else {})})
+            if step == "write":                  # no page and no report: nothing to check
                 return {"status": "exception", "stopped_at": step, "outputs": outputs}
-            return _stopped(pages_dir, slug, step, outputs)
     path = Path(pages_dir) / slug / "report.json"
     if not path.exists() or (write_started and path.stat().st_mtime < write_started):
         # an old report.json from the last run never counts for this run
         _exception(decisions_dir, slug, "write", "step_failed",
-                   "The build wrote no new report, so there is nothing to release.", {})
+                   "The build wrote no new report, so there is nothing to release.", {},
+                   keep=tuple(issue_keys))
         return {"status": "exception", "stopped_at": "write", "outputs": outputs}
     rep = json.loads(path.read_text(encoding="utf-8"))
-    fb_keep = _requested_card(slug, decisions_dir, asked)
+    fb_keep = tuple(issue_keys) + _requested_card(slug, decisions_dir, asked, tuple(issue_keys))
     decision = rep.get("decision") or {}
     status, reason = rep.get("status") or decision.get("status"), decision.get("reason", "")
     research = {"research": None, "research_needs_user": [], "research_error": None}

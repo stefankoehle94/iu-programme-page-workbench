@@ -56,23 +56,25 @@ def _old_page(tmp_path):
 
 
 def test_stop_before_write_says_where_and_how_old_the_page_is(tmp_path):
+    """The one stop left (2026-12-07): Write itself is not built, there is nothing to check."""
     d = _old_page(tmp_path)
-    out = create_page("x", runner=lambda step, args: (1 if step == "images" else 0, "bad"),
-                      built=ALL_BUILT, decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages")
-    assert out["stopped_at"] == "images"
+    out = create_page("x", runner=lambda step, args: (0, "ok"),
+                      built={**ALL_BUILT, "write": False, "images": True},
+                      decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages")
+    assert out["stopped_at"] == "write"
     p = json.loads((d / "progress.json").read_text(encoding="utf-8"))
-    assert p["done"] is True and p["stopped_at"] == "images"
+    assert p["done"] is True and p["stopped_at"] == "write"
     assert p["page_from"] == "2023-11-14T22:13:20+00:00"
-    assert "Stopped at Images" in p["message"] and "2023-11-14" in p["message"]
+    assert "Stopped at Write" in p["message"] and "2023-11-14" in p["message"]
     assert out["page_from"] == p["page_from"]
 
 
 def test_stop_before_write_without_an_old_page_says_so(tmp_path):
-    out = create_page("x", runner=lambda step, args: (1 if step == "research" else 0, "bad"),
-                      built={**ALL_BUILT}, decisions_dir=tmp_path / "dec",
-                      pages_dir=tmp_path / "pages")
+    out = create_page("x", runner=lambda step, args: (0, "ok"),
+                      built={**ALL_BUILT, "write": False, "images": True},
+                      decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages")
     p = json.loads((tmp_path / "pages/x/progress.json").read_text(encoding="utf-8"))
-    assert out["stopped_at"] == "research" == p["stopped_at"] and p["page_from"] is None
+    assert out["stopped_at"] == "write" == p["stopped_at"] and p["page_from"] is None
     assert "no page yet" in p["message"]
 
 

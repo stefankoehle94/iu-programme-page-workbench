@@ -201,22 +201,24 @@ def test_plant_facts_gate_researches_only_the_missing_fields_before_write(tmp_pa
     assert order == [2]                                                    # before images/write
 
 
-def test_plant_gate_still_failing_stops_before_write(tmp_path):
+def test_plant_gate_still_failing_is_an_issue_and_write_runs(tmp_path):
+    """Was: stop before Write (2026-12-07: no gate stops the run). The gate is not re-run (the
+    same input, the same result); its problem is an open issue next to the released page."""
     r = FakeRunner()
     out = run(tmp_path, r, all_ok(seo={"check": gate([bad(retry=False, reason="no primary keyword")]),
                                        "tries": 2}))
-    assert r.calls == ["research", "facts", "images", "seo"]               # no retry, no write
-    assert out["status"] == "exception" and out["stopped_at"] == "seo"
-    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
-    assert ex["exception_kind"] == "step_failed" and "no primary keyword" in ex["reason"]
-    assert ex["evidence"]["gate"]["ok"] is False
+    assert r.calls == ["research", "facts", "images", "seo", "write"]      # no retry, Write runs
+    assert out["stopped_at"] is None
+    ex = next(e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))
+              if e["exception_kind"] == "step_failed")
+    assert "no primary keyword" in ex["reason"] and ex["evidence"]["gate"]["ok"] is False
 
 
 def test_retries_stop_at_the_configured_tries(tmp_path):
     r = FakeRunner()
     out = run(tmp_path, r, all_ok(images={"check": gate([bad()]), "tries": 2}))
-    assert r.calls == ["research", "facts", "images", "images", "images"]
-    assert out["stopped_at"] == "images"
+    assert r.calls == ["research", "facts", "images", "images", "images", "seo", "write"]
+    assert out["stopped_at"] is None            # no stop: the images issue is listed (2026-12-07)
 
 
 def test_gate_results_are_saved_for_the_workbench(tmp_path):
@@ -275,8 +277,9 @@ def test_plant_top_fact_if_present_is_needed_once_the_programme_has_it(root):
 def test_research_exit_failure_is_not_rerun_and_keeps_the_gate(tmp_path):
     r = FakeRunner({"research": 1})
     out = run(tmp_path, r, all_ok(research={"check": gate([OK]), "tries": 2}))
-    assert r.calls == ["research"] and out["stopped_at"] == "research"
-    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
+    assert r.calls.count("research") == 1 and "write" in r.calls          # no re-run, no stop
+    ex = next(e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))
+              if e["exception_kind"] == "step_failed")
     assert ex["evidence"]["gate"]["step"] == "research"
 
 
@@ -299,7 +302,8 @@ def test_stale_gate_file_is_removed_at_the_start(tmp_path):
     from pipeline.create import create_page
     create_page("x", runner=FakeRunner(), built={**ALL, "research": False},
                 decisions_dir=tmp_path / "dec", pages_dir=tmp_path / "pages", gates=all_ok())
-    assert not (d / "step_gates.json").exists()
+    doc = json.loads((d / "step_gates.json").read_text("utf-8"))
+    assert "old" not in [g["step"] for g in doc["gates"]]       # this run's results only
 
 
 
@@ -323,7 +327,7 @@ def test_research_gate_passes_with_a_brief_and_no_page(root):
 def test_plant_research_gate_without_page_and_brief_never_stops_the_run(tmp_path):
     r = FakeRunner()
     out = run(tmp_path, r, all_ok(research={"check": gate([bad(retry=False, reason="no page")]),
-                                           "tries": 0, "blocking": False}))
+                                           "tries": 0, "issue": False}))
     assert r.calls == ["research", "facts", "images", "seo", "write"]
     assert out["status"] == "ready_to_publish"
 
@@ -339,23 +343,26 @@ def test_real_gates_re_run_only_facts():
     gates = step_gates.gates_for(REPO)
     assert gates["facts"]["tries"] >= 1
     assert all(gates[s]["tries"] == 0 for s in ("research", "images", "seo"))
-    assert gates["research"].get("blocking") is False
+    assert gates["research"]["issue"] is False and gates["facts"]["issue"] is True
+    assert not any("blocking" in g for g in gates.values())      # no gate stops the run
 
 
 def test_images_exit_1_is_not_re_run(tmp_path):
     r = FakeRunner({"images": 1})
     out = run(tmp_path, r, all_ok(images={"check": gate([OK]), "tries": 1}))
-    assert r.calls.count("images") == 1 and out["stopped_at"] == "images"
+    assert r.calls.count("images") == 1 and "write" in r.calls and out["stopped_at"] is None
 
 
-def test_plant_missing_top_facts_stop_before_write_with_one_card(tmp_path):
+def test_plant_missing_top_facts_are_one_open_card_and_write_still_runs(tmp_path):
+    """Was: stop before Write (2026-12-07): Write runs, the facts are gaps on the page and ONE
+    missing-facts card stays open as an issue (next to the release verdict)."""
     asked = []
     r = FakeRunner()
-    out = run(tmp_path, r, all_ok(facts={"check": gate([bad(["price", "duration"])]), "tries": 1}),
-              research=lambda s, f: asked.append(f) or {k: {"status": "not_found"} for k in f})
-    assert "write" not in r.calls and out["stopped_at"] == "facts"
-    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
-    assert ex["exception_kind"] == "missing_facts"
+    run(tmp_path, r, all_ok(facts={"check": gate([bad(["price", "duration"])]), "tries": 1}),
+        research=lambda s, f: asked.append(f) or {k: {"status": "not_found"} for k in f})
+    assert "write" in r.calls
+    (ex,) = [e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))
+             if e["exception_kind"] == "missing_facts"]
     assert [f["key"] for f in ex["evidence"]["fields"]] == ["price", "duration"]
     assert asked == [["price", "duration"]]          # researched once, before the card
 
@@ -390,14 +397,14 @@ def test_no_hub_with_a_brief_gets_past_research(tmp_path):
     assert doc["gates"][0]["step"] == "research" and doc["gates"][0]["ok"] is True
 
 
-def test_plant_made_up_programme_ends_in_the_missing_facts_card_never_invented(tmp_path):
+def test_plant_made_up_programme_gets_the_missing_facts_card_never_invented(tmp_path):
     root = _prog_root(tmp_path, brief=False)
     r = FakeRunner()
-    out = run(tmp_path, r, step_gates.gates_for(root),
-              research=lambda s, f: {k: {"status": "not_found"} for k in f})
-    assert out["stopped_at"] == "facts" and "write" not in r.calls
-    (ex,) = open_exceptions(load_decisions(tmp_path / "dec", "x"))
-    assert ex["exception_kind"] == "missing_facts"
+    run(tmp_path, r, step_gates.gates_for(root),
+        research=lambda s, f: {k: {"status": "not_found"} for k in f})
+    assert "write" in r.calls                                   # the run goes on (2026-12-07)
+    (ex,) = [e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))
+             if e["exception_kind"] == "missing_facts"]
     keys = [f["key"] for f in ex["evidence"]["fields"]]
     from pipeline.facts import load_fields, top_facts_for
     s = read_yaml(root / "config/settings.yaml")

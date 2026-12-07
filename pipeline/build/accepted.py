@@ -10,8 +10,10 @@ evidence.page is this page (or missing), and
   - evidence.inputs equals the current fingerprint, or
   - it has no evidence.inputs, was made after the last build, and that build had the same
     fingerprint (the Workbench accepts what it was shown).
-With build_cfg, only checks whose config check_fixes action is an accept_* button can be
-accepted: a gate like claims_cited never is.
+With build_cfg, every check can be accepted (the user 2026-12-07: resolve or accept) except the
+fact-correctness gates in config build.yaml `never_accept` (claims_cited, ...): a wrong or
+unproven fact on the page is fixed, never accepted. An accept that also names evidence.page_text
+holds only while the page text is that text (loop.build_page).
 """
 from __future__ import annotations
 
@@ -35,13 +37,9 @@ def _when(text) -> datetime | None:
         return None
 
 
-def _acceptable(build_cfg: dict | None) -> set[str] | None:
-    if build_cfg is None:
-        return None
-    fixes = build_cfg.get("check_fixes") or {}
-    return {name for name, fix in fixes.items()
-            if str(((fix or {}).get("action") or {}).get("button", "")).startswith("accept_")
-            or any(str(a.get("button", "")).startswith("accept_") for a in fix.get("also") or [])}
+def never_accept(build_cfg: dict | None) -> set[str]:
+    """The checks about a wrong or unproven fact on the page: they have Resolve only."""
+    return {str(n) for n in ((build_cfg or {}).get("never_accept") or [])}
 
 
 def page_text_fingerprint(text: str | None) -> str | None:
@@ -56,7 +54,7 @@ def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
     """Entries {name, decision_id, reason, scope, fingerprint}. scope "page_text" (config
     check_fixes accept_scope): the accept names the previous page text; the build keeps it only
     if the new page has that same text (see loop.build_page)."""
-    allowed = _acceptable(build_cfg)
+    blocked = never_accept(build_cfg)
     latest: dict[str, dict] = {}
     for d in decisions or []:
         subject = str(d.get("subject") or "")
@@ -70,7 +68,7 @@ def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
             continue
         if ev.get("page") not in (None, page_id):
             continue
-        if allowed is not None and name not in allowed:
+        if name in blocked:
             continue
         scope = (((build_cfg or {}).get("check_fixes") or {}).get(name) or {}).get(
             "accept_scope", "inputs")
@@ -83,5 +81,6 @@ def accepted_checks(decisions: list[dict], page_id: str, inputs: str, *,
                   and at >= prev_at)
         if ok:
             out.append({"name": name, "decision_id": d.get("id"), "reason": d.get("reason"),
-                        "scope": scope, "fingerprint": want})
+                        "scope": scope, "fingerprint": want,
+                        **({"page_text": ev["page_text"]} if ev.get("page_text") else {})})
     return out

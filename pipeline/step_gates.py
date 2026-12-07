@@ -1,12 +1,16 @@
 """Step gates (the user 2026-12-04): after each create step before Write, one coded check
-"is this good enough to go on?". Each gate returns {ok, missing, reason, retry}:
+"is this good enough?". Each gate returns {ok, missing, reason, retry}:
   missing  what is not good enough (source ids, fact fields, ...): a re-run targets only these
   retry    whether running the step again can change the result (a fetch, a research), or not
-           (the same inputs give the same keyword plan): then the run stops without a re-run.
+           (the same inputs give the same keyword plan): then there is no re-run.
 pipeline/create.py runs the gates; config/settings.yaml step_gates.tries says how often.
+NO GATE STOPS THE RUN (the user 2026-12-07: every build reaches Write and the check loop): a
+gate that is still not ok after its re-runs becomes an issue card (the page's one issue list:
+resolve it or accept it with a reason). The checks that need the missing input show "not run".
 
-research  the hub page is saved intact, or the programme has brief facts. Never stops the run
-          (non_blocking): a programme needs no iu.de page (the user 2026-12-04)
+research  the hub page is saved intact, or the programme has brief facts. Recorded only
+          (config step_gates.record_only): a programme needs no iu.de page (the user
+          2026-12-04); what is then missing, Facts asks for
 facts     every top fact (config/settings.yaml top_facts, per degree, plus top_facts_if_present
           when the programme has such a fact) has a usable fact or a gap the user accepted
 images    the picture manifest was written. Slots are not listed here: an empty slot with a
@@ -132,12 +136,13 @@ CHECKS = {"research": research_gate, "facts": facts_gate, "images": images_gate,
 
 
 def gates_for(root: Path = ROOT) -> dict:
-    """{step: {"check": fn(slug, root), "tries": n, "blocking": bool}} from config/settings.yaml
-    step_gates. A non-blocking gate is recorded but never stops the run (research)."""
+    """{step: {"check": fn(slug, root), "tries": n, "issue": bool}} from config/settings.yaml
+    step_gates. No gate stops the run. issue: a gate still not ok raises an issue card; a
+    record_only gate (research) is only recorded."""
     cfg = _yaml(root, "settings.yaml").get("step_gates") or {}
-    tries, loose = cfg.get("tries") or {}, set(cfg.get("non_blocking") or [])
+    tries, quiet = cfg.get("tries") or {}, set(cfg.get("record_only") or [])
     return {step: {"check": (lambda fn: lambda slug, r=Path(root): fn(slug, r))(fn),
-                   "tries": int(tries.get(step, 0)), "blocking": step not in loose}
+                   "tries": int(tries.get(step, 0)), "issue": step not in quiet}
             for step, fn in CHECKS.items()}
 
 

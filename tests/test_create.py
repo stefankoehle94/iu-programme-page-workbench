@@ -65,24 +65,37 @@ def test_build_exception_becomes_release_blocked(tmp_path):
 
 
 @pytest.mark.parametrize("failing", ["research", "seo"])
-def test_failed_step_stops_the_run(tmp_path, failing):
-    """PLANT: a step crashes -> stop there, exception, later steps never run."""
+def test_failed_step_is_an_issue_and_write_still_runs(tmp_path, failing):
+    """PLANT (2026-12-07, was: stop): a step crashes -> an open step_failed issue, the run goes
+    on to Write and the checks; the page is never released while the issue is open."""
+    report(tmp_path, "auto_released")
     r = FakeRunner({failing: 2})
     out = go(tmp_path, r)
-    assert r.calls[-1] == failing and "write" not in r.calls
-    assert out["status"] == "exception" and out["stopped_at"] == failing
-    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
-    assert exc[0]["exception_kind"] == "step_failed"
+    assert r.calls[-1] == "write" and r.calls.index(failing) < r.calls.index("write")
+    kinds = {e["exception_kind"]: e for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))}
+    assert kinds["step_failed"]["evidence"]["step"] == failing and "ready_to_publish" in kinds
+    assert out["stopped_at"] is None
 
 
-def test_not_built_step_is_an_exception_not_a_pass(tmp_path):
-    """PLANT: keywords not built -> the run stops with 'not built', never a silent pass."""
+def test_not_built_step_is_an_issue_not_a_pass(tmp_path):
+    """PLANT: keywords not built -> an open 'not built' issue, never a silent pass (the run
+    goes on to Write, 2026-12-07)."""
+    report(tmp_path, "exception", "not run: keyword_fit")
     r = FakeRunner()
     out = go(tmp_path, r, built={**ALL_BUILT, "seo": False})
-    assert "seo" not in r.calls and "write" not in r.calls
+    assert "seo" not in r.calls and "write" in r.calls
     assert out["status"] == "exception"
-    exc = open_exceptions(load_decisions(tmp_path / "dec", "x"))
-    assert exc[0]["exception_kind"] == "not_built"
+    kinds = [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert "not_built" in kinds and "release_blocked" in kinds
+
+
+def test_write_not_built_stops_with_one_card(tmp_path):
+    """Nothing to write and check: the one stop that is left (plan item 6)."""
+    r = FakeRunner()
+    out = go(tmp_path, r, built={**ALL_BUILT, "write": False, "images": True})
+    assert "write" not in r.calls and out["stopped_at"] == "write"
+    assert [e["exception_kind"] for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))] \
+        == ["not_built"]
 
 
 def test_facts_partial_failure_continues(tmp_path):
@@ -202,11 +215,16 @@ def test_images_step_runs_between_facts_and_keywords(tmp_path):
     assert r.calls == ["research", "facts", "images", "seo", "write"]
 
 
-def test_image_problems_stop_the_run(tmp_path):
-    """PLANT: the selector reports image problems (exit 1) -> step_failed, no build."""
+def test_image_problems_are_an_issue_and_write_runs(tmp_path):
+    """PLANT: the selector reports image problems (exit 1) -> an open step_failed issue for
+    images; Write and the checks still run (2026-12-07)."""
+    report(tmp_path, "exception", "not run: images_logged")
     r = FakeRunner({"images": 1})
-    out = go(tmp_path, r)
-    assert out["stopped_at"] == "images" and "write" not in r.calls
+    out = go(tmp_path, r, built={**ALL_BUILT, "images": True})
+    assert "write" in r.calls and out["stopped_at"] == "write"
+    steps = [(e["exception_kind"], e["evidence"].get("step"))
+             for e in open_exceptions(load_decisions(tmp_path / "dec", "x"))]
+    assert ("step_failed", "images") in steps
 
 
 def test_keyword_volume_flags_reach_the_keyword_step():

@@ -1085,8 +1085,9 @@ def build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, build
     text_fp = page_text_fingerprint(prose_html(result["page"])) if result.get("page") else None
     report["page_text_fp"] = text_fp
     # an accept tied to the page text holds only if this build produced that same text
-    accepted = [a for a in accepted if a.get("scope") != "page_text"
-                or (text_fp is not None and a.get("fingerprint") == text_fp)]
+    accepted = [a for a in accepted if (a.get("scope") != "page_text"
+                or (text_fp is not None and a.get("fingerprint") == text_fp))
+                and (not a.get("page_text") or a["page_text"] == text_fp)]
     names = frozenset(a["name"] for a in accepted)
     held = report.pop("readability_unmet_accepted", None)
     if held and "readability" not in names:
@@ -1345,7 +1346,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                    for c in decision_not_run
                    if c in required and excuse.get(c) and set(excuse[c]) <= gap_fields
                    and _ran_with_input(by_name.get(c))]
-        blocking = [c for c in decision_not_run if c in required
+        # a not-run check the user accepted (with a reason) doesn't block either (2026-12-07)
+        blocking = [c for c in decision_not_run if c in required and c not in accepted
                     and c not in {e["check"] for e in excused}]
         excused_box[:] = excused
         never = sorted(required - {c.name for c in checks} - set(sc["not_run"]))
