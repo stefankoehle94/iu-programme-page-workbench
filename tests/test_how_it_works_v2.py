@@ -55,7 +55,7 @@ def test_plant_a_renamed_eval_module_is_caught(monkeypatch):
 
 def test_the_agent_table_has_one_row_per_agent_with_the_failure_file():
     rows = how_view.agent_table(how_view.agent_rows(MODELS["agents"]))
-    assert [r["Agent"] for r in rows] == list(loop_view.AGENT_NODE)
+    assert [r[how_view.AGENT_COLUMNS[0]] for r in rows] == [loop_view.AGENT_PLAIN[a] for a in loop_view.AGENT_NODE]
     assert all(set(r) == set(how_view.AGENT_COLUMNS) for r in rows)
     for r, src in zip(rows, how_view.agent_rows(MODELS["agents"])):
         assert src["failure_in"] in r["When it fails"]
@@ -63,7 +63,7 @@ def test_the_agent_table_has_one_row_per_agent_with_the_failure_file():
 
 def test_the_agent_without_its_own_eval_says_so():
     fresh = {r["agent"]: r for r in how_view.agent_rows(MODELS["agents"])}["fresh_check"]
-    assert "no eval of its own" in fresh["evals"][0][0]
+    assert "no test of its own" in fresh["evals"][0][0]
 
 
 def test_failure_lines_read_the_real_pauses(monkeypatch):
@@ -113,7 +113,7 @@ def test_plant_a_new_step_without_evals_is_caught(monkeypatch):
 
 def test_each_step_node_lists_its_evals_and_its_gate():
     dot = loop_view.overview_dot(None)
-    labels = SETTINGS["step_gates"]["labels"]
+    labels = {k: loop_view.GATE_PLAIN.get(v, v) for k, v in SETTINGS["step_gates"]["labels"].items()}
     for step in create.STEP_ORDER:
         line = next(x for x in dot.splitlines() if x.strip().startswith(f'"step:{step}" ['))
         assert all(e[0].split()[0] in line for e in loop_view.STEP_EVALS[step]), step
@@ -225,7 +225,8 @@ def test_checks_are_grouped_by_the_tier_the_loop_ranks_them_in():
     groups, hidden = how_view.check_rows(BUILD)
     assert [t for t, _ in groups] == [t for t in BUILD["loop"]["tiers"] if t in {g for g, _ in groups}]
     shown = {r["name"] for _, rows in groups for r in rows}
-    visible = {r["label"] for r in BUILD["checks"].values() if not r.get("hidden_unless_fail")}
+    visible = {how_view.PLAIN_CHECK_NAMES.get(k, r["label"]) for k, r in BUILD["checks"].items()
+               if not r.get("hidden_unless_fail")}
     assert shown == visible
     assert hidden == sum(1 for r in BUILD["checks"].values() if r.get("hidden_unless_fail"))
     assert all(r["why"] != how_view.NR for _, rows in groups for r in rows)
@@ -444,3 +445,11 @@ def test_plant_an_interest_without_a_label_shows_its_key(monkeypatch):
     assert "cost" in how_view.slide_fill()["interests"]
     spec = load_yaml(ROOT / "config" / "personalisation.yaml")
     assert not set(spec["interests"]) <= set(how_view.INTEREST_LABELS)       # what the test above catches
+
+
+def test_every_check_shown_has_a_plain_name():
+    """How it works shows plain names (config/build.yaml labels stay as they are, it is a gated file)."""
+    visible = [k for k, r in BUILD["checks"].items() if not r.get("hidden_unless_fail")]
+    loop_checks = list(BUILD["loop"]["checks"])
+    assert [k for k in visible + loop_checks if k not in how_view.PLAIN_CHECK_NAMES] == []
+    assert [k for k in how_view.PLAIN_CHECK_WHAT if k not in visible] == []

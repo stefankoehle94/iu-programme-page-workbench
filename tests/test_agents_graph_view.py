@@ -44,7 +44,7 @@ def test_overview_runs_the_create_steps_in_their_order():
         assert (a, b) in _edges(dot), (a, b)
     for s in create.STEP_ORDER:
         assert create.STEP_LABEL[s] in _line(dot, f"step:{s}") or s == "write"
-    assert "Build loop" in _line(dot, "step:write")
+    assert "Write and check" in _line(dot, "step:write")
 
 
 def _flat(line):
@@ -55,7 +55,8 @@ def _flat(line):
 def test_each_step_before_write_shows_its_gate():
     dot = loop_view.overview_dot(None)
     for step in SETTINGS["step_gates"]["tries"]:
-        assert SETTINGS["step_gates"]["labels"][step] in _flat(_line(dot, f"step:{step}")), step
+        label = SETTINGS["step_gates"]["labels"][step]
+        assert loop_view.GATE_PLAIN.get(label, label) in _flat(_line(dot, f"step:{step}")), step
 
 
 def test_overview_has_no_arrow_back_that_the_code_doesnt_run():
@@ -78,7 +79,7 @@ def test_every_move_of_the_loop_is_drawn():
     for a, b, _ in loop_view.loop_parts()[1]:
         if a != "start":    # a merged move stands in its drawn arrow (loop_view.MERGED)
             assert loop_view.MERGED.get((a, b), (a, b)) in _edges(dot), (a, b)
-    assert f"up to {SETTINGS['max_rounds']} rounds" in dot
+    assert f"up to {SETTINGS['max_rounds']} tries" in dot
 
 
 def test_loop_marks_the_running_step_once():

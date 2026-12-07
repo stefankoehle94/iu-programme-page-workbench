@@ -3,42 +3,42 @@
 # GATED), so a wording edit there would re-run the live loop evals. One entry per visible check row
 # of config/build.yaml `checks`; tests/test_how_it_works_v2.py fails on a missing or orphan key.
 # Every text names where the reason comes from.
-claims_backed: 'IU principle 1: we never invent a fact; every claim traces to a source (docs/principles.md).'
-facts_allowed: 'Principle 1: only facts that passed the fact gates, from an allowed source (config/build.yaml allowed_statuses),
+claims_backed: 'IU principle 1: we never invent a fact; every claim can be traced to a source (docs/principles.md).'
+facts_allowed: 'Principle 1: only facts that passed the fact checks and come from an allowed source (config/build.yaml allowed_statuses)
   may be said.'
 numbers_in_facts: 'Principle 1: a number that is in no fact is an invented number.'
 external_framing: IU's pages prove only IU's own offer; a fact about the outside world is never said as an IU promise
   (docs/style_guide.md, role cards).
 price_label: A price is shown only as the labelled regular price, „Regulärer Preis“ (docs/checks.md, docs/fact_model.md);
   a promotion without a label would mislead.
-top_facts: Every page is built around the five deciding questions; the fields that answer them are listed in config/settings.yaml
+top_facts: Every page is built around the five questions that decide the choice; the fields that answer them are listed in config/settings.yaml
   top_facts.
 tone_voice: 'Principle 2 (German, Du, plain words) and the no-pressure rule: no fake urgency, scarcity or deadline
   (docs/style_guide.md, rule 7).'
-readability: 'Principle 2: plain words; target Flesch-Amstad 60 or more (docs/style_guide.md).'
-keywords_on_page: The planned keywords are how the page is found; a keyword with no backing fact is skipped, never
+readability: 'Principle 2: plain words; target score 60 or more on the Flesch-Amstad reading-ease scale (docs/style_guide.md).'
+keywords_on_page: The planned keywords are how people find the page; a keyword with no backing fact is skipped, never
   written around (docs/keyword_loop.md).
-title_meta_h1: Title and H1 carry the main keyword, so people and search engines see what the page is about (docs/seo_rules.md).
+title_meta_h1: The page title and the main heading (H1) carry the main keyword, so people and search engines see what the page is about (docs/seo_rules.md).
 no_keyword_stuffing: Google's spam policy treats unnatural keyword repetition as spam (docs/seo_rules.md).
 internal_links: Link text that says where a link goes helps readers and search engines (docs/seo_rules.md).
-heading_order: A clear heading structure helps accessibility; our own rule, Google has none (docs/seo_rules.md).
+heading_order: A clear heading structure helps people who use screen readers (accessibility); this is our own rule, Google has none (docs/seo_rules.md).
 title_meta_length: Search results cut long titles and descriptions (docs/seo_rules.md).
-structured_data: Structured data must match what the page shows (docs/seo_rules.md).
-image_alt: Alt text is an accessibility rule (WCAG 1.1.1) and helps image search (docs/seo_rules.md).
+structured_data: The hidden data for search engines (structured data) must match what the page shows (docs/seo_rules.md).
+image_alt: A text description of a picture (alt text) is an accessibility rule (WCAG 1.1.1) and helps picture search (docs/seo_rules.md).
 hard_fact_first: Readers skim and stop early, so the decisive fact comes first (docs/style_guide.md, answer first
   and hard-fact copy).
-fact_density: 'Hard-fact copy rule C6, approved 2026-12-04: every prose paragraph carries a fact (docs/style_guide.md
+fact_density: 'Hard-fact copy rule C6, approved 2026-12-04: every paragraph of text carries a fact (docs/style_guide.md
   section 16).'
 vague_filler: 'Hard-fact copy rule C7, approved 2026-12-04: the fact instead of an empty word (docs/style_guide.md
   section 16).'
 tradeoff_numbers: 'Hard-fact copy rule C9, approved 2026-12-04: a word like flexible comes with the number a fact
   gives (docs/style_guide.md section 16).'
 one_primary_cta: 'Principle 3: every page has one clear next step.'
-headings: Many readers scan headings only, and visitors arrive with these questions (docs/style_guide.md).
+headings: Many readers scan only the headings, and visitors arrive with these questions (docs/style_guide.md).
 fact_once: 'Overview basics rule R1 (docs/style_guide.md section 15): a fact is said in one section; tables and
-  chips replace repeated sentences.'
-hook_framing: 'Overview basics rule R2 (docs/style_guide.md section 15): the hero names the topic and promises nothing;
-  every personalised hook must pass it too.'
+  chips (small labels) replace repeated sentences.'
+hook_framing: 'Overview basics rule R2 (docs/style_guide.md section 15): the top banner (hero) names the topic and promises nothing;
+  every personalised opening line (hook) must pass it too.'
 faq_answer_first: A visitor, or an AI answer, gets the answer without reading the whole section (docs/seo_rules.md,
   direct answer first).
 no_risk_stats: 'Overview basics rule R7 (docs/style_guide.md section 15): such numbers read as a warning and do
@@ -46,4 +46,4 @@ no_risk_stats: 'Overview basics rule R7 (docs/style_guide.md section 15): such n
 layer_cards: 'Overview basics rule R3 (docs/style_guide.md section 15): every study model has a card with its live
   iu.de page.'
 faq: The FAQ answers what people really ask, each answer only from facts that answer it (principle 1).
-lighthouse: Fast, accessible, findable pages; thresholds in config/lighthouse.yaml (docs/lighthouse.md).
+lighthouse: Fast, accessible, findable pages; the pass marks are in config/lighthouse.yaml (docs/lighthouse.md).

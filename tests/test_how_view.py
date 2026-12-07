@@ -139,13 +139,13 @@ def test_every_graphic_key_in_the_doc_is_drawn():
 
 def test_the_how_picture_follows_the_code(monkeypatch):
     from pipeline import create
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
     for s in create.STEP_ORDER:
         assert (create.STEP_LABEL[s] in steps) == (s != "write"), s
     monkeypatch.setattr(create, "STEP_ORDER", ("research", "facts", "write"))      # plant: a step goes
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
     assert "Images" not in steps and "Facts" in steps
-    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents write and check"]
+    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers write and check"]
     assert "writer" in loop and "reviser" in loop
 
 
@@ -278,9 +278,9 @@ def test_proof_line_says_what_kind_of_run_it_was(tmp_path):
             d["run"] = run
         f.write_text(yaml.safe_dump(d), "utf-8")
         return how_view.proof_line(f)
-    assert "real model calls" in line("live")
-    assert "real model calls" not in line("simulated") and "simulated" in line("simulated")
-    assert "real model calls" not in line(None)
+    assert "real AI calls" in line("live")
+    assert "real AI calls" not in line("simulated") and "simulated" in line("simulated")
+    assert "real AI calls" not in line(None)
 
 
 def test_costs_show_as_plain_text_not_latex(root):  # noqa: F811

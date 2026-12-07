@@ -337,27 +337,33 @@ def running_step(p) -> str | None:
 # or file that does it, when it runs). tests/test_how_it_works_v2.py: every create step has
 # entries, every path exists and every "when" is one of WHEN, so a renamed module or a new step
 # fails a test instead of a stale screen.
-WHEN = ("every run", "before a real build", "in the test suite, offline", "on demand, from the command line")
+WHEN = ("every time", "before a real build", "in the automatic test suite, offline",
+        "when asked, from the command line")
 STEP_EVALS = {
-    "research": [("source evals", "a new source host is used only after it passes a fixed list "
-                  "(python -m pipeline.run source-evals); hosts a person lists in "
-                  "config/sources.yaml are used as listed", "pipeline/source_evals.py",
-                  "when a new host is first needed")],
-    "facts": [("fact checks", "each fact against its quote: extra words, negation, wrong degree",
+    "research": [("source checks (source evals)", "a new source website (host) is used only after it "
+                  "passes a fixed list of tests; websites a person lists in config/sources.yaml "
+                  "are used as listed (run by: python -m pipeline.run source-evals)",
+                  "pipeline/source_evals.py", "when a new website is first needed")],
+    "facts": [("fact checks", "each fact against its quote: extra words, a negation, a wrong degree",
                "pipeline/fact_decide.py", WHEN[0]),
-              ("extractor evals", "precision and recall of the extractor on labelled facts; the "
-               "test suite fails when the extractor prompt changed without a passing run",
+              ("fact-reader tests (extractor evals)", "how many extracted facts are right and how "
+               "many real facts are found (precision and recall) on labelled facts; the automatic "
+               "test suite fails when the fact reader's instructions (extractor prompt) changed "
+               "without a passing test run",
                "pipeline/extractor_evals.py", WHEN[2])],
-    "images": [("image fit", "a picture must fit this programme and slot; every skip is logged "
-                "with its rule", "pipeline/images/select.py", WHEN[0])],
-    "seo": [("keyword file check", "no fact, no keyword; the keyword file is validated before "
-             "it is written", "pipeline/keywords/service.py", WHEN[0])],
-    "write": [("page checks", "every page check, hard gates first, every round",
-               "config/build.yaml", WHEN[0]),
-              ("prompt/rule gate", "a changed prompt or rule must pass the loop evals (and the "
-               "judge evals when the judge prompt changed) before a real build",
+    "images": [("picture fit", "a picture must fit this programme and its place on the page (slot); "
+                "every skipped picture is written down (logged) with its rule",
+                "pipeline/images/select.py", WHEN[0])],
+    "seo": [("keyword list check", "no fact, no keyword; the keyword list is checked before it "
+             "is saved", "pipeline/keywords/service.py", WHEN[0])],
+    "write": [("page checks", "every page check, must-pass rules (hard gates) first, on every try "
+               "(round)", "config/build.yaml", WHEN[0]),
+              ("change test (prompt and rule gate)", "changed AI instructions (prompt) or rules "
+               "must pass the write-and-check cycle's tests (and the second AI's tests when its "
+               "instructions changed) before a real build",
                "pipeline/build/prompt_gate.py", WHEN[1]),
-              ("check evals", "each check is proven by a planted-bad and a known-good page",
+              ("check tests (check evals)", "each check is proven by a deliberately wrong page "
+               "(planted error) that must fail it and a known-good page that must pass it",
                "pipeline/build/evals.py", WHEN[2])],
 }
 
@@ -369,67 +375,73 @@ AGENT_NODE = {"request_agent": "define", "extractor": "step:facts", "writer": "w
 # one line per agent for the How it works block (a drift test needs a job for every agent above)
 AGENT_JOB = {
     "request_agent": "Talks with the user in the Workbench chat and turns the request into a page brief.",
-    "extractor": "Reads the saved sources and pulls out facts, each with a verbatim quote.",
+    "extractor": "Reads the saved sources and pulls out facts, each with a word-for-word quote (verbatim quote).",
     "writer": "Writes the page from the facts, in the style guide.",
     "judge": "Checks that every claim is backed by its facts and the page follows the rules.",
-    "reviser": "Rewrites only the sections the checks flagged, one call per round.",
-    "fresh_check": "Reads the finished page again in a new context before it can be released.",
+    "reviser": "Rewrites only the sections the checks marked as failed, one call per try (round).",
+    "fresh_check": "Reads the finished page again as a new reader with no memory of earlier tries "
+                   "(fresh context) before it can be released.",
 }
+# plain job name first, the agent's own name in brackets (How it works table and pictures)
+AGENT_PLAIN = {"request_agent": "Chat helper (request agent)", "extractor": "Fact finder (extractor)",
+               "writer": "Page writer (writer)", "judge": "Second AI reviewer (judge)",
+               "reviser": "Fixer (reviser)", "fresh_check": "Final reader (fresh check)"}
 # why each agent exists (the table on How it works; a drift test needs one for every agent)
 AGENT_WHY = {
     "request_agent": "The user defines a page in plain words; the agent turns that into a "
-                     "brief the pipeline can build from, which the user confirms.",
+                     "brief the system can build from, which the user confirms.",
     "extractor": "Facts are the only thing a page may say, so reading them from the sources is "
                  "its own job, kept apart from writing.",
-    "writer": "One draft from the saved facts keeps later rounds cheap: they patch it.",
+    "writer": "One draft from the saved facts keeps later tries cheap: they fix only parts of "
+              "it (patch).",
     "judge": "The checker is not the writer: it reads the claims separately from the draft.",
-    "reviser": "It fixes only what the checks flagged, so a fix does not rewrite what already "
-               "passed.",
-    "fresh_check": "A reader with no memory of the earlier rounds catches what the round-by-round "
+    "reviser": "It fixes only what the checks marked as failed, so a fix does not rewrite what "
+               "already passed.",
+    "fresh_check": "A reader with no memory of the earlier tries catches what the try-by-try "
                    "view got used to.",
 }
 # the evals that check each agent's outcome: (what it checks, the module that does it). Every
 # path must exist (tests/test_how_it_works_v2.py). Nothing own = said so, never hidden.
 AGENT_EVALS = {
-    "request_agent": [("labelled chat cases, graded by code, a pass rate must be met",
+    "request_agent": [("labelled chat test cases, graded by code; a minimum pass rate must be met",
                        "app/chat_evals.py")],
-    "extractor": [("precision and recall on labelled facts", "pipeline/extractor_evals.py"),
+    "extractor": [("how many extracted facts are right and how many real facts are found "
+                   "(precision and recall) on labelled facts", "pipeline/extractor_evals.py"),
                   ("each extracted fact checked against its quote", "pipeline/fact_decide.py")],
-    "writer": [("the page checks in config/build.yaml, every round", "config/build.yaml"),
-               ("the loop's planted-failure cases must be fixed with the current prompt "
-                "(E1)", "pipeline/build/prompt_gate.py"),
-               ("every page check has a planted-bad page that must fail it",
-                "pipeline/build/evals.py")],
-    "judge": [("the labelled sentence set (E2): below the pass rate the judge prompt is "
-               "rejected", "pipeline/build/evals.py")],
-    "reviser": [("planted failing pages must be fixed within the round cap (E1)",
-                 "pipeline/build/prompt_gate.py"),
-                ("the regression guard reverts a patch that breaks a check of equal or higher "
-                 "priority", "pipeline/build/fix_loop.py")],
-    "fresh_check": [("no eval of its own: it shares the judge's rubric and answer format, so "
-                     "the judge evals cover that part; its own prompt is not in the "
-                     "prompt gate", "pipeline/build/evals.py")],
+    "writer": [("the page checks, on every try (round)", "config/build.yaml"),
+               ("test pages with deliberate faults (planted failures) must be fixed with the "
+                "current instructions to the AI (prompt) (test E1)", "pipeline/build/prompt_gate.py"),
+               ("every page check has a deliberately wrong test page (planted error) that must "
+                "fail it", "pipeline/build/evals.py")],
+    "judge": [("a set of labelled example sentences (test E2): below the required pass rate the "
+               "judge's instructions (prompt) are rejected", "pipeline/build/evals.py")],
+    "reviser": [("test pages with deliberate faults must be fixed within the limit on tries "
+                 "(test E1)", "pipeline/build/prompt_gate.py"),
+                ("the safety check (regression guard) undoes a fix that breaks a check of "
+                 "equal or higher priority", "pipeline/build/fix_loop.py")],
+    "fresh_check": [("no test of its own: it shares the judge's marking scheme and answer format, "
+                     "so the judge's tests cover that part; its own instructions (prompt) are "
+                     "not in the change test (prompt gate)", "pipeline/build/evals.py")],
 }
 # what happens when an agent fails: only what the code does. Texts are built in
 # how_view.agent_failure from the real constants, so a changed pause or retry shows up.
 AGENT_FAILS = {
-    "request_agent": ("app/request_agent.py", "The chat says the model could not be reached "
+    "request_agent": ("app/request_agent.py", "The chat says the AI model could not be reached "
                       "and saves nothing; the user tries again."),
-    "extractor": ("pipeline/extract.py", "Invalid output is asked once more; a temporary "
-                  "error (overload, limit, timeout) waits {extract_pause} s and asks again. A "
-                  "second failure marks that source as failed and the run goes on with the "
-                  "others; facts already saved from it are kept (pipeline/run.py, "
-                  "pipeline/facts.py). Not logged in stops the run and saves nothing."),
-    "writer": ("pipeline/build/agents.py", "An empty or malformed answer, a timeout or an "
+    "extractor": ("pipeline/extract.py", "A broken answer is asked for once more; a temporary "
+                  "error (overload, usage limit, timeout) waits {extract_pause} s and asks again. "
+                  "A second failure marks that source as failed and the build goes on with the "
+                  "others; facts already saved from it are kept. Not logged in stops the build "
+                  "and saves nothing."),
+    "writer": ("pipeline/build/agents.py", "An empty or garbled answer, a timeout or an "
                "overload is asked once more after {retry_pause} s. A second failure ends "
-               "the build with the error shown on the page's Workbench view (loop_view.error_line); not logged "
-               "in is never retried and stops the run."),
+               "the build, with the error shown on the page's Workbench view; not logged "
+               "in is never retried and stops the build."),
     "judge": ("pipeline/build/agents.py", "Same as the writer: one retry after {retry_pause} "
               "s, then the build ends with the error shown on the page's Workbench view."),
     "reviser": ("pipeline/build/agents.py", "Same as the writer: one retry after "
-                "{retry_pause} s, then the build ends with the error shown on the page's Workbench view. A "
-                "page-speed fix that fails mid-way restores the earlier page "
-                "(pipeline/build/command.py)."),
+                "{retry_pause} s, then the build ends with the error shown on the page's Workbench "
+                "view. A page-speed fix that fails mid-way restores the earlier page."),
     "fresh_check": ("pipeline/build/agents.py", "Same as the writer: one retry after "
                     "{retry_pause} s, then the build ends with the error shown on the page's Workbench view."),
 }
@@ -484,6 +496,14 @@ def _wrap(text: str, width: int) -> str:
     return "\\n".join(_q(x) for x in textwrap.wrap(str(text), width) or [""])
 
 
+# The "OK if" line of each step in plain words, for this picture only: config/settings.yaml
+# step_gates.labels stays as it is (a change there changes the golden report). Keyed by the
+# config's own label; a label without an entry is shown as it is.
+GATE_PLAIN = {"hub page saved intact": "the main iu.de page was saved",
+              "every top fact found": "every key fact (top fact) was found",
+              "picture list written": "the list of pictures was written",
+              "a main keyword": "there is a main keyword"}
+
 NODE_WIDTH = 18          # characters per line in a picture node: keeps both pictures narrow
 
 
@@ -493,24 +513,25 @@ def overview_dot(step=None, models: dict | None = None) -> str:
     the detail is in the list under the picture (how_view.step_eval_rows). Write is the build
     loop (picture 2), marked while it runs. Re-runs are in the caption."""
     from pipeline.create import STEP_LABEL, STEP_ORDER
-    rules = (_load_cfg("settings.yaml").get("step_gates") or {}).get("labels") or {}
+    rules = {k: GATE_PLAIN.get(v, v) for k, v in
+             ((_load_cfg("settings.yaml").get("step_gates") or {}).get("labels") or {}).items()}
     models = models if models is not None else (_load_cfg("models.yaml").get("agents") or {})
     running = _running_set(step)
     out = ["digraph overview {", "  rankdir=LR; nodesep=0.25; ranksep=0.35;",
            '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];']
-    _dot(out, "define", "Define\\nchat", models, False)
+    _dot(out, "define", "Define the page\\n(chat)", models, False)
     for s in STEP_ORDER:
         evals = "".join("\\n+ " + _wrap(e[0], NODE_WIDTH - 2).replace("\\n", "\\n  ")
                         for e in STEP_EVALS.get(s, []))
         if s == "write":
-            _dot(out, "step:write", "Build loop\\n(picture 2)" + evals, models, bool(running),
+            _dot(out, "step:write", "Write and check\\n(picture 2)" + evals, models, bool(running),
                  ', fillcolor="#e8e3ff"')
             continue
-        gate = ("\\ngate: " + _wrap(rules[s], NODE_WIDTH - 6).replace("\\n", "\\n  ")) if s in rules else ""
+        gate = ("\\nOK if: " + _wrap(rules[s], NODE_WIDTH - 6).replace("\\n", "\\n  ")) if s in rules else ""
         _dot(out, f"step:{s}", f"{_q(STEP_LABEL[s])}{gate}{evals}", models, False,
              ', fillcolor="#e3f2fd"')
-    _dot(out, "publish", "Publish\\n(local)", models, False)
+    _dot(out, "publish", "Mark live\\n(Publish, local only)", models, False)
     chain = ["define", *[f"step:{s}" for s in STEP_ORDER], "publish"]
     for a, b in zip(chain, chain[1:]):
         out.append(f'  "{a}" -> "{b}";')
@@ -532,12 +553,14 @@ MERGED = {("fresh_check", "revise"): ("fresh_check", "decide"),
           ("fresh_check", "other_approach"): ("fresh_check", "decide"),
           ("fresh_check", "keep_best"): ("fresh_check", "decide")}
 # short edge labels for the picture (3 to 4 words at most); the reasons are in the step text
-LOOP_SHORT = {("checks", "decide"): "first round", ("checks", "guard"): "after a patch",
-              ("guard", "decide"): "kept or undone", ("decide", "fresh_check"): "all pass",
-              ("decide", "revise"): "checks fail", ("decide", "other_approach"): "same again",
-              ("decide", "keep_best"): "rounds used",
-              ("fresh_check", "done"): "agrees", ("fresh_check", "decide"): "findings: same rules",
-              ("other_approach", "revise"): "another way", ("keep_best", "done"): "best page",
+LOOP_SHORT = {("checks", "decide"): "first time", ("checks", "guard"): "after a fix",
+              ("guard", "decide"): "fix kept or undone", ("decide", "fresh_check"): "all checks pass",
+              ("decide", "revise"): "something failed",
+              ("decide", "other_approach"): "same problems came back",
+              ("decide", "keep_best"): "out of tries ({max_rounds})",
+              ("fresh_check", "done"): "reviewer agrees",
+              ("fresh_check", "decide"): "reviewer found problems",
+              ("other_approach", "revise"): "a different way", ("keep_best", "done"): "best version",
               ("done", "open"): "not released"}
 # the bold cycle: checks, guard, decide, reviser, and back to the checks
 LOOP_CYCLE = {("checks", "guard"), ("guard", "decide"), ("decide", "revise"), ("revise", "checks")}
@@ -573,17 +596,17 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     out = ["digraph loop {", "  rankdir=LR; nodesep=0.3; ranksep=0.45;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];',
-           f'  label="Loop: up to {max_rounds} rounds. Priority: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=11;']
+           f'  label="Write-and-check cycle (loop): up to {max_rounds} tries (rounds)\\nIf checks clash, the first one wins: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=11;']
     for name, label in loop_steps.items():
-        text = _wrap(label.split(":")[0] if name == "other_approach" else label, NODE_WIDTH)
+        text = _wrap(label, NODE_WIDTH)
         mark = "\\n(running now)" if name in running else ""
         out.append(f'  "{name}" [label="{text}{_agent_lines(name, models)}{mark}"'
                    + (', fillcolor="#ffd54f", penwidth=2' if name in running else "") + "];")
-    out.append('  "done" [label="Release decision", fillcolor="#eeeeee"];')
-    out.append('  "open" [label="Checks still open:\\nstop card", fillcolor="#ffffff", style="rounded,dashed"];')
+    out.append('  "done" [label="Release decision\\n(released or not)", fillcolor="#eeeeee"];')
+    out.append('  "open" [label="Something still failing:\\nask the user (stop card)", fillcolor="#ffffff", style="rounded,dashed"];')
     out.append("  { rank=same; " + " ".join(f'"{n}";' for n in LOOP_BRANCHES) + " }")
     for a, b in loop_arrows(loop_edges):
-        attrs = [f'label="{_q(LOOP_SHORT[(a, b)])}"'] if (a, b) in LOOP_SHORT else []
+        attrs = [f'label="{_q(LOOP_SHORT[(a, b)].format(max_rounds=max_rounds))}"'] if (a, b) in LOOP_SHORT else []
         if (a, b) in LOOP_CYCLE:
             attrs.append("penwidth=2.2")
         elif b in ("done", "keep_best", "open") or a == "fresh_check":

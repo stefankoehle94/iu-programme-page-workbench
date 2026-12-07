@@ -35,50 +35,53 @@ from pipeline.util import utc_now
 FRESH = "fresh_check"
 HARD = "hard_gate"
 
-LOOP_STEPS = {"write": "Writer writes the page",
-              "checks": "Code checks, then the judge on changed text",
-              "decide": "All checks pass?",
-              "fresh_check": "Fresh check reads the whole page",
-              "other_approach": "Other approach: same failures again, the whole page is open",
-              "revise": "Reviser patches the flagged sections",
-              "guard": "Regression guard: keep the patch or revert it",
-              "keep_best": "Keep the best page, stop card"}
+# Plain words first, the technical term in brackets (the user 2026-12-07). The keys never change.
+LOOP_STEPS = {"write": "AI writes the page (writer)",
+              "checks": "Automatic checks, then a second AI reviews changed text (judge)",
+              "decide": "Everything OK?",
+              "fresh_check": "Final read-through by a new AI reviewer (fresh check)",
+              "other_approach": "Same problems came back: try a different way, whole page can change",
+              "revise": "AI fixes only the parts that failed (reviser)",
+              "guard": "Safety check: keep the fix, or undo it if it broke something (regression guard)",
+              "keep_best": "Keep the best version and ask the user (stop card)"}
 LOOP_EDGES = (("start", "write", None), ("write", "checks", None),
-              ("checks", "decide", "first round"), ("checks", "guard", "after a patch"),
-              ("guard", "decide", "kept: nothing broke, or only a lower check (logged)"),
-              ("guard", "decide", "undone: a hard gate or an equal/higher check broke"),
+              ("checks", "decide", "first time"), ("checks", "guard", "after a fix"),
+              ("guard", "decide", "fix kept: nothing broke, or only a lesser one (logged)"),
+              ("guard", "decide", "fix undone: a must-pass or equal/higher check broke"),
               ("decide", "fresh_check", "all checks pass"),
-              ("decide", "revise", "checks fail"),
-              ("decide", "other_approach", "the same failures again"),
-              ("other_approach", "revise", "one more try, another way"),
-              ("decide", "keep_best", "rounds used, or the same failures again"),
-              ("fresh_check", "done", "agrees: release decision"),
-              ("fresh_check", "revise", "findings join the list"),
-              ("fresh_check", "other_approach", "the same findings again"),
-              ("fresh_check", "keep_best", "rounds used, or the same failures again"),
-              ("revise", "checks", None), ("keep_best", "done", "best page kept"))
+              ("decide", "revise", "something failed"),
+              ("decide", "other_approach", "the same problems came back"),
+              ("other_approach", "revise", "one more try, a different way"),
+              ("decide", "keep_best", "out of tries, or the same problems came back"),
+              ("fresh_check", "done", "reviewer agrees: release decision"),
+              ("fresh_check", "revise", "reviewer's findings join the list"),
+              ("fresh_check", "other_approach", "the same findings came back"),
+              ("fresh_check", "keep_best", "out of tries, or the same problems came back"),
+              ("revise", "checks", None), ("keep_best", "done", "best version kept"))
 
 # What each step does and why, for the How it works screen (app/how_view.py shows it; a drift
 # test makes sure every LOOP_STEPS key has one).
 LOOP_WHY = {
-    "write": "The writer drafts the whole page once, only from the saved facts. One draft keeps "
-             "later rounds cheap: they patch it instead of starting again.",
-    "checks": "Coded checks run first, hard gates among them. The judge model waits while a hard "
-              "gate fails, so the cheap fix comes first; then it reads only the sentences "
-              "that changed.",
-    "decide": "If nothing fails the page goes to the fresh check. Otherwise the failures go to "
-              "the reviser, highest priority first.",
-    "fresh_check": "A reader with no memory of the earlier rounds reads the whole page once "
-                   "more. It catches what the round-by-round view got used to.",
-    "other_approach": "The same failures came back, so the reviser may rework the whole page "
-                      "and leave out a lower-priority check that keeps clashing. This happens "
-                      "once per repeat of the same failures, before the loop gives up.",
-    "revise": "One reviser call per round gets every failure in priority order and every "
-              "passing check as a limit, and patches only the flagged sections.",
-    "guard": "After a patch every hard gate and every check that reads a changed section runs "
-             "again. This stops a fix for one check from quietly breaking another.",
-    "keep_best": "The page is never worse than an earlier one. When rounds run out or nothing "
-                 "moves, the best page is kept and a stop card says what is open.",
+    "write": "The AI writer drafts the whole page once, only from the saved facts. One draft "
+             "keeps later tries (rounds) cheap: they fix that draft instead of starting again.",
+    "checks": "Automatic checks run first, the must-pass rules (hard gates) among them. The "
+              "second AI (judge) waits while a must-pass rule fails, so the cheap fix comes "
+              "first; then it reads only the sentences that changed.",
+    "decide": "If nothing fails, the page goes to the final read-through (fresh check). "
+              "Otherwise the problems go to the AI fixer (reviser), most important first.",
+    "fresh_check": "A new AI reviewer with no memory of the earlier tries reads the whole page "
+                   "once more. It catches what the try-by-try view got used to.",
+    "other_approach": "The same problems came back, so the AI fixer (reviser) may rework the "
+                      "whole page and leave out a less important check that keeps clashing. "
+                      "This happens once per repeat of the same problems, before the cycle "
+                      "gives up.",
+    "revise": "One fixer call per try gets every problem, most important first, and every "
+              "passing check as a limit, and fixes only the parts that failed (a patch).",
+    "guard": "After a fix, every must-pass rule and every check that reads a changed section "
+             "runs again. This stops a fix for one check from quietly breaking another.",
+    "keep_best": "The page is never worse than an earlier one. When the tries run out or "
+                 "nothing moves, the best version is kept and a card (stop card) tells the "
+                 "user what is still open.",
 }
 
 # ---------- check declarations: config/build.yaml `loop` ----------
