@@ -505,6 +505,8 @@ GATE_PLAIN = {"hub page saved intact": "the main iu.de page was saved",
               "a main keyword": "there is a main keyword"}
 
 NODE_WIDTH = 18          # characters per line in a picture node: keeps both pictures narrow
+LOOP_NODE_WIDTH = 15     # the loop picture is wider (more columns): narrower nodes keep its text readable
+EDGE_WIDTH = 12          # characters per line of an arrow label in the loop picture
 
 
 def overview_dot(step=None, models: dict | None = None) -> str:
@@ -593,12 +595,12 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     loop_steps, loop_edges = loop_parts()
     from app.how_view import tier_order_text
     tiers = tier_order_text(_load_cfg("build.yaml"))
-    out = ["digraph loop {", "  rankdir=LR; nodesep=0.3; ranksep=0.35;",
+    out = ["digraph loop {", "  rankdir=LR; nodesep=0.25; ranksep=0.3;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];',
            f'  label="Write-and-check cycle (loop): up to {max_rounds} tries (rounds)\\nIf checks clash, the first one wins: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=11;']
     for name, label in loop_steps.items():
-        text = _wrap(label, NODE_WIDTH)
+        text = _wrap(label, LOOP_NODE_WIDTH)
         mark = "\\n(running now)" if name in running else ""
         out.append(f'  "{name}" [label="{text}{_agent_lines(name, models)}{mark}"'
                    + (', fillcolor="#ffd54f", penwidth=2' if name in running else "") + "];")
@@ -606,8 +608,10 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     out.append('  "open" [label="Something still failing:\\nask the user (stop card)", fillcolor="#ffffff", style="rounded,dashed"];')
     out.append("  { rank=same; " + " ".join(f'"{n}";' for n in LOOP_BRANCHES) + " }")
     out.append('  { rank=same; "done"; "open"; }')          # "not released" drops below, one column less
+    out.append('  { rank=same; "checks"; "guard"; }')       # the safety check sits under the checks
     for a, b in loop_arrows(loop_edges):
-        attrs = [f'label="{_q(LOOP_SHORT[(a, b)].format(max_rounds=max_rounds))}"'] if (a, b) in LOOP_SHORT else []
+        attrs = ([f'label="{_wrap(LOOP_SHORT[(a, b)].format(max_rounds=max_rounds), EDGE_WIDTH)}"']
+                 if (a, b) in LOOP_SHORT else [])
         if (a, b) in LOOP_CYCLE:
             attrs.append("penwidth=2.2")
         elif b in ("done", "keep_best", "open") or a == "fresh_check":
