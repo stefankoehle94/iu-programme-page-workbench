@@ -27,6 +27,8 @@ M = fx.MODELS
 class FakeRunner:
     """Canned answers. writer_outputs / reviser_outputs are consumed in order (last one repeats)."""
 
+    off_topic: set = set()                  # interests whose alternative hook the judge calls off topic
+
     def __init__(self, writer_outputs=None, reviser_outputs=None, verdicts=None, coverage="yes"):
         self.writer_outputs = writer_outputs or [fx.good_writer_output()]
         self.reviser_outputs = reviser_outputs or [fx.good_writer_output()]
@@ -43,7 +45,9 @@ class FakeRunner:
             over = self.verdicts[min(n, len(self.verdicts) - 1)] if self.verdicts else {}
             sents = [{"id": k, "verdict": "framing_ok", "reason": "ok"}
                      for k in ("title", "meta_description")]
-            sents += [{"id": i["id"], "verdict": "framing_ok", "reason": "ok"}
+            sents += [{"id": i["id"], "verdict": "framing_ok", "reason": "ok",
+                       **({"topic": "off_topic" if i["id"][5:] in self.off_topic else "on_topic"}
+                          if i.get("interest_topic") else {})}
                       for i in json.loads(user).get("sentences", [])
                       if str(i.get("id")).startswith("hook:")]      # one per hook (A3)
             # verdicts for the page the judge is GIVEN (the payload), like a real judge: the

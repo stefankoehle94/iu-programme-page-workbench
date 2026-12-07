@@ -23,3 +23,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-07 · sha256 8ac5d1a3d4262fdebba7457d82dc61728305239c0ff029f5d99efb70b2bd19e0 · Merge main ed4a15a (case slides, settings.yaml comment) into Personalisation Part C: config hash
 - 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · report.json gate entries of variants pages carry view_labels (the views each check looked at; map ticks need it)
 - 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · Consent bar text shortened for phones (user 2026-12-07)
+- 2026-12-07 · sha256 7847992788fb262a0527ea762ce51d0f697937c6fddda0fc1dc81615fa9cd41c · V1: new check hook_matches_interest in the catalogue; demo writer gives sample alternative hooks (reviewed diff)

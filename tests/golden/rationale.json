@@ -699,8 +699,8 @@
     },
     {
       "name": "hook_framing",
-      "status": "not_run",
-      "why": "not run: the hero has no hook line"
+      "status": "pass",
+      "why": "hook_framing"
     },
     {
       "name": "faq_answer_first",
@@ -784,8 +784,8 @@
     },
     {
       "name": "hook_chips",
-      "status": "not_run",
-      "why": "not run: the hero has no hook line"
+      "status": "pass",
+      "why": "hook_chips"
     },
     {
       "name": "tradeoff_numbers",
@@ -836,6 +836,11 @@
       "name": "variant_spec_fits",
       "status": "pass",
       "why": "variant_spec_fits"
+    },
+    {
+      "name": "hook_matches_interest",
+      "status": "pass",
+      "why": "hook_matches_interest"
     },
     {
       "name": "top_facts",

@@ -64,7 +64,10 @@ JUDGE_SCHEMA = {
             "properties": {"id": {"type": "string"},
                            "verdict": {"enum": ["supported", "partly", "unsupported",
                                                 "framing_ok", "framing_has_claim"]},
-                           "reason": {"type": "string"}}}},
+                           "reason": {"type": "string"},
+                           # only on a `hook:<interest>` item that carries `interest_topic`:
+                           # does the hook speak to that topic? (task V1; missing = not run)
+                           "topic": {"enum": ["on_topic", "off_topic"]}}}},
         "coverage": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
             "required": ["section", "answer", "reason"],

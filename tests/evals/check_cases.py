@@ -424,6 +424,16 @@ def bad_variant_spec_fits():
     return inputs(page=page)
 
 
+def bad_hook_matches_interest():
+    """Planted: the cost hook the judge calls off topic (it talks about flexibility, not cost)."""
+    page = _variants_page()
+    judge = fx.judge_ok(page)
+    judge["sentences"] += [{"id": "hook:default", "verdict": "framing_ok", "reason": "ok"},
+                           {"id": "hook:cost", "verdict": "framing_ok", "reason": "about flexibility",
+                            "topic": "off_topic"}]
+    return inputs(page=page, judge=judge)
+
+
 def bad_primary_cta_label():
     """Planted: the brochure label as the primary button without the swap arm."""
     page = _variants_page()

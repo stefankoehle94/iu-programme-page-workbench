@@ -255,6 +255,9 @@
   },
   "model_links": {},
   "hero": {
+    "hook": {
+      "text": "Finde heraus, ob dieses Studium zu Dir passt."
+    },
     "chips": [
       {
         "label": "Abschluss",
@@ -400,7 +403,13 @@
         "group": "interest",
         "alternatives": {
           "default": {
-            "text": ""
+            "text": "Finde heraus, ob dieses Studium zu Dir passt."
+          },
+          "working_professional": {
+            "text": "Studieren neben dem Beruf, passend zu Deinem Alltag."
+          },
+          "cost": {
+            "text": "Was das Studium kostet und wie Du es finanzierst."
           }
         }
       },
@@ -413,6 +422,57 @@
             "block": {
               "kind": "finder",
               "questions": []
+            }
+          },
+          "working_professional": {
+            "kind": "finder",
+            "preset": {
+              "working": "ja"
+            },
+            "block": {
+              "kind": "finder",
+              "questions": [],
+              "preset": {
+                "working": "ja"
+              }
+            }
+          },
+          "cost": {
+            "kind": "calculator",
+            "preset": {},
+            "block": {
+              "kind": "calculator",
+              "questions": [],
+              "rows": [
+                {
+                  "label": "Duales Studium",
+                  "price": 0.0,
+                  "months": 42,
+                  "fact_ids": [
+                    "f_p_dual",
+                    "f_d_dual"
+                  ]
+                },
+                {
+                  "label": "Fernstudium Teilzeit",
+                  "price": 249.0,
+                  "months": 48,
+                  "fact_ids": [
+                    "f_p_teil",
+                    "f_d_teil"
+                  ]
+                },
+                {
+                  "label": "Fernstudium Vollzeit",
+                  "price": 329.0,
+                  "months": 36,
+                  "fact_ids": [
+                    "f_p_voll",
+                    "f_d_voll"
+                  ]
+                }
+              ],
+              "preset": {}
             }
           }
         },
@@ -499,15 +559,26 @@
         }
       }
     },
-    "rules": {},
+    "rules": {
+      "working_professional": {
+        "move_up": "cost_time",
+        "model_first": [
+          "Fernstudium",
+          "Duales Studium"
+        ]
+      },
+      "cost": {
+        "move_up": "cost_time",
+        "model_first": [
+          "Duales Studium",
+          "Fernstudium"
+        ]
+      }
+    },
     "skipped": [
       {
         "interest": "no_abitur",
         "reason": "fact admission_ohne_abitur missing"
-      },
-      {
-        "interest": "working_professional",
-        "reason": "no hook written"
       },
       {
         "interest": "career_changer",
@@ -516,10 +587,6 @@
       {
         "interest": "first_degree",
         "reason": "fact admission_first_degree missing"
-      },
-      {
-        "interest": "cost",
-        "reason": "no hook written"
       },
       {
         "interest": "*",

@@ -11,6 +11,7 @@ exception     = anything else; the best page (never worse than an earlier one) i
 from __future__ import annotations
 
 import copy
+import logging
 import re
 from html import escape as html_escape
 from dataclasses import asdict
@@ -28,7 +29,10 @@ from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, 
 from pipeline.build.render import render
 from pipeline.build import fix_loop, sticky, terms as glossary_terms
 from pipeline.build.tone_prefix import prefix_page
+
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, fixed_terms, load_glossary, load_rules, readability_reach
+
+log = logging.getLogger(__name__)
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
@@ -502,22 +506,37 @@ def _keep_given_hooks(out: dict, page: dict) -> dict:
     return {**out, "hooks": {**hooks, **missing}}
 
 
-def _hook_interests(usable: list[dict]) -> dict:
+def _hook_interests(usable: list[dict], keyword_map: dict | None = None) -> dict:
     """The writer's list of interests whose needs hold for this programme: each with its hook
     topic and the facts of its from_fields (spec §6.3). A broken spec = no list (default hook
     only); the variants block logs the spec problem itself."""
     try:
         from pipeline.build.inputs import _brief
         from pipeline.personalise.spec import load_spec
+        from pipeline.personalise.place import interest_keywords
         from pipeline.personalise.variants import eligible_interests
-        rows = [{"interest": name, "topic": (rule.get("hook") or {}).get("topic"),
+        spec = load_spec()
+        kws = interest_keywords(keyword_map, spec.get("ad_keyword_interest"))
+        rows = [{"interest": name, **({"keywords": kws[name]} if kws.get(name) else {}), "topic": (rule.get("hook") or {}).get("topic"),
                  "facts": [_brief(f) for f in usable
                            if f["field"] in ((rule.get("hook") or {}).get("from_fields") or [])]}
-                for name, rule in eligible_interests(load_spec(), usable)]
+                for name, rule in eligible_interests(spec, usable)]
     except Exception as e:                      # noqa: BLE001 - the page must still build
         log.warning("hook interests unavailable, default hook only: %s", e)
         return {}
     return {"interests": rows} if rows else {}
+
+
+def _interest_topics() -> dict[str, str]:
+    """Interest -> the topic its hook must speak to (config/personalisation.yaml hook.topic). A
+    broken spec = none: the judge then gives no topic verdict and the check is "not run"."""
+    try:
+        from pipeline.personalise.spec import load_spec
+        return {name: str((rule.get("hook") or {}).get("topic") or "")
+                for name, rule in (load_spec().get("interests") or {}).items()}
+    except Exception as e:                      # noqa: BLE001 - the judge call must still go out
+        log.warning("interest topics unavailable, no topic verdicts: %s", e)
+        return {}
 
 
 def _ran_with_input(check) -> bool:
@@ -541,6 +560,10 @@ def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict,
     for v in (verdict or {}).get("sentences") or []:
         if str(v.get("id", "")).startswith("hook:") and v.get("verdict") != "framing_ok":
             failed.setdefault(v["id"][5:], str(v.get("reason") or v.get("verdict")))
+        elif str(v.get("id", "")).startswith("hook:") and v.get("topic") == "off_topic" \
+                and v["id"] != "hook:default":
+            failed.setdefault(v["id"][5:], "the hook does not speak to its interest's topic: "
+                              + str(v.get("reason") or "off topic"))
     for g in gates or []:
         views = (g.input or {}).get("failing_views") if isinstance(g.input, dict) else None
         if status(g) != "fail" or not views:
@@ -765,9 +788,13 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
     # the hero hook and every interest's alternative are framing: the judge checks each for
     # claims and hype (id hook:<interest>)
     from pipeline.build.basics_checks import hook_entries
+    topics = _interest_topics()
     for name, h in hook_entries(page).items():
         head.append({"id": f"hook:{name}", "section": "hero", "text": str(h["text"]).strip(),
-                     "type": "framing", "cited_facts": []})
+                     "type": "framing", "cited_facts": [],
+                     # V1: an alternative hook also gets a `topic` verdict on this topic
+                     **({"interest_topic": topics[name]} if topics.get(name) and name != "default"
+                        else {})})
     question_of = {sid: q["question"] for sec in page["sections"] for q in sec.get("faq") or []
                    for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),
@@ -1229,7 +1256,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     if agent_terms:
         given["terms"] = agent_terms
     if build_cfg.get("basics"):
-        given.update(_hook_interests(writable))
+        given.update(_hook_interests(writable, keyword_map))
     # the user's feedback from "Improve with the agent": wording / structure wishes, never a
     # fact; each wish's change as the writer or reviser reported it goes to the rationale
     from pipeline.build.feedback import applied as _fb_applied

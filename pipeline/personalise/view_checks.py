@@ -169,9 +169,13 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
             spec = None
             log.warning("variation spec not loaded: %s", e)
     fits = vc.check_variant_spec_fits(page, spec, facts_by_id)
+    topic = vc.check_hook_matches_interest(page, judge)
     if crashed:               # a view that could not be built was neither compared nor checked
         n_ = {"views": len(views)}
         same, fits = (not_run(r.name, "gate", "; ".join(crashed), n_) if r.passed else r
                       for r in (same, fits))
     n = len(views) + len(crashed)
-    return out + [dataclasses.replace(r, input={**r.input, "views": n}) for r in (same, fits)]
+    # the hook-topic check reads the shared judge answer, not the views: it keeps its own input
+    return out + [dataclasses.replace(r, input={**r.input, "views": n}) for r in (same, fits)] \
+        + ([dataclasses.replace(topic, input={**topic.input, "views": n})]
+           if topic.input.get("hooks") != 0 else [])
