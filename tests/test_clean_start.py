@@ -17,7 +17,13 @@ REPO = cs.REPO
 # what the repo may ship under data/: paid keyword volumes + their spend ledger (never pay
 # twice), the model-answer cache, the IU site's shared design assets, user-entered briefs
 ALLOWED_DATA = ("data/cache/llm/", "data/keywords/volume_cache", "data/keywords/volume_spend.jsonl",
-                "data/images/_site/", "data/briefs/")
+                "data/images/_site/", "data/briefs/",
+                # Hand-in 2026-12-07 (the user: "Ship data, adjust rule"): the brief asks for the five
+                # pages the pipeline produced, so the released pages ship with what made them.
+                # Pages still come only from a pipeline run; this list only lets git carry them.
+                "data/pages/", "data/facts/", "data/sources/", "data/decisions/", "data/evals/",
+                "data/questions/", "data/images/", "data/keywords/", "data/requests/",
+                "data/conflicts.jsonl")
 
 
 @pytest.fixture
@@ -146,8 +152,10 @@ def test_the_repo_tracks_no_produced_data():
     assert not_allowed(files) == []
 
 
-@pytest.mark.parametrize("path", ["data/pages/x/default.html", "data/facts/x.json",
-                                  "data/sources/src_x/meta.json", "data/keywords/x.json",
-                                  "data/decisions/x.jsonl", "data/registry/pages.json"])
+# Since the hand-in (2026-12-07) pages, facts and sources may ship; run logs, the registry,
+# tracking and leads still may not.
+@pytest.mark.parametrize("path", ["data/runs/create-all_x.json", "data/registry/pages.json",
+                                  "data/tracking/events.jsonl", "data/leads/x.json",
+                                  "data/refresh/state.json", "data/x.json"])
 def test_plant_a_produced_file_in_the_repo_is_caught(path):
     assert not_allowed(["data/cache/llm/ab/c.json", path]) == [path]

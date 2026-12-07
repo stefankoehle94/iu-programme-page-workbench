@@ -1,7 +1,7 @@
 # IU Programme Page Workbench
 
 HANDOVER_ClaudeCode.md is the source of truth. Read it before any work.
-The original brief is IU-Programme-Page-Challenge.pdf.
+The original brief is IU-Programme-Page-Challenge.pdf (local only; not in the public repo).
 
 ## Rules
 - One phase at a time (Handover §10). A phase ends at its "Done when". Stop there and show me.

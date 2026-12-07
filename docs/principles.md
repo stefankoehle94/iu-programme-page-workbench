@@ -6,7 +6,7 @@ and this file disagree, the coded check wins and this file gets fixed.
 
 ## IU's principles
 
-Quoted word for word from the case brief (IU-Programme-Page-Challenge.pdf, "Our principles"):
+Quoted word for word from the case brief ("Our principles"; the brief PDF is IU's and not in the public repo):
 
 1. We never invent a fact. Every claim on a page can be traced to a source.
 2. We speak to prospects in German, informally (Du), in plain words.
