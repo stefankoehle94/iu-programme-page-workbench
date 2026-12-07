@@ -1,0 +1,181 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the career fields and the median salary, with the publisher and the date of the data.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Explains how to get in with Abitur and the routes without Abitur (training plus work experience, Meisterbrief), separately for Fernstudium and Duales Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "An invitation with no claim. It is about studying without Abitur, which is its topic.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote names prevention and health promotion as tasks of Gesundheitsmanager*innen, and the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "A shortened version of the quote (Betriebe, Schulen) with 'etwa' kept. The publisher is correct.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "The amount 5.651 € matches the quote. Publisher and Stand 2025 match publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Matches the BA definition (50% earn less) and the term definition.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Abitur/Fachabitur, sofort and ohne Prüfung all match the Fernstudium quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "The quote allows study without Abitur if Berufsausbildung and Berufserfahrung are proven. It is cited for the Fernstudium, and the sentence keeps it there.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "The minimum durations (2 years of training, 3 years of full-time work) match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Meisterbrief or Aufstiegsfortbildung as the quote says, limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The quote lists the Meister:innenbrief as a way into the Duales Studium without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question. It asks about the Fernstudium with Pflegeausbildung without Abitur, but the answer covers dual study with Abitur. Answer with the Fernstudium rules for applicants without Abitur (s22/s23/s24).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. It covers admission with Abitur, but the question asks about entry without (Fach-)Abitur. Also, 'unser Bachelorstudium' doesn't say that the quote only applies to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the dual-study quote and partly answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Matches the Fernstudium quote (Hochschulreife/Fachhochschulreife, ohne Prüfung).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The regular prices 259 € and 399 € are backed and labelled 'regulär'. But the question 'Wer zahlt diese?' is not answered. Add who pays: in the Duales Studium the Praxispartner pays (s51 fact).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question. The question is about the benefit of having prior learning recognised, but the answer lists career fields. Answer the recognition question with a fact about Anerkennung, or drop the FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the question. A salary figure says nothing about recognising prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the question. The quote covers BAföG in general, not funding for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question. It asks who helps with choosing a programme, but the answer covers admission requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question. It asks who helps with choosing a programme, but the answer covers admission requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question. It asks what the Bewerbungsmappengenerator is, but the answer covers admission requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question. It asks what the Bewerbungsmappengenerator is, but the answer covers admission requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "All three module names appear in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "E-Health and Projektmanagement appear in the contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Matches the quote ('viele … aufgrund ihrer beruflichen Qualifikation') and opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Matches the dual-study quote: at least 2 years of training and 3 years of experience in the trained profession.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Regular price of 399 € a month in Vollzeit, backed by evidence and labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Regular prices of 344 € and 259 €, labelled 'regulär' and backed by evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "0 € because the Praxispartner pays, as the quote says.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Schreib aus Sicht der Seite: „ins Bachelor-Fernstudium der IU“.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in der Berufsgattung \"Berufe in der Gesundheitsberatung - hoch komplexe Tätigkeiten\"",
+    "fix": "Streich die Berufsgattung und schreib kurz: „Gesundheitsmanager*innen verdienen laut Bundesagentur für Arbeit im Median 5.651 €.“",
+    "id": "s39",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

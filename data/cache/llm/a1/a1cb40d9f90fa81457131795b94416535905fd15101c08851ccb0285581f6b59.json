@@ -1,0 +1,26 @@
+{
+ "answer": {
+  "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+  "sections": [
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_price_fern"
+      ],
+      "text": "Regulär zahlst Du im Fernstudium 359 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [],
+      "text": "Überlege in Ruhe, was zu Deinem Alltag passt.",
+      "type": "framing"
+     }
+    ]
+   }
+  ],
+  "title": "Testprogramm studieren: Zugang, Kosten, Dauer"
+ },
+ "model": "claude-sonnet-5-5"
+}

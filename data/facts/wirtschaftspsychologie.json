@@ -287,6 +287,148 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_specialisations_all_2e9182",
+      "field": "specialisations",
+      "value": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "quote": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+      "fetched_at": "2026-12-07T12:54:53Z",
+      "hash": "sha256:b868f395517fcd88389b465f491f4627fbdfc1a2639fc7892dc4c98fdef867c3",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "Duales myStudium Wirtschaftspsychologie | Bachelor",
+        "retrieved_at": "2026-12-07T12:54:53Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_contents_all_ceec4d",
+      "field": "contents",
+      "value": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+      "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+      "fetched_at": "2026-12-07T12:54:53Z",
+      "hash": "sha256:b868f395517fcd88389b465f491f4627fbdfc1a2639fc7892dc4c98fdef867c3",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Psychologische Konzepte in der unternehmerischen Praxis, verbunden mit Managementfähigkeiten",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "Duales myStudium Wirtschaftspsychologie | Bachelor",
+        "retrieved_at": "2026-12-07T12:54:53Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: verbunden. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_contents_all_72401d",
+      "field": "contents",
+      "value": "Psychologisches Wissen sowie Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing",
+      "quote": "Gleichzeitig erlernst Du fundiertes psychologisches Wissen und erhältst einen Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:54:56Z",
+      "hash": "sha256:7cda8dc0cbab664a956868240cd8901f7f87e8e26569deee54e8efc55382136e",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Psychologisches Wissen sowie Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "Duales MyStudium Wirtschaftspsychologie | Bachelor",
+        "retrieved_at": "2026-12-07T12:54:56Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Gleichzeitig erlernst Du fundiertes psychologisches Wissen und erhältst einen Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_specialisations_all_121e92",
+      "field": "specialisations",
+      "value": "Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie",
+      "quote": "Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:54:56Z",
+      "hash": "sha256:7cda8dc0cbab664a956868240cd8901f7f87e8e26569deee54e8efc55382136e",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Psychologie der Personalauswahl und -analyse; Organisationsentwicklung und digitaler Wandel; Marktforschung und Konsumentenpsychologie (eine wählbar)",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "Duales MyStudium Wirtschaftspsychologie | Bachelor",
+        "retrieved_at": "2026-12-07T12:54:56Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
       "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86",
       "field": "study_models",
       "value": "Fernstudium in Vollzeit oder Teilzeit",
@@ -385,6 +527,76 @@
       },
       "used_in": [
         "models"
+      ],
+      "owner": "model",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_contents_all_bea2c3",
+      "field": "contents",
+      "value": "Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden",
+      "quote": "Du beschäftigst Dich mit Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management und psychologischen Methoden",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+      "fetched_at": "2026-12-07T12:55:02Z",
+      "hash": "sha256:4cbc42738f5be1cd2ced5292a1f63b9b4637ae64dbc4474db5360022ceff9d99",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Wirtschaftspsychologie",
+        "retrieved_at": "2026-12-07T12:55:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du beschäftigst Dich mit Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management und psychologischen Methoden"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_specialisations_all_f74a45",
+      "field": "specialisations",
+      "value": "Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung",
+      "quote": "Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+      "fetched_at": "2026-12-07T12:55:02Z",
+      "hash": "sha256:4cbc42738f5be1cd2ced5292a1f63b9b4637ae64dbc4474db5360022ceff9d99",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Wirtschaftspsychologie",
+        "retrieved_at": "2026-12-07T12:55:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung."
+      },
+      "used_in": [
+        "content"
       ],
       "owner": "model",
       "programme": "wirtschaftspsychologie",
@@ -554,10 +766,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
       "field": "duration",
-      "value": "36 Monate (Vollzeit)",
-      "quote": "Vollzeit 36 Monate",
+      "value": "36 Monate",
+      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas",
       "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Vollzeit",
       "risk": "high",
@@ -570,7 +782,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "36 Monate (Vollzeit)",
+      "statement": "36 Monate",
       "source": {
         "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -578,7 +790,7 @@
         "retrieved_at": "2026-12-07T12:55:05Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Vollzeit 36 Monate"
+        "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
       },
       "used_in": [
         "cost_time"
@@ -590,10 +802,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
       "field": "duration",
-      "value": "48 Monate (Teilzeit I)",
-      "quote": "Teilzeit I 48 Monate",
+      "value": "48 Monate",
+      "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo",
       "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit I",
       "risk": "high",
@@ -606,7 +818,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "48 Monate (Teilzeit I)",
+      "statement": "48 Monate",
       "source": {
         "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -614,7 +826,7 @@
         "retrieved_at": "2026-12-07T12:55:05Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit I 48 Monate"
+        "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
       },
       "used_in": [
         "cost_time"
@@ -626,10 +838,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
       "field": "duration",
-      "value": "72 Monate (Teilzeit II)",
-      "quote": "Teilzeit II 72 Monate",
+      "value": "72 Monate",
+      "quote": "Teilzeit II 72 Monate Niedriges Lerntempo",
       "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit II",
       "risk": "high",
@@ -642,7 +854,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "72 Monate (Teilzeit II)",
+      "statement": "72 Monate",
       "source": {
         "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -650,7 +862,7 @@
         "retrieved_at": "2026-12-07T12:55:05Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit II 72 Monate"
+        "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
       },
       "used_in": [
         "cost_time"
@@ -690,6 +902,114 @@
       },
       "used_in": [
         "recognition"
+      ],
+      "owner": "variant",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_contents_all_a70915",
+      "field": "contents",
+      "value": "Grundlagen Psychologie und Wirtschaft, dann Wirtschaftspsychologie",
+      "quote": "Dein Studium startest Du mit grundlegendem Wissen aus den Bereichen Psychologie und Wirtschaft bevor es dann spezifischer um das Themenfeld Wirtschaftspsychologie geht.",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:55:05Z",
+      "hash": "sha256:c45f48199300057e06b99e1fb2c0b102be42805e9aa72ffbe93aba2ef3735679",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Grundlagen Psychologie und Wirtschaft, dann Wirtschaftspsychologie",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Wirtschaftspsychologie | Deutsch",
+        "retrieved_at": "2026-12-07T12:55:05Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Dein Studium startest Du mit grundlegendem Wissen aus den Bereichen Psychologie und Wirtschaft bevor es dann spezifischer um das Themenfeld Wirtschaftspsychologie geht."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "wirtschaftspsychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_contents_all_c842f7",
+      "field": "contents",
+      "value": "u. a. Personalwesen, psychologische Diagnostik, Konfliktmanagement, Projekte",
+      "quote": "Hierzu gehören unter anderem Themen wie Personalwesen, psychologische Diagnostik und Konfliktmanagement, aber auch praxisnahe Projekte",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:55:05Z",
+      "hash": "sha256:c45f48199300057e06b99e1fb2c0b102be42805e9aa72ffbe93aba2ef3735679",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "u. a. Personalwesen, psychologische Diagnostik, Konfliktmanagement, Projekte",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Wirtschaftspsychologie | Deutsch",
+        "retrieved_at": "2026-12-07T12:55:05Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Hierzu gehören unter anderem Themen wie Personalwesen, psychologische Diagnostik und Konfliktmanagement, aber auch praxisnahe Projekte"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "wirtschaftspsychologie",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_specialisations_all_8b83cd",
+      "field": "specialisations",
+      "value": "z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung",
+      "quote": "Dein Wissen individuell zu vertiefen z. B. in Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel",
+      "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:55:05Z",
+      "hash": "sha256:c45f48199300057e06b99e1fb2c0b102be42805e9aa72ffbe93aba2ef3735679",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung",
+      "source": {
+        "url": "https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Wirtschaftspsychologie | Deutsch",
+        "retrieved_at": "2026-12-07T12:55:05Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Dein Wissen individuell zu vertiefen z. B. in Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel"
+      },
+      "used_in": [
+        "content"
       ],
       "owner": "variant",
       "programme": "wirtschaftspsychologie",
@@ -1889,10 +2209,10 @@
       "decision_reason": "The value says more than the quote: Begabtenprüfung. Value set to the exact quote, so it says nothing the page doesn't."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_a4afa9",
       "field": "career_fields",
-      "value": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an",
-      "quote": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.",
+      "value": "Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen",
+      "quote": "Sie entwickeln Marktforschungsprojekte, untersuchen das Konsumverhalten von Zielgruppen und passen Marketing- und Vertriebsmaßnahmen an.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "model": null,
       "risk": "low",
@@ -1900,19 +2220,19 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "layer": "programme",
       "scope": "",
-      "statement": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an (laut Bundesagentur für Arbeit)",
+      "statement": "Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
-        "quote": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an."
+        "quote": "Sie entwickeln Marktforschungsprojekte, untersuchen das Konsumverhalten von Zielgruppen und passen Marketing- und Vertriebsmaßnahmen an."
       },
       "used_in": [
         "why"
@@ -1924,9 +2244,9 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_d91a9b",
       "field": "career_fields",
-      "value": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.",
+      "value": "Personalwesen: Personalauswahl- und Recruitingsysteme, Aus- und Weiterbildungsmaßnahmen",
       "quote": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "model": null,
@@ -1935,16 +2255,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "layer": "programme",
       "scope": "",
-      "statement": "Personalwesen: Abläufe und Strukturen untersuchen, Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder Aus- und Weiterbildungsmaßnahmen vorschlagen (laut Bundesagentur für Arbeit)",
+      "statement": "Personalwesen: Personalauswahl- und Recruitingsysteme, Aus- und Weiterbildungsmaßnahmen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor."
@@ -1955,8 +2275,8 @@
       "owner": "independent",
       "programme": "wirtschaftspsychologie",
       "status": "auto_accepted",
-      "decision": "trim",
-      "decision_reason": "The value says more than the quote: vorschlagen. Value set to the exact quote, so it says nothing the page doesn't."
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3",
@@ -1970,8 +2290,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "layer": "programme",
       "scope": "",
       "statement": "Erwachsenenbildung, Sozialberatung (laut Bundesagentur für Arbeit)",
@@ -1979,7 +2299,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an."
@@ -1994,9 +2314,9 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_622626",
       "field": "career_fields",
-      "value": "Forschung: Verhalten von Menschen im wirtschaftlichen Umfeld untersuchen, Forschungsergebnisse veröffentlichen, an Hochschulen unterrichten",
+      "value": "Forschung, unterrichten an Hochschulen",
       "quote": "In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an Hochschulen .",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "model": null,
@@ -2005,16 +2325,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "layer": "programme",
       "scope": "",
-      "statement": "Forschung: Verhalten von Menschen im wirtschaftlichen Umfeld untersuchen, Forschungsergebnisse veröffentlichen, an Hochschulen unterrichten (laut Bundesagentur für Arbeit)",
+      "statement": "Forschung, unterrichten an Hochschulen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an Hochschulen ."
@@ -2040,8 +2360,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-07T16:03:25Z",
-      "hash": "sha256:0d9959acf6de921839969317d57c135dc8f1c065afc954b0bffd84abd11ef2b1",
+      "fetched_at": "2026-12-07T19:55:10Z",
+      "hash": "sha256:ee39d2fd297e402572a722b0ab0b004c3dafe753e6a21d964c7e65d0bcb040af",
       "layer": "programme",
       "scope": "",
       "statement": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen. (laut Bundesministerium für Bildung (BAföG.de))",
@@ -2049,7 +2369,7 @@
         "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
         "publisher": "Bundesministerium für Bildung (BAföG.de)",
         "title": "Was wird gefördert? - BAföG",
-        "retrieved_at": "2026-12-07T16:03:25Z",
+        "retrieved_at": "2026-12-07T19:55:10Z",
         "data_as_of": null,
         "licence": "Zitat mit Quellenangabe",
         "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
@@ -2434,8 +2754,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2444,7 +2764,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Coaching, Beratung, Supervision (weiterführend)"
@@ -2470,8 +2790,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2480,7 +2800,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Kommunikationspsychologie (weiterführend)"
@@ -2506,8 +2826,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2516,7 +2836,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Markt-, Kommunikationsforschung (weiterführend)"
@@ -2542,8 +2862,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2552,7 +2872,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychologie (weiterführend)"
@@ -2578,8 +2898,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2588,7 +2908,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftspsychologie (weiterführend)"
@@ -2614,8 +2934,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:ac3556b7e81db33aa9b60e518473c553f6ff40601ce2e5b71a184fcaca66afc7",
+      "fetched_at": "2026-12-07T19:55:02Z",
+      "hash": "sha256:75769927a4a609f8407a648b215f9e471a951dc9d1428bfb6329d3e4e44037e6",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2624,7 +2944,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T19:55:02Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftswissenschaften (weiterführend)"
@@ -2650,7 +2970,7 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59555",
-      "fetched_at": "2026-12-07T16:03:44Z",
+      "fetched_at": "2026-12-07T19:55:29Z",
       "hash": "sha256:5e8f40742a992c54639d6290e22b409fa807117f5961358d2035502ecebfa30f",
       "proposed_by": "rule:entgeltatlas_occupation",
       "layer": "programme",
@@ -2660,7 +2980,7 @@
         "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59555",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Wirtschaftspsychologe/-psychologin | Entgeltatlas | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:44Z",
+        "retrieved_at": "2026-12-07T19:55:29Z",
         "data_as_of": "2025",
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Das Medianentgelt für den Beruf \"Wirtschaftspsychologe/-psychologin\" in der Berufsgattung \"Berufe in der nicht klinischen Psychologie - hoch komplexe Tätigkeiten\" beträgt 5.314 €.",
@@ -3014,7 +3334,7 @@
     {
       "raw": {
         "field": "price",
-        "value": "0 € mtl.",
+        "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)",
         "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
@@ -3026,8 +3346,20 @@
     {
       "raw": {
         "field": "duration",
-        "value": "7 Semester (Vollzeit)",
-        "quote": "Dauer: 7 Semester・210 ECTS Vollzeit (Theorie + Praxis)",
+        "value": "7 Semester",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "42 Monate (Vollzeit)",
+        "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms"
       },
@@ -3074,9 +3406,9 @@
     {
       "raw": {
         "field": "trial_month",
-        "value": "1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums",
-        "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
         "model": null,
+        "value": "1 Monat Probemonat; Gebühren nur bei Fortführung",
+        "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
         "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de"
       },
       "problems": [
@@ -5245,28 +5577,6 @@
     },
     {
       "raw": {
-        "field": "specialisations",
-        "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
-        "quote": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
-        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
-      },
-      "problems": [
-        "owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Psychologische Konzepte in der unternehmerischen Praxis, verbunden mit Managementfähigkeiten",
-        "quote": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
-        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
         "field": "degree",
         "value": "B.Sc.",
         "quote": "B.Sc., 180 ECTS-Punkte",
@@ -5321,28 +5631,6 @@
       },
       "problems": [
         "owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden",
-        "quote": "Du beschäftigst Dich mit Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management und psychologischen Methoden",
-        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "specialisations",
-        "value": "Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung",
-        "quote": "Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung.",
-        "source_id": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium"
-      },
-      "problems": [
-        "owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
       ]
     },
     {
@@ -5930,32 +6218,14 @@
     },
     {
       "field": "duration",
-      "model": "Duales Studium",
-      "label": "Studiendauer je Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "duration",
       "model": "Duales myStudium",
       "label": "Studiendauer je Zeitmodell",
       "reason": "no accepted fact for this study model"
     },
     {
       "field": "ects",
-      "model": "Duales Studium",
-      "label": "ECTS-Punkte",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "ects",
       "model": "Duales myStudium",
       "label": "ECTS-Punkte",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "practice",
-      "model": "Duales Studium",
-      "label": "Praxis / Praktikum",
       "reason": "no accepted fact for this study model"
     },
     {
@@ -5979,12 +6249,6 @@
     {
       "field": "semester_abroad",
       "model": "Fernstudium Teilzeit II",
-      "label": "Auslandssemester",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "semester_abroad",
-      "model": "Duales Studium",
       "label": "Auslandssemester",
       "reason": "no accepted fact for this study model"
     },

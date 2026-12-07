@@ -1,0 +1,64 @@
+{
+ "answer": {
+  "meta_description": "Du willst Psychologie studieren? Hier findest Du Berufsfelder, Inhalte, Kosten und Zulassung rund um Dein Psychologie-Studium.",
+  "sections": [
+   {
+    "key": "why_iu",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd"
+      ],
+      "text": "Ohne NC: Keiner der Studiengänge an der IU ist damit belegt.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab"
+      ],
+      "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
+      ],
+      "text": "Im Fernstudium kannst Du die IU außerdem 1 Monat unverbindlich testen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Die Kosten für Dein Psychologie-Studium liegen im Fernstudium Teilzeit II bei regulär 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3"
+      ],
+      "text": "Dort zahlst Du regulär pro Monat weniger als in Vollzeit, brauchst aber länger.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Für die Finanzierung hält die IU eigene Stipendien bereit, wie das IU Stipendium.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Psychologie studieren: Berufe, Kosten, Zulassung"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,519 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields, the BA median pay and three IU career roles.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: no NC, start any time in the Fernstudium, a test month and the dual exception.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "yes",
+    "reason": "The table gives regular prices and durations for each model, and there is funding (scholarship, 0€ dual). The sentences themselves stay vague (see tone).",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur/Fachabitur and without Abitur for both models.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Names the basic knowledge, topics and specialisations.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Only gives 180 ECTS and the ECTS workload. Nothing on state recognition or accreditation of the degree.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title names the topics and makes no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists what the page covers and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Describes the subject and makes no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "About studying without Abitur and makes no claim about admission.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "A question about studying part-time alongside a job, with no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Opens with the new direction and makes no claim. The second half is about the subject in general.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "About cost and funding, with no amount and no promise.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names Wirtschaftspsychologie (B.Sc.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "The quote names the study model Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The Fernstudium quote names a Vollzeit and a Teilzeit model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Matches the BA quote and names the publisher. It is not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quotes name Personalwesen and Forschung but don't call them 'typische' Berufsfelder. Drop 'Typische' or write 'Berufsfelder sind zum Beispiel'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s6",
+    "reason": "Amount and job match the quote. Publisher and data_as_of 2025 are named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "The quote defines the Median as '50% haben ein geringeres Entgelt'. The plain paraphrase keeps that meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Matches the quote: the IU deliberately has no NC.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "The Fernstudium quote says 'jederzeit zu Deinem Wunschtermin'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "The Fernstudium quote says 'teste uns 1 Monat unverbindlich'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "The quote says '1 Monat kostenlos testen (ausgenommen Duales Studium)'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "The Fernstudium has a Online-Campus with courses. 'Online studieren' is a plain paraphrase.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Matches the learning_method quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "The quote names 'Praktikum: Psychologische Anwendungsbereiche' for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "The quote names 'Duales myStudium Wirtschaftspsychologie'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Regular-price evidence, labelled 'regulär'. The 0€ and the Praxispartner match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Teilzeit I (48 months) and Teilzeit II (72 months) both take longer than Vollzeit (36 months).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Regular prices: 344 € and 259 € in Teilzeit vs. 399 € in Vollzeit. Labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote says the IU has its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote doesn't contain the name 'First Gen-Förderung', and it leaves out the condition the funding depends on. Drop the name or cite a fact that carries it and the condition.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s21",
+    "reason": "The quote says: with Abitur/Fachabitur you start 'sofort und ohne Prüfung'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Both quotes name Meisterbrief and Aufstiegsfortbildung for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Matches the quote: at least 2 years of training plus at least 3 years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "The quote says direct admission to the dual Bachelor with Abitur or Fach-Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The admission_ohne_abitur quote for the Duales Studium names the Meister:innenbrief.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "The quote names psychological and business Fachwissen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Plain paraphrase of 'verstehen, interpretieren und gestalten'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Matches the quote: Psychologie und KI, Konsumentenverhalten, Organisationsentwicklung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Both specialisations are in the quote's list.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "The quote says 'B.Sc., 180 ECTS-Punkte' for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "KMK quote: 25 to max. 30 hours per Leistungspunkt. The publisher is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "doesn't answer the question: it describes the job, not what recognising prior learning does for you. Answer with a fact about Anerkennung or drop the FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "doesn't answer the question: it is about HR work, not recognition of prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Matches the quote and answers who can study (with Hochschulreife or Fachhochschulreife).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Matches the quote and answers who can study the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "doesn't answer the question: it is about admission, not about who helps with choosing a programme. Use the Studienberatung contact fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "doesn't answer the question: it is about admission, not about help with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "doesn't answer the question: it doesn't explain what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "doesn't answer the question: it doesn't explain what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "doesn't answer the question: BAföG in general is not funding for parents in the Fernstudium. Answer with a fact about parents or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Matches the quote but doesn't answer the NC part of the question. Add the NC fact (the IU has no NC).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Matches the quote but doesn't answer the NC part of the question. Add the NC fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Matches the quote and answers the admission question for the dual model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Matches the quote and answers the admission question for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "doesn't answer the question: it describes the whole programme's content, not the Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "doesn't answer the question: the topics belong to the whole programme, not to the Begleitveranstaltungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "The quote says many applicants without Abitur can start based on their professional qualification. Answers the question with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Matches the Fernstudium quote on training plus work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Regular-price evidence (399 € is crossed out in the markup), labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Regular-price evidence for 344 € and 259 €, labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Regular-price evidence, labelled 'regulär'. The Praxispartner pays the fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db",
+    "reason": "The quote names B.Sc. for the programme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+    "reason": "'alle Studienmodelle: Duales myStudium' suggests it is the only model, but the Fernstudium exists too. List both or drop 'alle Studienmodelle'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
+    "reason": "The quote names Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "The quote names the IU Fernstudium for this Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+    "reason": "Has the regular label and regular-price evidence. 0€ matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Teilzeit I: 48 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € is the crossed-out regular price. The regular label is there.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "The start options match the Fernstudium quote, which covers Teilzeit I.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Teilzeit II: 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € is the crossed-out regular price. The regular label is there.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "Vollzeit: 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € is the crossed-out regular price. The regular label is there.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+    "reason": "Has the regular label and regular-price evidence. 0€ matches.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db",
+    "reason": "The quote names B.Sc.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "'alle Studienmodelle: ab 36 Monaten' rests only on the Fernstudium Vollzeit fact. No duration is cited for the Duales myStudium. Limit it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48",
+    "reason": "Shows a price without the regular label, under 'alle Studienmodelle' although the fact holds only for the Duales Studium. Label it 'Regulärer Preis pro Monat (Duales Studium)'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_wirtschaftspsychologie_award_all_f8046e",
+    "reason": "Matches the quote 'Award Top Hochschule 2026'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "reason": "The text limits the trial month to the Fernstudium, as the quote does.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_a9a2c4",
+    "reason": "Repeats the IU career_roles quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_12dfd9",
+    "reason": "Repeats the IU career_roles quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_wirtschaftspsychologie_career_roles_all_15fe74",
+    "reason": "Repeats the IU career_roles quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b",
+    "reason": "Matches the learning_method quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Teilzeit II: 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Teilzeit I: 48 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+    "reason": "Vollzeit: 36 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_wirtschaftspsychologie_brochure_contents_all_54b582",
+    "reason": "Matches the brochure_contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_wirtschaftspsychologie_contact_channels_all_ad0c82",
+    "reason": "Matches the contact_channels quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "dauert das Fernstudium länger als in Vollzeit",
+    "fix": "Nenn die Zahlen: „In Vollzeit dauert das Fernstudium 36 Monate, in Teilzeit 48 oder 72 Monate.“",
+    "id": "s17",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "regulär weniger pro Monat",
+    "fix": "Nenn die Beträge: „Regulär zahlst Du in Vollzeit 399 €, in Teilzeit 344 € oder 259 € im Monat.“",
+    "id": "s18",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "wird auf Deine monatliche Studiengebühr angerechnet: die First Gen-Förderung",
+    "fix": "Schreib den Satz in normaler Reihenfolge, ohne angehängten Namen: „Eine Förderung von 3.000 Euro senkt Deine monatliche Studiengebühr.“",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Das Fernstudium nennt auch ein Praktikum",
+    "fix": "Schreib direkt: „Im Fernstudium gehört das Praktikum „Psychologische Anwendungsbereiche“ dazu.“",
+    "id": "s14",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage „Gibt es einen NC?“ ist eine Ja/Nein-Frage: Beginne mit „Nein, die IU verzichtet auf einen NC.“ und nenne dann die Voraussetzungen.",
+    "id": "s41",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer",
+    "fix": "Diese Antwort auf „Gibt es einen NC?“ sollte mit „Nein“ beginnen. Oder fasse s41 und s42 zu einer Antwort zusammen, die mit „Nein“ beginnt.",
+    "id": "s42",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Schreib „ins Fernstudium“ statt „in unser Bachelorstudium“. Die Seite spricht nicht als „wir“.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

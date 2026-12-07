@@ -1,0 +1,145 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names job fields (Personalwesen, Forschung), what the job involves, and the median pay with an explanation.",
+    "section": "why"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s4",
+    "reason": "Matches the quote; Bundesagentur für Arbeit is the fact's publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Both quotes describe the work in Personalwesen and in Forschung; this is a fair paraphrase with the publisher named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "5.314 €, the job title, the publisher and Stand 2025 all match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "The quote says 50% earn less than the median; the other half earning more follows from that.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Word for word from the quote for the dual model and answers the admission part of the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "The quote is only for distance learning (Fernstudium), but 'unser Bachelorstudium' reads as the whole programme. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Matches the Fernstudium quote, limits it to the Fernstudium and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Paraphrases the quote for the dual model correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Word for word from the quote and answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "doesn't answer the question: it gives admission requirements, not how applying works or the deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "doesn't answer the question (application process and deadlines). It is also limited to the Fernstudium in the quote but not in the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "doesn't answer the question: this is general BAföG information, nothing on funding for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "doesn't answer the question: it gives admission requirements, not what the application portal is for.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "doesn't answer the question (what the application portal is for). It is also limited to the Fernstudium in the quote but not in the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Word for word from the quote for the dual model and answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The quote is only for the Fernstudium, but 'unser Bachelorstudium' reads as the whole programme. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "doesn't answer the question: it describes what the whole programme teaches, not the accompanying courses (Begleitveranstaltungen).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "doesn't answer the question: this is the list of specialisations, not the content of the accompanying courses (Begleitveranstaltungen).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Matches the quote: many applicants without Abitur can start because of their vocational qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Matches the Fernstudium quote and is limited to the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "399 € a month, labelled regular and backed by evidence price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "344 € and 259 € are the regular prices, labelled 'Regulär' and backed by price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "0 € and the employer (Praxispartner) paying the fees both match the quote, labelled regular.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse",
+    "fix": "Mach einen ganzen Satz daraus, z. B. „Du kannst Dich spezialisieren auf: Führung und Karriereplanung, …“.",
+    "id": "s44",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

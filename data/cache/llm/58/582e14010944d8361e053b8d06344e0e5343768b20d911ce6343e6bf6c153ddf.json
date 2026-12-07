@@ -1,0 +1,133 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s23",
+    "reason": "The quote is limited to the Fernstudium, but the sentence says it for the whole Bachelor programme. Write „Im Fernstudium …“. The NC part of the question also stays unanswered.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s24",
+    "reason": "Matches the quote and keeps the Fernstudium limit. It answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "The quote says „ohne Prüfung“ and the sentence stays within the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Doesn't answer the question: it is asked how the application works and about deadlines, but the sentence gives the admission requirement. It also leaves out the Fernstudium limit.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s27",
+    "reason": "Doesn't answer the question: application process and deadlines are asked, but the sentence gives admission without Abitur. The quote also only holds for the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question: it is asked what the application portal is for, but the sentence gives the admission requirement. It also leaves out the Fernstudium limit.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Doesn't answer the question: it is asked what the application portal is for, but the sentence gives admission without Abitur. The quote also only holds for the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question: it is asked about the role of accreditation, but the sentence only gives a general BAföG fact. Leave this answer out or use a fact on accreditation.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is correctly labelled and backed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is backed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. It also repeats s31.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is backed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "A paraphrase of the quote, limited to the Fernstudium. It answers the requirements question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Fachhochschulreife, „sofort und ohne Prüfung“: all of it is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "„Ja“, plus training and work experience in the Fernstudium: backed by the quote. It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Training of at least two years and at least three years of full-time work: matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Meisterbrief or Aufstiegsfortbildung as an alternative is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Regular price of 399 € per month in Vollzeit. The evidence is regular and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Regular prices of 344 € (Teilzeit I) and 259 € (Teilzeit II). Both are backed and labelled „regulär“.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Eine Ja/Nein-Frage beginnt mit „Ja“ oder „Nein“ – nur wenn ein Fakt die Antwort trägt, sonst die Antwort weglassen.",
+    "id": "s30",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Für das Fernstudium ist ein Monatsbetrag angegeben:",
+    "fix": "Direkt schreiben: „Das Fernstudium kostet in Vollzeit regulär 399 € im Monat.“ – oder den Satz streichen, weil s31 dasselbe sagt.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "mind.",
+    "fix": "„mindestens“ ausschreiben.",
+    "id": "s27",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "mind.",
+    "fix": "„mindestens“ ausschreiben.",
+    "id": "s29",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

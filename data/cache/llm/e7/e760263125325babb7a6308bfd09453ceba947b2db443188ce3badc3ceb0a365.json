@@ -1,0 +1,505 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Gesundheitsmanagement ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, viele ohne Abitur können aufgrund ihrer beruflichen Qualifikation ins Bachelorprogramm einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium reicht eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Alternativ wird im Fernstudium ein Meisterbrief oder eine Aufstiegsfortbildung akzeptiert.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Studium Gesundheitsmanagement?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Das Fernstudium kostet regulär zwischen 259 € und 399 € monatlich, je nach Zeitmodell.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Für das Duale Studium zahlst Du selbst 0€, weil der Praxispartner die Gebühren trägt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit allgemeiner Hochschulreife oder Fachhochschulreife kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Im Fernstudium berechtigt auch die fachgebundene Hochschulreife zum Einstieg ohne Prüfung.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Studiengebühren? Wer zahlt diese?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium in Vollzeit sind es regulär 399 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Im Fernstudium kostet Teilzeit I regulär 344 € und Teilzeit II regulär 259 € monatlich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was beinhaltet das Studium Gesundheitsmanagement?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c"
+      ],
+      "text": "Module sind zum Beispiel “Ökonomie und Markt”, “Marketing” und “Interkulturelle und ethische Handlungskompetenzen”.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
+      ],
+      "text": "Weitere Inhalte sind unter anderem E-Health, Projektmanagement sowie Gesundheit und Prävention.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "feedback_used": [
+   {
+    "change": "Kept hooks as short neutral questions without claims.",
+    "id": "wish_50673615"
+   }
+  ],
+  "hooks": {
+   "career_changer": "Suchst Du eine neue berufliche Richtung?",
+   "cost": "Fragst Du Dich, welche Kosten auf Dich zukommen?",
+   "default": "Interessierst Du Dich für Gesundheitsmanagement?",
+   "no_abitur": "Möchtest Du Gesundheitsmanagement ohne Abitur studieren?",
+   "working_professional": "Möchtest Du neben Deinem Job studieren?"
+  },
+  "meta_description": "Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
+      ],
+      "text": "Du studierst Gesundheitsmanagement mit dem Abschluss Bachelor of Arts.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19"
+      ],
+      "text": "Dafür gibt es das Fernstudium und das Duale Studium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171"
+      ],
+      "text": "Dual gibt es auch das Virtuelle Duale Studium und das Duale myStudium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577"
+      ],
+      "text": "Typische Berufsfelder im Gesundheitsmanagement sind laut Bundesagentur für Arbeit Prävention und Gesundheitsförderung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577"
+      ],
+      "text": "Typisch sind auch Aufgaben in Gesundheitsberichterstattung und Evaluation.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce"
+      ],
+      "text": "Laut Bundesagentur für Arbeit betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben oder Schulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59293_career_pay_all_fedc88"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt als \"Gesundheitsmanager/in\" 5.651 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Der Median ist der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr (laut Bundesagentur für Arbeit).",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why_iu",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_locations_Duales-Studium_2a181f"
+      ],
+      "text": "Im Dualen Studium studierst Du vor Ort am IU Campus in Hamburg, Leipzig oder München.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
+      ],
+      "text": "Einen NC brauchst Du nicht, denn kein Studiengang der IU hat einen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab"
+      ],
+      "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e"
+      ],
+      "text": "Im Fernstudium kannst Du die IU 1 Monat unverbindlich testen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
+      ],
+      "text": "Das Duale Studium startet 2x im Jahr: am 1. April und 1. Oktober.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "models",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Belegst Du Gesundheitsmanagement im Dualen Studium, lernst Du an zwei Tagen pro Woche Theorie.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594"
+      ],
+      "text": "Im Dualen Studium lernst Du in kleinen Gruppen vor Ort, vereinzelt auch online.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+       "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+      ],
+      "text": "Im Fernstudium kannst Du Gesundheitsmanagement online studieren, über die Lernplattform myCampus.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_c53ba7"
+      ],
+      "text": "Zum Material im Fernstudium gehören zum Beispiel digitale Skripte und Lernvideos.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_practice_Fernstudium_a66cd1"
+      ],
+      "text": "Für die Praxis gibt es im Fernstudium ein integriertes Praktikum oder alternativ praxisnahe Module.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Im Dualen Studium zahlst Du 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367"
+      ],
+      "text": "Das Duale Studium dauert 7 Semester.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Im Fernstudium dauert Teilzeit länger als Vollzeit, der reguläre Monatspreis ist dafür niedriger.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Beim Finanzieren können auch eigene Stipendien der IU helfen, wie das IU Stipendium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Mit Abitur oder Fachabitur steigst Du ins Fernstudium ohne Prüfung ein.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Ins Duale Studium kannst Du damit direkt zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389"
+      ],
+      "text": "Im Fernstudium kannst Du Gesundheitsmanagement ohne Abitur studieren, etwa mit Meisterbrief oder Aufstiegsfortbildung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+      ],
+      "text": "Im Dualen Studium zählt auch eine mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
+      ],
+      "text": "Diese Erfahrung sammelst Du für das Duale Studium im erlernten Beruf.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "content",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
+      ],
+      "text": "Medizin für Nichtmediziner:innen und Recht im Gesundheitswesen gehören zu den Inhalten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021"
+      ],
+      "text": "Du lernst auch ökonomische Grundlagen, Qualitätsmanagement und Personalwesen kennen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d"
+      ],
+      "text": "Dazu kommen Kenntnisse über digitale Business-Modelle und Abrechnungssysteme.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_specialisations_all_2e9182"
+      ],
+      "text": "In höheren Semestern kannst Du einen fachlichen Schwerpunkt wählen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_semester_abroad_Fernstudium_48a7b8"
+      ],
+      "text": "Im Fernstudium ist außerdem ein Auslandssemester optional möglich.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e"
+      ],
+      "text": "Das Fernstudium umfasst 180 ECTS-Punkte und führt zum B.A.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:ects"
+      ],
+      "text": "Laut Kultusministerkonferenz rechnet man je ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "lead",
+    "sentences": []
+   },
+   {
+    "key": "faq",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Mit allgemeiner Hochschulreife oder Fachhochschulreife kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Im Fernstudium berechtigt auch die fachgebundene Hochschulreife zum Einstieg ohne Prüfung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Ja, im Fernstudium in Vollzeit sind es regulär 399 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Im Fernstudium kostet Teilzeit I regulär 344 € und Teilzeit II regulär 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c"
+      ],
+      "text": "Module sind zum Beispiel “Ökonomie und Markt”, “Marketing” und “Interkulturelle und ethische Handlungskompetenzen”.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
+      ],
+      "text": "Weitere Inhalte sind unter anderem E-Health, Projektmanagement sowie Gesundheit und Prävention.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, viele ohne Abitur können aufgrund ihrer beruflichen Qualifikation ins Bachelorprogramm einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium reicht eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Alternativ wird im Fernstudium ein Meisterbrief oder eine Aufstiegsfortbildung akzeptiert.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Das Fernstudium kostet regulär zwischen 259 € und 399 € monatlich, je nach Zeitmodell.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
+      ],
+      "text": "Für das Duale Studium zahlst Du selbst 0€, weil der Praxispartner die Gebühren trägt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "contact",
+    "sentences": []
+   }
+  ],
+  "title": "Gesundheitsmanagement studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

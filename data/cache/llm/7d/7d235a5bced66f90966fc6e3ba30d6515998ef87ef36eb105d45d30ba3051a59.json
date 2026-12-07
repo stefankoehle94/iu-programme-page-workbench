@@ -1,0 +1,69 @@
+{
+ "answer": {
+  "meta_description": "Du willst Gesundheitsmanagement studieren? Infos zu Inhalten, Zulassung, Kosten und Berufsfeldern, damit Du Dein Studium gut planen kannst.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
+      ],
+      "text": "Du studierst Gesundheitsmanagement mit dem Abschluss Bachelor of Arts.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
+      ],
+      "text": "Du lernst, Abläufe in Einrichtungen des Gesundheitswesens zu planen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "text": "Zur Wahl stehen ein Duales Studium und ein Fernstudium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577"
+      ],
+      "text": "Typische Berufsfelder im Gesundheitsmanagement sind laut Bundesagentur für Arbeit Prävention und Gesundheitsförderung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce"
+      ],
+      "text": "Laut Bundesagentur für Arbeit betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben oder Schulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59293_career_pay_all_fedc88"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Gesundheitsmanager/innen 5.651 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Der Median ist laut Bundesagentur für Arbeit der mittlere Wert: Die Hälfte verdient weniger, die andere mehr.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Gesundheitsmanagement studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,176 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names two career fields and a median pay figure, each with its publisher, so the reader learns what they can do after studying.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives the price for Teilzeit II only and says other models take 'länger' without a number. It never states how long the programme takes (36/48/72 months), and s14 about the start date doesn't answer the question.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "A question and an invitation about studying without Abitur; it makes no checkable claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Speaks to people with a job who are thinking about studying; it makes no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote names clinical psychology, mental disorders, depression and eating disorders, and the Bundesagentur für Arbeit is the cited publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote names Jugend- und Familienhilfe and conflicts in school and family, and the publisher is cited.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The median pay of 5.336 €, the job group and the date (2025) all match the cited fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Teilzeit II at 259 € a month matches the quote, and the price is labelled as the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "259 € is less than 399 € and 72 months is longer than 36, so the comparison matches the cited quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "The quote says IU has its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "The quote says the distance-learning start is possible at any time on your preferred date.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Doesn't answer the question about locations, and the quote only shows a distance-learning page, not that distance learning is the only option. Answer the location question directly, e.g. 'Nein, … nur im Fernstudium' if a fact backs it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s25",
+    "reason": "Matches the quote on Hochschulreife and Fachhochschulreife in distance learning, and it answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "The quote says 'ohne Prüfung'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Doesn't answer the question: the FAQ asks what recognition of prior study brings, and the sentence talks about jobs in clinical psychology. Use a fact about recognition of prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question: it describes a career field, not what recognition of prior study brings.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Doesn't answer the question: the FAQ asks who can help with choosing a programme, and the sentence gives the admission rules. Use a fact about study advice.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Doesn't answer the question: the FAQ asks about help for parents in distance learning, and the sentence only says what BAföG funds in general.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: the FAQ asks what the Bewerbungsmappengenerator is, and the sentence gives the admission rules.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: the FAQ asks what the Bewerbungsmappengenerator is, and the sentence explains studying without Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Names the admission rules but doesn't answer the NC part of the question. Say whether there is an NC only if a cited fact says so.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Repeats the quote and answers the question about admission requirements.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote says studying without Abitur is possible with vocational training and work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "At least two years of training and at least three years of full-time work match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The quote says a Meisterbrief or an Aufstiegsfortbildung is accepted as an alternative.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Vollzeit at a regular 399 € a month matches the quote and the regular-price label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "344 € for Teilzeit I and 259 € for Teilzeit II match the quotes, and both are labelled regular.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist, z. B. „Psychologinnen und Psychologen behandeln …“.",
+    "id": "s27",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist, z. B. „Psychologinnen und Psychologen begleiten …“.",
+    "id": "s28",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Beantworte die Ja/Nein-Frage zuerst mit „Ja“ oder „Nein“ und dann mit dem Fakt.",
+    "id": "s30",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Beantworte die NC-Frage zuerst mit „Ja“ oder „Nein“, wenn ein Fakt das deckt, und nenne dann die Voraussetzungen.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

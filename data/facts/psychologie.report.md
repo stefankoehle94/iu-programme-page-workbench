@@ -1,8 +1,8 @@
 # Fact report: psychologie
 
-Overview facts: 24 of 34 possible statements (56 live values) · target 24–28 · in range
+Overview facts: 24 of 34 possible statements (64 live values) · target 24–28 · in range
 
-56 accepted facts · 10 gaps · 0 unresolved conflicts · 205 rejected proposals
+64 accepted facts · 10 gaps · 0 unresolved conflicts · 204 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -32,13 +32,13 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Award Top Hochschule 2026“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
 - **brochure_contents**: Infos zu Studieninhalten & Wahlpflichtbereichen, Infos zu Karriereperspektiven, Infos zu Finanzierungsmöglichkeiten  
   „Infos zu Studieninhalten & Wahlpflichtbereichen | Infos zu Karriereperspektiven | Infos zu Finanzierungsmöglichkeiten“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
-- **career_fields**: klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen (laut Bundesagentur für Arbeit)  
+- **career_fields**: Klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen (laut Bundesagentur für Arbeit)  
   „In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und Palliativpatienten und -patientinnen.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-07, an independent official source
 - **career_fields**: Jugend- und Familienhilfe: Konflikte im sozialen Zusammenleben begleiten, z.B. in Schule, Ausbildung und Familie (laut Bundesagentur für Arbeit)  
   „In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: untersuchen, wie Medien auf Menschen wirken (laut Bundesagentur für Arbeit)  
+- **career_fields**: Untersuchen, wie Medien auf Menschen wirken (laut Bundesagentur für Arbeit)  
   „Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: posttraumatische Belastungsstörungen vorbeugen, Untersuchungen in der Gerichtsmedizin durchführen (laut Bundesagentur für Arbeit)  
+- **career_fields**: Posttraumatische Belastungsstörungen vorbeugen, Untersuchungen in der Gerichtsmedizin durchführen (laut Bundesagentur für Arbeit)  
   „Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven, 2026-12-07, an independent official source
 - **career_pay**: Das Medianentgelt für den Beruf "Psychologe/Psychologin" in der Berufsgattung "Berufe in der klinischen Psychologie - hoch komplexe Tätigkeiten" beträgt 5.336 €. (laut Bundesagentur für Arbeit, Stand 2025)  
   „Das Medianentgelt für den Beruf "Psychologe/Psychologin" in der Berufsgattung "Berufe in der klinischen Psychologie - hoch komplexe Tätigkeiten" beträgt 5.336 €.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/entgeltatlas/beruf/58770, 2026-12-07, an independent official source
@@ -52,14 +52,24 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Studienberatung | Rückruf vereinbaren | E-mail schreiben | Anrufen: +49 (0) 30 31198810 | Whatsapp schicken“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
 - **contents**: Orientiert an den Empfehlungen der DGP; Fokus auf methodische Kompetenzen und empirisch-wissenschaftliches Forschen  
   „Inhaltlich orientiert sich unser Psychologie Bachelor of Science an den Empfehlungen der Deutschen Gesellschaft für Psychologie (DGP).“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
+- **contents**: Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete  
+  „Neben den Grundlagen in allgemeiner und Entwicklungspsychologie sowie den praxisnahen Anwendungsfeldern der klinischen und Arbeits- und Organisationspsychologie“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-07, the programme's own IU page
+- **contents**: Psychologische Grundlagen, Statistik, Diagnostik, empirische Forschung, Wahlpflichtmodule  
+  „Du lernst psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung kennen und kannst Dein Profil mit Wahlpflichtmodulen individuell schärfen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **contents**: Pflichtpraktikum im 5. Semester  
+  „Es beinhaltet ein Pflichtpraktikum (5. Semester)“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **contents**: Praxisprojekt im Umfang von 300 h  
+  „musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **contents**: Seminar „Experimentelle Forschung“ teilweise in Präsenz  
+  „Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **degree**: B.Sc. (Bachelor of Science)  
   „Mit Deinen erworbenen Fachkenntnissen bist Du nach dem Bachelor of Science Psychologie in der Lage“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
 - **duration** (Fernstudium Teilzeit I): 48 Monate  
-  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+  „Teilzeit I 48 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **duration** (Fernstudium Teilzeit II): 72 Monate  
-  „Teilzeit II 72 Monate Niedriges Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+  „Teilzeit II 72 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **duration** (Fernstudium Vollzeit): 36 Monate  
-  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+  „Vollzeit 36 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS  
   „B.Sc., 180 ECTS-Punkte“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **exam_format**: Prüfungen online oder in Prüfzentren  
@@ -108,6 +118,12 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — Bundesministerium für Bildung (BAföG.de), https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-07, an independent official source
 - **specialisations**: Arbeits-, Betriebs- und Organisationspsychologie; Klinische Psychologie; Pädagogische Psychologie  
   „Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie , Klinische Psychologie und Pädagogische Psychologie spezialisieren.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/, 2026-12-07, the programme's own IU page
+- **specialisations**: u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie  
+  „Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-07, the programme's own IU page
+- **specialisations**: z. B. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie  
+  „zum Beispiel in Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie oder Sportpsychologie“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **specialisations**: z. B. Sportpsychologie, Digital Mental Health, Kriminal-, Forensische- & Verkehrspsychologie  
+  „zahlreiche praxisnahe Vertiefungen, z. B. Sportpsychologie, Digital Mental Health oder Kriminal-, Forensische- & Verkehrspsychologie.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **study_models**: Fernstudium: Vollzeit oder berufsbegleitend  
   „Vollzeit oder Berufsbegleitend“ — IU Internationale Hochschule, https://www.iu.de/bachelor/psychologie/fernstudium/, 2026-12-07, the programme's own IU page
 - **study_models** (Fernstudium): Fernstudium  
@@ -136,17 +152,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Gaps per study model
 
-- **price** (Duales Studium): no accepted fact for this study model
-- **price** (Duales myStudium): no accepted fact for this study model
-- **duration** (Duales Studium): no accepted fact for this study model
-- **duration** (Duales myStudium): no accepted fact for this study model
-- **ects** (Duales Studium): no accepted fact for this study model
-- **ects** (Duales myStudium): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Vollzeit): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Teilzeit I): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Teilzeit II): no accepted fact for this study model
-- **semester_abroad** (Duales Studium): no accepted fact for this study model
-- **semester_abroad** (Duales myStudium): no accepted fact for this study model
 
 ## Open exceptions (wait for the user)
 
@@ -158,7 +166,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
-- trial_month: 'Probemonat; Gebühren nur bei Fortführung des Studiums' (src_iu-de_bachelor_psychologie_fernstudium_180-ects-de) — Same meaning as 'Starte heute & teste uns 1 Monat unverbindlich'; kept that version (the user's, or the one closest to its quote).
 - funding: '0€ für Studierende; Studiengebühren übernimmt das Praxispartner-Unternehmen' (src_iu-de_duales-studium_studienmodell) — The overview shows at most 2 funding facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_abitur: 'allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'zu Deinem angestrebten Studiengang passen. Du startest zunächst ein „Probestudium“ an der IU.' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -199,6 +206,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - professional_recognition: 'keine Approbation als Psychotherapeut:in möglich' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'professional_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'Arbeits- und Organisationspsychologie, testpsychologische Diagnostik, Forschung' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'Beratung in der klinischen Psychologie (keine Behandlung als Psychotherapeut:in)' (src_iu-de_bachelor_psychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
+- trial_month: '1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums' (src_iu-de_bachelor_psychologie_fernstudium_180-ects-de) — number(s) in value not in quote: 1
 - study_models: 'Duales Studium, Virtuelles Duales Studium (ab Oktober 2027), Duales myStudium' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 2027; claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; owner: 'study_models' is read only from model, hub pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - duration: 'in der Regel 7 Semester (3,5 Jahre); Architektur 8 Semester' (src_iu-de_duales-studium_faq) — owner: 'duration' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - ects: '180 oder 210 ECTS (je nach Studiengang und Studienmodell)' (src_iu-de_duales-studium_faq) — owner: 'ects' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
@@ -363,8 +371,6 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - duration: '36, 48, 72 Monate (je nach Zeitmodell)' (src_iu-de_bachelor_psychologie_fernstudium) — owner: 'duration' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - trial_month: '1 Monat kostenlos testen; Gebühren nur bei Fortsetzung' (src_iu-de_bachelor_psychologie_fernstudium) — owner: 'trial_month' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - exam_format: 'Prüfungen online oder am nächsten Prüfungszentrum' (src_iu-de_bachelor_psychologie_fernstudium) — owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete' (src_iu-de_bachelor_psychologie_fernstudium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- specialisations: 'u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie' (src_iu-de_bachelor_psychologie_fernstudium) — owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_faq) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_zulassung) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)

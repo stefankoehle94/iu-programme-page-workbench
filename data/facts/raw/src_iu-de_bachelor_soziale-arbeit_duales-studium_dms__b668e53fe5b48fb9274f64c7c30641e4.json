@@ -1,0 +1,62 @@
+[
+  {
+    "field": "price",
+    "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester (Vollzeit, Theorie + Praxis)",
+    "quote": "Dauer: 7 Semester・210 ECTS Vollzeit (Theorie + Praxis)",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "duration",
+    "value": "42 Monate (Vollzeit)",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "contents",
+    "value": "Sozialpädagogisches Wissen, Grundlagen zu Sozialrecht und Sozialwirtschaft, Wissen aus Psychologie, Ethik und Recht",
+    "quote": "Vermittlung von sozialpädagogischem Wissen Grundlagen zu Themen wir Sozialrecht und Sozialwirtschaft Nötiges Wissen aus Psychologie, Ethik und Recht",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Ziele, Konzepte und Strukturen der Sozialen Arbeit",
+    "quote": "Du beschäftigst Dich mit den Zielen, Konzepten und Strukturen der Sozialen Arbeit.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Bezugswissenschaften und fachwissenschaftliche Ansätze der Sozialen Arbeit",
+    "quote": "Du erhältst einen vertieften Einblick in die Bezugswissenschaften und fachwissenschaftlichen Ansätze der Sozialen Arbeit.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Planung und Durchführung konkreter Hilfeleistungen",
+    "quote": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Alters- und entwicklungsgemäßes Vorgehen, interkulturelle Kompetenzen",
+    "quote": "Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Beratung und Coaching; Kindheitspädagogik; Kinder- und Jugendhilfe und HzE; Kindeswohlgefährdung und Traumapädagogik; Schule / Kultur- und Medienarbeit; Sexualität und sexualisierte Gewalt in der Sozialen Arbeit; Sozialmanagement; Soziale Dienste für Erwachsene; Digitalisierung; Soziale Arbeit mit Gruppen und im Sozialraum; Handlungsfeld Schule",
+    "quote": "Beratung und Coaching Kindheitspädagogik Kinder- und Jugendhilfe und HzE Kindeswohlgefährdung und Traumapädagogik Schule / Kultur- und Medienarbeit Sexualität und sexualisierte Gewalt in der Sozialen Arbeit Sozialmanagement Soziale Dienste für Erwachsene",
+    "model": null
+  }
+]

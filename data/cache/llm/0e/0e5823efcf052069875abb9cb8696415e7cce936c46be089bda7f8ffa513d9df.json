@@ -1,0 +1,236 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields (Marktforschung, Personalwesen) and the median pay, with the publisher and date.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Admission with and without Abitur is covered only for the Fernstudium. The duales Studium is missing from this section.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:no_abitur",
+    "reason": "Question plus an invitation to read on, with no number or promise. It is about studying without Abitur.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Both quotes name Marktforschung and Personalwesen as fields of work, and the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The median of 5.314 € matches the quote, and the publisher and the 2025 date match the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Plain wording of the quote's definition (50 % earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "The quote names the Online-Campus with Lernmaterialien and Lehrveranstaltungen for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "The quote names this Praktikum for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "The quote names the model Duales myStudium for Wirtschaftspsychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Paraphrase of the Fernstudium quote: Abitur or Fachabitur (school and practical part), entry right away and without an exam.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "„oft“ matches „viele“, and the quote says the way in is through a berufliche Qualifikation.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "The quote names the training of at least two years followed by work experience for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote says at least three years full-time.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Meisterbrief and Aufstiegsfortbildung come from the Fernstudium quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Matches the quote but doesn't answer the question: it is about career fields, not about getting earlier study or work counted (Anerkennung von Vorleistungen). Use a fact about crediting earlier work, or drop the sentence from this answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "The pay figure matches the quote but doesn't answer the question about crediting earlier work (Anerkennung von Vorleistungen). Move it out of this answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the Fernstudium quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Matches the dual-study quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: it asks who can help with choosing a programme and gets admission rules. Use a fact about study advice.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question (who helps with choosing a programme). The sentence also leaves out that the quote applies only to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: it doesn't say what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question (what the Bewerbungsmappengenerator is). The sentence also leaves out that the quote applies only to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Covers admission but doesn't answer the NC part of the question. Add the NC fact (the IU has no NC).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the NC part of the question. It also states the Fernstudium rule as if it held for all of the Bachelor. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the dual-study quote and answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The quote holds only for the Fernstudium, but the sentence states it for „unser Bachelorstudium“ in general. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Doesn't answer the NC part of the question. Add the NC fact (the IU has no NC).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Doesn't answer the NC part of the question, and the Fernstudium rule is stated without naming the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Word for word from the quote, and it answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "„für viele“ and „berufliche Qualifikation“ match the quote. Opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "The dual-study quote lists the Meister:innenbrief.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The quote lists state-certified Techniker:in and Betriebswirt:in.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "399 € a month, regular price according to the evidence and labelled „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "344 € and 259 €, regular prices according to the evidence and labelled „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "0 € because the Praxispartner pays the fees, matching the quote. The regular evidence and the label are both there.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "erklären sie zudem",
+    "fix": "Sag, wer gemeint ist: „Wirtschaftspsycholog*innen erklären …“ statt „sie“.",
+    "id": "s27",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in der Berufsgattung \"Berufe in der nicht klinischen Psychologie - hoch komplexe Tätigkeiten\"",
+    "fix": "Lass die Behördenbezeichnung weg und schreib nur den Beruf Wirtschaftspsychologe/-psychologin.",
+    "id": "s28",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Medianentgelt",
+    "fix": "Erklär Median mit der Definition: „Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr.“",
+    "id": "s28",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "in unser Bachelorstudium",
+    "fix": "Die Seite spricht nicht als IU: schreib „ins Bachelor-Fernstudium an der IU“.",
+    "id": "s32",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur)",
+    "fix": "Dieser Satz steht wortgleich in fünf FAQ-Antworten. Schreib ihn nur einmal, dort wo nach der Zulassung gefragt wird.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit",
+    "fix": "Die Frage nach dem NC ist eine Ja/Nein-Frage: Beginn mit „Nein, die IU verzichtet auf einen NC.“",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit",
+    "fix": "Die Frage nach dem NC ist eine Ja/Nein-Frage: Beginn mit „Nein, die IU verzichtet auf einen NC.“",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

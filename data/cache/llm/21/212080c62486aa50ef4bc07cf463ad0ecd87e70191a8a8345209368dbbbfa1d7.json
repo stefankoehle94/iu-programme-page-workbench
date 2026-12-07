@@ -1,0 +1,125 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names the job fields: Beratung, Betreuung und Leitung in sozialen Einrichtungen.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so it gives no reason to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "It gives the regular prices for Fernstudium (359 €) and Duales Studium (699 €), but the length only for the Fernstudium. The Duales Studium has no length.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "s5 says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "s6 says the degree is staatlich anerkannt.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Only names the topics (Zugang, Kosten, Dauer); no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Only names the topics and invites the reader; no number, admission rule or quality claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation to read; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names the degree as Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Plainer wording of the quote: Beratung, Betreuung und Leitung in sozialen Einrichtungen; the fact is IU's own (no external authority).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "359 € per month for the Fernstudium; price_kind is regular, the label is regular and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote gives 36, 48 or 72 months and the fact is limited to the Fernstudium, as the sentence says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote says: Zugang mit Abitur oder Fachabitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation to read; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "Degree B.A. from the quote; the fact has no study model, so it holds for all of them.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € per month for the Duales Studium; the evidence says price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € per month for the Duales Studium; the evidence says price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "Degree B.A. from the quote; the fact has no study model, so it holds for all of them.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "The quote says the degree is staatlich anerkannt; the fact has no study model.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Statt des englischen Feldnamens ein deutsches Label schreiben, z. B. „Anerkennung (alle Studienmodelle): Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium:",
+    "fix": "Die Füllphrase streichen und gleich die Inhalte nennen, z. B. „Testprogramm studieren: Zugang, Kosten und Dauer auf einen Blick.“",
+    "id": "meta_description",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

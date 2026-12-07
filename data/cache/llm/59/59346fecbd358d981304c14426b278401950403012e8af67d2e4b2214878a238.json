@@ -1,0 +1,164 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Der Abschnitt nennt typische Berufsfelder und Einsatzorte sowie das mittlere Gehalt mit einer Erklärung des Begriffs Median. Damit beantwortet er die Frage, was man nach dem Studium macht.",
+    "section": "why"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s4",
+    "reason": "Prävention und Gesundheitsförderung stehen im Zitat der Bundesagentur für Arbeit als Aufgabenfelder. Die Aussage bleibt beim Beruf und verspricht IU-Studierenden nichts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Betriebe und Schulen sind eine Auswahl aus der Liste im Zitat. Das „etwa“ übernimmt die Einschränkung des Zitats.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Der Wert 5.651 € steht im Zitat. Herausgeber (Bundesagentur für Arbeit) und Stand 2025 entsprechen den Angaben zum Fakt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Die Satzaussage gibt die Median-Erklärung aus dem Zitat sinngemäß wieder (50 % haben ein geringeres Entgelt).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "Die Zulassung zum dualen Studium stimmt mit dem Zitat überein. Die Frage „Gibt es einen NC?“ bleibt aber unbeantwortet: Die Antwort deckt nur einen Teil der Frage ab.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Satz nennt aber pauschal „unser Bachelorstudium“. Bitte „Im Fernstudium …“ ergänzen. Außerdem bleibt die NC-Frage unbeantwortet.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Der Satz gibt das Zitat zum dualen Studium verkürzt wieder und beantwortet die Frage „Wer kann an der IU studieren?“ für dieses Modell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Der Satz nennt das Fernstudium ausdrücklich, und Hochschulreife bzw. Fachhochschulreife ohne Prüfung stehen so im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Der Satz entspricht wörtlich dem Zitat zum dualen Studium und nennt das Modell ausdrücklich. Er beantwortet die Frage nach den Zulassungsvoraussetzungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Satz nennt aber pauschal „unser Bachelorstudium“. Bitte „Im Fernstudium …“ ergänzen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Die Zulassung zum dualen Studium stimmt mit dem Zitat überein. Die Frage „Gibt es einen NC?“ bleibt aber unbeantwortet: Die Antwort deckt nur einen Teil der Frage ab.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Satz nennt aber pauschal „unser Bachelorstudium“. Bitte das Fernstudium nennen. Außerdem bleibt die NC-Frage unbeantwortet.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "Beantwortet die Frage nicht: Gefragt ist nach dem Ablauf der Bewerbung und nach Fristen, der Satz nennt aber Zulassungsvoraussetzungen. Bitte einen Fakt zum Bewerbungsverfahren zitieren oder die Frage weglassen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Beantwortet die Frage nicht: Gefragt ist nach Bewerbungsablauf und Fristen, der Satz nennt aber Zulassungsvoraussetzungen. Zusätzlich fehlt die Einschränkung aufs Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Beantwortet die Frage nicht: Gefragt ist, wie man sich auf Bewerbungen bei einem Praxisunternehmen vorbereitet, der Satz beschreibt aber Praktikum und Module. Außerdem gilt das Zitat nur fürs Fernstudium, und der Satz sagt das nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Beantwortet die Frage nicht: Gefragt ist, wofür das Bewerbungsportal da ist, der Satz nennt aber Zulassungsvoraussetzungen. Bitte einen Fakt zum Portal zitieren oder die Frage weglassen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Beantwortet die Frage nicht: Gefragt ist nach dem Bewerbungsportal, der Satz nennt aber Zulassungsvoraussetzungen. Zusätzlich fehlt die Einschränkung aufs Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Alle drei Module stehen im Zitat. „Zum Beispiel“ macht klar, dass es eine Auswahl ist.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "E-Health und Projektmanagement stehen im Zitat als Studieninhalte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Das Zitat sagt, dass viele ohne Abitur mit beruflicher Qualifikation einsteigen können. Die Antwort beginnt mit „Ja“ und beantwortet die Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Ausbildung von mindestens zwei Jahren und mindestens drei Jahre Berufserfahrung stehen im Zitat zum dualen Studium. Der Satz nennt das Modell und schränkt mit „etwa“ passend ein.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Die Angaben zum Fakt (price_kind: regular) stützen den Preis von 399 € für Vollzeit, und der Satz bezeichnet ihn als „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Die Preise 344 € und 259 € sind in den Angaben zu den Fakten als regulär gekennzeichnet, und der Satz nennt sie so.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Das Zitat sagt, dass Studierende im dualen Studium 0 € zahlen, weil der Praxispartner die Gebühren trägt. Damit ist die Kostenfrage beantwortet.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "fix": "Einen vollständigen Satz schreiben, z. B. „Im Fernstudium kannst Du ein Praktikum in Deinem Fachgebiet machen (30 ECTS-Punkte).“",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage „Gibt es einen NC?“ ist eine Ja/Nein-Frage: Die Antwort mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage „Gibt es einen NC?“ ist eine Ja/Nein-Frage: Die Antwort mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage „Gibt es Fristen?“ ist eine Ja/Nein-Frage: Die Antwort mit „Ja“ oder „Nein“ beginnen und dann den Ablauf der Bewerbung beschreiben.",
+    "id": "s41",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

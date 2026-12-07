@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "meta_description",
+    "reason": "Lists the topics the page covers and invites the reader to compare; it gives no number, cost, admission or quality claim.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

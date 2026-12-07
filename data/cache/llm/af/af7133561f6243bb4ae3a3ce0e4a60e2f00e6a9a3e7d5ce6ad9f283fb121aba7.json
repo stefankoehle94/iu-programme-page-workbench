@@ -1,0 +1,164 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section gives only the Teilzeit II price and says nothing about duration. Add the Vollzeit and Teilzeit I prices and the duration of each model (36/48/72 Monate are in the price quotes).",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur or Fachhochschulreife and without Abitur (vocational training plus work experience, Meisterbrief or Aufstiegsfortbildung).",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s14",
+    "reason": "Regular price 259 € monthly for Teilzeit II; the price evidence and label say regular and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "The quote names Vollzeit or Berufsbegleitend.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Same wording as the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "An invitation with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s18",
+    "reason": "Abitur or Fachhochschulreife (schulischer und praktischer Teil) lets you start without an exam. The fact is limited to Fernstudium, and the sentence says Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote says studying without Abitur is possible. The condition follows right away in s20, so the paragraph keeps it.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The conditions (two-year vocational training, then three years of full-time work) match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Meisterbrief or Aufstiegsfortbildung are accepted, as the quote says.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Doesn't answer the question: the FAQ asks about Standorte. The quote only names „IU Fernstudium | Bachelor Psychologie“ and says nothing about where or whether you need a campus. Answer with a fact about locations or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s30",
+    "reason": "Matches the quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "The Fachhochschulreife with its school and practical parts is in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: the FAQ asks what recognising prior learning brings, but the sentence describes clinical psychology work. Content matches the BA quote. Replace it with a fact about Anerkennung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: the FAQ asks about recognising prior learning, but this is a career field from the BA. Replace it with a fact about Anerkennung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: the FAQ asks who helps with choosing a programme, but the sentence restates the admission rule. Answer with a fact about Studienberatung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: the FAQ asks about funding for parents, but the sentence is general BAföG information. Publisher and content match. Answer the parent question or drop it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: the FAQ asks what the Bewerbungsmappengenerator is, but the sentence restates admission. Answer with a fact about that tool or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: the FAQ asks what the Bewerbungsmappengenerator is, but the sentence gives the no-Abitur admission rule. Answer with a fact about that tool or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Matches the quote but doesn't answer the NC part: the quote says nothing about a NC. Only say „kein NC“ if a fact backs it, or drop that part of the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Matches the quote and answers the admission question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The quote says people without Abitur can enter the Bachelorprogramm through their vocational qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "The quote names Meisterbrief and Aufstiegsfortbildung (z.B. IHK-Fachwirt:in) for Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Regular price 399 € monthly for Vollzeit; the evidence is regular and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Regular prices 344 € (Teilzeit I) and 259 € (Teilzeit II); both carry regular evidence and the sentence says „Regulär“.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist: „behandeln Psycholog*innen“ statt des unklaren „sie“.",
+    "id": "s32",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist: „begleiten Psycholog*innen“ statt des unklaren „sie“.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Allgemein gilt",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage beginnt mit „Ja“ oder „Nein“.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Die Antwort auf „Gibt es einen NC?“ beginnt mit „Ja“ oder „Nein“, wenn ein Fakt das belegt; sonst streich die NC-Frage.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

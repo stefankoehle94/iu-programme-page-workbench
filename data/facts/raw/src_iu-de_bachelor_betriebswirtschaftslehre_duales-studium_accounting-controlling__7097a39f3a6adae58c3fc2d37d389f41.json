@@ -1,0 +1,62 @@
+[
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "duration",
+    "value": "7 Semester",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "ects",
+    "value": "180 ECTS",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "model": "Duales Studium"
+  },
+  {
+    "field": "ects",
+    "value": "210 ECTS",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "model": "Duales myStudium"
+  },
+  {
+    "field": "price",
+    "value": "0€ (Praxispartner übernimmt die Studiengebühren)",
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Strategisches Controlling und internationale Rechnungslegung",
+    "quote": "Dieses Studium vermittelt Dir nicht nur umfassendes Wissen in strategischem Controlling und internationaler Rechnungslegung",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen",
+    "quote": "ein tiefes Verständnis für die Komplexität von Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen.",
+    "model": null
+  },
+  {
+    "field": "contents",
+    "value": "Controllingbereiche wie Einkauf, Produktion und Marketing",
+    "quote": "Einblicke in spezielle Controllingbereiche wie Einkauf, Produktion und Marketing",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester",
+    "quote": "ebne den Weg für Deine Karriere in Accounting & Controlling ab dem dritten Semester mit gezielten Vertiefungsmodulen.",
+    "model": null
+  },
+  {
+    "field": "specialisations",
+    "value": "Wahl eines fachlichen Schwerpunkts in höheren Semestern",
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "model": null
+  }
+]

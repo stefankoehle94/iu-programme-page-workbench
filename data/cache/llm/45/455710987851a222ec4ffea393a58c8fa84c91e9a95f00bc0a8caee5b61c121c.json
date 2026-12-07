@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "hooks": {
+   "default": "Passt dieses Studium zu Dir?"
+  },
+  "meta_description": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer. Du siehst, was zu Dir passt.",
+  "sections": [
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_price_fern"
+      ],
+      "text": "Regulär zahlst Du im Fernstudium 359 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_dur"
+      ],
+      "text": "Das Fernstudium dauert 36, 48 oder 72 Monate.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Testprogramm studieren: Alles Wichtige im Überblick"
+ },
+ "model": "claude-sonnet-5-5"
+}

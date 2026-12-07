@@ -3,8 +3,8 @@
   "tldr": [
     "Main keyword \"psychologie studieren\" (14800 searches per month): Picked as primary.",
     "First deciding question: \"Was machst Du nach dem Studium Psychologie?\".",
-    "Facts: 33 used, 56 usable, 9 gaps.",
-    "Score 89 (quality 84.3, SEO 100, target 80): auto_released.",
+    "Facts: 28 used, 52 usable, 9 gaps.",
+    "Score 91.9 (quality 88.4, SEO 100, target 80): auto_released.",
     "Open exception: none."
   ],
   "keywords": [
@@ -161,8 +161,8 @@
       "question": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf",
-        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
-        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a"
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc"
       ],
       "chosen": {
         "facts": [
@@ -172,14 +172,14 @@
             "quote": "Mit Deinen erworbenen Fachkenntnissen bist Du nach dem Bachelor of Science Psychologie in der Lage"
           },
           {
-            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
-            "field": "study_models",
-            "quote": "Vollzeit oder Berufsbegleitend"
-          },
-          {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
             "field": "study_models",
             "quote": "IU Fernstudium | Bachelor Psychologie"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
+            "field": "study_models",
+            "quote": "Vollzeit oder Berufsbegleitend"
           }
         ],
         "keywords": [],
@@ -247,7 +247,7 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_psychologie_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab",
-        "f_src_iu-de_duales-studium_studienmodell_study_start_Duales-Studium_f597a9"
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
       ],
       "chosen": {
         "facts": [
@@ -262,9 +262,9 @@
             "quote": "mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin"
           },
           {
-            "id": "f_src_iu-de_duales-studium_studienmodell_study_start_Duales-Studium_f597a9",
-            "field": "study_start",
-            "quote": "Studienstart (2x im Jahr*) 1. Oktober Ab 1. Oktober 2027 (für ausgewählte Studiengänge**) 1. Oktober 1. April"
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+            "field": "trial_month",
+            "quote": "Starte heute & teste uns 1 Monat unverbindlich"
           }
         ],
         "keywords": [],
@@ -281,9 +281,7 @@
       "why": "section listed in config/build.yaml",
       "question": null,
       "fact_ids": [
-        "f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43",
-        "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062",
-        "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c"
+        "f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43"
       ],
       "chosen": {
         "facts": [
@@ -291,16 +289,6 @@
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43",
             "field": "learning_method",
             "quote": "Zeit- & ortsunabhängiges Studium, Interaktive Online-Lehrveranstaltungen, Online-Campus, Lern-KI Syntea"
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062",
-            "field": "learning_method",
-            "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt. Du lernst vor Ort – mit festem strukturiertem Wochenplan und festen Terminen."
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c",
-            "field": "learning_method",
-            "quote": "Überwiegender Anteil synchroner Präsenzlehre am Campus; in den Spezialisierungen i.d.R live virtuelle Lehre und in den Wahlpflichtbereichen Fernstudienmodule"
           }
         ],
         "keywords": [
@@ -320,8 +308,6 @@
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
-        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
-        "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_e0fdaa",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
@@ -337,22 +323,12 @@
           {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
             "field": "duration",
-            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
+            "quote": "Teilzeit II 72 Monate"
           },
           {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
             "field": "duration",
-            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
-            "field": "trial_month",
-            "quote": "Starte heute & teste uns 1 Monat unverbindlich"
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_finanzierung_funding_Duales-Studium_e0fdaa",
-            "field": "funding",
-            "quote": "Dein Praxispartner übernimmt Deine Studiengebühren an der IU komplett"
+            "quote": "Vollzeit 36 Monate"
           },
           {
             "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
@@ -362,7 +338,7 @@
           {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
             "field": "duration",
-            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+            "quote": "Teilzeit I 48 Monate"
           },
           {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
@@ -392,23 +368,16 @@
       "why": "answers deciding question #4 in config order",
       "question": "Kann ich Psychologie studieren?",
       "fact_ids": [
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
       ],
       "chosen": {
         "facts": [
           {
-            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
-            "field": "admission_ohne_abitur",
-            "quote": "Dazu brauchst Du einfach nur: Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder"
-          },
-          {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-            "field": "admission_ohne_abitur",
-            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
+            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+            "field": "admission_abitur",
+            "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
             "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
@@ -416,20 +385,12 @@
             "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
           },
           {
-            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-            "field": "admission_abitur",
-            "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-            "field": "admission_abitur",
-            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "field": "admission_ohne_abitur",
+            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
           }
         ],
-        "keywords": [
-          "psychologie studieren ohne abitur",
-          "Kann ich Psychologie ohne Abitur studieren?"
-        ],
+        "keywords": [],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
           "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
@@ -443,11 +404,19 @@
       "why": "answers deciding question #5 in config order",
       "question": "Was lernst Du im Studium Psychologie?",
       "fact_ids": [
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_8d6932",
         "f_src_iu-de_bachelor_psychologie_contents_all_9e07c5",
-        "f_src_iu-de_bachelor_psychologie_specialisations_all_0b9edf"
+        "f_src_iu-de_bachelor_psychologie_specialisations_all_0b9edf",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_specialisations_all_6e46db",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_cc2690"
       ],
       "chosen": {
         "facts": [
+          {
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_8d6932",
+            "field": "contents",
+            "quote": "Du lernst psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung kennen und kannst Dein Profil mit Wahlpflichtmodulen individuell schärfen."
+          },
           {
             "id": "f_src_iu-de_bachelor_psychologie_contents_all_9e07c5",
             "field": "contents",
@@ -457,6 +426,16 @@
             "id": "f_src_iu-de_bachelor_psychologie_specialisations_all_0b9edf",
             "field": "specialisations",
             "quote": "Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie , Klinische Psychologie und Pädagogische Psychologie spezialisieren."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_specialisations_all_6e46db",
+            "field": "specialisations",
+            "quote": "zahlreiche praxisnahe Vertiefungen, z. B. Sportpsychologie, Digital Mental Health oder Kriminal-, Forensische- & Verkehrspsychologie."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_cc2690",
+            "field": "contents",
+            "quote": "Es beinhaltet ein Pflichtpraktikum (5. Semester)"
           }
         ],
         "keywords": [],
@@ -511,34 +490,23 @@
       "why": "questions people ask (data/questions), each answered only from its matched facts. Picked: 'An welchen Standorten kann ich studieren?': lifestyle fit (topic lifestyle): always picked when a fact answers it; asked 1×; 'Wer kann an der IU studieren?': asked 17×; the most asked question on topic admission (topic order #1); 'Kann ich die Studiengebühren in Raten bezahlen?': asked 2×; the most asked question on topic money (topic order #2); 'Bekomme ich von meinem Praxispartner ein Gehalt?': asked 1×; the most asked question on topic job (topic order #4); 'Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?': asked 2×; the most asked question on topic family (topic order #5); 'Bietet die IU eine Online-Bibliothek an?': asked 1×; the most asked question on topic study_model (topic order #8); 'Kann ich an der IU auch einen Master machen?': asked 2×; the most asked question on topic career (topic order #10); 'Was lernst Du in den Begleitveranstaltungen?': asked 1×; the most asked question on topic content (topic order #11)",
       "question": null,
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
         "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
-        "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_63f484"
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
       ],
       "chosen": {
         "facts": [
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-            "field": "admission_abitur",
-            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
-          },
           {
             "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
             "field": "admission_abitur",
             "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
             "field": "admission_ohne_abitur",
-            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
-          },
-          {
-            "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-            "field": "admission_ohne_abitur",
-            "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
+            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
           },
           {
             "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
@@ -546,9 +514,14 @@
             "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
           },
           {
-            "id": "f_src_iu-de_duales-studium_faq_funding_Duales-Studium_63f484",
-            "field": "funding",
-            "quote": "Im Dualen Studium übernimmt Dein Praxispartner Deine Studiengebühren. Viele Praxispartner zahlen zusätzlich eine Vergütung oder Aufwandsentschädigung"
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+            "field": "price",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+            "field": "price",
+            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
           }
         ],
         "keywords": [],
@@ -641,6 +614,22 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
       "field": "price",
       "value": "399 € mtl.",
       "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
@@ -689,16 +678,56 @@
       "note": "used on the page"
     },
     {
-      "field": "trial_month",
-      "value": "Probemonat; Gebühren nur bei Fortführung des Studiums",
-      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
-      "status": "rejected",
-      "used": false,
-      "note": "rejected: Same meaning as 'Starte heute & teste uns 1 Monat unverbindlich'; kept that version (the user's, or the one closest to its quote)."
-    },
-    {
       "field": "ects",
       "value": "180 ECTS",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Psychologische Grundlagen, Statistik, Diagnostik, empirische Forschung, Wahlpflichtmodule",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Pflichtpraktikum im 5. Semester",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Praxisprojekt im Umfang von 300 h",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt.",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "z. B. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie",
+      "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "z. B. Sportpsychologie, Digital Mental Health, Kriminal-, Forensische- & Verkehrspsychologie",
       "source": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -709,8 +738,8 @@
       "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "admission_ohne_abitur",
@@ -733,16 +762,16 @@
       "value": "Praxispartner übernimmt Studiengebühren; viele zahlen zusätzlich Vergütung oder Aufwandsentschädigung",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "learning_method",
       "value": "Lehrveranstaltungen grundsätzlich am IU Campus, feste Termine",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "exam_format",
@@ -757,8 +786,8 @@
       "value": "Praxispartner übernimmt die Studiengebühren an der IU komplett",
       "source": "src_iu-de_duales-studium_finanzierung",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "funding",
@@ -773,8 +802,8 @@
       "value": "Studienstart (2x im Jahr*) 1. Oktober Ab 1. Oktober 2027 (für ausgewählte Studiengänge**) 1. Oktober 1. April",
       "source": "src_iu-de_duales-studium_studienmodell",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "exam_format",
@@ -789,8 +818,8 @@
       "value": "Überwiegend synchrone Präsenzlehre am Campus; Spezialisierungen i.d.R. live virtuell, Wahlpflichtbereiche mit Fernstudienmodulen",
       "source": "src_iu-de_duales-studium_studienmodell",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "admission_abitur",
@@ -845,8 +874,8 @@
       "value": "Meisterbrief oder Aufstiegsfortbildung (z.B. IHK-Fachwirt:in)",
       "source": "src_iu-de_fernstudium_einschreibung-und-zulassung",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "funding",
@@ -965,8 +994,8 @@
       "value": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen.",
       "source": "src_iu-de_hochschule_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "funding",
@@ -1018,7 +1047,7 @@
     },
     {
       "field": "career_fields",
-      "value": "klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen",
+      "value": "Klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
       "status": "auto_accepted",
       "used": true,
@@ -1034,7 +1063,7 @@
     },
     {
       "field": "career_fields",
-      "value": "untersuchen, wie Medien auf Menschen wirken",
+      "value": "Untersuchen, wie Medien auf Menschen wirken",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
       "status": "auto_accepted",
       "used": false,
@@ -2194,6 +2223,204 @@
       "step": "write"
     },
     {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 2, no unsupported claim, score 89.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "page:psychologie__overview",
+      "action": "built",
+      "reason": "all gates passed in round 2, no unsupported claim, score 89.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "claims_cited: views no_abitur × exploring, no_abitur × comparing, no_abitur × deciding: hook:no_abitur: framing text carries a claim (judge): 'Psychologie studieren ohne Abitur: Schau, welche Rolle Deine berufliche Erfahrung dabei spielt.'; views working_professional × exploring, working_professional × comparing, working_professional × deciding: hook:working_professional: framing text carries a claim (judge): 'Dein Psychologie-Studium neben dem Beruf: Befasse Dich mit menschlichem Verhalten, passend zu Deinem Alltag.' | support: s4: partly (The quote names Jugend- und Familienhilfe but not „typisch“. Drop „typischen“ or attribute it to the Bundesagentur für Arbeit.); s23: partly (Doesn't answer the question: it names study models, not locations. Answer whether there are locations or not.); s24: partly (The quote limits this to the Fernstudium, but the sentence states it for the whole bachelor. Add „Im Fernstudium“.); s28: partly (Doesn't answer the question: BAföG in general says nothing about support for parents in the Fernstudium.) | coverage: content: partly (Names only the specialisations and the DGP orientation. Modules and topics of the study are missing.); recognition: partly (Only 180 ECTS and what they mean. Nothing on state recognition or accreditation of the degree.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time; keyword 'psychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "no_keyword_stuffing: in all views: keyword 'psychologie studieren' appears 4× in section cost_time (max 3); in all views: keyword 'psychologie studium' appears 4× in section cost_time (max 3) | fact_once: views default × exploring, default × comparing, default × deciding, no_abitur × exploring, no_abitur × comparing, no_abitur × deciding, career_changer × exploring, career_changer × comparing, career_changer × deciding, default × exploring [slot_tool=calculator], default × exploring [slot_tool=boxes], default × exploring [lead_form_steps=1], default × exploring [sticky_bar=on], default × exploring [cta_swap=swapped]: f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab is said in 2 sections (why_iu, cost_time): say it once; views working_professional × exploring, working_professional × comparing, working_professional × deciding, cost × exploring, cost × comparing, cost × deciding: f_src_iu-de_bachelor_psychologie_fernstudium_study_start_Fernstudium_a028ab is said in 2 sections (cost_time, why_iu): say it once | coverage: cost_time: partly (Gives the price for Teilzeit II only and says other models take 'länger' without a number. It never states how long the programme takes (36/48/72 months), and s14 about the start date doesn't answer the question.); content: partly (Names only the specialisations and the DGP orientation. Modules and topics of the study are missing.); recognition: partly (Only 180 ECTS and what they mean. Nothing on state recognition or accreditation of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s31: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s32: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s33: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s34: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (Gives the price for Teilzeit II only and says other models take 'länger' without a number. It never states how long the programme takes (36/48/72 months), and s14 about the start date doesn't answer the question.); content: partly (Names only the specialisations and the DGP orientation. Modules and topics of the study are missing.); recognition: partly (Only 180 ECTS and what they mean. Nothing on state recognition or accreditation of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s31: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s32: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s33: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s34: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (Gives the price for Teilzeit II only and says other models take 'länger' without a number. It never states how long the programme takes (36/48/72 months), and s14 about the start date doesn't answer the question.); content: partly (Names only the specialisations and the DGP orientation. Modules and topics of the study are missing.); recognition: partly (Only 180 ECTS and what they mean. Nothing on state recognition or accreditation of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "support: s31: partly (Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is correctly labelled and backed.); s32: partly (Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is backed.); s33: partly (Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. It also repeats s31.); s34: partly (Doesn't answer the question: it is asked when the fees are collected, but the sentence gives the amount. The regular price itself is backed.) | coverage: cost_time: partly (Gives the price for Teilzeit II only and says other models take 'länger' without a number. It never states how long the programme takes (36/48/72 months), and s14 about the start date doesn't answer the question.); content: partly (Names only the specialisations and the DGP orientation. Modules and topics of the study are missing.); recognition: partly (Only 180 ECTS and what they mean. Nothing on state recognition or accreditation of the degree.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time",
+      "step": "write"
+    },
+    {
+      "subject": "page:psychologie__overview",
+      "action": "add_wish",
+      "reason": "Im Abschnitt Kosten den letzten Satz über den Start zum Wunschtermin streichen; das steht schon bei Warum IU. Psychologie-Studium dort höchstens dreimal nennen.",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "support: s3: partly (Quotes say 'klinische Psychologie', not 'Klinik', and don't call the fields 'typisch'; write 'klinische Psychologie' and drop 'Typische' or keep it neutral.); s6: partly (Quote limits the median to 'hoch komplexe Tätigkeiten' in clinical psychology; the sentence drops that level, so add it.); s18: partly (Quote says 'viele Interessent*innen ohne Abitur' have the option; the sentence makes it apply to everyone, so keep the limitation.); s26: partly (Doesn't answer the question: it names no location. Say plainly whether there are campus locations, if a fact backs that.); s27: partly (Doesn't answer the question about locations; the time models belong elsewhere.); s28: partly (Quote holds for the Fernstudium only; the sentence states it for the IU in general, so add 'im Fernstudium'.); s31: partly (Doesn't answer the question: BAföG in general is not funding for parents. Drop it or use a fact about parents.) | coverage: why_iu: partly (Gives no NC, a flexible start and a trial month, but nothing specific to Psychologie, e.g. the DGP orientation or the specialisations.); content: partly (Only the DGP orientation and the specialisations; no modules or topics.); recognition: partly (Only 180 ECTS; nothing on accreditation or state recognition of the degree.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "no_keyword_stuffing: in all views: keyword 'psychologie studieren' appears 4× in section cost_time (max 3); in all views: keyword 'psychologie studium' appears 4× in section cost_time (max 3) | coverage: why_iu: partly (Gives no NC, a flexible start and a trial month, but nothing specific to Psychologie, e.g. the DGP orientation or the specialisations.); cost_time: partly (Gives the lowest regular price and says Teilzeit II takes longer, but gives no months (36/48/72) and no prices for Vollzeit or Teilzeit I in the section.); content: partly (Only the DGP orientation and the specialisations; no modules or topics.); recognition: partly (Only 180 ECTS; nothing on accreditation or state recognition of the degree.) | keyword_fit: keyword 'psychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s36: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: why_iu: partly (Gives no NC, a flexible start and a trial month, but nothing specific to Psychologie, e.g. the DGP orientation or the specialisations.); cost_time: partly (Gives the lowest regular price and says Teilzeit II takes longer, but gives no months (36/48/72) and no prices for Vollzeit or Teilzeit I in the section.); content: partly (Only the DGP orientation and the specialisations; no modules or topics.); recognition: partly (Only 180 ECTS; nothing on accreditation or state recognition of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s36: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: why_iu: partly (Gives no NC, a flexible start and a trial month, but nothing specific to Psychologie, e.g. the DGP orientation or the specialisations.); cost_time: partly (Gives the lowest regular price and says Teilzeit II takes longer, but gives no months (36/48/72) and no prices for Vollzeit or Teilzeit I in the section.); content: partly (Only the DGP orientation and the specialisations; no modules or topics.); recognition: partly (Only 180 ECTS; nothing on accreditation or state recognition of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s36: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: why_iu: partly (Gives no NC, a flexible start and a trial month, but nothing specific to Psychologie, e.g. the DGP orientation or the specialisations.); cost_time: partly (Gives the lowest regular price and says Teilzeit II takes longer, but gives no months (36/48/72) and no prices for Vollzeit or Teilzeit I in the section.); content: partly (Only the DGP orientation and the specialisations; no modules or topics.); recognition: partly (Only 180 ECTS; nothing on accreditation or state recognition of the degree.) | keyword_fit: keyword 'psychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "exception",
+      "reason": "Search volumes for 5 keyword(s) would cost about $0.0126 (spent $0.0132 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_161cdb",
+      "action": "trim",
+      "reason": "The value says more than the quote: teilweise. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_visitor_age: in all views: page: the age „25 Jahre alt“ of a person in „Ein weiterer Weg: mindestens 25 Jahre alt, abgeschlossene Berufsausbildung und m“: name no age; ask in general | support: s4: partly (The quote names Jugend- und Familienhilfe as a field but never calls it 'typisch'. Drop 'Typische'.); s5: partly (The quote says psychologists support people through conflicts in social life. 'typisch' is not in the quote: drop it.); s16: partly (The quote backs a €3,000 grant credited against the fees, but it never uses the name 'First Gen'. Drop the name or cite a fact that carries it.); s19: partly (The quote says 'viele Interessent*innen' have this option. The sentence makes it sound open to everyone without Abitur, so keep the limit or point to the conditions.) | coverage: content: partly (Only the specialisations and the DGP orientation. No modules or subjects are named.); recognition: partly (Only 180 ECTS and what a credit point means. Nothing on state recognition or accreditation.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "coverage: cost_time: partly (Gives a price only for Teilzeit II and says the duration is 'longer' with no number; add the prices and months for all models (36/48/72).); content: partly (Only the specialisations and the DGP orientation. No modules or subjects are named.); recognition: partly (Only 180 ECTS and what a credit point means. Nothing on state recognition or accreditation.) | keyword_fit: keyword 'psychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s35: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (Gives a price only for Teilzeit II and says the duration is 'longer' with no number; add the prices and months for all models (36/48/72).); content: partly (Only the specialisations and the DGP orientation. No modules or subjects are named.); recognition: partly (Only 180 ECTS and what a credit point means. Nothing on state recognition or accreditation.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s35: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (Gives a price only for Teilzeit II and says the duration is 'longer' with no number; add the prices and months for all models (36/48/72).); content: partly (Only the specialisations and the DGP orientation. No modules or subjects are named.); recognition: partly (Only 180 ECTS and what a credit point means. Nothing on state recognition or accreditation.) | keyword_fit: keyword 'psychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s35: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (Gives a price only for Teilzeit II and says the duration is 'longer' with no number; add the prices and months for all models (36/48/72).); content: partly (Only the specialisations and the DGP orientation. No modules or subjects are named.); recognition: partly (Only 180 ECTS and what a credit point means. Nothing on state recognition or accreditation.)",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 2, no unsupported claim, score 89.4 ≥ 80, no top-fact gap; keywords still missing (1), see keyword_fit; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "search_volume_spend",
+      "action": "exception",
+      "reason": "Search volumes for 5 keyword(s) would cost about $0.0126 (spent $0.0132 of the $0.50 cap). Approve to run the paid call.",
+      "step": "seo"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_keyword_stuffing: in all views: keyword 'psychologie studieren' appears 4× in section cost_time (max 3); in all views: keyword 'psychologie studium' appears 4× in section cost_time (max 3) | support: s15: partly (Quotes give 'Vollzeit oder Berufsbegleitend' and durations, but don't say berufsbegleitend means Teilzeit; keep the two facts apart or name the months (36/48/72).); s17: partly (Quote requires Fachhochschulreife with schulischem und praktischem Teil; add that condition.); s28: partly (doesn't answer the question: no word on Standorte; say plainly that the programme is a Fernstudium with no fixed location only if a fact backs it.); s33: partly (doesn't answer the question: BAföG quote says nothing about parents or Fernstudium; general BAföG fact placed under a Fernstudium-for-parents question.) | coverage: recognition: partly (Only 180 ECTS and their workload; nothing on state recognition or accreditation, so the heading's question stays open.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "coverage: cost_time: partly (The section names only the Teilzeit II price and says nothing about duration (36/48/72 Monate are in the quotes). Add the other prices and how long each model takes.); recognition: partly (Only 180 ECTS and their workload; nothing on state recognition or accreditation, so the heading's question stays open.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s36: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (The section names only the Teilzeit II price and says nothing about duration (36/48/72 Monate are in the quotes). Add the other prices and how long each model takes.); recognition: partly (Only 180 ECTS and their workload; nothing on state recognition or accreditation, so the heading's question stays open.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s36: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (The section names only the Teilzeit II price and says nothing about duration (36/48/72 Monate are in the quotes). Add the other prices and how long each model takes.); recognition: partly (Only 180 ECTS and their workload; nothing on state recognition or accreditation, so the heading's question stays open.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.' | coverage: cost_time: partly (The section names only the Teilzeit II price and says nothing about duration (36/48/72 Monate are in the quotes). Add the other prices and how long each model takes.); recognition: partly (Only 180 ECTS and their workload; nothing on state recognition or accreditation, so the heading's question stays open.)",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "Not released: the fresh check disagreed on round 2 (hook:default: framing_has_claim: ‚Menschen in schwierigen Lagen begleiten' suggests a career outcome of the study; make the hook a neutral question or invitation with no outcome.); no pass after 5 rounds (no progress: the same failures again after another approach (fresh_check)); kept round 2 (failed gates: none; not run: finder_rules, finder_text, tradeoff_numbers; score 92.0, target 80)",
+      "step": "write"
+    },
+    {
+      "subject": "page:psychologie__overview",
+      "action": "add_wish",
+      "reason": "Der Hook im Kopf der Seite ist nur eine kurze, neutrale Frage an die Leserin oder den Leser, ohne Aussage über Berufe, Tätigkeiten oder Ergebnisse des Studiums.",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "support: s5: partly (Das Zitat gilt nur für „Berufe in der klinischen Psychologie – hoch komplexe Tätigkeiten“. Diese Einschränkung bitte nennen, statt allgemein „Psychologen in der klinischen Psychologie“ zu schreiben.); s26: partly (Beantwortet die Frage nicht: gefragt sind Standorte, der Satz nennt Studienmodelle. Außerdem klingt er nach drei Modellen, das Zitat sagt aber: Fernstudium in Vollzeit oder berufsbegleitend.); s31: partly (Beantwortet die Frage nicht: gefragt ist Förderung speziell für Eltern im Fernstudium, der Satz nennt nur BAföG allgemein. Das Zitat sagt nicht, dass BAföG für dieses Fernstudium gilt.); s36: partly (Die Bedingung ist zu knapp: Das Zitat verlangt eine mindestens zweijährige Berufsausbildung UND mindestens drei Jahre Berufserfahrung, nicht nur berufliche Erfahrung.) | coverage: recognition: partly (Nur 180 ECTS und deren Bedeutung. Der Abschnitt sagt nicht, ob der Abschluss staatlich anerkannt oder akkreditiert ist.) | keyword_fit: keyword 'psychologie studium start' missing at cost_time",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "coverage: cost_time: partly (Gives only the Teilzeit II price and says only 'länger als Vollzeit'. The section should state the months (36/48/72) and the prices for all models.); recognition: partly (Nur 180 ECTS und deren Bedeutung. Der Abschnitt sagt nicht, ob der Abschluss staatlich anerkannt oder akkreditiert ist.)",
+      "step": "write"
+    },
+    {
       "subject": "routine pick decisions",
       "action": "pick",
       "reason": "15 routine pick decisions, not listed one by one",
@@ -2202,7 +2429,7 @@
     {
       "subject": "routine accept decisions",
       "action": "accept",
-      "reason": "49 routine accept decisions, not listed one by one",
+      "reason": "63 routine accept decisions, not listed one by one",
       "step": "summary"
     },
     {
@@ -2214,11 +2441,11 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Psychologie studieren: Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ → „Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ (round 1)",
+      "reason": "„Psychologie studieren: Hier findest Du Inhalte, Berufsfelder, Kosten und Zulassung im Überblick.“ → „Du willst Psychologie studieren? Hier findest Du Inhalte, Berufsfelder, Kosten und Zulassung im Überblick.“ (round 1)",
       "step": "build"
     },
     {
-      "subject": "s38",
+      "subject": "s35",
       "action": "pre-fix space_before_punctuation",
       "reason": "„Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie , Klinische Psychologie und Pädagogische Psychologie spezialisieren.“ → „Dich wahlweise in den Bereichen Arbeits-, Betriebs- und Organisationspsychologie, Klinische Psychologie und Pädagogische Psychologie spezialisieren.“ (round 1)",
       "step": "build"
@@ -2226,127 +2453,7 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Psychologie studieren: Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ → „Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ (round 2)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Psychologie studieren: Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ → „Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s38",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s39",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s40",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s41",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s42",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s43",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Psychologie studieren: Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ → „Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Berufsfeldern, Zulassung und Kosten für Dein Studium.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s38",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s39",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s40",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s41",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s42",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s43",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "s38",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s39",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s40",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s41",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s42",
-      "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s43",
-      "action": "pre-fix per_month",
-      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € im Monat.“ (round 5)",
+      "reason": "„Psychologie studieren: Hier findest Du Inhalte, Berufsfelder, Kosten und Zulassung im Überblick.“ → „Du willst Psychologie studieren? Hier findest Du Inhalte, Berufsfelder, Kosten und Zulassung im Überblick.“ (round 2)",
       "step": "build"
     },
     {
@@ -2358,7 +2465,7 @@
     {
       "subject": "page psychologie",
       "action": "auto_released",
-      "reason": "all gates passed in round 2, no unsupported claim, score 89.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "reason": "all gates passed in round 2, no unsupported claim, score 91.9 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
       "step": "build"
     }
   ],
@@ -2366,22 +2473,27 @@
     {
       "name": "claims_cited",
       "status": "pass",
-      "why": "33 sentences, 33 fact sentences"
+      "why": "32 sentences, 31 fact sentences"
     },
     {
       "name": "facts_allowed",
       "status": "pass",
-      "why": "33 cited fact ids"
+      "why": "28 cited fact ids"
+    },
+    {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
     },
     {
       "name": "numbers_in_facts",
       "status": "pass",
-      "why": "33 sentences + title/meta + 3 fact-box values"
+      "why": "32 sentences + title/meta + 3 fact-box values"
     },
     {
       "name": "no_unsupported",
       "status": "pass",
-      "why": "51 judge verdicts on facts"
+      "why": "49 judge verdicts on facts"
     },
     {
       "name": "no_proof_on_page",
@@ -2596,7 +2708,7 @@
     {
       "name": "top_facts",
       "status": "pass",
-      "why": "5 top facts against 86 facts"
+      "why": "5 top facts against 93 facts"
     },
     {
       "name": "keyword_fit",
@@ -2606,17 +2718,17 @@
     {
       "name": "score:support",
       "status": "scored",
-      "why": "0.97 × 0.4 = 38.8 points, lost 1.2"
+      "why": "1.0 × 0.4 = 40 points, lost 0"
     },
     {
       "name": "score:coverage",
       "status": "scored",
-      "why": "0.75 × 0.3 = 22.5 points, lost 7.5"
+      "why": "0.833 × 0.3 = 25 points, lost 5"
     },
     {
       "name": "score:readability",
       "status": "scored",
-      "why": "0.652 × 0.2 = 13 points, lost 7"
+      "why": "0.669 × 0.2 = 13.4 points, lost 6.6"
     },
     {
       "name": "score:glossary",
@@ -2626,18 +2738,29 @@
     {
       "name": "score:total",
       "status": "scored",
-      "why": "0.7 × quality 84.3 + 0.3 × SEO 100 = 89 (target 80)"
+      "why": "0.7 × quality 88.4 + 0.3 × SEO 100 = 91.9 (target 80)"
     },
     {
       "name": "rationale",
       "status": "pass",
-      "why": "702 numbers, 5 TL;DR lines"
+      "why": "886 numbers, 5 TL;DR lines"
     }
   ],
-  "feedback": [],
+  "feedback": [
+    {
+      "feedback": "Im Abschnitt Kosten den letzten Satz über den Start zum Wunschtermin streichen; das steht schon bei Warum IU. Psychologie-Studium dort höchstens dreimal nennen.",
+      "section": "cost_time",
+      "change": "No Wunschtermin sentence in cost section; Psychologie-Studium named only once there."
+    },
+    {
+      "feedback": "Der Hook im Kopf der Seite ist nur eine kurze, neutrale Frage an die Leserin oder den Leser, ohne Aussage über Berufe, Tätigkeiten oder Ergebnisse des Studiums.",
+      "section": "",
+      "change": "made hero hooks short neutral questions without career or outcome claims"
+    }
+  ],
   "derived": [
     {
-      "value": 33,
+      "value": 28,
       "what": "facts used = distinct fact ids in report trace"
     },
     {
@@ -2673,7 +2796,7 @@
       "what": "count of routine 'pick' decisions in the decision log"
     },
     {
-      "value": 49,
+      "value": 63,
       "what": "count of routine 'accept' decisions in the decision log"
     },
     {
@@ -2681,28 +2804,28 @@
       "what": "count of routine 'merge' decisions in the decision log"
     },
     {
-      "value": 38.8,
-      "what": "support points = 100 × 0.97 × 0.4"
+      "value": 40.0,
+      "what": "support points = 100 × 1.0 × 0.4"
     },
     {
-      "value": 1.2,
-      "what": "support points lost = 100 × 0.4 − 38.8"
+      "value": 0.0,
+      "what": "support points lost = 100 × 0.4 − 40.0"
     },
     {
-      "value": 22.5,
-      "what": "coverage points = 100 × 0.75 × 0.3"
+      "value": 25.0,
+      "what": "coverage points = 100 × 0.833 × 0.3"
     },
     {
-      "value": 7.5,
-      "what": "coverage points lost = 100 × 0.3 − 22.5"
+      "value": 5.0,
+      "what": "coverage points lost = 100 × 0.3 − 25.0"
     },
     {
-      "value": 13.0,
-      "what": "readability points = 100 × 0.652 × 0.2"
+      "value": 13.4,
+      "what": "readability points = 100 × 0.669 × 0.2"
     },
     {
-      "value": 7.0,
-      "what": "readability points lost = 100 × 0.2 − 13.0"
+      "value": 6.6,
+      "what": "readability points lost = 100 × 0.2 − 13.4"
     },
     {
       "value": 10.0,

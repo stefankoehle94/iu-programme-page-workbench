@@ -1,0 +1,57 @@
+{
+ "answer": {
+  "meta_description": "Du willst Wirtschaftspsychologie studieren? Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db"
+      ],
+      "text": "Du studierst Wirtschaftspsychologie mit dem Abschluss B.Sc.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_all_9ffe86",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a"
+      ],
+      "text": "Du kannst im Dualen myStudium studieren oder im Fernstudium in Vollzeit oder Teilzeit.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_a4afa9",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_d91a9b"
+      ],
+      "text": "Für Wirtschaftspsychologie sind Berufsfelder wie Marktforschung und Personalwesen laut Bundesagentur für Arbeit typisch.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Wirtschaftspsychologen und -psychologinnen 5.314 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Wirtschaftspsychologie studieren: Berufe, Inhalte, Kosten"
+ },
+ "model": "claude-sonnet-5-5"
+}

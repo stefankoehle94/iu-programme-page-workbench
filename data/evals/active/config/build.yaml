@@ -147,7 +147,7 @@ fact_box:
 
 # Checks that must actually run before a page can be auto-released (Stefan 2026-12-02:
 # no check passes without its input). A required check that is "not run" → exception.
-required_checks: [claims_cited, facts_allowed, numbers_in_facts, no_unsupported, no_proof_on_page,
+required_checks: [claims_cited, facts_allowed, models_offered, numbers_in_facts, no_unsupported, no_proof_on_page,
                   tone_voice, one_primary_cta, top_facts, keyword_fit,
                   no_keyword_stuffing, keyword_placement, keyword_minimum, page_design, headings,
                   price_label]
@@ -206,6 +206,7 @@ loop:
     # hard gates: an invented or unbacked claim, a wrong label, tone du / no_pressure
     claims_cited:     {tier: hard_gate, cost: llm,  reads: [all], fields: []}
     facts_allowed:    {tier: hard_gate, cost: code, reads: [all], fields: []}
+    models_offered:   {tier: hard_gate, cost: code, reads: [all], fields: []}
     numbers_in_facts: {tier: hard_gate, cost: code, reads: [all, head], fields: [price, duration, ects]}
     no_unsupported:   {tier: hard_gate, cost: llm,  reads: [all], fields: []}
     no_proof_on_page: {tier: hard_gate, cost: code, reads: [all], fields: []}
@@ -293,9 +294,9 @@ checks:
   facts_allowed:
     label: "Only verified facts"
     group: facts_trust
-    members: [facts_allowed]
-    ui_line: "The page uses only verified facts from allowed sources."
-    threshold: "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host"
+    members: [facts_allowed, models_offered]
+    ui_line: "The page uses only verified facts from allowed sources, and names only study models the programme offers."
+    threshold: "0 cited facts outside the allowed statuses (config build.yaml allowed_statuses) or from a blocked host; 0 sentences naming or citing a study model the programme's own pages don't offer (fact check 2026-12-07)"
     pass_example: "Cites an auto_accepted fact from www.iu.de."
     fail_example: "Cites a needs_review fact."
     owner: writer
@@ -764,6 +765,7 @@ checks:
 check_fixes:
   claims_cited:      {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   facts_allowed:     {owner: writer, action: {label: "Review the facts it cites", button: open_facts}}
+  models_offered:    {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   numbers_in_facts:  {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   no_unsupported:    {owner: writer, action: {label: "Review the sentence and its fact", button: open_facts}}
   no_proof_on_page:  {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}

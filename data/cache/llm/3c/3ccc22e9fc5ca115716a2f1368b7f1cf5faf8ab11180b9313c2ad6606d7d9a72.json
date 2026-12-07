@@ -1,0 +1,178 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote names the Bachelor of Arts Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Cited quote only backs the Duales Studium; cite the Fernstudium fact (e.g. 'IU Fernstudium | Bachelor Gesundheitsmanagement') for the Fernstudium part.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote lists Virtuelles Duales Studium and Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Quote: theory at two days per week in the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote: small groups on site, occasionally online.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Quotes back the Fernstudium for this programme and learning via myCampus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote names digital scripts and learning videos as examples.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Quote: integrated internship or alternatively practice-oriented modules in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Word for word from the quote and answers the admission question; the NC part of the question stays unanswered, so add an answer for it if a fact exists.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Quote is about the Fernstudium only; the sentence says 'unser Bachelorstudium' without that limit. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Paraphrase of the quote, scoped to the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Quote: fachgebundene Hochschulreife allows entry without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "399 € is the labelled regular monthly price for Fernstudium Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "344 € and 259 € are the labelled regular prices for Teilzeit I and II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Word for word from the quote and answers the admission question for the dual Bachelor.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "Quote is about the Fernstudium only; the sentence says 'unser Bachelorstudium' without that limit. Name the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Word for word from the quote; the NC part of the question stays unanswered, and the sentence repeats s41 word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Quote is about the Fernstudium only; name the Fernstudium instead of 'unser Bachelorstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question: it names admission requirements, not how the application works or its deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question (application process and deadlines). It also drops the quote's Fernstudium limit.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Doesn't answer the question: it is about practice in the Fernstudium, not about preparing for applications to a practice company. It also drops the Fernstudium limit.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "All three module names are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "E-Health, Projektmanagement and Gesundheit und Prävention are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Paraphrase of the quote: many without Abitur can enter based on their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Quote: two-year training plus three years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Quote: Meisterbrief or Aufstiegsfortbildung accepted alternatively.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "259 € and 399 € are the labelled regular prices at the ends of the range.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s54",
+    "reason": "Quote: 0 € for the student, the practice partner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage enthält „Gibt es einen NC?“: Antworte mit „Ja“ oder „Nein“ zuerst, wenn ein Fakt das belegt.",
+    "id": "s35",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Frage enthält „Gibt es einen NC?“: Antworte mit „Ja“ oder „Nein“ zuerst. Wiederhole s41 nicht wörtlich und fasse die doppelten FAQ zusammen.",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "unser Bachelorstudium",
+    "fix": "Schreib „ins Bachelor-Fernstudium an der IU“ statt „unser Bachelorstudium“. Das gilt auch für s42, s44 und s46.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dein Wissen in einem integrierten Praktikum im Handlungsfeld Deines Studiengangs (30 ECTS-Punkte) zu vertiefen.",
+    "fix": "Schreib einen vollständigen Satz, z. B. „Im Fernstudium kannst Du Dein Wissen in einem Praktikum (30 ECTS-Punkte) vertiefen.“",
+    "id": "s47",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

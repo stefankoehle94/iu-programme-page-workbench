@@ -141,7 +141,7 @@ Organisationen zu Bildung, Beruf, Arbeitsmarkt und Arbeitsmarktpolitik beraten
 Einsatzmöglichkeiten anzeigen
 Einsatzmöglichkeiten im Tätigkeitsfeld Bildungs-, Berufsberatung
 In diesem Tätigkeitsfeld gibt es derzeit keine Typischen oder Weiteren Einsatzmöglichkeiten
-Datenstand: 06.12.2026 / 04.12.2026 | Version: 1.271.261203-1313-4f546ae
+Datenstand: 07.12.2026 / 04.12.2026 | Version: 1.271.261203-1313-4f546ae
 Menü
 Überblick
 Überblick öffnen

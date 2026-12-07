@@ -1,0 +1,11 @@
+{
+  "id": "src_iu-de_sitemap-xml",
+  "url": "https://www.iu.de/sitemap.xml",
+  "fetched_at": "2026-12-07T19:53:39Z",
+  "hash": "sha256:0019232c8f5fb5d868ebf0a09860a50d09356f60f35fa2a1f47464e01cc9b4d0",
+  "tier": 1,
+  "role": "iu_wide",
+  "question": null,
+  "http_status": 200,
+  "fetch_method": "httpx"
+}

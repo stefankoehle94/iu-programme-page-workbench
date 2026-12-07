@@ -1,7 +1,7 @@
 {
   "programme": "gesundheitsmanagement",
   "title": "Gesundheitsmanagement studieren: Inhalte, Kosten, Berufe",
-  "meta_description": "Du willst Gesundheitsmanagement studieren? Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.",
+  "meta_description": "Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.",
   "h1": "Gesundheitsmanagement studieren",
   "h1_subline": "Bachelor · B.A.",
   "h1_fact_ids": [
@@ -14,13 +14,6 @@
       "model": null,
       "value": "Bachelor of Arts (B.A.)",
       "fact_id": "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
-    },
-    {
-      "field": "study_models",
-      "label": "Angebotene Studienmodelle",
-      "model": null,
-      "value": "Duales Studium, Virtuelles Duales Studium, Duales myStudium",
-      "fact_id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171"
     },
     {
       "field": "study_models",
@@ -93,7 +86,7 @@
       "sentences": [
         {
           "id": "s1",
-          "text": "Gesundheitsmanagement studierst Du mit dem Abschluss Bachelor of Arts.",
+          "text": "Du studierst Gesundheitsmanagement mit dem Abschluss Bachelor of Arts.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
@@ -101,11 +94,10 @@
         },
         {
           "id": "s2",
-          "text": "Du findest dafür ein Duales Studium und ein Fernstudium.",
+          "text": "Dafür gibt es das Fernstudium und das Duale Studium.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
-            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a"
+            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19"
           ]
         },
         {
@@ -141,15 +133,15 @@
         },
         {
           "id": "s6",
-          "text": "Laut derselben Stelle betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben, Schulen oder Gemeinden.",
+          "text": "Laut Bundesagentur für Arbeit betreuen Gesundheitsmanager*innen etwa die Gesundheitsförderung in Betrieben oder Schulen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d"
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce"
           ]
         },
         {
           "id": "s7",
-          "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt als „Gesundheitsmanager/in“ 5.651 €.",
+          "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt als \"Gesundheitsmanager/in\" 5.651 €.",
           "type": "fact",
           "fact_ids": [
             "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59293_career_pay_all_fedc88"
@@ -172,30 +164,22 @@
       "sentences": [
         {
           "id": "s9",
-          "text": "Keiner der Studiengänge an der IU ist mit NC belegt.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
-          ]
-        },
-        {
-          "id": "s10",
-          "text": "Im Dualen Studium studierst Du vor Ort in Hamburg, Leipzig oder München.",
+          "text": "Im Dualen Studium studierst Du vor Ort am IU Campus in Hamburg, Leipzig oder München.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_locations_Duales-Studium_2a181f"
           ]
         },
         {
-          "id": "s11",
-          "text": "Das Duale Studium startet am 1. April und am 1. Oktober.",
+          "id": "s10",
+          "text": "Einen NC brauchst Du nicht, denn kein Studiengang der IU hat einen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
+            "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
           ]
         },
         {
-          "id": "s12",
+          "id": "s11",
           "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
           "type": "fact",
           "fact_ids": [
@@ -203,11 +187,19 @@
           ]
         },
         {
-          "id": "s13",
-          "text": "Das Fernstudium kannst Du 1 Monat unverbindlich testen.",
+          "id": "s12",
+          "text": "Im Fernstudium kannst Du die IU 1 Monat unverbindlich testen.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e"
+          ]
+        },
+        {
+          "id": "s13",
+          "text": "Das Duale Studium startet 2x im Jahr: am 1. April und 1. Oktober.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
           ]
         }
       ],
@@ -219,7 +211,7 @@
       "sentences": [
         {
           "id": "s14",
-          "text": "Wählst Du Gesundheitsmanagement als Duales Studium, lernst Du an zwei Tagen pro Woche in Lehrveranstaltungen.",
+          "text": "Belegst Du Gesundheitsmanagement im Dualen Studium, lernst Du an zwei Tagen pro Woche Theorie.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594"
@@ -227,7 +219,7 @@
         },
         {
           "id": "s15",
-          "text": "Im Dualen Studium sitzt Du in kleinen Gruppen vor Ort, vereinzelt auch in Live-Videokonferenzen.",
+          "text": "Im Dualen Studium lernst Du in kleinen Gruppen vor Ort, vereinzelt auch online.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594"
@@ -238,12 +230,13 @@
           "text": "Im Fernstudium kannst Du Gesundheitsmanagement online studieren, über die Lernplattform myCampus.",
           "type": "fact",
           "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
             "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
           ]
         },
         {
           "id": "s17",
-          "text": "Dein Material im Fernstudium sind etwa digitale Skripte, interaktive E-Books und Lernvideos.",
+          "text": "Zum Material im Fernstudium gehören zum Beispiel digitale Skripte und Lernvideos.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_c53ba7"
@@ -251,7 +244,7 @@
         },
         {
           "id": "s18",
-          "text": "Für die Praxis wählst Du im Fernstudium ein integriertes Praktikum oder praxisnahe Module.",
+          "text": "Für die Praxis gibt es im Fernstudium ein integriertes Praktikum oder alternativ praxisnahe Module.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_practice_Fernstudium_a66cd1"
@@ -285,7 +278,7 @@
       "sentences": [
         {
           "id": "s19",
-          "text": "Das Duale Studium kostet Dich 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
+          "text": "Im Dualen Studium zahlst Du 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
@@ -293,18 +286,20 @@
         },
         {
           "id": "s20",
-          "text": "Im Fernstudium dauert Teilzeit II länger als Vollzeit, kostet aber regulär weniger im Monat.",
+          "text": "Im Fernstudium dauert Teilzeit länger als Vollzeit, der reguläre Monatspreis ist dafür niedriger.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
           ]
         },
         {
           "id": "s21",
-          "text": "Du kannst Dein Studium im Fach Gesundheitsmanagement auch über Stipendien finanzieren, etwa das IU Stipendium.",
+          "text": "Beim Finanzieren können auch eigene Stipendien der IU helfen, wie das IU Stipendium.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
@@ -362,35 +357,42 @@
       "sentences": [
         {
           "id": "s22",
-          "text": "Auch ohne Abitur kannst Du oft aufgrund Deiner beruflichen Qualifikation in den Bachelor einsteigen.",
+          "text": "Mit Abitur oder Fachabitur steigst Du ins Fernstudium ohne Prüfung ein.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
           ]
         },
         {
           "id": "s23",
-          "text": "Im Fernstudium genügt dafür eine mindestens zweijährige Berufsausbildung mit anschließend mindestens drei Jahren Berufserfahrung in Vollzeit.",
+          "text": "Ins Duale Studium kannst Du damit direkt zugelassen werden.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
           ]
         },
         {
           "id": "s24",
-          "text": "Alternativ zählt im Fernstudium ein Meisterbrief oder eine Aufstiegsfortbildung.",
+          "text": "Im Fernstudium kannst Du Gesundheitsmanagement ohne Abitur studieren, etwa mit Meisterbrief oder Aufstiegsfortbildung.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389"
           ]
         },
         {
           "id": "s25",
-          "text": "Im Dualen Studium ist ohne (Fach-)Abitur etwa ein Einstieg mit Meister:innenbrief möglich.",
+          "text": "Im Dualen Studium zählt auch eine mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
             "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+          ]
+        },
+        {
+          "id": "s26",
+          "text": "Diese Erfahrung sammelst Du für das Duale Studium im erlernten Beruf.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
           ]
         }
       ],
@@ -401,24 +403,31 @@
       "heading": "Was lernst Du im Studium Gesundheitsmanagement?",
       "sentences": [
         {
-          "id": "s26",
-          "text": "Medizin für Nichtmediziner:innen, Recht im Gesundheitswesen und E-Health gehören zu den Inhalten.",
+          "id": "s27",
+          "text": "Medizin für Nichtmediziner:innen und Recht im Gesundheitswesen gehören zu den Inhalten.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
           ]
         },
         {
-          "id": "s27",
-          "text": "Dazu kommen etwa Projektmanagement, Marketing sowie Ökonomie und Markt.",
+          "id": "s28",
+          "text": "Du lernst auch ökonomische Grundlagen, Qualitätsmanagement und Personalwesen kennen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
-            "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c"
+            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021"
           ]
         },
         {
-          "id": "s28",
+          "id": "s29",
+          "text": "Dazu kommen Kenntnisse über digitale Business-Modelle und Abrechnungssysteme.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d"
+          ]
+        },
+        {
+          "id": "s30",
           "text": "In höheren Semestern kannst Du einen fachlichen Schwerpunkt wählen.",
           "type": "fact",
           "fact_ids": [
@@ -426,16 +435,8 @@
           ]
         },
         {
-          "id": "s29",
-          "text": "In den Wahlpflichtbereichen A, B und C wählst Du jeweils zwei Module.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_specialisations_all_94dfa9"
-          ]
-        },
-        {
-          "id": "s30",
-          "text": "Im Fernstudium ist außerdem ein Auslandssemester optional.",
+          "id": "s31",
+          "text": "Im Fernstudium ist außerdem ein Auslandssemester optional möglich.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_semester_abroad_Fernstudium_48a7b8"
@@ -449,27 +450,27 @@
       "heading": "Ist das Studium Gesundheitsmanagement anerkannt?",
       "sentences": [
         {
-          "id": "s31",
-          "text": "180 ECTS-Punkte umfasst der Bachelor im Fernstudium.",
+          "id": "s32",
+          "text": "Das Fernstudium umfasst 180 ECTS-Punkte und führt zum B.A.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e"
           ]
         },
         {
-          "id": "s32",
-          "text": "Im Dualen Studium sind es 180 oder 210 ECTS-Punkte, je nach Studienmodell.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367"
-          ]
-        },
-        {
           "id": "s33",
-          "text": "Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+          "text": "Laut Kultusministerkonferenz rechnet man je ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
           "type": "fact",
           "fact_ids": [
             "term:ects"
+          ]
+        },
+        {
+          "id": "s34",
+          "text": "Beim Dualen Studium sind es 180 oder 210 ECTS-Punkte, je nach Studienmodell.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367"
           ]
         }
       ],
@@ -486,48 +487,41 @@
       "heading": "Häufige Fragen",
       "sentences": [
         {
-          "id": "s36",
-          "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
-          ]
-        },
-        {
           "id": "s37",
-          "text": "Ins Fernstudium steigst Du mit Hochschulreife oder Fachhochschulreife sofort und ohne Prüfung ein.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
-          ]
-        },
-        {
-          "id": "s45",
-          "text": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+          "text": "Mit allgemeiner Hochschulreife oder Fachhochschulreife kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
           ]
         },
         {
-          "id": "s46",
-          "text": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
+          "id": "s38",
+          "text": "Im Fernstudium berechtigt auch die fachgebundene Hochschulreife zum Einstieg ohne Prüfung.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
           ]
         },
         {
-          "id": "s47",
-          "text": "Zu den Inhalten zählen unter anderem Medizin für Nichtmediziner:innen sowie Gesundheit und Prävention.",
+          "id": "s39",
+          "text": "Ja, im Fernstudium in Vollzeit sind es regulär 399 € monatlich.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78"
+          ]
+        },
+        {
+          "id": "s40",
+          "text": "Im Fernstudium kostet Teilzeit I regulär 344 € und Teilzeit II regulär 259 € monatlich.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
           ]
         },
         {
           "id": "s48",
-          "text": "Es gibt auch Module wie “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”.",
+          "text": "Module sind zum Beispiel “Ökonomie und Markt”, “Marketing” und “Interkulturelle und ethische Handlungskompetenzen”.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c"
@@ -535,32 +529,48 @@
         },
         {
           "id": "s49",
-          "text": "Ja, im Fernstudium ist das etwa mit einem Meisterbrief oder einer Aufstiegsfortbildung möglich.",
+          "text": "Weitere Inhalte sind unter anderem E-Health, Projektmanagement sowie Gesundheit und Prävention.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389"
+            "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123"
           ]
         },
         {
           "id": "s50",
-          "text": "Im Dualen Studium zählt auch eine mindestens zweijährige Berufsausbildung mit mindestens drei Jahren Berufserfahrung im erlernten Beruf.",
+          "text": "Ja, viele ohne Abitur können aufgrund ihrer beruflichen Qualifikation ins Bachelorprogramm einsteigen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+            "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
           ]
         },
         {
           "id": "s51",
-          "text": "Im Fernstudium zahlst Du regulär zwischen 259 € und 399 € im Monat, je nach Zeitmodell.",
+          "text": "Im Fernstudium reicht eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
-            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78"
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
           ]
         },
         {
           "id": "s52",
-          "text": "Im Dualen Studium zahlst Du 0€, weil Dein Praxispartner die Gebühren trägt.",
+          "text": "Alternativ wird im Fernstudium ein Meisterbrief oder eine Aufstiegsfortbildung akzeptiert.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+          ]
+        },
+        {
+          "id": "s53",
+          "text": "Das Fernstudium kostet regulär zwischen 259 € und 399 € monatlich, je nach Zeitmodell.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+            "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
+          ]
+        },
+        {
+          "id": "s54",
+          "text": "Für das Duale Studium zahlst Du selbst 0€, weil der Praxispartner die Gebühren trägt.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
@@ -571,36 +581,37 @@
         {
           "question": "Wer kann an der IU studieren?",
           "sentence_ids": [
-            "s36",
-            "s37"
+            "s37",
+            "s38"
           ]
         },
         {
-          "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+          "question": "Gibt es Studiengebühren? Wer zahlt diese?",
           "sentence_ids": [
-            "s45",
-            "s46"
+            "s39",
+            "s40"
           ]
         },
         {
           "question": "Was beinhaltet das Studium Gesundheitsmanagement?",
           "sentence_ids": [
-            "s47",
-            "s48"
+            "s48",
+            "s49"
           ]
         },
         {
           "question": "Kann ich Gesundheitsmanagement ohne Abitur studieren?",
           "sentence_ids": [
-            "s49",
-            "s50"
+            "s50",
+            "s51",
+            "s52"
           ]
         },
         {
           "question": "Was kostet das Studium Gesundheitsmanagement?",
           "sentence_ids": [
-            "s51",
-            "s52"
+            "s53",
+            "s54"
           ]
         }
       ],
@@ -641,11 +652,12 @@
   },
   "faq_plan": [
     {
-      "id": "q_8b72b87dc663#2",
-      "question": "Welche Voraussetzungen gelten für ein Fernstudium im Gesundheitsmanagement mit Pflegeausbildung ohne (Fach-)Abitur?",
+      "id": "q_3afb5fcdd6c5",
+      "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
       ]
     },
     {
@@ -657,34 +669,34 @@
       ]
     },
     {
-      "id": "q_cb68f5bfdcb8",
-      "question": "Was bringt mir die Anerkennung meiner Vorleistungen?",
+      "id": "q_2ca708295dea",
+      "question": "Gibt es Studiengebühren? Wer zahlt diese?",
       "fact_ids": [
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d",
-        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59293_career_pay_all_fedc88",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_next_degree_all_859bc8",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_next_degree_all_446c9b"
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63"
       ]
     },
     {
-      "id": "q_4d926a649775",
-      "question": "Ich bin unsicher bei der Studienwahl. Wer kann mir helfen?",
+      "id": "q_bbd1817df5d3",
+      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen?",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
       ]
     },
     {
-      "id": "q_67b9f1e2dc5d",
-      "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+      "id": "q_65fae8d3a341",
+      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen? Gibt es einen NC?",
       "fact_ids": [
-        "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
       ]
     },
     {
-      "id": "q_e6c8c1577dd6",
-      "question": "Was ist der Bewerbungsmappengenerator?",
+      "id": "q_20a5da70ccbd",
+      "question": "Wie funktioniert das Bewerbungsverfahren? Gibt es Fristen?",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
@@ -703,12 +715,10 @@
       ]
     },
     {
-      "id": "q_3afb5fcdd6c5",
-      "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+      "id": "q_3ac7f2962bb3",
+      "question": "Wie kann ich mich auf die Bewerbungen bei einem Praxisunternehmen vorbereiten?",
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd"
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_practice_Fernstudium_a66cd1"
       ]
     },
     {
@@ -722,7 +732,7 @@
   ],
   "hero": {
     "hook": {
-      "text": "Du interessierst Dich für Gesundheitsmanagement? Dann schau Dich hier in Ruhe um."
+      "text": "Interessierst Du Dich für Gesundheitsmanagement?"
     },
     "chips": [
       {
@@ -730,6 +740,13 @@
         "value": "Bachelor of Arts (B.A.)",
         "fact_ids": [
           "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
+        ]
+      },
+      {
+        "label": "Kosten",
+        "value": "0 € im Dualen Studium",
+        "fact_ids": [
+          "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
         ]
       }
     ],
@@ -739,7 +756,11 @@
         "fact_id": "f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
         "label": "Award Top Hochschule 2026"
       }
-    ]
+    ],
+    "note": {
+      "text": "Fernstudium: 1 Monat unverbindlich testen",
+      "fact_id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e"
+    }
   },
   "model_cards": [
     {
@@ -748,18 +769,21 @@
       "what": "Lehrveranstaltungen an zwei Tagen pro Woche vor Ort, vereinzelt online",
       "who": "",
       "bullets": [
-        "1. April und 1. Oktober"
+        "1. April und 1. Oktober",
+        "0€ für Studierende; Praxispartner übernimmt Studiengebühren"
       ],
       "image": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
       ],
       "what_id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
       "who_id": null,
       "bullet_ids": [
-        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
       ]
     },
     {
@@ -788,7 +812,32 @@
   ],
   "interactive": {
     "kind": "finder",
-    "questions": []
+    "questions": [
+      {
+        "id": "work",
+        "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+        "options": [
+          {
+            "label": "Ja",
+            "models": [
+              "Duales Studium"
+            ]
+          },
+          {
+            "label": "Nein",
+            "models": [
+              "Duales Studium",
+              "Fernstudium"
+            ]
+          }
+        ],
+        "fact_ids": [
+          "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+          "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+          "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+        ]
+      }
+    ]
   },
   "cost_time": {
     "rows": [
@@ -867,7 +916,7 @@
     },
     {
       "role": "Referent:in bei Ärzte- und Pflegekammern oder Sozial- und Gesundheitsämtern/-ministerien",
-      "text": "Deine Expertise im Projektmanagement und Datenhandling wird zum Nährboden für eine bessere Gesundheitspolitik. Im Dialog mit Profis aus dem Gesundheitswesen bringst Du innovative Konzepte auf den Weg und stellst sicher, dass die Weichen für eine zukunftsfeste Versorgung richtig gestellt sind.",
+      "text": "Die Gesundheitsbranche befindet sich stets im Wandel – als Referent:in bist Du der Dreh- und Angelpunkt für frische Ideen und die Umsetzung neuester Gesetzesänderungen. Deine Expertise im Projektmanagement und Datenhandling wird zum Nährboden für eine bessere Gesundheitspolitik.",
       "image": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0"
@@ -875,7 +924,7 @@
     },
     {
       "role": "Angestellte:r in der ambulanten und stationären Pflege",
-      "text": "In der ambulanten und stationären Pflege legst Du den Grundstein für qualitativ hochwertige Betreuung und sorgst für eine Umgebung, in der sich sowohl Klient:innen als auch Mitarbeitende wohlfühlen. Mit gesetzlicher Expertise und organisatorischem Geschick kümmerst Du Dich um reibungslose Abläufe und trägst rechtliche Verantwortung.",
+      "text": "In der ambulanten und stationären Pflege legst Du den Grundstein für qualitativ hochwertige Betreuung und sorgst für eine Umgebung, in der sich sowohl Klient:innen als auch Mitarbeitende wohlfühlen. Mit gesetzlicher Expertise und organisatorischem Geschick kümmerst Du Dich um reibungslose Abläufe und trägst rechtliche Verantwortung. Bereite Dich darauf vor, die Zukunft des Pflegesektors aktiv mitzugestalten.",
       "image": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa"
@@ -925,16 +974,19 @@
         "group": "interest",
         "alternatives": {
           "default": {
-            "text": "Du interessierst Dich für Gesundheitsmanagement? Dann schau Dich hier in Ruhe um."
+            "text": "Interessierst Du Dich für Gesundheitsmanagement?"
+          },
+          "no_abitur": {
+            "text": "Möchtest Du Gesundheitsmanagement ohne Abitur studieren?"
           },
           "working_professional": {
-            "text": "Du hast einen Job und willst tiefer in die Organisation des Gesundheitswesens einsteigen?"
+            "text": "Möchtest Du neben Deinem Job studieren?"
           },
           "career_changer": {
-            "text": "Neue Richtung gesucht? Dann schau Dir Gesundheitsmanagement in Ruhe an."
+            "text": "Suchst Du eine neue berufliche Richtung?"
           },
           "cost": {
-            "text": "Gesundheitsmanagement im Studium: Welche Kosten kommen auf Dich zu, und wie finanzierst Du sie?"
+            "text": "Fragst Du Dich, welche Kosten auf Dich zukommen?"
           }
         }
       },
@@ -946,7 +998,70 @@
             "preset": {},
             "block": {
               "kind": "finder",
-              "questions": []
+              "questions": [
+                {
+                  "id": "work",
+                  "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+                  "options": [
+                    {
+                      "label": "Ja",
+                      "models": [
+                        "Duales Studium"
+                      ]
+                    },
+                    {
+                      "label": "Nein",
+                      "models": [
+                        "Duales Studium",
+                        "Fernstudium"
+                      ]
+                    }
+                  ],
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+                    "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+                  ]
+                }
+              ]
+            }
+          },
+          "no_abitur": {
+            "kind": "finder",
+            "preset": {
+              "abitur": "nein"
+            },
+            "block": {
+              "kind": "finder",
+              "questions": [
+                {
+                  "id": "work",
+                  "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+                  "options": [
+                    {
+                      "label": "Ja",
+                      "models": [
+                        "Duales Studium"
+                      ]
+                    },
+                    {
+                      "label": "Nein",
+                      "models": [
+                        "Duales Studium",
+                        "Fernstudium"
+                      ]
+                    }
+                  ],
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+                    "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+                  ]
+                }
+              ],
+              "preset": {
+                "abitur": "nein"
+              }
             }
           },
           "working_professional": {
@@ -956,7 +1071,32 @@
             },
             "block": {
               "kind": "finder",
-              "questions": [],
+              "questions": [
+                {
+                  "id": "work",
+                  "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+                  "options": [
+                    {
+                      "label": "Ja",
+                      "models": [
+                        "Duales Studium"
+                      ]
+                    },
+                    {
+                      "label": "Nein",
+                      "models": [
+                        "Duales Studium",
+                        "Fernstudium"
+                      ]
+                    }
+                  ],
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+                    "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+                  ]
+                }
+              ],
               "preset": {
                 "working": "ja"
               }
@@ -967,7 +1107,32 @@
             "preset": {},
             "block": {
               "kind": "finder",
-              "questions": [],
+              "questions": [
+                {
+                  "id": "work",
+                  "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+                  "options": [
+                    {
+                      "label": "Ja",
+                      "models": [
+                        "Duales Studium"
+                      ]
+                    },
+                    {
+                      "label": "Nein",
+                      "models": [
+                        "Duales Studium",
+                        "Fernstudium"
+                      ]
+                    }
+                  ],
+                  "fact_ids": [
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+                    "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+                    "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+                  ]
+                }
+              ],
               "preset": {}
             }
           },
@@ -1004,7 +1169,32 @@
         "arm_blocks": {
           "finder": {
             "kind": "finder",
-            "questions": []
+            "questions": [
+              {
+                "id": "work",
+                "text": "Willst Du während des Studiums in einem Unternehmen arbeiten?",
+                "options": [
+                  {
+                    "label": "Ja",
+                    "models": [
+                      "Duales Studium"
+                    ]
+                  },
+                  {
+                    "label": "Nein",
+                    "models": [
+                      "Duales Studium",
+                      "Fernstudium"
+                    ]
+                  }
+                ],
+                "fact_ids": [
+                  "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+                  "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+                  "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893"
+                ]
+              }
+            ]
           },
           "calculator": {
             "kind": "calculator",
@@ -1080,6 +1270,13 @@
       }
     },
     "rules": {
+      "no_abitur": {
+        "move_up": "admission",
+        "model_first": [
+          "Duales Studium",
+          "Fernstudium"
+        ]
+      },
       "working_professional": {
         "move_up": "cost_time",
         "model_first": [
@@ -1106,10 +1303,6 @@
       {
         "interest": "first_degree",
         "reason": "fact admission_first_degree missing"
-      },
-      {
-        "interest": "no_abitur",
-        "reason": "hook failed: framing_has_claim: 'Dann schau auf Deinen beruflichen Weg' suggests your work history can get you admitted, which is an admission claim; keep it a pure question or invitation."
       }
     ],
     "steps": {
@@ -1156,7 +1349,12 @@
       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Virtuelles-Duales-Studium_571bf3": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594": "2026-12-07",
+      "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021": "2026-12-07",
+      "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_specialisations_all_2e9182": "2026-12-07",
+      "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_e3da4d": "2026-12-07",
+      "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_c9dd67": "2026-12-07",
+      "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_specialisations_all_ac0eec": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Vollzeit_eca776": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8": "2026-12-07",
@@ -1191,7 +1389,9 @@
       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9": "2026-12-05",
       "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76": "2026-12-05",
       "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577": "2026-12-07",
-      "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_2072c9": "2026-12-07",
+      "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_66b432": "2026-12-07",
       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19": "2026-12-07",
       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a": "2026-12-07",
@@ -1243,11 +1443,11 @@
   ],
   "faq_left_out": [],
   "faq_removed": [
-    "q_8b72b87dc663#2",
-    "q_cb68f5bfdcb8",
-    "q_4d926a649775",
-    "q_67b9f1e2dc5d",
-    "q_e6c8c1577dd6"
+    "q_3afb5fcdd6c5",
+    "q_bbd1817df5d3",
+    "q_65fae8d3a341",
+    "q_20a5da70ccbd",
+    "q_3ac7f2962bb3"
   ],
   "study_models": [
     {

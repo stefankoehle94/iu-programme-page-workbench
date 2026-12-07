@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "price",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+    "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
+    "value": "42 Monate (Vollzeit)"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Gleichzeitig erlernst Du fundiertes psychologisches Wissen und erhältst einen Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing",
+    "value": "Psychologisches Wissen sowie Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie",
+    "value": "Psychologie der Personalauswahl und -analyse; Organisationsentwicklung und digitaler Wandel; Marktforschung und Konsumentenpsychologie (eine wählbar)"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "379 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "329 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl."
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "249 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
+  },
+  {
+    "field": "trial_month",
+    "model": null,
+    "value": "1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums",
+    "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst."
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "36 Monate",
+    "quote": "Vollzeit 36 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "48 Monate",
+    "quote": "Teilzeit I 48 Monate"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "72 Monate",
+    "quote": "Teilzeit II 72 Monate"
+  },
+  {
+    "field": "ects",
+    "model": null,
+    "value": "180 ECTS",
+    "quote": "B.Sc., 180 ECTS-Punkte"
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "Psychologische Grundlagen, Statistik, Diagnostik, empirische Forschung, Wahlpflichtmodule",
+    "quote": "Du lernst psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung kennen und kannst Dein Profil mit Wahlpflichtmodulen individuell schärfen."
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "Pflichtpraktikum im 5. Semester",
+    "quote": "Es beinhaltet ein Pflichtpraktikum (5. Semester)"
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "Praxisprojekt im Umfang von 300 h",
+    "quote": "musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren."
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "Seminar „Experimentelle Forschung“ teilweise in Präsenz",
+    "quote": "Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt."
+  },
+  {
+    "field": "specialisations",
+    "model": null,
+    "value": "z. B. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie",
+    "quote": "zum Beispiel in Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie oder Sportpsychologie"
+  },
+  {
+    "field": "specialisations",
+    "model": null,
+    "value": "z. B. Sportpsychologie, Digital Mental Health, Kriminal-, Forensische- & Verkehrspsychologie",
+    "quote": "zahlreiche praxisnahe Vertiefungen, z. B. Sportpsychologie, Digital Mental Health oder Kriminal-, Forensische- & Verkehrspsychologie."
+  }
+]

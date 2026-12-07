@@ -3,8 +3,8 @@
   "tldr": [
     "Main keyword \"bwl studieren\" (9900 searches per month): Picked as primary.",
     "First deciding question: \"Was machst Du nach dem Studium Betriebswirtschaftslehre?\".",
-    "Facts: 42 used, 60 usable, 8 gaps.",
-    "Score 93 (quality 90, SEO 100, target 80): auto_released.",
+    "Facts: 43 used, 68 usable, 8 gaps.",
+    "Score 91.4 (quality 87.8, SEO 100, target 80): auto_released.",
     "Open exception: none."
   ],
   "keywords": [
@@ -196,7 +196,6 @@
       "question": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a"
       ]
@@ -242,8 +241,8 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_locations_Duales-Studium_ce548d"
       ],
       "chosen": {
@@ -259,14 +258,14 @@
             "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin"
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
-            "field": "study_start",
-            "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober"
-          },
-          {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
             "field": "trial_month",
             "quote": "Starte heute & teste uns 1 Monat unverbindlich"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
+            "field": "study_start",
+            "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober"
           },
           {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_locations_Duales-Studium_ce548d",
@@ -290,8 +289,8 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_practice_Fernstudium_555251"
       ],
       "chosen": {
@@ -307,14 +306,14 @@
             "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort – vereinzelt auch online per Live-Videokonferenz."
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
-            "field": "learning_method",
-            "quote": "arbeitest Du mit wirtschaftlichen Fallstudien, Analysen, Projektaufgaben und dem Transfer auf reale Unternehmensfragen"
-          },
-          {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a",
             "field": "study_models",
             "quote": "IU Fernstudium | Bachelor Betriebswirtschaftslehre"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
+            "field": "learning_method",
+            "quote": "arbeitest Du mit wirtschaftlichen Fallstudien, Analysen, Projektaufgaben und dem Transfer auf reale Unternehmensfragen"
           },
           {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_practice_Fernstudium_555251",
@@ -336,17 +335,16 @@
       "question": "Was kostet das Studium Betriebswirtschaftslehre und wie lange dauert es?",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_1695c4",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-Studium_599ae3",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-myStudium_599ae3"
       ],
       "chosen": {
@@ -357,24 +355,34 @@
             "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_1695c4",
-            "field": "funding",
-            "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+            "field": "price",
+            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
-            "field": "duration",
-            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+            "field": "price",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
-            "field": "duration",
-            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+            "field": "price",
+            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
             "field": "duration",
-            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
+            "quote": "Vollzeit 36 Monate Höheres Lerntempo"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+            "field": "duration",
+            "quote": "Teilzeit I 48 Monate"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+            "field": "duration",
+            "quote": "Teilzeit II 72 Monate"
           },
           {
             "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
@@ -392,24 +400,9 @@
             "quote": "Studienbeginn 2x im Jahr möglich: 1. April 1. Oktober"
           },
           {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
-            "field": "price",
-            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl."
-          },
-          {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab",
             "field": "study_start",
             "quote": "Start ab heute mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-            "field": "price",
-            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
-            "field": "price",
-            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
           },
           {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-myStudium_599ae3",
@@ -431,24 +424,25 @@
       "why": "answers deciding question #4 in config order",
       "question": "Kann ich Betriebswirtschaftslehre studieren?",
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
         "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
-        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
       ],
       "chosen": {
         "facts": [
           {
-            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-            "field": "admission_abitur",
-            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
-          },
-          {
             "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
             "field": "admission_abitur",
             "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
+          },
+          {
+            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+            "field": "admission_abitur",
+            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
           },
           {
             "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
@@ -461,14 +455,19 @@
             "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
           },
           {
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+            "field": "admission_ohne_abitur",
+            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
+          },
+          {
+            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+            "field": "admission_ohne_abitur",
+            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
+          },
+          {
             "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
             "field": "admission_ohne_abitur",
             "quote": "Ohne (Fach-)Abitur ist ein Einstieg möglich, wenn Du eine der folgenden Voraussetzungen erfüllst: abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf"
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
-            "field": "admission_ohne_abitur",
-            "quote": "abgeschlossene mindestens zweijährige Berufsausbildung* mindestens drei Jahre Berufserfahrung** im erlernten Beruf"
           }
         ],
         "keywords": [
@@ -488,6 +487,9 @@
       "question": "Was lernst Du im Studium Betriebswirtschaftslehre?",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_contents_all_449bce",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_2f5f9b",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_b51b86",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_specialisations_all_08ef38"
       ],
       "chosen": {
@@ -496,6 +498,21 @@
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_contents_all_449bce",
             "field": "contents",
             "quote": "Du erlangst sowohl ein breites Fachwissen in wirtschaftswissenschaftlichen Grundlagen und Methoden als auch spezifisches Know-how in Themengebieten wie Nachhaltigkeit , Digitalisierung , Künstliche Intelligenz"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_2f5f9b",
+            "field": "contents",
+            "quote": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_b51b86",
+            "field": "contents",
+            "quote": "Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie Bürgerlichem und Wirtschaftsrecht"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979",
+            "field": "specialisations",
+            "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen"
           },
           {
             "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_specialisations_all_08ef38",
@@ -518,9 +535,9 @@
       "question": "Ist das Studium Betriebswirtschaftslehre anerkannt?",
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_ects_Fernstudium_04bb7e",
-        "term:ects",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-Studium_04bb7e",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d"
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d",
+        "term:ects"
       ],
       "chosen": {
         "facts": [
@@ -569,9 +586,8 @@
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
       ],
       "chosen": {
         "facts": [
@@ -586,19 +602,14 @@
             "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
+            "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd",
+            "field": "nc",
+            "quote": "Die IU verzichtet komplett auf einen Numerus Clausus (NC)."
+          },
+          {
             "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
             "field": "admission_ohne_abitur",
             "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
-          },
-          {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
-            "field": "admission_ohne_abitur",
-            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
-            "field": "admission_ohne_abitur",
-            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
           }
         ],
         "keywords": [],
@@ -671,8 +682,8 @@
       "value": "Praxispartner übernimmt die Studiengebühren",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "practice",
@@ -701,6 +712,22 @@
     {
       "field": "specialisations",
       "value": "Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
       "status": "auto_accepted",
       "used": true,
@@ -747,6 +774,46 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "Strategisches Controlling und internationale Rechnungslegung",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Controllingbereiche wie Einkauf, Produktion und Marketing",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
       "field": "study_start",
       "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium",
@@ -761,6 +828,14 @@
       "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
     },
     {
       "field": "specialisations",
@@ -812,7 +887,7 @@
     },
     {
       "field": "duration",
-      "value": "36 Monate",
+      "value": "36 Monate (Vollzeit)",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -820,7 +895,7 @@
     },
     {
       "field": "duration",
-      "value": "48 Monate",
+      "value": "48 Monate (Teilzeit I)",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -828,7 +903,7 @@
     },
     {
       "field": "duration",
-      "value": "72 Monate",
+      "value": "72 Monate (Teilzeit II)",
       "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -841,6 +916,30 @@
       "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Module u. a. Betriebswirtschaftslehre, Managerial Economics, Wirtschaftsmathematik, Projekt: Agiles Projektmanagement",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "contents",
+      "value": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "specialisations",
+      "value": "10 Spezialisierungen, z. B. Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business, Unternehmensführung",
+      "source": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "admission_abitur",
@@ -895,8 +994,8 @@
       "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
       "source": "src_iu-de_duales-studium_zulassung",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "admission_ohne_abitur",
@@ -2185,6 +2284,96 @@
       "step": "write"
     },
     {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 2, no unsupported claim, score 93.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "page:betriebswirtschaftslehre__overview",
+      "action": "built",
+      "reason": "all gates passed in round 2, no unsupported claim, score 93.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "page:betriebswirtschaftslehre__overview",
+      "action": "recheck",
+      "reason": "checks re-run without rewriting: 2 failed, 3 not run",
+      "step": "write"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979",
+      "action": "trim",
+      "reason": "The value says more than the quote: Wahl, eines. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_contents_all_547b5e",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_contents_all_d8d2b6",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_contents_all_94dfa9",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_proof_on_page: in all views: page text names a 'Quelle' | no_visitor_age: in all views: page: the age „25 Jahre alt“ of a person in „Ja, ein Einstieg ins Bachelorprogramm ist auch aufgrund beruflicher Qualifikatio“: name no age; ask in general | keyword_fit: keyword 'bwl studieren ohne abitur' missing at admission",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "support: s21: partly (The quote limits Fachabitur to 'schulischer und praktischer Teil'; add that condition.); s34: partly (doesn't answer the question: name the locations (e.g. from the Duales-Studium list) instead of the study models.); s41: partly (doesn't answer the question: general BAföG fact, nothing on funding for parents in the Fernstudium.) | coverage: recognition: no (Only ECTS numbers; the section never says whether the degree is state-recognised or accredited.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "coverage: recognition: no (Only ECTS numbers; the section never says whether the degree is state-recognised or accredited.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s34: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s41: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s46: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s47: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s48: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | coverage: recognition: no (Only ECTS numbers; the section never says whether the degree is state-recognised or accredited.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s34: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s41: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s46: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s47: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s48: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | coverage: recognition: no (Only ECTS numbers; the section never says whether the degree is state-recognised or accredited.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 6",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s34: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s41: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s46: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s47: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s48: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | coverage: recognition: no (Only ECTS numbers; the section never says whether the degree is state-recognised or accredited.)",
+      "step": "write"
+    },
+    {
       "subject": "routine pick decisions",
       "action": "pick",
       "reason": "15 routine pick decisions, not listed one by one",
@@ -2193,7 +2382,7 @@
     {
       "subject": "routine accept decisions",
       "action": "accept",
-      "reason": "57 routine accept decisions, not listed one by one",
+      "reason": "69 routine accept decisions, not listed one by one",
       "step": "summary"
     },
     {
@@ -2205,13 +2394,139 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„BWL studieren: Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.“ (round 1)",
+      "reason": "„BWL studieren: Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ (round 1)",
       "step": "build"
     },
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„BWL studieren: Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.“ (round 2)",
+      "reason": "„BWL studieren: Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ (round 2)",
+      "step": "build"
+    },
+    {
+      "subject": "meta_description",
+      "action": "pre-fix label_colon",
+      "reason": "„BWL studieren: Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ (round 3)",
+      "step": "build"
+    },
+    {
+      "subject": "meta_description",
+      "action": "pre-fix label_colon",
+      "reason": "„BWL studieren: Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s35",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s39",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s42",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s44",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s46",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s48",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "meta_description",
+      "action": "pre-fix label_colon",
+      "reason": "„BWL studieren: Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ → „Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s35",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s39",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s42",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s44",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s46",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s48",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s35",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s39",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s42",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s44",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s46",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s48",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
       "step": "build"
     },
     {
@@ -2223,7 +2538,7 @@
     {
       "subject": "page betriebswirtschaftslehre",
       "action": "auto_released",
-      "reason": "all gates passed in round 2, no unsupported claim, score 93.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "reason": "all gates passed in round 3, no unsupported claim, score 91.4 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
       "step": "build"
     }
   ],
@@ -2231,22 +2546,27 @@
     {
       "name": "claims_cited",
       "status": "pass",
-      "why": "38 sentences, 38 fact sentences"
+      "why": "37 sentences, 37 fact sentences"
     },
     {
       "name": "facts_allowed",
       "status": "pass",
-      "why": "42 cited fact ids"
+      "why": "43 cited fact ids"
+    },
+    {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
     },
     {
       "name": "numbers_in_facts",
       "status": "pass",
-      "why": "38 sentences + title/meta + 4 fact-box values"
+      "why": "37 sentences + title/meta + 3 fact-box values"
     },
     {
       "name": "no_unsupported",
       "status": "pass",
-      "why": "66 judge verdicts on facts"
+      "why": "64 judge verdicts on facts"
     },
     {
       "name": "no_proof_on_page",
@@ -2461,7 +2781,7 @@
     {
       "name": "top_facts",
       "status": "pass",
-      "why": "5 top facts against 84 facts"
+      "why": "5 top facts against 95 facts"
     },
     {
       "name": "keyword_fit",
@@ -2476,12 +2796,12 @@
     {
       "name": "score:coverage",
       "status": "scored",
-      "why": "0.917 × 0.3 = 27.5 points, lost 2.5"
+      "why": "0.833 × 0.3 = 25 points, lost 5"
     },
     {
       "name": "score:readability",
       "status": "scored",
-      "why": "0.627 × 0.2 = 12.5 points, lost 7.5"
+      "why": "0.639 × 0.2 = 12.8 points, lost 7.2"
     },
     {
       "name": "score:glossary",
@@ -2491,18 +2811,18 @@
     {
       "name": "score:total",
       "status": "scored",
-      "why": "0.7 × quality 90 + 0.3 × SEO 100 = 93 (target 80)"
+      "why": "0.7 × quality 87.8 + 0.3 × SEO 100 = 91.4 (target 80)"
     },
     {
       "name": "rationale",
       "status": "pass",
-      "why": "326 numbers, 5 TL;DR lines"
+      "why": "548 numbers, 5 TL;DR lines"
     }
   ],
   "feedback": [],
   "derived": [
     {
-      "value": 42,
+      "value": 43,
       "what": "facts used = distinct fact ids in report trace"
     },
     {
@@ -2538,7 +2858,7 @@
       "what": "count of routine 'pick' decisions in the decision log"
     },
     {
-      "value": 57,
+      "value": 69,
       "what": "count of routine 'accept' decisions in the decision log"
     },
     {
@@ -2554,20 +2874,20 @@
       "what": "support points lost = 100 × 0.4 − 40.0"
     },
     {
-      "value": 27.5,
-      "what": "coverage points = 100 × 0.917 × 0.3"
+      "value": 25.0,
+      "what": "coverage points = 100 × 0.833 × 0.3"
     },
     {
-      "value": 2.5,
-      "what": "coverage points lost = 100 × 0.3 − 27.5"
+      "value": 5.0,
+      "what": "coverage points lost = 100 × 0.3 − 25.0"
     },
     {
-      "value": 12.5,
-      "what": "readability points = 100 × 0.627 × 0.2"
+      "value": 12.8,
+      "what": "readability points = 100 × 0.639 × 0.2"
     },
     {
-      "value": 7.5,
-      "what": "readability points lost = 100 × 0.2 − 12.5"
+      "value": 7.2,
+      "what": "readability points lost = 100 × 0.2 − 12.8"
     },
     {
       "value": 10.0,

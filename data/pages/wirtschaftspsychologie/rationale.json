@@ -3,8 +3,8 @@
   "tldr": [
     "Main keyword \"wirtschaftspsychologie studieren\" (5400 searches per month): Picked as primary.",
     "First deciding question: \"Was machst Du nach dem Studium Wirtschaftspsychologie?\".",
-    "Facts: 39 used, 59 usable, 9 gaps.",
-    "Score 92.6 (quality 89.5, SEO 100, target 80): auto_released.",
+    "Facts: 35 used, 63 usable, 9 gaps.",
+    "Score 91.5 (quality 87.8, SEO 100, target 80): auto_released.",
     "Open exception: none."
   ],
   "keywords": [
@@ -196,7 +196,6 @@
       "question": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_degree_all_7cc5db",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
@@ -208,34 +207,22 @@
       "why": "answers deciding question #1 in config order",
       "question": "Was machst Du nach dem Studium Wirtschaftspsychologie?",
       "fact_ids": [
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_a4afa9",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_d91a9b",
         "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd",
         "term:median"
       ],
       "chosen": {
         "facts": [
           {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_dcab3f",
+            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_a4afa9",
+            "field": "career_fields",
+            "quote": "Sie entwickeln Marktforschungsprojekte, untersuchen das Konsumverhalten von Zielgruppen und passen Marketing- und Vertriebsmaßnahmen an."
+          },
+          {
+            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_d91a9b",
             "field": "career_fields",
             "quote": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor."
-          },
-          {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_be431b",
-            "field": "career_fields",
-            "quote": "In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an Hochschulen ."
-          },
-          {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_9a8ff3",
-            "field": "career_fields",
-            "quote": "In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an."
-          },
-          {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_career_fields_all_4bf8ff",
-            "field": "career_fields",
-            "quote": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an."
           },
           {
             "id": "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59555_career_pay_all_7744fd",
@@ -304,8 +291,6 @@
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_practice_Fernstudium_035af3",
-        "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062",
-        "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61"
       ],
       "chosen": {
@@ -326,16 +311,6 @@
             "quote": "Praktikum: Psychologische Anwendungsbereiche 30"
           },
           {
-            "id": "f_src_iu-de_duales-studium_faq_learning_method_Duales-Studium_bb4062",
-            "field": "learning_method",
-            "quote": "Deine Lehrveranstaltungen finden grundsätzlich an einem IU Campus statt. Du lernst vor Ort – mit festem strukturiertem Wochenplan und festen Terminen."
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_studienmodell_learning_method_Duales-Studium_5d3d2c",
-            "field": "learning_method",
-            "quote": "Überwiegender Anteil synchroner Präsenzlehre am Campus; in den Spezialisierungen i.d.R live virtuelle Lehre und in den Wahlpflichtbereichen Fernstudienmodule"
-          },
-          {
             "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
             "field": "study_models",
             "quote": "Duales myStudium Wirtschaftspsychologie | Bachelor"
@@ -343,8 +318,7 @@
         ],
         "keywords": [
           "wirtschaftspsychologie duales studium",
-          "wirtschaftspsychologie fernstudium",
-          "wirtschaftspsychologie online studieren"
+          "wirtschaftspsychologie fernstudium"
         ],
         "guidelines": [],
         "heading_why": null
@@ -358,12 +332,12 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_start_Fernstudium_a028ab"
       ],
@@ -378,6 +352,21 @@
             "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_funding_Duales-Studium_9ccf48",
             "field": "funding",
             "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+            "field": "duration",
+            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+            "field": "duration",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+            "field": "duration",
+            "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
           },
           {
             "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
@@ -395,21 +384,6 @@
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
-            "field": "duration",
-            "quote": "Vollzeit 36 Monate"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
-            "field": "duration",
-            "quote": "Teilzeit I 48 Monate"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
-            "field": "duration",
-            "quote": "Teilzeit II 72 Monate"
-          },
-          {
             "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
             "field": "funding",
             "quote": "Die IU hält eigene Stipendien für Dich bereit, wie das IU Stipendium."
@@ -421,6 +395,7 @@
           }
         ],
         "keywords": [
+          "wirtschaftspsychologie teilzeit studieren",
           "Was kostet das Studium Wirtschaftspsychologie?",
           "wirtschaftspsychologie studium finanzieren"
         ],
@@ -439,8 +414,9 @@
       "fact_ids": [
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
         "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
       ],
       "chosen": {
         "facts": [
@@ -455,17 +431,24 @@
             "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
           },
           {
+            "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+            "field": "admission_ohne_abitur",
+            "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
+          },
+          {
             "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
             "field": "admission_ohne_abitur",
             "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
           },
           {
-            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
             "field": "admission_ohne_abitur",
-            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
+            "quote": "Ohne (Fach-)Abitur ist ein Einstieg möglich, wenn Du eine der folgenden Voraussetzungen erfüllst: abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf"
           }
         ],
-        "keywords": [],
+        "keywords": [
+          "wirtschaftspsychologie studieren ohne abitur"
+        ],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
           "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
@@ -555,12 +538,13 @@
       "fact_ids": [
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
         "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-        "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+        "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
       ],
       "chosen": {
         "facts": [
@@ -575,19 +559,29 @@
             "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
           },
           {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+            "field": "price",
+            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
+            "field": "price",
+            "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_nc_all_4fc3fd",
+            "field": "nc",
+            "quote": "Die IU verzichtet ganz bewusst auf einen Numerus Clausus (NC)."
+          },
+          {
             "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
             "field": "admission_ohne_abitur",
             "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
           },
           {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
             "field": "admission_ohne_abitur",
-            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
-            "field": "price",
-            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
+            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
           },
           {
             "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
@@ -598,11 +592,6 @@
             "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
             "field": "price",
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d",
-            "field": "price",
-            "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
           }
         ],
         "keywords": [],
@@ -695,6 +684,38 @@
       "note": "used on the page"
     },
     {
+      "field": "specialisations",
+      "value": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Psychologisches Wissen sowie Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
       "field": "study_models",
       "value": "Fernstudium in Vollzeit oder Teilzeit",
       "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
@@ -717,6 +738,22 @@
       "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "specialisations",
+      "value": "Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "practice",
@@ -752,7 +789,7 @@
     },
     {
       "field": "duration",
-      "value": "36 Monate (Vollzeit)",
+      "value": "36 Monate",
       "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -760,7 +797,7 @@
     },
     {
       "field": "duration",
-      "value": "48 Monate (Teilzeit I)",
+      "value": "48 Monate",
       "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -768,7 +805,7 @@
     },
     {
       "field": "duration",
-      "value": "72 Monate (Teilzeit II)",
+      "value": "72 Monate",
       "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
       "status": "auto_accepted",
       "used": true,
@@ -783,6 +820,30 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "Grundlagen Psychologie und Wirtschaft, dann Wirtschaftspsychologie",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "u. a. Personalwesen, psychologische Diagnostik, Konfliktmanagement, Projekte",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "specialisations",
+      "value": "z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung",
+      "source": "src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
       "field": "admission_abitur",
       "value": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
       "source": "src_iu-de_duales-studium_faq",
@@ -795,8 +856,8 @@
       "value": "mind. zweijährige Berufsausbildung und mind. drei Jahre Berufserfahrung im erlernten Beruf",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": false,
-      "note": "usable, not used by the writer"
+      "used": true,
+      "note": "used on the page"
     },
     {
       "field": "admission_ohne_abitur",
@@ -811,8 +872,8 @@
       "value": "Lehrveranstaltungen grundsätzlich am IU Campus, feste Termine",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "exam_format",
@@ -843,8 +904,8 @@
       "value": "Überwiegend synchrone Präsenzlehre am Campus; Spezialisierungen i.d.R. live virtuell, Wahlpflichtbereiche mit Fernstudienmodulen",
       "source": "src_iu-de_duales-studium_studienmodell",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "admission_abitur",
@@ -923,8 +984,8 @@
       "value": "alternativ Meisterbrief oder Aufstiegsfortbildung",
       "source": "src_iu-de_fernstudium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "exam_format",
@@ -1056,7 +1117,7 @@
     },
     {
       "field": "career_fields",
-      "value": "Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an",
+      "value": "Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "status": "auto_accepted",
       "used": true,
@@ -1064,7 +1125,7 @@
     },
     {
       "field": "career_fields",
-      "value": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.",
+      "value": "Personalwesen: Personalauswahl- und Recruitingsysteme, Aus- und Weiterbildungsmaßnahmen",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "status": "auto_accepted",
       "used": true,
@@ -1075,16 +1136,16 @@
       "value": "Erwachsenenbildung, Sozialberatung",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "career_fields",
-      "value": "Forschung: Verhalten von Menschen im wirtschaftlichen Umfeld untersuchen, Forschungsergebnisse veröffentlichen, an Hochschulen unterrichten",
+      "value": "Forschung, unterrichten an Hochschulen",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93879",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "public_funding",
@@ -1982,6 +2043,126 @@
       "step": "write"
     },
     {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 2, no unsupported claim, score 92.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "page:wirtschaftspsychologie__overview",
+      "action": "built",
+      "reason": "all gates passed in round 2, no unsupported claim, score 92.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_visitor_age: in all views: page: the age „25 Jahre alt“ of a person in „Ja, viele können aufgrund ihrer beruflichen Qualifikation auch ohne Abitur ins B“: name no age; ask in general | keyword_fit: keyword 'wirtschaftspsychologie duales studium' missing at models",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "support: s5: partly (The quotes name Personalwesen and Forschung but don't call them 'typische' Berufsfelder. Drop 'Typische' or write 'Berufsfelder sind zum Beispiel'.); s20: partly (The quote doesn't contain the name 'First Gen-Förderung', and it leaves out the condition the funding depends on. Drop the name or cite a fact that carries it and the condition.); s40: partly (doesn't answer the question: BAföG in general is not funding for parents in the Fernstudium. Answer with a fact about parents or drop the question.); s45: partly (doesn't answer the question: it describes the whole programme's content, not the Begleitveranstaltungen.); s46: partly (doesn't answer the question: the topics belong to the whole programme, not to the Begleitveranstaltungen.) | coverage: recognition: partly (Only gives 180 ECTS and the ECTS workload. Nothing on state recognition or accreditation of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "coverage: recognition: partly (Only gives 180 ECTS and the ECTS workload. Nothing on state recognition or accreditation of the degree.)",
+      "step": "write"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_specialisations_all_2e9182",
+      "action": "trim",
+      "reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_contents_all_ceec4d",
+      "action": "trim",
+      "reason": "The value says more than the quote: verbunden. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms_specialisations_all_121e92",
+      "action": "trim",
+      "reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_contents_all_c842f7",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "Every issue on the page is resolved or accepted, so it is released without a rebuild. Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "claims_cited: views no_abitur × exploring, no_abitur × comparing, no_abitur × deciding: hook:no_abitur: framing text carries a claim (judge): 'Wirtschaftspsychologie studieren ohne Abitur: Auch Dein beruflicher Weg kann zählen.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.); s3: partly (Marktforschung und Personalwesen sind belegt, „Typische“ steht in keinem Zitat. Das Wort streichen.); s10: partly (Online-Campus mit Lernmaterialien und Lehrveranstaltungen ist belegt, „online studieren“ sagt kein Zitat. Schreiben: „Im Fernstudium greifst Du im Online-Campus auf … zu.“); s16: partly (Das Zitat lässt Fachabitur nur mit schulischem und praktischem Teil gelten. Diese Bedingung ergänzen.); s35: partly (Das Zitat sagt „viele Interessent*innen“ haben die Möglichkeit, nicht alle. „für viele“ ergänzen.) | coverage: recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: admission: partly (Admission with and without Abitur is covered only for the Fernstudium. The duales Studium is missing from this section.); recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.) | keyword_fit: keyword 'wirtschaftspsychologie berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s34: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s36: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: admission: partly (Admission with and without Abitur is covered only for the Fernstudium. The duales Studium is missing from this section.); recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s34: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s35: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s36: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s37: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s38: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s39: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: admission: partly (Admission with and without Abitur is covered only for the Fernstudium. The duales Studium is missing from this section.); recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.); s20: partly (The quote asks for an 'abgeschlossene' Berufsausbildung. The sentence drops that condition, so write 'abgeschlossene mindestens zweijährige Berufsausbildung'.); s34: partly (Doesn't answer the question. It asks when fees are collected, and the sentence gives the amount. The regular price of 399 € itself is backed.); s35: partly (Doesn't answer the question. It asks when fees are collected, and the sentence gives the price (0 €). The 0 € itself is backed.); s36: partly (Doesn't answer the question about when fees are collected. It only gives the amount.); s37: partly (Doesn't answer the question about when fees are collected. It only gives the 0 € price.) | coverage: recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 6",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s27: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s28: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s31: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 7",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s27: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s28: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s31: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 8",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s27: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s28: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s31: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s32: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.'; in all views: s33: price sentence without 'regulär': 'An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.'; in all views: s34: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.' | support: s2: partly (Duales myStudium ist belegt. Das Vollzeit/Teilzeit-Zitat nennt aber kein „Fernstudium“. Zusätzlich den Fakt „IU Fernstudium | Bachelor Wirtschaftspsychologie“ zitieren.) | coverage: recognition: partly (Nennt nur 180 ECTS und deren Bedeutung, nichts zur staatlichen Anerkennung oder Akkreditierung.)",
+      "step": "write"
+    },
+    {
       "subject": "routine pick decisions",
       "action": "pick",
       "reason": "15 routine pick decisions, not listed one by one",
@@ -1990,7 +2171,7 @@
     {
       "subject": "routine accept decisions",
       "action": "accept",
-      "reason": "53 routine accept decisions, not listed one by one",
+      "reason": "66 routine accept decisions, not listed one by one",
       "step": "summary"
     },
     {
@@ -2002,11 +2183,11 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Wirtschaftspsychologie studieren: Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ → „Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ (round 1)",
+      "reason": "„Wirtschaftspsychologie studieren: Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ → „Du willst Wirtschaftspsychologie studieren? Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ (round 1)",
       "step": "build"
     },
     {
-      "subject": "s41",
+      "subject": "s34",
       "action": "pre-fix space_before_punctuation",
       "reason": "„Führung und Karriereplanung , Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel , Psychologie der Kaufentscheidung sowie Coaching und Personalentwicklung.“ → „Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung sowie Coaching und Personalentwicklung.“ (round 1)",
       "step": "build"
@@ -2014,29 +2195,29 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Wirtschaftspsychologie studieren: Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ → „Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ (round 2)",
+      "reason": "„Wirtschaftspsychologie studieren: Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ → „Du willst Wirtschaftspsychologie studieren? Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ (round 2)",
       "step": "build"
     },
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Wirtschaftspsychologie studieren: Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ → „Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ (round 3)",
+      "reason": "„Wirtschaftspsychologie studieren: Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ → „Du willst Wirtschaftspsychologie studieren? Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ (round 3)",
       "step": "build"
     },
     {
-      "subject": "s38",
+      "subject": "s35",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
       "step": "build"
     },
     {
-      "subject": "s40",
+      "subject": "s37",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
       "step": "build"
     },
     {
-      "subject": "s42",
+      "subject": "s39",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 3)",
       "step": "build"
@@ -2044,43 +2225,79 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Wirtschaftspsychologie studieren: Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ → „Du willst Wirtschaftspsychologie studieren? Erfahre, was Du im Studium lernst, was es kostet und welche Berufsfelder typisch sind.“ (round 4)",
+      "reason": "„Wirtschaftspsychologie studieren: Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ → „Du willst Wirtschaftspsychologie studieren? Lies, was Du lernst, welche Berufsfelder typisch sind und was für Kosten und Zulassung gilt.“ (round 4)",
       "step": "build"
     },
     {
-      "subject": "s38",
+      "subject": "s35",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
       "step": "build"
     },
     {
-      "subject": "s40",
+      "subject": "s37",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
       "step": "build"
     },
     {
-      "subject": "s42",
+      "subject": "s39",
       "action": "pre-fix per_month",
       "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 4)",
       "step": "build"
     },
     {
-      "subject": "s38",
+      "subject": "s28",
       "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
       "step": "build"
     },
     {
-      "subject": "s40",
+      "subject": "s32",
       "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
       "step": "build"
     },
     {
-      "subject": "s42",
+      "subject": "s34",
       "action": "pre-fix per_month",
-      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 5)",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 6)",
+      "step": "build"
+    },
+    {
+      "subject": "s28",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 7)",
+      "step": "build"
+    },
+    {
+      "subject": "s32",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 7)",
+      "step": "build"
+    },
+    {
+      "subject": "s34",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 7)",
+      "step": "build"
+    },
+    {
+      "subject": "s28",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 8)",
+      "step": "build"
+    },
+    {
+      "subject": "s32",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 8)",
+      "step": "build"
+    },
+    {
+      "subject": "s34",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € im Monat.“ (round 8)",
       "step": "build"
     },
     {
@@ -2092,7 +2309,7 @@
     {
       "subject": "page wirtschaftspsychologie",
       "action": "auto_released",
-      "reason": "all gates passed in round 2, no unsupported claim, score 92.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "reason": "all gates passed in round 5, no unsupported claim, score 91.5 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
       "step": "build"
     }
   ],
@@ -2100,22 +2317,27 @@
     {
       "name": "claims_cited",
       "status": "pass",
-      "why": "35 sentences, 35 fact sentences"
+      "why": "41 sentences, 41 fact sentences"
     },
     {
       "name": "facts_allowed",
       "status": "pass",
-      "why": "39 cited fact ids"
+      "why": "35 cited fact ids"
+    },
+    {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
     },
     {
       "name": "numbers_in_facts",
       "status": "pass",
-      "why": "35 sentences + title/meta + 5 fact-box values"
+      "why": "41 sentences + title/meta + 4 fact-box values"
     },
     {
       "name": "no_unsupported",
       "status": "pass",
-      "why": "58 judge verdicts on facts"
+      "why": "63 judge verdicts on facts"
     },
     {
       "name": "no_proof_on_page",
@@ -2330,7 +2552,7 @@
     {
       "name": "top_facts",
       "status": "pass",
-      "why": "5 top facts against 76 facts"
+      "why": "5 top facts against 85 facts"
     },
     {
       "name": "keyword_fit",
@@ -2340,7 +2562,7 @@
     {
       "name": "score:support",
       "status": "scored",
-      "why": "0.986 × 0.4 = 39.4 points, lost 0.6"
+      "why": "0.927 × 0.4 = 37.1 points, lost 2.9"
     },
     {
       "name": "score:coverage",
@@ -2350,7 +2572,7 @@
     {
       "name": "score:readability",
       "status": "scored",
-      "why": "0.627 × 0.2 = 12.5 points, lost 7.5"
+      "why": "0.661 × 0.2 = 13.2 points, lost 6.8"
     },
     {
       "name": "score:glossary",
@@ -2360,18 +2582,18 @@
     {
       "name": "score:total",
       "status": "scored",
-      "why": "0.7 × quality 89.5 + 0.3 × SEO 100 = 92.6 (target 80)"
+      "why": "0.7 × quality 87.8 + 0.3 × SEO 100 = 91.5 (target 80)"
     },
     {
       "name": "rationale",
       "status": "pass",
-      "why": "469 numbers, 5 TL;DR lines"
+      "why": "605 numbers, 5 TL;DR lines"
     }
   ],
   "feedback": [],
   "derived": [
     {
-      "value": 39,
+      "value": 35,
       "what": "facts used = distinct fact ids in report trace"
     },
     {
@@ -2407,7 +2629,7 @@
       "what": "count of routine 'pick' decisions in the decision log"
     },
     {
-      "value": 53,
+      "value": 66,
       "what": "count of routine 'accept' decisions in the decision log"
     },
     {
@@ -2415,12 +2637,12 @@
       "what": "count of routine 'merge' decisions in the decision log"
     },
     {
-      "value": 39.4,
-      "what": "support points = 100 × 0.986 × 0.4"
+      "value": 37.1,
+      "what": "support points = 100 × 0.927 × 0.4"
     },
     {
-      "value": 0.6,
-      "what": "support points lost = 100 × 0.4 − 39.4"
+      "value": 2.9,
+      "what": "support points lost = 100 × 0.4 − 37.1"
     },
     {
       "value": 27.5,
@@ -2431,12 +2653,12 @@
       "what": "coverage points lost = 100 × 0.3 − 27.5"
     },
     {
-      "value": 12.5,
-      "what": "readability points = 100 × 0.627 × 0.2"
+      "value": 13.2,
+      "what": "readability points = 100 × 0.661 × 0.2"
     },
     {
-      "value": 7.5,
-      "what": "readability points lost = 100 × 0.2 − 12.5"
+      "value": 6.8,
+      "what": "readability points lost = 100 × 0.2 − 13.2"
     },
     {
       "value": 10.0,

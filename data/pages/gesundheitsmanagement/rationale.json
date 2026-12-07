@@ -3,8 +3,8 @@
   "tldr": [
     "Main keyword \"gesundheitsmanagement studieren\" (4400 searches per month): Picked as primary.",
     "First deciding question: \"Was machst Du nach dem Studium Gesundheitsmanagement?\".",
-    "Facts: 41 used, 60 usable, 7 gaps.",
-    "Score 89.6 (quality 85.1, SEO 100, target 80): auto_released.",
+    "Facts: 42 used, 67 usable, 7 gaps.",
+    "Score 91.2 (quality 87.4, SEO 100, target 80): auto_released.",
     "Open exception: none."
   ],
   "keywords": [
@@ -162,7 +162,6 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171"
       ],
       "chosen": {
@@ -176,11 +175,6 @@
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
             "field": "study_models",
             "quote": "IU Duales Studium | Bachelor Gesundheitsmanagement"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
-            "field": "study_models",
-            "quote": "IU Fernstudium | Bachelor Gesundheitsmanagement"
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171",
@@ -202,7 +196,6 @@
       "question": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
@@ -221,7 +214,7 @@
       "question": "Was machst Du nach dem Studium Gesundheitsmanagement?",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_3f6577",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce",
         "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59293_career_pay_all_fedc88",
         "term:median"
       ],
@@ -233,7 +226,7 @@
             "quote": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation wahr."
           },
           {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d",
+            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce",
             "field": "career_fields",
             "quote": "Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden."
           },
@@ -259,28 +252,23 @@
       "why": "answers deciding question #2 in config order",
       "question": "Warum Gesundheitsmanagement an der IU?",
       "fact_ids": [
-        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_gesundheitsmanagement_locations_Duales-Studium_2a181f",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e"
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5"
       ],
       "chosen": {
         "facts": [
-          {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd",
-            "field": "nc",
-            "quote": "denn keiner unserer Studiengänge ist mit NC belegt."
-          },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_locations_Duales-Studium_2a181f",
             "field": "locations",
             "quote": "Im Dualen Studium kannst Du den Gesundheitsmanagement Bachelor vor Ort am IU Campus an folgenden Studienorten studieren: Hamburg, Leipzig, München."
           },
           {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
-            "field": "study_start",
-            "quote": "Studienstart 2x im Jahr möglich: 1. April 1. Oktober"
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_nc_all_4fc3fd",
+            "field": "nc",
+            "quote": "denn keiner unserer Studiengänge ist mit NC belegt."
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
@@ -291,6 +279,11 @@
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e",
             "field": "trial_month",
             "quote": "Starte heute & teste uns 1 Monat unverbindlich"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+            "field": "study_start",
+            "quote": "Studienstart 2x im Jahr möglich: 1. April 1. Oktober"
           }
         ],
         "keywords": [],
@@ -308,6 +301,7 @@
       "question": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893",
         "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_c53ba7",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_practice_Fernstudium_a66cd1"
@@ -318,6 +312,11 @@
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
             "field": "learning_method",
             "quote": "Theoretische Wissensvermittlung in Lehrveranstaltungen an zwei Tagen pro Woche in kleinen Gruppen vor Ort – vereinzelt auch online per Live-Videokonferenz."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+            "field": "study_models",
+            "quote": "IU Fernstudium | Bachelor Gesundheitsmanagement"
           },
           {
             "id": "f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893",
@@ -352,12 +351,12 @@
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab"
       ],
       "chosen": {
@@ -373,6 +372,11 @@
             "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
           },
           {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+            "field": "duration",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit"
+          },
+          {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
             "field": "duration",
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität"
@@ -383,6 +387,11 @@
             "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl."
           },
           {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+            "field": "price",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl."
+          },
+          {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
             "field": "price",
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl."
@@ -391,16 +400,6 @@
             "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
             "field": "funding",
             "quote": "Die IU hält eigene Stipendien für Dich bereit, wie das IU Stipendium."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
-            "field": "duration",
-            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
-            "field": "price",
-            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl."
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
@@ -424,43 +423,42 @@
       "why": "answers deciding question #4 in config order",
       "question": "Kann ich Gesundheitsmanagement studieren?",
       "fact_ids": [
-        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
       ],
       "chosen": {
         "facts": [
           {
-            "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-            "field": "admission_ohne_abitur",
-            "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
+            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+            "field": "admission_abitur",
+            "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
-            "field": "admission_ohne_abitur",
-            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
+            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+            "field": "admission_abitur",
+            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
           },
           {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
             "field": "admission_ohne_abitur",
-            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
-            "field": "admission_ohne_abitur",
-            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
+            "quote": "Dazu brauchst Du einfach nur: Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder"
           },
           {
             "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
             "field": "admission_ohne_abitur",
             "quote": "Ohne (Fach-)Abitur ist ein Einstieg möglich, wenn Du eine der folgenden Voraussetzungen erfüllst: abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf"
+          },
+          {
+            "id": "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
+            "field": "admission_ohne_abitur",
+            "quote": "abgeschlossene mindestens zweijährige Berufsausbildung* mindestens drei Jahre Berufserfahrung** im erlernten Beruf"
           }
         ],
         "keywords": [
-          "gesundheitsmanagement studieren ohne abitur",
-          "Kann ich Gesundheitsmanagement ohne Abitur studieren?"
+          "gesundheitsmanagement studieren ohne abitur"
         ],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
@@ -476,9 +474,9 @@
       "question": "Was lernst Du im Studium Gesundheitsmanagement?",
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_specialisations_all_2e9182",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_specialisations_all_94dfa9",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_semester_abroad_Fernstudium_48a7b8"
       ],
       "chosen": {
@@ -489,19 +487,19 @@
             "quote": "Inhalte des Studiums sind unter anderem Medizin für Nichtmediziner:innen , Recht im Gesundheitswesen , E-Health, Projektmanagement oder Gesundheit und Prävention"
           },
           {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021",
             "field": "contents",
-            "quote": "in Modulen wie “Medizin für Nichtmediziner:innen”, “Ökonomie und Markt”, “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”."
+            "quote": "ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d",
+            "field": "contents",
+            "quote": "Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme"
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_specialisations_all_2e9182",
             "field": "specialisations",
             "quote": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_specialisations_all_94dfa9",
-            "field": "specialisations",
-            "quote": "In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule."
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_semester_abroad_Fernstudium_48a7b8",
@@ -524,8 +522,8 @@
       "question": "Ist das Studium Gesundheitsmanagement anerkannt?",
       "fact_ids": [
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
-        "term:ects"
+        "term:ects",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367"
       ],
       "chosen": {
         "facts": [
@@ -569,12 +567,14 @@
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
-        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
         "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
+        "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
         "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441"
       ],
       "chosen": {
@@ -590,24 +590,14 @@
             "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
-            "field": "contents",
-            "quote": "Inhalte des Studiums sind unter anderem Medizin für Nichtmediziner:innen , Recht im Gesundheitswesen , E-Health, Projektmanagement oder Gesundheit und Prävention"
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+            "field": "price",
+            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
-            "field": "contents",
-            "quote": "in Modulen wie “Medizin für Nichtmediziner:innen”, “Ökonomie und Markt”, “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”."
-          },
-          {
-            "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
-            "field": "admission_ohne_abitur",
-            "quote": "Dazu brauchst Du einfach nur: Einen Meisterbrief oder Eine Aufstiegsfortbildung (z.B. als IHK-Fachwirt:in) oder"
-          },
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
-            "field": "admission_ohne_abitur",
-            "quote": "Ohne (Fach-)Abitur ist ein Einstieg möglich, wenn Du eine der folgenden Voraussetzungen erfüllst: abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf"
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+            "field": "price",
+            "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl."
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
@@ -615,9 +605,29 @@
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl."
           },
           {
-            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
-            "field": "price",
-            "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl."
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_53c17c",
+            "field": "contents",
+            "quote": "in Modulen wie “Medizin für Nichtmediziner:innen”, “Ökonomie und Markt”, “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_gesundheitsmanagement_contents_all_490123",
+            "field": "contents",
+            "quote": "Inhalte des Studiums sind unter anderem Medizin für Nichtmediziner:innen , Recht im Gesundheitswesen , E-Health, Projektmanagement oder Gesundheit und Prävention"
+          },
+          {
+            "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+            "field": "admission_ohne_abitur",
+            "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
+          },
+          {
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+            "field": "admission_ohne_abitur",
+            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
+          },
+          {
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "field": "admission_ohne_abitur",
+            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
           },
           {
             "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
@@ -747,12 +757,60 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Digitale Business-Modelle und Abrechnungssysteme",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
       "field": "specialisations",
       "value": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
       "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
       "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Ökonomische Grundzüge und politisch-rechtliche Rahmenbedingungen des Gesundheitswesens",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Qualitätsmanagement, Personal und Organisation",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Digitale Business-Modelle und Abrechnungssysteme",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "specialisations",
+      "value": "Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "ects",
@@ -827,12 +885,20 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I",
+      "source": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
       "field": "specialisations",
       "value": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen",
       "source": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "practice",
@@ -871,8 +937,8 @@
       "value": "Meisterbrief oder staatlich geprüfte:r Techniker:in / Betriebswirt:in",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "exam_format",
@@ -903,8 +969,8 @@
       "value": "Mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf",
       "source": "src_iu-de_duales-studium_zulassung",
       "status": "auto_accepted",
-      "used": false,
-      "note": "usable, not used by the writer"
+      "used": true,
+      "note": "used on the page"
     },
     {
       "field": "admission_ohne_abitur",
@@ -1172,11 +1238,51 @@
     },
     {
       "field": "career_fields",
-      "value": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (im Rahmen von Projekt- oder Organisationsentwicklungen)",
+      "value": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
       "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
+    },
+    {
+      "field": "career_fields",
+      "value": "Sozial-, Gesundheitsmanagement",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "career_fields",
+      "value": "Finanz- und Rechnungswesen",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "career_fields",
+      "value": "Controlling",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "career_fields",
+      "value": "Personalwesen",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "career_fields",
+      "value": "Betriebsorganisation, -planung",
+      "source": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
     },
     {
       "field": "public_funding",
@@ -2182,6 +2288,138 @@
       "step": "seo"
     },
     {
+      "subject": "run:write",
+      "action": "resolve",
+      "reason": "Replaced by a new Create-page run.",
+      "step": "write"
+    },
+    {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 2, no unsupported claim, score 89.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "page:gesundheitsmanagement__overview",
+      "action": "built",
+      "reason": "all gates passed in round 2, no unsupported claim, score 89.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "page:gesundheitsmanagement__overview",
+      "action": "recheck",
+      "reason": "checks re-run without rewriting: 2 failed, 3 not run",
+      "step": "write"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_ca0e9d",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_contents_all_608829",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_6b9c5d",
+      "action": "limit",
+      "reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_718267",
+      "action": "limit",
+      "reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_cc392a",
+      "action": "limit",
+      "reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "claims_cited: views no_abitur × exploring, no_abitur × comparing, no_abitur × deciding: hook:no_abitur: framing text carries a claim (judge): 'Gesundheitsmanagement studieren ohne Abitur: Schau, welcher Weg zu Deinem Werdegang passt.' | support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.); s22: partly (The quote makes this conditional (training plus work experience); the sentence drops the condition. Merge it with s23 or name the condition in this sentence.); s37: partly (Regular prices 259–399 € are backed, but 'Wer zahlt diese?' stays unanswered, and the Duales Studium (0€, paid by the practice partner) is missing from this answer.); s38: partly (BAföG fact is backed, but it doesn't answer the question: the question asks about funding specifically for parents.); s45: partly (The quote requires a completed training ('abgeschlossene') and marks both requirements with footnotes (*, **). 'reicht' claims they are enough. Add 'abgeschlossene' and drop 'reicht'.) | coverage: cost_time: partly (Costs and Fernstudium durations are there, but the length of the Duales Studium is missing.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.) | keyword_fit: keyword 'gesundheitsmanagement berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.) | coverage: cost_time: partly (Costs and Fernstudium durations are there, but the length of the Duales Studium is missing.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.) | keyword_fit: keyword 'gesundheitsmanagement berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.) | coverage: cost_time: partly (Costs and Fernstudium durations are there, but the length of the Duales Studium is missing.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s36: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s41: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.' | support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.) | coverage: cost_time: partly (Costs and Fernstudium durations are there, but the length of the Duales Studium is missing.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s36: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s37: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s38: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s39: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s40: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s41: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.' | support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.) | coverage: cost_time: partly (Costs and Fernstudium durations are there, but the length of the Duales Studium is missing.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 6",
+      "action": "diagnose",
+      "reason": "fact_once: in all views: f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367 is said in 2 sections (cost_time, recognition): say it once | support: s3: partly (The cited quote only backs the Duales Studium. Also cite the Fernstudium study_models fact.); s37: partly (Doesn't answer the question: Der Preis (399 €, regulär) ist belegt. Gefragt ist aber, wann die Gebühren eingezogen werden, und dazu gibt es kein Zitat.); s38: partly (Doesn't answer the question: Der Preis (344 €, regulär) ist belegt. Gefragt ist aber, wann die Gebühren eingezogen werden.); s41: partly (Doesn't answer the question: Gefragt ist nach einem kostenlosen iPad, die Antwort nennt einen Preis. Bitte die Antwort einer passenden Frage zuordnen oder die Frage streichen.) | coverage: cost_time: partly (Für das Duale Studium nennt der Abschnitt Kosten (0 €) und Dauer (7 Semester). Für das Fernstudium sagt er nur „weniger pro Monat“ und „länger“, ohne die regulären Monatspreise und die Dauer in Monaten. Beides ist belegt.); recognition: partly (Only the B.A. and ECTS are named; nothing on accreditation or state recognition.)",
+      "step": "write"
+    },
+    {
+      "subject": "page:gesundheitsmanagement__overview",
+      "action": "add_wish",
+      "reason": "Der Hook im Kopf der Seite ist nur eine kurze, neutrale Frage an die Leserin oder den Leser, ohne Aussage über Berufe, Tätigkeiten oder Ergebnisse des Studiums.",
+      "step": "write"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "support: s2: partly (The cited quote names only the Duales Studium. Fernstudium is not in it, so also cite the Fernstudium study-model fact.); s21: partly (The quote doesn't name 'First Gen' or say who gets the funding. Drop the name or cite a fact that names it and its condition.); s42: partly (Doesn't answer the question: it asks about funding for parents in the Fernstudium, and the BAföG quote says nothing about parents or the Fernstudium.); s43: partly (Doesn't answer the question: true per the quote, but nothing about parents or the Fernstudium.); s46: partly (The quote says 'viele Interessent*innen' have this option, not everyone. Keep that limit (e.g. 'Ja, viele können …').) | coverage: cost_time: partly (Costs are clear (dual 0€, regular Fernstudium prices, funding), but the length of the Duales Studium is missing; only Fernstudium durations are given.); recognition: partly (Gives the B.A. degree and ECTS, but no fact says whether the degree is accredited or state-recognised.) | keyword_fit: keyword 'gesundheitsmanagement berufsfelder' missing at why",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "support: s2: partly (Cited quote backs only the Fernstudium; cite the Duales-Studium study_models fact for 'das Duale Studium'.) | coverage: cost_time: partly (Costs are clear (dual 0€, regular Fernstudium prices, funding), but the length of the Duales Studium is missing; only Fernstudium durations are given.); recognition: partly (Gives the B.A. degree and ECTS, but no fact says whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 3",
+      "action": "diagnose",
+      "reason": "support: s2: partly (Cited quote only backs the Duales Studium; cite the Fernstudium fact (e.g. 'IU Fernstudium | Bachelor Gesundheitsmanagement') for the Fernstudium part.) | coverage: cost_time: partly (Costs are clear (dual 0€, regular Fernstudium prices, funding), but the length of the Duales Studium is missing; only Fernstudium durations are given.); recognition: partly (Gives the B.A. degree and ECTS, but no fact says whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 4",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s46: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s47: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.' | support: s2: partly (Cited quote only backs the Duales Studium; cite the Fernstudium fact (e.g. 'IU Fernstudium | Bachelor Gesundheitsmanagement') for the Fernstudium part.) | coverage: cost_time: partly (Costs are clear (dual 0€, regular Fernstudium prices, funding), but the length of the Duales Studium is missing; only Fernstudium durations are given.); recognition: partly (Gives the B.A. degree and ECTS, but no fact says whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 5",
+      "action": "diagnose",
+      "reason": "price_label: in all views: s42: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s43: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s44: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s45: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.'; in all views: s46: price sentence without 'regulär': 'Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.'; in all views: s47: price sentence without 'regulär': 'Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.' | support: s2: partly (Cited quote only backs the Duales Studium; cite the Fernstudium fact (e.g. 'IU Fernstudium | Bachelor Gesundheitsmanagement') for the Fernstudium part.) | coverage: cost_time: partly (Costs are clear (dual 0€, regular Fernstudium prices, funding), but the length of the Duales Studium is missing; only Fernstudium durations are given.); recognition: partly (Gives the B.A. degree and ECTS, but no fact says whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
       "subject": "routine pick decisions",
       "action": "pick",
       "reason": "15 routine pick decisions, not listed one by one",
@@ -2190,7 +2428,7 @@
     {
       "subject": "routine accept decisions",
       "action": "accept",
-      "reason": "57 routine accept decisions, not listed one by one",
+      "reason": "67 routine accept decisions, not listed one by one",
       "step": "summary"
     },
     {
@@ -2202,13 +2440,103 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Gesundheitsmanagement studieren: Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.“ → „Du willst Gesundheitsmanagement studieren? Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.“ (round 1)",
+      "reason": "„Gesundheitsmanagement studieren: Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ → „Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ (round 1)",
       "step": "build"
     },
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Gesundheitsmanagement studieren: Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.“ → „Du willst Gesundheitsmanagement studieren? Erfahre mehr über Berufsfelder, Inhalte, Zulassung und Kosten rund um das Studium.“ (round 2)",
+      "reason": "„Gesundheitsmanagement studieren: Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ → „Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ (round 2)",
+      "step": "build"
+    },
+    {
+      "subject": "meta_description",
+      "action": "pre-fix label_colon",
+      "reason": "„Gesundheitsmanagement studieren: Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ → „Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ (round 3)",
+      "step": "build"
+    },
+    {
+      "subject": "s42",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s43",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s44",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s45",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s46",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "s47",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 4)",
+      "step": "build"
+    },
+    {
+      "subject": "meta_description",
+      "action": "pre-fix label_colon",
+      "reason": "„Gesundheitsmanagement studieren: Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ → „Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s42",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s43",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s44",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s45",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s46",
+      "action": "pre-fix per_month",
+      "reason": "„Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € mtl.“ → „Vollzeit 36 Monate Höheres Lerntempo – Vollgas 351 € 399 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "s47",
+      "action": "pre-fix per_month",
+      "reason": "„Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € mtl.“ → „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 308 € 344 € im Monat.“ (round 5)",
+      "step": "build"
+    },
+    {
+      "subject": "also etwa beim Bewerten",
+      "action": "term research: not_found",
+      "reason": "no approved host defines it (saved pages and config sitemaps searched) (round 1)",
       "step": "build"
     },
     {
@@ -2220,7 +2548,7 @@
     {
       "subject": "page gesundheitsmanagement",
       "action": "auto_released",
-      "reason": "all gates passed in round 2, no unsupported claim, score 89.6 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "reason": "all gates passed in round 3, no unsupported claim, score 91.2 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
       "step": "build"
     }
   ],
@@ -2228,22 +2556,27 @@
     {
       "name": "claims_cited",
       "status": "pass",
-      "why": "43 sentences, 43 fact sentences"
+      "why": "45 sentences, 45 fact sentences"
     },
     {
       "name": "facts_allowed",
       "status": "pass",
-      "why": "41 cited fact ids"
+      "why": "42 cited fact ids"
+    },
+    {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
     },
     {
       "name": "numbers_in_facts",
       "status": "pass",
-      "why": "43 sentences + title/meta + 11 fact-box values"
+      "why": "45 sentences + title/meta + 10 fact-box values"
     },
     {
       "name": "no_unsupported",
       "status": "pass",
-      "why": "72 judge verdicts on facts"
+      "why": "76 judge verdicts on facts"
     },
     {
       "name": "no_proof_on_page",
@@ -2342,8 +2675,8 @@
     },
     {
       "name": "finder_text",
-      "status": "not_run",
-      "why": "not run: the page has no finder or calculator"
+      "status": "pass",
+      "why": "finder_text"
     },
     {
       "name": "lead_form",
@@ -2458,7 +2791,7 @@
     {
       "name": "top_facts",
       "status": "pass",
-      "why": "5 top facts against 85 facts"
+      "why": "5 top facts against 97 facts"
     },
     {
       "name": "keyword_fit",
@@ -2468,17 +2801,17 @@
     {
       "name": "score:support",
       "status": "scored",
-      "why": "1.0 × 0.4 = 40 points, lost 0"
+      "why": "0.989 × 0.4 = 39.6 points, lost 0.4"
     },
     {
       "name": "score:coverage",
       "status": "scored",
-      "why": "0.75 × 0.3 = 22.5 points, lost 7.5"
+      "why": "0.833 × 0.3 = 25 points, lost 5"
     },
     {
       "name": "score:readability",
       "status": "scored",
-      "why": "0.629 × 0.2 = 12.6 points, lost 7.4"
+      "why": "0.643 × 0.2 = 12.9 points, lost 7.1"
     },
     {
       "name": "score:glossary",
@@ -2488,18 +2821,24 @@
     {
       "name": "score:total",
       "status": "scored",
-      "why": "0.7 × quality 85.1 + 0.3 × SEO 100 = 89.6 (target 80)"
+      "why": "0.7 × quality 87.4 + 0.3 × SEO 100 = 91.2 (target 80)"
     },
     {
       "name": "rationale",
       "status": "pass",
-      "why": "465 numbers, 5 TL;DR lines"
+      "why": "693 numbers, 5 TL;DR lines"
     }
   ],
-  "feedback": [],
+  "feedback": [
+    {
+      "feedback": "Der Hook im Kopf der Seite ist nur eine kurze, neutrale Frage an die Leserin oder den Leser, ohne Aussage über Berufe, Tätigkeiten oder Ergebnisse des Studiums.",
+      "section": "",
+      "change": "Kept hooks as short neutral questions without claims."
+    }
+  ],
   "derived": [
     {
-      "value": 41,
+      "value": 42,
       "what": "facts used = distinct fact ids in report trace"
     },
     {
@@ -2535,7 +2874,7 @@
       "what": "count of routine 'pick' decisions in the decision log"
     },
     {
-      "value": 57,
+      "value": 67,
       "what": "count of routine 'accept' decisions in the decision log"
     },
     {
@@ -2543,28 +2882,28 @@
       "what": "count of routine 'merge' decisions in the decision log"
     },
     {
-      "value": 40.0,
-      "what": "support points = 100 × 1.0 × 0.4"
+      "value": 39.6,
+      "what": "support points = 100 × 0.989 × 0.4"
     },
     {
-      "value": 0.0,
-      "what": "support points lost = 100 × 0.4 − 40.0"
+      "value": 0.4,
+      "what": "support points lost = 100 × 0.4 − 39.6"
     },
     {
-      "value": 22.5,
-      "what": "coverage points = 100 × 0.75 × 0.3"
+      "value": 25.0,
+      "what": "coverage points = 100 × 0.833 × 0.3"
     },
     {
-      "value": 7.5,
-      "what": "coverage points lost = 100 × 0.3 − 22.5"
+      "value": 5.0,
+      "what": "coverage points lost = 100 × 0.3 − 25.0"
     },
     {
-      "value": 12.6,
-      "what": "readability points = 100 × 0.629 × 0.2"
+      "value": 12.9,
+      "what": "readability points = 100 × 0.643 × 0.2"
     },
     {
-      "value": 7.4,
-      "what": "readability points lost = 100 × 0.2 − 12.6"
+      "value": 7.1,
+      "what": "readability points lost = 100 × 0.2 − 12.9"
     },
     {
       "value": 10.0,

@@ -1,0 +1,211 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names work areas (clinical psychology, youth and family help) and a median pay with its source.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives a price only for Teilzeit II and says the duration is 'longer' with no number; add the prices and months for all models (36/48/72).",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur or Fachhochschulreife and without Abitur (training plus work experience, Meisterbrief).",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Quote names clinical psychology treating mental disorders such as depression; the BA is the publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Quote names Jugend- und Familienhilfe as a field; the BA is the publisher.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "A plainer version of the quote: they help with conflicts in school, training and family.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "5.336 €, the occupation, the Berufsgattung, publisher and Stand 2025 all match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Matches the quote's median definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "259 € a month for Teilzeit II, marked as regular; the evidence says price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "72 vs 36 months and 'niedriges' vs 'höheres Lerntempo' back the comparison.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "A question leading into the next part, with no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s16",
+    "reason": "Matches the quote: IU has its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Hochschulen is one of the places the quote lists; the publisher is named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Quote: with Abitur or Fachhochschulreife you start the Fernstudium bachelor without an exam.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Close paraphrase of the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Matches the quote: at least 2 years of training plus at least 3 years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Matches the quote: Meisterbrief or Aufstiegsfortbildung is accepted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Doesn't answer the question: it is about clinical psychology work, not about getting earlier study recognised. Answer with a fact on recognition or move the sentence to the careers section.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question: it is about youth and family work, not about getting earlier study recognised. Answer with a fact on recognition or move the sentence.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "The quote names the Fachhochschulreife with its school and practical parts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: the question asks who can help with choosing, the answer gives entry requirements. Name a source of advice or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: nothing about the Bewerbungsmappengenerator. Answer it from a fact or drop the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: nothing about the Bewerbungsmappengenerator.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Answers the entry requirements but not the NC question; the quote says nothing about an NC. Drop the NC part or back it with a fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Verbatim quote; answers the entry-requirements question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Answers the entry requirements but not 'Gibt es einen NC?'; the quote doesn't cover an NC.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: nothing on how to apply or on deadlines, only entry requirements.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: entry without Abitur, not how to apply or deadlines.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Quote lists Meisterbrief or Aufstiegsfortbildung for the Fernstudium; the answer opens with 'Ja'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Quote gives IHK-Fachwirt:in as an example of an Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "399 € a month in Vollzeit, marked as regular; the evidence says regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "344 € and 259 € are both regular prices and marked 'regulär'.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist: „behandeln Psychologinnen und Psychologen“.",
+    "id": "s27",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist: „begleiten Psychologinnen und Psychologen“.",
+    "id": "s28",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“, wenn ein Fakt das belegt; sonst streiche die NC-Frage.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“, wenn ein Fakt das belegt; sonst streiche die NC-Frage.",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Beantworte die Frage nach Fristen mit „Ja“ oder „Nein“ aus einem Fakt; sonst streiche diese Frage.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

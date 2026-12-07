@@ -1,8 +1,8 @@
 # Fact report: gesundheitsmanagement
 
-Overview facts: 26 of 34 possible statements (60 live values) · target 24–28 · in range
+Overview facts: 26 of 34 possible statements (67 live values) · target 24–28 · in range
 
-60 accepted facts · 8 gaps · 1 unresolved conflicts · 231 rejected proposals
+67 accepted facts · 8 gaps · 1 unresolved conflicts · 228 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -34,8 +34,12 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Infos zu Studieninhalten & Wahlpflichtbereichen | Infos zu Karriereperspektiven | Infos zu Finanzierungsmöglichkeiten“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-07, the programme's own IU page
 - **career_fields**: Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation (laut Bundesagentur für Arbeit)  
   „Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation wahr.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (im Rahmen von Projekt- oder Organisationsentwicklungen) (laut Bundesagentur für Arbeit)  
+- **career_fields**: Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (laut Bundesagentur für Arbeit)  
   „Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-07, an independent official source
+- **career_fields**: Sozial-, Gesundheitsmanagement (laut Bundesagentur für Arbeit)  
+  „Das Tätigkeitsfeld Sozial-, Gesundheitsmanagement umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-07, an independent official source
+- **career_fields**: Finanz- und Rechnungswesen (laut Bundesagentur für Arbeit)  
+  „Das Tätigkeitsfeld Finanz- und Rechnungswesen umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven, 2026-12-07, an independent official source
 - **career_pay**: Das Medianentgelt für den Beruf "Gesundheitsmanager/in" in der Berufsgattung "Berufe in der Gesundheitsberatung - hoch komplexe Tätigkeiten" beträgt 5.651 €. (laut Bundesagentur für Arbeit, Stand 2025)  
   „Das Medianentgelt für den Beruf "Gesundheitsmanager/in" in der Berufsgattung "Berufe in der Gesundheitsberatung - hoch komplexe Tätigkeiten" beträgt 5.651 €.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/entgeltatlas/beruf/59293, 2026-12-07, an independent official source
 - **career_roles**: Mitarbeitende:r in zentralen Diensten im Krankenhaus: Du bist das strategische Mastermind im Gesundheitswesen und trägst Verantwortung dafür, dass Krankenhäuser nicht nur heilen, sondern auch gesund bleiben – wirtschaftlich gesund. Als Mitarbeitende:r für zentrale Dienste im Krankenhaus sammelst Du wertvolle Kennzahlen, entwickelst daraus Handlungsempfehlungen und steuerst maßgeblich den Kurs im Krankenhausmanagement. Setze Deinen Anspruch auf Exzellenz in die Praxis um und gestalte Hochleistungsmedizin mit einem starken Team im Rücken.  
@@ -50,6 +54,14 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „in Modulen wie “Medizin für Nichtmediziner:innen”, “Ökonomie und Markt”, “Interkulturelle und ethische Handlungskompetenzen” oder “Marketing”.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-07, the programme's own IU page
 - **contents**: u. a. Medizin für Nichtmediziner:innen, Recht im Gesundheitswesen, E-Health, Projektmanagement, Gesundheit und Prävention  
   „Inhalte des Studiums sind unter anderem Medizin für Nichtmediziner:innen , Recht im Gesundheitswesen , E-Health, Projektmanagement oder Gesundheit und Prävention“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-07, the programme's own IU page
+- **contents**: Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen  
+  „ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-07, the programme's own IU page
+- **contents**: Digitale Business-Modelle und Abrechnungssysteme  
+  „Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-07, the programme's own IU page
+- **contents**: Ökonomische Grundzüge und politisch-rechtliche Rahmenbedingungen des Gesundheitswesens  
+  „Du lernst die ökonomischen Grundzüge und die politisch-rechtlichen Rahmenbedingungen des Gesundheitswesens kennen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-07, the programme's own IU page
+- **contents**: Qualitätsmanagement, Personal und Organisation  
+  „Du setzt Dich mit Themen wie Qualitätsmanagement und Personal und Organisation auseinander.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-07, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
   „die nach ihrem Bachelor of Arts Gesundheitsmanagement lernen, wie sie Abläufe in Einrichtungen des Gesundheitswesens planen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/, 2026-12-07, the programme's own IU page
 - **duration** (Fernstudium Teilzeit I): 48 Monate (Teilzeit I)  
@@ -110,6 +122,8 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Auslandssemester Optional, ganz wie es in Dein Leben passt.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-07, the programme's own IU page
 - **specialisations**: Fachlicher Schwerpunkt in höheren Semestern wählbar  
   „höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/, 2026-12-07, the programme's own IU page
+- **specialisations**: Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen  
+  „Praxismanagement Gesundheitsökonomie Pflegemanagement Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/, 2026-12-07, the programme's own IU page
 - **specialisations**: Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen  
   „In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/, 2026-12-07, the programme's own IU page
 - **study_models**: Duales Studium, Virtuelles Duales Studium, Duales myStudium  
@@ -167,7 +181,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
+- contents: 'Digitale Business-Modelle und Abrechnungssysteme' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - trial_month: 'Du kannst uns dann 1 Monat kostenlos testen . Gebühren dafür zahlst Du nur, wenn Du weitermachst.' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — Same meaning as 'Starte heute & teste uns 1 Monat unverbindlich'; kept that version (the user's, or the one closest to its quote).
+- contents: 'u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_abitur: 'allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'zu Deinem angestrebten Studiengang passen. Du startest zunächst ein „Probestudium“ an der IU.' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_ohne_abitur: 'Mit abgeschlossener Meisterprüfung' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -185,6 +201,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - admission_abitur: 'Abitur oder Fachabitur als klassische Zugangsberechtigung' (src_iu-de_hochschule_faq) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'Probestudium oder Eingangsprüfung, je nach Studienwunsch, Ausbildung und Berufstätigkeit' (src_iu-de_zulassung_studieren-ohne-abitur) — Rejected: The value says more than the quote: Ausbildung, Berufstätigkeit; the quote itself fails a check (external claim: 'Hochschulzugangsberechtigung' states the general legal rule; that belongs in 'admission_legal_basis' and needs an independent official source), so the value cannot be trimmed to it.
 - admission_ohne_abitur: 'Eingangsprüfung für fachfremdes Bachelorprogramm: mind. 2-jährige Berufsausbildung (mind. DQR 4) und mind. 3 Jahre Berufserfahrung (Vollzeit)' (src_iu-de_zulassung_studieren-ohne-abitur) — The overview shows at most 3 admission_ohne_abitur facts for Fernstudium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- career_fields: 'Controlling' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- career_fields: 'Personalwesen' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- career_fields: 'Betriebsorganisation, -planung' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - next_degree: 'Gesundheitswissenschaft, Public Health' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 2 next_degree facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - next_degree: 'Pflegemanagement' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 2 next_degree facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - next_degree: 'Sozialmanagement' (src_web-arbeitsagentur-de_berufenet_beruf_93956) — The overview shows at most 2 next_degree facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -210,7 +229,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - learning_method: 'Eigenständig und onlinebasiert über myCampus mit KI-Lernassistent Syntea' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - learning_method: 'Optionale wöchentliche Online-Begleitveranstaltungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - career_fields: 'Fach- und Nachwuchsführungskraft in Krankenhäusern, Pflegeheimen, Gesundheitsbehörden, Kur- und Fitnessbetrieben, Krankenversicherungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- price: '0 € mtl. (Praxispartner zahlt die Studiengebühren)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- price: '0 € mtl.' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - duration: '7 Semester' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - duration: '42 Monate (Vollzeit)' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - ects: '210 ECTS' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
@@ -379,14 +398,11 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - admission_ohne_abitur: 'Staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung' (src_iu-de_bachelor_gesundheitsmanagement) — owner: 'admission_ohne_abitur' for all models is read from the iu_wide page; this hub page is not used (docs/fact_model.md §2)
 - study_models: 'Fernstudium, Duales Studium' (src_iu-de_bachelor_gesundheitsmanagement) — owner: 'study_models' for all models is read from the model page; this hub page is not used (docs/fact_model.md §2)
 - degree: 'B.A.' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Digitale Business-Modelle und Abrechnungssysteme' (src_iu-de_bachelor_gesundheitsmanagement_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - degree: 'B.A.' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'nc' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - admission_abitur: 'Direkter Einstieg mit allgemeiner/fachgebundener Hochschulreife oder Fachhochschulreife' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'admission_abitur' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
 - admission_ohne_abitur: 'Meisterbrief, Aufstiegsfortbildung oder mind. zweijährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'admission_ohne_abitur' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
 - exam_format: 'Prüfungen online oder am nächsten Prüfungszentrum' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
-- contents: 'u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I' (src_iu-de_bachelor_gesundheitsmanagement_fernstudium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_faq) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - funding: 'Praxispartner übernimmt Studiengebühren; viele zahlen zusätzlich Vergütung oder Aufwandsentschädigung' (src_iu-de_duales-studium_faq) — owner: 'funding' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)
 - learning_method: 'Lehrveranstaltungen grundsätzlich am IU Campus, feste Termine' (src_iu-de_duales-studium_faq) — owner: 'learning_method' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)

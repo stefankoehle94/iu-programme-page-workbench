@@ -430,6 +430,76 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_6cb021",
+      "field": "contents",
+      "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
+      "quote": "ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-07T12:40:33Z",
+      "hash": "sha256:a6a0492cc8aa193d292b0e99f20fd080fc12826eaebddfac2788b6973f7d1bd7",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:33Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_contents_all_ca0e9d",
+      "field": "contents",
+      "value": "Digitale Business-Modelle und Abrechnungssysteme",
+      "quote": "Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+      "fetched_at": "2026-12-07T12:40:33Z",
+      "hash": "sha256:a6a0492cc8aa193d292b0e99f20fd080fc12826eaebddfac2788b6973f7d1bd7",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Digitale Business-Modelle und Abrechnungssysteme",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:33Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_specialisations_all_2e9182",
       "field": "specialisations",
       "value": "höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
@@ -463,6 +533,150 @@
       "status": "auto_accepted",
       "decision": "trim",
       "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_e3da4d",
+      "field": "contents",
+      "value": "Ökonomische Grundzüge und politisch-rechtliche Rahmenbedingungen des Gesundheitswesens",
+      "quote": "Du lernst die ökonomischen Grundzüge und die politisch-rechtlichen Rahmenbedingungen des Gesundheitswesens kennen.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:40:37Z",
+      "hash": "sha256:0d6a6eded7a4569189865a2e13131ce562c332d3af8c4b0959426808562db223",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Ökonomische Grundzüge und politisch-rechtliche Rahmenbedingungen des Gesundheitswesens",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales myStudium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:37Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du lernst die ökonomischen Grundzüge und die politisch-rechtlichen Rahmenbedingungen des Gesundheitswesens kennen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_c9dd67",
+      "field": "contents",
+      "value": "Qualitätsmanagement, Personal und Organisation",
+      "quote": "Du setzt Dich mit Themen wie Qualitätsmanagement und Personal und Organisation auseinander.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:40:37Z",
+      "hash": "sha256:0d6a6eded7a4569189865a2e13131ce562c332d3af8c4b0959426808562db223",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Qualitätsmanagement, Personal und Organisation",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales myStudium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:37Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du setzt Dich mit Themen wie Qualitätsmanagement und Personal und Organisation auseinander."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_contents_all_ca0e9d",
+      "field": "contents",
+      "value": "Digitale Business-Modelle und Abrechnungssysteme",
+      "quote": "Du lernst digitale Business-Modelle und Abrechnungssysteme kennen.",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:40:37Z",
+      "hash": "sha256:0d6a6eded7a4569189865a2e13131ce562c332d3af8c4b0959426808562db223",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Digitale Business-Modelle und Abrechnungssysteme",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales myStudium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:37Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du lernst digitale Business-Modelle und Abrechnungssysteme kennen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms_specialisations_all_ac0eec",
+      "field": "specialisations",
+      "value": "Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen",
+      "quote": "Praxismanagement Gesundheitsökonomie Pflegemanagement Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+      "fetched_at": "2026-12-07T12:40:37Z",
+      "hash": "sha256:0d6a6eded7a4569189865a2e13131ce562c332d3af8c4b0959426808562db223",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Praxismanagement, Gesundheitsökonomie, Pflegemanagement, Krankenkassenmanagement, Krankenhausmanagement, Digitale Technologien im Gesundheitswesen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales myStudium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:37Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Praxismanagement Gesundheitsökonomie Pflegemanagement Krankenkassenmanagement Krankenhausmanagement Digitale Technologien im Gesundheitswesen"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e",
@@ -796,6 +1010,41 @@
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_contents_all_608829",
+      "field": "contents",
+      "value": "u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I",
+      "quote": "Einführung in das Gesundheitsmanagement 5 Betriebswirtschaftslehre 5 Medizin für Nichtmediziner:innen I 5",
+      "source_id": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
+      "fetched_at": "2026-12-07T12:40:40Z",
+      "hash": "sha256:ae138974fd9565545ace64fbf2477d00a296403ba11bc74c33bf22104a6ae8df",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I",
+      "source": {
+        "url": "https://www.iu.de/bachelor/gesundheitsmanagement/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Gesundheitsmanagement",
+        "retrieved_at": "2026-12-07T12:40:40Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Einführung in das Gesundheitsmanagement 5 Betriebswirtschaftslehre 5 Medizin für Nichtmediziner:innen I 5"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
     },
     {
       "id": "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_specialisations_all_94dfa9",
@@ -2279,8 +2528,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "layer": "programme",
       "scope": "",
       "statement": "Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation (laut Bundesagentur für Arbeit)",
@@ -2288,7 +2537,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gesundheitsmanager und Gesundheitsmanagerinnen nehmen Aufgaben in Prävention und Gesundheitsförderung, Gesundheitsberichterstattung und Evaluation wahr."
@@ -2303,9 +2552,9 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_ae419d",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_5ad7ce",
       "field": "career_fields",
-      "value": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (im Rahmen von Projekt- oder Organisationsentwicklungen)",
+      "value": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden",
       "quote": "Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
       "model": null,
@@ -2314,16 +2563,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "layer": "programme",
       "scope": "",
-      "statement": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (im Rahmen von Projekt- oder Organisationsentwicklungen) (laut Bundesagentur für Arbeit)",
+      "statement": "Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Im Rahmen von Projekt- oder Organisationsentwicklungen betreuen Gesundheitsmanager und Gesundheitsmanagerinnen etwa die Gesundheitsförderung in Betrieben, Kindergärten, Schulen oder Gemeinden."
@@ -2338,6 +2587,181 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_2072c9",
+      "field": "career_fields",
+      "value": "Sozial-, Gesundheitsmanagement",
+      "quote": "Das Tätigkeitsfeld Sozial-, Gesundheitsmanagement umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
+      "layer": "programme",
+      "scope": "",
+      "statement": "Sozial-, Gesundheitsmanagement (laut Bundesagentur für Arbeit)",
+      "source": {
+        "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+        "publisher": "Bundesagentur für Arbeit",
+        "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
+        "retrieved_at": "2026-12-07T20:01:04Z",
+        "data_as_of": null,
+        "licence": "Weitergabe unverändert mit Quellenangabe",
+        "quote": "Das Tätigkeitsfeld Sozial-, Gesundheitsmanagement umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:"
+      },
+      "used_in": [
+        "why"
+      ],
+      "owner": "independent",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_66b432",
+      "field": "career_fields",
+      "value": "Finanz- und Rechnungswesen",
+      "quote": "Das Tätigkeitsfeld Finanz- und Rechnungswesen umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
+      "layer": "programme",
+      "scope": "",
+      "statement": "Finanz- und Rechnungswesen (laut Bundesagentur für Arbeit)",
+      "source": {
+        "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+        "publisher": "Bundesagentur für Arbeit",
+        "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
+        "retrieved_at": "2026-12-07T20:01:04Z",
+        "data_as_of": null,
+        "licence": "Weitergabe unverändert mit Quellenangabe",
+        "quote": "Das Tätigkeitsfeld Finanz- und Rechnungswesen umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:"
+      },
+      "used_in": [
+        "why"
+      ],
+      "owner": "independent",
+      "programme": "gesundheitsmanagement",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_6b9c5d",
+      "field": "career_fields",
+      "value": "Controlling",
+      "quote": "Das Tätigkeitsfeld Controlling umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
+      "layer": "programme",
+      "scope": "",
+      "statement": "Controlling (laut Bundesagentur für Arbeit)",
+      "source": {
+        "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+        "publisher": "Bundesagentur für Arbeit",
+        "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
+        "retrieved_at": "2026-12-07T20:01:04Z",
+        "data_as_of": null,
+        "licence": "Weitergabe unverändert mit Quellenangabe",
+        "quote": "Das Tätigkeitsfeld Controlling umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:"
+      },
+      "used_in": [
+        "why"
+      ],
+      "owner": "independent",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_718267",
+      "field": "career_fields",
+      "value": "Personalwesen",
+      "quote": "Das Tätigkeitsfeld Personalwesen umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
+      "layer": "programme",
+      "scope": "",
+      "statement": "Personalwesen (laut Bundesagentur für Arbeit)",
+      "source": {
+        "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+        "publisher": "Bundesagentur für Arbeit",
+        "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
+        "retrieved_at": "2026-12-07T20:01:04Z",
+        "data_as_of": null,
+        "licence": "Weitergabe unverändert mit Quellenangabe",
+        "quote": "Das Tätigkeitsfeld Personalwesen umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:"
+      },
+      "used_in": [
+        "why"
+      ],
+      "owner": "independent",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93956_career_fields_all_cc392a",
+      "field": "career_fields",
+      "value": "Betriebsorganisation, -planung",
+      "quote": "Das Tätigkeitsfeld Betriebsorganisation, -planung umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:",
+      "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93956",
+      "model": null,
+      "risk": "low",
+      "tier": 2,
+      "authority": "external",
+      "page_kind": "independent",
+      "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
+      "layer": "programme",
+      "scope": "",
+      "statement": "Betriebsorganisation, -planung (laut Bundesagentur für Arbeit, Stand 07.12.2026)",
+      "source": {
+        "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
+        "publisher": "Bundesagentur für Arbeit",
+        "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
+        "retrieved_at": "2026-12-07T20:01:04Z",
+        "data_as_of": "07.12.2026",
+        "licence": "Weitergabe unverändert mit Quellenangabe",
+        "quote": "Das Tätigkeitsfeld Betriebsorganisation, -planung umfasst je nach Vorbildung und Aufgabenschwerpunkt z.B. folgende Tätigkeiten:"
+      },
+      "used_in": [
+        "why"
+      ],
+      "owner": "independent",
+      "programme": "gesundheitsmanagement",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 4 career_fields facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
       "id": "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784",
       "field": "public_funding",
       "value": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.",
@@ -2349,8 +2773,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-07T16:03:25Z",
-      "hash": "sha256:0d9959acf6de921839969317d57c135dc8f1c065afc954b0bffd84abd11ef2b1",
+      "fetched_at": "2026-12-07T20:01:12Z",
+      "hash": "sha256:64250c184adb1bd883f22c730fc795281032e013ec76f2b11b5cb9043195db1e",
       "layer": "programme",
       "scope": "",
       "statement": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen. (laut Bundesministerium für Bildung (BAföG.de))",
@@ -2358,7 +2782,7 @@
         "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
         "publisher": "Bundesministerium für Bildung (BAföG.de)",
         "title": "Was wird gefördert? - BAföG",
-        "retrieved_at": "2026-12-07T16:03:25Z",
+        "retrieved_at": "2026-12-07T20:01:12Z",
         "data_as_of": null,
         "licence": "Zitat mit Quellenangabe",
         "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
@@ -2783,8 +3207,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2793,7 +3217,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gesundheitsförderung, -pädagogik (weiterführend)"
@@ -2819,8 +3243,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2829,7 +3253,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gesundheitsmanagement, -ökonomie (weiterführend)"
@@ -2855,8 +3279,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2865,7 +3289,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gesundheitswissenschaft, Public Health (weiterführend)"
@@ -2891,8 +3315,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2901,7 +3325,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Pflegemanagement (weiterführend)"
@@ -2927,8 +3351,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
-      "fetched_at": "2026-12-07T16:03:17Z",
-      "hash": "sha256:f79f0eae47076b2fdcbfc2e2b1845f0ee0468a53d38165d4684938145cc180a6",
+      "fetched_at": "2026-12-07T20:01:04Z",
+      "hash": "sha256:789af211b5c566079e7fc114e31aec4bdb29e98c1731ac3836e8a6ae155a776d",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2937,7 +3361,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93956#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanagement, -ökonomie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:17Z",
+        "retrieved_at": "2026-12-07T20:01:04Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Sozialmanagement (weiterführend)"
@@ -2963,8 +3387,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59293",
-      "fetched_at": "2026-12-07T16:03:44Z",
-      "hash": "sha256:5f80b7068e084e9628c77a57c5a032c7265897beed94ff7ea398df0ec234e33c",
+      "fetched_at": "2026-12-07T20:01:32Z",
+      "hash": "sha256:9ce583b1e98524dcb2c4f93d8201456f4256b160dbde88c1cd322404f8afa9bb",
       "proposed_by": "rule:entgeltatlas_occupation",
       "layer": "programme",
       "scope": "",
@@ -2973,7 +3397,7 @@
         "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59293",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Gesundheitsmanager/in | Entgeltatlas | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T16:03:44Z",
+        "retrieved_at": "2026-12-07T20:01:32Z",
         "data_as_of": "2025",
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Das Medianentgelt für den Beruf \"Gesundheitsmanager/in\" in der Berufsgattung \"Berufe in der Gesundheitsberatung - hoch komplexe Tätigkeiten\" beträgt 5.651 €.",
@@ -3355,9 +3779,9 @@
     {
       "raw": {
         "field": "price",
-        "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)",
-        "quote": "Vollzeit\ntime-clock-circle\n42 Monate\nDein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.\n0 €\nmtl.",
         "model": "Duales myStudium",
+        "value": "0 € mtl.",
+        "quote": "Vollzeit\ntime-clock-circle\n42 Monate\nDein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung.\n0 €\nmtl.",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
       },
       "problems": [
@@ -3367,9 +3791,9 @@
     {
       "raw": {
         "field": "duration",
+        "model": "Duales myStudium",
         "value": "7 Semester",
         "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
-        "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
       },
       "problems": [
@@ -3379,9 +3803,9 @@
     {
       "raw": {
         "field": "duration",
+        "model": "Duales myStudium",
         "value": "42 Monate (Vollzeit)",
         "quote": "Vollzeit\ntime-clock-circle\n42 Monate",
-        "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
       },
       "problems": [
@@ -3391,9 +3815,9 @@
     {
       "raw": {
         "field": "ects",
+        "model": "Duales myStudium",
         "value": "210 ECTS",
         "quote": "Dein Studium dauert\n7 Semester\nund hat 210 ECTS-Punkte.",
-        "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium_dms"
       },
       "problems": [
@@ -5515,28 +5939,6 @@
     },
     {
       "raw": {
-        "field": "contents",
-        "value": "Ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen, Qualitätsmanagement, Personalwesen, Organisation von Gesundheitseinrichtungen",
-        "quote": "ökonomische Grundlagen, politisch-rechtliche Rahmenbedingungen des Gesundheitswesens, sowie tiefgehende Einblicke in Qualitätsmanagement, Personalwesen und die Organisation von Gesundheitseinrichtungen",
-        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Digitale Business-Modelle und Abrechnungssysteme",
-        "quote": "Du bekommst zudem Kenntnisse über digitale Business-Modelle und Abrechnungssysteme",
-        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
         "field": "degree",
         "value": "B.A.",
         "quote": "Starte jetzt Dein Bachelor-Fernstudium Gesundheitsmanagement (B.A.)",
@@ -5588,17 +5990,6 @@
       },
       "problems": [
         "owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "u. a. Einführung in das Gesundheitsmanagement, Betriebswirtschaftslehre, Medizin für Nichtmediziner:innen I",
-        "quote": "Einführung in das Gesundheitsmanagement 5 Betriebswirtschaftslehre 5 Medizin für Nichtmediziner:innen I 5",
-        "source_id": "src_iu-de_bachelor_gesundheitsmanagement_fernstudium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
       ]
     },
     {

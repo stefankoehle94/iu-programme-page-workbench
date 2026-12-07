@@ -1,0 +1,68 @@
+[
+  {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "value": "379 € 399 € mtl.",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl."
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "value": "329 € 344 € mtl.",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl."
+  },
+  {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "value": "249 € 259 € mtl.",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl."
+  },
+  {
+    "field": "trial_month",
+    "model": null,
+    "value": "1 Monat Probemonat; Gebühren nur bei Fortführung",
+    "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst."
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "value": "36 Monate",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "value": "48 Monate",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+  },
+  {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "value": "72 Monate",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
+  },
+  {
+    "field": "ects",
+    "model": null,
+    "value": "180 ECTS",
+    "quote": "B.Sc., 180 ECTS-Punkte"
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "Grundlagen Psychologie und Wirtschaft, dann Wirtschaftspsychologie",
+    "quote": "Dein Studium startest Du mit grundlegendem Wissen aus den Bereichen Psychologie und Wirtschaft bevor es dann spezifischer um das Themenfeld Wirtschaftspsychologie geht."
+  },
+  {
+    "field": "contents",
+    "model": null,
+    "value": "u. a. Personalwesen, psychologische Diagnostik, Konfliktmanagement, Projekte",
+    "quote": "Hierzu gehören unter anderem Themen wie Personalwesen, psychologische Diagnostik und Konfliktmanagement, aber auch praxisnahe Projekte"
+  },
+  {
+    "field": "specialisations",
+    "model": null,
+    "value": "z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung",
+    "quote": "Dein Wissen individuell zu vertiefen z. B. in Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel"
+  }
+]

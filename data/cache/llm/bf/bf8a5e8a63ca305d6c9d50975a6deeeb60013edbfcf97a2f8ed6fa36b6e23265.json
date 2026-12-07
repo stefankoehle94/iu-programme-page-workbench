@@ -1,0 +1,98 @@
+{
+ "answer": {
+  "feedback_used": [
+   {
+    "change": "Cost section names Psychologie-Studium only once in its text; no start-date sentence there.",
+    "id": "wish_87280183"
+   }
+  ],
+  "meta_description": "Du willst Psychologie studieren? Hier findest Du Inhalte, Zulassung, Kosten und Berufsfelder rund um Dein Psychologie-Studium.",
+  "sections": [
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bf8dd3",
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_f38b7b"
+      ],
+      "text": "Typische Psychologie-Berufsfelder sind laut Bundesagentur für Arbeit die klinische Psychologie sowie die Jugend- und Familienhilfe.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bf8dd3"
+      ],
+      "text": "Typisch in der klinischen Psychologie ist, seelische Störungen wie Depressionen oder Essstörungen zu behandeln.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_5ea8ea"
+      ],
+      "text": "Laut Bundesagentur für Arbeit untersuchen Psychologen und Psychologinnen auch, wie Medien auf Menschen wirken.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58770_career_pay_all_0b11c3"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für Psychologen bei hoch komplexen Tätigkeiten in klinischer Psychologie 5.336 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Die Kosten für Dein Psychologie-Studium beginnen regulär bei 259 € im Monat, in Teilzeit II.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+      ],
+      "text": "Dafür dauert Teilzeit II länger als Vollzeit und Teilzeit I.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc"
+      ],
+      "text": "Im Fernstudium kannst Du in Vollzeit oder berufsbegleitend, also neben dem Beruf, studieren.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [],
+      "text": "Schau Dir vor dem Start Kosten und Dauer in Ruhe an.",
+      "type": "framing"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Zur Finanzierung kommen eigene Stipendien der IU in Frage, etwa das IU Stipendium.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Psychologie studieren: Inhalte, Kosten und Berufsfelder"
+ },
+ "model": "claude-sonnet-5-5"
+}

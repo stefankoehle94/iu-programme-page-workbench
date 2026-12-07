@@ -1,0 +1,288 @@
+{
+ "answer": {
+  "faq": [
+   {
+    "question": "Kann ich Wirtschaftspsychologie ohne Abitur studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, viele können aufgrund ihrer beruflichen Qualifikation auch ohne Abitur ins Bachelorprogramm einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium geht das, wenn Du eine mindestens zweijährige Berufsausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit nachweist.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was kostet das Studium Wirtschaftspsychologie?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Das Fernstudium kostet in Vollzeit regulär 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+      ],
+      "text": "Für das Duale Studium zahlst Du regulär 0€, weil Dein Praxispartner die Gebühren übernimmt.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es eine Anwesenheitspflicht?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+      ],
+      "text": "Im Fernstudium erreichst Du Lehrveranstaltungen über den Online-Campus.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Wer kann an der IU studieren?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Mit allgemeiner oder fachgebundener Hochschulreife oder Fachhochschulreife kannst Du ins Fernstudium einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Für das duale Bachelorstudium reicht Abitur oder Fach-Abitur zur direkten Zulassung.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich die Studiengebühren in Raten bezahlen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Im Fernstudium ist der reguläre Preis als Monatsbetrag angegeben, in Vollzeit regulär 399 €.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "In Teilzeit I sind es regulär 344 €, in Teilzeit II regulär 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+      ],
+      "text": "Im Dualen Studium zahlst Du selbst regulär 0€.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Laut Bundesministerium für Bildung (BAföG.de) fördert der Staat mit BAföG die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Bietet die IU eine Online-Bibliothek an?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+      ],
+      "text": "Im Fernstudium bietet Dir der Online-Campus Zugriff auf Lernmaterialien und digitale Services.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Kann ich an der IU auch einen Master machen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_0cf3ce"
+      ],
+      "text": "Laut Bundesagentur für Arbeit ist Kommunikationspsychologie eine mögliche weiterführende Richtung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93879_next_degree_all_b7ab16"
+      ],
+      "text": "Weiterführend nennt die Quelle laut Bundesagentur für Arbeit auch Coaching, Beratung, Supervision.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "question": "Was lernst Du in den Begleitveranstaltungen?",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_fa9cf2"
+      ],
+      "text": "Inhaltlich geht es im Fach Wirtschaftspsychologie um psychologisches und betriebswirtschaftliches Wissen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_55e13f"
+      ],
+      "text": "Dazu gehören unter anderem Konsumentenverhalten und Organisationsentwicklung.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "meta_description": "Du willst Wirtschaftspsychologie studieren? Hier liest Du mehr über Berufsfelder, Inhalte, Kosten, Dauer und Zulassung.",
+  "sections": [
+   {
+    "key": "models",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_study_models_Fernstudium_36ea6a",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+      ],
+      "text": "Im Fernstudium kannst Du Wirtschaftspsychologie online studieren, über einen Online-Campus.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_learning_method_Fernstudium_ffab7b"
+      ],
+      "text": "Dort greifst Du im Fernstudium auf Lernmaterialien, Lehrveranstaltungen und digitale Services zu.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_practice_Fernstudium_035af3"
+      ],
+      "text": "Das Fernstudium nennt auch ein Praktikum: Psychologische Anwendungsbereiche.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_Duales-myStudium_1e4e61",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_study_models_all_1e4e61"
+      ],
+      "text": "Wirtschaftspsychologie als duales Studium gibt es im Modell Duales myStudium.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "faq",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Mit allgemeiner oder fachgebundener Hochschulreife oder Fachhochschulreife kannst Du ins Fernstudium einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+      ],
+      "text": "Für das duale Bachelorstudium reicht Abitur oder Fach-Abitur zur direkten Zulassung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Laut Bundesministerium für Bildung (BAföG.de) fördert der Staat mit BAföG die erste Ausbildung, auch an Hochschulen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_fa9cf2"
+      ],
+      "text": "Inhaltlich geht es im Fach Wirtschaftspsychologie um psychologisches und betriebswirtschaftliches Wissen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_contents_all_55e13f"
+      ],
+      "text": "Dazu gehören unter anderem Konsumentenverhalten und Organisationsentwicklung.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Ja, viele können aufgrund ihrer beruflichen Qualifikation auch ohne Abitur ins Bachelorprogramm einsteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium geht das, wenn Du eine mindestens zweijährige Berufsausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit nachweist.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78"
+      ],
+      "text": "Das Fernstudium kostet in Vollzeit regulär 399 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Regulär sind es in Teilzeit I 344 € und in Teilzeit II 259 € monatlich.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_price_Duales-Studium_b9444d"
+      ],
+      "text": "Für das Duale Studium zahlst Du regulär 0€, weil Dein Praxispartner die Gebühren übernimmt.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Wirtschaftspsychologie studieren: Berufe, Kosten, Inhalte"
+ },
+ "model": "claude-sonnet-5-5"
+}

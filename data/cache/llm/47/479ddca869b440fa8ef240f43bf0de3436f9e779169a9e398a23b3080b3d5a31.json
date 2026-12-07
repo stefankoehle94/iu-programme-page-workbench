@@ -1,0 +1,516 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields (BA), median pay with explanation, and concrete IU example roles.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives concrete reasons: campus cities, no NC, flexible start, trial month, dual start dates.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Costs are clear, but the Vollzeit duration (36 Monate) and the duration of the Duales Studium (7 Semester) are missing from the section.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers Abitur, Fachabitur and the routes without Abitur for both study models.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Lists concrete contents, focus choice and the optional semester abroad.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives ECTS and B.A. but does not say whether the degree is state-recognised or accredited.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Names topics only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Question plus what the page covers; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Plain question, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "Question about studying without Abitur; no admission claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "Question about studying alongside a job; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "Question about a new career direction; no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "Question about costs; no figure or claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quote names the Bachelor of Arts Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "The cited quote backs only the Duales Studium; the Fernstudium is not in it. Also cite the Fernstudium fact (…study_models_Fernstudium_36ea6a).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote lists Virtuelles Duales Studium and Duales myStudium on the programme's dual page.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "BA quote names Prävention und Gesundheitsförderung as tasks of Gesundheitsmanager*innen; publisher named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Same BA quote names Gesundheitsberichterstattung und Evaluation.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Quote: betreuen etwa die Gesundheitsförderung in Betrieben … Schulen; publisher correct.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Quote gives Medianentgelt 5.651 € for Gesundheitsmanager/in; publisher and Stand 2025 match the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Plain paraphrase of the BA definition (50% earn less); publisher correct.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote names Hamburg, Leipzig, München for the Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Quote: keiner unserer Studiengänge ist mit NC belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "Quote: jederzeit zu Deinem Wunschtermin (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Quote: teste uns 1 Monat unverbindlich (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Quote: Studienstart 2x im Jahr, 1. April, 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Quote: Lehrveranstaltungen an zwei Tagen pro Woche.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote: in kleinen Gruppen vor Ort, vereinzelt auch online.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Programme offered as Fernstudium; teaching via Online-Lernplattform myCampus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote names digitale Skripte and Lernvideos as examples.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Quote: integriertes Praktikum, alternativ praxisnahe Module.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote: 0€, Praxispartner übernimmt Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Durations 36/48/72 months and regular prices 399/344/259 € back the comparison; 'regulär' is stated.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote: eigene Stipendien, wie das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Quote limits Fachabitur to 'schulischer und praktischer Teil'; the sentence drops that condition. Add it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote: mit Abitur oder Fach-Abitur direkt zum dualen Bachelorstudium zugelassen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Quote names Meisterbrief or Aufstiegsfortbildung for the Fernstudium without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Quote: mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "Quote: Berufserfahrung im erlernten Beruf.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Both contents are named in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Quote names ökonomische Grundlagen, Qualitätsmanagement, Personalwesen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Quote: Kenntnisse über digitale Business-Modelle und Abrechnungssysteme.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Quote: in höheren Semestern einen fachlichen Schwerpunkt wählen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Quote: Auslandssemester optional (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s32",
+    "reason": "Quote: B.A., 180 ECTS-Punkte (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s33",
+    "reason": "KMK quote: 25 bis max. 30 Stunden je Leistungspunkt; publisher correct.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Quote: 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches quote and answers who can study (dual route).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Quote includes fachgebundene Hochschulreife, ohne Prüfung; answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Regular price 399 € backed by regular evidence and labelled 'regulär'; answers whether there are fees.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Regular prices 344 € and 259 € backed by regular evidence, each labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "All three module names stand in the quote; answers the content question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Quote names E-Health, Projektmanagement, Gesundheit und Prävention.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Quote: viele ohne Abitur können aufgrund beruflicher Qualifikation einsteigen; opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Quote: mind. zweijährige Ausbildung plus mind. drei Jahre Berufserfahrung in Vollzeit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Quote: alternativ Meisterbrief oder Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Regular prices 259 € and 399 € (regular evidence) give the range; labelled 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s54",
+    "reason": "Quote: 0€, Praxispartner übernimmt Gebühren; answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Quote names Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19",
+    "reason": "Quote: IU Duales Studium | Bachelor Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Quote: IU Fernstudium | Bachelor Gesundheitsmanagement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: Teilzeit I 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "344 € is the struck-through regular price; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "259 € is the regular price per evidence; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "399 € is the regular price per evidence; labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_ects_Duales-Studium_6ad367",
+    "reason": "Quote: 180 oder 210 ECTS-Punkte je nach Studienmodell.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_ects_Fernstudium_04bb7e",
+    "reason": "Quote: 180 ECTS-Punkte.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: Teilzeit I 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Regular price 344 € per evidence, labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_start_Fernstudium_a028ab",
+    "reason": "Quote: Start ab heute mit dem Comfort Start oder jederzeit zum Wunschtermin (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+    "reason": "Regular price 259 € per evidence, labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Regular price 399 € per evidence, labelled regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050",
+    "reason": "Quote names Bachelor of Arts.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "Label says 'alle Studienmodelle' but the fact holds only for the Duales Studium; label it 'Duales Studium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "reason": "Quote: Award Top Hochschule 2026.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e",
+    "reason": "Label says 'alle Studienmodelle' but the trial month is a Fernstudium fact; label it 'Fernstudium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "reason": "Text repeats the IU quote verbatim.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "reason": "Text repeats the IU quote verbatim.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa",
+    "reason": "Text repeats the IU quote verbatim.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_learning_method_Duales-Studium_ce3594",
+    "reason": "Quote: zwei Tage pro Woche vor Ort, vereinzelt online.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_start_Duales-Studium_1197d5",
+    "reason": "Quote: 1. April, 1. Oktober.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_funding_Duales-Studium_b41441",
+    "reason": "Quote: 0€, Praxispartner übernimmt Studiengebühren.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_fernstudium_faq_learning_method_Fernstudium_108893",
+    "reason": "Quote: Online-Lernplattform myCampus.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+    "reason": "Quote: Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+    "reason": "Quote: Teilzeit I 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_gesundheitsmanagement_brochure_contents_all_54b582",
+    "reason": "Matches the brochure contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_gesundheitsmanagement_contact_channels_all_ad0c82",
+    "reason": "Matches the contact channels quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Du bist das strategische Mastermind im Gesundheitswesen",
+    "fix": "Rolle sachlich beschreiben, z. B. „Du wertest Kennzahlen aus und erarbeitest Empfehlungen für die Krankenhausleitung.“; Hype wie „Mastermind“, „Exzellenz“ streichen.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_a2f597",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "stellst sicher, dass die Weichen für eine zukunftsfeste Versorgung richtig gestellt sind",
+    "fix": "Versprechen streichen; nur die Aufgaben nennen, z. B. „Du setzt Gesetzesänderungen um und betreust Projekte.“",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_2be8a0",
+    "kind": "pressure",
+    "rule": "no_pressure"
+   },
+   {
+    "evidence": "Bereite Dich darauf vor, die Zukunft des Pflegesektors aktiv mitzugestalten.",
+    "fix": "Werbesatz streichen; die Aufgaben (Abläufe organisieren, rechtliche Verantwortung) reichen.",
+    "id": "role:f_src_iu-de_bachelor_gesundheitsmanagement_career_roles_all_9693fa",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle):",
+    "fix": "Internen Feldnamen nicht anzeigen; als „Auszeichnung:“ beschriften.",
+    "id": "proof:f_src_iu-de_bachelor_gesundheitsmanagement_award_all_f8046e",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "trial_month (alle Studienmodelle):",
+    "fix": "Internen Feldnamen nicht anzeigen; z. B. „Probemonat (Fernstudium):“.",
+    "id": "note:f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_trial_month_Fernstudium_16941e",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dual gibt es auch",
+    "fix": "Klarer schreiben: „Im Dualen Studium kannst Du auch das Virtuelle Duale Studium oder das Duale myStudium wählen.“",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "dauert Teilzeit länger als Vollzeit, der reguläre Monatspreis ist dafür niedriger",
+    "fix": "Zahlen nennen: Vollzeit 36 Monate (regulär 399 €), Teilzeit I 48 Monate (344 €), Teilzeit II 72 Monate (259 €).",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Diese Erfahrung sammelst Du für das Duale Studium im erlernten Beruf.",
+    "fix": "In s25 einbauen: „… plus mindestens drei Jahre Berufserfahrung im erlernten Beruf.“",
+    "id": "s26",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

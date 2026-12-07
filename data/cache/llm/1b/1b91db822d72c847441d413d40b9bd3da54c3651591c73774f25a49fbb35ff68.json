@@ -1,0 +1,139 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names concrete work after the degree (counselling, care and management in social institutions), but only in one sentence.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentence at all, so nothing says why to study this at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Costs are given for Fernstudium and Duales Studium, but the page says nothing about how long the programme takes.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Topic list with no programme claim. Note: the page gives no duration, so 'Dauer' promises content that isn't there (see tone).",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "'Alle wichtigen Infos … Dauer' claims the page is complete and covers duration, but no duration fact is on the page. Drop the completeness claim and 'Dauer', or add a cited duration fact.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, with no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names Bachelor of Arts (B.A.) as the degree.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "A close paraphrase of the quote: counselling, care and management in social institutions.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € per month as the regular Fernstudium price. price_kind is regular, and the sentence says 'Regulär' and names the model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Invitation only, with no checkable content.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote says: 'Zugang mit Abitur oder Fachabitur'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation only, with no checkable content.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model restriction, so B.A. for all study models is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 €/month for the Duales Studium matches the quote. The evidence says price_kind regular (struck-through markup), and the label says regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 €/month for the Duales Studium matches the quote. The evidence says price_kind regular, and the label says regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The degree fact has no model restriction, so B.A. for all study models is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "The content matches the quote (staatlich anerkannt, no model restriction). The English label is a tone issue.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Englischen Feldnamen durch deutsches Wort ersetzen: „Anerkennung (alle Studienmodelle): staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Alle wichtigen Infos zum Studium: Zugang, Kosten und Dauer.",
+    "fix": "Nur nennen, was die Seite zeigt, z. B. „Zugang, Kosten und Anerkennung im Überblick.“",
+    "id": "meta_description",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dauer",
+    "fix": "„Dauer“ streichen, solange die Seite keine Studiendauer nennt, z. B. „Testprogramm studieren: Zugang, Kosten, Anerkennung“.",
+    "id": "title",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   },
+   {
+    "evidence": "Lies in Ruhe nach, was zu Dir passt.",
+    "fix": "Die Floskel „in Ruhe … was zu Dir passt“ wiederholt Hook und s4; hier lieber sagen, wie der Kontakt konkret abläuft.",
+    "id": "s7",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

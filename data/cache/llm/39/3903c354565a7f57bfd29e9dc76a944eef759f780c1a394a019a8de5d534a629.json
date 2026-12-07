@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "feedback_used": [],
+  "hooks": {
+   "career_changer": "Neue Richtung gesucht: Willst Du Dich mit menschlichem Erleben und Verhalten befassen?",
+   "cost": "Du fragst Dich, welche Kosten ein Psychologie-Studium mit sich bringt?",
+   "default": "Möchtest Du mehr darüber erfahren, was Menschen bewegt?",
+   "no_abitur": "Du möchtest Psychologie studieren ohne Abitur und Menschen besser verstehen?",
+   "working_professional": "Du denkst an ein Psychologie-Studium neben dem Beruf?"
+  },
+  "meta_description": "Du willst Psychologie studieren? Hier findest Du Infos zu Inhalten, Zulassung, Kosten und Berufsfeldern rund um Dein Psychologie-Studium.",
+  "sections": [],
+  "title": "Psychologie studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

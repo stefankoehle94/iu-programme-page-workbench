@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Answers both parts of the question: the regular monthly price (359 €) and the length (36, 48 or 72 months), both for Fernstudium.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only announces an overview; it makes no claim anyone could check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Question to the reader with no claim, number or promise; it's the default hook, so no topic check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote gives 359 € per month for Fernstudium. The evidence marks it as the regular price, it carries the regular label, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The cited fact is for Fernstudium and the quote gives 36, 48 or 72 months. The sentence matches that.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The quote gives Bachelor of Arts (B.A.) for the whole programme, with no study model attached, so „alle Studienmodelle“ is backed.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

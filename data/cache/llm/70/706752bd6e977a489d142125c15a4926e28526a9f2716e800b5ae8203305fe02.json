@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Answers both parts of the question: the regular monthly price (359 €) and the duration (36, 48 or 72 months) for the Fernstudium.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "Invitation only: no number, promise or claim a reader could check.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Matches the quote exactly; the evidence marks it as the regular price (price_kind regular, regular label) and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote gives 36, 48 or 72 months, and the fact is cited for Fernstudium, so it is right to tie the duration to the Fernstudium.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

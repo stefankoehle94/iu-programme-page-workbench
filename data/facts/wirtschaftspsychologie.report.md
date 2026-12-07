@@ -1,8 +1,8 @@
 # Fact report: wirtschaftspsychologie
 
-Overview facts: 24 of 34 possible statements (59 live values) · target 24–28 · in range
+Overview facts: 24 of 34 possible statements (67 live values) · target 24–28 · in range
 
-59 accepted facts · 10 gaps · 0 unresolved conflicts · 238 rejected proposals
+67 accepted facts · 10 gaps · 0 unresolved conflicts · 235 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -32,13 +32,13 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Award Top Hochschule 2026“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
 - **brochure_contents**: Infos zu Studieninhalten & Wahlpflichtbereichen, Infos zu Karriereperspektiven, Infos zu Finanzierungsmöglichkeiten  
   „Infos zu Studieninhalten & Wahlpflichtbereichen | Infos zu Karriereperspektiven | Infos zu Finanzierungsmöglichkeiten“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
-- **career_fields**: Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an (laut Bundesagentur für Arbeit)  
-  „Wirtschaftspsychologen und Wirtschaftspsychologinnen wenden psychologisches Wissen auf wirtschaftliche Fragen an.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: Personalwesen: Abläufe und Strukturen untersuchen, Optimierungen und Veränderungsprozesse für Personalauswahl- und Recruitingsysteme oder Aus- und Weiterbildungsmaßnahmen vorschlagen (laut Bundesagentur für Arbeit)  
+- **career_fields**: Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen (laut Bundesagentur für Arbeit)  
+  „Sie entwickeln Marktforschungsprojekte, untersuchen das Konsumverhalten von Zielgruppen und passen Marketing- und Vertriebsmaßnahmen an.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-07, an independent official source
+- **career_fields**: Personalwesen: Personalauswahl- und Recruitingsysteme, Aus- und Weiterbildungsmaßnahmen (laut Bundesagentur für Arbeit)  
   „Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-07, an independent official source
 - **career_fields**: Erwachsenenbildung, Sozialberatung (laut Bundesagentur für Arbeit)  
   „In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: Forschung: Verhalten von Menschen im wirtschaftlichen Umfeld untersuchen, Forschungsergebnisse veröffentlichen, an Hochschulen unterrichten (laut Bundesagentur für Arbeit)  
+- **career_fields**: Forschung, unterrichten an Hochschulen (laut Bundesagentur für Arbeit)  
   „In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an Hochschulen .“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93879#perspektiven, 2026-12-07, an independent official source
 - **career_pay**: Das Medianentgelt für den Beruf "Wirtschaftspsychologe/-psychologin" in der Berufsgattung "Berufe in der nicht klinischen Psychologie - hoch komplexe Tätigkeiten" beträgt 5.314 €. (laut Bundesagentur für Arbeit, Stand 2025)  
   „Das Medianentgelt für den Beruf "Wirtschaftspsychologe/-psychologin" in der Berufsgattung "Berufe in der nicht klinischen Psychologie - hoch komplexe Tätigkeiten" beträgt 5.314 €.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/entgeltatlas/beruf/59555, 2026-12-07, an independent official source
@@ -54,14 +54,22 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Du bekommst psychologisches und betriebswirtschaftliches Fachwissen vermittelt, um komplexe Zusammenhänge innerhalb der Wirtschaft besser verstehen, interpretieren und gestalten zu können.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
 - **contents**: Module u. a. zu Psychologie und KI, Konsumentenverhalten, Organisationsentwicklung  
   „Unter anderem in den Bereichen Psychologie und KI, Konsumentenverhalten sowie Organisationsentwicklung“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
+- **contents**: Psychologische Konzepte in der unternehmerischen Praxis, verbunden mit Managementfähigkeiten  
+  „Im dualen Studium Wirtschaftspsychologie integrierst du psychologische Konzepte in die unternehmerische Praxis und verbindest sie mit Managementfähigkeiten.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-07, the programme's own IU page
+- **contents**: Psychologisches Wissen sowie Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing  
+  „Gleichzeitig erlernst Du fundiertes psychologisches Wissen und erhältst einen Einblick in betriebswirtschaftliche Aspekte wie BWL oder Marketing“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-07, the programme's own IU page
+- **contents**: Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden  
+  „Du beschäftigst Dich mit Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management und psychologischen Methoden“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-07, the programme's own IU page
+- **contents**: Grundlagen Psychologie und Wirtschaft, dann Wirtschaftspsychologie  
+  „Dein Studium startest Du mit grundlegendem Wissen aus den Bereichen Psychologie und Wirtschaft bevor es dann spezifischer um das Themenfeld Wirtschaftspsychologie geht.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **degree**: B.Sc.  
   „Wie möchtest Du Wirtschaftspsychologie (B.Sc.) studieren?“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Teilzeit I): 48 Monate (Teilzeit I)  
-  „Teilzeit I 48 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Teilzeit II): 72 Monate (Teilzeit II)  
-  „Teilzeit II 72 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Vollzeit): 36 Monate (Vollzeit)  
-  „Vollzeit 36 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Teilzeit I): 48 Monate  
+  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Teilzeit II): 72 Monate  
+  „Teilzeit II 72 Monate Niedriges Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Vollzeit): 36 Monate  
+  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **ects** (Fernstudium): 180 ECTS  
   „B.Sc., 180 ECTS-Punkte“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **exam_format**: Prüfungen online oder in Prüfzentren  
@@ -110,6 +118,14 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — Bundesministerium für Bildung (BAföG.de), https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-07, an independent official source
 - **specialisations**: z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung  
   „Führung und Karriereplanung , Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel , Psychologie der Kaufentscheidung sowie Coaching und Personalentwicklung.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/, 2026-12-07, the programme's own IU page
+- **specialisations**: Fachlicher Schwerpunkt in höheren Semestern wählbar  
+  „höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-07, the programme's own IU page
+- **specialisations**: Psychologie der Personalauswahl und -analyse; Organisationsentwicklung und digitaler Wandel; Marktforschung und Konsumentenpsychologie (eine wählbar)  
+  „Spezialisierungen wählen – und Dich somit noch gezielter auf Deinen Traumjob vorbereiten: Psychologie der Personalauswahl und -analyse Organisationsentwicklung und digitaler Wandel Marktforschung und Konsumentenpsychologie“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/dms/, 2026-12-07, the programme's own IU page
+- **specialisations**: Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung  
+  „Wahlpflichtmodule fokussieren wie z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching oder Personalentwicklung.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/, 2026-12-07, the programme's own IU page
+- **specialisations**: z. B. Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel, Psychologie der Kaufentscheidung, Coaching und Personalentwicklung  
+  „Dein Wissen individuell zu vertiefen z. B. in Führung und Karriereplanung, Psychologie der Personalauswahl und -analyse, Organisationsentwicklung und Digitaler Wandel“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **study_models**: Duales myStudium  
   „Deinen Bachelor Wirtschaftspsychologie studierst Du im Studienmodell Duales myStudium“ — IU Internationale Hochschule, https://www.iu.de/bachelor/wirtschaftspsychologie/duales-studium/, 2026-12-07, the programme's own IU page
 - **study_models**: Fernstudium in Vollzeit oder Teilzeit  
@@ -143,16 +159,12 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 ## Gaps per study model
 
 - **price** (Duales myStudium): no accepted fact for this study model
-- **duration** (Duales Studium): no accepted fact for this study model
 - **duration** (Duales myStudium): no accepted fact for this study model
-- **ects** (Duales Studium): no accepted fact for this study model
 - **ects** (Duales myStudium): no accepted fact for this study model
-- **practice** (Duales Studium): no accepted fact for this study model
 - **practice** (Duales myStudium): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Vollzeit): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Teilzeit I): no accepted fact for this study model
 - **semester_abroad** (Fernstudium Teilzeit II): no accepted fact for this study model
-- **semester_abroad** (Duales Studium): no accepted fact for this study model
 - **semester_abroad** (Duales myStudium): no accepted fact for this study model
 
 ## Open exceptions (wait for the user)
@@ -165,6 +177,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
+- contents: 'u. a. Personalwesen, psychologische Diagnostik, Konfliktmanagement, Projekte' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_abitur: 'allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'zu Deinem angestrebten Studiengang passen. Du startest zunächst ein „Probestudium“ an der IU.' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_ohne_abitur: 'Mit abgeschlossener Meisterprüfung' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -201,12 +214,13 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - accreditation: 'IU systemakkreditiert; Studiengänge tragen das Siegel des Akkreditierungsrates' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; authority: 'accreditation' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - state_recognition: 'staatlich anerkannt' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'z. B. HR-Abteilungen, Unternehmensberatungen, Marketingagenturen' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- price: '0 € mtl.' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
-- duration: '7 Semester (Vollzeit)' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- price: '0 € mtl. (Praxispartner zahlt die Studiengebühren)' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '7 Semester' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '42 Monate (Vollzeit)' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - ects: '210 ECTS' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - price: 'Ab 249 Euro im Monat, abhängig vom Zeitmodell' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — price: promo amount elsewhere: https://www.iu.de/bachelor/wirtschaftspsychologie/fernstudium/180-ects-de/ shows 249 € as the current price next to 259 € struck through (regular); this value is not the regular price
 - career_fields: 'Personalwesen, Marketing, Marktforschung, Organisationsentwicklung, Beratung, Change Management' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- trial_month: '1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — number(s) in value not in quote: 1
+- trial_month: '1 Monat Probemonat; Gebühren nur bei Fortführung' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium_180-ects-de) — number(s) in value not in quote: 1
 - study_models: 'Duales Studium, Virtuelles Duales Studium (ab Oktober 2027), Duales myStudium' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 2027; claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; owner: 'study_models' is read only from model, hub pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - duration: 'in der Regel 7 Semester (3,5 Jahre); Architektur 8 Semester' (src_iu-de_duales-studium_faq) — owner: 'duration' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - ects: '180 oder 210 ECTS (je nach Studiengang und Studienmodell)' (src_iu-de_duales-studium_faq) — owner: 'ects' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
@@ -373,15 +387,11 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - admission_ohne_abitur: 'Aufstiegsfortbildung, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung' (src_iu-de_bachelor_wirtschaftspsychologie) — owner: 'admission_ohne_abitur' for all models is read from the iu_wide page; this hub page is not used (docs/fact_model.md §2)
 - learning_method: 'Am Virtuellen Campus' (src_iu-de_bachelor_wirtschaftspsychologie) — owner: 'learning_method' for Duales Studium is read from the iu_wide page; this hub page is not used (docs/fact_model.md §2)
 - degree: 'B.Sc.' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- specialisations: 'Fachlicher Schwerpunkt in höheren Semestern wählbar' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Psychologische Konzepte in der unternehmerischen Praxis, verbunden mit Managementfähigkeiten' (src_iu-de_bachelor_wirtschaftspsychologie_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - degree: 'B.Sc.' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - ects: '180 ECTS' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'ects' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - duration: '36, 48 oder 72 Monate (je nach Vollzeit- oder Teilzeitmodell)' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'duration' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - trial_month: '1 Monat kostenlos testen; Gebühren nur bei Weitermachen' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'trial_month' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - exam_format: 'online oder am Prüfungszentrum, je nach Modul' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Arbeits- und Organisationspsychologie, Markt- und Konsumentenverhalten, Personalwesen, Management, psychologische Methoden' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- specialisations: 'Wahlpflichtmodule, z. B. Führung und Karriereplanung, Psychologie der Kaufentscheidung, Coaching, Personalentwicklung' (src_iu-de_bachelor_wirtschaftspsychologie_fernstudium) — owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_faq) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - funding: 'Praxispartner übernimmt Studiengebühren; viele zahlen zusätzlich Vergütung oder Aufwandsentschädigung' (src_iu-de_duales-studium_faq) — owner: 'funding' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)
 - nc: 'Kein Numerus Clausus' (src_iu-de_duales-studium_finanzierung) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)

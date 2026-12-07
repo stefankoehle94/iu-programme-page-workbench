@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section only gives the regular monthly price for the Fernstudium. It doesn't say how long the programme takes, and it gives no price for the other study models. Add the cited duration and, if facts exist, the prices for the other models.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "The quote gives the same 359 € a month for the Fernstudium. The evidence says price_kind regular with the label 'Regulärer Preis pro Monat', and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "A calm invitation to think it over. It states nothing a reader could check.",
+    "verdict": "framing_ok"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,8 +1,8 @@
 # Fact report: betriebswirtschaftslehre
 
-Overview facts: 25 of 34 possible statements (60 live values) · target 24–28 · in range
+Overview facts: 25 of 34 possible statements (68 live values) · target 24–28 · in range
 
-60 accepted facts · 9 gaps · 1 unresolved conflicts · 241 rejected proposals
+68 accepted facts · 9 gaps · 1 unresolved conflicts · 238 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -46,18 +46,28 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Studienberatung | Rückruf vereinbaren | E-mail schreiben | Anrufen: +49 (0) 30 31198810 | Whatsapp schicken“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/, 2026-12-07, the programme's own IU page
 - **contents**: Wirtschaftswissenschaftliche Grundlagen und Methoden; Nachhaltigkeit, Digitalisierung, Künstliche Intelligenz, Ethik, Internationalität  
   „Du erlangst sowohl ein breites Fachwissen in wirtschaftswissenschaftlichen Grundlagen und Methoden als auch spezifisches Know-how in Themengebieten wie Nachhaltigkeit , Digitalisierung , Künstliche Intelligenz“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/, 2026-12-07, the programme's own IU page
+- **contents**: BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle  
+  „BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/, 2026-12-07, the programme's own IU page
+- **contents**: Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht  
+  „Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie Bürgerlichem und Wirtschaftsrecht“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/, 2026-12-07, the programme's own IU page
+- **contents**: Strategisches Controlling und internationale Rechnungslegung  
+  „Dieses Studium vermittelt Dir nicht nur umfassendes Wissen in strategischem Controlling und internationaler Rechnungslegung“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
+- **contents**: Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen  
+  „ein tiefes Verständnis für die Komplexität von Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
+- **contents**: Controllingbereiche wie Einkauf, Produktion und Marketing  
+  „Einblicke in spezielle Controllingbereiche wie Einkauf, Produktion und Marketing“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
 - **degree**: B.A.  
   „Wie möchtest Du Betriebswirtschaftslehre (B.A.) studieren?“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/, 2026-12-07, the programme's own IU page
 - **duration** (Duales Studium): 7 Semester  
   „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
 - **duration** (Duales myStudium): 7 Semester  
   „Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Teilzeit I): 48 Monate  
-  „Teilzeit I 48 Monate Beliebt Mittleres Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Teilzeit II): 72 Monate  
-  „Teilzeit II 72 Monate Niedriges Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
-- **duration** (Fernstudium Vollzeit): 36 Monate  
-  „Vollzeit 36 Monate Höheres Lerntempo – Vollgas“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Teilzeit I): 48 Monate (Teilzeit I)  
+  „Teilzeit I 48 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Teilzeit II): 72 Monate (Teilzeit II)  
+  „Teilzeit II 72 Monate“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
+- **duration** (Fernstudium Vollzeit): 36 Monate (Vollzeit)  
+  „Vollzeit 36 Monate Höheres Lerntempo“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **ects** (Duales Studium): 180 ECTS  
   „Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
 - **ects** (Duales myStudium): 210 ECTS  
@@ -110,8 +120,14 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen.“ — Bundesministerium für Bildung (BAföG.de), https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html, 2026-12-07, an independent official source
 - **specialisations**: Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung  
   „Accounting & Controlling, Artificial Intelligence, Digital Business, Handelsmanagement, International Management, Logistikmanagement, Nachhaltigkeitsmanagement, Pflegemanagement, Projektmanagement, Sozialmanagement, Steuerberatung, Unternehmensführung“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/, 2026-12-07, the programme's own IU page
+- **specialisations**: Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester  
+  „ebne den Weg für Deine Karriere in Accounting & Controlling ab dem dritten Semester mit gezielten Vertiefungsmodulen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
+- **specialisations**: Wahl eines fachlichen Schwerpunkts in höheren Semestern  
+  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/, 2026-12-07, the programme's own IU page
 - **specialisations**: Drei weitere Spezialisierungen des Bachelors BWL  
   „Den Bachelorstudiengang Betriebswirtschaftslehre bieten wir zusätzlich auch mit drei weiteren Spezialisierungen an“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/, 2026-12-07, the programme's own IU page
+- **specialisations**: 10 Spezialisierungen, z. B. Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business, Unternehmensführung  
+  „10 Spezialisierungen für Dich bereit, wie beispielsweise Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business oder Unternehmensführung.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/, 2026-12-07, the programme's own IU page
 - **study_models**: Duales Studium, Duales myStudium (je nach Studienort)  
   „Deinen Bachelor Betriebswirtschaftslehre kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium“ — IU Internationale Hochschule, https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/, 2026-12-07, the programme's own IU page
 - **study_models**: Fernstudium: Vollzeit oder Teilzeit  
@@ -162,6 +178,9 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
+- contents: 'Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- contents: 'Module u. a. Betriebswirtschaftslehre, Managerial Economics, Wirtschaftsmathematik, Projekt: Agiles Projektmanagement' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- contents: 'Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_abitur: 'allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'zu Deinem angestrebten Studiengang passen. Du startest zunächst ein „Probestudium“ an der IU.' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_ohne_abitur: 'Mit abgeschlossener Meisterprüfung' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -200,7 +219,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - career_fields: 'Je nach Spezialisierung z. B. Accountant/Buchhalter:in, Businesscontroller:in, E-Commerce Manager:in' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - price: 'Ab 249 Euro im Monat, abhängig vom Zeitmodell' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — price: promo amount elsewhere: https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/ shows 249 € as the current price next to 259 € struck through (regular); this value is not the regular price
 - career_fields: 'Controlling, Marketing, Vertrieb, Personalwesen, Beratung, Projektsteuerung' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- trial_month: '1 Monat; Gebühren nur bei Fortführung des Studiums' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — number(s) in value not in quote: 1
+- trial_month: '1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de) — number(s) in value not in quote: 1
 - study_models: 'Duales Studium, Virtuelles Duales Studium (ab Oktober 2027), Duales myStudium' (src_iu-de_duales-studium_faq) — number(s) in value not in quote: 2027; claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Virtuelles Duales Studium', but the quote does not; owner: 'study_models' is read only from model, hub pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - duration: 'in der Regel 7 Semester (3,5 Jahre); Architektur 8 Semester' (src_iu-de_duales-studium_faq) — owner: 'duration' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
 - ects: '180 oder 210 ECTS (je nach Studiengang und Studienmodell)' (src_iu-de_duales-studium_faq) — owner: 'ects' is read only from variant, model pages (config/fact_fields.yaml owner_pages); this is a iu_wide page
@@ -372,14 +391,11 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - ects: '180 ECTS' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — owner: 'ects' for Duales Studium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - ects: '210 ECTS' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — owner: 'ects' for Duales myStudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - price: '0€' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — owner: 'price' for Duales Studium is read from the variant page; this model page is not used (docs/fact_model.md §2)
-- contents: 'BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht' (src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - degree: 'B.A.' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - ects: '180 ECTS' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'ects' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - duration: '36, 48 oder 72 Monate (je nach Vollzeit- oder Teilzeitmodell)' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'duration' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - trial_month: '1 Monat kostenlos testen; Gebühren nur bei Fortsetzung' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'trial_month' for Fernstudium is read from the variant page; this model page is not used (docs/fact_model.md §2)
 - exam_format: 'je nach Modul online oder an einem Prüfungszentrum' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen' (src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_faq) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - funding: 'Praxispartner übernimmt Studiengebühren; viele zahlen zusätzlich Vergütung oder Aufwandsentschädigung' (src_iu-de_duales-studium_faq) — owner: 'funding' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)
 - learning_method: 'Lehrveranstaltungen grundsätzlich am IU Campus, feste Termine' (src_iu-de_duales-studium_faq) — owner: 'learning_method' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)

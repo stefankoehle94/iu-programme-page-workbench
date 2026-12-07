@@ -1,0 +1,129 @@
+{
+ "answer": {
+  "coverage": [],
+  "sentences": [
+   {
+    "id": "s34",
+    "reason": "The quote backs the duration and ECTS, but the answer doesn't address the question: the question is about distance study at 47 and credit transfer, not the dual programme's length.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "The quote backs it, but the answer doesn't address the question: Duales myStudium length and ECTS say nothing about distance study at 47 or credit transfer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "The quote says IU deliberately has no NC, and the sentence answers the NC question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "The labelled regular price of €399 is backed, but this only partly answers the question: who pays is missing (for example, the Praxispartner in the dual study model).",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Both regular prices (€344 and €259) are labelled 'regulär' and match the quotes.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote backs it, but the answer doesn't address the question: it names no city, only that the study model depends on the location.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "The general BAföG fact is backed, but the answer doesn't address the question: nothing about scholarships or funding for parents in distance study.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s41",
+    "reason": "36 months in full-time distance study matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "48 and 72 months match the quotes for Teilzeit I and Teilzeit II.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "Both quotes give 7 semesters.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "A plain paraphrase of the Bundesagentur für Arbeit quote, named as the publisher and not presented as an IU result.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Teaching tasks at schools and Horte are in the Bundesagentur für Arbeit quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "The quote lists Psychosoziale Beratung und Therapie as a further degree, and the publisher is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Subject-specific foundations (fachwissenschaftliche Grundlagen) are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Matches the quote; 'Kompetenzen' is IU's own word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "Getting in through professional qualifications is backed by the quote and answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "At least two years of vocational training plus three years of full-time work experience in distance study matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "The Meisterbrief or an Aufstiegsfortbildung as an alternative is in the distance-study quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "The regular price of €399 is labelled and backed by the evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Both regular prices are labelled and backed by the evidence.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s54",
+    "reason": "€0 because the Praxispartner pays the fees matches the quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Die Antwort auf diese Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s40",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Das Studienmodell Duales Studium",
+    "fix": "Die Antwort auf „Lohnt sich das …?“ mit „Ja“ oder „Nein“ beginnen und dann auf Fernstudium und Anrechnung eingehen.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

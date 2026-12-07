@@ -1,7 +1,7 @@
 {
   "programme": "betriebswirtschaftslehre",
   "title": "BWL studieren: Betriebswirtschaftslehre im Überblick",
-  "meta_description": "Du willst BWL studieren? Hier liest Du über Inhalte, Berufsfelder, Zulassung und Kosten im Fach Betriebswirtschaftslehre.",
+  "meta_description": "Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.",
   "h1": "BWL studieren: Betriebswirtschaftslehre",
   "h1_subline": "Bachelor · B.A.",
   "h1_fact_ids": [
@@ -14,13 +14,6 @@
       "model": null,
       "value": "B.A.",
       "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_degree_all_f4282f"
-    },
-    {
-      "field": "study_models",
-      "label": "Angebotene Studienmodelle",
-      "model": null,
-      "value": "Duales Studium, Duales myStudium (je nach Studienort)",
-      "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
     },
     {
       "field": "study_models",
@@ -52,7 +45,7 @@
         },
         {
           "id": "s2",
-          "text": "Je nach Studienort gibt es das Duale Studium oder das Duale myStudium.",
+          "text": "Je nach Studienort wählst Du das Duale Studium oder das Duale myStudium.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_all_cf3c28"
@@ -60,7 +53,7 @@
         },
         {
           "id": "s3",
-          "text": "Im Fernstudium wählst Du zwischen Vollzeit und Teilzeit.",
+          "text": "Im Fernstudium gibt es Vollzeit- und Teilzeitmodelle.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_all_4b8031"
@@ -75,7 +68,7 @@
       "sentences": [
         {
           "id": "s4",
-          "text": "Typische Berufsfelder sind laut Bundesagentur für Arbeit etwa Controlling, Personalwesen, Logistik oder Marketing.",
+          "text": "Typische Berufsfelder sind laut Bundesagentur für Arbeit Organisation, Rechnungswesen, Controlling oder Personalwesen.",
           "type": "fact",
           "fact_ids": [
             "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
@@ -83,15 +76,31 @@
         },
         {
           "id": "s5",
-          "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für „Betriebswirt/in (Hochschule)“ 7.958 € bei hoch komplexen Tätigkeiten.",
+          "text": "Typisch unterstützen Betriebswirte und -wirtinnen auch Entscheidungen in Einkauf, Logistik oder Marketing und Vertrieb.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78"
+          ]
+        },
+        {
+          "id": "s6",
+          "text": "Laut Bundesagentur für Arbeit (Stand 2025) beträgt das Medianentgelt für „Betriebswirt/in (Hochschule)“ 7.958 €.",
           "type": "fact",
           "fact_ids": [
             "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492"
           ]
         },
         {
-          "id": "s6",
-          "text": "Median heißt laut Bundesagentur für Arbeit: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+          "id": "s7",
+          "text": "Dieser Wert gilt laut Bundesagentur für Arbeit für hoch komplexe Tätigkeiten ohne Spezialisierung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492"
+          ]
+        },
+        {
+          "id": "s8",
+          "text": "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere mehr.",
           "type": "fact",
           "fact_ids": [
             "term:median"
@@ -105,7 +114,7 @@
       "heading": "Warum Betriebswirtschaftslehre an der IU?",
       "sentences": [
         {
-          "id": "s7",
+          "id": "s9",
           "text": "Die IU verzichtet komplett auf einen Numerus Clausus (NC).",
           "type": "fact",
           "fact_ids": [
@@ -113,32 +122,32 @@
           ]
         },
         {
-          "id": "s8",
-          "text": "Im Fernstudium kannst Du jederzeit zu Deinem Wunschtermin starten.",
+          "id": "s10",
+          "text": "Im Fernstudium startest Du jederzeit zu Deinem Wunschtermin.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
           ]
         },
         {
-          "id": "s9",
-          "text": "Im Dualen Studium beginnst Du am 1. April oder am 1. Oktober.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5"
-          ]
-        },
-        {
-          "id": "s10",
-          "text": "Das Fernstudium kannst Du 1 Monat unverbindlich testen.",
+          "id": "s11",
+          "text": "Im Fernstudium kannst Du die IU 1 Monat unverbindlich testen.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
           ]
         },
         {
-          "id": "s11",
-          "text": "Das Duale Studium gibt es etwa in Berlin, Köln, München oder am Virtuellen Campus.",
+          "id": "s12",
+          "text": "Das Duale Studium beginnt am 1. April oder 1. Oktober.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5"
+          ]
+        },
+        {
+          "id": "s13",
+          "text": "Im Dualen Studium wählst Du Orte wie Berlin, Hamburg, Köln, München oder den Virtuellen Campus.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_locations_Duales-Studium_ce548d"
@@ -152,32 +161,33 @@
       "heading": "Welches Studienmodell passt zu Dir?",
       "sentences": [
         {
-          "id": "s12",
-          "text": "Betriebswirtschaftslehre kannst Du als Duales Studium absolvieren.",
+          "id": "s14",
+          "text": "Studierst Du Betriebswirtschaftslehre im Dualen Studium, hast Du an zwei Tagen pro Woche Lehrveranstaltungen.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19"
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_models_Duales-Studium_ae9b19",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
           ]
         },
         {
-          "id": "s13",
-          "text": "Im Dualen Studium hast Du an zwei Tagen pro Woche Lehrveranstaltungen, vereinzelt auch online.",
+          "id": "s15",
+          "text": "Im Dualen Studium lernst Du in kleinen Gruppen vor Ort, vereinzelt auch per Live-Videokonferenz.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594"
           ]
         },
         {
-          "id": "s14",
+          "id": "s16",
           "text": "Im Fernstudium arbeitest Du mit wirtschaftlichen Fallstudien, Analysen und Projektaufgaben.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a"
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050"
           ]
         },
         {
-          "id": "s15",
+          "id": "s17",
           "text": "Im Fernstudium kannst Du Dich im Wahlpflichtmodul D für ein Praktikum entscheiden.",
           "type": "fact",
           "fact_ids": [
@@ -191,16 +201,16 @@
           "model": "Duales Studium",
           "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
           "sentence_ids": [
-            "s12",
-            "s13"
+            "s14",
+            "s15"
           ]
         },
         {
           "model": "Fernstudium",
           "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
           "sentence_ids": [
-            "s14",
-            "s15"
+            "s16",
+            "s17"
           ]
         }
       ]
@@ -210,27 +220,29 @@
       "heading": "Was kostet das Studium Betriebswirtschaftslehre und wie lange dauert es?",
       "sentences": [
         {
-          "id": "s16",
+          "id": "s18",
           "text": "Das Duale Studium kostet Dich regulär 0€, denn Dein Praxispartner übernimmt die Studiengebühren.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152",
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_1695c4"
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152"
           ]
         },
         {
-          "id": "s17",
-          "text": "Im Fernstudium kannst Du in Teilzeit studieren: Das dauert länger, bei geringerem Lerntempo.",
+          "id": "s19",
+          "text": "Willst Du im Fernstudium Teilzeit studieren, zahlst Du regulär pro Monat weniger, brauchst aber länger.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
-            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
           ]
         },
         {
-          "id": "s18",
-          "text": "Die IU hält außerdem eigene Stipendien bereit, wie das IU Stipendium.",
+          "id": "s20",
+          "text": "Die IU hält außerdem eigene Stipendien für Dich bereit, wie das IU Stipendium.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
@@ -263,8 +275,8 @@
           "model": "Fernstudium Teilzeit I",
           "field": "duration",
           "label": "Dauer",
-          "value": "48 Monate",
-          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+          "value": "48 Monate (Teilzeit I)",
+          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
         },
         {
           "model": "Fernstudium Teilzeit I",
@@ -284,8 +296,8 @@
           "model": "Fernstudium Teilzeit II",
           "field": "duration",
           "label": "Dauer",
-          "value": "72 Monate",
-          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+          "value": "72 Monate (Teilzeit II)",
+          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
         },
         {
           "model": "Fernstudium Teilzeit II",
@@ -315,24 +327,24 @@
       "heading": "Kann ich Betriebswirtschaftslehre studieren?",
       "sentences": [
         {
-          "id": "s19",
-          "text": "Mit Abitur oder Fach-Abitur kannst Du im Dualen Studium direkt zugelassen werden.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
-          ]
-        },
-        {
-          "id": "s20",
-          "text": "Ins Fernstudium steigst Du mit Abitur oder Fachabitur sofort und ohne Prüfung ein.",
+          "id": "s21",
+          "text": "Mit Abitur oder Fachabitur (schulischer und praktischer Teil) steigst Du ins Fernstudium sofort und ohne Prüfung ein.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
           ]
         },
         {
-          "id": "s21",
-          "text": "Du kannst im Fernstudium auch BWL studieren ohne Abitur, etwa mit Meisterbrief oder Aufstiegsfortbildung.",
+          "id": "s22",
+          "text": "Im Dualen Studium kannst Du mit Abitur oder Fach-Abitur direkt zugelassen werden.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+          ]
+        },
+        {
+          "id": "s23",
+          "text": "Im Fernstudium kannst Du BWL studieren ohne Abitur, etwa mit Meisterbrief oder Aufstiegsfortbildung.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
@@ -340,19 +352,20 @@
           ]
         },
         {
-          "id": "s22",
-          "text": "Im Dualen Studium reicht auch eine abgeschlossene, mindestens zweijährige Berufsausbildung plus mindestens drei Jahre Berufserfahrung.",
+          "id": "s24",
+          "text": "Im Fernstudium genügt auch eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
+            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
           ]
         },
         {
-          "id": "s23",
-          "text": "Diese Berufserfahrung musst Du im erlernten Beruf gesammelt haben.",
+          "id": "s25",
+          "text": "Im Dualen Studium ist ohne (Fach-)Abitur etwa der Einstieg mit Meister:innenbrief möglich.",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45"
+            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
           ]
         }
       ],
@@ -363,7 +376,7 @@
       "heading": "Was lernst Du im Studium Betriebswirtschaftslehre?",
       "sentences": [
         {
-          "id": "s24",
+          "id": "s26",
           "text": "Du lernst wirtschaftswissenschaftliche Grundlagen und Methoden.",
           "type": "fact",
           "fact_ids": [
@@ -371,18 +384,35 @@
           ]
         },
         {
-          "id": "s25",
-          "text": "Dazu kommt Know-how zu Themen wie Nachhaltigkeit, Digitalisierung und Künstliche Intelligenz.",
+          "id": "s27",
+          "text": "Dazu kommen Themen wie Nachhaltigkeit, Digitalisierung und Künstliche Intelligenz.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_contents_all_449bce"
           ]
         },
         {
-          "id": "s26",
-          "text": "Spezialisierungen sind zum Beispiel Accounting & Controlling, Digital Business oder Logistikmanagement.",
+          "id": "s28",
+          "text": "Zu den BWL-Grundlagen zählen etwa Investition und Finanzierung, Marketing und digitale Business-Modelle.",
           "type": "fact",
           "fact_ids": [
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_2f5f9b"
+          ]
+        },
+        {
+          "id": "s29",
+          "text": "Du vertiefst auch Rechtliches wie Bürgerliches Recht und Wirtschaftsrecht.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_b51b86"
+          ]
+        },
+        {
+          "id": "s30",
+          "text": "In höheren Semestern kannst Du einen Schwerpunkt wählen, etwa Digital Business oder Unternehmensführung.",
+          "type": "fact",
+          "fact_ids": [
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979",
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_specialisations_all_08ef38"
           ]
         }
@@ -394,28 +424,28 @@
       "heading": "Ist das Studium Betriebswirtschaftslehre anerkannt?",
       "sentences": [
         {
-          "id": "s27",
-          "text": "Das Fernstudium führt zum B.A. mit 180 ECTS-Punkten.",
+          "id": "s31",
+          "text": "Im Fernstudium umfasst der B.A. 180 ECTS-Punkte.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
           ]
         },
         {
-          "id": "s28",
-          "text": "Laut Kultusministerkonferenz rechnet man je ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
-          "type": "fact",
-          "fact_ids": [
-            "term:ects"
-          ]
-        },
-        {
-          "id": "s29",
-          "text": "Das Duale Studium hat 180 ECTS-Punkte, das Duale myStudium 210.",
+          "id": "s32",
+          "text": "Das Duale Studium hat 180 ECTS-Punkte, das Duale myStudium 210 ECTS-Punkte.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-Studium_04bb7e",
             "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d"
+          ]
+        },
+        {
+          "id": "s33",
+          "text": "Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+          "type": "fact",
+          "fact_ids": [
+            "term:ects"
           ]
         }
       ],
@@ -432,7 +462,7 @@
       "heading": "Häufige Fragen",
       "sentences": [
         {
-          "id": "s31",
+          "id": "s36",
           "text": "Mit Abitur oder Fach-Abitur kannst Du direkt zum dualen Bachelorstudium zugelassen werden.",
           "type": "fact",
           "fact_ids": [
@@ -440,8 +470,8 @@
           ]
         },
         {
-          "id": "s32",
-          "text": "Im Fernstudium reicht auch die fachgebundene Hochschulreife für den Einstieg ohne Prüfung.",
+          "id": "s37",
+          "text": "Ins Fernstudium kommst Du auch mit fachgebundener Hochschulreife ohne Prüfung.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
@@ -449,58 +479,18 @@
         },
         {
           "id": "s40",
-          "text": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
+          "text": "Die IU verzichtet komplett auf einen Numerus Clausus (NC).",
           "type": "fact",
           "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
+            "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
           ]
         },
         {
-          "id": "s41",
-          "text": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
-          ]
-        },
-        {
-          "id": "s42",
-          "text": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d"
-          ]
-        },
-        {
-          "id": "s43",
-          "text": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
-          ]
-        },
-        {
-          "id": "s44",
-          "text": "Ja, ein Einstieg ist aufgrund beruflicher Qualifikation möglich.",
+          "id": "s47",
+          "text": "Ja, ein Einstieg ins Bachelorprogramm ist auch aufgrund beruflicher Qualifikation möglich.",
           "type": "fact",
           "fact_ids": [
             "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
-          ]
-        },
-        {
-          "id": "s45",
-          "text": "Im Fernstudium zählt etwa eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
-          ]
-        },
-        {
-          "id": "s46",
-          "text": "Im Dualen Studium zählt zum Beispiel auch ein Meisterbrief.",
-          "type": "fact",
-          "fact_ids": [
-            "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d"
           ]
         }
       ],
@@ -508,30 +498,20 @@
         {
           "question": "Wer kann an der IU studieren?",
           "sentence_ids": [
-            "s31",
-            "s32"
+            "s36",
+            "s37"
           ]
         },
         {
-          "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+          "question": "Welchen NC brauche ich, um Betriebswirtschaftslehre studieren zu können?",
           "sentence_ids": [
-            "s40",
-            "s41"
-          ]
-        },
-        {
-          "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen?",
-          "sentence_ids": [
-            "s42",
-            "s43"
+            "s40"
           ]
         },
         {
           "question": "Kann ich Betriebswirtschaftslehre ohne Abitur studieren?",
           "sentence_ids": [
-            "s44",
-            "s45",
-            "s46"
+            "s47"
           ]
         }
       ],
@@ -586,21 +566,19 @@
       ]
     },
     {
-      "id": "q_cb68f5bfdcb8",
-      "question": "Was bringt mir die Anerkennung meiner Vorleistungen?",
+      "id": "q_65fae8d3a341",
+      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen? Gibt es einen NC?",
       "fact_ids": [
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_career_fields_all_857a78",
-        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_59183_career_pay_all_c8a492",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_next_degree_all_899fc2",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93996_next_degree_all_aabb88"
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
       ]
     },
     {
-      "id": "q_4d926a649775",
-      "question": "Ich bin unsicher bei der Studienwahl. Wer kann mir helfen?",
+      "id": "q_97010e379fd2",
+      "question": "Welchen NC brauche ich, um Betriebswirtschaftslehre studieren zu können?",
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
       ]
     },
     {
@@ -611,8 +589,8 @@
       ]
     },
     {
-      "id": "q_e6c8c1577dd6",
-      "question": "Was ist der Bewerbungsmappengenerator?",
+      "id": "q_20a5da70ccbd",
+      "question": "Wie funktioniert das Bewerbungsverfahren? Gibt es Fristen?",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
@@ -630,26 +608,35 @@
       ]
     },
     {
-      "id": "q_3afb5fcdd6c5",
-      "question": "Welche Zulassungsvoraussetzungen gibt es? Gibt es einen NC?",
+      "id": "q_344891c5e715",
+      "question": "Wofür nutze ich das Bewerbungsportal?",
       "fact_ids": [
         "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd"
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_zulassung_admission_ohne_abitur_Duales-Studium_eaac45",
+        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_ohne_abitur_Fernstudium_cbd389",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+        "f_src_iu-de_zulassung_studieren-ohne-abitur_admission_ohne_abitur_all_a93c76",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_nc_all_4fc3fd",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_study_start_Duales-Studium_1197d5",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
       ]
     },
     {
-      "id": "q_bbd1817df5d3",
-      "question": "Welche Zulassungsvoraussetzungen muss ich für ein IU Studium erfüllen?",
+      "id": "q_d071afb17fac",
+      "question": "Spielt die Akkreditierung eine Rolle bei der Bewerbung um staatliche Fördermittel?",
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-        "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+        "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
       ]
     }
   ],
   "hero": {
     "hook": {
-      "text": "Wie treffen Unternehmen ihre Entscheidungen? Genau darum dreht sich die Betriebswirtschaft."
+      "text": "Du willst verstehen, wie Unternehmen planen, entscheiden und wirtschaften?"
     },
     "chips": [
       {
@@ -702,21 +689,21 @@
       "what": "Fallstudien, Analysen, Projektaufgaben, Transfer auf reale Unternehmensfragen",
       "who": "",
       "bullets": [
-        "Teilzeit II: 72 Monate",
-        "Teilzeit I: 48 Monate"
+        "Teilzeit II: 72 Monate (Teilzeit II)",
+        "Teilzeit I: 48 Monate (Teilzeit I)"
       ],
       "image": null,
       "fact_ids": [
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_Fernstudium_36ea6a",
         "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
       ],
       "what_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_learning_method_Fernstudium_426050",
       "who_id": null,
       "bullet_ids": [
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
-        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
+        "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
       ]
     }
   ],
@@ -752,8 +739,8 @@
         "model": "Fernstudium",
         "time_model": "Teilzeit I",
         "duration": {
-          "value": "48 Monate",
-          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+          "value": "48 Monate (Teilzeit I)",
+          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
         },
         "weekly_hours": null,
         "price": {
@@ -765,7 +752,7 @@
           "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
         },
         "fact_ids": [
-          "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+          "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
           "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
           "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
         ]
@@ -774,8 +761,8 @@
         "model": "Fernstudium",
         "time_model": "Teilzeit II",
         "duration": {
-          "value": "72 Monate",
-          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+          "value": "72 Monate (Teilzeit II)",
+          "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
         },
         "weekly_hours": null,
         "price": {
@@ -787,7 +774,7 @@
           "fact_id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
         },
         "fact_ids": [
-          "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+          "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
           "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
           "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab"
         ]
@@ -895,19 +882,19 @@
         "group": "interest",
         "alternatives": {
           "default": {
-            "text": "Wie treffen Unternehmen ihre Entscheidungen? Genau darum dreht sich die Betriebswirtschaft."
+            "text": "Du willst verstehen, wie Unternehmen planen, entscheiden und wirtschaften?"
           },
           "no_abitur": {
-            "text": "Du willst BWL studieren ohne Abitur?"
+            "text": "Du willst BWL studieren ohne Abitur und Wirtschaft besser verstehen?"
           },
           "working_professional": {
-            "text": "Du hast einen Job und willst nebenbei BWL in Teilzeit studieren?"
+            "text": "Du willst neben Deinem Job BWL in Teilzeit studieren?"
           },
           "career_changer": {
-            "text": "Neue Richtung gesucht, rund um Projekte, Gründung und Unternehmensführung?"
+            "text": "Neue Richtung gesucht, hin zu Projekten, Gründung und Unternehmensführung?"
           },
           "cost": {
-            "text": "Was kostet ein BWL Studium, und wie kannst Du es finanzieren?"
+            "text": "Du fragst Dich, was BWL kostet und wie Du es finanzierst?"
           }
         }
       },
@@ -979,7 +966,7 @@
                   "months": 48,
                   "fact_ids": [
                     "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
-                    "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+                    "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
                   ]
                 },
                 {
@@ -988,7 +975,7 @@
                   "months": 72,
                   "fact_ids": [
                     "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-                    "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+                    "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
                   ]
                 }
               ],
@@ -1016,7 +1003,7 @@
                 "months": 48,
                 "fact_ids": [
                   "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
-                  "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65"
+                  "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8"
                 ]
               },
               {
@@ -1025,7 +1012,7 @@
                 "months": 72,
                 "fact_ids": [
                   "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63",
-                  "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797"
+                  "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795"
                 ]
               }
             ]
@@ -1185,11 +1172,18 @@
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_funding_Duales-Studium_1695c4": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_learning_method_Duales-Studium_ce3594": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_specialisations_all_08ef38": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_2f5f9b": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_b51b86": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-Studium_599ae3": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-myStudium_599ae3": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-Studium_04bb7e": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_price_Duales-Studium_cfb152": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_1d592f": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_77ceaa": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_01b0d5": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_63bc1d": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_models_all_4b8031": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_specialisations_all_9f735f": "2026-12-07",
@@ -1198,10 +1192,11 @@
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63": "2026-12-07",
-      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3": "2026-12-07",
-      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65": "2026-12-07",
-      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795": "2026-12-07",
       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_ects_Fernstudium_04bb7e": "2026-12-07",
+      "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_specialisations_all_b8442f": "2026-12-07",
       "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d": "2026-12-05",
       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2": "2026-12-05",
       "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d": "2026-12-05",
@@ -1275,10 +1270,11 @@
   "faq_left_out": [],
   "faq_removed": [
     "q_a8ce52b78766",
-    "q_cb68f5bfdcb8",
-    "q_4d926a649775",
+    "q_65fae8d3a341",
     "q_67b9f1e2dc5d",
-    "q_e6c8c1577dd6"
+    "q_20a5da70ccbd",
+    "q_344891c5e715",
+    "q_d071afb17fac"
   ],
   "study_models": [
     {

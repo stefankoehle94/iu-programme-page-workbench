@@ -1,0 +1,37 @@
+{
+ "answer": {
+  "feedback_used": [],
+  "meta_description": "Du willst Gesundheitsmanagement studieren? Lies, was Du lernst, welche Berufsfelder es gibt und was das Studium kostet.",
+  "sections": [
+   {
+    "key": "hero",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_degree_all_e7e050"
+      ],
+      "text": "Du studierst Gesundheitsmanagement mit dem Abschluss Bachelor of Arts.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_fernstudium_study_models_Fernstudium_36ea6a",
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_Duales-Studium_ae9b19"
+      ],
+      "text": "Dafür gibt es das Fernstudium und das Duale Studium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_gesundheitsmanagement_duales-studium_study_models_all_81b171"
+      ],
+      "text": "Dual gibt es auch das Virtuelle Duale Studium und das Duale myStudium.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Gesundheitsmanagement studieren: Inhalte, Kosten, Berufe"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,73 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "price",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas 379 € 399 € mtl.",
+    "value": "379 € 399 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo – Gleichmäßigkeit 329 € 344 € mtl.",
+    "value": "329 € 344 € mtl."
+   },
+   {
+    "field": "price",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 249 € 259 € mtl.",
+    "value": "249 € 259 € mtl."
+   },
+   {
+    "field": "trial_month",
+    "model": null,
+    "quote": "Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
+    "value": "1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Vollzeit",
+    "quote": "Vollzeit 36 Monate Höheres Lerntempo",
+    "value": "36 Monate (Vollzeit)"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit I",
+    "quote": "Teilzeit I 48 Monate",
+    "value": "48 Monate (Teilzeit I)"
+   },
+   {
+    "field": "duration",
+    "model": "Fernstudium Teilzeit II",
+    "quote": "Teilzeit II 72 Monate",
+    "value": "72 Monate (Teilzeit II)"
+   },
+   {
+    "field": "ects",
+    "model": null,
+    "quote": "B.A., 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Betriebswirtschaftslehre 5 Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5 Managerial Economics 5 Wirtschaftsmathematik 5 Projekt: Agiles Projektmanagement 5",
+    "value": "Module u. a. Betriebswirtschaftslehre, Managerial Economics, Wirtschaftsmathematik, Projekt: Agiles Projektmanagement"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule.",
+    "value": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "10 Spezialisierungen für Dich bereit, wie beispielsweise Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business oder Unternehmensführung.",
+    "value": "10 Spezialisierungen, z. B. Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business, Unternehmensführung"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

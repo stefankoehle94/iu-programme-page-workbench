@@ -1,0 +1,213 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields and a median pay (BA, Stand 2025), and explains what the median means.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives the lowest regular price and says Teilzeit II takes longer, but gives no months (36/48/72) and no prices for Vollzeit or Teilzeit I in the section.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur or Fachhochschulreife and the routes without Abitur, with concrete conditions.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Both quotes name clinical psychology and Jugend- und Familienhilfe as fields where psychologists work (BA).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote says they treat mental disorders such as depression and eating disorders in clinical psychology.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "The median of 5.336 € for the clinical psychology Berufsgattung (hoch komplexe Tätigkeiten) is in the quote; the publisher and Stand 2025 come from the fact's publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "A plain paraphrase of the quote's median definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "259 € a month for Teilzeit II is the lowest price, the evidence marks it as regular and the sentence says 'regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "72 months (TZ II) is longer than 36 (VZ) and 48 (TZ I), as the quotes show.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "The quote says 'Vollzeit oder Berufsbegleitend'; 'neben dem Beruf' only explains the word in plainer terms.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "An invitation with no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s17",
+    "reason": "The quote says IU has its own scholarships, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "The quote (Fernstudium) says you can enter the Bachelor without an exam with Abitur or Fachhochschulreife.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Matches the quote: many without Abitur can enter on the strength of their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "A 2-year apprenticeship plus 3 years of full-time work experience is in the Fernstudium quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "The quote accepts a Meisterbrief or an Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "doesn't answer the question: it says the programme is a Fernstudium but nothing about locations. Answer directly whether you can study without a fixed location, but only if a fact says so.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "The quote backs immediate entry with allgemeine or fachgebundene Hochschulreife in the Fernstudium. It answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "The quote includes Fachhochschulreife (schulischer und praktischer Teil) without an exam. It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "doesn't answer the question: the question is about credit for prior learning, and the answer describes clinical psychology. Use a fact about recognising prior learning or drop the FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s31",
+    "reason": "doesn't answer the question: the question is about credit for prior learning, and the answer describes Jugend- und Familienhilfe. Use a fact about recognising prior learning or drop it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "doesn't answer the question: the question asks who helps with choosing a programme, and the answer repeats the admission rules.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "doesn't answer the question: BAföG in general says nothing about support for parents in the Fernstudium. Answer the question asked or drop the FAQ.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "doesn't answer the question: it doesn't explain what the Bewerbungsmappengenerator is, only the admission rules.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "doesn't answer the question: these are the admission rules without Abitur, not an explanation of the Bewerbungsmappengenerator.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "doesn't answer the question in full: it covers entry with Abitur but not the NC part. Without a fact on the NC, drop that part of the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "The quote states the admission requirement with Abitur or Fachabitur. It answers the question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The Fernstudium quote names the Meisterbrief as a route without Abitur. It opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote names the Aufstiegsfortbildung (z.B. IHK-Fachwirt:in).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The regular price of 399 € a month for Vollzeit matches the evidence, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "The regular prices of 344 € (TZ I) and 259 € (TZ II) match the evidence and are labelled 'Regulär'.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "zu den Berufsfeldern",
+    "fix": "Sag, wessen Berufsfelder gemeint sind: „zu den Berufsfeldern von Psychologinnen und Psychologen“.",
+    "id": "s3",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Schau Dir vor dem Start in Dein Psychologie-Studium Kosten und Dauer in Ruhe an.",
+    "fix": "Streich den Satz oder nenn stattdessen die Dauer: 36, 48 oder 72 Monate je nach Modell.",
+    "id": "s16",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist: „behandeln Psychologinnen und Psychologen“.",
+    "id": "s30",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist: „begleiten Psychologinnen und Psychologen“.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Beginn die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil)",
+    "fix": "Kürzer: „Mit Abitur oder Fachabitur kannst Du sofort und ohne Prüfung ins Bachelor-Fernstudium einsteigen.“",
+    "id": "s37",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

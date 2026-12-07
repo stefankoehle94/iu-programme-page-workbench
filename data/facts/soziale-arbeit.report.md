@@ -1,8 +1,8 @@
 # Fact report: soziale-arbeit
 
-Overview facts: 26 of 34 possible statements (59 live values) · target 24–28 · in range
+Overview facts: 26 of 34 possible statements (67 live values) · target 24–28 · in range
 
-59 accepted facts · 8 gaps · 1 unresolved conflicts · 236 rejected proposals
+67 accepted facts · 8 gaps · 1 unresolved conflicts · 233 rejected proposals
 
 Rule: IU's own pages prove only IU's own offer; outside-world claims need an independent official source; marketing is not a fact.
 
@@ -34,7 +34,7 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Infos zu Studieninhalten & Wahlpflichtbereichen | Infos zu Karriereperspektiven | Infos zu Finanzierungsmöglichkeiten“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-03, the programme's own IU page
 - **career_fields**: Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe (laut Bundesagentur für Arbeit)  
   „Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-07, an independent official source
-- **career_fields**: An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialpädagogen pädagogische Aufgaben (laut Bundesagentur für Arbeit)  
+- **career_fields**: Pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen (laut Bundesagentur für Arbeit)  
   „An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven, 2026-12-07, an independent official source
 - **career_pay**: Das Medianentgelt für den Beruf "Sozialarbeiter/in / Sozialpädagoge/-pädagogin" in der Berufsgattung "Berufe in der Sozialarbeit & Sozialpädagogik - hoch komplexe Tätigkeiten" beträgt 4.997 €. (laut Bundesagentur für Arbeit, Stand 2025)  
   „Das Medianentgelt für den Beruf "Sozialarbeiter/in / Sozialpädagoge/-pädagogin" in der Berufsgattung "Berufe in der Sozialarbeit & Sozialpädagogik - hoch komplexe Tätigkeiten" beträgt 4.997 €.“ — Bundesagentur für Arbeit, https://web.arbeitsagentur.de/entgeltatlas/beruf/58775, 2026-12-07, an independent official source
@@ -48,6 +48,16 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Studienberatung | Rückruf vereinbaren | E-mail schreiben | Anrufen: +49 (0) 30 31198810 | Whatsapp schicken“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-03, the programme's own IU page
 - **contents**: Fachwissenschaftliche Grundlagen, interkulturelle und betriebswirtschaftliche Kompetenzen  
   „Neben fachwissenschaftlichen Grundlagen stärken wir Deine interkulturellen und betriebswirtschaftlichen Kompetenzen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-03, the programme's own IU page
+- **contents**: Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht  
+  „Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-03, the programme's own IU page
+- **contents**: Sozialpädagogisches Wissen, Grundlagen zu Sozialrecht und Sozialwirtschaft, Wissen aus Psychologie, Ethik und Recht  
+  „Vermittlung von sozialpädagogischem Wissen Grundlagen zu Themen wir Sozialrecht und Sozialwirtschaft Nötiges Wissen aus Psychologie, Ethik und Recht“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-03, the programme's own IU page
+- **contents**: Ziele, Konzepte und Strukturen der Sozialen Arbeit  
+  „Du beschäftigst Dich mit den Zielen, Konzepten und Strukturen der Sozialen Arbeit.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-03, the programme's own IU page
+- **contents**: Bezugswissenschaften und fachwissenschaftliche Ansätze der Sozialen Arbeit  
+  „Du erhältst einen vertieften Einblick in die Bezugswissenschaften und fachwissenschaftlichen Ansätze der Sozialen Arbeit.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-03, the programme's own IU page
+- **contents**: Planung und Durchführung konkreter Hilfeleistungen  
+  „Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-03, the programme's own IU page
 - **degree**: Bachelor of Arts (B.A.)  
   „die sich nach Deinem Bachelor of Arts Soziale Arbeit bei Deiner täglichen Arbeit in sozialen Einrichtungen auszahlen.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-03, the programme's own IU page
 - **duration** (Duales Studium): 7 Semester  
@@ -112,6 +122,12 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
   „Auslandssemester Optional, ganz wie es in Dein Leben passt.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-03, the programme's own IU page
 - **specialisations**: Wahlpflichtvertiefungen u. a. Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität  
   „Dazu gehören unter anderem Sozialmanagement , Digital Skills , Leitungsfunktionen in sozialen Einrichtungen , Sozialwirtschaft und Sozialökonomie oder Soziale Ungleichheit und Diversität“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/, 2026-12-03, the programme's own IU page
+- **specialisations**: Fachlicher Schwerpunkt in höheren Semestern wählbar  
+  „In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-03, the programme's own IU page
+- **specialisations**: Beratung und Coaching; Kindheitspädagogik; Kinder- und Jugendhilfe und HzE; Kindeswohlgefährdung und Traumapädagogik; Schule / Kultur- und Medienarbeit; Sexualität und sexualisierte Gewalt in der Sozialen Arbeit; Sozialmanagement; Soziale Dienste für Erwachsene; Digitalisierung; Soziale Arbeit mit Gruppen und im Sozialraum; Handlungsfeld Schule  
+  „Beratung und Coaching Kindheitspädagogik Kinder- und Jugendhilfe und HzE Kindeswohlgefährdung und Traumapädagogik Schule / Kultur- und Medienarbeit Sexualität und sexualisierte Gewalt in der Sozialen Arbeit Sozialmanagement Soziale Dienste für Erwachsene“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/, 2026-12-03, the programme's own IU page
+- **specialisations**: z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik  
+  „Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/fernstudium/, 2026-12-03, the programme's own IU page
 - **study_models**: Duales Studium, Duales myStudium  
   „Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .“ — IU Internationale Hochschule, https://www.iu.de/bachelor/soziale-arbeit/duales-studium/, 2026-12-03, the programme's own IU page
 - **study_models** (Duales Studium): Duales Studium  
@@ -157,6 +173,8 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 
 ## Rejected by the decision step
 
+- contents: 'Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen.' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
+- contents: 'Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_abitur: 'allgemeinen Hochschulreife (Abitur) oder fachgebundenen Hochschulreife (fachgebundenes Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.' (src_iu-de_duales-studium_zulassung) — Same meaning as 'Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden.'; kept that version (the user's, or the one closest to its quote).
 - admission_ohne_abitur: 'zu Deinem angestrebten Studiengang passen. Du startest zunächst ein „Probestudium“ an der IU.' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
 - admission_ohne_abitur: 'Mit abgeschlossener Meisterprüfung' (src_iu-de_duales-studium_zulassung) — The overview shows at most 3 admission_ohne_abitur facts for Duales Studium; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).
@@ -192,9 +210,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - career_fields: 'Kindheitspädagogik, z. B. Kinderkrippen, Kindertagesstätten, heilpädagogische Einrichtungen, Horte, Ganztagsschulen, Familienzentren' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'Handlungsfeld Schule: Schulsozialarbeit, Schulbegleitung, Ganztagsbildung' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
 - career_fields: 'Soziale Arbeit mit Erwachsenen: u. a. sozialpsychiatrischer Dienst, Behinderten- und Senior:innenarbeit' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
-- ects: '210 ECTS' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- price: '0 € mtl. (Praxispartner zahlt die Studiengebühren)' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
+- duration: '7 Semester (Vollzeit, Theorie + Praxis)' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - duration: '42 Monate (Vollzeit)' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
-- price: '0 € mtl. (Vollzeit)' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not; claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not; lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in
+- ects: '210 ECTS' (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — claim: the fact names the study model 'Duales myStudium', but the quote does not
 - trial_month: '1 Monat; Gebühren nur bei Fortführung' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — number(s) in value not in quote: 1
 - admission_ohne_abitur: 'Meisterbrief, Aufstiegsfortbildung oder mind. 2-jährige Berufsausbildung mit mind. 3 Jahren Berufserfahrung' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — number(s) in value not in quote: 2
 - state_recognition: 'Studiengang staatlich anerkannt' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — institution: the quote does not name the university (IU, IUBH, IU Internationale Hochschule, IUBH Internationale Hochschule); the page may be about another institution; institution: the value does not name the university; the claim may be about another institution; authority: 'state_recognition' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source
@@ -361,14 +380,10 @@ Rule: IU's own pages prove only IU's own offer; outside-world claims need an ind
 - brochure_contents: ['Infos zu Studieninhalten & Wahlpflichtbereichen', 'Infos zu Karriereperspektiven', 'Infos zur Praxispartnersuche'] (src_iu-de_bachelor_soziale-arbeit_duales-studium_dms) — owner: 'brochure_contents' is read only from hub, model pages (config/fact_fields.yaml owner_pages); this is a variant page
 - admission_abitur: 'Zugang mit Abitur oder Fachabitur' (src_iu-de_bachelor_soziale-arbeit) — owner: 'admission_abitur' for all models is read from the iu_wide page; this hub page is not used (docs/fact_model.md §2)
 - admission_ohne_abitur: 'staatlich geprüfte:r Techniker:in/Betriebswirt:in, Meisterbrief oder mind. zweijährige Berufsausbildung plus mind. drei Jahre Berufserfahrung' (src_iu-de_bachelor_soziale-arbeit) — owner: 'admission_ohne_abitur' for all models is read from the iu_wide page; this hub page is not used (docs/fact_model.md §2)
-- contents: 'Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- specialisations: 'Fachlicher Schwerpunkt in höheren Semestern wählbar' (src_iu-de_bachelor_soziale-arbeit_duales-studium) — owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - degree: 'B.A.' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'degree' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'nc' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - admission_abitur: 'Allgemeine/fachgebundene Hochschulreife oder Fachhochschulreife: direkter Einstieg' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'admission_abitur' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
 - exam_format: 'Online oder am Prüfungszentrum, je nach Modul' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)
-- contents: 'Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
-- specialisations: 'z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik' (src_iu-de_bachelor_soziale-arbeit_fernstudium) — owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)
 - nc: 'ohne NC' (src_iu-de_duales-studium_faq) — owner: 'nc' for Duales Studium is read from the hub page; this iu_wide page is not used (docs/fact_model.md §2)
 - funding: 'Praxispartner übernimmt Studiengebühren; viele zahlen zusätzlich Vergütung oder Aufwandsentschädigung' (src_iu-de_duales-studium_faq) — owner: 'funding' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)
 - learning_method: 'Lehrveranstaltungen grundsätzlich am IU Campus, feste Termine' (src_iu-de_duales-studium_faq) — owner: 'learning_method' for Duales Studium is read from the model page; this iu_wide page is not used (docs/fact_model.md §2)

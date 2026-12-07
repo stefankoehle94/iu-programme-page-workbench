@@ -1,0 +1,25 @@
+{
+  "run_at": "2026-12-07T19:53:36Z",
+  "programmes": {},
+  "iu_wide": [
+    {
+      "url": "https://www.iu.de/sitemap.xml",
+      "id": "src_iu-de_sitemap-xml"
+    }
+  ],
+  "independent": [
+    {
+      "url": "https://www.kmk.org/sitemap.xml",
+      "id": null
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.kmk.org/sitemap.xml",
+      "reason": "robots.txt could not be read"
+    }
+  ],
+  "reused": [],
+  "changed": [],
+  "baseline_missing": []
+}

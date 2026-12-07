@@ -1,0 +1,166 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "The section names only the Teilzeit II price and says nothing about duration (36/48/72 Monate are in the quotes). Add the other prices and how long each model takes.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur or Fachhochschulreife and the ways in without Abitur (work experience, Meisterbrief, Aufstiegsfortbildung).",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s14",
+    "reason": "259 € for Teilzeit II is in the quote, the evidence says price_kind regular with a regular label, and the sentence says „regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "The quote names Vollzeit and berufsbegleitend.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Matches the quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Abitur or Fachhochschulreife (schulischer und praktischer Teil), entry without a test, Fernstudium: all in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "The quote says studying without Abitur is possible, and the condition follows in s19.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "The quote names at least two years of training and at least three years of full-time work.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote names the Meisterbrief and the Aufstiegsfortbildung as alternatives.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question. The facts are backed, but the question asks about locations and the answer names none. Say what the Fernstudium means for where you study only if a fact backs it, or move the sentence to a matching question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Backed by the quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "The quote names the Fachhochschulreife with its schulischer und praktischer Teil.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question. The quote (Bundesagentur für Arbeit) is about clinical psychology work, but the question asks about having earlier work recognised. Move it to the career section or answer with a recognition fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question. The quote describes child, youth and family support work, not the recognition of earlier work. Move it or answer with a recognition fact.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question. The quote is about admission, but the question asks who can help with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. The BAföG quote is general, and the question asks about funding for parents. Answer the question or drop this answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question. The admission quote doesn't explain the Bewerbungsmappengenerator.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question. The quote is about studying without Abitur, not about the Bewerbungsmappengenerator.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question in full. It names the admission requirements but says nothing about a NC, and the quote says nothing about a NC either.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Matches the quote word for word and answers the question about admission requirements.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "The quote says people without Abitur can enter the Bachelor programme through their professional qualifications.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "The quote names the Meisterbrief and an Aufstiegsfortbildung, e.g. as IHK-Fachwirt:in.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "399 € for Vollzeit is in the quote, the evidence says price_kind regular, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "344 € and 259 € are in the quotes, both regular, and the sentence says „Regulär“.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Planst Du den Start in Dein Psychologie-Studium,",
+    "fix": "Streiche den Vorlauf und beginne direkt mit dem Preis: „Im Fernstudium Teilzeit II zahlst Du regulär 259 € im Monat.“",
+    "id": "s14",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist: „Psycholog*innen behandeln …“ statt „sie“.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist: „Psycholog*innen begleiten …“ statt „sie“.",
+    "id": "s32",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Allgemein fördert der Staat",
+    "fix": "Die Frage verlangt Ja oder Nein: Beginne die Antwort mit „Ja“ oder „Nein“.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit einer allgemeinen",
+    "fix": "Die NC-Frage verlangt Ja oder Nein: Beginne mit „Ja“ oder „Nein“, aber nur, wenn ein Fakt es stützt.",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

@@ -499,6 +499,292 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_contents_all_9897ad",
+      "field": "contents",
+      "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht",
+      "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+      "fetched_at": "2026-12-03T11:01:24Z",
+      "hash": "sha256:71581cfb9a38a174612dbe924245c3f2df8788c1bc3edb43f4f601addb566048",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:24Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182",
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+      "fetched_at": "2026-12-03T11:01:24Z",
+      "hash": "sha256:71581cfb9a38a174612dbe924245c3f2df8788c1bc3edb43f4f601addb566048",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:24Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_16ec73",
+      "field": "contents",
+      "value": "Sozialpädagogisches Wissen, Grundlagen zu Sozialrecht und Sozialwirtschaft, Wissen aus Psychologie, Ethik und Recht",
+      "quote": "Vermittlung von sozialpädagogischem Wissen Grundlagen zu Themen wir Sozialrecht und Sozialwirtschaft Nötiges Wissen aus Psychologie, Ethik und Recht",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Sozialpädagogisches Wissen, Grundlagen zu Sozialrecht und Sozialwirtschaft, Wissen aus Psychologie, Ethik und Recht",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Vermittlung von sozialpädagogischem Wissen Grundlagen zu Themen wir Sozialrecht und Sozialwirtschaft Nötiges Wissen aus Psychologie, Ethik und Recht"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_f6d18f",
+      "field": "contents",
+      "value": "Ziele, Konzepte und Strukturen der Sozialen Arbeit",
+      "quote": "Du beschäftigst Dich mit den Zielen, Konzepten und Strukturen der Sozialen Arbeit.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Ziele, Konzepte und Strukturen der Sozialen Arbeit",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du beschäftigst Dich mit den Zielen, Konzepten und Strukturen der Sozialen Arbeit."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_ba10e6",
+      "field": "contents",
+      "value": "Bezugswissenschaften und fachwissenschaftliche Ansätze der Sozialen Arbeit",
+      "quote": "Du erhältst einen vertieften Einblick in die Bezugswissenschaften und fachwissenschaftlichen Ansätze der Sozialen Arbeit.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Bezugswissenschaften und fachwissenschaftliche Ansätze der Sozialen Arbeit",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du erhältst einen vertieften Einblick in die Bezugswissenschaften und fachwissenschaftlichen Ansätze der Sozialen Arbeit."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_b26f88",
+      "field": "contents",
+      "value": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert.",
+      "quote": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Planung und Durchführung konkreter Hilfeleistungen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Planung. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_f43c4e",
+      "field": "contents",
+      "value": "Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen.",
+      "quote": "Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Alters- und entwicklungsgemäßes Vorgehen, interkulturelle Kompetenzen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_specialisations_all_3110af",
+      "field": "specialisations",
+      "value": "Beratung und Coaching; Kindheitspädagogik; Kinder- und Jugendhilfe und HzE; Kindeswohlgefährdung und Traumapädagogik; Schule / Kultur- und Medienarbeit; Sexualität und sexualisierte Gewalt in der Sozialen Arbeit; Sozialmanagement; Soziale Dienste für Erwachsene; Digitalisierung; Soziale Arbeit mit Gruppen und im Sozialraum; Handlungsfeld Schule",
+      "quote": "Beratung und Coaching Kindheitspädagogik Kinder- und Jugendhilfe und HzE Kindeswohlgefährdung und Traumapädagogik Schule / Kultur- und Medienarbeit Sexualität und sexualisierte Gewalt in der Sozialen Arbeit Sozialmanagement Soziale Dienste für Erwachsene",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+      "fetched_at": "2026-12-03T11:01:28Z",
+      "hash": "sha256:f5ea8ed624d82a8f4c9d094d85267e89876c9820fb1137ed3c99750c30a692d1",
+      "layer": "variant",
+      "scope": "duales-studium/dms",
+      "variant": "dms",
+      "statement": "Beratung und Coaching; Kindheitspädagogik; Kinder- und Jugendhilfe und HzE; Kindeswohlgefährdung und Traumapädagogik; Schule / Kultur- und Medienarbeit; Sexualität und sexualisierte Gewalt in der Sozialen Arbeit; Sozialmanagement; Soziale Dienste für Erwachsene; Digitalisierung; Soziale Arbeit mit Gruppen und im Sozialraum; Handlungsfeld Schule",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/duales-studium/dms/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:28Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Beratung und Coaching Kindheitspädagogik Kinder- und Jugendhilfe und HzE Kindeswohlgefährdung und Traumapädagogik Schule / Kultur- und Medienarbeit Sexualität und sexualisierte Gewalt in der Sozialen Arbeit Sozialmanagement Soziale Dienste für Erwachsene"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
       "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_ects_Fernstudium_04bb7e",
       "field": "ects",
       "value": "180 ECTS",
@@ -891,6 +1177,76 @@
         "data_as_of": "2026-12-03",
         "licence": "IU-eigene Angaben",
         "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "soziale-arbeit",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_contents_all_f792df",
+      "field": "contents",
+      "value": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften",
+      "quote": "In deinem Fernstudium Soziale Arbeit widmest Du Dich den Theorien, Konzepten und Methoden der Sozialen Arbeit, sowie theoretischen Inhalten ihrer Bezugswissenschaften",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+      "fetched_at": "2026-12-03T11:01:31Z",
+      "hash": "sha256:774b54ae9026a9188b14a2a9a954209ae33dbce7679ddaca692061344e0f60b2",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:31Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "In deinem Fernstudium Soziale Arbeit widmest Du Dich den Theorien, Konzepten und Methoden der Sozialen Arbeit, sowie theoretischen Inhalten ihrer Bezugswissenschaften"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "soziale-arbeit",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_specialisations_all_914789",
+      "field": "specialisations",
+      "value": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+      "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
+      "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+      "fetched_at": "2026-12-03T11:01:31Z",
+      "hash": "sha256:774b54ae9026a9188b14a2a9a954209ae33dbce7679ddaca692061344e0f60b2",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+      "source": {
+        "url": "https://www.iu.de/bachelor/soziale-arbeit/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Soziale Arbeit",
+        "retrieved_at": "2026-12-03T11:01:31Z",
+        "data_as_of": "2026-12-03",
+        "licence": "IU-eigene Angaben",
+        "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus."
       },
       "used_in": [
         "content"
@@ -1998,8 +2354,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "layer": "programme",
       "scope": "",
       "statement": "Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe (laut Bundesagentur für Arbeit)",
@@ -2007,7 +2363,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe."
@@ -2022,9 +2378,9 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_9eb4ae",
+      "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
       "field": "career_fields",
-      "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialpädagogen pädagogische Aufgaben",
+      "value": "Pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen",
       "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
       "model": null,
@@ -2033,16 +2389,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "layer": "programme",
       "scope": "",
-      "statement": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialpädagogen pädagogische Aufgaben (laut Bundesagentur für Arbeit)",
+      "statement": "Pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben."
@@ -2068,8 +2424,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-07T14:39:49Z",
-      "hash": "sha256:20131f2c3fc4393529870bbf4a850a80b35f2c7f9dfae6f2602bc287d824b26a",
+      "fetched_at": "2026-12-07T19:53:24Z",
+      "hash": "sha256:b4aa76ceb91d9ff56c5aa5357703c70b73cbf357de47e5c8e9d73c314be15068",
       "layer": "programme",
       "scope": "",
       "statement": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen. (laut Bundesministerium für Bildung (BAföG.de))",
@@ -2077,7 +2433,7 @@
         "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
         "publisher": "Bundesministerium für Bildung (BAföG.de)",
         "title": "Was wird gefördert? - BAföG",
-        "retrieved_at": "2026-12-07T14:39:49Z",
+        "retrieved_at": "2026-12-07T19:53:24Z",
         "data_as_of": null,
         "licence": "Zitat mit Quellenangabe",
         "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
@@ -2523,8 +2879,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2533,7 +2889,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Coaching, Beratung, Supervision (weiterführend)"
@@ -2559,8 +2915,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2569,7 +2925,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychosoziale Beratung und Therapie (weiterführend)"
@@ -2595,8 +2951,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2605,7 +2961,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Religionspädagogik, Gemeindearbeit - Evangelische Gemeinden (weiterführend)"
@@ -2631,8 +2987,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2641,7 +2997,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Religionspädagogik, Gemeindearbeit - Freikirchliche Gemeinden (weiterführend)"
@@ -2667,8 +3023,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2677,7 +3033,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Soziale Arbeit (weiterführend)"
@@ -2703,8 +3059,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2713,7 +3069,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Sozialmanagement (weiterführend)"
@@ -2739,8 +3095,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
-      "fetched_at": "2026-12-07T14:39:41Z",
-      "hash": "sha256:33b5c7d51d01dfca463d7711907c607c464d0d85ae19b639d1ba301174136490",
+      "fetched_at": "2026-12-07T19:53:17Z",
+      "hash": "sha256:d2ba395e589baeaf2529f7e5aba0c917cc61aa822153480774f4ec8c04a973a2",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2749,7 +3105,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93948#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Soziale Arbeit (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:39:41Z",
+        "retrieved_at": "2026-12-07T19:53:17Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Tanz- und Bewegungstherapie (weiterführend)"
@@ -2775,7 +3131,7 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/58775",
-      "fetched_at": "2026-12-07T14:40:08Z",
+      "fetched_at": "2026-12-07T19:53:44Z",
       "hash": "sha256:65451a20df9a30fc6ae6e151083083fe625901f71fc4c22c9869bc05b34a528a",
       "proposed_by": "rule:entgeltatlas_occupation",
       "layer": "programme",
@@ -2785,7 +3141,7 @@
         "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/58775",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Sozialarbeiter/in / Sozialpädagoge/-pädagogin | Entgeltatlas | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T14:40:08Z",
+        "retrieved_at": "2026-12-07T19:53:44Z",
         "data_as_of": "2025",
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Das Medianentgelt für den Beruf \"Sozialarbeiter/in / Sozialpädagoge/-pädagogin\" in der Berufsgattung \"Berufe in der Sozialarbeit & Sozialpädagogik - hoch komplexe Tätigkeiten\" beträgt 4.997 €.",
@@ -3113,9 +3469,21 @@
     },
     {
       "raw": {
-        "field": "ects",
-        "value": "210 ECTS",
-        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
+        "field": "price",
+        "value": "0 € mtl. (Praxispartner zahlt die Studiengebühren)",
+        "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+        "model": "Duales myStudium",
+        "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms"
+      },
+      "problems": [
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
+      ]
+    },
+    {
+      "raw": {
+        "field": "duration",
+        "value": "7 Semester (Vollzeit, Theorie + Praxis)",
+        "quote": "Dauer: 7 Semester・210 ECTS Vollzeit (Theorie + Praxis)",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms"
       },
@@ -3127,7 +3495,7 @@
       "raw": {
         "field": "duration",
         "value": "42 Monate (Vollzeit)",
-        "quote": "Vollzeit time-clock-circle 42 Monate",
+        "quote": "Vollzeit time-clock-circle 42 Monate Dein Praxispartner zahlt Deine Studiengebühren.",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms"
       },
@@ -3137,16 +3505,14 @@
     },
     {
       "raw": {
-        "field": "price",
-        "value": "0 € mtl. (Vollzeit)",
-        "quote": "Dein Praxispartner zahlt Deine Studiengebühren. Abhängig vom Unternehmen bekommst Du sogar zusätzlich eine Vergütung. 0 € mtl.",
+        "field": "ects",
+        "value": "210 ECTS",
+        "quote": "Dein Studium dauert 7 Semester und hat 210 ECTS-Punkte.",
         "model": "Duales myStudium",
         "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms"
       },
       "problems": [
-        "claim: the fact names the study model 'Duales myStudium', but the quote does not",
-        "claim: the fact names the study model 'Fernstudium Vollzeit', but the quote does not",
-        "lead-in: the quote contains none of the value's words; quote the statement itself, not only its lead-in"
+        "claim: the fact names the study model 'Duales myStudium', but the quote does not"
       ]
     },
     {
@@ -5279,28 +5645,6 @@
     },
     {
       "raw": {
-        "field": "contents",
-        "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht",
-        "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "specialisations",
-        "value": "Fachlicher Schwerpunkt in höheren Semestern wählbar",
-        "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_duales-studium"
-      },
-      "problems": [
-        "owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
         "field": "degree",
         "value": "B.A.",
         "quote": "B.A., 180 ECTS-Punkte",
@@ -5341,28 +5685,6 @@
       },
       "problems": [
         "owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften",
-        "quote": "In deinem Fernstudium Soziale Arbeit widmest Du Dich den Theorien, Konzepten und Methoden der Sozialen Arbeit, sowie theoretischen Inhalten ihrer Bezugswissenschaften",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "specialisations",
-        "value": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
-        "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus.",
-        "source_id": "src_iu-de_bachelor_soziale-arbeit_fernstudium"
-      },
-      "problems": [
-        "owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
       ]
     },
     {

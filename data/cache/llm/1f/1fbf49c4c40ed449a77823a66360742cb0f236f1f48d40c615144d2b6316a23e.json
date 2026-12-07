@@ -1,0 +1,127 @@
+{
+ "answer": {
+  "feedback_used": [
+   {
+    "change": "No desired-date start sentence in costs; Psychologie-Studium named only once there.",
+    "id": "wish_87280183"
+   }
+  ],
+  "meta_description": "Du willst Psychologie studieren? Hier liest Du mehr über Inhalte, Zulassung, Kosten, Finanzierung und Berufsfelder.",
+  "sections": [
+   {
+    "key": "why",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bf8dd3"
+      ],
+      "text": "Laut Bundesagentur für Arbeit behandelt die klinische Psychologie seelische Störungen wie Depressionen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_f38b7b"
+      ],
+      "text": "Laut Bundesagentur für Arbeit gibt es auch Aufgaben in der Jugend- und Familienhilfe.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_f38b7b"
+      ],
+      "text": "Dort begleiten Psychologen und Psychologinnen laut Bundesagentur für Arbeit Konflikte, etwa in Schule, Ausbildung und Familie.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58770_career_pay_all_0b11c3"
+      ],
+      "text": "Laut Bundesagentur für Arbeit (Stand 2025) ist das Medianentgelt für Psychologe/Psychologin 5.336 € (klinische Psychologie, hoch komplexe Tätigkeiten).",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:median"
+      ],
+      "text": "Laut Bundesagentur für Arbeit ist der Median der mittlere Wert: Die Hälfte verdient weniger, die andere Hälfte mehr.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "cost_time",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-II_9a2d63"
+      ],
+      "text": "Die Kosten im Fernstudium Teilzeit II liegen regulär bei 259 € im Monat.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+       "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3"
+      ],
+      "text": "Im Vergleich zur Vollzeit ist dort das Lerntempo niedriger und die Dauer länger.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [],
+      "text": "Planst Du den Start in Dein Psychologie-Studium und denkst über die Finanzierung nach?",
+      "type": "framing"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9"
+      ],
+      "text": "Zum Finanzieren hält die IU eigene Stipendien bereit, wie das IU Stipendium.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_xn--bafg-7qa-de_bafoeg_de_das-bafoeg-alle-infos-auf-einen-blick_was-wird-gefoerdert-html_public_funding_all_fa7784"
+      ],
+      "text": "Laut Bundesministerium für Bildung (BAföG.de) fördert der Staat mit BAföG die erste Ausbildung an Hochschulen.",
+      "type": "fact"
+     }
+    ]
+   },
+   {
+    "key": "admission",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb"
+      ],
+      "text": "Mit Abitur oder Fachhochschulreife steigst Du im Fernstudium ohne Prüfung ins Bachelorstudium ein.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1"
+      ],
+      "text": "Auch ohne Abitur haben viele die Möglichkeit, aufgrund ihrer beruflichen Qualifikation ins Bachelorprogramm einzusteigen.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce"
+      ],
+      "text": "Im Fernstudium zählt eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung in Vollzeit.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+      ],
+      "text": "Alternativ akzeptiert die IU im Fernstudium einen Meisterbrief oder eine Aufstiegsfortbildung.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "Psychologie studieren: Inhalte, Kosten, Berufsfelder"
+ },
+ "model": "claude-sonnet-5-5"
+}

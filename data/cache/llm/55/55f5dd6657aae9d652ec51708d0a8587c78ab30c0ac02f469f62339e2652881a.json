@@ -1,0 +1,164 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names typical career fields (klinische Psychologie, Jugendhilfe) and the median pay with publisher and date.",
+    "section": "why"
+   },
+   {
+    "answer": "partly",
+    "reason": "Gives only the Teilzeit II price and says only 'länger als Vollzeit'. The section should state the months (36/48/72) and the prices for all models.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Both fields (klinische Psychologie, Jugend- und Familienhilfe) are in the BA quotes; the publisher is named, and the sentence is not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote says that in klinische Psychologie they treat seelische Störungen such as Depressionen and Essstörungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "The Medianentgelt of 5.336 € for Psychologe/Psychologin in this Berufsgattung matches the quote; the publisher and Stand 2025 come from the fact's publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "A plain-word paraphrase of the quote's definition (50% have a lower Entgelt), credited to BA.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "Price_kind is regular and the label is Regulärer Preis; 259 € a month for Teilzeit II matches the quote, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "Teilzeit II takes 72 months and Vollzeit 36 months, so 'länger' is backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "A transition question that adds no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s15",
+    "reason": "The quote says the IU has its own Stipendien, such as the IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s27",
+    "reason": "Doesn't answer the question: it asks about Standorte, and the sentence only names the Fernstudium. Answer with the place/location fact, or move the sentence to a fitting question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question: Vollzeit/berufsbegleitend is not an answer about Standorte. Move it to a question about study models.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the admission quote (allgemeine/fachgebundene Hochschulreife, sofort, Bachelor, Fernstudium) and answers 'Wer kann studieren'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "The quote covers Fachhochschulreife (schulischer und praktischer Teil) in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question: the question asks what recognition of Vorleistungen brings, and the answer describes career fields. Use a recognition/Anrechnung fact or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the question: career fields instead of recognition of Vorleistungen. Use an Anrechnung fact or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question: the question asks who helps with choosing a programme, and the answer gives admission rules. Use a Studienberatung fact or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: general BAföG info says nothing about funding for parents in the Fernstudium. Use a fact about Eltern/Fernstudium funding or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: the question asks what the Bewerbungsmappengenerator is, and the answer gives admission rules. Use a fact about the tool or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: the answer gives admission without Abitur, not what the Bewerbungsmappengenerator is. Use a fact about the tool or drop the answer.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Answers the Zulassung part, but the quote says nothing about a NC, so the NC question stays open. Add a NC fact or drop that part of the question.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "A verbatim quote that answers the question about Zulassungsvoraussetzungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Matches the quote (mind. 2 Jahre Ausbildung plus mind. 3 Jahre Vollzeit-Berufserfahrung) and answers the question with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "A regular price with the regular label and evidence: 399 € a month for Vollzeit, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Regular prices of 344 € (Teilzeit I) and 259 € (Teilzeit II) with the regular label and evidence; the sentence says 'Regulär'.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "in „Berufen in der klinischen Psychologie – hoch komplexe Tätigkeiten“",
+    "fix": "Schreib einfacher, z. B. „für Psycholog*innen mit hoch komplexen Aufgaben in der klinischen Psychologie“, statt die Berufsgattung in Anführungszeichen zu zitieren.",
+    "id": "s5",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "behandeln sie",
+    "fix": "Sag, wer gemeint ist: „In der klinischen Psychologie behandeln Psycholog*innen …“.",
+    "id": "s31",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "begleiten sie",
+    "fix": "Sag, wer gemeint ist: „In der Jugend- und Familienhilfe begleiten Psycholog*innen …“.",
+    "id": "s32",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Beginne die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

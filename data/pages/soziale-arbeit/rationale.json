@@ -3,8 +3,8 @@
   "tldr": [
     "Main keyword \"soziale arbeit studieren\" (18100 searches per month): Picked as primary.",
     "First deciding question: \"Was machst Du nach dem Studium Soziale Arbeit?\".",
-    "Facts: 40 used, 59 usable, 7 gaps.",
-    "Score 91 (quality 87.2, SEO 100, target 80): auto_released.",
+    "Facts: 42 used, 67 usable, 7 gaps.",
+    "Score 93.1 (quality 90.1, SEO 100, target 80): auto_released.",
     "Open exception: none."
   ],
   "keywords": [
@@ -217,7 +217,9 @@
       "question": "Was machst Du nach dem Studium Soziale Arbeit?",
       "fact_ids": [
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_9eb4ae"
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
+        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437",
+        "term:median"
       ],
       "chosen": {
         "facts": [
@@ -227,12 +229,19 @@
             "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe."
           },
           {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_9eb4ae",
+            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
             "field": "career_fields",
             "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben."
+          },
+          {
+            "id": "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437",
+            "field": "career_pay",
+            "quote": "Das Medianentgelt für den Beruf \"Sozialarbeiter/in / Sozialpädagoge/-pädagogin\" in der Berufsgattung \"Berufe in der Sozialarbeit & Sozialpädagogik - hoch komplexe Tätigkeiten\" beträgt 4.997 €."
           }
         ],
-        "keywords": [],
+        "keywords": [
+          "soziale arbeit berufsfelder"
+        ],
         "guidelines": [
           "Direct answer first: the first sentence under a question heading answers it with a fact",
           "Short sentences, everyday words: on average at most 12 words per sentence, none over 20; one statement per sentence; a verb, not a noun chain. Target Flesch-Amstad ≥ 50 (lowered from 60 by the user 2026-12-07)."
@@ -318,7 +327,6 @@
         ],
         "keywords": [
           "soziale arbeit duales studium",
-          "soziale arbeit fernstudium",
           "soziale arbeit online studieren"
         ],
         "guidelines": [],
@@ -332,12 +340,12 @@
       "question": "Was kostet das Studium Soziale Arbeit und wie lange dauert es?",
       "fact_ids": [
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_study_start_Duales-Studium_41a892",
@@ -349,21 +357,6 @@
             "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
             "field": "funding",
             "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
-            "field": "duration",
-            "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
-            "field": "duration",
-            "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
-            "field": "duration",
-            "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate"
           },
           {
             "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
@@ -379,6 +372,21 @@
             "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
             "field": "price",
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
+            "field": "duration",
+            "quote": "Im Vollzeit-Bachelor studierst Du 36 Monate"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
+            "field": "duration",
+            "quote": "In Teilzeit I (ca. 25 Stunden pro Woche) studierst Du 48 Monate"
+          },
+          {
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
+            "field": "duration",
+            "quote": "Und in Teilzeit II (ca. 15 Stunden pro Woche) studierst Du 72 Monate"
           },
           {
             "id": "f_src_iu-de_hochschule_qualitaet_akkreditierung_funding_all_ca70a9",
@@ -417,38 +425,38 @@
       "why": "answers deciding question #4 in config order",
       "question": "Kann ich Soziale Arbeit studieren?",
       "fact_ids": [
-        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
         "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
-        "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
-        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
-        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98"
+        "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+        "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2"
       ],
       "chosen": {
         "facts": [
-          {
-            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
-            "field": "admission_abitur",
-            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
-          },
           {
             "id": "f_src_iu-de_fernstudium_einschreibung-und-zulassung_admission_abitur_Fernstudium_8b07eb",
             "field": "admission_abitur",
             "quote": "Mit einer allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife (Fachabitur: schulischer und praktischer Teil) kannst Du sofort und ohne Prüfung in unser Bachelorstudium einsteigen."
           },
           {
-            "id": "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
+            "id": "f_src_iu-de_duales-studium_faq_admission_abitur_Duales-Studium_4cfd4d",
+            "field": "admission_abitur",
+            "quote": "Als Bewerber:in mit allgemeiner Hochschulreife (Abitur) oder Fachhochschulreife (Fach-Abitur) kannst Du direkt zum dualen Bachelorstudium an der IU zugelassen werden."
+          },
+          {
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
             "field": "admission_ohne_abitur",
-            "quote": "haben auch viele Interessent*innen ohne Abitur die Möglichkeit, aufgrund ihrer beruflichen Qualifikation in unser Bachelorprogramm einzusteigen."
+            "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
+          },
+          {
+            "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ec949d",
+            "field": "admission_ohne_abitur",
+            "quote": "Meister:innenbrief erfolgreicher Abschluss eines Bildungsgangs zur:m staatlich geprüften Techniker:in oder staatlich geprüften Betriebswirt:in"
           },
           {
             "id": "f_src_iu-de_duales-studium_faq_admission_ohne_abitur_Duales-Studium_ecc8a2",
             "field": "admission_ohne_abitur",
             "quote": "Ohne (Fach-)Abitur ist ein Einstieg möglich, wenn Du eine der folgenden Voraussetzungen erfüllst: abgeschlossene mindestens zweijährige Berufsausbildung und mindestens drei Jahre Berufserfahrung im erlernten Beruf"
-          },
-          {
-            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
-            "field": "admission_ohne_abitur",
-            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
           }
         ],
         "keywords": [],
@@ -465,26 +473,26 @@
       "why": "answers deciding question #5 in config order",
       "question": "Was lernst Du im Studium Soziale Arbeit?",
       "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2",
-        "f_src_iu-de_bachelor_soziale-arbeit_specialisations_all_b69a92",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_48a7b8"
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_contents_all_9897ad",
+        "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_b26f88",
+        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_specialisations_all_914789"
       ],
       "chosen": {
         "facts": [
           {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2",
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_contents_all_9897ad",
             "field": "contents",
-            "quote": "Neben fachwissenschaftlichen Grundlagen stärken wir Deine interkulturellen und betriebswirtschaftlichen Kompetenzen."
+            "quote": "Während Deines Studiums erhältst Du Einblick in Themen wie Sozialpädagogik, Sozialrecht und Sozialwirtschaft . Ergänzend dazu bieten Kurse in Psychologie, Ethik und Recht"
           },
           {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_specialisations_all_b69a92",
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_b26f88",
+            "field": "contents",
+            "quote": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert."
+          },
+          {
+            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_specialisations_all_914789",
             "field": "specialisations",
-            "quote": "Dazu gehören unter anderem Sozialmanagement , Digital Skills , Leitungsfunktionen in sozialen Einrichtungen , Sozialwirtschaft und Sozialökonomie oder Soziale Ungleichheit und Diversität"
-          },
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_semester_abroad_Fernstudium_48a7b8",
-            "field": "semester_abroad",
-            "quote": "Auslandssemester Optional, ganz wie es in Dein Leben passt."
+            "quote": "Spezialisierungen wie zum Beispiel Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement oder Kindeswohlgefährdung und Traumapädagogik aus."
           }
         ],
         "keywords": [],
@@ -551,33 +559,26 @@
       "why": "questions people ask (data/questions), each answered only from its matched facts. Picked: 'Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet werden?': lifestyle fit (topic lifestyle): always picked when a fact answers it; asked 2×; 'Welchen NC brauche ich, um Soziale Arbeit studieren zu können?': asked 1×; the most asked question on topic admission (topic order #1); 'Gibt es Studiengebühren? Wer zahlt diese?': asked 1×; the most asked question on topic money (topic order #2); 'Können die Praxisphasen auch bei mehreren Praxispartnern absolviert werden?': asked 1×; the most asked question on topic job (topic order #4); 'Gibt es Stipendien oder Fördermöglichkeiten speziell für Eltern im Fernstudium?': asked 2×; the most asked question on topic family (topic order #5); 'Wie lange dauert das Soziale Arbeit Studium?': asked 1×; the most asked question on topic time_per_week (topic order #6); 'Welche Berufsperspektiven bietet das Fernstudium Soziale Arbeit?': asked 1×; the most asked question on topic career (topic order #10); 'Welche Inhalte hat das Fernstudium Soziale Arbeit?': asked 1×; the most asked question on topic content (topic order #11)",
       "question": null,
       "fact_ids": [
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9",
         "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Vollzeit_719a78",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-I_0be523",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
-        "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-I_6460c8",
         "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Teilzeit-II_6b8795",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-Studium_599ae3",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_duration_Duales-myStudium_599ae3",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_e4197c",
-        "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437",
-        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
+        "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
         "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624",
         "f_src_iu-de_bachelor_soziale-arbeit_contents_all_5870a2",
         "f_src_iu-de_hochschule_faq_admission_ohne_abitur_all_e7a7b1",
         "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
+        "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
         "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441"
       ],
       "chosen": {
         "facts": [
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_practice_Fernstudium_16d3b9",
-            "field": "practice",
-            "quote": "Entscheide Dich zu Beginn zwischen einem Praktikum bei einem Unternehmen oder Modulen des Wahlpflichtbereichs D."
-          },
           {
             "id": "f_src_iu-de_bachelor_soziale-arbeit_nc_all_4fc3fd",
             "field": "nc",
@@ -597,11 +598,6 @@
             "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_price_Fernstudium-Teilzeit-II_9a2d63",
             "field": "price",
             "quote": "Teilzeit II 72 Monate Niedriges Lerntempo – Flexibilität 235 € 259 € mtl."
-          },
-          {
-            "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_learning_method_Fernstudium_3c9cf0",
-            "field": "learning_method",
-            "quote": "Im Online-Studium Soziale Arbeit arbeitest Du mit digitalen Lernmaterialien, Fallanalysen, reflexiven Aufgaben und praxisbezogenen Projekten"
           },
           {
             "id": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_duration_Fernstudium-Vollzeit_eca776",
@@ -634,14 +630,9 @@
             "quote": "Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen leisten Erziehungs- und Beratungsarbeit, z.B. in der Rehabilitation, in Einrichtungen des Strafvollzugs oder in der Jugend- und Familienhilfe."
           },
           {
-            "id": "f_src_web-arbeitsagentur-de_entgeltatlas_beruf_58775_career_pay_all_56a437",
-            "field": "career_pay",
-            "quote": "Das Medianentgelt für den Beruf \"Sozialarbeiter/in / Sozialpädagoge/-pädagogin\" in der Berufsgattung \"Berufe in der Sozialarbeit & Sozialpädagogik - hoch komplexe Tätigkeiten\" beträgt 4.997 €."
-          },
-          {
-            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_b7ab16",
-            "field": "next_degree",
-            "quote": "Coaching, Beratung, Supervision (weiterführend)"
+            "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_career_fields_all_7147f6",
+            "field": "career_fields",
+            "quote": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialarbeiterinnen bzw. Sozialpädagogen und Sozialpädagoginnen pädagogische Aufgaben."
           },
           {
             "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93948_next_degree_all_cb4624",
@@ -662,6 +653,11 @@
             "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_1671ce",
             "field": "admission_ohne_abitur",
             "quote": "Ein Studium an der IU ist ohne Abitur bzw. Matura möglich, wenn Du eine mind. zweijährige Berufsausbildung mit anschließend mind. drei Jahren Berufserfahrung (in Vollzeit) nachweisen kannst."
+          },
+          {
+            "id": "f_src_iu-de_fernstudium_faq_admission_ohne_abitur_Fernstudium_fedd98",
+            "field": "admission_ohne_abitur",
+            "quote": "Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung."
           },
           {
             "id": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_funding_Duales-Studium_b41441",
@@ -715,8 +711,8 @@
       "value": "Wahlpflichtvertiefungen u. a. Sozialmanagement, Digital Skills, Leitungsfunktionen in sozialen Einrichtungen, Sozialwirtschaft und Sozialökonomie, Soziale Ungleichheit und Diversität",
       "source": "src_iu-de_bachelor_soziale-arbeit",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "contents",
@@ -807,6 +803,70 @@
       "note": "used on the page"
     },
     {
+      "field": "contents",
+      "value": "Sozialpädagogik, Sozialrecht, Sozialwirtschaft; ergänzend Psychologie, Ethik und Recht",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Sozialpädagogisches Wissen, Grundlagen zu Sozialrecht und Sozialwirtschaft, Wissen aus Psychologie, Ethik und Recht",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Ziele, Konzepte und Strukturen der Sozialen Arbeit",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Bezugswissenschaften und fachwissenschaftliche Ansätze der Sozialen Arbeit",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Du lernst, konkrete Hilfeleistungen zu planen und durchzuführen: fallbezogen, lebensweltorientiert und ressourcenorientiert.",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": true,
+      "note": "used on the page"
+    },
+    {
+      "field": "contents",
+      "value": "Du lernst alters- und entwicklungsgemäß vorzugehen und erwirbst interkulturelle Kompetenzen im Umgang mit Menschen aus unterschiedlichen Lebensmilieus und Kulturen.",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "specialisations",
+      "value": "Beratung und Coaching; Kindheitspädagogik; Kinder- und Jugendhilfe und HzE; Kindeswohlgefährdung und Traumapädagogik; Schule / Kultur- und Medienarbeit; Sexualität und sexualisierte Gewalt in der Sozialen Arbeit; Sozialmanagement; Soziale Dienste für Erwachsene; Digitalisierung; Soziale Arbeit mit Gruppen und im Sozialraum; Handlungsfeld Schule",
+      "source": "src_iu-de_bachelor_soziale-arbeit_duales-studium_dms",
+      "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
       "field": "ects",
       "value": "180 ECTS",
       "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
@@ -891,6 +951,22 @@
       "value": "optional",
       "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
       "status": "auto_accepted",
+      "used": false,
+      "note": "usable, not used by the writer"
+    },
+    {
+      "field": "contents",
+      "value": "Theorien, Konzepte und Methoden der Sozialen Arbeit sowie Bezugswissenschaften",
+      "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "status": "rejected",
+      "used": false,
+      "note": "rejected: The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "field": "specialisations",
+      "value": "z. B. Kinder- und Jugendhilfe, Beratung und Coaching, Sozialmanagement, Kindeswohlgefährdung und Traumapädagogik",
+      "source": "src_iu-de_bachelor_soziale-arbeit_fernstudium",
+      "status": "auto_accepted",
       "used": true,
       "note": "used on the page"
     },
@@ -915,8 +991,8 @@
       "value": "Meisterbrief oder staatlich geprüfte:r Techniker:in / Betriebswirt:in",
       "source": "src_iu-de_duales-studium_faq",
       "status": "auto_accepted",
-      "used": false,
-      "note": "usable, not used by the writer"
+      "used": true,
+      "note": "used on the page"
     },
     {
       "field": "exam_format",
@@ -1152,7 +1228,7 @@
     },
     {
       "field": "career_fields",
-      "value": "An Kindertagesstätten, Horten und Schulen übernehmen Sozialarbeiter und Sozialpädagogen pädagogische Aufgaben",
+      "value": "Pädagogische Aufgaben an Kindertagesstätten, Horten und Schulen",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
       "status": "auto_accepted",
       "used": true,
@@ -1313,8 +1389,8 @@
       "value": "Coaching, Beratung, Supervision",
       "source": "src_web-arbeitsagentur-de_berufenet_beruf_93948",
       "status": "auto_accepted",
-      "used": true,
-      "note": "used on the page"
+      "used": false,
+      "note": "usable, not used by the writer"
     },
     {
       "field": "next_degree",
@@ -2625,6 +2701,66 @@
       "step": "write"
     },
     {
+      "subject": "run:write",
+      "action": "exception",
+      "reason": "The page passed every check and was released (all gates passed in round 4, no unsupported claim, score 91.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition). Publish it?",
+      "step": "write"
+    },
+    {
+      "subject": "page:soziale-arbeit__overview",
+      "action": "built",
+      "reason": "all gates passed in round 4, no unsupported claim, score 91.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "step": "write"
+    },
+    {
+      "subject": "page:soziale-arbeit__overview",
+      "action": "recheck",
+      "reason": "checks re-run without rewriting: 2 failed, 2 not run",
+      "step": "write"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_specialisations_all_2e9182",
+      "action": "trim",
+      "reason": "The value says more than the quote: wählbar. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_b26f88",
+      "action": "trim",
+      "reason": "The value says more than the quote: Planung. Value set to the exact quote, so it says nothing the page doesn't.",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_duales-studium_dms_contents_all_f43c4e",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "f_src_iu-de_bachelor_soziale-arbeit_fernstudium_contents_all_f792df",
+      "action": "limit",
+      "reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max).",
+      "step": "facts"
+    },
+    {
+      "subject": "field:state_recognition",
+      "action": "exception",
+      "reason": "Top fact missing: Staatliche Anerkennung. The page can't answer its deciding question without it.",
+      "step": "facts"
+    },
+    {
+      "subject": "round 1",
+      "action": "diagnose",
+      "reason": "no_visitor_age: in all views: page: the age „mit 47“ of a person in „Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet we“: name no age; ask in general; in all views: page: the age „25 Jahre alt“ of a person in „Ja, an der IU ist der Einstieg ins Bachelorprogramm auch über berufliche Qualifi“: name no age; ask in general; in all views: FAQ question: the age „mit 47“ of a person in „Soziale Arbeit im Fernstudium mit 47: Lohnt sich das und was kann angerechnet we“: name no age; ask in general | support: s34: partly (doesn't answer the question: the question asks whether it is worth it at 47 and what can be credited; the answer gives a time model.); s35: partly (doesn't answer the question: duration says nothing about crediting prior learning or studying at 47.); s36: partly (doesn't answer the question: the start date is not about crediting or studying at 47.); s41: partly (doesn't answer the question: BAföG in general is not about scholarships or support for parents in the Fernstudium.); s47: partly (The quote lists Psychosoziale Beratung und Therapie as a further study option (next_degree), not a job; say it's a weiterführendes Studium.) | coverage: recognition: partly (Gives ECTS points and what they mean, but nothing on whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
+      "subject": "round 2",
+      "action": "diagnose",
+      "reason": "coverage: recognition: partly (Gives ECTS points and what they mean, but nothing on whether the degree is accredited or state-recognised.)",
+      "step": "write"
+    },
+    {
       "subject": "routine pick decisions",
       "action": "pick",
       "reason": "39 routine pick decisions, not listed one by one",
@@ -2633,7 +2769,7 @@
     {
       "subject": "routine accept decisions",
       "action": "accept",
-      "reason": "86 routine accept decisions, not listed one by one",
+      "reason": "95 routine accept decisions, not listed one by one",
       "step": "summary"
     },
     {
@@ -2645,67 +2781,19 @@
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 1)",
+      "reason": "„Soziale Arbeit studieren: Hier findest Du Infos zu Berufsfeldern, Inhalten, Zulassung, Studienmodellen und Kosten.“ → „Du willst Soziale Arbeit studieren? Hier findest Du Infos zu Berufsfeldern, Inhalten, Zulassung, Studienmodellen und Kosten.“ (round 1)",
       "step": "build"
     },
     {
       "subject": "meta_description",
       "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 2)",
+      "reason": "„Soziale Arbeit studieren: Hier findest Du Infos zu Berufsfeldern, Inhalten, Zulassung, Studienmodellen und Kosten.“ → „Du willst Soziale Arbeit studieren? Hier findest Du Infos zu Berufsfeldern, Inhalten, Zulassung, Studienmodellen und Kosten.“ (round 2)",
       "step": "build"
     },
     {
-      "subject": "s36",
+      "subject": "s39",
       "action": "pre-fix space_before_punctuation",
       "reason": "„Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .“ → „Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium.“ (round 2)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "s31",
-      "action": "pre-fix space_before_punctuation",
-      "reason": "„Duales Studium : Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.“ → „Duales Studium: Lehrveranstaltungen an zwei Tagen pro Woche am Campus – vereinzelt auch online per Live-Videokonferenz.“ (round 3)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 4)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "s35",
-      "action": "pre-fix space_before_punctuation",
-      "reason": "„Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .“ → „Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium.“ (round 5)",
-      "step": "build"
-    },
-    {
-      "subject": "meta_description",
-      "action": "pre-fix label_colon",
-      "reason": "„Soziale Arbeit studieren: Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ → „Du willst Soziale Arbeit studieren? Erfahre mehr über Berufsfelder, Inhalte, Kosten und Zulassung für Dein Studium.“ (round 6)",
-      "step": "build"
-    },
-    {
-      "subject": "s35",
-      "action": "pre-fix space_before_punctuation",
-      "reason": "„Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .“ → „Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium.“ (round 6)",
-      "step": "build"
-    },
-    {
-      "subject": "s36",
-      "action": "pre-fix space_before_punctuation",
-      "reason": "„Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium .“ → „Deinen Bachelor Soziale Arbeit kannst Du je nach Studienort in einem unserer beiden Studienmodelle absolvieren: Im Dualen Studium oder im Dualen myStudium.“ (round 7)",
       "step": "build"
     },
     {
@@ -2717,7 +2805,7 @@
     {
       "subject": "page soziale-arbeit",
       "action": "auto_released",
-      "reason": "all gates passed in round 4, no unsupported claim, score 91.0 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
+      "reason": "all gates passed in round 2, no unsupported claim, score 93.1 ≥ 80, no top-fact gap; top-fact gap accepted by the user: state_recognition",
       "step": "build"
     }
   ],
@@ -2730,7 +2818,12 @@
     {
       "name": "facts_allowed",
       "status": "pass",
-      "why": "40 cited fact ids"
+      "why": "42 cited fact ids"
+    },
+    {
+      "name": "models_offered",
+      "status": "pass",
+      "why": "models_offered"
     },
     {
       "name": "numbers_in_facts",
@@ -2955,7 +3048,7 @@
     {
       "name": "top_facts",
       "status": "pass",
-      "why": "5 top facts against 79 facts"
+      "why": "5 top facts against 89 facts"
     },
     {
       "name": "keyword_fit",
@@ -2965,17 +3058,17 @@
     {
       "name": "score:support",
       "status": "scored",
-      "why": "0.99 × 0.4 = 39.6 points, lost 0.4"
+      "why": "1.0 × 0.4 = 40 points, lost 0"
     },
     {
       "name": "score:coverage",
       "status": "scored",
-      "why": "0.833 × 0.3 = 25 points, lost 5"
+      "why": "0.917 × 0.3 = 27.5 points, lost 2.5"
     },
     {
       "name": "score:readability",
       "status": "scored",
-      "why": "0.63 × 0.2 = 12.6 points, lost 7.4"
+      "why": "0.632 × 0.2 = 12.6 points, lost 7.4"
     },
     {
       "name": "score:glossary",
@@ -2985,18 +3078,18 @@
     {
       "name": "score:total",
       "status": "scored",
-      "why": "0.7 × quality 87.2 + 0.3 × SEO 100 = 91 (target 80)"
+      "why": "0.7 × quality 90.1 + 0.3 × SEO 100 = 93.1 (target 80)"
     },
     {
       "name": "rationale",
       "status": "pass",
-      "why": "585 numbers, 5 TL;DR lines"
+      "why": "597 numbers, 5 TL;DR lines"
     }
   ],
   "feedback": [],
   "derived": [
     {
-      "value": 40,
+      "value": 42,
       "what": "facts used = distinct fact ids in report trace"
     },
     {
@@ -3032,7 +3125,7 @@
       "what": "count of routine 'pick' decisions in the decision log"
     },
     {
-      "value": 86,
+      "value": 95,
       "what": "count of routine 'accept' decisions in the decision log"
     },
     {
@@ -3040,24 +3133,24 @@
       "what": "count of routine 'merge' decisions in the decision log"
     },
     {
-      "value": 39.6,
-      "what": "support points = 100 × 0.99 × 0.4"
+      "value": 40.0,
+      "what": "support points = 100 × 1.0 × 0.4"
     },
     {
-      "value": 0.4,
-      "what": "support points lost = 100 × 0.4 − 39.6"
+      "value": 0.0,
+      "what": "support points lost = 100 × 0.4 − 40.0"
     },
     {
-      "value": 25.0,
-      "what": "coverage points = 100 × 0.833 × 0.3"
+      "value": 27.5,
+      "what": "coverage points = 100 × 0.917 × 0.3"
     },
     {
-      "value": 5.0,
-      "what": "coverage points lost = 100 × 0.3 − 25.0"
+      "value": 2.5,
+      "what": "coverage points lost = 100 × 0.3 − 27.5"
     },
     {
       "value": 12.6,
-      "what": "readability points = 100 × 0.63 × 0.2"
+      "what": "readability points = 100 × 0.632 × 0.2"
     },
     {
       "value": 7.4,

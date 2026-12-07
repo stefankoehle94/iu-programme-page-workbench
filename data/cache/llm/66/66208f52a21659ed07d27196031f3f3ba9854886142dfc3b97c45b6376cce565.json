@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "The section answers both parts of the question: the regular monthly price (359 €) and the possible lengths (36, 48 or 72 months) for the Fernstudium.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "meta_description",
+    "reason": "Names only the topics the page covers (Zugang, Kosten, Dauer) and makes no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "The quote backs 359 € a month for the Fernstudium, and the sentence marks it as the regular price („Regulär“). The evidence carries price_kind regular and the label „Regulärer Preis pro Monat“.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The quote backs 36, 48 or 72 months, and the cited fact is limited to the Fernstudium, as the sentence is.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,118 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "s2 names concrete career fields (Beratung, Betreuung, Leitung in sozialen Einrichtungen).",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so it gives no reason to study at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Regular prices for Fernstudium and Duales Studium are given, but the duration only for the Fernstudium; the Dual duration is missing.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "s5 says you can start with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "s6 says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Names the topics of the page only; the programme name is in its natural form („Testprogramm studieren“), no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists the topics and invites the reader to compare; no number, cost or quality claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Plain invitation to read; no claim, number or promise.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names the Bachelor of Arts (B.A.) as the degree.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Matches the career quote word for word; the fact is IU's own, not external.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "359 € a month for the Fernstudium, called „regulär“, matches the quote, price_kind regular and the regular label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The duration fact is tied to the Fernstudium model and gives 36, 48 or 72 months.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Access with Abitur or Fachabitur is in the quote; this is a plain paraphrase.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the recognition quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation to read on; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "The degree fact has no model limit (model null), so B.A. holds for all study models.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € a month for the Duales Studium matches the quote, and the evidence price_kind regular backs the regular label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "Same as the fact box: the amount, the model and the regular label are all backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "The B.A. degree has no model limit in the fact.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition with no model limit matches the quote. The English label is a tone issue, not a support issue.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "recognition",
+    "fix": "Englisches Feld-Label durch ein deutsches Wort ersetzen, z. B. „Anerkennung (alle Studienmodelle): Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

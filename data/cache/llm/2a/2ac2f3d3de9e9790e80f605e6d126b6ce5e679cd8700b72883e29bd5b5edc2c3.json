@@ -1,0 +1,139 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Der Abschnitt nennt den Zugang mit Abitur oder Fachabitur und die Wege ohne Abitur, jeweils für das Fernstudium und das duale Studium.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s21",
+    "reason": "Abitur/Fachabitur (schulischer und praktischer Teil), sofort und ohne Prüfung, Fernstudium: alles steht im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "Direkte Zulassung zum dualen Studium mit Abitur oder Fach-Abitur steht wörtlich im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Meisterbrief oder Aufstiegsfortbildung als Zugang ohne Abitur im Fernstudium steht in beiden Zitaten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Mindestens zweijährige Ausbildung plus mindestens drei Jahre Berufserfahrung in Vollzeit steht im Fernstudium-Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Ohne (Fach-)Abitur ist der Einstieg möglich, und der Meister:innenbrief ist eine der genannten Voraussetzungen im dualen Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: Die Frage nach den Standorten bleibt offen, der Satz nennt nur Studienmodelle. Nenne die Standorte, wenn ein Fakt sie hat, oder streich die Antwort.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: Dass es BWL auch im Fernstudium gibt, steht im Zitat (Seitentitel), sagt aber nichts über Standorte.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Direkte Zulassung zum dualen Bachelor mit Abitur oder Fach-Abitur steht im Zitat. Der Satz beantwortet die Frage für das duale Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Fachgebundene Hochschulreife und Einstieg ohne Prüfung ins Fernstudium stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Wörtliches Zitat, auf das duale Studium bezogen. Der Satz beantwortet den Teil der Frage zu den Zulassungsvoraussetzungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Das Zitat gilt nur für das Fernstudium, der Satz sagt das nicht und liest sich so, als gelte er für das ganze Programm. Ergänze „im Fernstudium“.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s40",
+    "reason": "Wörtliches Zitat. Der Satz beantwortet die NC-Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: Gefragt ist nach Förderung für Eltern im Fernstudium, der Satz sagt nur allgemein etwas zum BAföG. Den Herausgeber zu nennen ist in Ordnung.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: Gefragt ist nach dem Bewerbungsablauf und nach Fristen, der Satz nennt nur Zulassungsvoraussetzungen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question (Bewerbungsablauf und Fristen). Außerdem fehlt der Bezug „im Fernstudium“, den das Zitat setzt.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question: Wofür man das Bewerbungsportal nutzt, sagt der Satz nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question (Bewerbungsportal). Außerdem fehlt der Bezug „im Fernstudium“, den das Zitat setzt.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question: Welche Rolle die Akkreditierung für staatliche Fördermittel spielt, sagt der Satz nicht.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Einstieg ohne Abitur über die berufliche Qualifikation steht im Zitat. Der Satz beantwortet die Frage mit Ja.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Im Dualen Studium oder im Dualen myStudium:",
+    "fix": "Schreib einen ganzen Satz statt eines Satzanfangs mit Doppelpunkt, z. B. „Du studierst im Dualen Studium oder im Dualen myStudium, je nach Studienort.“",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in mit",
+    "fix": "Die Frage „Gibt es einen NC?“ ist eine Ja/Nein-Frage: Beginne die Antwort mit „Nein“ und sag dann, was Du zum Einstieg brauchst.",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "allgemeinen oder fachgebundenen Hochschulreife (Abitur) bzw. Fachhochschulreife",
+    "fix": "Schreib kürzer und einfacher: „Mit Abitur oder Fachabitur steigst Du ins Fernstudium sofort und ohne Prüfung ein.“",
+    "id": "s39",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Die Frage ist eine Ja/Nein-Frage: Beginne die Antwort mit „Ja“ oder „Nein“, aber nur, wenn ein Fakt die Antwort trägt. Sonst streich die Frage.",
+    "id": "s46",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

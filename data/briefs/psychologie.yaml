@@ -1,0 +1,11 @@
+programme: psychologie
+instructions:
+- text: Im Abschnitt Kosten den letzten Satz über den Start zum Wunschtermin streichen;
+    das steht schon bei Warum IU. Psychologie-Studium dort höchstens dreimal nennen.
+  scope: cost_time
+  provided_by: IU Produktmanagement
+  provided_at: '2026-12-07'
+- text: Der Hook im Kopf der Seite ist nur eine kurze, neutrale Frage an die Leserin
+    oder den Leser, ohne Aussage über Berufe, Tätigkeiten oder Ergebnisse des Studiums.
+  provided_by: IU Produktmanagement
+  provided_at: '2026-12-07'

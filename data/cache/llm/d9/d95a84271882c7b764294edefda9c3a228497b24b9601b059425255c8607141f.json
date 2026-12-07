@@ -1,0 +1,146 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "partly",
+    "reason": "Für das Duale Studium nennt der Abschnitt Kosten (0 €) und Dauer (7 Semester). Für das Fernstudium sagt er nur „weniger pro Monat“ und „länger“, ohne die regulären Monatspreise und die Dauer in Monaten. Beides ist belegt.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s18",
+    "reason": "0 € im Dualen Studium, weil der Praxispartner die Gebühren übernimmt: so steht es im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Das Zitat für das Duale Studium nennt 7 Semester.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Die regulären Monatspreise (399 €, 344 €, 259 €) und die Dauer (36, 48, 72 Monate) belegen: Teilzeit kostet weniger pro Monat und dauert länger. Der Satz sagt auch, dass es reguläre Preise sind.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Das Zitat nennt eigene Stipendien der IU, zum Beispiel das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question: Der Satz stimmt mit dem BAföG-Zitat überein, sagt aber nichts dazu, ob die Akkreditierung bei der Förderung zählt. Bitte die Frage beantworten oder die Antwort einer passenden Frage zuordnen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Direkte Zulassung zum dualen Bachelor mit Abitur oder Fachabitur: so steht es im Zitat. Die Antwort passt zur Frage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s36",
+    "reason": "Das Zitat belegt den Einstieg ins Fernstudium mit (Fach-)Hochschulreife ohne Prüfung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question: Der Preis (399 €, regulär) ist belegt. Gefragt ist aber, wann die Gebühren eingezogen werden, und dazu gibt es kein Zitat.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "Doesn't answer the question: Der Preis (344 €, regulär) ist belegt. Gefragt ist aber, wann die Gebühren eingezogen werden.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Der reguläre Preis im Fernstudium Vollzeit ist 399 € im Monat. Der Satz nennt ihn als regulär und beantwortet die Kostenfrage.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Der reguläre Preis in Teilzeit II ist 259 € im Monat. Der Satz nennt ihn als regulär.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: Gefragt ist nach einem kostenlosen iPad, die Antwort nennt einen Preis. Bitte die Antwort einer passenden Frage zuordnen oder die Frage streichen.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Alle drei Module stehen im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "E-Health und Projektmanagement stehen im Zitat zu den Inhalten.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "Das Zitat belegt, dass viele ohne Abitur über ihre berufliche Qualifikation einsteigen können. Die Antwort beginnt mit Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Mindestens zwei Jahre Ausbildung und drei Jahre Berufserfahrung für das Duale Studium: so steht es im Zitat.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "Der reguläre Preis in Vollzeit ist 399 € im Monat und ist als regulär genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s47",
+    "reason": "Die regulären Preise 344 € (Teilzeit I) und 259 € (Teilzeit II) sind belegt und als regulär genannt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s48",
+    "reason": "Das Zitat belegt 0 €, weil der Praxispartner die Gebühren übernimmt.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Mit dem BAföG fördert",
+    "fix": "Die Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen.",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "ist der reguläre Preis ein Monatspreis",
+    "fix": "Einfacher schreiben: „Im Fernstudium zahlst Du in Vollzeit regulär 399 € im Monat.“",
+    "id": "s37",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "ist der reguläre Preis ein Monatspreis",
+    "fix": "Einfacher schreiben: „In Teilzeit I zahlst Du regulär 344 € im Monat.“",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Im Fernstudium Gesundheitsmanagement",
+    "fix": "Natürlich formulieren: „Studierst Du Gesundheitsmanagement im Fernstudium, zahlst Du …“",
+    "id": "s39",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "ist hier der reguläre Preis belegt",
+    "fix": "Den Satz über die Belege weglassen und den Preis direkt nennen: „In Vollzeit zahlst Du regulär 399 € im Monat.“",
+    "id": "s41",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

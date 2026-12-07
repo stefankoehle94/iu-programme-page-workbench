@@ -1,0 +1,188 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names typical career fields and the median pay from the Bundesagentur für Arbeit, attributed as outside-world facts.",
+    "section": "why"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s1",
+    "reason": "Quote names 'Bachelor of Arts Gesundheitsmanagement'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Cited quote backs only the Fernstudium; cite the Duales-Studium study_models fact for 'das Duale Studium'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s3",
+    "reason": "Quote lists Virtuelles Duales Studium and Duales myStudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "Quote: Gesundheitsmanager take on tasks in Prävention und Gesundheitsförderung; publisher named correctly.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Quote names Gesundheitsberichterstattung und Evaluation as tasks.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Quote names Gesundheitsförderung in Betrieben and Schulen (among others), with 'etwa'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Median 5.651 € for 'Gesundheitsmanager/in' in quote; publisher and Stand 2025 match the fact's metadata.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote: Median = 50% earn less; the sentence is a faithful paraphrase.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Quote: theory in Lehrveranstaltungen at two days per week, Duales Studium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote: in kleinen Gruppen vor Ort, vereinzelt auch online.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Quote: material via online platform myCampus in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote names digitale Skripte and Lernvideos as examples.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Quote: integriertes Praktikum or alternatively praxisnahe Module.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question: it asks about the Fernstudium with a Pflegeausbildung and without Abitur, but the answer covers dual admission with Abitur. Use the admission_ohne_abitur facts for the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question: it describes entry with Abitur, but the question asks about entry without (Fach-)Abitur.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Matches the quote on dual admission with Abitur/Fachabitur and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "Quote: fachgebundene Hochschulreife allows entry without an exam in the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "Regular price 399 € mtl. for Fernstudium Vollzeit, labelled 'regulär', with price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Regular prices 344 € and 259 € match the quotes and price_kind regular.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "Doesn't answer the question: it lists career fields, but the question asks what recognising prior learning brings. Answer with a fact on credit transfer or drop it.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s42",
+    "reason": "Doesn't answer the question: it gives a salary, but the question is about recognising prior learning.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s43",
+    "reason": "Doesn't answer the question: it gives general BAföG info, nothing on scholarships or funding for parents in the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s44",
+    "reason": "Doesn't answer the question: it gives admission rules, but the question asks who helps with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s45",
+    "reason": "Doesn't answer the question: it gives admission rules, but the question asks who helps with choosing a programme.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s46",
+    "reason": "Doesn't answer the question: it gives admission rules, but the question asks what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s47",
+    "reason": "Doesn't answer the question: it gives admission rules, but the question asks what the Bewerbungsmappengenerator is.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s48",
+    "reason": "Module names are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s49",
+    "reason": "E-Health, Projektmanagement and Gesundheit und Prävention are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s50",
+    "reason": "Quote: many applicants without Abitur can enter based on their professional qualification.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s51",
+    "reason": "Quote: at least 2 years of vocational training plus at least 3 years of full-time work experience.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s52",
+    "reason": "Quote: Meisterbrief or Aufstiegsfortbildung accepted.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s53",
+    "reason": "Regular range 259–399 € mtl. matches the Teilzeit II and Vollzeit regular prices.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s54",
+    "reason": "Quote: 0 € because the Praxispartner pays the fees.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Allgemein gilt",
+    "fix": "Antwort auf die Ja/Nein-Frage mit „Ja“ oder „Nein“ beginnen, z. B. „Ja, zum Beispiel BAföG: …“.",
+    "id": "s43",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

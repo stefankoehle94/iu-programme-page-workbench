@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Answers both parts of the heading for the Fernstudium: the regular monthly price and the possible durations.",
+    "section": "cost_time"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "hook:default",
+    "reason": "A question to the reader. It makes no claim, gives no number and promises nothing.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s3",
+    "reason": "Amount, monthly period and Fernstudium scope match the quote. The sentence says \"Regulär\", and the evidence is price_kind regular with the regular-price label.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The three durations (36, 48 or 72 months) match the quote, and the quote is scoped to Fernstudium like the sentence.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": []
+ },
+ "model": "claude-opus-5-5"
+}

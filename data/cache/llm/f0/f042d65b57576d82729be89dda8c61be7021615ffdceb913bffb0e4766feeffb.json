@@ -1,0 +1,36 @@
+{
+ "answer": {
+  "meta_description": "Du willst BWL studieren? Hier findest Du Infos zum BWL Studium, zu Inhalten, Kosten, Zulassung und Berufsfeldern in Betriebswirtschaftslehre.",
+  "sections": [
+   {
+    "key": "recognition",
+    "sentences": [
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_ects_Fernstudium_04bb7e"
+      ],
+      "text": "Dein Abschluss im Fernstudium ist der B.A. mit 180 ECTS-Punkten.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-Studium_04bb7e",
+       "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_ects_Duales-myStudium_607d1d"
+      ],
+      "text": "Das Duale Studium hat 180 ECTS-Punkte, das Duale myStudium 210 ECTS-Punkte.",
+      "type": "fact"
+     },
+     {
+      "fact_ids": [
+       "term:ects"
+      ],
+      "text": "Laut Kultusministerkonferenz rechnet man für einen ECTS-Punkt mit 25 bis 30 Stunden Arbeit.",
+      "type": "fact"
+     }
+    ]
+   }
+  ],
+  "title": "BWL studieren: Betriebswirtschaftslehre im Überblick"
+ },
+ "model": "claude-sonnet-5-5"
+}

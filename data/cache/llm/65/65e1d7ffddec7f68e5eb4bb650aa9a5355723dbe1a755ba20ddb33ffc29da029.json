@@ -1,0 +1,372 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Gives career fields (BA), a median pay figure with publisher and date, and three IU role descriptions.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "No NC, a flexible start and a 1-month trial: concrete reasons, all backed by facts.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "Regular prices for all three models are given, but the Vollzeit duration (36 Monate) never appears as a number. The text only says Teilzeit II takes 'länger als in Vollzeit'.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers entry with Abitur/FH-Reife, without Abitur (with the durations), and with Meisterbrief/Aufstiegsfortbildung.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Gives core subjects, the DGP orientation, specialisations, examples of electives and the internship in the 5th semester.",
+    "section": "content"
+   },
+   {
+    "answer": "partly",
+    "reason": "Only gives ECTS points and their workload. Nothing says whether the degree is state-recognised or accredited, which is what the heading asks.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Title only lists topics; no checkable claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "Lists what the page covers; no number, admission or quality claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Question about interest; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:no_abitur",
+    "reason": "About studying without Abitur; a question, not a claim that it is possible.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:working_professional",
+    "reason": "About studying alongside a job; question only, no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:career_changer",
+    "reason": "About a new career direction; question only, no claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "hook:cost",
+    "reason": "About cost; question only, no amount or funding claim.",
+    "topic": "on_topic",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "Quotes back B.Sc. Psychologie and the Fernstudium as a model.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Quote from the Fernstudium page: 'Vollzeit oder Berufsbegleitend'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "BA names the field 'Jugend- und Familienhilfe', not 'Jugendhilfe', and never calls these fields 'typisch'. Use BA's name for the field and drop 'Typische' or say 'Berufsfelder sind zum Beispiel'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s4",
+    "reason": "Quote: in der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen. 'Typisch' is a fair plain-word reading of BA's general statement.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "Amount, occupation group, publisher BA and Stand 2025 (data_as_of) all match.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Paraphrase of BA's definition: Median = 50% haben ein geringeres Entgelt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Quote: keiner unserer Studiengänge ist mit NC belegt.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s8",
+    "reason": "Quote: mit dem Comfort Start – oder jederzeit zu Deinem Wunschtermin (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s9",
+    "reason": "Quote: teste uns 1 Monat unverbindlich (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s10",
+    "reason": "Quote: zeit- & ortsunabhängiges Studium, Online-Lehrveranstaltungen.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s11",
+    "reason": "All three items are in the learning_method quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s12",
+    "reason": "259 € has price_kind regular and the 'Regulärer Preis' label. The sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s13",
+    "reason": "72 months (Teilzeit II) vs 36 months (Vollzeit) backs 'länger'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s14",
+    "reason": "Transition question; no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s15",
+    "reason": "Quote: Die IU hält eigene Stipendien für Dich bereit, wie das IU Stipendium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Quote: with Hochschulreife or Fachhochschulreife you enter the Bachelor (Fernstudium) without an exam.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Quote: Studium ohne Abitur möglich with Berufsausbildung and Berufserfahrung (Fernstudium). The conditions follow in s18.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "Durations and 'in Vollzeit' match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "Quote: Alternativ akzeptieren wir auch einen Meisterbrief oder eine Aufstiegsfortbildung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "Quote lists psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s21",
+    "reason": "Quote: orientiert sich an den Empfehlungen der DGP.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s22",
+    "reason": "All three specialisations are in the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s23",
+    "reason": "Quote: Vertiefungen, z. B. Sportpsychologie, Digital Mental Health.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s24",
+    "reason": "Quote: Pflichtpraktikum (5. Semester).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s25",
+    "reason": "Quote: B.Sc., 180 ECTS-Punkte (Fernstudium).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s26",
+    "reason": "The KMK quote gives 25 – max. 30 Stunden per Leistungspunkt, and the publisher is named.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s29",
+    "reason": "Matches the quote for the Fernstudium and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Quote: Fachhochschulreife (schulischer und praktischer Teil) also gives entry.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s38",
+    "reason": "The quote holds for the Fernstudium (model Fernstudium), but the answer says 'unser Bachelorstudium' for any IU study. Limit it to the Fernstudium.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s39",
+    "reason": "Opens with Ja, answers the question, and the conditions match the quote for the Fernstudium.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "399 € has price_kind regular and the regular label. The sentence says 'Regulär' and answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "344 € and 259 € are both price_kind regular, and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf",
+    "reason": "Quote names the Bachelor of Science Psychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_all_f72bcc",
+    "reason": "Quote: Vollzeit oder Berufsbegleitend.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_src_iu-de_bachelor_psychologie_fernstudium_study_models_Fernstudium_36ea6a",
+    "reason": "Quote: IU Fernstudium | Bachelor Psychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "Quote: Teilzeit I 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Teilzeit-I_0be523",
+    "reason": "Labelled as the regular price, and the evidence is price_kind regular (344 € is the struck-through price in the markup).",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "Quote: Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
+    "reason": "Labelled as the regular price, and the evidence is price_kind regular (399 € is struck through in the markup).",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_src_iu-de_bachelor_psychologie_degree_all_4ab7bf",
+    "reason": "Quote names the Bachelor of Science Psychologie.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_src_iu-de_bachelor_psychologie_award_all_f8046e",
+    "reason": "Quote: Award Top Hochschule 2026.",
+    "verdict": "supported"
+   },
+   {
+    "id": "note:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "reason": "The fact holds for the Fernstudium only, but the label says '(alle Studienmodelle)'. Label it '(Fernstudium)'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_734a82",
+    "reason": "IU's role text, repeated word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_d963d1",
+    "reason": "IU's role text, repeated word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "role:f_src_iu-de_bachelor_psychologie_career_roles_all_ee9f9f",
+    "reason": "IU's role text, repeated word for word from the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_learning_method_Fernstudium_77ff43",
+    "reason": "Paraphrases the learning_method quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+    "reason": "Quote: Teilzeit II 72 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "card:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+    "reason": "Quote: Teilzeit I 48 Monate.",
+    "verdict": "supported"
+   },
+   {
+    "id": "lead:f_src_iu-de_bachelor_psychologie_brochure_contents_all_54b582",
+    "reason": "Matches the brochure_contents quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "contact:f_src_iu-de_bachelor_psychologie_contact_channels_all_ad0c82",
+    "reason": "Matches the contact_channels quote.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "länger als in Vollzeit",
+    "fix": "Nenne die Zahlen: „Dafür dauert Teilzeit II 72 statt 36 Monate wie in Vollzeit.“",
+    "id": "s13",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "mind. zweijährige Ausbildung",
+    "fix": "Ausschreiben und Artikel ergänzen: „Nötig sind dann eine mindestens zweijährige Berufsausbildung und danach mindestens drei Jahre Berufserfahrung in Vollzeit.“",
+    "id": "s18",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "180 ECTS-Punkte umfasst der B.Sc. im Fernstudium.",
+    "fix": "Normale Wortstellung und kein Kürzel: „Der Bachelor of Science im Fernstudium umfasst 180 ECTS-Punkte.“",
+    "id": "s25",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "in unser Bachelorstudium einsteigen",
+    "fix": "Nicht aus IU-Sicht sprechen und kürzen: „… kannst Du sofort und ohne Prüfung ins Bachelor-Fernstudium der IU einsteigen.“",
+    "id": "s38",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "award (alle Studienmodelle):",
+    "fix": "Statt des Feldnamens ein deutsches Label verwenden, z. B. „Auszeichnung:“.",
+    "id": "proof:f_src_iu-de_bachelor_psychologie_award_all_f8046e",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "trial_month (alle Studienmodelle):",
+    "fix": "Statt des Feldnamens ein deutsches Label verwenden, z. B. „Testmonat (Fernstudium):“.",
+    "id": "note:f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e",
+    "kind": "style",
+    "rule": "plain_words"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

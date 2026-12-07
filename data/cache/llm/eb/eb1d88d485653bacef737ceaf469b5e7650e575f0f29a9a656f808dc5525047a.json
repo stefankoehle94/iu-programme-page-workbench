@@ -1,0 +1,67 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "duration",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "7 Semester"
+   },
+   {
+    "field": "duration",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "7 Semester"
+   },
+   {
+    "field": "ects",
+    "model": "Duales Studium",
+    "quote": "Das Studienmodell Duales Studium dauert 7 Semester und hat 180 ECTS-Punkte",
+    "value": "180 ECTS"
+   },
+   {
+    "field": "ects",
+    "model": "Duales myStudium",
+    "quote": "Das Studienmodell Duales myStudium dauert 7 Semester und hat 210 ECTS-Punkte.",
+    "value": "210 ECTS"
+   },
+   {
+    "field": "price",
+    "model": null,
+    "quote": "An der IU zahlst Du für Dein Duales Studium 0€ – denn Dein Praxispartner übernimmt Deine Studiengebühren.",
+    "value": "0€ (Praxispartner übernimmt die Studiengebühren)"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Dieses Studium vermittelt Dir nicht nur umfassendes Wissen in strategischem Controlling und internationaler Rechnungslegung",
+    "value": "Strategisches Controlling und internationale Rechnungslegung"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "ein tiefes Verständnis für die Komplexität von Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen.",
+    "value": "Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen"
+   },
+   {
+    "field": "contents",
+    "model": null,
+    "quote": "Einblicke in spezielle Controllingbereiche wie Einkauf, Produktion und Marketing",
+    "value": "Controllingbereiche wie Einkauf, Produktion und Marketing"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "ebne den Weg für Deine Karriere in Accounting & Controlling ab dem dritten Semester mit gezielten Vertiefungsmodulen.",
+    "value": "Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester"
+   },
+   {
+    "field": "specialisations",
+    "model": null,
+    "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+    "value": "Wahl eines fachlichen Schwerpunkts in höheren Semestern"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

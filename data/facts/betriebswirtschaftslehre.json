@@ -359,6 +359,76 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_2f5f9b",
+      "field": "contents",
+      "value": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
+      "quote": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+      "fetched_at": "2026-12-07T12:22:56Z",
+      "hash": "sha256:3e18257610a23725496ae79b8a4864a3b338089a7d197d1f6c05dba155862515",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:22:56Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_contents_all_b51b86",
+      "field": "contents",
+      "value": "Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht",
+      "quote": "Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie Bürgerlichem und Wirtschaftsrecht",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+      "fetched_at": "2026-12-07T12:22:56Z",
+      "hash": "sha256:3e18257610a23725496ae79b8a4864a3b338089a7d197d1f6c05dba155862515",
+      "layer": "study_model",
+      "scope": "duales-studium",
+      "statement": "Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:22:56Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie Bürgerlichem und Wirtschaftsrecht"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
       "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_duration_Duales-Studium_599ae3",
       "field": "duration",
       "value": "7 Semester",
@@ -543,6 +613,186 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_1d592f",
+      "field": "contents",
+      "value": "Strategisches Controlling und internationale Rechnungslegung",
+      "quote": "Dieses Studium vermittelt Dir nicht nur umfassendes Wissen in strategischem Controlling und internationaler Rechnungslegung",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+      "fetched_at": "2026-12-07T12:23:02Z",
+      "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+      "layer": "variant",
+      "scope": "duales-studium/accounting-controlling",
+      "variant": "accounting-controlling",
+      "statement": "Strategisches Controlling und internationale Rechnungslegung",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor BWL - Accounting & Controlling",
+        "retrieved_at": "2026-12-07T12:23:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Dieses Studium vermittelt Dir nicht nur umfassendes Wissen in strategischem Controlling und internationaler Rechnungslegung"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_77ceaa",
+      "field": "contents",
+      "value": "Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen",
+      "quote": "ein tiefes Verständnis für die Komplexität von Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen.",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+      "fetched_at": "2026-12-07T12:23:02Z",
+      "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+      "layer": "variant",
+      "scope": "duales-studium/accounting-controlling",
+      "variant": "accounting-controlling",
+      "statement": "Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor BWL - Accounting & Controlling",
+        "retrieved_at": "2026-12-07T12:23:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "ein tiefes Verständnis für die Komplexität von Entscheidungsfindung, Strategieentwicklung und Prozessgestaltung in Unternehmen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_contents_all_01b0d5",
+      "field": "contents",
+      "value": "Controllingbereiche wie Einkauf, Produktion und Marketing",
+      "quote": "Einblicke in spezielle Controllingbereiche wie Einkauf, Produktion und Marketing",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+      "fetched_at": "2026-12-07T12:23:02Z",
+      "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+      "layer": "variant",
+      "scope": "duales-studium/accounting-controlling",
+      "variant": "accounting-controlling",
+      "statement": "Controllingbereiche wie Einkauf, Produktion und Marketing",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor BWL - Accounting & Controlling",
+        "retrieved_at": "2026-12-07T12:23:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Einblicke in spezielle Controllingbereiche wie Einkauf, Produktion und Marketing"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_63bc1d",
+      "field": "specialisations",
+      "value": "Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester",
+      "quote": "ebne den Weg für Deine Karriere in Accounting & Controlling ab dem dritten Semester mit gezielten Vertiefungsmodulen.",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+      "fetched_at": "2026-12-07T12:23:02Z",
+      "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+      "layer": "variant",
+      "scope": "duales-studium/accounting-controlling",
+      "variant": "accounting-controlling",
+      "statement": "Accounting & Controlling, Vertiefungsmodule ab dem dritten Semester",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor BWL - Accounting & Controlling",
+        "retrieved_at": "2026-12-07T12:23:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "ebne den Weg für Deine Karriere in Accounting & Controlling ab dem dritten Semester mit gezielten Vertiefungsmodulen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling_specialisations_all_579979",
+      "field": "specialisations",
+      "value": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium_accounting-controlling",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+      "fetched_at": "2026-12-07T12:23:02Z",
+      "hash": "sha256:e991d7651d3202e5bbbf97bb3ff43609d2b1cd7899af45f9285752109e202e8d",
+      "layer": "variant",
+      "scope": "duales-studium/accounting-controlling",
+      "variant": "accounting-controlling",
+      "statement": "Wahl eines fachlichen Schwerpunkts in höheren Semestern",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/duales-studium/accounting-controlling/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Duales Studium | Bachelor BWL - Accounting & Controlling",
+        "retrieved_at": "2026-12-07T12:23:02Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "In den höheren Semestern hast Du die Möglichkeit, einen fachlichen Schwerpunkt zu wählen"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: Wahl, eines. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
       "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_study_start_Fernstudium_a028ab",
       "field": "study_start",
       "value": "ab heute mit Comfort Start oder jederzeit zum Wunschtermin",
@@ -612,6 +862,41 @@
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_contents_all_547b5e",
+      "field": "contents",
+      "value": "Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen",
+      "quote": "Du beschäftigst Dich mit Management, Marketing, Finance, Controlling, Personalwesen, Recht und weiteren zentralen Unternehmensfunktionen.",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+      "fetched_at": "2026-12-07T12:23:08Z",
+      "hash": "sha256:c336122fee5b073b1b579f73a903cd0f9264d5b8feca2558fab0c19499a58ae5",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:23:08Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du beschäftigst Dich mit Management, Marketing, Finance, Controlling, Personalwesen, Recht und weiteren zentralen Unternehmensfunktionen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "betriebswirtschaftslehre",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
     },
     {
       "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_specialisations_all_9f735f",
@@ -845,10 +1130,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_eca776",
       "field": "duration",
-      "value": "36 Monate",
-      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas",
+      "value": "36 Monate (Vollzeit)",
+      "quote": "Vollzeit 36 Monate Höheres Lerntempo",
       "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "model": "Fernstudium Vollzeit",
       "risk": "high",
@@ -861,7 +1146,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "36 Monate",
+      "statement": "36 Monate (Vollzeit)",
       "source": {
         "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -869,7 +1154,7 @@
         "retrieved_at": "2026-12-07T12:23:12Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+        "quote": "Vollzeit 36 Monate Höheres Lerntempo"
       },
       "used_in": [
         "cost_time"
@@ -881,10 +1166,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_6460c8",
       "field": "duration",
-      "value": "48 Monate",
-      "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo",
+      "value": "48 Monate (Teilzeit I)",
+      "quote": "Teilzeit I 48 Monate",
       "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit I",
       "risk": "high",
@@ -897,7 +1182,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "48 Monate",
+      "statement": "48 Monate (Teilzeit I)",
       "source": {
         "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -905,7 +1190,7 @@
         "retrieved_at": "2026-12-07T12:23:12Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+        "quote": "Teilzeit I 48 Monate"
       },
       "used_in": [
         "cost_time"
@@ -917,10 +1202,10 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
-      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_6b8795",
       "field": "duration",
-      "value": "72 Monate",
-      "quote": "Teilzeit II 72 Monate Niedriges Lerntempo",
+      "value": "72 Monate (Teilzeit II)",
+      "quote": "Teilzeit II 72 Monate",
       "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit II",
       "risk": "high",
@@ -933,7 +1218,7 @@
       "layer": "variant",
       "scope": "fernstudium/180-ects-de",
       "variant": "180-ects-de",
-      "statement": "72 Monate",
+      "statement": "72 Monate (Teilzeit II)",
       "source": {
         "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
         "publisher": "IU Internationale Hochschule",
@@ -941,7 +1226,7 @@
         "retrieved_at": "2026-12-07T12:23:12Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
+        "quote": "Teilzeit II 72 Monate"
       },
       "used_in": [
         "cost_time"
@@ -981,6 +1266,114 @@
       },
       "used_in": [
         "recognition"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_contents_all_d8d2b6",
+      "field": "contents",
+      "value": "Module u. a. Betriebswirtschaftslehre, Managerial Economics, Wirtschaftsmathematik, Projekt: Agiles Projektmanagement",
+      "quote": "Betriebswirtschaftslehre 5 Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5 Managerial Economics 5 Wirtschaftsmathematik 5 Projekt: Agiles Projektmanagement 5",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:23:12Z",
+      "hash": "sha256:2e9317da353f2b29fe49773a7fba5ccb69db9ffd571718c73e86fd3afb43bd02",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Module u. a. Betriebswirtschaftslehre, Managerial Economics, Wirtschaftsmathematik, Projekt: Agiles Projektmanagement",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:23:12Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Betriebswirtschaftslehre 5 Einführung in das wissenschaftliche Arbeiten für Wirtschaft, Management und Kommunikation 5 Managerial Economics 5 Wirtschaftsmathematik 5 Projekt: Agiles Projektmanagement 5"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_contents_all_94dfa9",
+      "field": "contents",
+      "value": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen",
+      "quote": "In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule.",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:23:12Z",
+      "hash": "sha256:2e9317da353f2b29fe49773a7fba5ccb69db9ffd571718c73e86fd3afb43bd02",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Wahlpflichtbereiche A, B und C mit je zwei Wahlpflichtmodulen",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:23:12Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "In Wahlpflichtbereich A, B und C wählst Du jeweils zwei Wahlpflichtmodule."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "betriebswirtschaftslehre",
+      "status": "rejected",
+      "decision": "limit",
+      "decision_reason": "The overview shows at most 6 contents facts; kept the stronger or earlier ones (config/fact_fields.yaml overview_max)."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de_specialisations_all_b8442f",
+      "field": "specialisations",
+      "value": "10 Spezialisierungen, z. B. Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business, Unternehmensführung",
+      "quote": "10 Spezialisierungen für Dich bereit, wie beispielsweise Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business oder Unternehmensführung.",
+      "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:23:12Z",
+      "hash": "sha256:2e9317da353f2b29fe49773a7fba5ccb69db9ffd571718c73e86fd3afb43bd02",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "10 Spezialisierungen, z. B. Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business, Unternehmensführung",
+      "source": {
+        "url": "https://www.iu.de/bachelor/betriebswirtschaftslehre/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Betriebswirtschaftslehre",
+        "retrieved_at": "2026-12-07T12:23:12Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "10 Spezialisierungen für Dich bereit, wie beispielsweise Accounting und Controlling, Handels- und Nachhaltigkeitsmanagement, Digital Business oder Unternehmensführung."
+      },
+      "used_in": [
+        "content"
       ],
       "owner": "variant",
       "programme": "betriebswirtschaftslehre",
@@ -2085,8 +2478,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "layer": "programme",
       "scope": "",
       "statement": "Organisation, Rechnungswesen, Controlling, Personalwesen, Einkauf, Logistik oder Marketing und Vertrieb (laut Bundesagentur für Arbeit)",
@@ -2094,7 +2487,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Betriebswirte und -wirtinnen unterstützen ökonomische Entscheidungsprozesse in verschiedenen Funktionsbereichen wie Organisation, Rechnungswesen, Controlling, Personalwesen, Einkauf, Logistik oder Marketing und Vertrieb."
@@ -2120,8 +2513,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-07T15:36:49Z",
-      "hash": "sha256:77296f306994aa3363a0488bd8f7130f949336e9b2fbe1a8e4850f8f8c48641b",
+      "fetched_at": "2026-12-07T19:54:16Z",
+      "hash": "sha256:64250c184adb1bd883f22c730fc795281032e013ec76f2b11b5cb9043195db1e",
       "layer": "programme",
       "scope": "",
       "statement": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen. (laut Bundesministerium für Bildung (BAföG.de))",
@@ -2129,7 +2522,7 @@
         "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
         "publisher": "Bundesministerium für Bildung (BAföG.de)",
         "title": "Was wird gefördert? - BAföG",
-        "retrieved_at": "2026-12-07T15:36:49Z",
+        "retrieved_at": "2026-12-07T19:54:16Z",
         "data_as_of": null,
         "licence": "Zitat mit Quellenangabe",
         "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
@@ -2576,8 +2969,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2586,7 +2979,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Betriebswirtschaftslehre, Business Administration (weiterführend)"
@@ -2612,8 +3005,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2622,7 +3015,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Handelsbetriebswirtschaft (weiterführend)"
@@ -2648,8 +3041,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2658,7 +3051,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Industriebetriebswirtschaft (weiterführend)"
@@ -2684,8 +3077,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2694,7 +3087,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Internationale Wirtschaft (weiterführend)"
@@ -2720,8 +3113,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2730,7 +3123,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Unternehmensberatung (weiterführend)"
@@ -2756,8 +3149,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2766,7 +3159,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Unternehmensführung, Management (weiterführend)"
@@ -2792,8 +3185,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2802,7 +3195,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Verwaltungsmanagement, Public Management (weiterführend)"
@@ -2828,8 +3221,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2838,7 +3231,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Volkswirtschaftslehre (weiterführend)"
@@ -2864,8 +3257,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2874,7 +3267,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftsingenieurwesen (weiterführend)"
@@ -2900,8 +3293,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2910,7 +3303,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftspädagogik (weiterführend)"
@@ -2936,8 +3329,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
-      "fetched_at": "2026-12-07T15:36:41Z",
-      "hash": "sha256:099362f84efbc8337e41f0c6bf301ed665cc4871c725f3b40865abf4f3736159",
+      "fetched_at": "2026-12-07T19:54:08Z",
+      "hash": "sha256:32ed9050215c36e9c85036a12a7c56b0457fe2d529b135a66280c0dab0fd18fe",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2946,7 +3339,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93996#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirtschaftslehre, Business Administration (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:36:41Z",
+        "retrieved_at": "2026-12-07T19:54:08Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftswissenschaften (weiterführend)"
@@ -2972,8 +3365,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59183",
-      "fetched_at": "2026-12-07T15:37:09Z",
-      "hash": "sha256:acfcf2b2355e2c4fcdcdcfd7956ea59561f27aaed6559bc910707833aa4199ca",
+      "fetched_at": "2026-12-07T19:54:36Z",
+      "hash": "sha256:b4062eedc58f000996549cd46df8d84c307992f2531450a440e1fca8dbc12ffe",
       "proposed_by": "rule:entgeltatlas_occupation",
       "layer": "programme",
       "scope": "",
@@ -2982,7 +3375,7 @@
         "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/59183",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Betriebswirt/in (Hochschule) | Entgeltatlas | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:37:09Z",
+        "retrieved_at": "2026-12-07T19:54:36Z",
         "data_as_of": "2025",
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Das Medianentgelt für den Beruf \"Betriebswirt/in (Hochschule)\" in der Berufsgattung \"Berufe in der kaufmännischen & technischen Betriebswirtschaft (ohne Spezialisierung) - hoch komplexe Tätigkeiten\" beträgt 7.958 €.",
@@ -3305,7 +3698,7 @@
     {
       "raw": {
         "field": "trial_month",
-        "value": "1 Monat; Gebühren nur bei Fortführung des Studiums",
+        "value": "1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums",
         "quote": "Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
         "model": null,
         "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium_180-ects-de"
@@ -5563,28 +5956,6 @@
     },
     {
       "raw": {
-        "field": "contents",
-        "value": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
-        "quote": "BWL-Grundlagen wie Investition und Finanzierung, Marketing und digitale Business-Modelle",
-        "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Rechtliche Aspekte wie Bürgerliches und Wirtschaftsrecht",
-        "quote": "Mit diesem Studium vertiefst Du Deine Kenntnisse in rechtlichen Aspekten wie Bürgerlichem und Wirtschaftsrecht",
-        "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_duales-studium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
         "field": "degree",
         "value": "B.A.",
         "quote": "B.A., 180 ECTS-Punkte",
@@ -5639,17 +6010,6 @@
       },
       "problems": [
         "owner: 'exam_format' for all models is read from the iu_wide page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "contents",
-        "value": "Management, Marketing, Finance, Controlling, Personalwesen, Recht und weitere Unternehmensfunktionen",
-        "quote": "Du beschäftigst Dich mit Management, Marketing, Finance, Controlling, Personalwesen, Recht und weiteren zentralen Unternehmensfunktionen.",
-        "source_id": "src_iu-de_bachelor_betriebswirtschaftslehre_fernstudium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
       ]
     },
     {

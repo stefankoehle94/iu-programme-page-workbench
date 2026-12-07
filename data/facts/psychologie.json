@@ -283,6 +283,76 @@
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
     },
     {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_contents_all_52cf78",
+      "field": "contents",
+      "value": "Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete",
+      "quote": "Neben den Grundlagen in allgemeiner und Entwicklungspsychologie sowie den praxisnahen Anwendungsfeldern der klinischen und Arbeits- und Organisationspsychologie",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+      "fetched_at": "2026-12-07T12:08:19Z",
+      "hash": "sha256:e6da82c0a8ee94792909239d035f929a10546ec03576d815381564b3f7f02f18",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:19Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Neben den Grundlagen in allgemeiner und Entwicklungspsychologie sowie den praxisnahen Anwendungsfeldern der klinischen und Arbeits- und Organisationspsychologie"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_specialisations_all_140bf7",
+      "field": "specialisations",
+      "value": "u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+      "quote": "Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+      "fetched_at": "2026-12-07T12:08:19Z",
+      "hash": "sha256:e6da82c0a8ee94792909239d035f929a10546ec03576d815381564b3f7f02f18",
+      "layer": "study_model",
+      "scope": "fernstudium",
+      "statement": "u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:19Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "model",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_price_Fernstudium-Vollzeit_719a78",
       "field": "price",
       "value": "399 € mtl.",
@@ -412,7 +482,7 @@
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Vollzeit_85a2e3",
       "field": "duration",
       "value": "36 Monate",
-      "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas",
+      "quote": "Vollzeit 36 Monate",
       "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Vollzeit",
       "risk": "high",
@@ -433,7 +503,7 @@
         "retrieved_at": "2026-12-07T12:08:23Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Vollzeit 36 Monate Höheres Lerntempo – Vollgas"
+        "quote": "Vollzeit 36 Monate"
       },
       "used_in": [
         "cost_time"
@@ -448,7 +518,7 @@
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-I_a41b65",
       "field": "duration",
       "value": "48 Monate",
-      "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo",
+      "quote": "Teilzeit I 48 Monate",
       "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit I",
       "risk": "high",
@@ -469,7 +539,7 @@
         "retrieved_at": "2026-12-07T12:08:23Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit I 48 Monate Beliebt Mittleres Lerntempo"
+        "quote": "Teilzeit I 48 Monate"
       },
       "used_in": [
         "cost_time"
@@ -484,7 +554,7 @@
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_duration_Fernstudium-Teilzeit-II_1ca797",
       "field": "duration",
       "value": "72 Monate",
-      "quote": "Teilzeit II 72 Monate Niedriges Lerntempo",
+      "quote": "Teilzeit II 72 Monate",
       "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
       "model": "Fernstudium Teilzeit II",
       "risk": "high",
@@ -505,7 +575,7 @@
         "retrieved_at": "2026-12-07T12:08:23Z",
         "data_as_of": "2026-12-07",
         "licence": "IU-eigene Angaben",
-        "quote": "Teilzeit II 72 Monate Niedriges Lerntempo"
+        "quote": "Teilzeit II 72 Monate"
       },
       "used_in": [
         "cost_time"
@@ -515,42 +585,6 @@
       "status": "auto_accepted",
       "decision": "accept",
       "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
-    },
-    {
-      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_122e35",
-      "field": "trial_month",
-      "value": "Probemonat; Gebühren nur bei Fortführung des Studiums",
-      "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
-      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
-      "model": "Fernstudium",
-      "risk": "low",
-      "tier": 1,
-      "authority": "iu",
-      "page_kind": "programme",
-      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
-      "fetched_at": "2026-12-07T12:08:23Z",
-      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
-      "layer": "variant",
-      "scope": "fernstudium/180-ects-de",
-      "variant": "180-ects-de",
-      "statement": "Probemonat; Gebühren nur bei Fortführung des Studiums",
-      "source": {
-        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
-        "publisher": "IU Internationale Hochschule",
-        "title": "IU Fernstudium | Bachelor Psychologie",
-        "retrieved_at": "2026-12-07T12:08:23Z",
-        "data_as_of": "2026-12-07",
-        "licence": "IU-eigene Angaben",
-        "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst."
-      },
-      "used_in": [
-        "why_iu"
-      ],
-      "owner": "variant",
-      "programme": "psychologie",
-      "status": "rejected",
-      "decision": "merge",
-      "decision_reason": "Same meaning as 'Starte heute & teste uns 1 Monat unverbindlich'; kept that version (the user's, or the one closest to its quote)."
     },
     {
       "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_ects_Fernstudium_04bb7e",
@@ -581,6 +615,222 @@
       },
       "used_in": [
         "recognition"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_8d6932",
+      "field": "contents",
+      "value": "Psychologische Grundlagen, Statistik, Diagnostik, empirische Forschung, Wahlpflichtmodule",
+      "quote": "Du lernst psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung kennen und kannst Dein Profil mit Wahlpflichtmodulen individuell schärfen.",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Psychologische Grundlagen, Statistik, Diagnostik, empirische Forschung, Wahlpflichtmodule",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Du lernst psychologische Grundlagen, Statistik, Diagnostik und empirische Forschung kennen und kannst Dein Profil mit Wahlpflichtmodulen individuell schärfen."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_cc2690",
+      "field": "contents",
+      "value": "Pflichtpraktikum im 5. Semester",
+      "quote": "Es beinhaltet ein Pflichtpraktikum (5. Semester)",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Pflichtpraktikum im 5. Semester",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Es beinhaltet ein Pflichtpraktikum (5. Semester)"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_c1350f",
+      "field": "contents",
+      "value": "Praxisprojekt im Umfang von 300 h",
+      "quote": "musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren.",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Praxisprojekt im Umfang von 300 h",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "musst Du im Rahmen Deines Studiums ein Praxisprojekt im Umfang von 300 h absolvieren."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_contents_all_161cdb",
+      "field": "contents",
+      "value": "Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt.",
+      "quote": "Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt.",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "Seminar „Experimentelle Forschung“ teilweise in Präsenz",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "Außerdem findet das Seminar „Experimentelle Forschung“ im fünten Semester in Teilen als Präsenzveranstaltung in einer PC-Labor-Umgebung statt."
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "trim",
+      "decision_reason": "The value says more than the quote: teilweise. Value set to the exact quote, so it says nothing the page doesn't."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_specialisations_all_5d8cbe",
+      "field": "specialisations",
+      "value": "z. B. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie",
+      "quote": "zum Beispiel in Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie oder Sportpsychologie",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "z. B. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie, Sportpsychologie",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "zum Beispiel in Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie oder Sportpsychologie"
+      },
+      "used_in": [
+        "content"
+      ],
+      "owner": "variant",
+      "programme": "psychologie",
+      "status": "auto_accepted",
+      "decision": "accept",
+      "decision_reason": "All checks pass: quote word for word on an allowed page, numbers match, known study model."
+    },
+    {
+      "id": "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_specialisations_all_6e46db",
+      "field": "specialisations",
+      "value": "z. B. Sportpsychologie, Digital Mental Health, Kriminal-, Forensische- & Verkehrspsychologie",
+      "quote": "zahlreiche praxisnahe Vertiefungen, z. B. Sportpsychologie, Digital Mental Health oder Kriminal-, Forensische- & Verkehrspsychologie.",
+      "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de",
+      "model": null,
+      "risk": "low",
+      "tier": 1,
+      "authority": "iu",
+      "page_kind": "programme",
+      "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+      "fetched_at": "2026-12-07T12:08:23Z",
+      "hash": "sha256:e5b68b2abd53937e74f62512e54443e555a4b1bddfecf9a44bb8497f52ce8728",
+      "layer": "variant",
+      "scope": "fernstudium/180-ects-de",
+      "variant": "180-ects-de",
+      "statement": "z. B. Sportpsychologie, Digital Mental Health, Kriminal-, Forensische- & Verkehrspsychologie",
+      "source": {
+        "url": "https://www.iu.de/bachelor/psychologie/fernstudium/180-ects-de/",
+        "publisher": "IU Internationale Hochschule",
+        "title": "IU Fernstudium | Bachelor Psychologie",
+        "retrieved_at": "2026-12-07T12:08:23Z",
+        "data_as_of": "2026-12-07",
+        "licence": "IU-eigene Angaben",
+        "quote": "zahlreiche praxisnahe Vertiefungen, z. B. Sportpsychologie, Digital Mental Health oder Kriminal-, Forensische- & Verkehrspsychologie."
+      },
+      "used_in": [
+        "content"
       ],
       "owner": "variant",
       "programme": "psychologie",
@@ -1957,7 +2207,7 @@
     {
       "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_bf8dd3",
       "field": "career_fields",
-      "value": "klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen",
+      "value": "Klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen",
       "quote": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und Palliativpatienten und -patientinnen.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
       "model": null,
@@ -1966,16 +2216,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "layer": "programme",
       "scope": "",
-      "statement": "klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen (laut Bundesagentur für Arbeit)",
+      "statement": "Klinische Psychologie: seelische Störungen wie Depressionen, Essstörungen oder Psychosen behandeln, Schmerz- und Palliativpatienten und -patientinnen betreuen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "In der klinischen Psychologie behandeln sie seelische Störungen wie Depressionen, Essstörungen oder Psychosen oder betreuen Schmerz- und Palliativpatienten und -patientinnen."
@@ -2001,8 +2251,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "layer": "programme",
       "scope": "",
       "statement": "Jugend- und Familienhilfe: Konflikte im sozialen Zusammenleben begleiten, z.B. in Schule, Ausbildung und Familie (laut Bundesagentur für Arbeit)",
@@ -2010,7 +2260,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "In der Jugend- und Familienhilfe begleiten sie Konflikte im sozialen Zusammenleben, z.B. in Schule, Ausbildung und Familie."
@@ -2027,7 +2277,7 @@
     {
       "id": "f_src_web-arbeitsagentur-de_berufenet_beruf_93692_career_fields_all_5ea8ea",
       "field": "career_fields",
-      "value": "untersuchen, wie Medien auf Menschen wirken",
+      "value": "Untersuchen, wie Medien auf Menschen wirken",
       "quote": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken.",
       "source_id": "src_web-arbeitsagentur-de_berufenet_beruf_93692",
       "model": null,
@@ -2036,16 +2286,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "layer": "programme",
       "scope": "",
-      "statement": "untersuchen, wie Medien auf Menschen wirken (laut Bundesagentur für Arbeit)",
+      "statement": "Untersuchen, wie Medien auf Menschen wirken (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychologen und Psychologinnen untersuchen auch, wie Medien auf Menschen wirken."
@@ -2071,16 +2321,16 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "layer": "programme",
       "scope": "",
-      "statement": "posttraumatische Belastungsstörungen vorbeugen, Untersuchungen in der Gerichtsmedizin durchführen (laut Bundesagentur für Arbeit)",
+      "statement": "Posttraumatische Belastungsstörungen vorbeugen, Untersuchungen in der Gerichtsmedizin durchführen (laut Bundesagentur für Arbeit)",
       "source": {
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Außerdem helfen sie, posttraumatische Belastungsstörungen vorzubeugen oder führen Untersuchungen in der Gerichtsmedizin durch."
@@ -2106,8 +2356,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
-      "fetched_at": "2026-12-07T15:47:34Z",
-      "hash": "sha256:1d5c15e89edcdec0ddc31ee05fafc8490a4d1f89452efe2c451682b4fd2e0756",
+      "fetched_at": "2026-12-07T20:00:20Z",
+      "hash": "sha256:6ee1ed92324a64cb5769fc0ae2c8588e7176cc5d6f7d41830b5d89a8aad18944",
       "layer": "programme",
       "scope": "",
       "statement": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen. (laut Bundesministerium für Bildung (BAföG.de))",
@@ -2115,7 +2365,7 @@
         "url": "https://www.xn--bafg-7qa.de/bafoeg/de/das-bafoeg-alle-infos-auf-einen-blick/was-wird-gefoerdert.html",
         "publisher": "Bundesministerium für Bildung (BAföG.de)",
         "title": "Was wird gefördert? - BAföG",
-        "retrieved_at": "2026-12-07T15:47:34Z",
+        "retrieved_at": "2026-12-07T20:00:20Z",
         "data_as_of": null,
         "licence": "Zitat mit Quellenangabe",
         "quote": "Mit dem BAföG fördert der Staat die erste Ausbildung an berufsbildenden Schulen, Kollegs, Akademien und Hochschulen."
@@ -2463,8 +2713,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2473,7 +2723,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Coaching, Beratung, Supervision (weiterführend)"
@@ -2499,8 +2749,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2509,7 +2759,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gender Studies (weiterführend)"
@@ -2535,8 +2785,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2545,7 +2795,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Gesundheits-, Rehabilitationspsychologie (weiterführend)"
@@ -2571,8 +2821,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2581,7 +2831,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Klinische Psychologie (weiterführend)"
@@ -2607,8 +2857,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2617,7 +2867,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Kognitionswissenschaft (weiterführend)"
@@ -2643,8 +2893,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2653,7 +2903,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Kommunikationspsychologie (weiterführend)"
@@ -2679,8 +2929,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2689,7 +2939,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Kriminologie (weiterführend)"
@@ -2715,8 +2965,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2725,7 +2975,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Kunsttherapie (weiterführend)"
@@ -2751,8 +3001,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2761,7 +3011,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Musiktherapie (weiterführend)"
@@ -2787,8 +3037,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2797,7 +3047,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Pädagogische Psychologie (weiterführend)"
@@ -2823,8 +3073,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2833,7 +3083,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychologie (weiterführend)"
@@ -2859,8 +3109,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2869,7 +3119,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychosoziale Beratung und Therapie (weiterführend)"
@@ -2895,8 +3145,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2905,7 +3155,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Psychotherapie (weiterführend)"
@@ -2931,8 +3181,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2941,7 +3191,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Sportpsychologie (weiterführend)"
@@ -2967,8 +3217,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
-      "fetched_at": "2026-12-07T15:47:11Z",
-      "hash": "sha256:4278a1ca2626862d0c4c696e37bf4524b0f8dc0103314ab49b3e6a7ffedbe5ca",
+      "fetched_at": "2026-12-07T20:00:12Z",
+      "hash": "sha256:fc26bcd42abe23dbbfc0877bc80571cce3e6b6a956871d41b072c28924d65838",
       "proposed_by": "rule:berufenet_study_subject",
       "layer": "programme",
       "scope": "",
@@ -2977,7 +3227,7 @@
         "url": "https://web.arbeitsagentur.de/berufenet/beruf/93692#perspektiven",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologie (grundständig) - BERUFENET | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:11Z",
+        "retrieved_at": "2026-12-07T20:00:12Z",
         "data_as_of": null,
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Wirtschaftspsychologie (weiterführend)"
@@ -3003,8 +3253,8 @@
       "authority": "external",
       "page_kind": "independent",
       "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/58770",
-      "fetched_at": "2026-12-07T15:47:38Z",
-      "hash": "sha256:d2f9f2e0bc2550a4314ae22cf4fa49f3a0c0a34ba2cd965ff0ad4630dce9159a",
+      "fetched_at": "2026-12-07T20:00:39Z",
+      "hash": "sha256:8a75b597db5dc4a949b023c5928bfd6dd590a158026774a487c4af0bb1a2661e",
       "proposed_by": "rule:entgeltatlas_occupation",
       "layer": "programme",
       "scope": "",
@@ -3013,7 +3263,7 @@
         "url": "https://web.arbeitsagentur.de/entgeltatlas/beruf/58770",
         "publisher": "Bundesagentur für Arbeit",
         "title": "Psychologe/Psychologin | Entgeltatlas | Bundesagentur für Arbeit",
-        "retrieved_at": "2026-12-07T15:47:38Z",
+        "retrieved_at": "2026-12-07T20:00:39Z",
         "data_as_of": "2025",
         "licence": "Weitergabe unverändert mit Quellenangabe",
         "quote": "Das Medianentgelt für den Beruf \"Psychologe/Psychologin\" in der Berufsgattung \"Berufe in der klinischen Psychologie - hoch komplexe Tätigkeiten\" beträgt 5.336 €.",
@@ -3031,19 +3281,6 @@
   ],
   "conflicts": [],
   "variants": [
-    {
-      "field": "trial_month",
-      "model": "Fernstudium",
-      "variant": "180-ects-de",
-      "values": [
-        "probemonat; gebühren nur bei fortführung des studiums",
-        "starte heute & teste uns 1 monat unverbindlich"
-      ],
-      "fact_ids": [
-        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_122e35",
-        "f_src_iu-de_bachelor_psychologie_fernstudium_180-ects-de_trial_month_Fernstudium_16941e"
-      ]
-    },
     {
       "field": "admission_abitur",
       "model": "Duales Studium",
@@ -3275,6 +3512,18 @@
       },
       "problems": [
         "authority: 'career_fields' is a claim about the outside world; IU's own page cannot prove it, it needs an independent official source"
+      ]
+    },
+    {
+      "raw": {
+        "field": "trial_month",
+        "model": null,
+        "value": "1 Monat Probemonat; Gebühren nur bei Fortführung des Studiums",
+        "quote": "Unverbindlicher Probemonat Die Gebühren für diesen Zeitraum fallen nur dann an, wenn Du danach Dein Studium bei uns fortführst.",
+        "source_id": "src_iu-de_bachelor_psychologie_fernstudium_180-ects-de"
+      },
+      "problems": [
+        "number(s) in value not in quote: 1"
       ]
     },
     {
@@ -5375,28 +5624,6 @@
     },
     {
       "raw": {
-        "field": "contents",
-        "value": "Grundlagen in allgemeiner und Entwicklungspsychologie, klinische sowie Arbeits- und Organisationspsychologie, Spezialgebiete",
-        "quote": "Neben den Grundlagen in allgemeiner und Entwicklungspsychologie sowie den praxisnahen Anwendungsfeldern der klinischen und Arbeits- und Organisationspsychologie",
-        "source_id": "src_iu-de_bachelor_psychologie_fernstudium"
-      },
-      "problems": [
-        "owner: 'contents' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
-        "field": "specialisations",
-        "value": "u. a. Personalentwicklung und KI, Kriminalpsychologie, Kinder- und Jugendpsychologie",
-        "quote": "Spezialisierungen wie Personalentwicklung und KI , Kriminalpsychologie oder Kinder- und Jugendpsychologie",
-        "source_id": "src_iu-de_bachelor_psychologie_fernstudium"
-      },
-      "problems": [
-        "owner: 'specialisations' for all models is read from the hub page; this model page is not used (docs/fact_model.md §2)"
-      ]
-    },
-    {
-      "raw": {
         "field": "nc",
         "value": "ohne NC",
         "quote": "Wir verzichten ganz bewusst auf einen Numerus Clausus.",
@@ -5819,42 +6046,6 @@
   },
   "model_gaps": [
     {
-      "field": "price",
-      "model": "Duales Studium",
-      "label": "Preis je Studien- und Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "price",
-      "model": "Duales myStudium",
-      "label": "Preis je Studien- und Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "duration",
-      "model": "Duales Studium",
-      "label": "Studiendauer je Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "duration",
-      "model": "Duales myStudium",
-      "label": "Studiendauer je Zeitmodell",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "ects",
-      "model": "Duales Studium",
-      "label": "ECTS-Punkte",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "ects",
-      "model": "Duales myStudium",
-      "label": "ECTS-Punkte",
-      "reason": "no accepted fact for this study model"
-    },
-    {
       "field": "semester_abroad",
       "model": "Fernstudium Vollzeit",
       "label": "Auslandssemester",
@@ -5869,18 +6060,6 @@
     {
       "field": "semester_abroad",
       "model": "Fernstudium Teilzeit II",
-      "label": "Auslandssemester",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "semester_abroad",
-      "model": "Duales Studium",
-      "label": "Auslandssemester",
-      "reason": "no accepted fact for this study model"
-    },
-    {
-      "field": "semester_abroad",
-      "model": "Duales myStudium",
       "label": "Auslandssemester",
       "reason": "no accepted fact for this study model"
     }

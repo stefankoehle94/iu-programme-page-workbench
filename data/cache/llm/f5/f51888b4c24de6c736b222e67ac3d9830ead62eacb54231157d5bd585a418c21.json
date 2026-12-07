@@ -1,0 +1,196 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names career fields and the median pay, both from the Bundesagentur für Arbeit, and explains what the median is.",
+    "section": "why"
+   },
+   {
+    "answer": "yes",
+    "reason": "Covers admission with Abitur/Fachabitur and without Abitur, with the conditions for each study model.",
+    "section": "admission"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "s3",
+    "reason": "Both fields (Marktforschung, Personalwesen) are in the BA quotes, and the sentence names the BA as source. It is not stated as an IU outcome.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "The median of 5.314 € for Wirtschaftspsychologe/-psychologin matches the quote. Publisher and Stand 2025 match publisher and data_as_of.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s5",
+    "reason": "A plain paraphrase of the BA definition (50% earn less).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s16",
+    "reason": "Abitur/Fachabitur (schulischer und praktischer Teil), 'sofort und ohne Prüfung' and the Fernstudium scope all match the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s17",
+    "reason": "Direct admission to the dual bachelor with Abitur or Fach-Abitur matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s18",
+    "reason": "'oft' and 'dank beruflicher Qualifikation' paraphrase 'viele Interessent*innen … aufgrund ihrer beruflichen Qualifikation'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s19",
+    "reason": "At least 2 years of training plus at least 3 years full-time work, Fernstudium scope: everything matches the quote.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s20",
+    "reason": "The quote asks for an 'abgeschlossene' Berufsausbildung. The sentence drops that condition, so write 'abgeschlossene mindestens zweijährige Berufsausbildung'.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s27",
+    "reason": "Doesn't answer the question. The question asks about the application process and deadlines, but the sentence gives admission with Abitur. Use a fact on the process and deadlines or drop the FAQ item.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s28",
+    "reason": "Doesn't answer the question about the application process and deadlines. Also, the quote is limited to the Fernstudium, but the sentence says 'unser Bachelorstudium' with no study model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s29",
+    "reason": "Admission to the Fernstudium bachelor without an exam matches the quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s30",
+    "reason": "Matches the dual-study admission quote and answers who can study.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s31",
+    "reason": "Doesn't answer the question. It asks what the application portal is for, and the sentence gives admission rules. Use a portal fact or drop the item.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s32",
+    "reason": "Doesn't answer the portal question. Also, the quote is limited to the Fernstudium, but the sentence names no study model.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s33",
+    "reason": "Doesn't answer the question. It asks whether accreditation matters for state funding, and the sentence only says what BAföG funds. Use a fact on accreditation and funding or drop the item.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s34",
+    "reason": "Doesn't answer the question. It asks when fees are collected, and the sentence gives the amount. The regular price of 399 € itself is backed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s35",
+    "reason": "Doesn't answer the question. It asks when fees are collected, and the sentence gives the price (0 €). The 0 € itself is backed.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s36",
+    "reason": "Doesn't answer the question about when fees are collected. It only gives the amount.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s37",
+    "reason": "Doesn't answer the question about when fees are collected. It only gives the 0 € price.",
+    "verdict": "partly"
+   },
+   {
+    "id": "s38",
+    "reason": "The regular price of 399 €/month for Fernstudium Vollzeit carries the regular label and evidence, and it answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s39",
+    "reason": "0 € for the dual study matches the quote, is labelled regular and answers the cost question.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s40",
+    "reason": "Verbatim from the quote and answers the NC question (there is none).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s41",
+    "reason": "'für viele … über eine berufliche Qualifikation' matches the quote and opens with Ja.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s42",
+    "reason": "The Meister:innenbrief is in the list of dual-study requirements without Abitur.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s43",
+    "reason": "A staatlich geprüfte Techniker:in or Betriebswirt:in qualification is in the same list.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s44",
+    "reason": "The regular price of 399 €/month for Fernstudium Vollzeit is labelled regular and backed.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s45",
+    "reason": "Teilzeit I 344 € and Teilzeit II 259 € are regular per the evidence and labelled 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s46",
+    "reason": "0 € because the Praxispartner pays the fees matches the quote, and it is labelled regular.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "geht es etwa mit",
+    "fix": "Schreibe klar: „Im dualen Studium reicht zum Beispiel eine abgeschlossene, mindestens zweijährige Berufsausbildung mit mindestens drei Jahren Erfahrung im erlernten Beruf.“",
+    "id": "s20",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Als Bewerber:in",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage beginnt mit „Ja“ oder „Nein“. Gibt es keinen Fakt zu Fristen, streiche diese FAQ.",
+    "id": "s27",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "Mit dem BAföG",
+    "fix": "Die Antwort auf eine Ja/Nein-Frage beginnt mit „Ja“ oder „Nein“. Gibt es keinen Fakt zur Akkreditierung, streiche diese FAQ.",
+    "id": "s33",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "ist der reguläre Preis ein Monatsbetrag, in Vollzeit 399 €",
+    "fix": "Schreibe kürzer: „Im Fernstudium zahlst Du in Vollzeit regulär 399 € im Monat.“",
+    "id": "s34",
+    "kind": "style",
+    "rule": "style"
+   },
+   {
+    "evidence": "ist der reguläre Preis ein Monatsbetrag, in Vollzeit 399 €",
+    "fix": "Schreibe kürzer: „Im Fernstudium zahlst Du in Vollzeit regulär 399 € im Monat.“",
+    "id": "s36",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}

@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "facts": [
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Sie entwickeln Marktforschungsprojekte, untersuchen das Konsumverhalten von Zielgruppen und passen Marketing- und Vertriebsmaßnahmen an.",
+    "value": "Marktforschungsprojekte, Konsumverhalten von Zielgruppen, Marketing- und Vertriebsmaßnahmen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "Im Personalwesen untersuchen sie Abläufe und Strukturen und schlagen Optimierungen und Veränderungsprozesse für bspw. Personalauswahl- und Recruitingsysteme oder für Aus- und Weiterbildungsmaßnahmen vor.",
+    "value": "Personalwesen: Personalauswahl- und Recruitingsysteme, Aus- und Weiterbildungsmaßnahmen"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Erwachsenenbildung und der Sozialberatung erklären sie zudem psychologische Wirkmechanismen und regen zum kritischen Hinterfragen von Konsum-, Werbe- und Verkaufspsychologie an.",
+    "value": "Erwachsenenbildung, Sozialberatung"
+   },
+   {
+    "field": "career_fields",
+    "model": null,
+    "quote": "In der Forschung untersuchen Wirtschaftspsychologen und Wirtschaftspsychologinnen z.B. das Verhalten von Menschen im wirtschaftlichen Umfeld, veröffentlichen Forschungsergebnisse und unterrichten an\nHochschulen\n.",
+    "value": "Forschung, unterrichten an Hochschulen"
+   }
+  ]
+ },
+ "model": "claude-sonnet-5-5"
+}

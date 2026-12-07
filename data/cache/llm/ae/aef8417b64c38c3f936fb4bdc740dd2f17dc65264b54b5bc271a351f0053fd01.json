@@ -1,0 +1,139 @@
+{
+ "answer": {
+  "coverage": [
+   {
+    "answer": "yes",
+    "reason": "Names the career fields (Beratung, Betreuung, Leitung in sozialen Einrichtungen), but only in one sentence.",
+    "section": "why"
+   },
+   {
+    "answer": "no",
+    "reason": "The section has no sentences, so nothing says why to study this at the IU.",
+    "section": "why_iu"
+   },
+   {
+    "answer": "partly",
+    "reason": "It gives regular monthly prices for Fernstudium and Duales Studium, but no study duration at all.",
+    "section": "cost_time"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says you get access with Abitur or Fachabitur.",
+    "section": "admission"
+   },
+   {
+    "answer": "yes",
+    "reason": "Says the degree is state-recognised.",
+    "section": "recognition"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "title",
+    "reason": "Topic label only. Note: it promises 'Dauer', but the page has no duration fact (see tone).",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "meta_description",
+    "reason": "'Alle wichtigen Infos … Zugang, Kosten und Dauer' is a completeness claim the page can't keep: no duration fact is on the page. Drop 'Alle wichtigen' and 'Dauer', or add a cited duration fact.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "hook:default",
+    "reason": "Invitation only, no claim or number.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "s1",
+    "reason": "The quote names the Bachelor of Arts (B.A.).",
+    "verdict": "supported"
+   },
+   {
+    "id": "s2",
+    "reason": "Matches the career_fields quote word for word. It is an IU fact, not an external one.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s3",
+    "reason": "Regular Fernstudium price of 359 € a month. Evidence is price_kind regular, the label says regular and the sentence says 'Regulär'.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s4",
+    "reason": "It implies you can choose how long you study (flexible duration), and no cited fact backs that. Make it a neutral transition or cite a duration fact.",
+    "verdict": "framing_has_claim"
+   },
+   {
+    "id": "s5",
+    "reason": "The quote gives access with Abitur or Fachabitur. The paraphrase keeps the meaning.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s6",
+    "reason": "Matches the recognition quote word for word.",
+    "verdict": "supported"
+   },
+   {
+    "id": "s7",
+    "reason": "Invitation only, no claim.",
+    "verdict": "framing_ok"
+   },
+   {
+    "id": "box:f_deg",
+    "reason": "B.A. is in the quote. The fact has no model limit, so 'alle Studienmodelle' holds.",
+    "verdict": "supported"
+   },
+   {
+    "id": "box:f_price_dual",
+    "reason": "699 € a month for the Duales Studium. Evidence is price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "table:f_price_dual",
+    "reason": "699 € a month for the Duales Studium. Evidence is price_kind regular and the label names the regular price.",
+    "verdict": "supported"
+   },
+   {
+    "id": "chip:f_deg",
+    "reason": "B.A. is in the quote. The fact has no model limit.",
+    "verdict": "supported"
+   },
+   {
+    "id": "proof:f_recog",
+    "reason": "State recognition is in the quote and has no model limit. The English label is a tone issue.",
+    "verdict": "supported"
+   }
+  ],
+  "tone": [
+   {
+    "evidence": "Alle wichtigen Infos",
+    "fix": "Promise no completeness. Write e.g. „Infos zu Zugang und Kosten im Studium“.",
+    "id": "meta_description",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   },
+   {
+    "evidence": "Dauer",
+    "fix": "Drop „Dauer“ from the title as long as the page has no cited duration, e.g. „Testprogramm studieren: Zugang und Kosten“.",
+    "id": "title",
+    "kind": "unsupported_claim",
+    "rule": "style"
+   },
+   {
+    "evidence": "recognition",
+    "fix": "Use a German label instead of the internal field name: „Anerkennung (alle Studienmodelle): Staatlich anerkannt“.",
+    "id": "proof:f_recog",
+    "kind": "style",
+    "rule": "plain_words"
+   },
+   {
+    "evidence": "Überlege auch, wie viel Zeit Du Dir für Dein Studium nehmen möchtest.",
+    "fix": "Drop the sentence, or replace it with a cited duration fact: what it means for your plans.",
+    "id": "s4",
+    "kind": "style",
+    "rule": "style"
+   }
+  ]
+ },
+ "model": "claude-opus-5-5"
+}
