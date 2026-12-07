@@ -139,14 +139,14 @@ def test_every_graphic_key_in_the_doc_is_drawn():
 
 def test_the_how_picture_follows_the_code(monkeypatch):
     from pipeline import create
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Research and facts"]
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
     for s in create.STEP_ORDER:
         assert (create.STEP_LABEL[s] in steps) == (s != "write"), s
     monkeypatch.setattr(create, "STEP_ORDER", ("research", "facts", "write"))      # plant: a step goes
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Research and facts"]
-    assert "Images" not in steps and "extractor" in steps
-    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Build loop"]
-    assert "Hard gates" in loop and "reviser" in loop
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
+    assert "Images" not in steps and "Facts" in steps
+    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents write and check"]
+    assert "writer" in loop and "reviser" in loop
 
 
 def test_the_journey_picture_reads_the_stages_from_config():

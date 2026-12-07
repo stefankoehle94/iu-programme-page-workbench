@@ -1708,7 +1708,7 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
-SLIDE_HEIGHT = 540   # px: fits the longest slide (How we do it) at a 1280 px window
+SLIDE_HEIGHT = 480   # px: the longest slide (How we do it) at a 1280 px window; lower it when slides get shorter
 
 
 def case_answer_box() -> None:
@@ -1732,10 +1732,10 @@ def case_answer_box() -> None:
 
         def go(step: int) -> None:
             st.session_state["case_slide"] = min(max(n + step, 0), last)
-        back, where, nxt, _ = st.columns([2, 1, 2, 6], gap="small", vertical_alignment="center")
-        back.button("Back", key="case_back", disabled=n == 0, on_click=go, args=(-1,))
-        where.caption(f"{n + 1} / {len(slides)}")
-        nxt.button("Next", key="case_next", disabled=n == last, on_click=go, args=(1,))
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="wb-case-nav"):
+            st.button("Back", key="case_back", disabled=n == 0, on_click=go, args=(-1,))
+            st.caption(f"{n + 1} / {len(slides)}", width="content")
+            st.button("Next", key="case_next", disabled=n == last, on_click=go, args=(1,))
 
 
 def input_and_agents() -> None:
