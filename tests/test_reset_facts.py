@@ -21,7 +21,8 @@ from pipeline.fetch import fetch_all, write_snapshot
 from tests.test_programme_agnostic import ROOT, find_programme_mentions, programme_terms
 from pipeline.util import read_yaml
 
-VARIANT_FIELDS = {"price", "duration", "ects", "trial_month"}
+VARIANT_FIELDS = {"price", "duration", "ects", "trial_month",
+                  "contents", "specialisations"}   # + content, the user 2026-12-07
 
 
 # ---------------- module and career-role reader removed ----------------

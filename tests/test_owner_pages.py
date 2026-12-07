@@ -211,3 +211,36 @@ def test_merge_applies_owner_rule_to_carried_over_facts(tmp_path):
                                  sources_dir=d)
     live = [f["value"] for f in merged["facts"] if f.get("status") != "rejected"]
     assert live == ["36 Monate"] and merged["conflicts"] == []
+
+
+# ---------------- content from every own page (2026-12-07) ----------------
+# The user: "Was lernst Du" said almost nothing. contents / specialisations from the study-model
+# and variant pages were extracted but lost to the hub's one fact. Fields in
+# config/fact_fields.yaml rules.combine_owner_fields keep the facts of every owner role side
+# by side (overview_max still limits them); every other field keeps the first-owner rule.
+
+def test_content_fields_keep_every_own_page():
+    fields = [_field("contents"), _field("specialisations")]
+    facts = [_fact("h", "contents", "Grundlagen der Psychologie", "hub", model=None),
+             _fact("m", "contents", "Entwicklungspsychologie", "model"),
+             _fact("v", "contents", "Experimentelle Forschung im PC-Labor", "variant"),
+             _fact("s1", "specialisations", "Klinische Psychologie", "hub", model=None),
+             _fact("s2", "specialisations", "Kriminalpsychologie", "model")]
+    kept, rejected = owner_precedence(facts, fields)
+    assert sorted(f["id"] for f in kept) == ["h", "m", "s1", "s2", "v"] and rejected == []
+
+
+def test_content_fields_are_read_from_variant_pages():
+    assert "variant" in _field("contents")["owner_pages"]
+    assert "variant" in _field("specialisations")["owner_pages"]
+
+
+def test_planted_other_fields_keep_the_first_owner_rule():
+    """PLANT: a duration from a lower owner page must still be rejected (combine is only for
+    the listed content fields)."""
+    fields = [_field("duration")]
+    first = _field("duration")["owner_pages"][0]
+    other = _field("duration")["owner_pages"][1]
+    kept, rejected = owner_precedence([_fact("a", "duration", "36 Monate", first),
+                                       _fact("b", "duration", "48 Monate", other)], fields)
+    assert [f["id"] for f in kept] == ["a"] and len(rejected) == 1

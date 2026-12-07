@@ -43,7 +43,8 @@ blocked:
 # Reset (the user, 2026-12-02): only ONE overview page per programme. A variant page is read
 # only for variant_fields, and only variants_per_model of them (the first linked) per model:
 # price, duration, ECTS and trial month often stand only there (Control approved 2026-12-02).
-layers: {max_depth: 3, variants_per_model: 1, variant_fields: [price, duration, ects, trial_month]}
+# + contents, specialisations (the user 2026-12-07: the variant page holds the curriculum).
+layers: {max_depth: 3, variants_per_model: 1, variant_fields: [price, duration, ects, trial_month, contents, specialisations]}
 # SEA landing pages: saved per programme as a baseline for comparison, NEVER a fact source
 # (the user, 2026-12-02: "Yes, baseline only"). robots.txt still applies.
 baseline_only_hosts: [iu-fernstudium.de, www.iu-fernstudium.de]   # iu-fernstudium.de redirects to www.

@@ -84,6 +84,7 @@ _RULES = load_rules()
 QUOTE_MIN_WORDS = _RULES["quote_min_words"]
 QUOTE_MIN_CHARS = _RULES["quote_min_chars"]
 OPTION_LIST_FIELDS = set(_RULES["option_list_fields"])  # options side by side, never compared
+COMBINE_OWNER_FIELDS = set(_RULES.get("combine_owner_fields") or [])  # every owner page counts
 YES_NO_FIELDS = set(_RULES.get("yes_no_fields", []))    # "ohne NC" vs "NC" contradicts
 IU_TIER, INDEPENDENT_TIER = 1, 2
 
@@ -784,7 +785,7 @@ def owner_precedence(facts: list[dict], fields: list[dict]) -> tuple[list[dict],
         return owners.index(f["owner"]) if f.get("owner") in owners else len(owners)
 
     best: dict[tuple, tuple[int, str | None]] = {}       # key -> (rank, role)
-    ranked = [f for f in facts if not _fixed(f)]
+    ranked = [f for f in facts if not _fixed(f) and f["field"] not in COMBINE_OWNER_FIELDS]
     for f in ranked:
         fam = _family(f.get("model"))
         keys = [(f["field"], fam)]
@@ -797,7 +798,7 @@ def owner_precedence(facts: list[dict], fields: list[dict]) -> tuple[list[dict],
     kept, rejected = [], []
     for f in facts:
         k = (f["field"], _family(f.get("model")))
-        if _fixed(f) or rank(f) <= best[k][0]:
+        if _fixed(f) or f["field"] in COMBINE_OWNER_FIELDS or rank(f) <= best[k][0]:
             kept.append(f)
             continue
         rejected.append({"raw": {x: f.get(x) for x in ("field", "value", "quote", "model",

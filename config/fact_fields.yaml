@@ -47,6 +47,10 @@ rules:
   # statement = one field with a live fact. Shown in the fact report; it never blocks a page.
   overview_budget: {min: 24, max: 28}
   # both_page_kinds was replaced by owner_pages per field (Phase B, 2026-12-03).
+  # Content from every own page (the user 2026-12-07: "Was lernst Du" said almost nothing): these
+  # fields keep the facts of all their owner roles side by side instead of only the first role's
+  # (pipeline/facts.owner_precedence); overview_max still limits how many stay.
+  combine_owner_fields: [contents, specialisations]
   # Option lists (Stefan, 2026-12-02): several valid options side by side (admission routes,
   # exam formats…). Each fact is one option: no conflicts, no "same meaning?" groups.
   option_list_fields: [career_roles, locations, contact_channels, brochure_contents, rating, award,
@@ -152,8 +156,8 @@ fields:
   - {key: career_demand,         question: career,      authority: external, risk: low,  scope: programme, label: "Fachkräftebedarf im Beruf", hint: "Engpass-Einstufung eines genannten Berufs (Engpassanalyse der Bundesagentur für Arbeit)", needs_data_as_of: true, needs_named_job: true, overview_max: 1, owner_pages: [independent]}
   - {key: career_future,         question: career,      authority: external, risk: low,  scope: programme, label: "Zukunft des Berufs", hint: "Anteil der Kerntätigkeiten eines genannten Berufs, die Technik schon übernehmen könnte (IAB, keine Prognose) oder Bedarfsprojektion (BIBB-IAB QuBe)", statement_note: "keine Prognose", needs_data_as_of: true, needs_named_job: true, overview_max: 1, owner_pages: [independent]}
   # What will I learn? (Stefan, 2026-12-02)
-  - {key: contents,              question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte", overview_max: 6, owner_pages: [hub, model]}
-  - {key: specialisations,       question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte", overview_max: 10, owner_pages: [hub, model]}
+  - {key: contents,              question: content,     authority: iu,       risk: low,  scope: programme, label: "Inhalte", overview_max: 6, owner_pages: [hub, model, variant]}
+  - {key: specialisations,       question: content,     authority: iu,       risk: low,  scope: programme, label: "Schwerpunkte", overview_max: 10, owner_pages: [hub, model, variant]}
   - {key: modules_per_semester,  question: content,     authority: iu,       risk: low,  scope: model,     label: "Module je Semester", overview_max: 1, owner_pages: [model, hub]}
   - {key: practice,              question: content,     authority: iu,       risk: high, scope: model,     label: "Praxis / Praktikum", owner_pages: [model, hub]}
   - {key: learning_method,       question: content,     authority: iu,       risk: low,  scope: model,     label: "Lernmethode", overview_max: 2, owner_pages: [model, iu_wide, hub]}
