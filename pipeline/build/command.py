@@ -461,8 +461,10 @@ def _shift_cards(decisions_dir: Path, slug: str) -> list[dict]:
     out = []
     for e in open_exceptions(load_decisions(decisions_dir, slug)):
         ev = e.get("evidence") if isinstance(e.get("evidence"), dict) else {}
+        names = list(ev.get("failed") or []) + [
+            c.get("name") for c in ev.get("open_checks") or [] if isinstance(c, dict)]
         if e.get("exception_kind") == "release_blocked" and e.get("subject") == "run:write" \
-                and "no_layout_shift" in (ev.get("failed") or []):
+                and "no_layout_shift" in names:
             out.append(e)
     return out
 

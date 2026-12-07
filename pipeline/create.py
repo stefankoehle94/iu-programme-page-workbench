@@ -469,6 +469,8 @@ def _create_page(slug: str, *, runner=subprocess_runner, built: dict | None = No
     _exception(decisions_dir, slug, "write", kind,
                f"Not released: {reason or 'the build reported an exception'}",
                {"report_status": status, "not_run": decision.get("not_run", []),
+                # the gate that blocked it: a later pass of that gate finds and resolves this card
+                **({"failed": [decision["blocked_by"]]} if decision.get("blocked_by") else {}),
                 "top_fact_gaps": decision.get("top_fact_gaps", []),
                 # per open check: what was tried, why not fixed, the user's one action
                 "open_checks": rep.get("open_checks") or [],
