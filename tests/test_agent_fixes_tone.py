@@ -255,7 +255,7 @@ def test_an_answer_failing_support_twice_is_swapped_for_the_next_pick(tmp_path):
     result = run_q(FaqJudge(), tmp_path, qs, max_rounds=4, faq_max=1)
     swapped = result["report"]["faq_swapped"]
     assert swapped[0]["id"] == "q_1" and swapped[0]["replaced_by"] == "q_2"
-    assert "twice" in swapped[0]["reason"]
+    assert "not backed" in swapped[0]["reason"]      # code-filled: out at once (2026-12-07)
     assert [i["question"] for i in _faq(result["page"])["faq"]] == [q_rec]
     last = {g["name"]: g["status"] for g in result["report"]["rounds"][-1]["gates"]}
     assert last["faq_questions"] == "pass"

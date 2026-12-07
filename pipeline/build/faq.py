@@ -200,16 +200,22 @@ def check_faq(page: dict):
         return not_run("faq_questions", "gate", "no answerable question in the questions file",
                        {"questions": 0})
     answers, issues = _answers(page), []
+    left_out = set(page.get("faq_left_out") or [])
+    gaps = []
     for p in plan:
         got = answers.get(norm(p["question"]).lower())
-        if got is None:
+        if got is None and p.get("id") in left_out:
+            # no fact answers it and code may not fill it: an FAQ gap, swapped or dropped by
+            # the loop, never a guess and never a fail (the user 2026-12-07)
+            gaps.append(p["question"])
+        elif got is None:
             issues.append(f"missing frequent question: '{p['question']}'")
         else:
             why = answer_problem(got, p.get("fact_ids"))
             if why:
                 issues.append(f"'{p['question']}': {why}")
     return CheckResult("faq_questions", "gate", not issues, None, issues,
-                       input={"questions": len(plan)},
+                       input={"questions": len(plan), "gaps": gaps},
                        checked=f"{len(plan)} picked question(s), each answered from its facts")
 
 

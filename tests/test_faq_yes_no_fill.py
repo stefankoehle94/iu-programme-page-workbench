@@ -49,16 +49,14 @@ def _pick():
                          "seen": 1, "fact_ids": ["f3"], "reserve": True}]}
 
 
-def test_plant_yes_no_answer_without_ja_nein_twice_is_swapped():
+def test_plant_yes_no_answer_without_ja_nein_is_swapped_at_once():
     q = "Bietet die IU eine Online-Bibliothek an?"
     page = _page(q, "Deine Lehrveranstaltungen finden am Campus statt.")
     assert not check_faq_answer_first(page, {"faq_yes_no_openers": OPENERS}).passed
-    plan, fails, given, report = _plan(q), {}, {}, {}
-    for n in (1, 2):
-        loop._faq_swap(page, {"sentences": []}, plan, _pick(), fails, [], given, report, n,
-                       openers=OPENERS)
-    assert plan[0]["id"] == "r1"
-    assert report["faq_swapped"][0]["reason"].startswith("its answer")
+    plan, report = _plan(q), {}
+    loop._faq_swap(page, {"sentences": []}, plan, _pick(), {}, [], {}, report, 1,
+                   openers=OPENERS)
+    assert plan[0]["id"] == "r1" and "Ja or Nein" in report["faq_swapped"][0]["reason"]
 
 
 def test_known_good_ja_answer_is_never_swapped():
@@ -71,25 +69,66 @@ def test_known_good_ja_answer_is_never_swapped():
     assert plan[0]["id"] == "q1" and not report.get("faq_swapped")
 
 
-def test_one_round_with_both_failures_counts_once():
-    q = "Bietet die IU eine Online-Bibliothek an?"
-    page = _page(q, "Deine Lehrveranstaltungen finden am Campus statt.")
-    plan, fails = _plan(q), {}
-    loop._faq_swap(page, {"sentences": [{"id": "s1", "verdict": "partly"}]}, plan, _pick(), fails,
-                   [], {}, {}, 1, openers=OPENERS)
-    assert fails == {"q1": 1}
+def test_writer_answer_not_backed_gets_one_retry():
+    q = "Wie lernst Du im Dualen Studium?"
+    page = _page(q, "Du lernst in kleinen Gruppen.")
+    plan, fails, report = _plan(q), {}, {}
+    bad = {"sentences": [{"id": "s1", "verdict": "partly"}]}
+    loop._faq_swap(page, bad, plan, _pick(), fails, [], {}, report, 1, openers=OPENERS)
+    assert plan[0]["id"] == "q1" and fails == {"q1": 1}
+    loop._faq_swap(page, bad, plan, _pick(), fails, [], {}, report, 2, openers=OPENERS)
+    assert plan[0]["id"] == "r1"
 
 
-def test_left_out_yes_no_question_gets_one_more_try_then_swapped():
+def test_left_out_question_is_an_faq_gap_and_out_at_once():
     q = "Gibt es einen NC an der IU?"
     page = {"sections": [{"key": "faq", "faq": [], "sentences": []}]}
-    plan, fails, given, report = _plan(q), {}, {}, {}
-    loop._faq_swap(page, {"sentences": []}, plan, _pick(), fails, ["q1"], given, report, 1,
-                   openers=OPENERS)
-    assert plan[0]["id"] == "q1" and not report.get("faq_swapped")       # one more try
-    loop._faq_swap(page, {"sentences": []}, plan, _pick(), fails, ["q1"], given, report, 2,
+    plan, report = _plan(q), {}
+    loop._faq_swap(page, {"sentences": []}, plan, _pick(), {}, ["q1"], {}, report, 1,
                    openers=OPENERS)
     assert plan[0]["id"] == "r1"
+    assert report["faq_gaps"][0]["question"] == q
+
+
+def test_plant_reserve_no_fact_can_answer_is_never_swapped_in():
+    q = "Gibt es einen NC an der IU?"
+    page = {"sections": [{"key": "faq", "faq": [], "sentences": []}]}
+    pick = {"skipped": [{"id": "r0", "question": "Gibt es einen Zulassungstest?", "topic": "t",
+                         "seen": 1, "fact_ids": ["f1"], "reserve": True},
+                        {"id": "r1", "question": "Wie lernst Du im Dualen Studium?", "topic": "t",
+                         "seen": 1, "fact_ids": ["f3"], "reserve": True}]}
+    plan = _plan(q)
+    loop._faq_swap(page, {"sentences": []}, plan, pick, {}, ["q1"], {}, {}, 1,
+                   openers=OPENERS, facts_by_id=FACTS)
+    assert plan[0]["id"] == "r1"                 # the yes/no reserve was skipped
+
+
+def test_no_answerable_reserve_drops_the_question():
+    q = "Gibt es einen NC an der IU?"
+    page = {"sections": [{"key": "faq", "faq": [], "sentences": []}]}
+    plan = _plan(q) + [{"id": "q2", "question": "Wie lernst Du?", "topic": "t", "seen": 1,
+                        "fact_ids": ["f3"]}]
+    page["sections"][0]["faq"] = [{"question": "Wie lernst Du?", "sentence_ids": ["s9"]}]
+    page["sections"][0]["sentences"] = [{"id": "s9", "text": "Du lernst vor Ort.", "type": "fact",
+                                         "fact_ids": ["f3"]}]
+    loop._faq_swap(page, {"sentences": []}, plan, {"skipped": []}, {}, ["q1"], {}, {}, 1,
+                   openers=OPENERS, facts_by_id=FACTS)
+    assert [p["id"] for p in plan] == ["q2"]
+
+
+def test_faq_gate_counts_a_left_out_question_as_a_gap_not_a_miss():
+    from pipeline.build.faq import check_faq
+    page = {"faq_plan": [{"id": "q1", "question": "Gibt es einen NC an der IU?", "fact_ids": ["f1"]}],
+            "faq_left_out": ["q1"], "sections": [{"key": "faq", "faq": [], "sentences": []}]}
+    r = check_faq(page)
+    assert r.passed and r.input["gaps"] == ["Gibt es einen NC an der IU?"]
+
+
+def test_plant_faq_gate_still_fails_a_question_dropped_without_reason():
+    from pipeline.build.faq import check_faq
+    page = {"faq_plan": [{"id": "q1", "question": "Wie lernst Du?", "fact_ids": ["f3"]}],
+            "sections": [{"key": "faq", "faq": [], "sentences": []}]}
+    assert not check_faq(page).passed
 
 
 def test_known_good_quote_in_quotation_marks_is_a_sentence():

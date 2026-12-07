@@ -702,18 +702,26 @@ def route_tone_cells(page: dict, verdict: dict, plain: dict) -> tuple[dict, dict
 
 
 def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, *,
-              openers=()) -> None:
-    """An FAQ answer that fails support gets one retry; the second failure (or no answer at
-    all) swaps the question for the next reserve pick from the NEXT round on, logged (Control
-    2026-12-03). A yes/no answer that doesn't start with „Ja"/„Nein" counts as a failure too
-    (2026-12-07: four new pages stopped on faq_answer_first, the same questions every round);
-    one round counts once. Mutates plan, fails, given and report."""
+              openers=(), facts_by_id=None, filled=()) -> None:
+    """Keep the FAQ to questions the facts answer (the user 2026-12-07: "fix all the FAQ issues
+    ... I need all pages to be green", never invent). Mutates plan, fails, given and report.
+
+    - No answer this round (the writer left it out, code may not fill it): out at once, logged
+      as an FAQ gap. The writer leaves a question out when no fact answers it; asking again
+      only fails another round.
+    - A yes/no answer without „Ja"/„Nein" first, or a code-filled answer the judge finds not
+      backed: out at once (no fact says Ja or Nein; a fixed quote can't be revised).
+    - A writer's answer the judge finds not backed gets one retry, out on the second.
+    - A reserve question comes in only when code can answer it from its fact's quote (a
+      W-question with a usable quote), so a swap never brings in another unanswerable one.
+    """
     import re
-    from pipeline.build.faq import is_yes_no, norm as _norm
+    from pipeline.build.faq import code_answer, is_yes_no, norm as _norm
     bad = {v["id"] for v in verdict.get("sentences") or []
            if v.get("verdict") in ("partly", "unsupported", "framing_has_claim")}
     sec = next((s for s in page["sections"] if s["key"] == "faq"), None) or {}
     by_id = {s["id"]: s for s in sec.get("sentences") or []}
+    code_filled = {_norm(f).lower() for f in filled or []}
 
     def not_ja_nein(i) -> bool:
         if not is_yes_no(i.get("question") or "", openers):
@@ -721,23 +729,32 @@ def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, *,
         first = next((by_id[x]["text"] for x in i.get("sentence_ids") or [] if x in by_id), "")
         return not re.match(r"\s*(ja|nein)\b", first, re.I)
 
-    failing = {_norm(i["question"]).lower() for i in sec.get("faq") or []
-               if set(i.get("sentence_ids") or []) & bad or not_ja_nein(i)}
+    items = {_norm(i["question"]).lower(): i for i in sec.get("faq") or []}
     out = []
     for p in list(plan):
-        # a yes/no question the writer left out gets one more try (code may not fill it, so
-        # without this a key question like the NC one would go after one round; 2026-12-07)
-        retry = p["id"] in unanswered and is_yes_no(p["question"], openers)
-        if _norm(p["question"]).lower() in failing or retry:
+        key = _norm(p["question"]).lower()
+        i = items.get(key)
+        if p["id"] in unanswered or i is None:
+            out.append((p, "no fact answers it: the writer left it out and code may not fill "
+                           "it (an FAQ gap, never a guess)", True))
+            continue
+        if not_ja_nein(i):
+            out.append((p, "a yes/no question its facts don't answer with Ja or Nein", False))
+            continue
+        if set(i.get("sentence_ids") or []) & bad:
             fails[p["id"]] = fails.get(p["id"], 0) + 1
-        why = ("no answer from the writer and no quote that reads as a sentence"
-               if p["id"] in unanswered and not retry else
-               "its answer failed twice (not backed by its facts, or no Ja/Nein first)" if fails.get(p["id"], 0) >= 2 else None)
-        if why:
-            out.append((p, why))
+            if key in code_filled:
+                out.append((p, "its answer from the fact's quote is not backed for this question", False))
+            elif fails[p["id"]] >= 2:
+                out.append((p, "its answer failed the support check twice", False))
     used = {p["id"] for p in plan} | {s["id"] for s in report.get("faq_swapped") or []}
-    for p, why in out:
-        nxt = next((r for r in pick.get("skipped") or [] if r.get("reserve") and r["id"] not in used), None)
+
+    def answerable(r) -> bool:
+        return facts_by_id is None or bool(code_answer(r, facts_by_id, openers))
+
+    for p, why, gap in out:
+        nxt = next((r for r in pick.get("skipped") or [] if r.get("reserve")
+                    and r["id"] not in used and answerable(r)), None)
         i = plan.index(p)
         if nxt:
             plan[i] = {k: nxt[k] for k in ("id", "question", "topic", "seen", "fact_ids")} | {
@@ -748,9 +765,12 @@ def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, *,
         report.setdefault("faq_swapped", []).append(
             {"round": n, "id": p["id"], "question": p["question"], "reason": why,
              "replaced_by": nxt["id"] if nxt else None})
+        if gap:
+            report.setdefault("faq_gaps", []).append(
+                {"round": n, "id": p["id"], "question": p["question"], "reason": why})
     if out:
         given["faq_questions"] = [q for q in given.get("faq_questions") or []
-                                  if q not in {p["question"] for p, _ in out}]
+                                  if q not in {p["question"] for p, _, _ in out}]
         given["faq_questions"] += [p["question"] for p in plan if p["question"] not in given["faq_questions"]]
         given["faq_facts"] = {p["question"]: list(p["fact_ids"]) for p in plan}
 
@@ -1577,6 +1597,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 "plan": copy.deepcopy(faq_plan), "given": copy.deepcopy(
                     {k: given[k] for k in ("faq_questions", "faq_facts") if k in given}),
                 "swapped": list(report.get("faq_swapped") or []),
+                "gaps": list(report.get("faq_gaps") or []),
                 "plain": list(report.get("values_plain") or []),
                 "reach": report.get("readability_out_of_reach")}
 
@@ -1597,7 +1618,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                 report.pop("readability_out_of_reach", None)
             else:
                 report["readability_out_of_reach"] = keep["reach"]
-            for key, old in (("faq_swapped", keep["swapped"]), ("values_plain", keep["plain"])):
+            for key, old in (("faq_swapped", keep["swapped"]), ("faq_gaps", keep["gaps"]),
+                             ("values_plain", keep["plain"])):
                 if old:
                     report[key] = list(old)
                 else:
@@ -1614,6 +1636,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                         faq_plan=faq_plan)
         faq_dropped = page.pop("faq_dropped", [])
         filled, unanswered = page.pop("faq_filled", []), page.pop("faq_unanswered", [])
+        if unanswered:
+            page["faq_left_out"] = list(unanswered)     # no fact answers them: gaps, not misses
         for e in filled:
             report.setdefault("faq_filled", []).append({"round": n, **e})
         page, renamed = rename_institution(page, build_cfg.get("institution"))
@@ -1668,7 +1692,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page, verdict, routed = route_tone_cells(page, verdict, plain_cells)
         if faq_plan:
             _faq_swap(page, verdict, faq_plan, faq_pick, faq_fails, unanswered, given, report, n,
-                      openers=build_cfg.get("faq_yes_no_openers"))
+                      openers=build_cfg.get("faq_yes_no_openers"), facts_by_id=facts_by_id,
+                      filled=[e["question"] for e in filled])
         for e in routed:
             report.setdefault("values_plain", []).append({"round": n, **e})
         finalize(page)
