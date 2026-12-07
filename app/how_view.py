@@ -343,7 +343,8 @@ def data_loop_dot() -> str:
         '  { rank=same; change; rebuild; ok; live; }',
         '  { rank=same; win; ab; track; }',
         '  change -> rebuild -> ok -> live [penwidth=1.5];',
-        '  change -> live [dir=back, label="daily check", constraint=false];',
+        # from the boxes' top edges, so the return line arcs above them instead of through them
+        '  change:n -> live:n [dir=back, label="daily check", constraint=false];',
         '  live -> track [style=dashed];',
         '  ab -> track [style=dashed, dir=back];',
         '  win -> ab [style=dashed, dir=back];',
@@ -352,6 +353,7 @@ def data_loop_dot() -> str:
 
 GRAPHICS = {"big_loop": big_loop_dot, "build_loop": build_loop_dot, "journey": journey_dot,
             "data_loop": data_loop_dot}
+PICTURE_BELOW = {"big_loop"}      # slide 1 reads words first, then picture (the user, 2026-12-07)
 
 
 def tier_name(tier: str) -> str:
