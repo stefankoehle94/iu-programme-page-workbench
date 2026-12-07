@@ -38,7 +38,10 @@ CONFIG = ROOT / "config" / "refresh.yaml"
 TS = "%Y-%m-%dT%H:%M:%SZ"
 STAMP = "%Y%m%dT%H%M%SZ"
 PAGE_FILES = ("default.html", "page.json")       # what "the page" is when comparing
-KEEP_FILES = PAGE_FILES + ("report.json",)        # what is kept and restored together
+# what is kept and restored together: the page, its report, its Lighthouse audit (and the views
+# audited on it) and its explanation: one build's files never mix with another's
+KEEP_FILES = PAGE_FILES + ("report.json", "lighthouse.json", "rationale.json", "rationale.md")
+VIEWS_DIR = ".views"                              # kept too: <VIEWS_DIR>/<interest>-<stage>.html
 STEP = "research"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VERSION = re.compile(r"^\d{8}T\d{6}Z$")
@@ -155,27 +158,38 @@ def _safe(slug: str) -> str:
     return slug
 
 
+def _view_files(d: Path) -> list[str]:
+    """The rendered views next to a page, as names relative to the page folder."""
+    return sorted(f"{VIEWS_DIR}/{p.name}" for p in (d / VIEWS_DIR).glob("*.html") if p.is_file())
+
+
 def _read_page(d: Path) -> dict[str, bytes] | None:
     if not (d / "default.html").is_file():
         return None
-    return {n: (d / n).read_bytes() for n in KEEP_FILES if (d / n).is_file()}
+    return {n: (d / n).read_bytes() for n in (*KEEP_FILES, *_view_files(d)) if (d / n).is_file()}
 
 
 def _put_files(d: Path, files: dict[str, bytes]) -> None:
     """Write each file via a temp file + os.replace, so no file is ever half written."""
     d.mkdir(parents=True, exist_ok=True)
     for name, blob in files.items():
-        fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+        target = d / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
         with os.fdopen(fd, "wb") as f:
             f.write(blob)
-        os.replace(tmp, d / name)
+        os.replace(tmp, target)
 
 
 def _restore(d: Path, before: dict[str, bytes]) -> None:
     _put_files(d, before)
-    for name in KEEP_FILES:
+    for name in (*KEEP_FILES, *_view_files(d)):
         if name not in before and (d / name).exists():
             (d / name).unlink()
+    try:
+        (d / VIEWS_DIR).rmdir()                 # an emptied views folder goes too
+    except OSError:
+        pass
 
 
 def _rebuild_keeping_release(root: Path, slug: str, stamp: str, run) -> tuple[int, dict]:
@@ -214,7 +228,8 @@ def promote_version(slug: str, version: str, root: Path = ROOT) -> dict:
         raise ValueError(f"bad slug or version: {slug!r} {version!r}")
     d = Path(root) / "data" / "pages" / slug
     vdir = d / "versions" / version
-    new = {n: (vdir / n).read_bytes() for n in KEEP_FILES if (vdir / n).is_file()}
+    new = {n: (vdir / n).read_bytes() for n in (*KEEP_FILES, *_view_files(vdir))
+           if (vdir / n).is_file()}
     if not all(n in new for n in PAGE_FILES):
         raise FileNotFoundError(f"no complete waiting version {version!r} for {slug}")
     old = _read_page(d)

@@ -83,3 +83,57 @@ def test_create_card_for_layout_shift_is_resolved_by_a_passing_recheck(tmp_path)
     assert left == []                                     # RED before: an orphan card stayed
     rep = json.loads((root / "data/pages" / SLUG / "report.json").read_text(encoding="utf-8"))
     assert rep["status"] == "auto_released"
+
+
+# ---------- item 4: refresh parks, restores and promotes the page's whole file set ----------
+
+def _sha(path):
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_refresh_keeps_live_lighthouse_and_views_matching_the_live_page(env):
+    from pipeline import refresh
+    from tests import taskf_support
+    root, runner, chrome, d = env
+    command.lighthouse_fix(PID, runner, root=root, audit=chrome.audit)
+    live_lh = (d / "lighthouse.json").read_bytes()
+    live_views = {p.name: p.read_bytes() for p in (d / ".views").glob("*.html")}
+    assert live_views and live_lh
+    live_rationale = (d / "rationale.json").read_bytes()
+    taskf_support.HOOKS["default"] = "Finde in Ruhe heraus, ob das Studium zu Dir passt."
+    try:
+        def run():
+            code, summary = command.build(SLUG, runner, root=root)
+            command.lighthouse_fix(PID, runner, root=root, audit=chrome.audit)   # a rebuild audits too
+            return code, summary
+        code, guard = refresh._rebuild_keeping_release(root, SLUG, "20261207T000000Z", run)
+    finally:
+        taskf_support.HOOKS["default"] = "Finde heraus, ob Klangökologie zu Dir passt."
+    assert guard["page"] == "new version waits"
+    # the live folder is exactly what it was: page, audit, views, rationale all from one build
+    assert json.loads((d / "lighthouse.json").read_text())["page_sha256"] == _sha(d / "default.html")
+    assert (d / "lighthouse.json").read_bytes() == live_lh
+    assert {p.name: p.read_bytes() for p in (d / ".views").glob("*.html")} == live_views
+    assert (d / "rationale.json").read_bytes() == live_rationale
+    # the waiting version carries its own
+    v = d / "versions" / "20261207T000000Z"
+    assert json.loads((v / "lighthouse.json").read_text())["page_sha256"] == _sha(v / "default.html")
+    assert (v / "rationale.json").is_file() and list((v / ".views").glob("*.html"))
+    # publishing it brings the version's files, and removes none of them from the live page
+    refresh.promote_version(SLUG, "20261207T000000Z", root)
+    assert json.loads((d / "lighthouse.json").read_text())["page_sha256"] == _sha(d / "default.html")
+    assert (d / "default.html").read_bytes() == (v / "default.html").read_bytes()
+    assert (d / "rationale.json").read_bytes() == (v / "rationale.json").read_bytes()
+    assert {p.name for p in (d / ".views").glob("*.html")} == {p.name for p in (v / ".views").glob("*.html")}
+
+
+def test_refresh_restore_removes_files_the_live_page_did_not_have(env):
+    from pipeline import refresh
+    root, runner, chrome, d = env
+    assert not (d / "lighthouse.json").exists()          # never audited
+    def run():
+        command.lighthouse_fix(PID, runner, root=root, audit=chrome.audit)   # the rebuild left an audit
+        return 0, ""
+    refresh._rebuild_keeping_release(root, SLUG, "20261207T000001Z", run)
+    assert not (d / "lighthouse.json").exists() and not (d / ".views").exists()
