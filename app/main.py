@@ -1114,8 +1114,10 @@ def _stop_card(ctx: dict, rep: dict, row: dict, pid: str, stop) -> None:
     # the agents' recommendation, plain words, also without an open item in the report
     gate_issues = [i for x in (rep.get("rounds") or [{}])[-1:] for g in x.get("gates") or []
                    if isinstance(g, dict) and g.get("name") == c["name"] for i in g.get("issues") or []]
-    a = _advice_for({**c, "issues": c.get("issues") or gate_issues or [act.get("why") or ""],
-                     "open": c.get("open") or {"user_action": act}}, row["programme"])
+    # the same check, with the issues that name the missing field: the button's form then
+    # lists the sites that may prove THAT field (not every site; the user 2026-12-07)
+    c = {**c, "issues": c.get("issues") or gate_issues or [act.get("why") or ""]}
+    a = _advice_for({**c, "open": c.get("open") or {"user_action": act}}, row["programme"])
     ctx = {**ctx, "recommendation": a["recommendation"], "missing": a["missing"],
            "why_not": advice.plain(ctx["why_not"], fields),
            "why_lines": advice.why_lines(ctx["why_not"], fields) or ["not recorded"],
@@ -1266,7 +1268,7 @@ def _issue_actions(slug: str, pid: str, rep: dict, bcfg: dict, eff: dict, page_r
                     else:
                         _open_action("rebuild", "Research again", {"name": i["name"]}, row, pid,
                                      key, "secondary")
-                        _open_action("upload_source", "Upload the page that shows it",
+                        _open_action("upload_source", "Add the page that shows it",
                                      {"name": i["name"], "issues": [f"top fact is a gap: {i['name']}"]},
                                      row, pid, f"{key}-up", "secondary")
                 _accept_box(slug, pid, i, rep, bcfg, eff, key)

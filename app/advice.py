@@ -97,7 +97,8 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
         names = " and ".join((labels.get(k) or {}).get("label") or k for k in keys)
         external = any((labels.get(k) or {}).get("authority") == "external" for k in keys)
         allowed = ", ".join(dict.fromkeys(h for k in keys for h in hosts.get(k) or []))
-        upload = f"Upload the {'official' if external else 'IU'} page that states {names}"
+        # the address is enough (the user 2026-12-07); the saved page only where a site blocks robots
+        upload = f"Add the {'official' if external else 'IU'} page that states {names}"
         sts = {(res.get(k) or {}).get("status") for k in keys}
         if None in sts:          # research hasn't tried yet (the user 2026-12-03: "find it out
             rec = (f"Let the agents research {names} online first: click Rebuild "    # online")
@@ -112,7 +113,8 @@ def for_check(row: dict, fields, hosts: dict, research) -> dict:
             return {"recommendation": rec, "missing": missing, "label": "Accept as gap",
                     "button": "accept_gap"}
         else:
-            rec = upload + f" (allowed: {allowed}), or close it as a known gap."
+            rec = (f"Paste the address of the {'official' if external else 'IU'} page that "
+                   f"states {names} (allowed: {allowed}), or close it as a known gap.")
         return {"recommendation": rec, "missing": missing, "label": upload, "button": "upload_source"}
     if button in ("accept_keyword_skip", "accept_readability"):
         return {"recommendation": f"{plain(label, fields)}: the agents can't do better without new facts.",
