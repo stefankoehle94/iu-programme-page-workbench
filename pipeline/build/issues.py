@@ -201,10 +201,13 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
 
 
 def _score_total(report: dict):
-    rounds = report.get("rounds") or []
+    rounds = [r for r in report.get("rounds") or [] if isinstance(r, dict)] \
+        if isinstance(report.get("rounds"), list) else []
     kept = report.get("kept_round") or report.get("passed_round") or len(rounds)
-    return ((rounds[kept - 1].get("score") or {}).get("total")
-            if rounds and isinstance(kept, int) and 0 < kept <= len(rounds) else None)
+    if not rounds or not isinstance(kept, int) or isinstance(kept, bool) or not 0 < kept <= len(rounds):
+        return None
+    sc = rounds[kept - 1].get("score")
+    return sc.get("total") if isinstance(sc, dict) else None
 
 
 def effective(report: dict | None, decisions: list[dict] | None, *, slug: str, page_id: str,

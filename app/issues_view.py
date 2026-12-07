@@ -41,9 +41,12 @@ def effective_for(slug: str, root, rep: dict | None, log: list[dict] | None = No
     fp = inputs_fingerprint(root / "data" / "facts" / f"{slug}.json",
                             root / "data" / "keywords" / f"{slug}.json")
     target = _cfg(root, "settings.yaml").get("target_score")
-    eff = issues.effective(rep, log or [], slug=slug, page_id=page_id or f"{slug}__overview", inputs_fp=fp,
-                           build_cfg=_cfg(root, "build.yaml"),
-                           target_score=target if isinstance(target, (int, float)) else None)
+    try:
+        eff = issues.effective(rep, log or [], slug=slug, page_id=page_id or f"{slug}__overview",
+                               inputs_fp=fp, build_cfg=_cfg(root, "build.yaml"),
+                               target_score=target if isinstance(target, (int, float)) else None)
+    except (KeyError, TypeError, AttributeError, ValueError):
+        return None                       # an odd report is never green
     return {**eff, "inputs_fp": fp}
 
 
