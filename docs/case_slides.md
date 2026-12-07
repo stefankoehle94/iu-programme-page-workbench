@@ -13,19 +13,22 @@
      plainly in the text ("planned:", "next:"). -->
 
 
-## The task and the solution
+## Problem, strategy and value
 graphic: big_loop
-**A system that builds trustworthy, personalised and convincing programme pages.**
-- The task: pages for 5 IU bachelor programmes, built from public iu.de content and personal to
-  each visitor's journey. [given]
-- The solution: several AI helpers (agents) research, write and check every page in a fixed
-  order of steps (pipeline, in plain Python). Pages can adapt to the visitor's question, and the
-  same system can build other page types. [built] (pipeline/create.py, pipeline/build/fix_loop.py,
-  config/page_types.yaml)
-- A person is needed only for the request, for exceptions the checks can't settle, and for going
-  live (human in the loop). [built] (app/how_view.py, pipeline/build/stop_card.py)
-- Later: data from live pages steers personalisation and A/B tests. Not part of the prototype
-  yet. [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
+**Strategy: stop producing single pages, run a system that builds trustworthy, personalised and
+convincing programme pages.**
+- Problem: creating, maintaining and testing pages takes a long time. Marketing can get stuck in
+  review cycles, with too many pages to maintain. [given]
+- Solution: AI helpers (agents) research, write and check every page in fixed steps; a person
+  is needed only for the request, for exceptions and for going live. Content creators design the
+  system and its content rules, not single content pieces. [built] (pipeline/create.py,
+  pipeline/build/fix_loop.py, pipeline/build/stop_card.py, config/page_types.yaml)
+- Value aimed for: quicker tests, immediate results and less upkeep per page, so more sign-ups
+  of better quality (outcome). [given]
+  - Success measures (not measured yet): time from request to live page, review rounds per page,
+    sign-up rate. [given]
+- Today: a prototype for 5 IU bachelor programmes from public iu.de content. Next: visitor data
+  and A/B tests. [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
 ## The build-and-check loop
 graphic: build_loop

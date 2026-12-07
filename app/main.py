@@ -1983,9 +1983,15 @@ def case_answer_box() -> None:
         title, body, graphic = slides[n]
         with st.container(height=SLIDE_HEIGHT, border=False):     # same size on every slide
             st.subheader(title)
-            if graphic in how_view.GRAPHICS:                  # the picture first, then the words
-                st.graphviz_chart(how_view.GRAPHICS[graphic](), width="content")
+            def picture() -> None:
+                if graphic in how_view.GRAPHICS:
+                    st.graphviz_chart(how_view.GRAPHICS[graphic](), width="content")
+            below = graphic in how_view.PICTURE_BELOW         # else the picture first, then the words
+            if not below:
+                picture()
             st.markdown(how_view.slide_text(body))
+            if below:
+                picture()
 
         def go(step: int) -> None:
             st.session_state["case_slide"] = min(max(n + step, 0), last)
