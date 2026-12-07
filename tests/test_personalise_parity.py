@@ -1,5 +1,6 @@
-"""The Workbench link tester and the local server must agree: same (interest, stage) for the same
-link, and the preview HTML equals the served HTML (one source: server.effective_view)."""
+"""The Workbench preview and the local server must agree: the preview of the view a link gets equals
+the served HTML (one source: server.effective_view), and the served page never carries the
+Workbench's change highlight."""
 import json
 import re
 
@@ -43,21 +44,18 @@ def _served(html):
 
 
 @pytest.mark.parametrize("name,url,ref", CASES, ids=[c[0] for c in CASES])
-def test_tester_and_server_agree(site, name, url, ref):
+def test_preview_and_server_agree(site, name, url, ref):
     root, page = site
     html, _ = server.personalised_html(root, "zz", query_params(url), ref, None)
     v = _served(html)
-    t = VV.try_link(url, ref, page, SPEC, keyword_map=KW, live=LIVE)
-    assert (t["interest"], t["stage"]) == (v["interest"], v["stage"])
-    assert VV.preview_html(page, t["interest"], t["stage"], {}, SPEC) == html
+    assert VV.preview_html(page, v["interest"], v["stage"], SPEC) == html
+    assert VV.HIGHLIGHT_ID not in html                    # the highlight exists in the Workbench preview only
 
 
-def test_a_stage_the_page_lacks_keeps_the_interest_in_both(site):
+def test_a_stage_the_page_lacks_keeps_the_interest(site):
     root, page = site
     page["variants"]["slots"]["second_cta"]["alternatives"].pop("deciding")
     (root / "data/pages/zz/page.json").write_text(json.dumps(page), "utf-8")
-    url = "/p/zz/?intent=cost&stage=deciding"
-    html, _ = server.personalised_html(root, "zz", query_params(url), None, None)
-    t = VV.try_link(url, None, page, SPEC, live=LIVE)
-    assert (t["interest"], t["stage"]) == ("cost", STAGES[0]) == (_served(html)["interest"], _served(html)["stage"])
-    assert t["interest"] != DEFAULT
+    html, _ = server.personalised_html(root, "zz", query_params("/p/zz/?intent=cost&stage=deciding"), None, None)
+    assert (_served(html)["interest"], _served(html)["stage"]) == ("cost", STAGES[0])
+    assert _served(html)["interest"] != DEFAULT

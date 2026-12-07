@@ -151,7 +151,7 @@ def test_every_round_reports_its_groups(tmp_path):
     tone = next(g for g in rnd["groups"] if g["key"] == "tone_voice")
     # hook_framing: overview basics; C5, C6, C7, C9: guideline update (2026-12-04)
     assert [c["name"] for c in tone["checks"]] == ["tone_voice", "hook_framing", "hard_fact_first",
-                                                   "fact_density", "vague_filler", "tradeoff_numbers"]
+                                                   "fact_density", "vague_filler", "no_visitor_age", "tradeoff_numbers"]
 
 
 # ---------- review fixes: evidence matching ----------
