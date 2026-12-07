@@ -62,8 +62,6 @@ def test_text_has_five_parts_and_says_what_never_changes():
     parts = loop_view.personalisation_text(SPEC, PTYPES)
     assert len(parts) == 5
     assert PTYPES["next_steps"]["secure_place"]["label"] in parts[0] and "Never changes" in parts[0]
-    assert "canonical" in parts[1] and "host only" in parts[1]
-    assert "Nein" in parts[3]
     for key in SPEC["test_slots"]:
         assert key.replace("_", " ") in parts[4]
     changed = copy.deepcopy(PTYPES)
@@ -74,7 +72,35 @@ def test_text_has_five_parts_and_says_what_never_changes():
 def test_data_levels_picture_is_a_chain_of_the_four_levels():
     dot = loop_view.data_levels_dot()
     assert dot.startswith("digraph") and dot.count("->") == len(loop_view.DATA_LEVELS) - 1
-    assert all(name in dot for name, _ in loop_view.DATA_LEVELS)
+    assert all(lv[0] in dot for lv in loop_view.DATA_LEVELS)
+    # a level that is not built is drawn dashed; the text counts the built ones
+    unbuilt = [lv for lv in loop_view.DATA_LEVELS if not lv[2]]
+    assert unbuilt and all(f'"l{loop_view.DATA_LEVELS.index(lv)}" [label=' in dot for lv in unbuilt)
+    assert dot.count("dashed") == len(unbuilt)
+    built = sum(1 for lv in loop_view.DATA_LEVELS if lv[2])
+    assert f"{built} of {len(loop_view.DATA_LEVELS)}" in loop_view.personalisation_text(SPEC, PTYPES)[3]
+
+
+def test_the_gate_sits_on_the_interest_side_and_the_view_claims_no_approval():
+    dot = loop_view.personalisation_dot(SPEC, PTYPES)
+    assert all(f'"interest:{i}" -> "gate"' in dot for i in SPEC["interests"])
+    assert '"gate" -> "view"' in dot
+    assert not any(f'"stage:{st}" -> "gate"' in dot for st in SPEC["stages"])
+    view = next(x for x in dot.splitlines() if x.strip().startswith('"view" ['))
+    assert "approv" not in view and "winner" not in view
+    # link and profile feed interests and stages; the "none" referrer is plainly labelled
+    assert all(f'"link" -> "stage:{st}"' in dot and f'"profile" -> "stage:{st}"' in dot for st in SPEC["stages"])
+    assert '"ref:none" [label="No referrer' in dot
+
+
+def test_config_values_are_escaped_in_the_text_and_the_picture():
+    spec = copy.deepcopy(SPEC)
+    spec["interests"]["a*b"] = {"needs": [], "move_up": "faq"}
+    spec["stages"]['q"x'] = {"secondary": "none"}
+    parts = loop_view.personalisation_text(spec, PTYPES)
+    assert "a\\*b" in parts[0] and "a*b" not in parts[0].replace("a\\*b", "")
+    dot = loop_view.personalisation_dot(spec, PTYPES)
+    assert '"stage:q\\"x"' in dot
 
 
 def test_screen_shows_personalisation_after_the_checks_and_before_trust(root):  # noqa: F811

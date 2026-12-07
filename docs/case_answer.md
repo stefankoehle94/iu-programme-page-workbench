@@ -25,8 +25,8 @@ user defines the page, answers the exceptions the agents cannot settle, and mark
 Every claim on a page traces to a source, and every check is proven by a planted error before it
 counts. **[built]** (docs/principles.md, pipeline/build/evals.py)
 
-Labels used on this screen: **[built]** in code or config today; **[being built]** personalisation,
-Part A is merged, the rest is in a plan; **[planned]** in a committed plan file, named; **[given]**
+Labels used on this screen: **[built]** in code or config today; **[being built]** personalisation:
+serving, the consent bar and the view checks are built, the tracker and experiments are in a plan; **[planned]** in a committed plan file, named; **[given]**
 the user's own statement for this case.
 
 ## How we do it
@@ -64,8 +64,15 @@ Where a visitor is in the journey changes the page. **[being built]**
   missing is skipped and recorded with its reason. One view is chosen from the visitor's signals
   (pipeline/personalise/).
 - The How it works screen explains personalisation (signals, interest and stage, the user journey, what never changes, what is stored) from the spec. **[built]** (app/main.py personalisation_how, app/loop_view.py, config/personalisation.yaml)
-- Not built yet **[planned]**: serving the right view per visitor, the consent bar, checks on each
-  view, the Workbench views (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B to E).
+- Serving the right view per visitor **[built]**: the local server reads the link, ad keyword and
+  referrer category and serves one view; a personalised interest is served only when it is listed
+  live, else the default page (pipeline/serve/server.py, pipeline/personalise/place.py,
+  pipeline/personalise/live.py). The consent bar and the in-visit stage changes run in the page
+  script **[built]** (templates/personalise.js). Every reachable view is checked
+  **[built]** (pipeline/personalise/view_checks.py).
+- Not built yet **[planned]**: the tracker, the experiments and the user approving winners
+  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D); the Studienplatz form
+  fields as stored data.
 
 ## How it connects to data and improves over time
 - Sources are public iu.de pages plus independent sources; a new source host is used only after it
@@ -89,9 +96,9 @@ Where a visitor is in the journey changes the page. **[being built]**
 - Checks that exist today:
   - SEO health. **[built]** The SEO checks in the list below and the Lighthouse check
     (config/build.yaml, config/lighthouse.yaml).
-  - Personalisation by journey stage, wording and information. **[being built]** The hook of every
-    interest is checked for framing today; checks on each resolved view are **[planned]**
-    (plan Part B).
+  - Personalisation by journey stage, wording and information. **[built]** The hook of every
+    interest is checked for framing, and every reachable view is checked as its own page
+    (pipeline/personalise/view_checks.py).
 - Most traffic is paid (SEM) today. **[given]** SEO matters when we scale, so people can find us
   organically: keywords come from a keyword service where no fact means no keyword **[built]**
   (docs/keyword_loop.md). A landing page type for paid traffic exists only as an
@@ -112,8 +119,9 @@ Where a visitor is in the journey changes the page. **[being built]**
 4. Personalisation never pressures or misleads → the no-pressure gate runs on every text, and every
    personalised hook must pass the framing check (no number, claim or promise). The main button
    stays "Studienplatz sichern" outside the CTA-swap test arm, and a variation never removes a
-   section. **[being built]** Part A is in code; checks
-   on each resolved view and no tracking before consent are **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B and C).
+   section. **[built]** The hook framing check and the checks on each resolved view are in code
+   (pipeline/personalise/view_checks.py); the page script writes nothing to the browser before the
+   visitor says Ja (templates/personalise.js). The tracker is **[planned]** (docs/superpowers/plans/2026-12-06-personalisation.md, Part C).
 5. Public data only → sources are public web pages; robots.txt is respected; no personal data is
    stored. **[built]**
 
