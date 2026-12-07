@@ -29,20 +29,16 @@
 graphic: how
 - Several AI helpers (agents), each with one job. [built] (app/loop_view.py, config/models.yaml)
 - Four kinds of checks, most important first: [built] (config/build.yaml, config/check_why.yaml)
-  - Must-pass rules (hard gates): nothing invented, Du (the informal German "you") and no
-    pressure, prices labelled. Why: trust and the brand; a misleading page costs more than it
-    earns. [given]
-  - Facts: sentences that are only partly backed by a fact, and a final read-through by a new AI
-    reviewer (fresh check). Why: it answers what a decider needs, so more qualified sign-ups.
-    [given]
+  - Must-pass rules (hard gates): nothing invented, informal "Du", no pressure, prices labelled.
+    Why: trust; a misleading page costs more than it earns. [given]
+  - Facts: every sentence fully backed, a final read-through by a new AI (fresh check). Why: more
+    qualified sign-ups. [given]
   - Style guide: tone, plain words, one next step. Why: more people take the next step. [given]
-  - Being found in Google (SEO): keywords, page title and the text shown in search results (meta
-    description). Why: not the main driver today, but optimised for it allows a higher ROI yield
-    (return on investment). [given]
-- Every check is proven by a test with a deliberately wrong page (planted error) before it
-  counts. [built] (pipeline/build/evals.py)
-- Any programme and any page type is a setting (config); today only the overview exists. [built]
-  (config/programmes.yaml, config/page_types.yaml)
+  - Being found in Google (SEO): keywords, title, search-result text. Why: not the main driver today, but
+    optimised for it allows a higher ROI yield. [given]
+- Each check is proven first with a deliberately wrong page (planted error). Any programme or page
+  type is a setting (config); today only the overview exists. [built] (pipeline/build/evals.py,
+  config/programmes.yaml, config/page_types.yaml)
 
 ## Principles
 - IU's five principles, from the case brief: [given]
@@ -75,16 +71,14 @@ graphic: journey
 - People deciding what and where to study. They start with a question on Google, in an ad or an
   AI chat, not with "IU". [given] Every page answers the top facts ({top_facts}). [built]
   (config/settings.yaml)
-- The question sets the interest: the opening line (hook), the first section, the order of the
-  study models and the tool change. The stage (how far the visitor is in deciding) sets the
-  second button and only moves up. Facts and the main button never change. [built]
+- Their question sets the interest: opening line, first section, study-model order and tool
+  change. The stage (how far they are in deciding) sets the second button. Facts and the main
+  button never change. [built]
   (config/personalisation.yaml, pipeline/personalise/resolve.py)
   - Interests: {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
-- Every view (the page as one visitor sees it) is checked before release. The local test server
-  shows each visitor the view for the link they came from (?intent, or an ad keyword via the
-  keyword list). An interest is shown only once it is switched on (listed live); until then
-  visitors get the default page. A consent bar (cookie banner) with equal Ja and Nein; nothing is
-  stored before „Ja". [built] (pipeline/personalise/view_checks.py, pipeline/serve/server.py,
+- Every version is checked before release. The test server shows each visitor the version for
+  the link they came from, once that version is switched on; otherwise the default page. A
+  cookie banner with equal Ja and Nein; nothing is stored before „Ja". [built] (pipeline/personalise/view_checks.py, pipeline/serve/server.py,
   pipeline/personalise/live.py, templates/personalise.js)
 - Planned: tracking, and tests where a personalised view must beat the default page. [planned]
   (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)

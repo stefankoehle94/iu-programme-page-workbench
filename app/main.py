@@ -1802,7 +1802,7 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
-SLIDE_HEIGHT = 495   # px: the longest slide (How we do it) at a 1280 px window; lower it when slides get shorter
+SLIDE_HEIGHT = 545   # px: the longest slide (the journey) at a 1280 px window; lower it when slides get shorter
 
 
 def case_answer_box() -> None:
