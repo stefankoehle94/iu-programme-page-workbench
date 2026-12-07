@@ -87,7 +87,12 @@ def _rationale(slug, report, page, fact_doc, keyword_map, root, settings, out, b
 
 
 def source_hash(root: Path, source_id: str) -> str | None:
-    """sha256 of a source's saved text (text.txt, else snapshot.html); None when missing."""
+    """sha256 of a source's saved text (text.txt, else snapshot.html); None when missing.
+    A glossary term fact (source_id "term:<id>", pipeline/build/terms.py) has no saved source
+    folder: None, and no path is built from it (F3 2026-12-07: it crashed every rebuild)."""
+    from pipeline.build.terms import PREFIX as TERM_PREFIX
+    if isinstance(source_id, str) and source_id.startswith(TERM_PREFIX):
+        return None
     d = root / "data" / "sources" / segment(source_id)
     for name in ("text.txt", "snapshot.html"):
         if (d / name).is_file():

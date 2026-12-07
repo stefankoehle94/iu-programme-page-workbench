@@ -47,6 +47,23 @@ def test_plant_a_source_id_cannot_read_outside_sources(tmp_path):
         source_hash(tmp_path, "../secret")
 
 
+
+def test_a_glossary_term_fact_has_no_saved_source_and_no_hash(tmp_path):
+    """F3 2026-12-07: a page that cites a glossary term (source_id "term:ects") crashed every
+    rebuild at Write. A term is not a saved source folder: it gets no hash, and nothing crashes."""
+    from pipeline.build.terms import fact_id
+    tid = fact_id({"id": "ects"})
+    assert tid.startswith("term:")
+    assert source_hash(tmp_path, tid) is None
+
+
+def test_plant_a_traversal_hidden_behind_a_term_prefix_still_builds_no_path(tmp_path):
+    (tmp_path / "data" / "secret").mkdir(parents=True)
+    (tmp_path / "data" / "secret" / "text.txt").write_text("x")
+    assert source_hash(tmp_path, "term:../../secret") is None       # no path is ever built
+    with pytest.raises(ValueError):
+        source_hash(tmp_path, "../secret")                             # the path check stays
+
 # ---------- no secret in a log (audit 2026-12-05) ----------
 
 def test_plant_a_key_inside_an_image_provider_error_is_masked():
