@@ -193,6 +193,14 @@ def variants_sha256(folder: Path) -> str | None:
                           .encode("utf-8")).hexdigest()
 
 
+def live_set(folder: Path) -> list[str] | None:
+    """The interests served as live in a page folder, sorted (None = no live file: all served).
+    lighthouse.json stores it; a different set now makes the audited views stale."""
+    from pipeline.personalise.live import read_live
+    live = read_live(Path(folder))
+    return None if live is None else sorted(live)
+
+
 def _page_json(folder: Path) -> dict:
     try:
         page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
@@ -263,6 +271,7 @@ def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
         if views:
             doc["views"] = views
             doc["variants_sha256"] = variants_sha256(folder)
+            doc["live"] = live_set(folder)       # the views follow the served interests
         try:
             _write(folder / "lighthouse.json", doc)
         except OSError as e:

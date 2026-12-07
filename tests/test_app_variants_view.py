@@ -617,7 +617,9 @@ def test_set_live_writes_sorted_keeps_other_keys_and_refuses_bad_input(root, pag
     _write_page(root, page)
     _live_file(root).write_text(json.dumps({"interests": ["no_abitur"], "note": "keep"}))
     assert set_live(root, SLUG, "cost", True) == {"cost", "no_abitur"}
-    assert json.loads(_live_file(root).read_text()) == {"interests": ["cost", "no_abitur"], "note": "keep"}
+    doc = json.loads(_live_file(root).read_text())
+    assert doc["interests"] == ["cost", "no_abitur"] and doc["note"] == "keep"
+    assert set(doc["approved"]) == {"cost"}          # the hash of what was approved (task F A)
     assert not list(_live_file(root).parent.glob("*.tmp"))
     assert set_live(root, SLUG, "cost", False) == {"no_abitur"}
     before = _live_file(root).read_text()

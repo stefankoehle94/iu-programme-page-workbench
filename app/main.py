@@ -609,7 +609,7 @@ def personalisation_section(slug: str, row: dict) -> None:
     draws nothing; an unreadable spec or a view that cannot be built draws a not-run card."""
     from pipeline.build.request import load_page_types
     from pipeline.build.safe_path import segment
-    from pipeline.personalise.live import live_segments
+    from pipeline.personalise.live import changed_live, live_segments
     from pipeline.personalise.spec import load_spec
     try:
         folder = PAGES / segment(slug)
@@ -641,7 +641,11 @@ def personalisation_section(slug: str, row: dict) -> None:
     todo = st.session_state.get("pz_live_todo")
     if todo and todo[0] == slug:                # E1b: once per page load; the URL is rewritten without it
         st.session_state["pz_live_todo"] = None
-        notice = variants_view.apply_live(ROOT, slug, todo[1], todo[2])
+        pid = f"{slug}__overview"
+        notice = variants_view.apply_live(
+            ROOT, slug, todo[1], todo[2],      # the live set changed: audit the views again
+            recheck=lambda: start_run(f"recheck-{pid}",
+                                      [PY, "-m", "pipeline.run", "recheck", "--page", pid]))
     try:
         pt = load_page_types(ROOT)
         interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
@@ -652,7 +656,8 @@ def personalisation_section(slug: str, row: dict) -> None:
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
                                       tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,
-                                      live=live_segments(ROOT, slug))
+                                      live=live_segments(ROOT, slug),
+                                      changed=changed_live(PAGES / segment(slug)))
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
                                              build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
                                              live=live_segments(ROOT, slug))

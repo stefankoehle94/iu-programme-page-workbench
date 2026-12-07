@@ -137,3 +137,158 @@ def test_refresh_restore_removes_files_the_live_page_did_not_have(env):
         return 0, ""
     refresh._rebuild_keeping_release(root, SLUG, "20261207T000001Z", run)
     assert not (d / "lighthouse.json").exists() and not (d / ".views").exists()
+
+
+# ---------- item A: Mark live ----------
+
+def _edit_page(d, fn):
+    p = d / "page.json"
+    page = json.loads(p.read_text(encoding="utf-8"))
+    fn(page)
+    p.write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _shift(root, d):
+    from pipeline import lighthouse as L
+    from pipeline.checks.lighthouse import check_no_layout_shift, load_result
+    return check_no_layout_shift(load_result(d), L.load_lighthouse_config())
+
+
+def test_lighthouse_stores_the_live_set_and_another_set_makes_it_stale(env):
+    from pipeline import lighthouse as L
+    from pipeline.personalise.live import set_live
+    from pipeline.build.gates import status
+    root, runner, chrome, d = env
+    set_live(root, SLUG, "cost", True)
+    chrome.audit(root, SLUG, "", L.load_lighthouse_config())
+    assert json.loads((d / "lighthouse.json").read_text())["live"] == ["cost"]
+    assert status(_shift(root, d)) == "pass"
+    set_live(root, SLUG, "working_professional", True)          # a different live set now
+    res = _shift(root, d)
+    assert "live interests" in " ".join(res.issues)
+    assert status(res) == "not_run"                             # RED before: it stayed a pass
+    set_live(root, SLUG, "working_professional", False)         # back to the audited set
+    assert status(_shift(root, d)) == "pass"
+
+
+def test_an_older_audit_without_a_live_set_is_stale_only_when_something_is_live_now(env):
+    from pipeline.personalise.live import set_live
+    from pipeline.build.gates import status
+    root, runner, chrome, d = env
+    from pipeline import lighthouse as L
+    chrome.audit(root, SLUG, "", L.load_lighthouse_config())
+    doc = json.loads((d / "lighthouse.json").read_text())
+    doc.pop("live")
+    (d / "lighthouse.json").write_text(json.dumps(doc), encoding="utf-8")
+    assert status(_shift(root, d)) == "pass"                    # no live file, no live key: same
+    set_live(root, SLUG, "cost", True)
+    assert status(_shift(root, d)) == "not_run"
+
+
+def test_mark_live_and_unmark_start_the_recheck_and_log_it(env):
+    from app import variants_view
+    from pipeline.decisions import load_decisions
+    root, runner, chrome, d = env
+    started = []
+    note = variants_view.apply_live(root, SLUG, "cost", True, recheck=lambda: started.append(1) or True)
+    assert started == [1] and "background" in note
+    note = variants_view.apply_live(root, SLUG, "cost", False, recheck=lambda: started.append(2) or True)
+    assert started == [1, 2]
+    # a refusal starts nothing
+    note = variants_view.apply_live(root, SLUG, "default", True, recheck=lambda: started.append(3) or True)
+    assert started == [1, 2] and note.startswith("not run")
+    logged = [e for e in load_decisions(root / "data/decisions", SLUG)
+              if e.get("action") in ("mark_live", "unmark_live")]
+    assert [e["action"] for e in logged] == ["mark_live", "unmark_live"]
+    assert all(e["evidence"]["recheck_requested"] for e in logged)
+    assert logged[0]["evidence"]["approved_hash"]
+
+
+def test_a_recheck_that_cannot_start_is_said_with_a_working_way_out(env):
+    from app import variants_view
+    root, runner, chrome, d = env
+    note = variants_view.apply_live(root, SLUG, "cost", True, recheck=lambda: False)
+    assert "could not be started" in note and "Re-run checks" in note
+    def boom():
+        raise OSError("no process")
+    note = variants_view.apply_live(root, SLUG, "cost", False, recheck=boom)
+    assert "could not be started" in note and "no process" in note
+
+
+def test_mark_live_recheck_audits_the_views_of_the_new_live_set(env):
+    """The recheck that Mark live starts (the same code as Re-run checks) audits the new set."""
+    from pipeline.personalise.live import set_live
+    root, runner, chrome, d = env
+    set_live(root, SLUG, "cost", True)
+    command.recheck_page(PID, root=root, audit=chrome.audit)
+    assert json.loads((d / "lighthouse.json").read_text())["live"] == ["cost"]
+    set_live(root, SLUG, "working_professional", True)
+    command.recheck_page(PID, root=root, audit=chrome.audit)
+    assert json.loads((d / "lighthouse.json").read_text())["live"] == ["cost", "working_professional"]
+
+
+def test_approval_is_per_hook_text_a_changed_hook_is_not_live_any_more(env):
+    from pipeline.personalise import live
+    from pipeline.serve.server import effective_view
+    root, runner, chrome, d = env
+    live.set_live(root, SLUG, "cost", True)
+    live.set_live(root, SLUG, "working_professional", True)
+    assert live.live_segments(root, SLUG) == {"cost", "working_professional"}
+    _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]
+               .update(text="Ein neuer Satz für die Kosten."))
+    assert live.live_segments(root, SLUG) == {"working_professional"}       # RED before: both
+    assert live.changed_live(d) == {"cost"}
+    page = json.loads((d / "page.json").read_text())
+    placed = {"interest": "cost", "stage": "deciding"}
+    assert effective_view(page, placed, live.live_segments(root, SLUG))[0] == "default"
+    live.set_live(root, SLUG, "cost", True)                                 # marked again
+    assert live.live_segments(root, SLUG) == {"cost", "working_professional"} and not live.changed_live(d)
+
+
+def test_a_changed_move_rule_also_needs_a_new_approval(env):
+    from pipeline.personalise import live
+    root, runner, chrome, d = env
+    live.set_live(root, SLUG, "cost", True)
+    _edit_page(d, lambda p: p["variants"]["rules"]["cost"].update(move_up="admission"))
+    assert live.live_segments(root, SLUG) == set() and live.changed_live(d) == {"cost"}
+
+
+def test_old_live_files_without_hashes_stay_live(env):
+    from pipeline.personalise import live
+    root, runner, chrome, d = env
+    (d / "live_variants.json").write_text(json.dumps({"interests": ["cost"]}), encoding="utf-8")
+    assert live.live_segments(root, SLUG) == {"cost"} and not live.changed_live(d)
+    live.set_live(root, SLUG, "working_professional", True)       # the old entry keeps its state
+    assert live.live_segments(root, SLUG) == {"cost", "working_professional"}
+
+
+def test_a_promoted_version_with_another_hook_unlives_that_interest(env):
+    from pipeline import refresh
+    from pipeline.personalise import live
+    root, runner, chrome, d = env
+    live.set_live(root, SLUG, "cost", True)
+    def run():                                             # the rebuild comes out with another hook
+        _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"]
+                   .update(text="Ganz anders gesagt."))
+        return 0, ""
+    refresh._rebuild_keeping_release(root, SLUG, "20261207T000002Z", run)
+    assert live.live_segments(root, SLUG) == {"cost"}      # the live page is unchanged: still live
+    refresh.promote_version(SLUG, "20261207T000002Z", root)
+    assert live.live_segments(root, SLUG) == set() and live.changed_live(d) == {"cost"}
+
+
+def test_the_map_says_changed_since_marked_live(env):
+    from app import variants_view as VV
+    from pipeline.build.request import load_page_types
+    from pipeline.personalise import live
+    from pipeline.personalise.spec import load_spec
+    root, runner, chrome, d = env
+    live.set_live(root, SLUG, "cost", True)
+    _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"].update(text="Neu."))
+    page = json.loads((d / "page.json").read_text())
+    m = VV.journey_map(page, load_spec(), [], slug=SLUG, page_types=load_page_types(),
+                       live=live.live_segments(root, SLUG), changed=live.changed_live(d))
+    html = VV.map_html(m)
+    assert html.count("Changed since marked live — mark live again") == 1
+    rows = {r["interest"]: r for r in m["rows"]}
+    assert rows["cost"]["live"] is False and rows["cost"]["changed"] and not rows["working_professional"]["changed"]

@@ -29,6 +29,8 @@ def load_result(page_dir: Path) -> dict | None:
         data["current_page_sha256"] = None
     from pipeline.lighthouse import variants_sha256
     data["current_variants_sha256"] = variants_sha256(Path(page_dir))
+    from pipeline.lighthouse import live_set
+    data["current_live"] = live_set(Path(page_dir))
     return data
 
 
@@ -115,6 +117,9 @@ def check_no_layout_shift(result: dict | None, cfg: dict) -> CheckResult:
             and result.get("variants_sha256") != result["current_variants_sha256"]:
         return not_run(NO_SHIFT, "gate", "the views were audited on other variations (stale)",
                        {"views": len(result.get("views") or {})})
+    if "current_live" in result and result.get("live") != result["current_live"]:
+        return not_run(NO_SHIFT, "gate", "the views were audited for another set of live interests "
+                       "(stale): run Lighthouse again", {"views": len(result.get("views") or {})})
     views = result.get("views")
     if not isinstance(views, dict) or not views:
         return not_run(NO_SHIFT, "gate", "the result has no per-view layout shift (page was not audited on its views)",
