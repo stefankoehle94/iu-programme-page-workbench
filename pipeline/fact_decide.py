@@ -558,6 +558,16 @@ def auto_decide(doc: dict, fields: list[dict], sources_dir: Path, degree: str,
     return doc, list(decisions.values())
 
 
+# evidence keys that change on every facts run without changing the question: a settled card
+# must not reopen because of them (the user 2026-12-07: Staatliche Anerkennung asked again)
+_VOLATILE_EVIDENCE = ("facts_checked", "why")
+
+
+def _evidence_key(evidence: dict) -> str:
+    return json.dumps({k: v for k, v in (evidence or {}).items() if k not in _VOLATILE_EVIDENCE},
+                      sort_keys=True, ensure_ascii=False)
+
+
 def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
     """Append only what changed since the last run. A 'filled' line is written only when a
     gap closes. An exception the user already resolved stays closed unless its evidence
@@ -566,8 +576,7 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
     from pipeline.decisions import append_decision, latest, load_decisions, open_exceptions
     old = load_decisions(base_dir, slug)
     now = latest([d for d in old if d["step"] == "facts"])
-    seen_exc = {(d["subject"], d.get("exception_kind"),
-                 json.dumps(d["evidence"], sort_keys=True, ensure_ascii=False))
+    seen_exc = {(d["subject"], d.get("exception_kind"), _evidence_key(d["evidence"]))
                 for d in old if d["action"] == "exception"}
     still = {(d["subject"], d.get("exception_kind")) for d in decisions
              if d["action"] == "exception"}
@@ -575,8 +584,7 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
     for d in decisions:
         prev = now.get(d["subject"])
         if d["action"] == "exception":
-            key = (d["subject"], d["exception_kind"],
-                   json.dumps(d["evidence"], sort_keys=True, ensure_ascii=False))
+            key = (d["subject"], d["exception_kind"], _evidence_key(d["evidence"]))
             if key in seen_exc:
                 continue
         elif d["action"] == "filled":
@@ -597,6 +605,21 @@ def log_new_decisions(base_dir: Path, slug: str, decisions: list[dict]) -> int:
             append_decision(base_dir, slug, step="facts", subject=e["subject"],
                             action="resolve", reason="No longer applies after the latest run.",
                             evidence={}, overrules=e["id"])
+            n += 1
+    # a copy the user had already settled (same question, only volatile evidence changed): close
+    settled = {}
+    closed_by_user = {d["overrules"]: d for d in old if d.get("who") == "user" and d.get("overrules")}
+    for d in old:
+        if d["action"] == "exception" and d["id"] in closed_by_user:
+            settled[(d["subject"], d.get("exception_kind"), _evidence_key(d["evidence"]))] = \
+                closed_by_user[d["id"]]
+    for e in open_exceptions(load_decisions(base_dir, slug)):
+        user = settled.get((e["subject"], e.get("exception_kind"), _evidence_key(e["evidence"])))
+        if e["step"] == "facts" and e["who"] == "pipeline" and user:
+            append_decision(base_dir, slug, step="facts", subject=e["subject"], action="resolve",
+                            reason=f"Already settled by the user ({user['id']}); only the fact "
+                            "count changed.", evidence={"settled_by": user["id"]},
+                            overrules=e["id"])
             n += 1
     # one open copy per exception: a newer one (changed evidence) replaces the older ones
     newest: dict[tuple, dict] = {}

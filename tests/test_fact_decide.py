@@ -277,3 +277,58 @@ def test_old_duplicate_exceptions_are_closed_on_the_next_run(tmp_path):
     still = [e for e in open_exceptions(load_decisions(tmp_path, "x"))
              if e["subject"] == "field:state_recognition"]
     assert len(still) == 1 and still[0]["evidence"]["gap_reason"] == "reason B"
+
+
+def test_settled_top_fact_gap_stays_closed_when_only_the_fact_count_changes(tmp_path, sources_dir):  # noqa: F811
+    """PLANT (the user 2026-12-07): re-extracting facts asked again for Staatliche Anerkennung,
+    which the user had settled. Only the number of facts checked had changed: that is not new
+    evidence, the card must stay closed."""
+    import json as _json
+    from pipeline.decisions import append_decision
+    _, dec = run([fact("a")], sources_dir)
+    log_new_decisions(tmp_path, "x", dec)
+    for e in open_exceptions(load_decisions(tmp_path, "x")):
+        append_decision(tmp_path, "x", step="facts", subject=e["subject"], action="resolve",
+                        reason="gap accepted", evidence={}, who="user", overrules=e["id"])
+    _, dec2 = run([fact("a"), fact("b", field="duration", value="36 Monate")], sources_dir)
+    for d in dec2:                                  # a later run checked more facts
+        if d["action"] == "exception":
+            d["evidence"] = {**d["evidence"], "facts_checked": 99}
+    log_new_decisions(tmp_path, "x", dec2)
+    assert open_exceptions(load_decisions(tmp_path, "x")) == []
+    assert _json  # noqa
+
+
+def test_planted_new_source_url_reopens_a_settled_gap(tmp_path, sources_dir):  # noqa: F811
+    """A settled gap whose evidence really changed (a new page to save by hand) asks again."""
+    from pipeline.decisions import append_decision
+    _, dec = run([fact("a")], sources_dir)
+    log_new_decisions(tmp_path, "x", dec)
+    opened = open_exceptions(load_decisions(tmp_path, "x"))
+    for e in opened:
+        append_decision(tmp_path, "x", step="facts", subject=e["subject"], action="resolve",
+                        reason="gap accepted", evidence={}, who="user", overrules=e["id"])
+    _, dec2 = run([fact("a")], sources_dir)
+    for d in dec2:
+        if d["action"] == "exception":
+            d["evidence"] = {**d["evidence"], "url": "https://www.example.org/new-proof"}
+    log_new_decisions(tmp_path, "x", dec2)
+    assert len(open_exceptions(load_decisions(tmp_path, "x"))) == len(opened) > 0
+
+
+def test_a_card_reopened_by_an_older_run_is_closed_again(tmp_path, sources_dir):  # noqa: F811
+    """The logs already hold a reopened copy (written before the fix): the next run closes it,
+    naming the user's earlier decision."""
+    from pipeline.decisions import append_decision
+    _, dec = run([fact("a")], sources_dir)
+    log_new_decisions(tmp_path, "x", dec)
+    for e in open_exceptions(load_decisions(tmp_path, "x")):
+        append_decision(tmp_path, "x", step="facts", subject=e["subject"], action="resolve",
+                        reason="gap accepted", evidence={}, who="user", overrules=e["id"])
+    for d in dec:                                   # the old bug: a copy with a new fact count
+        if d["action"] == "exception":
+            append_decision(tmp_path, "x", **{**d, "evidence": {**d["evidence"], "facts_checked": 7}})
+    assert open_exceptions(load_decisions(tmp_path, "x"))
+    _, dec2 = run([fact("a")], sources_dir)
+    log_new_decisions(tmp_path, "x", dec2)
+    assert open_exceptions(load_decisions(tmp_path, "x")) == []
