@@ -593,7 +593,7 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     loop_steps, loop_edges = loop_parts()
     from app.how_view import tier_order_text
     tiers = tier_order_text(_load_cfg("build.yaml"))
-    out = ["digraph loop {", "  rankdir=LR; nodesep=0.3; ranksep=0.45;",
+    out = ["digraph loop {", "  rankdir=LR; nodesep=0.3; ranksep=0.35;",
            '  node [shape=box, style="rounded,filled", fillcolor="#e8e3ff", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
            '  edge [fontname="Helvetica", fontsize=10];',
            f'  label="Write-and-check cycle (loop): up to {max_rounds} tries (rounds)\\nIf checks clash, the first one wins: {_q(tiers)}"; labelloc=t; fontname="Helvetica"; fontsize=11;']
@@ -605,6 +605,7 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     out.append('  "done" [label="Release decision\\n(released or not)", fillcolor="#eeeeee"];')
     out.append('  "open" [label="Something still failing:\\nask the user (stop card)", fillcolor="#ffffff", style="rounded,dashed"];')
     out.append("  { rank=same; " + " ".join(f'"{n}";' for n in LOOP_BRANCHES) + " }")
+    out.append('  { rank=same; "done"; "open"; }')          # "not released" drops below, one column less
     for a, b in loop_arrows(loop_edges):
         attrs = [f'label="{_q(LOOP_SHORT[(a, b)].format(max_rounds=max_rounds))}"'] if (a, b) in LOOP_SHORT else []
         if (a, b) in LOOP_CYCLE:
