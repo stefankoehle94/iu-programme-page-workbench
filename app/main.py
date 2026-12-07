@@ -452,7 +452,7 @@ def _button_ways(e: dict, proof, research_first: bool = False) -> list[str]:
     return ([f"{advice.RESEARCH_LABEL}: Rebuild runs the research for it online"]
             if research_first else []) + ([f"{label}: {tip}" for choice, label, tip in pages_index.choices_for(e)
              if choice != "comment"]
-            + (["Add the proof: upload the official page that states it"] if proof else [])
+            + (["Add the proof: give the address of the official page that states it"] if proof else [])
             + ["Add a note: logged with your decision, or on its own"])
 
 
@@ -512,13 +512,8 @@ def _research_way(where, slug: str, e: dict, key: str, kind: str) -> bool:
 def _proof_action(where, slug: str, e: dict, key: str, hosts: list[str]) -> None:
     """The 'Add the proof' way out of a missing top fact, right on the card (only when an
     official site is listed: otherwise the card doesn't offer it)."""
-    with where.popover("Add the proof", help="Upload the official page that states it."):
-        st.caption("Open one of these official sites, find the page that states it, save it "
-                   "as HTML (browser: File → Save page as) and upload it here: " + ", ".join(hosts))
-        url = st.text_input("The page's address", key=f"{key}-proof-url")
-        up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-proof-file")
-        if st.button("Save proof and run again", key=f"{key}-proof-go", disabled=not (url and up)):
-            _save_proof(slug, e, url, up, "", hosts)
+    with where.popover("Add the proof", help="Give the address of the official page that states it."):
+        _proof_form(f"{key}-proof", slug, e, "", hosts, "Save proof and run again")
 
 
 def _decision_buttons(where, items: list[tuple[str, dict]], key: str,
@@ -1421,20 +1416,14 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
                 st.caption("To change one, use the Facts tab below.")
     elif button == "upload_source":
         keys = advice._fields_of(c)
-        hosts = _field_hosts(keys[0]) if keys else list(
-            ((_cfg("config/sources.yaml").get("tiers") or {}).get(1) or {}).get("domains") or [])
+        # no field named: the independent sites, never IU's own (those can't be added here)
+        hosts = _field_hosts(keys[0]) if keys else exception_view.independent_hosts(
+            _cfg("config/sources.yaml"))
         with st.popover(label, key=key, type=kind):
-            st.caption("Open the page that states it on one of these sites: "
-                       + (", ".join(hosts) or "none listed yet") + ". Save it as HTML (browser: "
-                       "File → Save page as) and upload it here. The page then runs again with it.")
-            url = st.text_input("The page's address", key=f"{key}-url",
-                                placeholder=f"https://{hosts[0]}/…" if hosts else "https://…")
-            up = st.file_uploader("Saved page (.html)", type=["html", "htm"], key=f"{key}-file")
-            if st.button("Save source and run again", key=f"{key}-go", disabled=not (url and up)):
-                gap = next((e for e in row["open_items"]
-                            if e.get("exception_kind") == "top_fact_gap"), None)
-                _save_proof(slug, gap or {"step": "facts", "subject": f"check:{c['name']}",
-                                          "id": None}, url, up, "", hosts)
+            gap = next((e for e in row["open_items"]
+                        if e.get("exception_kind") == "top_fact_gap"), None)
+            _proof_form(key, slug, gap or {"step": "facts", "subject": f"check:{c['name']}",
+                                           "id": None}, "", hosts, "Save source and run again")
     elif button == "accept_gap":
         gaps = [e for e in row["open_items"] if e.get("exception_kind") == "top_fact_gap"]
         if not gaps:
@@ -1708,17 +1697,8 @@ def gap_card(slug: str, e: dict, note: str, log: list[dict]) -> None:
     st.markdown("**Your choices**")
     if c["proof_hosts"]:
         with st.expander("Add the proof by hand"):
-            st.caption("Open one of these official sites, find the page that states it, save "
-                       "the page as HTML (browser: File → Save page as) and upload it here. "
-                       "Then the page runs again with it.")
-            st.markdown(" · ".join(f"[{h}](https://{h}/)" for h in c["proof_hosts"]))
-            url = st.text_input("The page's address", key=f"proof_url_{e['id']}",
-                                placeholder=f"https://{c['proof_hosts'][0]}/…")
-            up = st.file_uploader("Saved page (.html)", type=["html", "htm"],
-                                  key=f"proof_file_{e['id']}")
-            if st.button("Save proof and run again", key=f"proof_go_{e['id']}",
-                         disabled=not (url and up)):
-                _save_proof(slug, e, url, up, note, c["proof_hosts"])
+            _proof_form(f"proof_{e['id']}", slug, e, note, c["proof_hosts"],
+                        "Save proof and run again")
     c1, c2 = st.columns(2)
     if c1.button("Accept the gap", key=f"gap_{e['id']}",
                  help="The page says nothing about it. It is checked again when a source "
@@ -1733,35 +1713,76 @@ def gap_card(slug: str, e: dict, note: str, log: list[dict]) -> None:
         st.rerun()
 
 
-def _save_proof(slug: str, e: dict, url: str, upload, note: str, hosts: list[str]) -> None:
-    """Store the hand-saved page as an independent source (pipeline.fetch.import_source checks
-    the host), log it, then start Run again."""
+def _proof_form(key: str, slug: str, e: dict, note: str, hosts: list[str], go: str) -> None:
+    """Add a source: the page address is enough, the page is fetched with the pipeline's own
+    rules (the user 2026-12-07: "why upload HTML link should be enough"). The saved page is
+    only the fallback, for sites that block robots or pages the fetch can't read."""
+    st.caption("Paste the address of the official page that states it. The page is fetched "
+               "from there and then runs again with it. Sites: " + (", ".join(hosts) or
+                                                                    "none listed yet") + ".")
+    url = st.text_input("The page's address", key=f"{key}-url",
+                        placeholder=f"https://{hosts[0]}/…" if hosts else "https://…")
+    sources_cfg = load_yaml("config/sources.yaml")
+    must_upload = bool(url) and exception_view.upload_needed(url, sources_cfg)
+    if must_upload:
+        st.caption("This site blocks automated visits, so the page can't be fetched from its "
+                   "address. Open it, save it as HTML (browser: File → Save page as) and upload "
+                   "it here. One click then saves it and runs the page again.")
+    up = st.file_uploader("Saved page (.html)" + ("" if must_upload else ": only if the "
+                          "fetch fails"), type=["html", "htm"], key=f"{key}-file")
+    if st.button(go, key=f"{key}-go", disabled=not url or (must_upload and not up)):
+        _save_proof(slug, e, url, up, note, hosts)
+
+
+def _fetch_link(url: str, slug: str) -> tuple[str | None, str | None]:
+    """The page from its address, with the pipeline's fetch rules and settings."""
+    from pipeline.fetch import DEFAULT_USER_AGENT, fetch_source
+    from pipeline.snapshot_quality import load_quality
+    fs = load_yaml("config/settings.yaml").get("fetch") or {}
+    with st.spinner("Fetching the page…"):
+        return fetch_source(url, load_yaml("config/sources.yaml"), SOURCES, programme=slug,
+                            quality=load_quality(),
+                            retries=fs.get("retries", 2),
+                            backoff_seconds=fs.get("backoff_seconds", 2.0),
+                            user_agent=fs.get("user_agent", DEFAULT_USER_AGENT),
+                            pause_seconds=0)
+
+
+def _import_upload(url: str, body: bytes, name: str, slug: str) -> str:
     import tempfile
     from pipeline.fetch import import_source
-    body = upload.getvalue() if upload else b""
-    if not body.strip():
-        st.error("Not saved: the uploaded file is empty.")
-        return
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / briefs.safe_name(name or "page.html")
+        f.write_bytes(body)
+        return import_source(url, f, load_yaml("config/sources.yaml"), SOURCES,
+                             programme=slug).name
+
+
+def _save_proof(slug: str, e: dict, url: str, upload, note: str, hosts: list[str]) -> None:
+    """Fetch the page from its address (upload only as the fallback), store it as an
+    independent source, log it, then start Run again."""
     if not exception_view.proof_host_ok(url, hosts):
         st.warning("This site is not one that may prove this fact, so the card will likely "
                    "stay open. Saved anyway if the site is allowed at all.")
     try:
-        with tempfile.TemporaryDirectory() as tmp:
-            f = Path(tmp) / briefs.safe_name(upload.name or "page.html")
-            f.write_bytes(body)
-            d = import_source(url.strip(), f, load_yaml("config/sources.yaml"), SOURCES,
-                              programme=slug)
+        out = exception_view.add_proof(
+            url, upload.getvalue() if upload else None, getattr(upload, "name", "") or "",
+            fetch=lambda u: _fetch_link(u, slug),
+            import_upload=lambda u, b, n: _import_upload(u, b, n, slug))
     except ValueError as err:
         st.error(f"Not saved: {err}")
         return
     except OSError as err:
         st.error(f"Not saved: the file could not be stored ({err.strerror or err}).")
         return
+    st.caption(out["message"])
     decisionlog.append_decision(DECISIONS, slug, step=e["step"], subject=e["subject"],
                                 action="add_source", who="user",
-                                reason=note or "the user saved the proof by hand",
-                                evidence={"exception_id": e["id"], "source": d.name,
-                                          "url": url.strip()})
+                                reason=note or ("the user gave the page's address"
+                                                if out["method"] == "fetched"
+                                                else "the user saved the proof by hand"),
+                                evidence={"exception_id": e["id"], "source": out["source"],
+                                          "url": url.strip(), "method": out["method"]})
     kind = f"create-{slug}"
     if data.start_run(RUNS, kind, [PY, "-m", "pipeline.run", "create", "--programme", slug]):
         st.session_state[f"_watch_{kind}"] = True

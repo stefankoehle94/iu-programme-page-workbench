@@ -143,6 +143,55 @@ def proof_host_ok(url: str, hosts: list[str]) -> bool:
     return _host(url.strip()) in hosts
 
 
+def plain(text) -> str:
+    """Server text (e.g. a redirect address) as plain text in Streamlit markdown: markdown
+    characters escaped, so a hostile page can't inject a link (repo security rule)."""
+    return "".join("\\" + c if c in "\\`*_{}[]<>#|$~" else c for c in str(text or ""))
+
+
+def independent_hosts(sources_cfg: dict) -> list[str]:
+    """The sites a page may be added from on a proof form that names no field: the
+    independent (tier-2) ones. IU's own pages are never added this way (import_source and
+    fetch_source refuse them), so the form must not list www.iu.de (the user 2026-12-07)."""
+    return list((((sources_cfg or {}).get("tiers") or {}).get(2) or {}).get("domains") or [])
+
+
+def upload_needed(url: str, sources_cfg: dict) -> bool:
+    """Is this a site the pipeline never requests (robots.txt blocks robots), so only the
+    saved page can prove it?"""
+    from urllib.parse import urlsplit
+    hand = {h.lower() for h in (sources_cfg or {}).get("hand_saved_only_hosts") or []}
+    try:
+        host = (urlsplit(url.strip()).hostname or "").lower()
+    except ValueError:
+        return False
+    return host in hand
+
+
+def add_proof(url: str, body: bytes | None, name: str, *, fetch, import_upload) -> dict:
+    """Link first, upload only as the fallback (the user 2026-12-07: "why upload HTML link
+    should be enough"). fetch(url) -> (source_id, why); import_upload(url, body, name) ->
+    source_id. Returns {source, method: fetched|uploaded, message}; ValueError when neither
+    works, with the reason the link failed."""
+    url = (url or "").strip()
+    if not url:
+        raise ValueError("give the page's address")
+    if not re.match(r"https?://", url, re.I):
+        raise ValueError("the address must start with https://")
+    has_upload = bool(body and body.strip())
+    sid, why = fetch(url)
+    why = plain(why)
+    if sid:
+        return {"source": sid, "method": "fetched",
+                "message": "Fetched the page from its address."
+                           + (" The uploaded file was not needed." if has_upload else "")}
+    if not has_upload:
+        raise ValueError(f"the page could not be fetched ({why}). Save it as HTML "
+                         "(browser: File → Save page as) and upload it")
+    return {"source": import_upload(url, body, name), "method": "uploaded",
+            "message": f"The page could not be fetched ({why}), so the uploaded file was used."}
+
+
 # ---------- 4. check again later ----------
 
 def waiting(exc: dict, log: list[dict]) -> str | None:
@@ -264,7 +313,7 @@ def _card_context(exc: dict, programme: str, sections: list[dict], fields: list[
                 "why_not": ("Only an official source outside IU may prove it, and none that the "
                             "agents may read states it." if g["external"] else
                             "No IU page the agents read states it."),
-                "ways": ["Add the proof: upload the official page that states it",
+                "ways": ["Add the proof: give the address of the official page that states it",
                          "Close as known gap: the page says nothing about it"]}
     if kind == "spend_approval":
         kws = [k for k in ev.get("keywords") or [] if isinstance(k, str)]
