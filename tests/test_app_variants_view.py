@@ -429,3 +429,34 @@ def test_views_not_in_the_spec_get_a_warning(page):
     m = jm(page, spec=spec)
     assert any(v.startswith("cost × ") for v in m["off_spec"])
     assert "not in config/personalisation.yaml" in VV.map_html(m)
+
+
+# ---------- fix round 2 ----------
+
+def test_failing_issue_of_a_skipped_row_shows_on_its_not_built_cell_and_in_the_line(page):
+    r = _res("variant_spec_fits", "fail", "working_professional: skipped (fact missing) but still served")
+    m = jm(page, results=[r])
+    row = next(x for x in m["rows"] if x["interest"] == "working_professional")
+    assert row["skipped"] and row["skipped_fails"] == 1
+    html = VV.map_html(m)
+    assert "Not built:" in html and "✗ 1 failing</span></td>" in html
+    assert m["page_wide"] == ["variant_spec_fits"] and "1 page-wide checks failing" in html
+
+
+def test_cell_shows_own_count_and_page_wide_marker_separately(page):
+    r = [_res("same_facts_every_view", "fail", "view cost × deciding: section admission is missing"),
+         _res("top_facts", "fail", "Abschluss missing")]
+    by = {(c["interest"], c["stage"]): c for c in cells(jm(page, results=r))}
+    assert by[("cost", "deciding")]["fails"] == 1 and by[("cost", "deciding")]["wide"]
+    html = VV.map_html(jm(page, results=r))
+    assert "✗ 1 failing + page-wide" in html and "✗ page-wide" in html
+    assert by[("default", "exploring")]["fails"] == 0 and by[("default", "exploring")]["wide"]
+
+
+def test_not_run_only_in_an_arm_view_marks_the_chip_not_run(page):
+    r = [_res("links", "not_run", "not run: view default × exploring [cta_swap=swapped] could not be built (X)"),
+         _res("du", "pass")]
+    m = jm(page, results=r)
+    assert m["arm_fails"]["cta_swap=swapped"] == "not_run" and m["arm_fails"]["sticky_bar=on"] == 0
+    assert "not run</span>" in VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
+    assert {c["status"] for c in cells(m)} == {"pass"}
