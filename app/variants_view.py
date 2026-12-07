@@ -164,7 +164,8 @@ def _examples(spec: dict, interest: str, keyword_map) -> list[str]:
 
 def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", selected=None,
                 arms: dict | None = None, page_types: dict | None = None,
-                keyword_map: list | None = None, tried=None) -> dict:
+                keyword_map: list | None = None, tried=None, live=None) -> dict:
+    """live: the programme's live interests (live_segments); None = not known (no live links)."""
     pt = _page_types(page_types)
     stages = list((spec.get("stages") or {}))
     interests = set(spec.get("interests") or {})
@@ -183,6 +184,10 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
                          "examples": _examples(spec, interest, keyword_map)}}
         built = [s for s in stages if (interest, s) in reach]
         row["skipped_fails"] = 0
+        row["live"] = None if live is None or interest == DEFAULT or not built else interest in live
+        row["live_href"] = (f"?screen=workspace&page={quote(slug, safe='')}&pz_" +
+                            ("unlive" if row["live"] else "live") + f"={quote(interest, safe='')}"
+                            if row["live"] is not None and slug else None)
         if not built:
             row["skipped"] = str(skipped.get(interest) or _GAP)
             # a failing "<interest>: …" issue of a row with no view shows on its Not built cell
@@ -255,6 +260,11 @@ def map_html(m: dict) -> str:
             ent += f"<br>e.g. „{escape(ex)}“"
         if r["interest"] == DEFAULT:
             ent += "<br>no signal; the page Google sees"
+        if r.get("live") is not None:
+            ent += f"<br>Live: {'yes' if r['live'] else 'no'}"
+            if r.get("live_href"):
+                ent += (f" · <a class='wb-jlive' href='{escape(r['live_href'], quote=True)}' target='_self'>"
+                        f"{'Unmark' if r['live'] else 'Mark live (local test only)'}</a>")
         row = f"<tr><td class='wb-jentry'>{ent}</td>"  # html-safe: ent is built above with escape()
         if r["skipped"] is not None:
             row += (f"<td colspan='{escape(str(max(len(m['stages']), 1)))}' class='wb-jskip'>"
@@ -447,3 +457,31 @@ def try_result_html(r: dict, slug: str) -> str:
     return (f"<p class='wb-small'><b>This link shows: {escape(r['label'])}</b> "
             f"(<a href='{escape(href, quote=True)}' target='_self'>select this cell on the map</a>)</p>"
             f"<ul class='wb-small'>{items}</ul>")  # html-safe: label, href and reasons escaped
+
+
+# ---------- mark an interest live for local testing (E1b) ----------
+
+def apply_live(root, slug: str, interest: str, live: bool) -> str:
+    """Write live_variants.json through set_live and log the decision; returns one notice line.
+    A refusal or a failed log line writes nothing (a failed log undoes the write)."""
+    from pathlib import Path
+    from pipeline.decisions import append_decision
+    from pipeline.personalise.live import set_live
+    try:
+        set_live(root, slug, interest, live)
+    except ValueError as e:
+        return f"not run: {'mark live' if live else 'unmark'} {interest}: {e}"
+    verb = "marked" if live else "unmarked"
+    try:
+        append_decision(Path(root) / "data" / "decisions", slug, step="variants",
+                        subject=f"live:{interest}", action="mark_live" if live else "unmark_live",
+                        reason=f"local test: {verb} {interest} live by the user" if live else
+                        f"local test: unmarked {interest} (no longer live) by the user",
+                        who="user", evidence={"interest": interest, "live": live, "local_test": True})
+    except (OSError, ValueError) as e:
+        try:
+            set_live(root, slug, interest, not live)
+        except ValueError:
+            pass
+        return f"not run: {interest} stays as it was, the decision could not be logged ({type(e).__name__}: {e})"
+    return f"{interest} is now {'live' if live else 'not live'} (local test only)."

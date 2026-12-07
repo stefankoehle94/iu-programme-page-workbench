@@ -285,3 +285,16 @@ def test_personalised_html_refuses_a_hostile_slug(tmp_path):
     for bad in ("../x", "a/b", "..", ""):
         with pytest.raises(ValueError):
             server.personalised_html(tmp_path, bad, {}, None, None)
+
+
+def test_mark_live_then_unmark_changes_what_the_server_serves(site):
+    root, port = site
+    _write(root, interests=[], plain=False)
+    page = json.loads((root / "data/pages/zz-test/page.json").read_text("utf-8"))
+    page["variants"]["slots"]["hero_hook"]["alternatives"]["no_abitur"] = {"text": "Hook no_abitur"}
+    (root / "data/pages/zz-test/page.json").write_text(json.dumps(page), "utf-8")
+    assert "Hook no_abitur" not in get(port, "/p/zz-test/?intent=no_abitur")[2]
+    live.set_live(root, "zz-test", "no_abitur", True)
+    assert "Hook no_abitur" in get(port, "/p/zz-test/?intent=no_abitur")[2]
+    live.set_live(root, "zz-test", "no_abitur", False)
+    assert "Hook no_abitur" not in get(port, "/p/zz-test/?intent=no_abitur")[2]

@@ -633,6 +633,11 @@ def personalisation_section(slug: str, row: dict) -> None:
             raise ValueError("the spec is not a mapping")
     except Exception as e:                      # noqa: BLE001 - YAML, OS or shape errors: a card, never a crash
         return card("the variation spec could not be read", e)
+    notice = ""
+    todo = st.session_state.get("pz_live_todo")
+    if todo and todo[0] == slug:                # E1b: once per page load; the URL is rewritten without it
+        st.session_state["pz_live_todo"] = None
+        notice = variants_view.apply_live(ROOT, slug, todo[1], todo[2])
     try:
         pt = load_page_types(ROOT)
         interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
@@ -642,7 +647,8 @@ def personalisation_section(slug: str, row: dict) -> None:
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None)
+                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,
+                                      live=live_segments(ROOT, slug))
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
                                              build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
                                              live=live_segments(ROOT, slug))
@@ -650,6 +656,8 @@ def personalisation_section(slug: str, row: dict) -> None:
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
         return card("the personalisation view could not be built", e)
     st.html(variants_view.map_html(m))
+    if notice:
+        st.html(f"<p class='wb-notrun'>{escape(notice)}</p>")  # html-safe: escaped
     left, right = st.columns(2, gap="medium")
     with left:
         st.html(variants_view.conditions_html(cond, variants_view.arms_html(
@@ -2289,7 +2297,9 @@ if not st.session_state.get("_nav_from_url"):
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
-                            pz_view=nav["view"], pz_arm=nav["arm"])
+                            pz_view=nav["view"], pz_arm=nav["arm"],
+                            pz_live_todo=((nav["page"], nav["live"] or nav["unlive"], bool(nav["live"]))
+                                          if nav["page"] and (nav["live"] or nav["unlive"]) else None))
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
