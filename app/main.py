@@ -2131,7 +2131,7 @@ def trust_section() -> None:
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
     st.title("The user describes the page and marks it live. AI helpers (agents) do the rest, "
-             "write down why, and stop only for exceptions.")
+             "write down why, and ask only for exceptions.")
     st.caption("Publish is local: no content system (CMS) is connected, nothing goes to iu.de.")
     case_answer_box()
     # every section below the slides folds away, one-line summary in its title (the user
@@ -2155,7 +2155,8 @@ def how_it_works_screen() -> None:
                    "the page (a programme needs no iu.de page). Key facts (top facts) still "
                    "missing show as gaps on the page and as ONE card that asks you for each; your "
                    "answers become brief facts, empty ones stay gaps (left empty). Every issue "
-                   "is resolved or accepted with your reason; then the page is released.")
+                   "is resolved or accepted with your reason (fact errors can't be accepted), or a "
+                   "missing key fact is settled by a link you approve; then the page is released.")
         with st.container(key="wb-pipeline"):
             st.graphviz_chart(loop_view.overview_dot(marked))
         step_evals_table()

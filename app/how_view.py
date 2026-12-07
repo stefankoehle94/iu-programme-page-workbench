@@ -99,13 +99,15 @@ INPUT_NEEDED = [
     {"title": "Answer the missing-facts card",
      "text": "When key facts (top facts) are still missing after research, the system still writes "
              "and checks the page (the missing facts show as gaps, never guessed) and lists one card "
-             "that asks for each missing IU fact; empty answers stay gaps (left empty). Every "
-             "issue on the page is then resolved or accepted with your reason; when none is open "
+             "that asks for each missing IU fact; empty answers stay gaps (left empty). Pasting "
+             "the link of a page that states the fact and approving it also settles the gap, with "
+             "no new run; the page states nothing new from it. Every issue on the page is then "
+             "resolved or accepted with your reason (fact errors can't be accepted); when none is open "
              "the page is released without a rebuild.",
      "points_to": ("pipeline.step_gates", "missing_fact_fields")},
     {"title": "Answer a stop card",
-     "text": "One question when the write-and-check cycle (loop) is stuck, for example upload the "
-             "page that shows a fact, or accept a gap.",
+     "text": "One question when the write-and-check cycle (loop) is stuck, for example paste the "
+             "link of the page that shows a fact and approve it, or accept a gap.",
      "points_to": ("pipeline.build.stop_card", "stop_card")},
     {"title": "Mark it live",
      "text": "Publish this version. On this computer only: no content system (CMS) is connected.",
@@ -439,7 +441,12 @@ def rules_md(cfg: dict) -> str:
         "- **Different approach.** Each time the same problems come back, the AI fixer (reviser) "
         "gets one more try with the whole page open and may leave out a less important check that "
         "keeps clashing. Only if the same problems come back after that does the cycle stop and "
-        "ask.")
+        "ask.\n"
+        "- **Code settles what it can, without inventing.** A frequent question no fact answers "
+        "leaves as a gap; an outside fact gets its publisher added (laut …); a flagged opening "
+        "line for a visitor interest is dropped, and a flagged default one becomes a plain "
+        "question; a fact cited twice and a flagged sentence in a role card are taken out. A "
+        "programme name next to „…studium“ is only a style note.")
 
 
 def step_line(label: str, why: str) -> str:

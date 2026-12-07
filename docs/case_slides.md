@@ -32,13 +32,16 @@ convincing programme pages.**
 
 ## The build-and-check loop
 graphic: build_loop
-**Every page goes through the same write-and-check cycle until it passes.**
+**Every page goes through the same write-and-check cycle until it passes or asks a person.**
 - Facts first: research saves the iu.de pages, and an AI reads out each fact with a word-for-word
   quote (extractor). [built] (pipeline/facts.py, pipeline/fact_decide.py)
 - One AI writes the page (writer); automatic checks and a second AI reviewer (judge) test it; a
   third AI fixes only what failed (reviser). A safety check undoes any fix that breaks something
   else (regression guard). Up to {max_rounds} rounds. [built] (pipeline/build/fix_loop.py,
   config/settings.yaml)
+  - Code settles what it can without inventing (a question no fact answers stays a gap); a person
+    resolves or accepts the rest, never a fact error. [built] (pipeline/build/loop.py,
+    pipeline/build/issues.py, config/settings.yaml)
 - Before release, a new AI reviewer reads the whole page once more (fresh check). [built]
   (pipeline/build/agents.py)
 - Tests on the system itself (evals): every check must catch a deliberately wrong page (planted

@@ -443,7 +443,7 @@ AGENT_FAILS = {
               "s, then the build ends with the error shown on the page's Workbench view."),
     "reviser": ("pipeline/build/agents.py", "Same as the writer: one retry after "
                 "{retry_pause} s, then the build ends with the error shown on the page's Workbench "
-                "view. A page-speed fix that fails mid-way restores the earlier page."),
+                "view."),
     "fresh_check": ("pipeline/build/agents.py", "Same as the writer: one retry after "
                     "{retry_pause} s, then the build ends with the error shown on the page's Workbench view."),
 }
@@ -784,6 +784,7 @@ def personalisation_text(spec: dict | None = None, page_types: dict | None = Non
         "per interest from those facts, code applies the order rules, and the checks run on each "
         "reachable view (interest × stage), never on all alternatives at once. The server "
         "serves a personalised interest only when it is listed live; otherwise the default page. "
+        "Nothing in the Workbench lists versions as live today; its preview shows every version. "
         f"The user approving a winner is planned ({PLAN_D}).",
         f"**What is stored.** {built} of {n_levels} data levels are built, from least to most "
         "personal (picture below). Nothing is written to the browser before the visitor says "
