@@ -131,7 +131,7 @@ def test_screen_order_and_content(root):  # noqa: F811
     checks = _first(items, "The checks")
     trust = _first(items, "Why you can trust it")
     pers = _first(items, "4 · Personalisation")
-    assert case < you < agents < p1 < loop < p2 < checks < pers < trust
+    assert case < you < agents < p1 < p2 < loop < checks < pers < trust   # section 2: picture, then the steps
     from app import how_view as hv
     slides = {make() for make in hv.GRAPHICS.values()}
     own = [c for c in at.get("graphviz_chart") if c.proto.spec not in slides]

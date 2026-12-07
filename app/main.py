@@ -1968,33 +1968,44 @@ def how_it_works_screen() -> None:
              "write down why, and stop only for exceptions.")
     st.caption("Publish is local: no content system (CMS) is connected, nothing goes to iu.de.")
     case_answer_box()
-    input_and_agents()
+    # every section below the slides folds away, one-line summary in its title (the user
+    # 2026-12-07: "the how it works area is hard to read make sections collapsable")
+    agents = _load_yaml(ROOT / "config" / "models.yaml").get("agents") or {}
+    with st.expander(f"What the user does and the AI helpers: {len(how_view.INPUT_NEEDED)} "
+                     f"inputs, {len(how_view.agent_rows(agents))} agents"):
+        input_and_agents()
     runs = running_builds()
     labels = loop_view.loop_parts()[0]
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
                if runs else "No build is running.")
     marked = {s for _, s in runs}
-    st.subheader("1 · From request to live page")
-    st.caption("The whole system (pipeline) in one row. Each step is done once. After each step "
-               "before Write, an automatic check asks: is this good enough to go on? A step is "
-               "done again only after something changed: Facts, whose research looks only for the "
-               "missing facts on new sources. Research never stops the build: a programme needs no "
-               "iu.de page. Key facts (top facts) still missing: the build stops before Write with "
-               "ONE card that asks you for each; your answers become brief facts, empty ones stay "
-               "gaps (left empty), and the build goes on.")
-    with st.container(key="wb-pipeline"):
-        st.graphviz_chart(loop_view.overview_dot(marked))
-    step_evals_table()
-    build_loop_explained()
-    st.subheader("2 · How a page is written and checked")
-    st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
-    with st.container(key="wb-loop"):
-        st.graphviz_chart(loop_view.loop_dot(marked))
-    st.caption("Bold arrows are the cycle: automatic checks, safety check, decision, AI fixer, and "
-               "back to the checks. Dashed arrows leave it.")
-    checks_list()
-    personalisation_how()
-    trust_section()
+    with st.expander("1 · From request to live page: the steps and how each is checked"):
+        st.subheader("1 · From request to live page")
+        st.caption("The whole system (pipeline) in one row. Each step is done once. After each step "
+                   "before Write, an automatic check asks: is this good enough to go on? A step is "
+                   "done again only after something changed: Facts, whose research looks only for "
+                   "the missing facts on new sources. Research never stops the build: a programme "
+                   "needs no iu.de page. Key facts (top facts) still missing: the build stops before "
+                   "Write with ONE card that asks you for each; your answers become brief facts, "
+                   "empty ones stay gaps (left empty), and the build goes on.")
+        with st.container(key="wb-pipeline"):
+            st.graphviz_chart(loop_view.overview_dot(marked))
+        step_evals_table()
+    with st.expander(f"2 · How a page is written and checked: the cycle, up to "
+                     f"{create_max_rounds()} rounds"):
+        st.subheader("2 · How a page is written and checked")
+        st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
+        with st.container(key="wb-loop"):
+            st.graphviz_chart(loop_view.loop_dot(marked))
+        st.caption("Bold arrows are the cycle: automatic checks, safety check, decision, AI fixer, "
+                   "and back to the checks. Dashed arrows leave it.")
+        build_loop_explained()
+    with st.expander("3 · The checks: what each one does and why, most important first"):
+        checks_list()
+    with st.expander("4 · Personalisation: how the page adapts to the visitor"):
+        personalisation_how()
+    with st.expander("Why you can trust it: the tests on the system itself"):
+        trust_section()
 
 
 def personalisation_how() -> None:
