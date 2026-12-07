@@ -8,7 +8,7 @@ config/settings.yaml, config/models.yaml, docs/case_slides.md and docs/loop_proo
                            is missing or unreadable; slides are split at "## "
   slide_text(markdown)     the slide as shown: labels and file paths in parentheses removed,
                            {interests} {stages} {top_facts} filled in from config
-  GRAPHICS / flow_html     the pictures a slide names with "graphic: <key>": Workbench chips, names from code
+  GRAPHICS                 the pictures a slide names with "graphic: <key>": small Graphviz loops, names from code
   case_block_enabled(s)    config/settings.yaml how_it_works.case_block (default: shown)
   agent_rows(models)       one dict per agent: job, why, model, evals, failure
   step_eval_rows()         [(step label, [(name, what, path, when)])] for every create step
@@ -210,8 +210,9 @@ def slide_fill() -> dict[str, str]:
     spec = load_yaml(ROOT / "config" / "personalisation.yaml")
     top = (load_yaml(ROOT / "config" / "settings.yaml") or {}).get("top_facts") or []
     words = lambda keys, labels: ", ".join(labels.get(k, k) for k in keys)    # noqa: E731
+    rounds = (load_yaml(ROOT / "config" / "settings.yaml") or {}).get("max_rounds")
     return {"interests": words(spec["interests"], INTEREST_LABELS), "stages": ", ".join(spec["stages"]),
-            "top_facts": words(top, TOP_FACT_LABELS)}
+            "top_facts": words(top, TOP_FACT_LABELS), "max_rounds": str(rounds)}
 
 
 def slide_text(body: str) -> str:
@@ -222,21 +223,75 @@ def slide_text(body: str) -> str:
     return text
 
 
-# The slide pictures: rows of Workbench chips (app/theme.py .wb-slideflow / .wb-chip), every name read
-# from code or config so a picture follows the system. kind: "you" = the user acts, "agent" = an
-# agent or code step, "planned" = not built yet (dashed, like a not-built step elsewhere).
-def _how_items() -> list[tuple[str, str, str]]:
-    """You ask → AI helpers research → AI helpers write and check → you approve. Step and agent
-    names come from pipeline.create and app.loop_view, so the picture follows the code."""
+# The slide pictures (the user 2026-12-07: "show the loops, evals and multi-agent system", "easy to
+# read", "not as wide as the screen"): small Graphviz loops in the Workbench colours
+# (app/theme.py FALLBACK / templates/page.css). Names come from code and config, so a picture
+# follows the system: the agents from app.loop_view.AGENT_NODE, the stages and entry channels
+# from config/personalisation.yaml, max rounds from config/settings.yaml.
+_PERSON = 'style="rounded,filled", fillcolor="#00f9ff", color="#1d1d1f", penwidth=1.5'
+_AGENT = 'style="rounded,filled", fillcolor="#ffffff", color="#59595e"'
+_PLANNED = 'style="rounded,dashed", fillcolor="#ffffff", color="#59595e", fontcolor="#59595e"'
+_NOTE = 'shape=note, style="filled", fillcolor="#f3f3f5", color="#d9d9dd", fontsize=11'
+
+
+def _dot(rankdir: str, body: list[str]) -> str:
+    return "\n".join(["digraph g {", f"  rankdir={rankdir}; nodesep=0.35; ranksep=0.45; bgcolor=transparent;",
+                      '  node [shape=box, fontname="Helvetica", fontsize=12, margin="0.12,0.06", '
+                      'color="#59595e"];',
+                      '  edge [fontname="Helvetica", fontsize=10, color="#59595e", fontcolor="#59595e"];',
+                      *body, "}"])
+
+
+def _n(key: str, label: str, style: str) -> str:
+    return f'  "{key}" [label="{label}", {style}];'
+
+
+def _agent(name: str) -> str:
+    """An agent's name as the loop's code calls it, in brackets after the plain job."""
     from app.loop_view import AGENT_NODE
-    from pipeline.create import STEP_LABEL, STEP_ORDER
-    steps = " → ".join(STEP_LABEL[s] for s in STEP_ORDER if s != "write")
-    loop = " · ".join(a.replace("_", " ") for a, node in AGENT_NODE.items()
-                      if node in ("write", "checks", "revise"))
-    return [("You ask", "page request in the chat", "you"),
-            ("AI helpers research", steps, "agent"),
-            ("AI helpers write and check", f"writing, reviewing, fixing ({loop})", "agent"),
-            ("You approve", "only exceptions, then Publish (mark it live)", "you")]
+    assert name in AGENT_NODE, name          # a renamed agent fails the drift test, never silently
+    return name.replace("_", " ")
+
+
+def big_loop_dot() -> str:
+    """Two rows that close into a loop: what is built on top, the planned return path below."""
+    return _dot("TB", [
+        _n("ask", "Request\\n(person, in the chat)", _PERSON),
+        _n("build", "Research, write, check\\n(AI helpers)", _AGENT),
+        _n("ok", "Approve exceptions\\nand go live (person)", _PERSON),
+        _n("live", "Live page", _AGENT),
+        _n("data", "Data from visitors", _PLANNED),
+        _n("improve", "Improve and test", _PLANNED),
+        '  { rank=same; ask; build; ok; live; }',
+        '  { rank=same; improve; data; }',
+        '  ask -> build -> ok -> live [penwidth=1.5];',
+        '  live -> data [style=dashed];',
+        '  improve -> data [style=dashed, dir=back];',
+        '  build -> improve [style=dashed, dir=back];'])
+
+
+def build_loop_dot() -> str:
+    """Top row: facts, write, check, final read. Bottom row: the fix loop under the checks, the
+    evals note and the person at the end."""
+    rounds = int((load_yaml(ROOT / "config" / "settings.yaml") or {}).get("max_rounds", 0))
+    return _dot("TB", [
+        _n("facts", f"Read facts\\n({_agent('extractor')})", _AGENT),
+        _n("write", f"Write the page\\n({_agent('writer')})", _AGENT),
+        _n("check", f"Checks + AI reviewer\\n({_agent('judge')})", _AGENT),
+        _n("fresh", f"Final read\\n({_agent('fresh_check')})", _AGENT),
+        _n("fix", f"Fix what failed\\n({_agent('reviser')})", _AGENT),
+        _n("guard", "Safety check\\n(regression guard)", _AGENT),
+        _n("ok", "Person approves,\\ngoes live", _PERSON),
+        _n("evals", "Evals: every check must\\ncatch a wrong page; new AI\\ninstructions pass test pages", _NOTE),
+        '  { rank=same; facts; write; check; fresh; }',
+        '  { rank=same; evals; fix; guard; ok; }',
+        '  facts -> write -> check;',
+        '  check -> fresh [label="all pass"];',
+        '  fresh -> ok;',
+        '  check -> fix [label="failed", penwidth=2];',
+        '  fix -> guard [penwidth=2];',
+        f'  check -> guard [dir=back, label="again, max {rounds}", penwidth=2];',
+        '  evals -> write [style=dotted, arrowhead=none];'])
 
 
 # plain words for the personalisation config keys the journey picture shows (a test fails on a
@@ -244,49 +299,58 @@ def _how_items() -> list[tuple[str, str, str]]:
 ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
                "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
                "model_ad": "a study-model ad", "brand_search": "a search for IU",
-               "known_lead": "a contact IU already knows (known lead)", "cost_table_opened": "opened the costs",
+               "known_lead": "a known contact (lead)", "cost_table_opened": "opened the costs",
                "model_link_opened": "opened a study model", "finder_finished": "finished the study finder"}
 SECOND_WORDS = {"brochure": "brochure button", "advisor": "advisor button",
                 "none": "only Studienplatz sichern"}
 
 
-def _journey_items() -> list[tuple[str, str, str]]:
-    """One chip per stage in config/personalisation.yaml: how a visitor arrives, what the page
-    shows them, and what moves them on to the next stage."""
+def journey_dot() -> str:
+    """Entry channels (config stage_rules.start) on the left, the stages in a row, what moves a
+    visitor on (stage_rules.moves_up), and the second button each stage shows."""
     spec = load_yaml(ROOT / "config" / "personalisation.yaml") or {}
     rules = (spec.get("signals") or {}).get("stage_rules") or {}
-    out = []
-    for stage, rule in (spec.get("stages") or {}).items():
-        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items()
-                if v == stage and k != "none"][:2]
-        moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
+    stages = list((spec.get("stages") or {}).items())
+    body = []
+    for i, (stage, rule) in enumerate(stages):
         second = str((rule or {}).get("secondary") or "none")
-        lines = (["from " + " or ".join(came)] if came else []) \
-            + (["or after: " + " / ".join(moved)] if moved else []) \
-            + ["page shows: " + SECOND_WORDS.get(second, second)]
-        out.append((stage.capitalize(), "\n".join(lines), "agent"))
-    return out
+        body.append(_n(f"s:{stage}", f"{stage.capitalize()}\\n{SECOND_WORDS.get(second, second)}", _AGENT))
+        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items()
+                if v == stage and k != "none"]
+        if came:
+            body.append(_n(f"in:{stage}", "\\n".join(came), _NOTE))
+            body.append(f'  "in:{stage}" -> "s:{stage}" [style=dashed];')
+        if i:
+            moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
+            label = " / ".join(moved)
+            body.append(f'  "s:{stages[i - 1][0]}" -> "s:{stage}" [penwidth=2'
+                        + (f', label="{label}"' if label else "") + "];")
+    body.append("  { rank=same; " + " ".join(f'"s:{st}";' for st, _ in stages) + " }")
+    return _dot("TB", body)
 
 
-def _data_items() -> list[tuple[str, str, str]]:
-    return [("Page live", "Publish (mark it live)", "you"),
-            ("Update cycle (refresh loop)", "rebuilds what changed", "agent"),
-            ("Tracker", "planned", "planned"),
-            ("A/B tests (two versions compared)", "planned", "planned"),
-            ("You pick the winner", "planned", "planned")]
+def data_loop_dot() -> str:
+    """Top: the refresh loop (built). Below: the planned learning loop through the live page."""
+    return _dot("TB", [
+        _n("change", "iu.de or an official\\nsource changes", _AGENT),
+        _n("rebuild", "Rebuild from new facts,\\ncheck again", _AGENT),
+        _n("ok", "Person approves", _PERSON),
+        _n("live", "Live page", _AGENT),
+        _n("track", "Tracking", _PLANNED),
+        _n("ab", "A/B test", _PLANNED),
+        _n("win", "Person picks\\nthe winner", _PLANNED),
+        '  { rank=same; change; rebuild; ok; live; }',
+        '  { rank=same; win; ab; track; }',
+        '  change -> rebuild -> ok -> live [penwidth=1.5];',
+        '  change -> live [dir=back, label="daily check", constraint=false];',
+        '  live -> track [style=dashed];',
+        '  ab -> track [style=dashed, dir=back];',
+        '  win -> ab [style=dashed, dir=back];',
+        '  ok -> win [style=dashed, dir=back];'])
 
 
-GRAPHICS = {"how": _how_items, "journey": _journey_items, "data_loop": _data_items}
-
-
-def flow_html(items: list[tuple[str, str, str]]) -> str:
-    """One row of chips joined by arrows; all text escaped."""
-    from html import escape
-    cls = {"you": "wb-chip wb-you", "agent": "wb-chip", "planned": "wb-chip wb-nb"}
-    chips = [f'<div class="{cls.get(k, "wb-chip")}"><b>{escape(t)}</b>'  # html-safe: class from a fixed map, text escaped
-             f'<span>{"<br>".join(escape(x) for x in sub.split(chr(10)))}</span></div>'  # html-safe: every part escaped
-             for t, sub, k in items]
-    return '<div class="wb-slideflow">' + '<i class="wb-arrow">→</i>'.join(chips) + "</div>"
+GRAPHICS = {"big_loop": big_loop_dot, "build_loop": build_loop_dot, "journey": journey_dot,
+            "data_loop": data_loop_dot}
 
 
 def tier_name(tier: str) -> str:

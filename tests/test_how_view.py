@@ -133,53 +133,53 @@ def test_every_graphic_key_in_the_doc_is_drawn():
     keys = [g for _, _, g in how_view.case_slides() if g]
     assert keys and set(keys) <= set(how_view.GRAPHICS)
     for make in how_view.GRAPHICS.values():
-        items = make()
-        assert len(items) >= 3 and all(k in {"you", "agent", "planned"} for _, _, k in items)
+        dot = make()
+        assert dot.startswith("digraph") and "->" in dot
 
 
-def test_the_how_picture_follows_the_code(monkeypatch):
-    from pipeline import create
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
-    for s in create.STEP_ORDER:
-        assert (create.STEP_LABEL[s] in steps) == (s != "write"), s
-    monkeypatch.setattr(create, "STEP_ORDER", ("research", "facts", "write"))      # plant: a step goes
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
-    assert "Images" not in steps and "Facts" in steps
-    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers write and check"]
-    assert "writer" in loop and "reviser" in loop
+def test_every_graphic_is_valid_graphviz():
+    graphviz = pytest.importorskip("graphviz")
+    for make in how_view.GRAPHICS.values():
+        assert graphviz.Source(make()).pipe(format="svg")
 
 
-def test_the_journey_picture_reads_the_stages_from_config():
+def test_the_build_loop_picture_names_every_loop_agent_and_the_round_cap():
+    dot = how_view.GRAPHICS["build_loop"]()
+    for agent, node in loop_view.AGENT_NODE.items():
+        if agent != "request_agent":
+            assert f"({agent.replace('_', ' ')})" in dot, agent
+    rounds = load_yaml(how_view.ROOT / "config" / "settings.yaml")["max_rounds"]
+    assert f"max {rounds}" in dot and "dir=back" in dot     # drawn as a loop back to the checks
+
+
+def test_plant_a_renamed_agent_breaks_the_picture(monkeypatch):
+    monkeypatch.setattr(loop_view, "AGENT_NODE", {k: v for k, v in loop_view.AGENT_NODE.items()
+                                                  if k != "reviser"})
+    with pytest.raises(AssertionError):
+        how_view.GRAPHICS["build_loop"]()
+
+
+def test_the_journey_picture_reads_stages_and_channels_from_config():
     spec = how_view.load_yaml(how_view.ROOT / "config" / "personalisation.yaml")
-    items = how_view.GRAPHICS["journey"]()
-    assert [t.lower() for t, _, _ in items] == list(spec["stages"])
+    dot = how_view.GRAPHICS["journey"]()
+    for stage in spec["stages"]:
+        assert f'"s:{stage}"' in dot and stage.capitalize() in dot
     rules = spec["signals"]["stage_rules"]
     for key in [*rules["start"], *rules["moves_up"]]:              # every channel/event has words
         assert key in how_view.ENTRY_WORDS, key
     for rule in spec["stages"].values():
         assert rule["secondary"] in how_view.SECOND_WORDS
-    deciding = dict((t, s) for t, s, _ in items)["Deciding"]
-    assert "an email" in deciding and "Studienplatz sichern" in deciding
-
-
-def test_flow_html_escapes_text():
-    html = how_view.flow_html([("<b>x</b>", "a & b", "agent"), ("y", "z", "planned")])
-    assert "<b>x</b></b>" not in html and "&lt;b&gt;x&lt;/b&gt;" in html and "a &amp; b" in html
-    assert "wb-nb" in html and html.count("wb-arrow") == 1
+    assert "an AI chat" in dot and "Studienplatz sichern" in dot
 
 
 def test_a_slide_shows_its_picture_and_an_unknown_key_none(root, monkeypatch, tmp_path):  # noqa: F811
-    def flows(at):
-        return sum('class="wb-slideflow"' in str(h.proto.body) for h in at.get("html"))
     at = _run(screen="how")
-    assert flows(at) == 0                                           # slide 1 has no picture
-    at.button(key="case_next").click().run()                        # slide 2 has the "how" picture
-    assert flows(at) == 1
+    other = len(at.get("graphviz_chart"))              # slide 1 has a picture, plus the screen's two
     doc = tmp_path / "s.md"
     doc.write_text("## One\ngraphic: nope\n- text\n", "utf-8")
     assert how_view.case_slides(doc) == [("One", "- text", "nope")]
     monkeypatch.setattr(how_view, "CASE_DOC", doc)
-    assert flows(_run(screen="how")) == 0
+    assert len(_run(screen="how").get("graphviz_chart")) == other - 1
 
 
 def test_screen_with_missing_doc_says_so_once_and_does_not_crash(root, monkeypatch, tmp_path):  # noqa: F811
@@ -363,7 +363,7 @@ def test_how_it_works_speaks_neutrally(root):  # noqa: F811
     for title, body, graphic in how_view.case_slides():
         texts += [title, how_view.slide_text(body)]
         if graphic:
-            texts += [" ".join(item) for item in how_view.GRAPHICS[graphic]()]
+            texts += [how_view.GRAPHICS[graphic]()]
     texts += [loop_view.loop_dot(), loop_view.overview_dot()]
     assert first_person_lines(texts) == []
 

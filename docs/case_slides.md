@@ -12,35 +12,52 @@
      interest and stage in config/personalisation.yaml is named here. Future things are worded
      plainly in the text ("planned:", "next:"). -->
 
-## What was asked and the solution
-- What was asked: programme detail pages (text and images) for five bachelor programmes, built from
-  the public iu.de pages; make the journey personal; show how the work was done. [given]
-- The solution, a proposed approach based on the data available now: several AI helpers, each with
-  one job, working together in one system (a multi-agent Python pipeline). It uses writing rules
-  (style guides), word lists (glossaries), IU's principles, rules for being found in Google (SEO
-  rules) and clear automatic checks to produce pages that can go out quickly. [built]
-  (docs/style_guide.md, docs/glossary.yaml, docs/seo_rules.md, docs/principles.md)
-- Then the pages are tracked: page live, data comes in, performance is watched, maybe A/B tests
-  (two versions shown to different visitors, to see which works better). Planned: the tracker and
-  the tests. [planned]
-  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
-## How the pages are made
-graphic: how
-- Several AI helpers (agents), each with one job. [built] (app/loop_view.py, config/models.yaml)
-- Four kinds of checks, most important first: [built] (config/build.yaml, config/check_why.yaml)
-  - Must-pass rules (hard gates): nothing invented, informal "Du", no pressure, prices labelled.
-    Why: trust; a misleading page costs more than it earns. [given]
-  - Facts: every sentence fully backed, a final read-through by a new AI (fresh check). Why: more
-    qualified sign-ups. [given]
-  - Style guide: tone, plain words, one next step. Why: more people take the next step. [given]
-  - Being found in Google (SEO): keywords, title, search-result text. Why: not the main driver today, but
-    optimised for it allows a higher ROI yield. [given]
-- Each check is proven first with a deliberately wrong page (planted error). Any programme or page
-  type is a setting (config); today only the overview exists. [built] (pipeline/build/evals.py,
-  config/programmes.yaml, config/page_types.yaml)
+## The task and the solution
+graphic: big_loop
+**A system that builds trustworthy, personalised and convincing programme pages.**
+- The task: pages for 5 IU bachelor programmes, built from public iu.de content and personal to
+  each visitor's journey. [given]
+- The solution: several AI helpers (agents) research, write and check every page in a fixed
+  order of steps (pipeline, in plain Python). Pages can adapt to the visitor's question, and the
+  same system can build other page types. [built] (pipeline/create.py, pipeline/build/fix_loop.py,
+  config/page_types.yaml)
+- A person is needed only for the request, for exceptions the checks can't settle, and for going
+  live (human in the loop). [built] (app/how_view.py, pipeline/build/stop_card.py)
+- Later: data from live pages steers personalisation and A/B tests. Not part of the prototype
+  yet. [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
+
+## The build-and-check loop
+graphic: build_loop
+**Every page goes through the same write-and-check cycle until it passes.**
+- Facts first: research saves the iu.de pages, and an AI reads out each fact with a word-for-word
+  quote (extractor). [built] (pipeline/facts.py, pipeline/fact_decide.py)
+- One AI writes the page (writer); automatic checks and a second AI reviewer (judge) test it; a
+  third AI fixes only what failed (reviser). A safety check undoes any fix that breaks something
+  else (regression guard). Up to {max_rounds} rounds. [built] (pipeline/build/fix_loop.py,
+  config/settings.yaml)
+- Before release, a new AI reviewer reads the whole page once more (fresh check). [built]
+  (pipeline/build/agents.py)
+- Tests on the system itself (evals): every check must catch a deliberately wrong page (planted
+  error), and a change to the AI instructions must pass fixed test pages before it is used.
+  [built] (pipeline/build/evals.py, pipeline/build/prompt_gate.py)
+
+## What gets checked, and why it pays off
+**Four kinds of checks, most important first.**
+- Must-pass rules (hard gates): nothing invented, informal "Du", no pressure, prices labelled.
+  Why: trust; a misleading page costs more than it earns. [given]
+- Facts: every sentence backed, a final read-through. Why: more qualified sign-ups. Style guide:
+  plain words, one clear next step. Why: more people take that step. [given]
+- Being found in Google (SEO): keywords, title, search-result text. Why: not the main driver
+  today, but a higher ROI yield once optimised. [given] Keywords come with real monthly Google
+  search volumes and a search intent (looking for information, comparing, ready to apply); only
+  keywords a fact can back are used, e.g. „soziale arbeit studieren ohne abitur" (390 searches a
+  month). [built] (pipeline/keywords/service.py, pipeline/keywords/dataforseo.py)
+- Every check is first tested on a deliberately wrong page, so it is proven to catch errors.
+  [built] (pipeline/build/evals.py)
 
 ## Principles
+**Five rules from IU, three added.**
 - IU's five principles, from the case brief (reworded): [given] (docs/principles.md)
   1. No fact is invented: every claim on a page traces to a source.
   2. Prospects are addressed in German, informally (Du), in plain words.
@@ -49,61 +66,44 @@ graphic: how
   5. Only public data is used; no real personal data.
 - Added: rules for being found in Google (SEO rules). [built] (docs/seo_rules.md)
 - Added: a style guide (writing rules) and a glossary (a word list). [built] (docs/style_guide.md, docs/glossary.yaml)
-- Added: a missing fact is a gap (left empty), never filled in. [built] (docs/principles.md)
+- Added: a missing fact stays empty (a gap), never guessed. [built] (docs/principles.md)
 
 ## Assumptions
-There is no traffic data yet; seeing it is important for clear decisions. Based on what is known,
-these are the assumptions.
-- People deciding what to study search the programme or the field, or ask an AI chat, not "IU".
-  The page must answer those questions very well. [given]
-- One overview page per programme. iu.de is the main source; outside facts need an official
-  source; a missing fact is a gap (left empty). [given] Enforced in code. [built]
-  (docs/fact_model.md, docs/principles.md)
-- The AI helpers decide and write down why (log), and the user handles only exceptions; ordinary
-  code (plain Python) works for any programme. [given] Logged and tested. [built]
-  (pipeline/decisions.py, tests/test_programme_agnostic.py, config/programmes.yaml)
-- Pages are saved as structured data (one JSON file per page, a simple data format), so a content
-  system (CMS) that has no fixed website design (a headless CMS, e.g. Storyblok, Contentful) can
-  take them in easily. [given]
+**No traffic data yet, so these are the working assumptions.**
+- People search for a subject or ask an AI chat, not for "IU". The page must answer their
+  questions best. [given]
+- One overview page per programme; iu.de is the main source; outside facts need an official
+  source. [given] Enforced in code. [built] (docs/fact_model.md, docs/principles.md)
+- AI decides and records why; a person handles exceptions. It works for any programme. [given]
+  Logged and tested. [built] (pipeline/decisions.py, tests/test_programme_agnostic.py,
+  config/programmes.yaml)
+- Pages are stored as structured data (one data file per page), so a content system (CMS, e.g.
+  Storyblok or Contentful) can take them in. [given]
 
-## Who the page is for and their journey
+## The visitor's journey
 graphic: journey
-- People deciding what and where to study. They start with a question on Google, in an ad or an
-  AI chat, not with "IU". [given] Every page answers the top facts ({top_facts}). [built]
-  (config/settings.yaml)
-- Their question sets the interest: opening line, first section, study-model order and tool
-  change. The stage (how far they are in deciding) sets the second button. Facts and the main
-  button never change. [built]
-  (config/personalisation.yaml, pipeline/personalise/resolve.py)
-  - Interests: {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
-- Every version is checked before release. The test server shows each visitor the version for
-  the link they came from, once that version is switched on; otherwise the default page. A
-  cookie banner with equal Ja and Nein; nothing is stored before „Ja". [built] (pipeline/personalise/view_checks.py, pipeline/serve/server.py,
-  pipeline/personalise/live.py, templates/personalise.js)
-- Planned: tracking, and tests where a personalised view must beat the default page. [planned]
-  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
+**The same page adapts to the visitor's question and stage.**
+- Where the visitor comes from sets the starting stage: a Google search starts at exploring, an
+  AI chat or a cost search at comparing, an email or a search for IU at deciding. The stage only
+  moves forward. [built] (config/personalisation.yaml)
+- The question sets the focus: an ad keyword or link such as „ohne Abitur" brings admission
+  first and changes the opening line, the study-model order and the tool. [built]
+  (config/personalisation.yaml, pipeline/personalise/place.py)
+  - Focus options (interests): {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
+- The stage sets the second button: brochure, then advisor, then none. Facts and the main button
+  „Studienplatz sichern" never change. Every version is checked, and the cookie banner gives Ja
+  and Nein equal weight. [built] (pipeline/personalise/resolve.py, pipeline/personalise/view_checks.py,
+  templates/personalise.js)
+- Planned: tracking, and tests where a personalised version must beat the default page.
+  [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
-## Data and improving over time
+## Data, improvement and success
 graphic: data_loop
-- Today: an update cycle (refresh loop), switched off by default, fetches old saved pages again
-  and rebuilds only the programmes whose sources changed. A released page is never replaced
-  silently. [built]
-  (pipeline/refresh.py, config/refresh.yaml)
-- Next: a keyword cycle (keyword loop) after go-live. Search data and page performance re-rank
-  keywords; every change is written down (logged). Design only. [planned] (docs/keyword_loop.md)
-- Next: a local tracker and A/B tests (two versions compared). Simulated visitors are labelled
-  SIMULATED, and the user approves every winner. [planned]
-  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
-- There is no traffic data yet; nothing in the code collects any today. [given]
-
-## Success metrics
-- Real pages live, and sign-ups of better quality, not just more brochure clicks. [given]
-- Most traffic is paid today (paid search ads, SEM). Being found in Google without paying (SEO)
-  matters at scale, so people can find the pages: keywords come from a keyword service where
-  no fact means no keyword. [given] [built]
-  (pipeline/keywords/service.py)
-- Checks that exist today: SEO health (the SEO checks and the Lighthouse check, Google's tool for
-  page speed and quality) and checks on every personalised view. [built] (config/lighthouse.yaml, pipeline/personalise/view_checks.py)
-- Other page types: only the programme overview exists. Study model, comparison and landing page
-  were cut in the reset of 2026-12-02 and may return. [built]
-  (config/page_types.yaml, docs/reset_checklist.md)
+**Live, measure, improve.**
+- Today: when a source changes (e.g. a new price on iu.de) or a dated fact expires, the page is
+  rebuilt from the updated facts, checked again and waits for approval. Search volumes are
+  re-checked after 30 days, with a spending cap. [built] (pipeline/refresh.py, config/refresh.yaml)
+- Next: A/B tests created automatically, tracking, and decisions based on real use; a person
+  approves every winner. [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Part D)
+- Success: more sign-ups of better quality. Paid search (SEM) brings traffic today; being found
+  in Google (SEO) and in AI answers (GEO) matters at scale and should be improved. [given]

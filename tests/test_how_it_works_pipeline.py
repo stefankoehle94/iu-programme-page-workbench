@@ -19,7 +19,10 @@ def _line(dot, node):
 
 
 def _charts(at):
-    return [c.proto.spec for c in at.get("graphviz_chart")]
+    """The screen's own pictures, without the case slide's picture."""
+    from app import how_view
+    slides = {make() for make in how_view.GRAPHICS.values()}
+    return [c.proto.spec for c in at.get("graphviz_chart") if c.proto.spec not in slides]
 
 
 def _running(root, prog=RUNNING):  # noqa: F811

@@ -132,5 +132,8 @@ def test_screen_order_and_content(root):  # noqa: F811
     trust = _first(items, "Why you can trust it")
     pers = _first(items, "4 · Personalisation")
     assert case < you < agents < p1 < loop < p2 < checks < pers < trust
-    assert len(at.get("graphviz_chart")) == 4   # pipeline, loop, personalisation, data levels
+    from app import how_view as hv
+    slides = {make() for make in hv.GRAPHICS.values()}
+    own = [c for c in at.get("graphviz_chart") if c.proto.spec not in slides]
+    assert len(own) == 4   # pipeline, loop, personalisation, data levels (the slide picture aside)
     assert not [h for h in at.html if "wb-routes" in h.proto.body]

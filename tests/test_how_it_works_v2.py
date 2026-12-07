@@ -358,6 +358,11 @@ def _sections():
     return [(t, b) for t, b, _ in how_view.case_slides()]
 
 
+def _slide(start: str) -> str:
+    """A slide's body by the start of its title (slides move; titles say what they hold)."""
+    return next(b for t, b in _sections() if t.startswith(start))
+
+
 def test_every_claim_in_the_case_doc_carries_a_label():
     assert len({h for h, _ in claim_items(_sections())}) == 7
     assert unlabelled_items(_sections()) == []
@@ -402,8 +407,8 @@ def test_every_sub_bullet_claim_carries_a_label():
     assert unlabelled_sub_bullets([("S", "- a [built]\n  - sub with no label")]) == ["- sub with no label"]
 
 
-def test_the_check_kinds_on_slide_two_follow_the_tiers_of_the_config():
-    slide = how_view.slide_text(_sections()[1][1])
+def test_the_check_kinds_slide_follows_the_tiers_of_the_config():
+    slide = how_view.slide_text(_slide("What gets checked"))
     names = [how_view.tier_name(t) for t in BUILD["loop"]["tiers"]]
     assert [slide.index(n + ":") for n in names] == sorted(slide.index(n + ":") for n in names)
 
@@ -413,7 +418,7 @@ def test_the_principles_slide_lists_all_five_principles():
     number as in the brief."""
     brief = (ROOT / "docs" / "principles.md").read_text("utf-8")
     principles = re.findall(r"^\d\. (.+)$", brief.split("## Our rules")[0], re.M)
-    slide = _sections()[2][1]
+    slide = _slide("Principles")
     assert len(principles) == 5 == len(re.findall(r"^  \d\. ", slide, re.M))
 
 
@@ -429,11 +434,11 @@ def test_every_file_the_case_doc_names_exists():
         assert _exists(p), p
 
 
-def test_every_interest_and_top_fact_has_a_plain_label_and_slide_five_shows_them():
+def test_every_interest_and_top_fact_has_a_plain_label_and_the_journey_slide_shows_them():
     spec = load_yaml(ROOT / "config" / "personalisation.yaml")
     assert set(spec["interests"]) <= set(how_view.INTEREST_LABELS)
     assert set(SETTINGS["top_facts"]) <= set(how_view.TOP_FACT_LABELS)
-    shown = how_view.slide_text(_sections()[4][1])
+    shown = how_view.slide_text(_slide("The visitor's journey"))
     for key in spec["interests"]:
         assert how_view.INTEREST_LABELS[key] in shown, key
     for key in spec["stages"]:

@@ -79,13 +79,7 @@ html,body,.stApp,[data-testid=stAppViewContainer],[data-testid=stHeader]{
 .wb-chip.wb-exc{background:var(--wb-error-light);border-color:var(--wb-error)}
 .wb-chip.wb-nb{color:var(--wb-muted);border:2px dashed var(--wb-gray-200);background:var(--wb-bg)}
 .wb-chip.wb-open{border-color:var(--wb-text)}
-.wb-chip.wb-you{background:var(--wb-accent-light);border-color:var(--wb-text)}
-.wb-slideflow{display:flex;align-items:stretch;gap:6px;margin:12px 0 4px}
-.wb-slideflow .wb-chip{flex:1 1 0;min-width:0;padding:10px 12px;background:var(--wb-bg);border-color:var(--wb-gray-200)}
-.wb-slideflow .wb-chip.wb-you{background:var(--wb-accent);border-color:var(--wb-text)}
-.wb-slideflow .wb-chip.wb-nb{border-color:var(--wb-gray-200)}
 .st-key-wb-case-nav [data-testid=stCaptionContainer],.st-key-wb-case-nav [data-testid=stCaptionContainer] p{margin:0;padding:0;line-height:1}
-.wb-arrow{align-self:center;font-style:normal;font-weight:700;color:var(--wb-text)}
 .wb-chip:hover{border-color:var(--wb-text)}
 .st-key-wb-pipeline,.st-key-wb-loop{overflow:auto;max-height:85vh;border:1px solid var(--wb-gray-200);border-radius:12px;padding:8px}
 .st-key-wb-pipeline [data-testid="stGraphVizChart"] svg,.st-key-wb-loop [data-testid="stGraphVizChart"] svg{width:100%!important;height:auto!important;max-width:100%!important}
