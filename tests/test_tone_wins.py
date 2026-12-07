@@ -57,12 +57,13 @@ def test_plant_keyword_only_fitting_as_a_label_is_skipped_not_missing(tmp_path):
     assert "keyword_minimum" not in rep["rounds"][-1]["failed"]
 
 
-def test_a_style_note_alone_never_blocks_but_still_skips_the_keyword(tmp_path):
+def test_a_style_note_alone_never_blocks_and_never_skips_a_keyword(tmp_path):
+    """Engineering call 2026-12-07: only a blocking finding may drop a must_appear keyword."""
     runner = ToneJudge(writer_outputs=[stiff_output()])
     result = run(runner, tmp_path=tmp_path, keyword_map=km(), max_rounds=4)
     assert runner.count("reviser") == 0 and result["status"] == "auto_released"
-    assert any(isinstance(k, dict) and k.get("keyword") == "kosten fernstudium monat"
-               for k in result["report"]["keywords_skipped"])
+    assert not [k for k in result["report"]["keywords_skipped"]
+                if isinstance(k, dict) and k.get("keyword") == "kosten fernstudium monat"]
 
 
 def test_reviser_is_told_the_rewrite_and_not_to_put_the_keyword_back(tmp_path):
@@ -96,7 +97,7 @@ def test_the_reviser_gets_a_style_note_as_a_note_not_a_failure(tmp_path):
     run(runner, tmp_path=tmp_path, keyword_map=km(), max_rounds=4)
     f = reviser_payloads(runner)[0]["failures"]
     assert f["tone_notes"][0]["id"] == "s3" and "Regulär kostet" in f["tone_notes"][0]["rewrite"]
-    assert "tone_rewrites" not in f and f["keywords_skipped_for_tone"]
+    assert "tone_rewrites" not in f and "keywords_skipped_for_tone" not in f
 
 
 def test_plant_tone_left_after_all_rounds_names_the_sentence_and_its_facts(tmp_path):

@@ -71,7 +71,9 @@ end_section: contact
 # heading, in heading_words, or in a map keyword of that section; else the plain heading stays.
 # The programme name inside a template is never inflected (the user 2026-12-07: "the names are
 # names and nothing should alter that"): every template reads correctly with the name as it is
-# (nominative, as an apposition: "im Studium Beispielfach"), never "in Beispielfach".
+# (nominative, as an apposition: "im Studium Beispielfach"), never "in Beispielfach". A heading
+# is exempt from the noun-chain rule (gate keyword_chain reads body sentences and the meta
+# description only), so "Studium {programme}" is fine here.
 # question_words: a deciding-question heading must start with one of these (gate "headings").
 heading_words: [welche, hat, in, im, mit, das, dem, nach, der, die, studium]
 question_words: [was, warum, wie, welche, welches, kann, ist, passt, wann, wo, wer, gibt, hat]

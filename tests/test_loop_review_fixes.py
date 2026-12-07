@@ -249,7 +249,7 @@ class ToneFindings(FakeRunner):
 
 def test_mf1_an_unjudged_round_does_not_make_unread_sentences_unchanged(tmp_path):
     jargon = with_sentence(out_with(BAD_NUMBER_KW), CAREER, text="Ganzheitliche Kompetenzen und Synergien.")
-    finding = {"rule": "jargon", "kind": "unsupported_claim", "id": "s5",
+    finding = {"rule": "no_pressure", "kind": "pressure", "id": "s5",     # sales words
                "evidence": "Ganzheitliche Kompetenzen", "fix": "Sag es einfacher."}
     runner = ToneFindings([finding], writer_outputs=[jargon], reviser_outputs=[good()])
     res = go(runner, tmp_path, max_rounds=2)

@@ -52,7 +52,7 @@ def test_plant_each_code_rule_fails_tone_voice_with_evidence(text, name):
 
 def test_plant_a_judge_finding_with_evidence_fails():
     r = check_tone_voice(GOOD, RULES, GLOSSARY, judge(
-        {"rule": "plain_words", "kind": "unsupported_claim", "id": "s2",
+        {"rule": "style", "kind": "unsupported_claim", "id": "s2",
          "evidence": "passt zu Deinem Alltag", "fix": "Sag konkret, wie."}))
     assert status(r) == "fail"
     f = next(f for f in r.input["findings"] if f["source"] == "judge")
@@ -166,7 +166,7 @@ def test_plant_short_evidence_inside_a_longer_word_is_dropped():
 def test_curly_quotes_and_entities_still_match_the_evidence():
     page = html("Das ist &bdquo;praxisnah&ldquo; und ganzheitlich&hellip;")
     r = check_tone_voice(page, RULES, GLOSSARY, judge(
-        {"rule": "jargon", "kind": "unsupported_claim", "id": "s1",
+        {"rule": "no_pressure", "kind": "pressure", "id": "s1",      # sales words
          "evidence": '"praxisnah" und ganzheitlich...', "fix": "x"}))
     assert status(r) == "fail", r.input["dropped"]
 

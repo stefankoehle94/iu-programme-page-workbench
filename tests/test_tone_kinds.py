@@ -150,10 +150,10 @@ def _with_text(page, text):
 
 
 def test_plant_a_patch_that_declines_the_name_is_caught():
-    assert tk.altered_name(NAME_PAGE, _with_text(NAME_PAGE, "Du lernst Sozialer Arbeit kennen."),
-                           NAME) == ["section:content"]
-    assert tk.altered_name(NAME_PAGE, _with_text(NAME_PAGE, "Du lernst soziale Arbeit kennen."),
-                           NAME) == ["section:content"]
+    assert tk.altered_name(NAME_PAGE, _with_text(NAME_PAGE, "Du lernst in Sozialer Arbeit viel."),
+                           NAME) == ["s1"]
+    assert tk.altered_name(NAME_PAGE, _with_text(NAME_PAGE, "Du lernst Sozialen Arbeit kennen."),
+                           NAME) == ["s1"]
 
 
 def test_a_patch_that_keeps_deletes_or_moves_the_name_is_fine():
@@ -166,6 +166,50 @@ def test_a_patch_that_keeps_deletes_or_moves_the_name_is_fine():
 def test_a_title_that_changed_the_name_is_caught():
     new = {**NAME_PAGE, "title": "Sozialer Arbeit studieren"}
     assert tk.altered_name(NAME_PAGE, new, NAME) == ["title"]
+
+
+def _one(name, before, after, facts=None, fact_ids=()):
+    def page(text):
+        return {"title": "t", "meta_description": "m", "sections": [{"key": "k", "sentences": [
+            {"id": "s1", "text": text, "type": "fact", "fact_ids": list(fact_ids)}]}]}
+    return tk.altered_name(page(before), page(after), name, facts)
+
+
+@pytest.mark.parametrize("name,before,after", [
+    ("Psychologie", "Du lernst Psychologie.", "Du lernst Psychologie und psychologische Methoden."),
+    ("Psychologie", "Du lernst Psychologie.", "Psychologie macht psychologische Beratung möglich."),
+    ("BWL", "Du studierst BWL.", "Du studierst im BWL-Studium."),
+    ("Pflege", "Du lernst Pflege.", "Du wirst eine von vielen Pflegekräften."),
+    ("Informatik", "Du lernst Informatik.", "Das macht Dich zum Informatiker."),
+    ("Soziale Arbeit", "Du lernst Soziale Arbeit.", "Du lernst soziale Arbeit."),
+    ("Soziale Arbeit", "Du lernst Soziale Arbeit.", "Du lernst in sozialen Arbeitsfeldern."),
+])
+def test_a_good_patch_that_only_looks_like_the_name_is_not_rejected(name, before, after):
+    assert _one(name, before, after) == []
+
+
+def test_a_form_the_cited_quote_itself_has_is_not_the_name_changed():
+    facts = {"f1": {"quote": "Fachkräfte der Sozialen Arbeit arbeiten in vielen Feldern.",
+                    "value": ""}}
+    assert _one(NAME, "Du lernst Soziale Arbeit.", "Du wirst Fachkraft der Sozialen Arbeit.",
+                facts, ["f1"]) == []
+    # the same form with no quote behind it is the name changed
+    assert _one(NAME, "Du lernst Soziale Arbeit.", "Du wirst Fachkraft der Sozialen Arbeit.") == ["s1"]
+
+
+def test_plant_in_sozialer_arbeit_replacing_the_name_is_rejected():
+    assert _one(NAME, "Du lernst Soziale Arbeit.", "Du lernst in Sozialer Arbeit.") == ["s1"]
+    assert _one("Psychologie", "Du lernst Psychologie.", "Du lernst Psychologien.") == ["s1"]
+
+
+def test_the_comparison_is_per_sentence_not_per_section():
+    page = {"title": "t", "meta_description": "m", "sections": [{"key": "k", "sentences": [
+        {"id": "s1", "text": "Du lernst Soziale Arbeit.", "type": "fact", "fact_ids": []},
+        {"id": "s2", "text": "Es gibt viele Felder.", "type": "fact", "fact_ids": []}]}]}
+    new = json.loads(json.dumps(page))
+    new["sections"][0]["sentences"][0]["text"] = "Du lernst das Fach."          # name dropped
+    new["sections"][0]["sentences"][1]["text"] = "Hier hilft Sozialer Arbeit viel."   # elsewhere
+    assert tk.altered_name(page, new, NAME) == []
 
 
 # ---------- 3. IU's own wording ----------
@@ -305,3 +349,49 @@ def test_plant_a_reviser_patch_that_declines_the_programme_name_is_rejected(tmp_
     assert "programme name" in second["rejected_attempt"]["why"]
     assert "exactly" in second["rejected_attempt"]["instruction"]
     assert "Testprogrammes" not in json.dumps(result["page"], ensure_ascii=False)
+
+
+def test_a_label_that_disagrees_with_its_rule_is_warned_about():
+    f = {"rule": "du", "kind": "style", "id": "s1", "evidence": "passt zu Deinem Alltag", "fix": "x"}
+    r = gate(PAGE, f)
+    assert status(r) == "pass" and any("labelled a 'du' finding as 'style'" in w for w in r.warnings)
+
+
+class IuWordJudge(FakeRunner):
+    """The judge flags Kompetenzen in a sentence that cites a fact whose quote has the word."""
+
+    def __call__(self, *, system, user, schema, model):
+        out = super().__call__(system=system, user=user, schema=schema, model=model)
+        if "coverage" in out and self.count("judge") == 1:
+            out["tone"] = [{"rule": "jargon", "kind": "style", "id": "s3",
+                            "evidence": "Fernstudium", "fix": "Fähigkeiten"}]
+        return out
+
+
+def test_loop_a_word_in_a_cited_quote_is_ignored_and_not_a_reviser_note(tmp_path):
+    doc = fx.fact_doc()
+    price = next(f for f in doc["facts"] if f["id"] == "f_price_fern")
+    price["quote"] = price["quote"] + " Das Fernstudium ist IU-Wording."
+    runner = IuWordJudge(verdicts=[{4: "partly"}, {}])
+    result = run(runner, doc=doc, tmp_path=tmp_path, max_rounds=3)
+    r1 = result["report"]["rounds"][0]
+    tone = next(g for g in r1["gates"] if g["name"] == "tone_voice")
+    assert tone["status"] == "pass"
+    assert any("IU's own wording" in i["why"] for i in tone["ignored"])
+    assert tone["advisory"] == []
+    rev = [json.loads(c["user"]) for c in runner.calls if c["role"] == "reviser"][0]["failures"]
+    assert "tone_notes" not in rev and "tone_rewrites" not in rev
+
+
+def test_plant_a_patch_that_broke_a_check_and_changed_the_name_gets_both_sentences(tmp_path):
+    first = _named(fx.good_writer_output(), NAMED)
+    # declines the name AND adds a pressure phrase (a hard gate) in the same sentence
+    both = _named(fx.good_writer_output(),
+                  "Du lernst Testprogrammes mit Abitur oder Fachabitur kennen, nur heute.")
+    good = _named(fx.good_writer_output(), "Mit Abitur oder Fachabitur lernst Du Testprogramm kennen.")
+    runner = FakeRunner(writer_outputs=[first], reviser_outputs=[both, good],
+                        verdicts=[{4: "partly"}, {4: "partly"}, {}])
+    run(runner, tmp_path=tmp_path, max_rounds=4)
+    second = [json.loads(c["user"]) for c in runner.calls if c["role"] == "reviser"][1]
+    ins = second["rejected_attempt"]["instruction"]
+    assert "broke" in ins and "programme name" in ins and "exactly as given" in ins

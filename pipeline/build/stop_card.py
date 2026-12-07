@@ -30,6 +30,14 @@ def recommendation(item: dict) -> dict:
     -> {text, button, label}"""
     act = item.get("user_action") or {}
     button, label = act.get("button") or "rebuild", act.get("label") or "Rebuild the page"
+    if item.get("owner") == "pipeline_error" or button == "report_bug":
+        # the pipeline's own bug: a rebuild repeats it (app/advice.py says the same)
+        return {"text": "Report it: this is a pipeline bug, not yours.", "button": "report_bug",
+                "label": label if button == "report_bug" else "Report it"}
+    if item.get("status") == "not_run":
+        # it could not run (a timeout, a missing input): nothing was judged, so run it again
+        return {"text": "The check did not run: click Rebuild to run it again.",
+                "button": "rebuild", "label": "Rebuild this page"}
     blocked = item.get("blocked_by")
     why = (f"fixing it breaks {blocked}, which ranks higher" if blocked else
            "the agents already tried it and stopped" if item.get("stalled") else None)

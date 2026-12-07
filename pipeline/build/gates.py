@@ -18,10 +18,10 @@ from bs4 import BeautifulSoup
 
 from pipeline.checks.text import (CheckResult, check_du, check_glossary, check_one_primary_cta,
                                   check_pressure, load_glossary, load_rules, status)
-from pipeline.build import tone_kinds
 from pipeline.checks.text import _page_texts
 from pipeline.checks.text import not_run as _shared_not_run
 from pipeline.fetch import tier_for
+from pipeline.build import tone_kinds
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -621,8 +621,8 @@ def keyword_chains(html: str, programme_name: str | None) -> list[str]:
     """The bare noun chain a keyword turns into when it is forced into a sentence (Control
     2026-12-04): the programme's name, uninflected, right next to "…studium"/"Studiengang"
     ("das Studium Angewandte Ethik", "Dein Fernstudium Angewandte Ethik", "Das Angewandte Ethik
-    Fernstudium"). Natural forms are fine: "Studium der Angewandten Ethik", "Angewandte Ethik
-    studieren", "Fernstudium in Angewandter Ethik". Body sentences and the meta description only;
+    Fernstudium"). Natural forms are fine: "Angewandte Ethik studieren", "Du studierst Angewandte
+    Ethik" (the name itself is never inflected, the user 2026-12-07). Body sentences and the meta description only;
     a title or heading may be a keyword phrase."""
     name = " ".join(str(programme_name or "").split())
     if not name:
@@ -700,7 +700,7 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
                      "status": "fail" if chains else "pass", "source": "code",
                      "checked": f"{len(chains)} bare noun chain(s) with „{programme_name}“"})
         for c in chains:
-            fix = (f"Schreib es als normales Deutsch und behalte die Wörter: „Studium der …“, "
+            fix = (f"Schreib es als normales Deutsch und behalte die Wörter: "
                    f"„{programme_name} studieren“ oder „Du studierst {programme_name}“. Der Name "
                    "bleibt wörtlich, wie er ist.")
             findings.append({"rule": "keyword_chain", "source": "code", "evidence": c,
@@ -715,6 +715,11 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
         for f in judge["tone"]:
             ev = str((f or {}).get("evidence") or "").strip()
             kind = tone_kinds.kind_of(f or {})
+            want = tone_kinds.KIND_OF_RULE.get((f or {}).get("rule"))
+            if want and (f or {}).get("kind") in tone_kinds.KINDS and f["kind"] != want:
+                # the judge's label and rule disagree: the label wins, but say so
+                warnings.append(f"judge labelled a '{f['rule']}' finding as '{f['kind']}' "
+                                f"(not '{want}'): '{ev}'")
             if (f or {}).get("rule") not in set(judge_rules):
                 dropped.append({**f, "why": f"unknown rule {f.get('rule')!r}"})
             elif not _evidence_on_page(ev, page_text):

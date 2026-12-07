@@ -89,3 +89,24 @@ def test_the_stop_card_carries_the_recommendation_of_its_one_action():
     assert card["action"]["button"] == "edit_rule"
     assert "click Rebuild" not in card["recommendation"]
     assert card["open"][0]["recommendation"] == card["recommendation"]
+
+
+def test_plant_a_pipeline_bug_is_reported_never_rebuilt():
+    rec = recommendation(item("no_proof_on_page", REBUILD, owner="pipeline_error"))
+    assert rec["button"] == "report_bug" and "Report it" in rec["text"]
+    assert "click Rebuild" not in rec["text"]
+
+
+def test_plant_a_check_that_did_not_run_says_run_it_again_not_a_rebuild_cannot_fix_it():
+    rec = recommendation(item("no_unsupported", STYLE_RULE, status="not_run"))
+    assert rec["button"] == "rebuild" and "did not run" in rec["text"]
+    assert "would not fix it" not in rec["text"] and "Edit the style rule" not in rec["text"]
+
+
+def test_the_readability_item_built_after_the_rounds_ran_out_is_stalled():
+    report = {"rounds": [_rnd(1, "pass")], "kept_round": 1, "status": "exception",
+              "keywords_skipped": [], "decision": {"top_fact_gaps": []},
+              "readability_unmet": {"score": 40.0, "target": 50, "tried": [{"round": 1, "score": 40.0}],
+                                    "hardest": []}}
+    [it] = [i for i in open_checks(report, CFG, max_rounds=1) if i["name"] == "readability"]
+    assert it["stalled"] is True

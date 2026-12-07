@@ -184,7 +184,8 @@ def _open(report: dict, build_cfg: dict, max_rounds: int) -> list[dict]:
                           for t in unmet.get("tried") or []],
                 "changed": " → ".join(_fmt(s) for s in scores)
                            + f" (target {_fmt(unmet['target'])})",
-                "why_not_fixed": why, "user_action": act, "also": also}
+                "why_not_fixed": why, "user_action": act, "also": also,
+                "stalled": True}      # the rounds ran out on it: a plain Rebuild may repeat it
         if hardest:
             item["sentences"] = hardest
         items.append(item)

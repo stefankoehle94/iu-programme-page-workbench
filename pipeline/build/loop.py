@@ -1632,9 +1632,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         tone_g = next((g for g in gates if g.name == "tone_voice"), None)
         tone_findings = [f for f in ((tone_g.input or {}).get("findings") or [] if tone_g else [])
                          if f.get("source") == "judge"]
-        # a style note that quotes a keyword counts here too: tone wins over keywords, though a
-        # note never blocks (the user 2026-12-07)
-        for f in tone_findings + list((tone_g.input or {}).get("advisory") or [] if tone_g else []):
+        # Only a BLOCKING finding may skip a must_appear keyword. Engineering call 2026-12-07
+        # (Control review): decision 2 says style notes never block, and dropping a keyword
+        # from the page's SEO plan for a note would be a block by another door.
+        for f in tone_findings:
             for k in (keyword_map or {}).get("keywords") or []:
                 kwd = (k.get("keyword") or "").strip()
                 if (kwd and k.get("must_appear") and kwd not in skipped
@@ -1955,7 +1956,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         old_stand = fix_loop.standing(failing_old, base["sc"]["total"], build_cfg)
         # a programme name is a name: a patch that declines or rewrites it is undone, whatever
         # else it fixed (the user 2026-12-07)
-        name_hit = tone_kinds.altered_name(base["page"], r["page"], programme["name"])
+        name_hit = tone_kinds.altered_name(base["page"], r["page"], programme["name"],
+                                            facts_by_id)
         if name_hit:
             keep = False
             why = (f"the patch changed the programme name „{programme['name']}“ "
@@ -1977,8 +1979,6 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             last_pair.update(entry)
         if not keep:
             rnd["rejected"] = (f"{why}" + (f": {', '.join(res['broke'])}" if res["broke"] else ""))
-            if name_hit:
-                rnd["name_changed"] = name_hit
             rnd["broke"] = res["broke"]
             gates = {g.name: g for g in r["gates"]}
 
@@ -1989,15 +1989,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
                                                        and status(gate_of(b)) == "fail" else [])}
                                for b in res["broke"]],
                     "instruction": (
-                        f"Your last attempt changed the programme name. Write „{programme['name']}“ "
-                        "exactly as given, never inflected, declined or reworded; build the "
-                        "sentence around it instead. Revise the page below again and fix its "
-                        "failures." if name_hit else
                         "Your last attempt " + (f"broke {', '.join(res['broke'])}" if res["broke"]
                                                 else "made the page worse")
                         + " (a check of equal or higher priority than what it fixed). Revise "
                         "the page below again; fix its failures and keep every check in "
-                        "keep_passing passing.")}
+                        "keep_passing passing."
+                        if res["broke"] or not name_hit else "")
+                    + ((" " if res["broke"] else "")
+                       + f"Your last attempt also changed the programme name. Write „{programme['name']}“ "
+                       "exactly as given, never inflected, declined or reworded; build the "
+                       "sentence around it instead. Revise the page below again and fix its failures."
+                       if name_hit else "")}
         if not keep:
             r["undo"]()
         check_states["patch"] = "kept" if keep else "reverted"

@@ -106,47 +106,68 @@ def mark_iu_wording(tone: list[dict], page: dict, facts_by_id: dict,
 
 # ---------- the programme name ----------
 
-def _stem(word: str) -> str:
-    return word[:max(4, len(word) - 3)]
+_ENDINGS = ("s", "es", "n", "en", "e", "er", "em")
+_B = r"(?<![\wäöüÄÖÜß-])"
+_A = r"(?![\wäöüÄÖÜß-])"
 
 
-def name_variants(text: str, name: str) -> int:
-    """How many places in `text` read like the name with other word endings ("Beispielfaches"
-    for "Beispielfach"): stems of its words in order, but not the exact name."""
+def _word_forms(word: str, single: bool) -> list[str]:
+    """The word with a short case ending, case-sensitive. A one-word name takes only s, es, n,
+    en ("Fachname" never "fachnamische"); a name of several words also takes the adjective
+    endings ("Gute" -> "Guter", "Guten")."""
+    ends = ("s", "es", "n", "en") if single else _ENDINGS
+    stems = [word] + ([word[:-1]] if word.endswith("e") and not single else [])
+    return sorted({st + e for st in stems for e in ends} - {word}, key=len, reverse=True)
+
+
+def name_variants(text: str, name: str) -> list[str]:
+    """Places in `text` where the FULL name stands with other word endings ("Guter Praxis"
+    for "Gute Praxis"). Case-sensitive; the exact name and longer words that only start with
+    it ("Fachnamekräfte", "Fach-Studium", "fachnamische") are no variants."""
     words = re.findall(r"[\wäöüÄÖÜß-]+", name or "")
     if not words or not text:
-        return 0
-    pat = r"\s+".join(rf"{re.escape(_stem(w))}[\wäöüß-]*" for w in words)
-    rx = re.compile(rf"(?<![\wäöüÄÖÜß-]){pat}(?![\wäöüÄÖÜß-])", re.I)
+        return []
+    single = len(words) == 1
+    parts = [rf"(?:{'|'.join(re.escape(f) for f in [w] + _word_forms(w, single))})" for w in words]
+    rx = re.compile(_B + r"\s+".join(parts) + _A)
     want = " ".join(name.split())
-    return sum(1 for m in rx.finditer(text) if " ".join(m.group(0).split()) != want)
+    return [m.group(0) for m in rx.finditer(text) if " ".join(m.group(0).split()) != want]
 
 
 def _count_exact(text: str, name: str) -> int:
     pat = r"\s+".join(re.escape(w) for w in name.split())
-    return len(re.findall(rf"(?<![\wäöüÄÖÜß-]){pat}(?![\wäöüÄÖÜß-])", text or ""))
+    return len(re.findall(_B + pat + _A, text or ""))
 
 
-def _units(page: dict) -> dict[str, str]:
-    """The texts the reviser can change: title, meta description, each hook, each section."""
-    from pipeline.build.basics_checks import hook_entries
-    out = {"title": page.get("title") or "", "meta_description": page.get("meta_description") or ""}
+def _units(page: dict, facts_by_id: dict | None = None) -> dict[str, tuple[str, str]]:
+    """The texts the reviser can change, each with the text of the facts it cites: title, meta
+    description, each hook, and every sentence by its id."""
+    from pipeline.build.basics_checks import hook_entries    # lazy: basics_checks imports gates
+    out = {"title": (page.get("title") or "", ""),
+           "meta_description": (page.get("meta_description") or "", "")}
     for k, h in hook_entries(page).items():
-        out[f"hook:{k}"] = str(h.get("text") or "")
+        out[f"hook:{k}"] = (str(h.get("text") or ""), "")
     for sec in page.get("sections") or []:
-        out[f"section:{sec['key']}"] = " ".join(s.get("text") or ""
-                                                for s in sec.get("sentences") or [])
+        for s in sec.get("sentences") or []:
+            out[s["id"]] = (s.get("text") or "", _fact_text(s.get("fact_ids"), facts_by_id or {}))
     return out
 
 
-def altered_name(before: dict, after: dict, name: str | None) -> list[str]:
-    """Where a patch changed the programme name: a unit (title, meta description, a hook, a
-    section) where the exact name stood before, no longer stands as often, and a form with
-    other endings stands there now. Deleting a sentence is not changing the name."""
+def altered_name(before: dict, after: dict, name: str | None,
+                 facts_by_id: dict | None = None) -> list[str]:
+    """Where a patch changed the programme name: a sentence (by id), title, meta description or
+    hook where the exact name stood before, no longer stands as often, and an inflected form of
+    the full name stands there now. Deleting a sentence is not changing the name, and a form
+    that the sentence's cited fact quotes itself is IU's wording, not the name changed."""
     name = " ".join(str(name or "").split())
     if not name:
         return []
-    old, new = _units(before), _units(after)
-    return [unit for unit, text in new.items()
-            if _count_exact(text, name) < _count_exact(old.get(unit, ""), name)
-            and name_variants(text, name) > name_variants(old.get(unit, ""), name)]
+    old, new = _units(before, facts_by_id), _units(after, facts_by_id)
+    hit = []
+    for unit, (text, cited) in new.items():
+        if unit not in old or _count_exact(text, name) >= _count_exact(old[unit][0], name):
+            continue
+        seen = {v.lower() for v in name_variants(old[unit][0], name)}
+        if any(v.lower() not in seen and squash(v) not in cited for v in name_variants(text, name)):
+            hit.append(unit)
+    return hit

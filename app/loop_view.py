@@ -10,7 +10,7 @@ A field that is missing says "not recorded"; nothing is guessed.
                                    fresh-check findings
   research_lines(result, labels)   per missing fact: found / not found / needs you
   fresh_line(report)               the fresh check's verdict
-  readability_line(round, target)  "Readability 58 (with fixed terms: 45) · target 60"
+  readability_line(round, target)  "Readability 58 (with fixed terms: 45) · target 50"
   progress_line(progress, cfg)     "Round 2 of 6 · reviser fixing … · 3 checks still open"
   stop_card_context(report, programme, cfg)
                                    report.stop_card in the 4-part card format
