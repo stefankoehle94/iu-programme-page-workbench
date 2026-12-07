@@ -38,10 +38,10 @@ def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
     assert "(running now)" not in "".join(charts)
     assert not [h for h in at.html if "wb-routes" in h.proto.body]
     t = _text(at)
-    assert "Publish is local: no CMS is connected, nothing goes to iu.de." in t
+    assert "Publish is local: no content system (CMS) is connected, nothing goes to iu.de." in t
     assert "Exceptions go to the user" in t and "No build is running." in t
     from pipeline.create import _max_rounds
-    assert f"({_max_rounds()} rounds, or the same failures again after another approach)" in t
+    assert f"({_max_rounds()} tries, or the same problems again after a different approach)" in t
     assert not [h for h in at.html if "wb-box" in h.proto.body or "wb-flow" in h.proto.body]
 
 

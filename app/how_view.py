@@ -33,27 +33,79 @@ PROOF = ROOT / "docs" / "loop_proof.yaml"
 MISSING = "The case slides (docs/case_slides.md) could not be read, so they are not shown."
 NR = "not recorded"
 
-TIER_NAMES = {"hard_gate": "Hard gates", "facts": "Facts", "style_guide": "Style guide",
-              "seo": "SEO"}
+# plain words first, the technical term in brackets (the user 2026-12-07)
+TIER_NAMES = {"hard_gate": "Must-pass rules (hard gates)", "facts": "Facts", "style_guide": "Style guide",
+              "seo": "Being found in Google (SEO)"}
+
+# Plain names for the checks, only for the How it works screen (config/build.yaml is a gated file, so
+# its labels stay as they are). Keys: the rows of build.yaml `checks` and the code checks of
+# build.yaml `loop.checks`; tests/test_how_it_works_v2.py fails on a visible check without one.
+PLAIN_CHECK_NAMES = {
+    "claims_backed": "Every claim is backed by a fact", "claims_cited": "Every claim names its facts",
+    "no_unsupported": "Nothing unsupported", "facts_allowed": "Only verified facts",
+    "numbers_in_facts": "Numbers come from facts",
+    "external_framing": "Outside facts are never said as an IU promise",
+    "price_label": "Prices labelled as regular", "top_facts": "Key facts on the page (top facts)",
+    "no_proof_on_page": "No source text on the page", "no_risk_stats": "No automation-risk numbers",
+    "mock_honest": "The test form says it is a test",
+    "tone_hard": "Tone: Du and no pressure (hard rules)", "tone_voice": "Tone and voice",
+    "readability": "Easy to read", "partly_backed": "Sentences only partly backed by a fact",
+    "fresh_check": "Final read-through by a new AI reviewer (fresh check)",
+    "weak_sections": "Weak sections", "score": "Overall style score",
+    "keywords_on_page": "Keywords on the page", "keyword_fit": "Keywords fit the page",
+    "keyword_minimum": "Enough keywords on the page",
+    "keyword_placement": "Keywords in the right places",
+    "title_meta_h1": "Page title, search-result text (meta description) and main heading (H1)",
+    "no_keyword_stuffing": "No keyword stuffing", "coverage": "Coverage",
+    "internal_links": "Links to the right IU pages", "heading_order": "Headings in order",
+    "title_meta_length": "Title and search-result text fit (meta description)",
+    "structured_data": "Hidden data for search engines (structured data)",
+    "image_alt": "Pictures have a text description (alt text)",
+    "hard_fact_first": "Hard fact first", "fact_density": "A fact in every paragraph",
+    "vague_filler": "No vague filler", "tradeoff_numbers": "Trade-offs in numbers",
+    "one_primary_cta": "One clear next step (call-to-action button)",
+    "headings": "Headings ask the visitor's question", "page_design": "IU page look (page design)",
+    "fact_once": "Each fact said once", "hook_framing": "Opening line only names the topic (hook)",
+    "faq_answer_first": "FAQ answers start with the answer",
+    "layer_cards": "A card for every study model", "faq": "FAQ answers the questions people ask",
+    "lighthouse": "Fast and accessible (Lighthouse)",
+}
+# the same for the one-line "what it checks" of rows whose build.yaml line has a technical term
+PLAIN_CHECK_WHAT = {
+    "readability": "The page's sentences are easy to read.",
+    "internal_links": "Every study model page and the IU pages the facts come from are linked, with link text "
+                      "that says where it goes.",
+    "title_meta_h1": "The page title and the main heading (H1) carry the main keyword; the title, a German "
+                     "search-result text (meta description), one main heading, the page language set to German "
+                     "(lang=de) and no instruction that hides the page from Google (noindex) are there.",
+    "structured_data": "The page's hidden data for search engines (structured data, JSON-LD: study programme, "
+                       "breadcrumb, FAQ) says only what the page shows, each value a fact.",
+    "image_alt": "Every picture has IU's text description (alt text), or is marked decorative with an empty one.",
+    "heading_order": "One main heading (H1), then H2 → H3 without skipping a level.",
+    "title_meta_length": "The title and the search-result text (meta description) are short enough to show in full.",
+    "one_primary_cta": "One next step: the same \u201eStudienplatz sichern\u201c button (call to action), at most 3 times.",
+    "lighthouse": "Fast, accessible, findable (a lab estimate by Google's Lighthouse tool).",
+}
 
 
-INPUT_TITLE = "Input needed"
-AGENTS_TITLE = "Agents running"
+INPUT_TITLE = "What the user has to do (input needed)"
+AGENTS_TITLE = "The AI helpers (agents)"
 # what the user gives, and the code each one points to (a test fails if a pointer is removed)
 INPUT_NEEDED = [
     {"title": "Define the page",
      "text": "In the Workbench chat: say which page you want, new or improved.",
      "points_to": ("app.request_agent", "Chat")},
     {"title": "Answer the missing-facts card",
-     "text": "When top facts are still missing after research, the run stops before Write "
-             "with one card that asks for each missing IU fact; empty answers stay gaps.",
+     "text": "When key facts (top facts) are still missing after research, the system stops before "
+             "writing and shows one card that asks for each missing IU fact; empty answers stay "
+             "gaps (left empty).",
      "points_to": ("pipeline.step_gates", "missing_fact_fields")},
     {"title": "Answer a stop card",
-     "text": "One question when the loop is stuck, for example upload the page that shows a "
-             "fact, or accept a gap.",
+     "text": "One question when the write-and-check cycle (loop) is stuck, for example upload the "
+             "page that shows a fact, or accept a gap.",
      "points_to": ("pipeline.build.stop_card", "stop_card")},
     {"title": "Mark it live",
-     "text": "Publish this version. Local only: no CMS is connected.",
+     "text": "Publish this version. On this computer only: no content system (CMS) is connected.",
      "points_to": ("app.refresh_view", "publish_version")},
 ]
 
@@ -90,7 +142,14 @@ def agent_rows(models: dict) -> list[dict]:
     return rows
 
 
-AGENT_COLUMNS = ("Agent", "Model", "What it does", "Why it exists", "Checked by", "When it fails")
+AGENT_COLUMNS = ("AI helper (agent)", "AI model", "What it does", "Why it exists",
+                 "Checked by (tests)", "When it fails")
+
+
+def lv_plain(agent: str) -> str:
+    """The agent's job in plain words, its own name in brackets."""
+    from app import loop_view
+    return loop_view.AGENT_PLAIN.get(agent) or agent.replace("_", " ")
 
 
 def agent_table(rows: list[dict]) -> list[dict]:
@@ -98,7 +157,7 @@ def agent_table(rows: list[dict]) -> list[dict]:
     file that handles it."""
     out = []
     for r in rows:
-        cells = (r["agent"], r["model"], r["job"], r["why"],
+        cells = (lv_plain(r["agent"]), r["model"], r["job"], r["why"],
                  "; ".join(f"{t} ({p})" for t, p in r["evals"]) or NR,
                  f"{r['failure']} ({r['failure_in']})" if r["failure_in"] else r["failure"])
         out.append(dict(zip(AGENT_COLUMNS, cells)))
@@ -167,17 +226,17 @@ def slide_text(body: str) -> str:
 # from code or config so a picture follows the system. kind: "you" = the user acts, "agent" = an
 # agent or code step, "planned" = not built yet (dashed, like a not-built step elsewhere).
 def _how_items() -> list[tuple[str, str, str]]:
-    """You ask → agents research → agents write and check → you approve. Step and agent names
-    come from pipeline.create and app.loop_view, so the picture follows the code."""
+    """You ask → AI helpers research → AI helpers write and check → you approve. Step and agent
+    names come from pipeline.create and app.loop_view, so the picture follows the code."""
     from app.loop_view import AGENT_NODE
     from pipeline.create import STEP_LABEL, STEP_ORDER
     steps = " → ".join(STEP_LABEL[s] for s in STEP_ORDER if s != "write")
     loop = " · ".join(a.replace("_", " ") for a, node in AGENT_NODE.items()
                       if node in ("write", "checks", "revise"))
     return [("You ask", "page request in the chat", "you"),
-            ("Agents research", steps, "agent"),
-            ("Agents write and check", loop, "agent"),
-            ("You approve", "exceptions, then Publish", "you")]
+            ("AI helpers research", steps, "agent"),
+            ("AI helpers write and check", f"writing, reviewing, fixing ({loop})", "agent"),
+            ("You approve", "only exceptions, then Publish (mark it live)", "you")]
 
 
 # plain words for the personalisation config keys the journey picture shows (a test fails on a
@@ -185,7 +244,7 @@ def _how_items() -> list[tuple[str, str, str]]:
 ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
                "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
                "model_ad": "a study-model ad", "brand_search": "a search for IU",
-               "known_lead": "a known lead", "cost_table_opened": "opened the costs",
+               "known_lead": "a contact IU already knows (known lead)", "cost_table_opened": "opened the costs",
                "model_link_opened": "opened a study model", "finder_finished": "finished the study finder"}
 SECOND_WORDS = {"brochure": "brochure button", "advisor": "advisor button",
                 "none": "only Studienplatz sichern"}
@@ -204,16 +263,16 @@ def _journey_items() -> list[tuple[str, str, str]]:
         second = str((rule or {}).get("secondary") or "none")
         lines = (["from " + " or ".join(came)] if came else []) \
             + (["or after: " + " / ".join(moved)] if moved else []) \
-            + ["page: " + SECOND_WORDS.get(second, second)]
+            + ["page shows: " + SECOND_WORDS.get(second, second)]
         out.append((stage.capitalize(), "\n".join(lines), "agent"))
     return out
 
 
 def _data_items() -> list[tuple[str, str, str]]:
-    return [("Page live", "Publish", "you"),
-            ("Refresh loop", "rebuilds what changed", "agent"),
+    return [("Page live", "Publish (mark it live)", "you"),
+            ("Update cycle (refresh loop)", "rebuilds what changed", "agent"),
             ("Tracker", "planned", "planned"),
-            ("A/B tests", "planned", "planned"),
+            ("A/B tests (two versions compared)", "planned", "planned"),
             ("You pick the winner", "planned", "planned")]
 
 
@@ -235,7 +294,7 @@ def tier_name(tier: str) -> str:
 
 
 def check_name(name: str) -> str:
-    return NAMES.get(name) or name.replace("_", " ").capitalize()
+    return PLAIN_CHECK_NAMES.get(name) or NAMES.get(name) or name.replace("_", " ").capitalize()
 
 
 def loop_step_rows() -> list[tuple[str, str, str]]:
@@ -273,8 +332,8 @@ def check_rows(cfg: dict, why: dict | None = None) -> tuple[list[tuple[str, list
         members = row.get("members") or [key]
         best = min(fix_loop.rank(m, cfg) for m in members)
         t = tiers[best] if best < len(tiers) else "other"
-        groups.setdefault(t, []).append({"name": str(row.get("label") or check_name(key)),
-                                         "what": str(row.get("ui_line") or NR),
+        groups.setdefault(t, []).append({"name": PLAIN_CHECK_NAMES.get(key) or str(row.get("label") or check_name(key)),
+                                         "what": PLAIN_CHECK_WHAT.get(key) or str(row.get("ui_line") or NR),
                                          "why": str(why.get(key) or NR)})
     return [(t, rows) for t, rows in groups.items() if rows], hidden
 
@@ -297,13 +356,15 @@ def tiers_md(cfg: dict) -> str:
 def rules_md(cfg: dict) -> str:
     hard = _md(tier_name(fix_loop.HARD))
     return (
-        "- **Keep or undo.** After a patch the checks run again. If it broke only checks of "
-        "lower priority than the best one it fixed, the patch is kept and the clash is logged. "
-        f"It is undone if it broke any {hard} check, a check of equal or higher priority, or a "
-        "check while fixing none; the next try is told which check it broke.\n"
-        "- **Other approach.** Each time the same failures come back, the reviser gets one more "
-        "try with the whole page open and may leave out a lower-priority check that keeps "
-        "clashing. Only if the same failures come back after that does the loop stop and ask.")
+        "- **Keep or undo.** After a fix (patch) the checks run again. If it broke only checks "
+        "that matter less than the most important one it fixed, the fix is kept and the clash is "
+        f"written down (logged). It is undone (reverted) if it broke any of the {hard}, a check "
+        "of equal or higher priority (one that matters equally or more), or a check while "
+        "fixing none; the next try is told which check it broke.\n"
+        "- **Different approach.** Each time the same problems come back, the AI fixer (reviser) "
+        "gets one more try with the whole page open and may leave out a less important check that "
+        "keeps clashing. Only if the same problems come back after that does the cycle stop and "
+        "ask.")
 
 
 def step_line(label: str, why: str) -> str:
@@ -314,9 +375,9 @@ def step_line(label: str, why: str) -> str:
 
 def rounds_line(settings: dict) -> str:
     n = (settings or {}).get("max_rounds")
-    return (f"At most {n} rounds. The cap is there so a page that cannot be fixed stops and "
-            "asks the user instead of burning model calls." if n is not None
-            else f"Maximum rounds: {NR}.")
+    return (f"At most {n} tries (rounds). The limit is there so a page that cannot be fixed stops "
+            "and asks the user instead of running up the cost of AI calls." if n is not None
+            else f"Maximum tries (rounds): {NR}.")
 
 
 def proof_line(path: Path | None = None) -> str:
@@ -324,15 +385,16 @@ def proof_line(path: Path | None = None) -> str:
         p = load_yaml(Path(path or PROOF))
         old, new = p["old"], p["new"]
         run = p.get("run")
-        kind = ("real model calls" if run == "live" else f"run: {run}" if run
+        kind = ("real AI calls" if run == "live" else f"run: {run}" if run
                 else "kind of run not recorded")
-        return (f"Latest test of the loop ({p['date']}, {p['cases']} planted-failure cases, "
-                f"{kind}). Old loop: {old['calls']} calls, ${old['cost_usd']:.2f}, "
-                f"{old['fixed']} of {old['of']} fixed in {old['rounds']} rounds. New loop: "
-                f"{new['calls']} calls, ${new['cost_usd']:.2f}, {new['fixed']} of {new['of']} "
-                f"fixed in {new['rounds']} rounds.")
+        return (f"Latest test of the write-and-check cycle ({p['date']}, {p['cases']} test pages "
+                f"with a deliberate fault (planted-failure cases), {kind}). Old cycle: "
+                f"{old['calls']} AI calls, ${old['cost_usd']:.2f}, {old['fixed']} of {old['of']} "
+                f"fixed in {old['rounds']} tries (rounds). New cycle: {new['calls']} AI calls, "
+                f"${new['cost_usd']:.2f}, {new['fixed']} of {new['of']} fixed in {new['rounds']} "
+                "tries (rounds).")
     except (OSError, ValueError, KeyError, TypeError):
-        return f"Latest test of the loop: {NR}."
+        return f"Latest test of the write-and-check cycle: {NR}."
 
 
 # the settings and configs the trust lines read their numbers from
@@ -360,42 +422,51 @@ def trust_rows(cfg: dict, models: dict, settings: dict | None = None,
     prec, rec = extractor_cfg.get("min_precision"), extractor_cfg.get("min_recall")
     pct = lambda x: f"{round(float(x) * 100)} %" if isinstance(x, (int, float)) else NR   # noqa: E731
     return [
-        ("Hard gates (any one fails: the page can't be released): "
+        ("Must-pass rules (hard gates; if any one fails, the page can't be released): "
          + ", ".join(c["label"] for c in hard) + ".", ["config/build.yaml"]),
-        ("Every sentence cites fact ids, and every fact has a verbatim quote from a saved "
-         "source; a fact that says more than its quote is flagged.",
+        ("Every sentence names the facts it rests on (fact ids), and every fact has a "
+         "word-for-word quote (verbatim quote) from a saved source; a fact that says more than "
+         "its quote is flagged.",
          ["pipeline/fact_decide.py", "pipeline/build/gates.py"]),
-        (f"Check evals: each of the {n_checks} checks in the catalogue is proven by a planted-bad "
-         "page that must fail it and a known-good page that must pass it. A check without both "
-         "does not count.", ["pipeline/build/evals.py", "tests/evals/check_cases.py"]),
-        ("Regression guard: " + fix_loop.LOOP_WHY["guard"], ["pipeline/build/fix_loop.py"]),
-        (f"The judge is not the writer: writer {writer}, judge {judge}"
-         + (" (the same model: not independent)." if same else "."), ["config/models.yaml"]),
-        (f"Fresh check: {loop_view.AGENT_JOB['fresh_check']} Model {fresh}.",
+        (f"Tests of the checks (check evals): each of the {n_checks} checks in the list is proven "
+         "by a deliberately wrong page (planted error) that must fail it and a known-good page "
+         "that must pass it. A check without both does not count.",
+         ["pipeline/build/evals.py", "tests/evals/check_cases.py"]),
+        ("Safety check (regression guard): " + fix_loop.LOOP_WHY["guard"],
+         ["pipeline/build/fix_loop.py"]),
+        (f"The second AI reviewer (judge) is not the writer: writer {writer}, judge {judge}"
+         + (" (the same AI model: not independent)." if same else "."), ["config/models.yaml"]),
+        (f"Final read-through (fresh check): {loop_view.AGENT_JOB['fresh_check']} AI model {fresh}.",
          ["pipeline/build/agents.py"]),
-        ("Prompt and rule gate, before a real build: "
-         + ("the loop's planted-failure cases (E1) run on any change to the writer, reviser or "
-            "judge prompt or the rule config and must each be fixed within the round cap; the "
-            f"judge evals (E2, at least {pct(rate)}) run only when the judge prompt changed. A "
+        ("Test before a real build (prompt and rule gate): "
+         + ("the write-and-check cycle's test pages with a deliberate fault (planted failures, test "
+            "E1) run on any change to the instructions to the AI (prompt) of the writer, fixer "
+            "(reviser) or reviewer (judge), or to the rule settings (config), and must each be "
+            f"fixed within the limit on tries (round cap); the reviewer's tests (judge evals, test "
+            f"E2, at least {pct(rate)}) run only when the reviewer's instructions changed. A "
             "failing change is rejected and the last passing set stays in use; with none, the "
-            "build runs flagged. Evals that cannot run are logged as not run."
+            "build runs but is flagged. Tests that cannot run are logged as "
+            "not run."
             if gate_on else "switched off in config/settings.yaml (evals.gate_on_change)."),
          ["pipeline/build/prompt_gate.py", "config/settings.yaml"]),
-        (f"Extractor evals: precision at least {pct(prec)} and recall at least {pct(rec)} on "
-         "labelled facts. The test suite fails when prompts/extractor.md, the field list or the "
-         "extractor model changed without a passing run. prompts/extractor_independent.md is "
-         "not covered.",
+        (f"Fact-reader tests (extractor evals): precision (how many picked facts are right) at least "
+         f"{pct(prec)} and recall (how many real facts are found) at least {pct(rec)} on labelled "
+         "facts. The automatic test suite fails when the fact reader's instructions "
+         "(prompts/extractor.md), the field list or the AI model changed without a passing test "
+         "run. prompts/extractor_independent.md is not covered.",
          ["pipeline/extractor_evals.py", "config/extractor_evals.yaml"]),
-        ("Source evals: a new source host is used only after it passes a fixed list, or when a "
-         "person lists it in config/sources.yaml; forum hosts are never approved by the evals.",
+        ("Source tests (source evals): a new source website (host) is used only after it passes a "
+         "fixed list of tests, or when a person lists it in config/sources.yaml; forum websites "
+         "are never approved by the tests.",
          ["pipeline/source_evals.py", "config/source_evals.yaml", "config/sources.yaml"]),
-        (f"Chat evals: the request chat must pass labelled cases at a rate of at least "
-         f"{pct(chat)} before a chat-prompt change counts.",
+        (f"Chat tests (chat evals): the request chat must pass labelled test cases at a rate of at "
+         f"least {pct(chat)} before a change to the chat's instructions counts.",
          ["app/chat_evals.py", "config/settings.yaml"]),
-        ("Golden files: an offline demo build's output is pinned; it changes only through a "
-         "logged, reasoned update.", ["tests/test_golden.py", "tests/golden/GOLDEN_UPDATE.md"]),
-        ("Agent decisions are logged with their reason in the programme's decision log.",
-         ["pipeline/decisions.py"]),
+        ("Saved reference results (golden files): the result of an offline demo build is pinned; "
+         "it changes only through a logged update with a reason.",
+         ["tests/test_golden.py", "tests/golden/GOLDEN_UPDATE.md"]),
+        ("The AI helpers' decisions are written down (logged) with their reason in the programme's "
+         "decision log.", ["pipeline/decisions.py"]),
         (proof_line(), ["docs/loop_proof.yaml"]),
     ]
 

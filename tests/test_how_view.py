@@ -8,7 +8,7 @@ import pytest
 import yaml
 from streamlit.testing.v1 import AppTest
 
-from app import how_view, theme
+from app import how_view, loop_view, theme
 from pipeline.build import fix_loop
 from pipeline.util import load_yaml
 from tests.test_sixth_programme import root  # noqa: F401
@@ -139,13 +139,13 @@ def test_every_graphic_key_in_the_doc_is_drawn():
 
 def test_the_how_picture_follows_the_code(monkeypatch):
     from pipeline import create
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
     for s in create.STEP_ORDER:
         assert (create.STEP_LABEL[s] in steps) == (s != "write"), s
     monkeypatch.setattr(create, "STEP_ORDER", ("research", "facts", "write"))      # plant: a step goes
-    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents research"]
+    steps = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers research"]
     assert "Images" not in steps and "Facts" in steps
-    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["Agents write and check"]
+    loop = dict((t, sub) for t, sub, _ in how_view.GRAPHICS["how"]())["AI helpers write and check"]
     assert "writer" in loop and "reviser" in loop
 
 
@@ -278,9 +278,9 @@ def test_proof_line_says_what_kind_of_run_it_was(tmp_path):
             d["run"] = run
         f.write_text(yaml.safe_dump(d), "utf-8")
         return how_view.proof_line(f)
-    assert "real model calls" in line("live")
-    assert "real model calls" not in line("simulated") and "simulated" in line("simulated")
-    assert "real model calls" not in line(None)
+    assert "real AI calls" in line("live")
+    assert "real AI calls" not in line("simulated") and "simulated" in line("simulated")
+    assert "real AI calls" not in line(None)
 
 
 def test_costs_show_as_plain_text_not_latex(root):  # noqa: F811
@@ -341,3 +341,33 @@ def test_dynamic_text_is_markdown_escaped():
     cfg = {"loop": {"tiers": ["hard_gate"], "checks": {"<b>x</b>": {"tier": "hard_gate"}}}}
     md = how_view.tiers_md(cfg)
     assert "<b>" not in md and "\\<b\\>" in md
+
+
+FIRST_PERSON = re.compile(r"\b(we|our|ours|us|I|my)\b", re.I)
+
+
+def first_person_lines(texts, allowed=()) -> list[str]:
+    """Lines that speak as 'we' or 'I' (the user 2026-12-07: "there is no we, there is no I").
+    `allowed` are quotes kept word for word (IU's own principles)."""
+    out = []
+    for text in texts:
+        for line in str(text).splitlines():
+            if FIRST_PERSON.search(line.replace("(I)", "")) and not any(q in line for q in allowed):
+                out.append(line.strip())
+    return out
+
+
+def test_how_it_works_speaks_neutrally(root):  # noqa: F811
+    at = _run(screen="how")
+    texts = [e.value for kind in ("title", "subheader", "caption", "markdown") for e in at.get(kind)]
+    for title, body, graphic in how_view.case_slides():
+        texts += [title, how_view.slide_text(body)]
+        if graphic:
+            texts += [" ".join(item) for item in how_view.GRAPHICS[graphic]()]
+    texts += [loop_view.loop_dot(), loop_view.overview_dot()]
+    assert first_person_lines(texts) == []
+
+
+def test_plant_a_we_line_is_caught():
+    assert first_person_lines(["What we add: SEO.", "Added: SEO.", "1. We never invent a fact."],
+                              allowed=["We never invent a fact."]) == ["What we add: SEO."]

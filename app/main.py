@@ -1784,11 +1784,11 @@ def decision_log_panel(prog: dict) -> None:
         rejected_panel(doc)
 
 
-EXCEPTIONS = ("Exceptions go to the user: a top fact is missing, a conflict the rules can't "
-              "settle, a check is still open when the loop gives up ({max_rounds} rounds, or the "
-              "same failures again after another approach), or a step failed or isn't "
-              "built. Everything else is decided by the pipeline and logged with its reason; the "
-              "user can overrule any decision.")
+EXCEPTIONS = ("Exceptions go to the user: a key fact (top fact) is missing, a conflict the rules can't "
+              "settle, a check is still open when the write-and-check cycle (loop) gives up "
+              "({max_rounds} tries, or the same problems again after a different approach), or a "
+              "step failed or isn't built. Everything else is decided by the system and written "
+              "down (logged) with its reason; the user can overrule any decision.")
 
 
 def _build_alive(slug: str) -> bool:
@@ -1825,7 +1825,7 @@ def create_max_rounds() -> int:
     return _max_rounds()
 
 
-SLIDE_HEIGHT = 495   # px: the longest slide (How we do it) at a 1280 px window; lower it when slides get shorter
+SLIDE_HEIGHT = 545   # px: the longest slide (the journey) at a 1280 px window; lower it when slides get shorter
 
 
 def case_answer_box() -> None:
@@ -1879,12 +1879,12 @@ def step_evals_table() -> None:
 def build_loop_explained() -> None:
     """The build loop for a reader with no context, all from code and config."""
     cfg = _load_yaml(ROOT / "config" / "build.yaml")
-    st.subheader("The build loop, step by step")
+    st.subheader("The write-and-check cycle (loop), step by step")
     st.caption("The page is written once. Then checks and fixes repeat until the page is "
-               "good, or the loop stops and asks.")
+               "good, or the cycle stops and asks.")
     st.markdown("\n".join(f"{i}. {how_view.step_line(label, why)}" for i, (_, label, why)
                           in enumerate(how_view.loop_step_rows(), 1)))
-    st.markdown("**Which check wins when they clash** (highest priority first)")
+    st.markdown("**Which check wins when two clash** (most important first)")
     st.markdown(how_view.tiers_md(cfg))
     st.markdown(how_view.rules_md(cfg))
     st.markdown(how_view.rounds_line(_load_yaml(ROOT / "config" / "settings.yaml")))
@@ -1895,10 +1895,11 @@ def checks_list() -> None:
     cfg = _load_yaml(ROOT / "config" / "build.yaml")
     groups, hidden = how_view.check_rows(cfg)
     st.subheader("3 · The checks")
-    st.caption("Highest priority first. A check still open after the loop goes to a stop card "
+    st.caption("Most important first. A check still open after the cycle goes to a card (stop card) "
                "for the user."
                + (f" {hidden} more checks show only when they fail: they test the page "
-                  "template, so a failure is a pipeline error." if hidden else ""))
+                  "template, so a failure is an error in the system, not a problem of the page."
+                  if hidden else ""))
     for tier, rows in groups:
         st.markdown(f"**{how_view._md(how_view.tier_name(tier))}**")
         st.markdown("\n".join(f"- **{how_view._md(r['name'])}.** {how_view._md(r['what'])} "
@@ -1907,8 +1908,8 @@ def checks_list() -> None:
 
 def trust_section() -> None:
     st.subheader("Why you can trust it")
-    st.caption("The frameworks and evals that make sure an outgoing page is right, and the "
-               "module behind each.")
+    st.caption("The rules and tests that make sure a page that goes out is right, and the file "
+               "behind each (in brackets).")
     st.markdown("\n".join(f"- {t}" for t in how_view.trust_items(
         _load_yaml(ROOT / "config" / "build.yaml"),
         _load_yaml(ROOT / "config" / "models.yaml"))))
@@ -1916,9 +1917,9 @@ def trust_section() -> None:
 
 def how_it_works_screen() -> None:
     st.html("<p class='wb-eyebrow'>How it works</p>")
-    st.title("The user defines the page and marks it live. Agents do the rest, log why, "
-             "and stop only for exceptions.")
-    st.caption("Publish is local: no CMS is connected, nothing goes to iu.de.")
+    st.title("The user describes the page and marks it live. AI helpers (agents) do the rest, "
+             "write down why, and stop only for exceptions.")
+    st.caption("Publish is local: no content system (CMS) is connected, nothing goes to iu.de.")
     case_answer_box()
     input_and_agents()
     runs = running_builds()
@@ -1926,23 +1927,24 @@ def how_it_works_screen() -> None:
     st.caption("Running now: " + "; ".join(f"{n} at {labels[s]}" for n, s in runs) + "."
                if runs else "No build is running.")
     marked = {s for _, s in runs}
-    st.subheader("1 · The whole pipeline")
-    st.caption("Each step runs once. After each step before Write, a coded check asks: is this "
-               "good enough to go on? A step runs again only after something changed: Facts, "
-               "whose research looks only for the missing facts on new sources. Research never "
-               "stops a run: a programme needs no iu.de page. Top facts still missing: the run "
-               "stops before Write with ONE card that asks you for each; your answers become "
-               "brief facts, empty ones stay gaps, and the build goes on.")
+    st.subheader("1 · From request to live page")
+    st.caption("The whole system (pipeline) in one row. Each step is done once. After each step "
+               "before Write, an automatic check asks: is this good enough to go on? A step is "
+               "done again only after something changed: Facts, whose research looks only for the "
+               "missing facts on new sources. Research never stops the build: a programme needs no "
+               "iu.de page. Key facts (top facts) still missing: the build stops before Write with "
+               "ONE card that asks you for each; your answers become brief facts, empty ones stay "
+               "gaps (left empty), and the build goes on.")
     with st.container(key="wb-pipeline"):
         st.graphviz_chart(loop_view.overview_dot(marked))
     step_evals_table()
     build_loop_explained()
-    st.subheader("2 · Inside the build loop")
+    st.subheader("2 · How a page is written and checked")
     st.caption(EXCEPTIONS.format(max_rounds=create_max_rounds()))
     with st.container(key="wb-loop"):
         st.graphviz_chart(loop_view.loop_dot(marked))
-    st.caption("Bold arrows are the loop: checks, guard, decide, reviser, and back to the checks. "
-               "Dashed arrows leave it.")
+    st.caption("Bold arrows are the cycle: automatic checks, safety check, decision, AI fixer, and "
+               "back to the checks. Dashed arrows leave it.")
     checks_list()
     personalisation_how()
     trust_section()
