@@ -282,7 +282,23 @@ def _status_html(c: dict) -> str:
     return out
 
 
-def map_html(m: dict) -> str:
+def status_text(c: dict) -> str:
+    """The same status as _status_html, as plain words for a button label."""
+    if c["status"] == "fail":
+        own = f"{int(c['fails'])} failing" if c["fails"] else ""
+        both = " + " if c["fails"] and c.get("wide") else ""
+        out = f"✗ {own}{both}{'page-wide' if c.get('wide') else ''}"
+    elif c["status"] == "pass":
+        out = "✓ pass"
+    else:
+        out = "not run"
+    if c.get("wide_nr"):
+        out += f" · page-wide: {int(c['wide_nr'])} not run"
+    return out
+
+
+def notes_html(m: dict) -> str:
+    """The lines above the map: page-wide fails, page-wide not run, views without a cell."""
     notes = ""
     if m.get("page_wide"):
         notes += (f"<p class='wb-small'><span class='wb-jbad'>{len(m['page_wide'])} page-wide checks failing</span>: "
@@ -293,34 +309,64 @@ def map_html(m: dict) -> str:
     if m.get("off_spec"):
         notes += ("<p class='wb-small'>Warning: these views are on the page but not in "
                   f"config/personalisation.yaml, so they have no cell: {escape(', '.join(m['off_spec']))}.</p>")  # html-safe: escaped
+    return notes
+
+
+def stage_head_html(s: dict) -> str:
+    return (f"{escape(s['label'])}<small>"
+            f"{escape('secondary: ' + s['secondary'] if s['secondary'] else 'no secondary')}</small>")  # html-safe: escaped
+
+
+def entry_html(r: dict) -> str:
+    """The row header: the interest and how a visitor arrives in it."""
+    ent = f"<b>{escape(r['interest'])}</b>"
+    if r["entry"]["intent"]:
+        ent += f"<br><code>{escape(r['entry']['intent'])}</code>"
+    for ad in r["entry"]["ads"]:
+        ent += f"<br>ad keyword {escape(ad)}"
+    for ex in r["entry"].get("examples") or []:
+        ent += f"<br>e.g. „{escape(ex)}“"
+    if r["interest"] == DEFAULT:
+        ent += "<br>no signal; the page Google sees"
+    if r.get("live") is not None:
+        ent += f"<br>Live: {'yes' if r['live'] else 'no'}"
+        if r.get("changed"):
+            ent += "<br><span class='wb-jbad'>Changed since marked live — mark live again</span>"
+        if r.get("live_href"):
+            ent += (f" · <a class='wb-jlive' href='{escape(r['live_href'], quote=True)}' target='_self'>"
+                    f"{'Unmark' if r['live'] else 'Mark live (local test only)'}</a>")
+    return ent  # html-safe: built above with escape()
+
+
+def skipped_html(r: dict) -> str:
+    return (f"Not built: {escape(r['skipped'])}"
+            + (f" <span class='wb-jbad'>✗ {int(r['skipped_fails'])} failing</span>" if r.get("skipped_fails") else ""))  # html-safe: escaped, a number
+
+
+def explainer_html(m: dict) -> str:
+    return f"<b>Stage comes from:</b><br>{'<br>'.join(escape(x) for x in m['explainer'])}<br>The stage only moves up."  # html-safe: lines escaped
+
+
+def cell_label(c: dict) -> str:
+    """The text of one cell button: the view, its status and a marker for the tried one."""
+    return f"{c['text']} · {status_text(c)}" + (" · tried" if c.get("tried") else "")
+
+
+def view_value(c: dict) -> str:
+    return f"{c['interest']}.{c['stage']}"
+
+
+def map_html(m: dict) -> str:
+    """The whole map as one static table (cells are links). The Workbench draws the same pieces
+    with a button per cell instead (main.page_and_versions)."""
     head = "<th>How the visitor arrives → interest</th>" + "".join(
-        f"<th class='wb-jstage'>{escape(s['label'])}<small>"
-        f"{escape('secondary: ' + s['secondary'] if s['secondary'] else 'no secondary')}</small></th>"
-        for s in m["stages"])
+        f"<th class='wb-jstage'>{stage_head_html(s)}</th>" for s in m["stages"])
     body = ""
     for r in m["rows"]:
-        ent = f"<b>{escape(r['interest'])}</b>"
-        if r["entry"]["intent"]:
-            ent += f"<br><code>{escape(r['entry']['intent'])}</code>"
-        for ad in r["entry"]["ads"]:
-            ent += f"<br>ad keyword {escape(ad)}"
-        for ex in r["entry"].get("examples") or []:
-            ent += f"<br>e.g. „{escape(ex)}“"
-        if r["interest"] == DEFAULT:
-            ent += "<br>no signal; the page Google sees"
-        if r.get("live") is not None:
-            ent += f"<br>Live: {'yes' if r['live'] else 'no'}"
-            if r.get("changed"):
-                ent += "<br><span class='wb-jbad'>Changed since marked live — mark live again</span>"
-            if r.get("live_href"):
-                ent += (f" · <a class='wb-jlive' href='{escape(r['live_href'], quote=True)}' target='_self'>"
-                        f"{'Unmark' if r['live'] else 'Mark live (local test only)'}</a>")
-        row = f"<tr><td class='wb-jentry'>{ent}</td>"  # html-safe: ent is built above with escape()
+        row = f"<tr><td class='wb-jentry'>{entry_html(r)}</td>"  # html-safe: built with escape()
         if r["skipped"] is not None:
             row += (f"<td colspan='{escape(str(max(len(m['stages']), 1)))}' class='wb-jskip'>"
-                    f"Not built: {escape(r['skipped'])}"
-                    + (f" <span class='wb-jbad'>✗ {int(r['skipped_fails'])} failing</span>" if r.get("skipped_fails") else "")
-                    + "</td>")
+                    f"{skipped_html(r)}</td>")
         else:
             by = {c["stage"]: c for c in r["cells"]}
             for s in m["stages"]:
@@ -332,10 +378,8 @@ def map_html(m: dict) -> str:
                         f"href='{escape(c['href'], quote=True)}' target='_self'>"
                         f"{escape(c['text'])}<br>{_status_html(c)}</a></td>")  # html-safe: status html is built from numbers and fixed words
         body += f"{row}</tr>"  # html-safe: row is built above with escape()
-    why = "<br>".join(escape(x) for x in m["explainer"])
-    body += (f"<tr><td class='wb-jentry' colspan='{len(m['stages']) + 1}'><b>Stage comes from:</b><br>"
-             f"{why}<br>The stage only moves up.</td></tr>")  # html-safe: lines escaped above
-    return f"{notes}<table class='wb-jmap'><tr>{head}</tr>{body}</table>"  # html-safe: notes, head and body are built with escape()
+    body += (f"<tr><td class='wb-jentry' colspan='{len(m['stages']) + 1}'>{explainer_html(m)}</td></tr>")  # html-safe: built with escape()
+    return f"{notes_html(m)}<table class='wb-jmap'><tr>{head}</tr>{body}</table>"  # html-safe: notes, head and body are built with escape()
 
 
 # ---------- the conditions of one view ----------
@@ -445,8 +489,19 @@ def pick_view(page: dict, view, arm) -> tuple[str, str, dict]:
     return interest, stage, arms
 
 
+def arm_chips(page: dict, spec: dict | None = None, arm_fails: dict | None = None) -> list[tuple[str, dict]]:
+    """(button label, arms) for "standard" and each test arm, with the arm's check status."""
+    out = [("standard", {})]
+    for a in arm_links(page, spec):
+        fails = (arm_fails or {}).get(f"{a['slot']}={a['arm']}", 0)
+        out.append((a["label"] + (" · not run" if fails == "not_run" else f" · ✗ {int(fails)}" if fails else ""),
+                    {a["slot"]: a["arm"]}))
+    return out
+
+
 def arms_html(page: dict, slug: str, interest: str, stage: str, arms: dict, spec: dict | None = None,
               arm_fails: dict | None = None) -> str:
+    """The arm chips as static links (the Workbench draws buttons from arm_chips instead)."""
     def link(label, target, fails=0):
         on = " wb-jon" if target == arms else ""
         bad = (" <span class='wb-jnr'>not run</span>" if fails == "not_run"

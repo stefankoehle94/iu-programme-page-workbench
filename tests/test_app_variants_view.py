@@ -272,12 +272,17 @@ def _html(at) -> str:
     return "\n".join(h.proto.body for h in at.html)
 
 
+def _selected(at) -> list[str]:
+    return [b.key.replace("pzcsel-", "pzc-") for b in at.button if b.key and b.key.startswith("pzcsel-")]
+
+
 def test_workspace_shows_the_map_for_a_page_with_variants(root, page):   # noqa: F811
     _write_page(root, page)
     at = _run(root, screen="workspace", page=SLUG)
     body = _html(at)
-    assert "<table class='wb-jmap'" in body and "<a class='wb-jcell" in body
-    assert not at.sidebar.radio and not at.radio
+    cells = [b for b in at.button if b.key and b.key.startswith("pzc")]
+    assert len(cells) == len(reachable_views(page))                     # one button per view, no link
+    assert "<a class='wb-jcell" not in body and not at.sidebar.radio and not at.radio
 
 
 def test_workspace_without_variants_shows_nothing_new(root, page):   # noqa: F811
@@ -293,10 +298,10 @@ def test_workspace_without_variants_shows_nothing_new(root, page):   # noqa: F81
 def test_view_param_selects_the_cell_and_junk_falls_back(root, page):   # noqa: F811
     _write_page(root, page)
     body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert body.count("wb-jcell wb-jon") == 1
+    assert _selected(_run(root, screen="workspace", page=SLUG, view="cost.comparing")) == ["pzc-cost-comparing"]
     assert "?intent=cost&amp;stage=comparing</code>" in body            # the try-a-link line
-    junk = _html(_run(root, screen="workspace", page=SLUG, view="x.y", arm="zz=1"))
-    assert junk.count("wb-jcell wb-jon") == 1 and "?stage=exploring</code>" in junk
+    junk_at = _run(root, screen="workspace", page=SLUG, view="x.y", arm="zz=1")
+    assert _selected(junk_at) == ["pzc-default-exploring"] and "?stage=exploring</code>" in _html(junk_at)
 
 
 def test_a_broken_page_json_does_not_crash_the_workspace(root):   # noqa: F811
@@ -552,7 +557,8 @@ def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
     at.run()
     assert not at.exception, at.exception
     body = _html(at)
-    assert "This link shows: default · comparing" in body and "wb-jtried" in body
+    assert "This link shows: default · comparing" in body
+    assert "tried" in next(b for b in at.button if b.key == "pzc-default-comparing").label
     assert "<script>x" not in body
     assert at.session_state["pz_tried"] == {SLUG: ("default", "comparing")}      # keyed by page
 
@@ -737,3 +743,29 @@ def test_a_page_without_variants_keeps_its_one_plain_preview(root, page):   # no
     page.pop("variants")
     _write_page(root, page)
     assert len(_srcdocs(_run(root, screen="workspace", page=SLUG))) == 1
+
+
+# ---------- feedback F6: picking a version updates in place, no reload ----------
+
+def test_clicking_a_cell_changes_the_preview_without_a_navigation(root, page):   # noqa: F811
+    _write_page(root, page)
+    at = _run(root, screen="workspace", page=SLUG)
+    assert "Hook cost" not in _srcdocs(at)[0]
+    next(b for b in at.button if b.key == "pzc-cost-comparing").click()
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["pz_view"] == "cost.comparing"              # same session: no new page load
+    assert at.query_params["view"] == "cost.comparing"                   # a shared link opens it
+    assert _selected(at) == ["pzc-cost-comparing"]
+    assert len(_srcdocs(at)) == 1 and "Hook cost" in _srcdocs(at)[0]
+
+
+def test_clicking_an_arm_chip_keeps_the_view_and_sets_the_arm(root, page):   # noqa: F811
+    _write_page(root, page)
+    at = _run(root, screen="workspace", page=SLUG, view="cost.comparing")
+    chip = next(b for b in at.button if b.key and b.key.startswith("pza-") and b.key != "pza--")
+    chip.click()
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["pz_view"] == "cost.comparing" and "=" in at.session_state["pz_arm"]
+    assert at.query_params["arm"] == at.session_state["pz_arm"]

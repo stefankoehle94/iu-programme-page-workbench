@@ -602,11 +602,54 @@ def workspace_screen() -> None:
             page_data_panel(progs[slug], nested=True)
 
 
+def _pick(view: str | None = None, arm: dict | None = None) -> None:
+    """A cell or an arm chip was clicked (runs before the fragment reruns): keep the choice in
+    session_state and in the URL, with no browser reload. view = "interest.stage"."""
+    ss, qp = st.session_state, st.query_params
+    if view is not None:
+        ss["pz_view"] = view
+        qp["view"] = view
+    if arm is not None:
+        text = "".join(f"{k}={v}" for k, v in arm.items()) or None
+        ss["pz_arm"] = text
+        if text:
+            qp["arm"] = text
+        elif "arm" in qp:
+            del qp["arm"]
+
+
+def _map_grid(m: dict) -> None:
+    """The journey map as a grid of columns: the row header as text, one button per view."""
+    widths = [2] + [3] * len(m["stages"])
+    for col, head in zip(st.columns(widths), [None] + m["stages"]):
+        col.html("<b>How the visitor arrives → interest</b>" if head is None
+                 else f"<div class='wb-jstage'>{variants_view.stage_head_html(head)}</div>")  # html-safe: escaped in stage_head_html
+    for r in m["rows"]:
+        cols = st.columns(widths if r["skipped"] is None else [2, 3 * len(m["stages"])])
+        cols[0].html(f"<div class='wb-jentry'>{variants_view.entry_html(r)}</div>")  # html-safe: escaped in entry_html
+        if r["skipped"] is not None:
+            cols[1].html(f"<div class='wb-jskip'>{variants_view.skipped_html(r)}</div>")  # html-safe: escaped in skipped_html
+            continue
+        by = {c["stage"]: c for c in r["cells"]}
+        for col, stg in zip(cols[1:], m["stages"]):
+            c = by.get(stg["key"])
+            if c is None:
+                col.html("<div class='wb-jskip'>no view</div>")
+                continue
+            col.button(variants_view.cell_label(c),    # the selected one: key "pzcsel-", outlined by CSS (R1: one primary)
+                       key=f"{'pzcsel' if c['selected'] else 'pzc'}-{c['interest']}-{c['stage']}",
+                       on_click=_pick, kwargs={"view": variants_view.view_value(c)})
+    st.html(f"<div class='wb-jentry'>{variants_view.explainer_html(m)}</div>")  # html-safe: escaped in explainer_html
+
+
+@st.fragment
 def page_and_versions(prog: dict, row: dict) -> None:
     """The one preview, then (for a page whose page.json has `variants`) the journey map with
     one cell per view. The preview shows the selected version (default x exploring = today's
     page). Any other page, or an unreadable page.json, gets the plain preview and no map; an
-    unreadable spec or a view that cannot be built draws a not-run card under the plain preview."""
+    unreadable spec or a view that cannot be built draws a not-run card under the plain preview.
+    A fragment: picking a cell or an arm changes only this block (no browser reload); the choice
+    lives in session_state and in the URL (?view=, ?arm=), so a shared link opens the same version."""
     from pipeline.build.request import load_page_types
     from pipeline.build.safe_path import segment
     from pipeline.personalise.live import changed_live, live_segments
@@ -675,13 +718,21 @@ def page_and_versions(prog: dict, row: dict) -> None:
     st.subheader("Personalisation")
     st.caption("One version per interest and stage. Click a cell to see exactly that version. "
                "Everything here is read from config/personalisation.yaml and this page's variants.")
-    st.html(variants_view.map_html(m))
+    if variants_view.notes_html(m):
+        st.html(variants_view.notes_html(m))
+    with st.container(key="wb-pzgrid"):
+        _map_grid(m)
     if notice:
         st.html(f"<p class='wb-notrun'>{escape(notice)}</p>")  # html-safe: escaped
     left, right = st.columns(2, gap="medium")
     with left:
-        st.html(variants_view.conditions_html(cond, variants_view.arms_html(
-            page, slug, interest, stage, arms, spec, m["arm_fails"])))
+        st.html(variants_view.conditions_html(cond))
+        with st.container(key="wb-pzarms"):
+            chips = variants_view.arm_chips(page, spec, m["arm_fails"])
+            for col, (label, target) in zip(st.columns(len(chips)), chips):
+                col.button(label, key=f"{'pzasel' if target == arms else 'pza'}-"
+                                      f"{next(iter(target), '')}-{next(iter(target.values()), '')}",
+                           on_click=_pick, kwargs={"arm": target})
     with right:
         path = variants_view.try_path(slug, interest, stage)
         st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"

@@ -44,3 +44,7 @@ resolve             # pipeline/personalise/resolve.py: Part B (checks per view) 
 reachable_views     # pipeline/personalise/resolve.py: same (Part B checks every reachable view)
 ViewKey             # pipeline/personalise/resolve.py: same
 keyword_interest   # pipeline/personalise/place.py: spec decision 12 interface (tested; place uses the same lookup via _keyword_match)
+
+# ---- Workbench personalisation map (app/variants_view.py) ----
+map_html            # static table of the map; the Workbench draws buttons from the same pieces; tests read it as text
+arms_html           # static arm links; the Workbench draws buttons from arm_chips; tests read it as text
