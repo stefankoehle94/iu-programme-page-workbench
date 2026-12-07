@@ -105,7 +105,7 @@ STEPS = {"facts", "seo"}
 def test_sidebar_link_keeps_page_and_open_step():
     n = resolve_nav({"screen": "workspace", "page": "x", "step": "seo"}, KEYS, STEPS)
     assert n == {"screen": "workspace", "page": "x", "open_step": "seo", "pid": None, "key": None,
-                 "ask": None, "programme": None, "parent": None, "view": None, "arm": None}
+                 "ask": None, "programme": None, "parent": None, "view": None}
 
 
 def test_chip_link_without_screen_opens_workspace_and_closing_chip_closes():
