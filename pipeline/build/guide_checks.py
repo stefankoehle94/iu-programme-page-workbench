@@ -327,6 +327,28 @@ def check_vague_filler(page: dict, rules: dict) -> CheckResult:
     return _ok(name, issues, f"{len(texts)} sentences against {len(words)} filler words")
 
 
+def check_no_visitor_age(page: dict, html: str) -> CheckResult:
+    """No visitor's age anywhere the visitor reads (the user 2026-12-07: "mit 47" in an FAQ
+    heading): the rendered page text (hero, headings, answers, FAQ questions) plus every hook
+    of every personalised view. One shared pattern: pipeline/personal_age.py."""
+    from pipeline.build.basics_checks import hook_entries
+    from pipeline.checks.text import _page_texts
+    from pipeline.personal_age import find_personal_ages
+    name = "no_visitor_age"
+    texts = [("page", t) for t in _page_texts(html or "")]
+    texts += [(f"hook {n}", str(h.get("text") or "")) for n, h in hook_entries(page or {}).items()]
+    for sec in _sections(page or {}):
+        texts += [("FAQ question", str(q.get("question") or "")) for q in sec.get("faq") or []]
+    texts = [(w, t) for w, t in texts if t.strip()]
+    if not texts:
+        return _nr(name, "no page text to read")
+    issues = []
+    for where, t in texts:
+        for age in find_personal_ages(t):
+            issues.append(f"{where}: the age „{age}“ of a person in „{t[:80]}“: name no age; ask in general")
+    return _ok(name, list(dict.fromkeys(issues)), f"{len(texts)} text lines for a person's age")
+
+
 def check_tradeoff_numbers(page: dict, rules: dict) -> CheckResult:
     name = "tradeoff_numbers"
     words = (rules or {}).get("tradeoff_words") or []

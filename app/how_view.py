@@ -62,7 +62,7 @@ PLAIN_CHECK_NAMES = {
     "structured_data": "Hidden data for search engines (structured data)",
     "image_alt": "Pictures have a text description (alt text)",
     "hard_fact_first": "Hard fact first", "fact_density": "A fact in every paragraph",
-    "vague_filler": "No vague filler", "tradeoff_numbers": "Trade-offs in numbers",
+    "vague_filler": "No vague filler", "no_visitor_age": "No visitor's age", "tradeoff_numbers": "Trade-offs in numbers",
     "one_primary_cta": "One clear next step (call-to-action button)",
     "headings": "Headings ask the visitor's question", "page_design": "IU page look (page design)",
     "fact_once": "Each fact said once", "hook_framing": "Opening line only names the topic (hook)",

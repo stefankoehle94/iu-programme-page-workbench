@@ -809,6 +809,7 @@ def _seo_gates(page, facts_by_id, cfg, html, rules, source_urls, sources_cfg) ->
              _safe(g.check_model_equal_weight, html, cfg), _safe(g.check_sticky_bars, html, cfg),
              _safe(g.check_finder_rules, html, cfg), _safe(g.check_hard_fact_first, page, cfg),
              _safe(g.check_fact_density, page, cfg), _safe(g.check_vague_filler, page, rules),
+             _safe(g.check_no_visitor_age, page, html),
              _safe(g.check_hook_chips, html), _safe(g.check_tradeoff_numbers, page, rules), _safe(g.check_cta_roles, html)]
     return guide + [_safe(seo.check_internal_links, html, page, source_urls or {}, rules),
             _safe(seo.check_heading_order, html), _safe(seo.check_title_meta_length, page, rules),

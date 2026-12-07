@@ -24,6 +24,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from pipeline.personal_age import find_personal_ages
 from pipeline.source_evals import sources_config   # + eval-approved hosts
 from pipeline.util import load_yaml, read_yaml
 
@@ -186,8 +187,9 @@ def forum_questions(slug: str, sources_dir: Path, programme_name: str | None,
 
 GENERAL_SYSTEM = """Du schreibst Fragen aus einem Forum für Studieninteressierte allgemein um.
 Regeln:
-- Entferne alles Persönliche: Alter, Namen, Herkunft, die eigene Lage ("mit 47", "als Schweizer",
-  "in meinem Job").
+- Entferne alles Persönliche des Fragenden: Alter ("mit 47", "mit Mitte 40", "als 52-Jährige"),
+  Familie, Namen, Herkunft, den eigenen Job, die eigene Lebensgeschichte ("als Schweizer",
+  "in meinem Job"). Behalte nur die allgemeine Frage; nenne nie das Alter einer Person.
 - Füge nichts hinzu: keine neue Zahl, keine Behauptung, keine neue Sache. Nutze die Wörter der
   Frage selbst und nur einfache Fragewörter (kann, ist, gibt es, wie, was, wann, welche ...).
 - Jede Frage ist genau EINE Frage und endet mit "?". Enthält das Original zwei Fragen, gib zwei
@@ -207,7 +209,7 @@ def _words(text: str) -> list[str]:
 def check_general(original: str, forms: list[str], cfg: dict | None = None
                   ) -> tuple[list[str], list[str]]:
     """(kept, problems). A general form is kept only if it is one question ("?" once, at the
-    end), adds no number, and every word is a word of the original (the same word, or the same
+    end), names no person's age (pipeline/personal_age.py), adds no number, and every word is a word of the original (the same word, or the same
     first 5 letters) or an allowed question word; words under 5 letters must match exactly."""
     cfg = cfg or load_topics()
     allowed = {w.lower() for w in cfg.get("general_allowed_words") or []}
@@ -225,6 +227,10 @@ def check_general(original: str, forms: list[str], cfg: dict | None = None
         new_numbers = [w for w in _words(f) if w[0].isdigit() and w not in numbers]
         if new_numbers:
             problems.append(f"{f!r}: adds a number not in the original: {new_numbers}")
+            continue
+        ages = find_personal_ages(f)
+        if ages:
+            problems.append(f"{f!r}: still has a personal age: {ages[0]!r}")
             continue
         # same word, or the same first 5 letters (Soziale/Sozialer); short words must match
         foreign = [w for w in _words(f) if not w[0].isdigit() and w not in allowed

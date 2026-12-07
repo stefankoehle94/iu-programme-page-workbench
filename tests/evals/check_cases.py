@@ -378,6 +378,11 @@ def bad_vague_filler():
     return inputs(page=_edit("s8", text="Lies in Ruhe nach, welche vielfältigen Wege zu Dir passen."))
 
 
+def bad_no_visitor_age():
+    """Planted: a sentence naming a person's age."""
+    return inputs(page=_edit("s8", text="Das Fernstudium mit 47: Lohnt sich das?"))
+
+
 def bad_hook_chips():
     """Planted: the hook without its chips."""
     page = good_page()

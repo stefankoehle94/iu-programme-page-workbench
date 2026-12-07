@@ -1044,6 +1044,34 @@
           ]
         },
         {
+          "name": "no_visitor_age",
+          "kind": "gate",
+          "passed": true,
+          "score": null,
+          "issues": [],
+          "warnings": [],
+          "hits": [],
+          "status": "pass",
+          "input": "-",
+          "checked": "no_visitor_age",
+          "view_labels": [
+            "view cost × comparing",
+            "view cost × deciding",
+            "view cost × exploring",
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]",
+            "view working_professional × comparing",
+            "view working_professional × deciding",
+            "view working_professional × exploring"
+          ]
+        },
+        {
           "name": "hook_chips",
           "kind": "gate",
           "passed": true,
@@ -3069,7 +3097,7 @@
       "path": "data/facts/klangoekologie.json",
       "sha256": "cb29bd31d1649619"
     },
-    "config/build.yaml": "9e98423251cb4ea3",
+    "config/build.yaml": "92cc9856f4b52103",
     "config/settings.yaml": "33da901b443956b1",
     "config/models.yaml": "a7c906d45df0b2c8",
     "config/text_rules.yaml": "2688a7aa69748e51",

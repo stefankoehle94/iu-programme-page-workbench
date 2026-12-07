@@ -783,6 +783,11 @@
       "why": "vague_filler"
     },
     {
+      "name": "no_visitor_age",
+      "status": "pass",
+      "why": "no_visitor_age"
+    },
+    {
       "name": "hook_chips",
       "status": "pass",
       "why": "hook_chips"

@@ -119,6 +119,7 @@
 | hard_fact_first | pass | hard_fact_first |
 | fact_density | pass | fact_density |
 | vague_filler | pass | vague_filler |
+| no_visitor_age | pass | no_visitor_age |
 | hook_chips | pass | hook_chips |
 | tradeoff_numbers | not_run | not run: no trade-off word on the page |
 | cta_roles | pass | cta_roles |

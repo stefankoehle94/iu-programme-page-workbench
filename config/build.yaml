@@ -211,6 +211,7 @@ loop:
     readability:      {tier: style_guide, cost: code, reads: [all], fields: []}
     weak_sections:    {tier: style_guide, cost: code, reads: [all], fields: []}
     headings:         {tier: style_guide, cost: code, reads: [all], fields: []}
+    no_visitor_age:   {tier: style_guide, cost: code, reads: [all, head], fields: []}
     page_design:      {tier: style_guide, cost: code, reads: [all], fields: []}
     one_primary_cta:  {tier: style_guide, cost: code, reads: [all], fields: []}
     score:            {tier: style_guide, cost: llm,  reads: [all], fields: []}
@@ -253,7 +254,7 @@ faq:
 # in this order. The report shows each round's groups (status = worst member).
 check_groups:
   - {key: facts_trust, label: "Facts & trust", checks: [claims_backed, facts_allowed, numbers_in_facts, external_framing, price_label, top_facts, no_proof_on_page, no_risk_stats, mock_honest, stand_line, finder_text]}
-  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing, hard_fact_first, fact_density, vague_filler, tradeoff_numbers]}
+  - {key: tone_voice, label: "Tone & voice", checks: [tone_voice, hook_framing, hard_fact_first, fact_density, vague_filler, no_visitor_age, tradeoff_numbers]}
   - {key: readability, label: "Readability", checks: [readability]}
   - {key: seo_keywords, label: "SEO & keywords", checks: [keywords_on_page, title_meta_h1, no_keyword_stuffing, internal_links, heading_order, title_meta_length, structured_data, image_alt]}
   - {key: structure, label: "Structure & next step", checks: [one_primary_cta, headings, page_design, faq, fact_once, faq_answer_first, layer_cards, images_logged, lead_form, deciding_open, continue_cue, model_equal_weight, sticky_bars, finder_rules, hook_chips, cta_roles]}
@@ -265,7 +266,7 @@ check_groups:
 # owner from here. members = the code checks behind a row (they keep running, and every gate
 # still blocks on its own); the row's status is its worst member, a missing member = not run.
 # hidden_unless_fail: a template check only a pipeline bug can break; shown only when it fails,
-# as a pipeline error. Count: 43 rows, 29 visible (faq 2026-12-03; overview basics, SEO, guideline update 2026-12-04).
+# as a pipeline error. Count: 44 rows, 29 visible (faq 2026-12-03; overview basics, SEO, guideline update 2026-12-04).
 # seo (merge 4): passes only with all 5 basics (score 100); it still doesn't block a release.
 checks:
   claims_backed:
@@ -529,6 +530,16 @@ checks:
     pass_example: "„Du berätst Familien und Schulen.“"
     fail_example: "„Dich erwarten vielfältige Aufgaben.“"
     owner: writer
+  no_visitor_age:
+    label: "No visitor's age"
+    group: tone_voice
+    members: [no_visitor_age]
+    ui_line: "No text names a person's age (mit 47, Mitte 40, 52-Jährige): ask in general."
+    threshold: "0 ages of a person in the page text, FAQ questions or any personalised hook (pattern in pipeline/personal_age.py; programme facts like ab 18 or 36 Monate are fine)"
+    pass_example: "„Lohnt sich ein Fernstudium neben dem Job?“"
+    fail_example: "„Das Fernstudium mit 47: Lohnt sich das?“"
+    owner: writer
+    hidden_unless_fail: true
   hook_chips:
     label: "Hook with its facts"
     group: structure
@@ -785,6 +796,7 @@ check_fixes:
   hard_fact_first: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   fact_density: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   vague_filler: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
+  no_visitor_age: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   hook_chips: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
   tradeoff_numbers: {owner: writer, action: {label: "Rebuild the page", button: rebuild}}
   same_facts_every_view: {owner: pipeline, action: {label: "Report it to the pipeline team", button: report_bug}}
