@@ -176,3 +176,11 @@ def test_test_slot_labels_must_name_real_slots_and_arms():
     spec["test_slot_labels"]["sticky_bar"]["onn"] = "typo"
     assert any("test_slot_labels sticky_bar" in e and "onn" in e for e in _errors(spec))
     assert _errors(load_spec()) == []
+
+
+def test_test_slot_labels_of_the_wrong_shape_give_errors_not_a_crash():
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bar"] = "sticky"
+    assert any("test_slot_labels sticky_bar" in e for e in _errors(spec))
+    spec["test_slot_labels"] = ["sticky_bar"]
+    assert any("test_slot_labels" in e for e in _errors(spec))

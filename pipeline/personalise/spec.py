@@ -121,12 +121,19 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         if not isinstance(values, list) or not values:
             errors.append(f"test_slots {name}: must be a non-empty list, got {values!r}")
     slots = spec.get("test_slots") or {}
-    for slot, arms in (spec.get("test_slot_labels") or {}).items():
+    labels = spec.get("test_slot_labels") or {}
+    if not isinstance(labels, dict):
+        errors.append(f"test_slot_labels: must be a mapping of slot to arms, got {labels!r}")
+        labels = {}
+    for slot, arms in labels.items():
         if slot not in slots:
             errors.append(f"test_slot_labels: '{slot}' is not a test slot {sorted(slots)}")
             continue
         allowed = [str(v) for v in slots[slot]] if isinstance(slots[slot], list) else []
-        for arm in arms or {}:
+        if not isinstance(arms, dict):
+            errors.append(f"test_slot_labels {slot}: must map arm to label, got {arms!r}")
+            continue
+        for arm in arms:
             if str(arm) not in allowed:
                 errors.append(f"test_slot_labels {slot}: arm '{arm}' is not one of {allowed}")
     return errors

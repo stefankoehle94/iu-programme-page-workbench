@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlsplit
 from pipeline.build.safe_path import segment
 from pipeline.personalise.live import live_segments
 from pipeline.personalise.place import place
-from pipeline.personalise.resolve import DEFAULT, resolve
+from pipeline.personalise.resolve import DEFAULT, resolve, with_moves
 from pipeline.personalise.spec import SPEC_PATH, load_spec
 from pipeline.serve import leads, pages
 
@@ -116,18 +116,14 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
     signals, reasons = signals_from_query(
         params, referrer, lead_known=bool(token) and leads.known_lead(root, slug, token),
         keyword_map=_keyword_map(root, slug) if params.get("keyword") else None)
-    placed = place(signals, _spec(root), page)
+    spec = _spec(root)
+    placed = place(signals, spec, page)
     reasons += placed["reasons"]
     interest = placed["interest"]
     if interest != DEFAULT and interest not in live_segments(root, slug):
         reasons.append("interest not live, default served")      # decision 10
         interest = DEFAULT
-    resolved = resolve(page, interest, placed["stage"])
-    # in-visit moves are config (stage_rules.moves_up); the page script reads them from the view
-    moves = ((_spec(root).get("signals") or {}).get("stage_rules") or {}).get("moves_up")
-    if isinstance(resolved.get("view"), dict):
-        resolved["view"]["moves"] = {k: v for k, v in (moves or {}).items()
-                                     if isinstance(k, str) and isinstance(v, str)}
+    resolved = with_moves(resolve(page, interest, placed["stage"]), spec)
     return render(resolved, canonical=canonical), reasons
 
 

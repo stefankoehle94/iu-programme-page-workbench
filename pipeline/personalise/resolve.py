@@ -49,6 +49,16 @@ def _arms(page: dict, arms: dict | None) -> dict:
     return out
 
 
+def with_moves(resolved: dict, spec: dict) -> dict:
+    """Add the in-visit moves (spec signals.stage_rules.moves_up: event -> stage) to a resolved
+    page's view, where the page script reads them. Server and Workbench preview both call this."""
+    moves = (((spec or {}).get("signals") or {}).get("stage_rules") or {}).get("moves_up")
+    if isinstance(resolved.get("view"), dict):
+        resolved["view"]["moves"] = {k: v for k, v in (moves or {}).items()
+                                     if isinstance(k, str) and isinstance(v, str)}
+    return resolved
+
+
 def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None = None) -> dict:
     out = copy.deepcopy(page)
     stage = stage if isinstance(stage, str) and stage in _stages(page) else STAGES[0]

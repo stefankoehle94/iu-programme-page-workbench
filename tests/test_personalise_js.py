@@ -413,3 +413,11 @@ def test_visitor_id_never_appears_in_the_url(ctx, port):
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(300)
     assert navs and all(p["visitor_id"] not in u and "visitor" not in u for u in navs)
+
+
+def test_events_the_script_reports_are_exactly_the_spec_events():
+    import re as _re
+    from pipeline.personalise.spec import IN_VISIT_EVENTS
+    js = (REPO / "templates/personalise.js").read_text("utf-8")
+    called = set(_re.findall(r'onEvent\("([a-z_]+)"\)', js))
+    assert called == set(IN_VISIT_EVENTS)

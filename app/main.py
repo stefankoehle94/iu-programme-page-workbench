@@ -649,7 +649,7 @@ def personalisation_section(slug: str, row: dict) -> None:
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
                                              build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
                                              live=live_segments(ROOT, slug))
-        preview = variants_view.preview_html(page, interest, stage, arms)
+        preview = variants_view.preview_html(page, interest, stage, arms, spec)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
         return card("the personalisation view could not be built", e)
     st.html(variants_view.map_html(m))

@@ -229,7 +229,8 @@ def test_nav_carries_view_and_arm_when_well_formed_and_drops_junk():
 def test_preview_html_is_exactly_the_resolved_view(page):
     from pipeline.build.render import render
     html = VV.preview_html(page, "cost", "comparing", {"cta_swap": "swapped"})
-    assert html == render(resolve(page, "cost", "comparing", {"cta_swap": "swapped"}))
+    from pipeline.personalise.resolve import with_moves
+    assert html == render(with_moves(resolve(page, "cost", "comparing", {"cta_swap": "swapped"}), load_spec()))
     assert "Hook cost" in html and "Hook cost" not in VV.preview_html(page, DEFAULT, "exploring", {})
 
 
@@ -534,3 +535,13 @@ def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
     body = _html(at)
     assert "This link shows: default · comparing" in body and "wb-jtried" in body
     assert "<script>x" not in body
+
+
+def test_preview_carries_the_same_moves_as_the_server(page):
+    def moves(html):
+        return json.loads(re.search(r'id="iu-view"[^>]*>(.*?)</script>', html, re.S).group(1))["moves"]
+    spec = load_spec()
+    assert moves(VV.preview_html(page, "cost", "comparing", {}, spec)) == \
+        spec["signals"]["stage_rules"]["moves_up"]
+    spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "deciding"
+    assert moves(VV.preview_html(page, "cost", "comparing", {}, spec))["cost_table_opened"] == "deciding"

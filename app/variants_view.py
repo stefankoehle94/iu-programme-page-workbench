@@ -390,10 +390,12 @@ def arms_html(page: dict, slug: str, interest: str, stage: str, arms: dict, spec
         for a in arm_links(page, spec)) + "</div>"  # html-safe: links escaped in link()
 
 
-def preview_html(page: dict, interest: str, stage: str, arms: dict) -> str:
-    """Exactly the view a visitor gets: render(resolve(page, interest, stage, arms))."""
+def preview_html(page: dict, interest: str, stage: str, arms: dict, spec: dict | None = None) -> str:
+    """Exactly the view a visitor gets: render(with_moves(resolve(page, interest, stage, arms), spec))."""
     from pipeline.build.render import render
-    return render(resolve(page, interest, stage, arms))
+    from pipeline.personalise.resolve import with_moves
+    from pipeline.personalise.spec import load_spec
+    return render(with_moves(resolve(page, interest, stage, arms), spec if spec is not None else load_spec()))
 
 
 def try_path(slug: str, interest: str, stage: str) -> str:
