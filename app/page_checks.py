@@ -64,16 +64,13 @@ def _as_list(v) -> list:
 # the code checks Lighthouse feeds; not shown while it is switched off
 SWITCHED_OFF = ("lighthouse", "no_layout_shift")
 
-# checks that say "not run" only because the page has no such thing: not listed (the user,
-# 2026-12-07: "remove the checks that dont run"). Any other reason for "not run" still shows.
-NOTHING_TO_CHECK = {"finder_text": "the page has no finder",
-                    "finder_rules": "the page has no finder",
-                    "tradeoff_numbers": "no trade-off word on the page"}
-
-
+# a check that did not run is not listed (the user, 2026-12-07, twice: "if some are not running
+# remove them from the view"). It never counts as a pass: a required check that did not run still
+# blocks the release and shows as the page's stop card.
 def nothing_to_check(name: str, status: str, issues) -> bool:
-    reason = NOTHING_TO_CHECK.get(name)
-    return bool(reason) and status == "not_run" and any(reason in str(i) for i in issues or [])
+    """True for every check that did not run: it is left out of the check list. Not the
+    "build_checks" row: a page without a build report still says so, never an empty list."""
+    return status == "not_run" and name != "build_checks"
 
 
 def _row(name, status, checked="", why="", evidence=(), history=(), issues=()) -> dict:

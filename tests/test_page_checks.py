@@ -43,9 +43,9 @@ def test_fixed_check_shows_its_fix_in_history():
     ("external_framing", "never counted as a pass", "next"),
     ("lighthouse", "no Lighthouse result", "why"),
 ], ids=['test_plant_check_that_did_not_run_reads_not_run', 'test_plant_lighthouse_missing_is_a_not_run_row'])
-def test_plant_check_that_did_not_run_reads_not_run(p0, p1, p2):
-    r = _rows()[p0]
-    assert r["status"] == "not_run" and p1 in r[p2]
+def test_plant_check_that_did_not_run_is_not_listed(p0, p1, p2):
+    """The user 2026-12-07: a check that did not run is left out of the view (still no pass)."""
+    assert p0 not in _rows()
 
 
 def test_score_check_failing_is_a_note_not_a_block():
@@ -62,7 +62,7 @@ def test_order_failed_then_not_run_then_notes_then_passed():
 def test_plant_no_report_is_one_not_run_row_never_empty():
     """PLANT: a page without a build report showed no checks at all (looked clean)."""
     rows = check_rows(None, None, {})
-    assert [r["status"] for r in rows] == ["not_run", "not_run"]      # build checks + Lighthouse
+    assert [r["status"] for r in rows] == ["not_run"]      # build checks: never an empty list
     assert "no build report" in rows[0]["why"]
 
 
@@ -118,7 +118,7 @@ def test_recheck_results_replace_the_build_statuses_history_stays():
     rows = {r["name"]: r for r in check_rows(REPORT, None, {}, recheck=rc, page_sha256="abc")}
     assert rows["keyword_minimum"]["status"] == "pass"
     assert rows["keyword_minimum"]["history"][-1] == "re-check: pass"
-    assert rows["lighthouse"]["status"] == "not_run" and "no Chrome" in rows["lighthouse"]["why"]
+    assert "lighthouse" not in rows                         # not run: not listed
 
 
 def test_plant_recheck_of_an_older_page_version_is_ignored():
@@ -154,7 +154,7 @@ def test_checks_are_grouped_in_the_six_categories():
                            "Structure & next step", "Performance"]
     names = {g["group"]: [r["name"] for r in g["rows"]] for g in groups}
     assert "keyword_minimum" in names["SEO & keywords"] and "price_label" in names["Facts & trust"]
-    assert "readability" in names["Readability"] and "lighthouse" in names["Performance"]
+    assert "readability" in names["Readability"] and "Performance" not in names   # not run
     assert [g["group"] for g in groups] == [x for x in GROUP_ORDER if x in names]
 
 

@@ -1,5 +1,5 @@
-"""A check with nothing on the page to check is not listed (the user, 2026-12-07: "remove the
-checks that dont run"). Any other "not run" still shows: missing input is never hidden."""
+"""A check that did not run is not listed (the user, 2026-12-07: "if some are not running remove
+them from the view"). It still never counts as a pass (the release gate is unchanged)."""
 import pytest
 
 from app import page_checks, variants_view
@@ -26,6 +26,15 @@ def test_nothing_to_check_is_not_listed(name, why):
 
 
 @pytest.mark.parametrize("name,_why", NOTHING)
-def test_plant_another_reason_for_not_run_still_shows(name, _why):
+def test_any_other_reason_for_not_run_is_not_listed_either(name, _why):
     report = _report(name, "not run: the page HTML is missing")
-    assert name in {r["name"] for r in variants_view.results_from_report(report)}
+    assert name not in {r["name"] for r in variants_view.results_from_report(report)}
+    assert name not in _row_names(report)
+
+
+def test_plant_a_failed_check_is_still_listed():
+    gate = {"name": "finder_text", "kind": "gate", "status": "fail", "passed": False,
+            "issues": ["the finder says something wrong"]}
+    report = {"rounds": [{"round": 1, "gates": [gate], "failed": ["finder_text"], "not_run": []}],
+              "passed_round": 1}
+    assert "finder_text" in _row_names(report)
