@@ -24,3 +24,5 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · report.json gate entries of variants pages carry view_labels (the views each check looked at; map ticks need it)
 - 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · Consent bar text shortened for phones (user 2026-12-07)
 - 2026-12-07 · sha256 7847992788fb262a0527ea762ce51d0f697937c6fddda0fc1dc81615fa9cd41c · V1: new check hook_matches_interest in the catalogue; demo writer gives sample alternative hooks (reviewed diff)
+- 2026-12-07 · sha256 cc7f5af7b184232c7e1332df5732e6c244f13dc741f8c277f866842aece55da9 · F8 hero reading order (user feedback 2026-12-07): eyebrow above H1, buttons before fact sentences, degree chip not repeated, hero list styles; page_score moves with the visible page text
+- 2026-12-07 · sha256 b6d3de73eaf222ce012b9c4dce810ba153288c9a90eb0ff3db7d7a8a3abd80e4 · F8 review fix: two blank lines in the hero from the degree-chip rule; no visible change

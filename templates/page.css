@@ -97,9 +97,17 @@ p { margin: 0 0 1rem; }
 h1 { font-size: 1.875rem; line-height: 1.5; letter-spacing: -0.6px; text-transform: uppercase; }
 h1 .hl { background: var(--accent); padding: 0 0.75rem; -webkit-box-decoration-break: clone;
          box-decoration-break: clone; }
-.h1-subline { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 0.5rem; }
+.h1-subline { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
 .hero-text p { font-weight: 700; max-width: 25rem; margin-top: 0.75rem; }
 .hero-text p + p { font-weight: 400; }
+.hero-text .hook { font-size: 1.125rem; line-height: 1.5; margin-top: 1rem; }
+.hero-text .hero-note { font-size: 0.8125rem; font-weight: 400; color: var(--text); margin-top: 0.5rem; }
+.hero-text .hero-intro { margin-top: 1.5rem; font-size: 0.875rem; }
+.hero-text .hero-intro p { font-weight: 400; }
+.hero-text .chips, .hero-text .proof { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex;
+  flex-wrap: wrap; gap: 0.5rem; font-size: 0.8125rem; }
+.hero-text .chips li, .hero-text .proof li { border: 1px solid var(--text); border-radius: 9999px;
+  padding: 0.25rem 0.75rem; }
 /* picture in the IU "folder tab" frame (CSS-APP .frame-mask path), cyan stroke behind */
 .frame { position: relative; aspect-ratio: 1088 / 624; margin: 1.5rem 0 0;
          width: 100%; }

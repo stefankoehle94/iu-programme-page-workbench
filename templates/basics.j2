@@ -7,7 +7,17 @@
 {% macro hero_extra(page) %}
 {% set h = page.hero or {} %}
 {% if h.hook and h.hook.text %}<p class="hook" data-hook>{{ h.hook.text }}</p>{% endif %}
-{% if h.chips %}<ul class="chips" data-chips>{% for c in h.chips %}<li data-fact-ids="{{ c.fact_ids | join(' ') }}"><span class="chip-label">{{ c.label }}</span> <b>{{ c.value }}</b></li>{% endfor %}</ul>{% endif %}
+{# the eyebrow already names the degree: its chip would say it a second time #}
+{# kept when it is the only chip: the hook never stands alone (check hook_chips) #}
+{% set others = (h.chips or []) | rejectattr("label", "equalto", "Abschluss") | list %}
+{% set chips = others if page.h1_subline and others else (h.chips or []) %}
+{% if chips %}<ul class="chips" data-chips>{% for c in chips %}<li data-fact-ids="{{ c.fact_ids | join(' ') }}"><span class="chip-label">{{ c.label }}</span> <b>{{ c.value }}</b></li>{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{# below the buttons: the small line from a fact, then the proof strip #}
+{% macro hero_below(page) %}
+{% set h = page.hero or {} %}
+{% if h.note %}<p class="hero-note" data-hero-note data-fact-ids="{{ h.note.fact_id }}">{{ h.note.text }}</p>{% endif %}
 {% if h.proof %}<ul class="proof" data-proof>{% for p in h.proof %}<li data-kind="{{ p.kind }}" data-fact-ids="{{ p.fact_id }}">{{ p.label }}</li>{% endfor %}</ul>{% endif %}
 {% endmacro %}
 

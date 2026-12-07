@@ -22,6 +22,7 @@ from pipeline.build.inputs import is_regular_price
 INTERACTIVE_KINDS = ("finder", "calculator", "boxes")
 MAX_ROLES = 3
 MAX_BULLETS = 3
+TRIAL_CONDITION = re.compile(r"\b(bis zu|bis zum|nicht|außer|ausgenommen|nur)\b", re.I)
 # "1.234,50" (German thousands and decimal comma), "9,5", "9.5", "36"
 NUM = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?")
 
@@ -128,9 +129,25 @@ def build_hero(facts) -> dict:
     for f in _by_field(facts, "award"):
         v = f.get("value") or {}
         if isinstance(v, dict) and v.get("name"):
+            year = str(v.get("year") or "")
             proof.append({"kind": "award", "fact_id": f["id"],
-                          "label": v["name"] + (f" {v['year']}" if v.get("year") else "")})
-    return {"chips": chips, "proof": proof}
+                          "label": v["name"] + (f" {year}" if year and year not in v["name"] else "")})
+    note = _trial_note(facts)
+    return {"chips": chips, "proof": proof, **({"note": note} if note else {})}
+
+
+def _trial_note(facts) -> dict | None:
+    """The small line under the hero buttons, only from a trial-month fact that names its study
+    model, a number of months and that it costs nothing or binds to nothing; else no line."""
+    for f in sorted(_by_field(facts, "trial_month"), key=lambda x: x["id"]):
+        value, model = str(f.get("value") or ""), f.get("model")
+        # number and word must stand together, and a value with a condition makes no line
+        offer = re.search(r"\b(\d+)\s+Monate?\s+(?:lang\s+)?(unverbindlich|kostenlos)\b", value, re.I)
+        if model and offer and not TRIAL_CONDITION.search(value):
+            n = offer.group(1)
+            return {"text": f"{model}: {n} {'Monat' if n == '1' else 'Monate'} "
+                            f"{offer.group(2).lower()} testen", "fact_id": f["id"]}
+    return None
 
 
 def _dative(model: str) -> str:
@@ -340,6 +357,8 @@ def block_values(page: dict) -> list[tuple[str, str, dict]]:
             add("chip", "hero", fid, c["label"], c["value"])
     for p in hero.get("proof") or []:
         add("proof", "hero", p.get("fact_id"), p["kind"], p["label"])
+    note = hero.get("note") or {}
+    add("note", "hero", note.get("fact_id"), "trial_month", note.get("text"))
     for r in page.get("role_cards") or []:
         for fid in r.get("fact_ids") or []:
             add("role", "why", fid, r["role"], f"{r['role']}: {r['text']}")
@@ -387,6 +406,8 @@ def drop_rejected(page: dict, rejected: set) -> None:
     if hero:
         hero["chips"] = [c for c in hero.get("chips") or [] if not set(c.get("fact_ids") or []) & rejected]
         hero["proof"] = [p for p in hero.get("proof") or [] if p.get("fact_id") not in rejected]
+        if (hero.get("note") or {}).get("fact_id") in rejected:
+            del hero["note"]
     if "role_cards" in page:
         page["role_cards"] = [r for r in page["role_cards"] if not set(r.get("fact_ids") or []) & rejected]
     for c in page.get("model_cards") or []:

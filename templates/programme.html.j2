@@ -56,16 +56,21 @@
 <div class="container">
 {% if s.key == "hero" %}
 <div class="hero-text">
-<h1><span class="hl">{{ page.h1 }}</span></h1>
-{# The degree sits in the subline, never inside the keyword H1 (the user, 2026-12-02). #}
+{# Reading order (the user's hero guide, 2026-12-07): eyebrow, H1, one subheadline, buttons, a
+   small line, proof; the longer fact sentences come last. The degree sits in the eyebrow, never
+   inside the keyword H1 (the user, 2026-12-02). #}
 {% if page.h1_subline %}<div class="h1-subline"{% if page.h1_fact_ids %} data-fact-ids="{{ page.h1_fact_ids | join(' ') }}"{% endif %}>{{ page.h1_subline }}</div>{% endif %}
+<h1><span class="hl">{{ page.h1 }}</span></h1>
+{% set has_hook = page.hero and page.hero.hook and page.hero.hook.text %}
 {{ basics.hero_extra(page) }}
-{% for c in s.sentences %}<p><span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}"{% endif %}>{{ c.text }}</span></p>
-{% endfor %}
+{% if not has_hook %}{% for c in s.sentences %}<p><span class="claim" data-sentence-id="{{ c.id }}"{% if c.fact_ids %} data-fact-ids="{{ c.fact_ids | join(' ') }}"{% endif %}>{{ c.text }}</span></p>
+{% endfor %}{% endif %}
 {# The primary CTA, above the fold; repeated after cost and at the end (config build.yaml cta.places). #}
 {% if cta_in_hero %}<a class="cta" data-cta="primary" href="{{ page.cta.href }}">{{ page.cta.label }}</a>{% endif %}
 {# The brochure: a visible secondary outline button next to the primary (the user, 2026-12-03). #}
 {% if page.cta.secondary and "hero" in page.cta.secondary.places %}<a class="cta cta-secondary" data-cta="secondary" href="{{ page.cta.secondary.href }}">{{ page.cta.secondary.label }}</a>{% endif %}
+{{ basics.hero_below(page) }}
+{% if has_hook and s.sentences %}<div class="hero-intro">{{ para(s.sentences) }}</div>{% endif %}
 </div>
 {% if pic %}<div class="frame"><img src="{{ pic.src }}" alt="{{ pic.alt or '' }}"{% if pic.decorative %} data-decorative{% endif %} width="1088" height="624"></div>{% if pic.ai %}<span class="ai-label hero-ai">KI-generiert</span>{% endif %}
 {% else %}{# No photo (brief images.mode none, or none passed the rules): IU's frame in cyan with an icon. #}
