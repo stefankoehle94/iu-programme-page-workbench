@@ -167,20 +167,17 @@ def slide_text(body: str) -> str:
 # from code or config so a picture follows the system. kind: "you" = the user acts, "agent" = an
 # agent or code step, "planned" = not built yet (dashed, like a not-built step elsewhere).
 def _how_items() -> list[tuple[str, str, str]]:
-    """Define → the create steps before Write (with their agents) → the build loop (its agents and
-    the check tiers in priority order) → the user's exceptions and Publish."""
+    """You ask → agents research → agents write and check → you approve. Step and agent names
+    come from pipeline.create and app.loop_view, so the picture follows the code."""
     from app.loop_view import AGENT_NODE
     from pipeline.create import STEP_LABEL, STEP_ORDER
-    agents = {node: a.replace("_", " ") for a, node in AGENT_NODE.items()}
-    steps = " → ".join(STEP_LABEL[s] + (f" ({agents[f'step:{s}']})" if f"step:{s}" in agents else "")
-                       for s in STEP_ORDER if s != "write")
-    loop = ", ".join(a for node, a in agents.items() if node in fix_loop.LOOP_STEPS or node == "fresh_check")
-    tiers = " › ".join(tier_name(t) for t in ((load_yaml(ROOT / "config" / "build.yaml") or {})
-                                              .get("loop") or {}).get("tiers") or [])
-    return [("You define the page", "Workbench chat (" + agents.get("define", "chat") + ")", "you"),
-            ("Research and facts", steps, "agent"),
-            ("Build loop", f"{loop}\nchecks: {tiers}", "agent"),
-            ("You: exceptions, then Publish", "a stop card only when agents can't settle it", "you")]
+    steps = " → ".join(STEP_LABEL[s] for s in STEP_ORDER if s != "write")
+    loop = " · ".join(a.replace("_", " ") for a, node in AGENT_NODE.items()
+                      if node in ("write", "checks", "revise"))
+    return [("You ask", "page request in the chat", "you"),
+            ("Agents research", steps, "agent"),
+            ("Agents write and check", loop, "agent"),
+            ("You approve", "exceptions, then Publish", "you")]
 
 
 # plain words for the personalisation config keys the journey picture shows (a test fails on a
@@ -188,38 +185,36 @@ def _how_items() -> list[tuple[str, str, str]]:
 ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
                "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
                "model_ad": "a study-model ad", "brand_search": "a search for IU",
-               "known_lead": "a known lead", "cost_table_opened": "opens the cost table",
-               "model_link_opened": "opens a study model", "finder_finished": "finishes the study finder"}
-SECOND_WORDS = {"brochure": "second button: brochure", "advisor": "second button: talk to an advisor",
-                "none": "only the main button: Studienplatz sichern"}
+               "known_lead": "a known lead", "cost_table_opened": "opened the costs",
+               "model_link_opened": "opened a study model", "finder_finished": "finished the study finder"}
+SECOND_WORDS = {"brochure": "brochure button", "advisor": "advisor button",
+                "none": "only Studienplatz sichern"}
 
 
 def _journey_items() -> list[tuple[str, str, str]]:
-    """One chip per stage in config/personalisation.yaml: how a visitor arrives there and what the
-    page shows them."""
+    """One chip per stage in config/personalisation.yaml: how a visitor arrives, what the page
+    shows them, and what moves them on to the next stage."""
     spec = load_yaml(ROOT / "config" / "personalisation.yaml") or {}
     rules = (spec.get("signals") or {}).get("stage_rules") or {}
     out = []
     for stage, rule in (spec.get("stages") or {}).items():
-        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items() if v == stage]
+        came = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("start") or {}).items()
+                if v == stage and k != "none"][:2]
         moved = [ENTRY_WORDS.get(k, k) for k, v in (rules.get("moves_up") or {}).items() if v == stage]
-        lines = []
-        if came:
-            lines.append("arrives from " + ", ".join(came))
-        if moved:
-            lines.append("or " + " / ".join(moved))
         second = str((rule or {}).get("secondary") or "none")
-        lines.append("page: " + SECOND_WORDS.get(second, second))
+        lines = (["from " + " or ".join(came)] if came else []) \
+            + (["or after: " + " / ".join(moved)] if moved else []) \
+            + ["page: " + SECOND_WORDS.get(second, second)]
         out.append((stage.capitalize(), "\n".join(lines), "agent"))
     return out
 
 
 def _data_items() -> list[tuple[str, str, str]]:
-    return [("Page live", "Publish (local)", "you"),
-            ("Refresh loop", "re-checks sources, rebuilds what changed", "agent"),
-            ("Tracker", "planned: local, simulated visitors", "planned"),
-            ("A/B tests", "planned: experiments", "planned"),
-            ("You approve the winner", "planned", "planned")]
+    return [("Page live", "Publish", "you"),
+            ("Refresh loop", "rebuilds what changed", "agent"),
+            ("Tracker", "planned", "planned"),
+            ("A/B tests", "planned", "planned"),
+            ("You pick the winner", "planned", "planned")]
 
 
 GRAPHICS = {"how": _how_items, "journey": _journey_items, "data_loop": _data_items}

@@ -22,7 +22,7 @@ The original brief is IU-Programme-Page-Challenge.pdf.
 - Dev tools (requirements-dev.txt): pytest-cov, vulture, bandit, pip-audit, pytest-xdist. Never imported by the pipeline.
 
 ## Feedback mode (the user, 2026-12-07: speed for the testing phase)
-- Small feedback (text, wording, small layout or UI fixes on a screen the user already approved) needs no plan and no wait for an OK. The feedback session makes the change, runs `tests.affected`, takes a quick browser look, and shows the user. The user reviews the result, not a plan.
+- Small feedback (text, wording, small layout or UI fixes on a screen the user already approved) needs no plan and no wait for an OK. The feedback session makes the change, runs `tests.affected` plus `tests/test_hygiene.py`, takes a quick browser look, and shows the user. The user reviews the result, not a plan.
 - New features, new checks, pipeline logic and data changes keep the full process: plan → OK → code → review → full suite.
 - When unsure whether something is small: do it, show it, say so.
 - The feedback session merges to main itself (fast-forward only, after its tests pass) and tells Control in one line. Control spot-checks; it doesn't rerun a suite on a tree that was already tested.

@@ -63,20 +63,22 @@ these are our assumptions.
 - Pages are structured data (one JSON file per page), so a headless CMS (e.g. Storyblok,
   Contentful) can take them in easily. [given]
 
-## Who the page is for
+## Who the page is for and their journey
 graphic: journey
-- Deciders ask five things: can I get in, afford it, manage it alongside my life, is it
-  recognised, where does it lead. [given] The top facts ({top_facts}) are checked on every page.
-  [built] (config/settings.yaml)
-- People search for what to study and why, so their questions change along the journey. [given]
-- The local server picks a view from the visitor's link (?intent, ad keyword via the keyword map)
-  and stage, and every view is checked. An interest is served only once it is listed live; until
-  then visitors get the default page. [built] (pipeline/personalise/place.py,
-  pipeline/serve/server.py, pipeline/personalise/live.py, pipeline/personalise/view_checks.py)
+- People deciding what and where to study. They start with a question on Google, in an ad or an
+  AI chat, not with "IU". [given] Every page answers the top facts ({top_facts}). [built]
+  (config/settings.yaml)
+- The question sets the interest: hook, first section, study-model order and tool change. The
+  stage sets the second button and only moves up. Facts and the main button never change. [built]
+  (config/personalisation.yaml, pipeline/personalise/resolve.py)
   - Interests: {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
-- A consent bar (Ja/Nein equal; nothing stored before „Ja"), in-visit stage moves from config,
-  and a Workbench journey map with a toggle per view. [built] (templates/personalise.js,
-  app/variants_view.py)
+- Every view is checked before release, and the local server serves the view for the visitor's
+  link (?intent, ad keyword via the keyword map). An interest is served only once it is listed
+  live; until then visitors get the default page. A consent bar (Ja/Nein equal; nothing stored
+  before „Ja"). [built] (pipeline/personalise/view_checks.py, pipeline/serve/server.py,
+  pipeline/personalise/live.py, templates/personalise.js)
+- Planned: tracking, and tests where a personalised view must beat the default page. [planned]
+  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
 ## Data and improving over time
 graphic: data_loop
