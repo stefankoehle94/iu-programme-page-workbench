@@ -795,7 +795,8 @@ def page_detail(prog: dict, row: dict) -> None:
             DECISIONS, slug, eff, report_path=f"data/pages/{slug}/report.json"):
         st.rerun()                  # every issue resolved or accepted: released, no rebuild
     by_issue = {i["id"]: i for i in eff["issues"]}
-    st.html(issues_view.header_html(eff))
+    if eff["issues"]:
+        st.html(issues_view.header_html(eff))
     _issue_actions(slug, pid, rep, bcfg, eff, row, {c["name"] for c in needs})
     # the loop's one stop card replaces this run's scattered run cards (the user, 2026-12-03)
     stop_ctx = loop_view.stop_card_context(rep, prog.get("name") or slug, bcfg)
@@ -1191,12 +1192,12 @@ def _accept_box(slug: str, pid: str, i: dict, rep: dict, bcfg: dict, eff: dict, 
         st.caption("A wrong or unproven fact, or a Write that made no page, can't be accepted: "
                    "fix it with the button above.")
         return
-    with st.popover("Accept with a reason", key=f"{key}-acc",
+    with st.popover("Accept with a reason", key=f"{key}-accept-pop",
                     help="Leaves the issue as it is and logs your reason. It holds only while "
                          "the facts, keywords and page text stay the same."):
-        reason = st.text_input("Your reason", key=f"{key}-why", max_chars=300,
+        reason = st.text_input("Your reason", key=f"{key}-accept-why", max_chars=300,
                                placeholder="Why this is fine (logged)")
-        if st.button("Accept", key=f"{key}-go", disabled=not reason.strip()):
+        if st.button("Accept", key=f"{key}-accept-go", disabled=not reason.strip()):
             try:
                 if i["kind"] == "check":
                     issues.accept_check(DECISIONS, slug, rep, i["name"], reason, page_id=pid,
@@ -1226,7 +1227,7 @@ def _issue_actions(slug: str, pid: str, rep: dict, bcfg: dict, eff: dict, page_r
                       f"<b>{escape(issues_view.KIND_WORD.get(i['kind'], ''))} · "
                       f"{escape(str(i['name']))}</b>: {escape(str(i['reason']))}</p>")
             with act:
-                key = f"is-{i['id']}"
+                key = f"is-{(i.get('card') or {}).get('id') or i['id']}"
                 if i["kind"] == "step":
                     _open_action("rebuild", i["action"].get("label") or "Try again",
                                  {"name": i["name"]}, row, pid, key, "secondary")

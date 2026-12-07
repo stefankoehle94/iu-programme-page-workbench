@@ -45,7 +45,9 @@ def _when(text) -> datetime | None:
 
 def _step_of(e: dict) -> str:
     ev = e.get("evidence") if isinstance(e.get("evidence"), dict) else {}
-    return str(ev.get("step") or str(e.get("subject") or "").removeprefix("run:") or "write")
+    subject = str(e.get("subject") or "")
+    return str(ev.get("step") or (subject.removeprefix("run:") if subject.startswith("run:") else "")
+               or "write")
 
 
 def _scope_fp(report: dict, name: str, build_cfg: dict, inputs_fp) -> str | None:
@@ -137,6 +139,8 @@ def issue_list(report: dict | None, decisions: list[dict] | None, *, slug: str, 
     for e in cards:
         if e.get("exception_kind") in ("step_failed", "not_built"):
             step = _step_of(e)
+            if any(i["id"] == f"step:{step}" for i in out):
+                continue                                  # one issue per step
             out.append({"id": f"step:{step}", "kind": "step", "name": step, "state": "open",
                         "acceptable": step != "write",    # a Write that made no page: Try again
                         "reason": e.get("reason") or f"{step} did not finish",

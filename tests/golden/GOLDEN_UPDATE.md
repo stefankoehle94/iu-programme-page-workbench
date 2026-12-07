@@ -34,3 +34,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-07 · sha256 920f0b111050d054e9e6d6b0bd03891b2e47162432e51049e62b9adff4c623b4 · F9: hero facts and proof as plain left-aligned text, no pills (user feedback); CSS only
 - 2026-12-07 · sha256 7bc845d496d3c59d996c75745579506405c5492f57629dad757aba523bced2dd · Lighthouse and the layout-shift gate switched off (the user 2026-12-07): report.json has no Performance group and no no_layout_shift/lighthouse rows; diff reviewed, only those catalogue rows differ
 - 2026-12-07 · sha256 d127296f8e46f331656c20535881b210e8818ef2a977e41f9ac3dbba8360d636 · merge of the Lighthouse switch-off (enabled: false) with the tone & voice / readability change: both re-snapshotted, re-taken on the merged code
+- 2026-12-07 · sha256 dd44677bf15a9dc017a7747e248b8c2e113921e07935bc4c1888c9f4d53a7462 · settings.yaml step_gates rework (record_only, no gate stops the run): report.json carries the settings hash

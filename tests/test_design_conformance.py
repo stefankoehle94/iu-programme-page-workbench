@@ -56,7 +56,7 @@ def test_r2_page_view_shows_three_open_items_then_more(root):  # noqa: F811
     from pipeline.decisions import append_decision
     for i in range(4):
         append_decision(root / "data/decisions", SLUG, step="write", subject=f"page:{SLUG}__overview",
-                        action="exception", exception_kind="step_failed", reason=f"Item {i}",
+                        action="exception", exception_kind="stale_data", reason=f"Item {i}",
                         evidence={"request_id": f"{SLUG}__overview"})
     at = _run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview")
     assert any(e.proto.label == "Show 2 more" for e in at.expander)
