@@ -145,14 +145,28 @@ def pick(doc: dict | None, usable_ids: set, cfg: dict) -> dict:
     return {"picked": picked, "skipped": skipped, "note": note}
 
 
-def code_answer(p: dict, facts_by_id: dict) -> list[dict]:
+def is_yes_no(question: str, openers) -> bool:
+    """A yes/no question (build.yaml faq_yes_no_openers), the faq_answer_first gate's rule: its
+    first word is a yes/no verb and it offers no choice („oder")."""
+    import re
+    first = (re.findall(r"[\wÄÖÜäöüß]+", question or "") or [""])[0].lower()
+    return first in {w.lower() for w in openers or []} and not re.search(r"\boder\b", question or "", re.I)
+
+
+def code_answer(p: dict, facts_by_id: dict, openers=()) -> list[dict]:
     """The FAQ is code-owned (Control 2026-12-03): a picked question the writer/reviser left
     out or renamed is answered from its matched facts' own quotes, one fact sentence each,
-    when the quote reads as a sentence. The judge checks it like any sentence. [] = none."""
+    when the quote reads as a sentence. The judge checks it like any sentence. [] = none.
+    A yes/no question is never filled this way (2026-12-07): a quote never starts with „Ja"
+    or „Nein" and code can't decide which, so it would fail faq_answer_first every round;
+    [] makes it unanswered and the swap brings in a reserve question."""
+    if is_yes_no(p.get("question") or "", openers):
+        return []
     out = []
     for fid in p.get("fact_ids") or []:
         q = norm((facts_by_id.get(fid) or {}).get("quote"))
-        if q and q[-1] in ".!?" and 4 <= len(q.split()) <= 30:
+        # a sentence: starts with a capital, digit or quote mark („denn keiner …" is a fragment)
+        if q and q[-1] in ".!?" and 4 <= len(q.split()) <= 30 and (q[0].isupper() or q[0] in "0123456789„‚»«\"'(€"):
             out.append({"text": q, "type": "fact", "fact_ids": [fid]})
     return out[:2]
 

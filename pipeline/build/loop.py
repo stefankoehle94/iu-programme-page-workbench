@@ -425,7 +425,7 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     for p in faq_plan or []:
         if _norm(p["question"]).lower() in have:
             continue
-        sents = code_answer(p, by_fact)
+        sents = code_answer(p, by_fact, build_cfg.get("faq_yes_no_openers"))
         if sents:
             faq_kept.append({"question": p["question"], "sentences": sents})
             faq_filled.append({"id": p["id"], "question": p["question"],
@@ -701,23 +701,38 @@ def route_tone_cells(page: dict, verdict: dict, plain: dict) -> tuple[dict, dict
     return page, verdict, new
 
 
-def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n) -> None:
+def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, *,
+              openers=()) -> None:
     """An FAQ answer that fails support gets one retry; the second failure (or no answer at
     all) swaps the question for the next reserve pick from the NEXT round on, logged (Control
-    2026-12-03). Mutates plan, fails, given and report."""
-    from pipeline.build.faq import norm as _norm
+    2026-12-03). A yes/no answer that doesn't start with „Ja"/„Nein" counts as a failure too
+    (2026-12-07: four new pages stopped on faq_answer_first, the same questions every round);
+    one round counts once. Mutates plan, fails, given and report."""
+    import re
+    from pipeline.build.faq import is_yes_no, norm as _norm
     bad = {v["id"] for v in verdict.get("sentences") or []
            if v.get("verdict") in ("partly", "unsupported", "framing_has_claim")}
     sec = next((s for s in page["sections"] if s["key"] == "faq"), None) or {}
+    by_id = {s["id"]: s for s in sec.get("sentences") or []}
+
+    def not_ja_nein(i) -> bool:
+        if not is_yes_no(i.get("question") or "", openers):
+            return False
+        first = next((by_id[x]["text"] for x in i.get("sentence_ids") or [] if x in by_id), "")
+        return not re.match(r"\s*(ja|nein)\b", first, re.I)
+
     failing = {_norm(i["question"]).lower() for i in sec.get("faq") or []
-               if set(i.get("sentence_ids") or []) & bad}
+               if set(i.get("sentence_ids") or []) & bad or not_ja_nein(i)}
     out = []
     for p in list(plan):
-        if _norm(p["question"]).lower() in failing:
+        # a yes/no question the writer left out gets one more try (code may not fill it, so
+        # without this a key question like the NC one would go after one round; 2026-12-07)
+        retry = p["id"] in unanswered and is_yes_no(p["question"], openers)
+        if _norm(p["question"]).lower() in failing or retry:
             fails[p["id"]] = fails.get(p["id"], 0) + 1
         why = ("no answer from the writer and no quote that reads as a sentence"
-               if p["id"] in unanswered else
-               "its answer failed the support check twice" if fails.get(p["id"], 0) >= 2 else None)
+               if p["id"] in unanswered and not retry else
+               "its answer failed twice (not backed by its facts, or no Ja/Nein first)" if fails.get(p["id"], 0) >= 2 else None)
         if why:
             out.append((p, why))
     used = {p["id"] for p in plan} | {s["id"] for s in report.get("faq_swapped") or []}
@@ -1644,7 +1659,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
             page, dropped, verdict = _drop_unsupported_values(page, verdict)
         page, verdict, routed = route_tone_cells(page, verdict, plain_cells)
         if faq_plan:
-            _faq_swap(page, verdict, faq_plan, faq_pick, faq_fails, unanswered, given, report, n)
+            _faq_swap(page, verdict, faq_plan, faq_pick, faq_fails, unanswered, given, report, n,
+                      openers=build_cfg.get("faq_yes_no_openers"))
         for e in routed:
             report.setdefault("values_plain", []).append({"round": n, **e})
         finalize(page)

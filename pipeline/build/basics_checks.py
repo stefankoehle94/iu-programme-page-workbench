@@ -95,11 +95,11 @@ def check_faq_answer_first(page: dict, cfg: dict) -> CheckResult:
     items = [(q, sec) for sec in _sections(page) for q in sec.get("faq") or []]
     if not items:
         return not_run("faq_answer_first", "gate", "the page has no FAQ questions")
-    openers = {w.lower() for w in cfg.get("faq_yes_no_openers") or []}
+    from pipeline.build.faq import is_yes_no         # one rule for the gate and the FAQ code
+    openers = cfg.get("faq_yes_no_openers") or []
     issues, judged = [], 0
     for q, sec in items:
-        first_word = (re.findall(r"[\wÄÖÜäöüß]+", q.get("question") or "") or [""])[0].lower()
-        if first_word not in openers or re.search(r"\boder\b", q.get("question") or "", re.I):
+        if not is_yes_no(q.get("question") or "", openers):
             continue                                    # a W-question or a choice: not yes/no
         judged += 1
         by_id = {s["id"]: s for s in sec.get("sentences") or []}

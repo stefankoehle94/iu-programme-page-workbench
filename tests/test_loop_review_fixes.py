@@ -290,7 +290,7 @@ def test_sf3_a_reverted_faq_swap_and_tone_plain_cell_are_undone(tmp_path, monkey
     from tests.test_agent_fixes_tone import Q_ABI, _q, run_q
     seen_cells, real_route = [], loop.route_tone_cells
 
-    def fake_swap(page, verdict, plan, pick, fails, unanswered, given, report, n):
+    def fake_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, **_kw):
         report.setdefault("faq_swapped", []).append({"round": n})
         fails[f"q{n}"] = 1
         given["faq_facts"] = {f"Q{n}": []}

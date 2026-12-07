@@ -236,8 +236,11 @@ def test_a_renamed_question_keeps_the_picked_heading(tmp_path):
 
 
 def test_an_answer_failing_support_twice_is_swapped_for_the_next_pick(tmp_path):
+    # the reserve is a W-question: code may fill it from its quote (a yes/no one it may not,
+    # 2026-12-07, tests/test_faq_yes_no_fill.py)
+    q_rec = "Welche Anerkennung hat der Abschluss?"
     qs = {"generated_at": "2026", "questions": [
-        _q(1, Q_ABI, ["f_abitur"], seen=3), _q(2, Q_REC, ["f_recog"], topic="admission", seen=1)]}
+        _q(1, Q_ABI, ["f_abitur"], seen=3), _q(2, q_rec, ["f_recog"], topic="admission", seen=1)]}
 
     class FaqJudge(FakeRunner):
         def __call__(self, *, system, user, schema, model):
@@ -253,6 +256,6 @@ def test_an_answer_failing_support_twice_is_swapped_for_the_next_pick(tmp_path):
     swapped = result["report"]["faq_swapped"]
     assert swapped[0]["id"] == "q_1" and swapped[0]["replaced_by"] == "q_2"
     assert "twice" in swapped[0]["reason"]
-    assert [i["question"] for i in _faq(result["page"])["faq"]] == [Q_REC]
+    assert [i["question"] for i in _faq(result["page"])["faq"]] == [q_rec]
     last = {g["name"]: g["status"] for g in result["report"]["rounds"][-1]["gates"]}
     assert last["faq_questions"] == "pass"
