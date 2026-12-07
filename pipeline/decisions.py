@@ -41,7 +41,11 @@ EXCEPTION_KINDS = ("hard_fail_3x", "top_fact_gap", "unresolved_conflict", "ready
                    "stale_data",
                    # keyword research: a paid search-volume call waits for the user's
                    # approval in the Workbench (estimate, amount, keywords)
-                   "spend_approval")
+                   "spend_approval",
+                   # a page with variations whose layout shift was not audited (no Chrome, a
+                   # timeout, Lighthouse skipped): never blocks the release; the card's action
+                   # is "Run Lighthouse again"
+                   "layout_not_checked")
 DECISIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "decisions"
 
 

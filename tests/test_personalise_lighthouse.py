@@ -460,7 +460,11 @@ def test_malformed_report_and_decision_entries_do_not_crash(tmp_path):
     assert apply_layout_shift_gate(rep, ok, "s", "pid", "r.json", d, {}) is True
     assert rep["status"] == "auto_released"
     nr = not_run("no_layout_shift", "gate", "no data", {"views": 0})
-    assert apply_layout_shift_gate({"status": "auto_released"}, nr, "s", "pid", "r.json", d, {}) is False
+    # not run (task F B): the page keeps its status; the "Layout not checked" line and card say so
+    rep2 = {"status": "auto_released"}
+    assert apply_layout_shift_gate(rep2, nr, "s", "pid", "r.json", d, {}) is True
+    assert rep2["status"] == "auto_released" and "layout_shift_block" not in rep2
+    assert apply_layout_shift_gate(rep2, nr, "s", "pid", "r.json", d, {}) is False   # nothing new
 
 
 def test_a_layout_pass_after_a_rebuild_resolves_the_orphan_card_and_publish_is_allowed(tmp_path):

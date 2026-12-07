@@ -469,6 +469,22 @@ def _shift_cards(decisions_dir: Path, slug: str) -> list[dict]:
     return out
 
 
+def _not_checked_cards(decisions_dir: Path, slug: str) -> list[dict]:
+    """Open "Layout not checked" cards (the layout gate did not run on a page with variations)."""
+    from pipeline.decisions import load_decisions, open_exceptions
+    return [e for e in open_exceptions(load_decisions(decisions_dir, slug))
+            if e.get("exception_kind") == "layout_not_checked" and e.get("subject") == "run:write"]
+
+
+def _resolve_not_checked(decisions_dir: Path, slug: str, why: str) -> bool:
+    """Close the open "Layout not checked" cards (a later audit ran). True when there were any."""
+    cards = _not_checked_cards(decisions_dir, slug)
+    for e in cards:
+        append_decision(decisions_dir, slug, step="write", subject="run:write",
+                        action="resolve", reason=why, evidence={}, overrules=e["id"])
+    return bool(cards)
+
+
 def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_rel: str,
                             decisions_dir: Path, build_cfg: dict) -> bool:
     """Make no_layout_shift (a gate) decide the release of a page with variations, after a
@@ -477,7 +493,9 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
     (release_blocked; replaced when the finding changes) that publish refuses like any other.
     A page that is already an exception for another reason keeps that status, blocked_by and
     reason. The earlier status and decision are saved in rep["layout_shift_block"]; a pass puts
-    exactly those back. Not run changes nothing (never a pass, never a new block).
+    exactly those back. Not run never passes and never blocks: the page keeps its status, and ONE
+    "Layout not checked" card (layout_not_checked, not blocking) with the action "Run Lighthouse
+    again" stays open until a later audit runs (pass or fail is then handled as above).
     Returns True when `rep` changed."""
     import copy
     from pipeline.build.gates import status as _status_of
@@ -507,6 +525,7 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
             rep["decision"] = {**dec, "reason": f"layout shift in a variation: {why}"}
         rep["open_checks"] = items + [item]
         reason = f"Not released: layout shift in a variation ({why})"
+        _resolve_not_checked(decisions_dir, slug, "The layout was audited: it shifts.")
         cards = _shift_cards(decisions_dir, slug)
         if not any(e.get("reason") == reason for e in cards):
             for e in cards:                              # one card per page, never a pile
@@ -522,7 +541,9 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
         # a rebuild writes a fresh report without the saved block: open cards of this gate are
         # still resolved, or publish stays refused by an orphan release_blocked card
         cards = _shift_cards(decisions_dir, slug)
-        if not blocked and not cards:
+        pending = _resolve_not_checked(decisions_dir, slug, "The layout was audited: no shift.")
+        listed = len(items) != len(rep.get("open_checks") or [])
+        if not blocked and not cards and not pending and not listed:
             return False
         if blocked:
             rep.pop("layout_shift_block", None)
@@ -533,11 +554,39 @@ def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_re
                     else:
                         rep[key] = old
             rep["open_checks"] = items
+        elif listed:
+            rep["open_checks"] = items          # the "not checked" line goes with its card
         for e in cards:
             append_decision(decisions_dir, slug, step="write", subject="run:write",
                             action="resolve", reason="No layout shift in any view any more.",
                             evidence={}, overrules=e["id"])
         return True
+    if st == "not_run" and not blocked:
+        fix = (build_cfg.get("check_fixes") or {}).get("no_layout_shift") or {}
+        why = "; ".join(shift.issues[:3]) or "no result"
+        item = {"name": "no_layout_shift", "group": "Variations", "status": "not_run",
+                "owner": fix.get("owner", "measure"), "tried": [], "changed": "not audited",
+                "why_not_fixed": f"the layout shift of the views was not checked: {why}",
+                "user_action": dict(fix.get("action") or {"label": "Run Lighthouse again",
+                                                           "button": "run_lighthouse"}),
+                "also": []}
+        reason = f"Layout not checked: {why}"
+        cards = _not_checked_cards(decisions_dir, slug)
+        if items + [item] != (rep.get("open_checks") or []):
+            rep["open_checks"] = items + [item]
+            changed = True
+        else:
+            changed = False
+        if not any(e.get("reason") == reason for e in cards):
+            for e in cards:                              # one card per page, never a pile
+                append_decision(decisions_dir, slug, step="write", subject="run:write",
+                                action="resolve", reason="The layout finding changed.",
+                                evidence={}, overrules=e["id"])
+            append_decision(decisions_dir, slug, step="write", subject="run:write",
+                            action="exception", exception_kind="layout_not_checked", reason=reason,
+                            evidence={"report": report_rel, "open_checks": [item],
+                                      "request_id": page_id})
+        return changed
     return False
 
 

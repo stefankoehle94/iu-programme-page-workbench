@@ -47,7 +47,8 @@ def publish_version(slug: str, version: str, root, promote_version) -> None:
 
 
 # Control 2026-12-02: these concern keyword volume spend, not the page's correctness.
-NOT_BLOCKING_PUBLISH = ("ready_to_publish", "spend_approval", "stale_data", "budget_cap")
+NOT_BLOCKING_PUBLISH = ("ready_to_publish", "spend_approval", "stale_data", "budget_cap",
+                        "layout_not_checked")      # the layout was not audited: said, not a block
 
 
 def version_ready(root, slug: str, version: str, open_exc: list[dict],

@@ -1441,7 +1441,8 @@ EXC_TITLE = {"top_fact_gap": "Top fact missing", "unresolved_conflict": "Conflic
              "release_blocked": "Page not released", "step_failed": "A step failed",
              "not_built": "A step is not built yet", "budget_cap": "Search volume over budget",
              "stale_data": "Data out of date",
-             "spend_approval": "Approve spend", "missing_facts": "Missing facts"}
+             "spend_approval": "Approve spend", "missing_facts": "Missing facts",
+             "layout_not_checked": "Layout not checked"}
 
 
 def _segments() -> dict:
@@ -1506,6 +1507,16 @@ def exception_inbox(prog: dict, open_exc: list[dict]) -> None:
                 gap_card(slug, e, note, log)
             elif e.get("exception_kind") == "spend_approval":
                 spend_card(slug, e, "inbox", note, primary=lead)
+                lead = False
+            elif e.get("exception_kind") == "layout_not_checked":
+                pid = f"{slug}__overview"          # the card's working action (check_fixes)
+                if st.button("Run Lighthouse again", key=f"lh_{e['id']}",
+                             type="primary" if lead else "secondary",
+                             help="Runs every check again on the page as it is, Lighthouse "
+                                  "included (about 40 s). No new text."):
+                    start_run(f"recheck-{pid}", [PY, "-m", "pipeline.run", "recheck", "--page", pid])
+                if st.button("Resolve", key=f"res_{e['id']}"):        # no Chrome here: close it with a reason
+                    _user_resolves(slug, e, note or "resolved by the user")
                 lead = False
             elif is_version:
                 version = (e.get("evidence") or {}).get("version", "")

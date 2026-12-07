@@ -292,3 +292,74 @@ def test_the_map_says_changed_since_marked_live(env):
     assert html.count("Changed since marked live — mark live again") == 1
     rows = {r["interest"]: r for r in m["rows"]}
     assert rows["cost"]["live"] is False and rows["cost"]["changed"] and not rows["working_professional"]["changed"]
+
+
+# ---------- item B: a layout gate that did not run opens a card, never a block ----------
+
+def _cards(root, kind):
+    return [e for e in _open_cards(root) if e["exception_kind"] == kind]
+
+
+def _report(d):
+    return json.loads((d / "report.json").read_text(encoding="utf-8"))
+
+
+def _unaudited(root, slug, rel, cfg):
+    """No Chrome: the audit runs and writes no result."""
+    raise RuntimeError("no Chrome")
+
+
+def test_unaudited_layout_opens_one_card_with_the_lighthouse_action_and_does_not_block(env):
+    from app import refresh_view
+    root, runner, chrome, d = env
+    before = _report(d)["status"]
+    command.recheck_page(PID, root=root, audit=_unaudited)
+    command.recheck_page(PID, root=root, audit=_unaudited)           # twice: still one card
+    rep = _report(d)
+    assert rep["status"] == before == "auto_released" and "layout_shift_block" not in rep
+    cards = _cards(root, "layout_not_checked")
+    assert len(cards) == 1 and cards[0]["reason"].startswith("Layout not checked")
+    item = cards[0]["evidence"]["open_checks"][0]
+    assert item["user_action"] == {"label": "Run Lighthouse again", "button": "run_lighthouse"}
+    assert [o["name"] for o in rep["open_checks"]].count("no_layout_shift") == 1
+    assert _cards(root, "release_blocked") == []
+    # publish is not refused: a waiting version is still ready with that card open
+    vdir = d / "versions" / "20261207T000003Z"
+    vdir.mkdir(parents=True)
+    (vdir / "report.json").write_text(json.dumps({"status": "auto_released"}), encoding="utf-8")
+    ready, why = refresh_view.version_ready(root, SLUG, "20261207T000003Z", _open_cards(root),
+                                            {"id": "other"})
+    assert ready, why
+
+
+def test_a_later_audit_closes_the_not_checked_card_pass_or_fail(env):
+    root, runner, chrome, d = env
+    command.recheck_page(PID, root=root, audit=_unaudited)
+    assert len(_cards(root, "layout_not_checked")) == 1
+    command.recheck_page(PID, root=root, audit=chrome.audit)          # audited, no shift
+    assert _cards(root, "layout_not_checked") == [] and "no_layout_shift" not in [
+        o["name"] for o in _report(d).get("open_checks") or []]
+    assert _report(d)["status"] == "auto_released"
+    command.recheck_page(PID, root=root, audit=_unaudited)
+    chrome.cls = {"cost-": 0.3}
+    command.recheck_page(PID, root=root, audit=chrome.audit)          # audited, shifts: the gate blocks
+    assert _cards(root, "layout_not_checked") == [] and len(_cards(root, "release_blocked")) == 1
+    assert _report(d)["status"] == "exception"
+
+
+def test_a_page_without_variations_never_gets_the_card(env):
+    root, runner, chrome, d = env
+    _edit_page(d, lambda p: p.pop("variants"))
+    command.recheck_page(PID, root=root, audit=_unaudited)
+    assert _cards(root, "layout_not_checked") == []
+    assert "no_layout_shift" not in [o["name"] for o in _report(d).get("open_checks") or []]
+
+
+def test_a_gate_already_blocking_keeps_its_block_when_a_later_audit_does_not_run(env):
+    root, runner, chrome, d = env
+    chrome.cls = {"cost-": 0.3}
+    command.recheck_page(PID, root=root, audit=chrome.audit)
+    assert _report(d)["status"] == "exception"
+    command.recheck_page(PID, root=root, audit=_unaudited)            # not run: never a pass
+    assert _report(d)["status"] == "exception" and len(_cards(root, "release_blocked")) == 1
+    assert _cards(root, "layout_not_checked") == []
