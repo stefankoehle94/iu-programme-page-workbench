@@ -25,6 +25,8 @@ convincing programme pages.**
   pipeline/build/fix_loop.py, pipeline/build/stop_card.py, config/page_types.yaml)
 - Value aimed for: quicker tests, immediate results and less upkeep per page, so more sign-ups
   of better quality (outcome). [given]
+  - Success measures (not measured yet): time from request to live page, review rounds per page,
+    sign-up rate. [given]
 - Today: a prototype for 5 IU bachelor programmes from public iu.de content. Next: visitor data
   and A/B tests. [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
