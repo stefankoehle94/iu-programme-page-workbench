@@ -357,11 +357,6 @@ def first_person_lines(texts, allowed=()) -> list[str]:
     return out
 
 
-def _principles():
-    brief = (how_view.ROOT / "docs" / "principles.md").read_text("utf-8")
-    return re.findall(r"^\d\. (.+)$", brief.split("## Our rules")[0], re.M)
-
-
 def test_how_it_works_speaks_neutrally(root):  # noqa: F811
     at = _run(screen="how")
     texts = [e.value for kind in ("title", "subheader", "caption", "markdown") for e in at.get(kind)]
@@ -370,7 +365,7 @@ def test_how_it_works_speaks_neutrally(root):  # noqa: F811
         if graphic:
             texts += [" ".join(item) for item in how_view.GRAPHICS[graphic]()]
     texts += [loop_view.loop_dot(), loop_view.overview_dot()]
-    assert first_person_lines(texts, allowed=_principles()) == []
+    assert first_person_lines(texts) == []
 
 
 def test_plant_a_we_line_is_caught():

@@ -408,12 +408,13 @@ def test_the_check_kinds_on_slide_two_follow_the_tiers_of_the_config():
     assert [slide.index(n + ":") for n in names] == sorted(slide.index(n + ":") for n in names)
 
 
-def test_the_principles_slide_quotes_the_five_principles_word_for_word():
+def test_the_principles_slide_lists_all_five_principles():
+    """Reworded in a neutral voice (the user 2026-12-07), so: five numbered principles, the same
+    number as in the brief."""
     brief = (ROOT / "docs" / "principles.md").read_text("utf-8")
     principles = re.findall(r"^\d\. (.+)$", brief.split("## Our rules")[0], re.M)
-    assert len(principles) == 5
     slide = _sections()[2][1]
-    assert all(p in slide for p in principles)
+    assert len(principles) == 5 == len(re.findall(r"^  \d\. ", slide, re.M))
 
 
 def test_no_slide_mentions_langgraph_or_our_answer():

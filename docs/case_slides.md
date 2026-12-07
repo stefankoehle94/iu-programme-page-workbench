@@ -41,12 +41,12 @@ graphic: how
   config/programmes.yaml, config/page_types.yaml)
 
 ## Principles
-- IU's five principles, from the case brief: [given]
-  1. We never invent a fact. Every claim on a page can be traced to a source.
-  2. We speak to prospects in German, informally (Du), in plain words.
+- IU's five principles, from the case brief (reworded): [given] (docs/principles.md)
+  1. No fact is invented: every claim on a page traces to a source.
+  2. Prospects are addressed in German, informally (Du), in plain words.
   3. Every page has one clear next step.
-  4. Personalisation helps the visitor decide. It never pressures or misleads.
-  5. Use only public data. No real personal data.
+  4. Personalisation helps the visitor decide; it never pressures or misleads.
+  5. Only public data is used; no real personal data.
 - Added: rules for being found in Google (SEO rules). [built] (docs/seo_rules.md)
 - Added: a style guide (writing rules) and a glossary (a word list). [built] (docs/style_guide.md, docs/glossary.yaml)
 - Added: a missing fact is a gap (left empty), never filled in. [built] (docs/principles.md)
