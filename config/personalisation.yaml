@@ -50,6 +50,7 @@ ad_keyword_interest:
   - {topic: admission, contains: "master", interest: first_degree}
   - {topic: cost, interest: cost}
   - {topic: time_model, contains: "teilzeit", interest: working_professional}
+  - {topic: time_model, contains: "neben dem beruf", interest: working_professional}
 
 # Secondary button by journey stage. The primary is always secure_place (never changes).
 # none = no secondary button.
