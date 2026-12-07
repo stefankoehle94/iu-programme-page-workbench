@@ -184,3 +184,16 @@ def test_test_slot_labels_of_the_wrong_shape_give_errors_not_a_crash():
     assert any("test_slot_labels sticky_bar" in e for e in _errors(spec))
     spec["test_slot_labels"] = ["sticky_bar"]
     assert any("test_slot_labels" in e for e in _errors(spec))
+
+
+@pytest.mark.parametrize("url", ["http://www.iu.de/datenschutz/", "https://evil.example/iu.de",
+                                 "https://iu.de.evil.example/", "javascript:alert(1)", "", None])
+def test_consent_privacy_url_must_be_https_on_iu_de(url):
+    spec = _spec()
+    spec["consent"] = {"privacy_url": url}
+    assert any("consent privacy_url" in e for e in _errors(spec))
+
+
+def test_consent_privacy_url_shipped_value_is_valid():
+    assert load_spec()["consent"]["privacy_url"] == "https://www.iu.de/datenschutz/"
+    assert _errors(_spec()) == []

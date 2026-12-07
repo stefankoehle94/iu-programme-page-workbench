@@ -50,12 +50,17 @@ def _arms(page: dict, arms: dict | None) -> dict:
 
 
 def with_moves(resolved: dict, spec: dict) -> dict:
-    """Add the in-visit moves (spec signals.stage_rules.moves_up: event -> stage) to a resolved
-    page's view, where the page script reads them. Server and Workbench preview both call this."""
+    """Add spec-driven values to a resolved page's view: the in-visit moves (spec
+    signals.stage_rules.moves_up: event -> stage, read by the page script) and the consent bar's
+    privacy link (spec consent.privacy_url -> view["privacy_url"]). Server and Workbench preview
+    both call this."""
     moves = (((spec or {}).get("signals") or {}).get("stage_rules") or {}).get("moves_up")
     if isinstance(resolved.get("view"), dict):
         resolved["view"]["moves"] = {k: v for k, v in (moves or {}).items()
                                      if isinstance(k, str) and isinstance(v, str)}
+        url = ((spec or {}).get("consent") or {}).get("privacy_url")
+        if isinstance(url, str) and url:
+            resolved["view"]["privacy_url"] = url
     return resolved
 
 

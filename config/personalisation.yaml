@@ -97,3 +97,5 @@ signals:
       cost_table_opened: comparing
       model_link_opened: comparing
       finder_finished: deciding
+# The consent bar links to IU's privacy page; the user chose this URL on 2026-12-07.
+consent: {privacy_url: "https://www.iu.de/datenschutz/"}

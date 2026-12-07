@@ -157,6 +157,14 @@ def test_buttons_equal(ctx, port):
 
 
 @needs_browser
+def test_consent_bar_links_the_iu_privacy_page(ctx, port):
+    page = open_page(ctx, port)
+    link = page.evaluate("""() => { const a = document.querySelector('#consent a');
+        return a && [a.href, a.rel, a.closest('p') !== null]; }""")
+    assert link and link[0] == "https://www.iu.de/datenschutz/" and "noopener" in link[1] and link[2]
+
+
+@needs_browser
 def test_page_does_not_change_before_first_input(ctx, port):
     page = open_page(ctx, port)
     same = page.evaluate("""async () => {

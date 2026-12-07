@@ -5,6 +5,7 @@ validate_spec returns plain-English errors that name the culprit; an empty list 
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pipeline.util import read_yaml
 
@@ -39,6 +40,11 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         from pipeline.build.request import load_page_types
         page_types = load_page_types()
     errors: list[str] = []
+    url = (spec.get("consent") or {}).get("privacy_url")
+    if "privacy_url" in (spec.get("consent") or {}):
+        parts = urlsplit(url) if isinstance(url, str) else None
+        if not parts or parts.scheme != "https" or parts.hostname not in ("iu.de", "www.iu.de"):
+            errors.append(f"consent privacy_url '{url}' must be an https URL on iu.de or www.iu.de")
     sections = {s["key"] for s in build_cfg.get("sections") or []}
     inputs = page_types.get("inputs") or {}
     intents = inputs.get("audience_intent") or []
