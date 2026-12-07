@@ -209,6 +209,14 @@ def check_model_equal_weight(html: str, cfg: dict) -> CheckResult:
 
 # ---------- D7 / K4: sticky bars ----------
 
+def _one_consent_bar(s) -> bool:
+    """`.consent-bar` is exempt only when no element has it (static page: the rule is idle) or as
+    the one `#consent` element holding the two consent buttons."""
+    bars = s.select(".consent-bar")
+    return not bars or (len(bars) == 1 and bars[0].get("id") == "consent"
+            and {b.get("data-consent") for b in bars[0].select("button[data-consent]")} == {"ja", "nein"})
+
+
 def check_sticky_bars(html: str, cfg: dict) -> CheckResult:
     name = "sticky_bars"
     s = _soup(html)
@@ -216,9 +224,13 @@ def check_sticky_bars(html: str, cfg: dict) -> CheckResult:
     if not css:
         return _nr(name, "the page has no styles to check")
     most = int(_guide(cfg).get("max_sticky_bars", 1))
-    # one pass over the innermost rules (a selector, then its body): linear, no backtracking
+    css = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)       # comments are not selectors
+    # one pass over the innermost rules (a selector, then its body): linear, no backtracking.
+    # The consent bar (personalisation spec 6.2) is the one exempt bar: it is a notice the visitor
+    # answers away, not a bar that stays while scrolling.
     sel = {_norm(m.group(1)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)
            if re.search(r"position\s*:\s*(?:sticky|fixed)", m.group(2))}
+    sel -= {".consent-bar"} if _one_consent_bar(s) else set()
     issues = []
     if len(sel) > most:
         issues.append(f"{len(sel)} sticky or fixed bars ({', '.join(sorted(sel))}), at most {most}")

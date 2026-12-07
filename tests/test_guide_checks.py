@@ -167,6 +167,29 @@ def test_plant_a_second_sticky_bar_fails():
     assert status(G.check_sticky_bars(bad, CFG)) == "fail"                # flag is off
 
 
+def test_consent_bar_is_not_counted_but_a_lookalike_second_bar_is():
+    _, html, _ = page_html()
+    consent = ".consent-bar { position: fixed; bottom: 0; }"
+    real = ('<div id="consent" class="consent-bar"><button data-consent="ja"></button>'
+            '<button data-consent="nein"></button></div>')
+    ok = html.replace("</style>", consent + "</style>", 1).replace("</main>", "</main>" + real, 1)
+    assert status(G.check_sticky_bars(ok, CFG)) == "pass"
+    bad = html.replace("</style>", consent + ".consent-bar-promo { position: fixed; bottom: 0; }</style>", 1)
+    assert status(G.check_sticky_bars(bad, CFG)) == "fail"
+
+
+def test_consent_exemption_needs_the_one_real_consent_bar():
+    _, html, _ = page_html()
+    css = html.replace("</style>", ".consent-bar { position: fixed; bottom: 0; }</style>", 1)
+    real = ('<div id="consent" class="consent-bar"><button data-consent="ja"></button>'
+            '<button data-consent="nein"></button></div>')
+    assert status(G.check_sticky_bars(css.replace("</main>", "</main>" + real, 1), CFG)) == "pass"
+    fake = css.replace("</main>", '</main><div class="consent-bar">Werbung</div>', 1)
+    assert status(G.check_sticky_bars(fake, CFG)) == "fail"                # no #consent, no buttons
+    two = css.replace("</main>", "</main>" + real + '<div class="consent-bar"></div>', 1)
+    assert status(G.check_sticky_bars(two, CFG)) == "fail"
+
+
 # ---------- D10: finder ----------
 
 def test_finder_rules_pass():

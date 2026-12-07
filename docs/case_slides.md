@@ -80,10 +80,14 @@ graphic: journey
   second button and only moves up. Facts and the main button never change. [built]
   (config/personalisation.yaml, pipeline/personalise/resolve.py)
   - Interests: {interests}. Stages: {stages}. [built] (config/personalisation.yaml)
-- Every view (the page as one visitor sees it) is checked before release. Planned: showing views
-  to visitors, a consent bar (cookie banner), tracking, and tests where a personalised view must
-  beat the default page. [built]
-  (pipeline/personalise/view_checks.py) [planned] (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C to E)
+- Every view (the page as one visitor sees it) is checked before release. The local test server
+  shows each visitor the view for the link they came from (?intent, or an ad keyword via the
+  keyword list). An interest is shown only once it is switched on (listed live); until then
+  visitors get the default page. A consent bar (cookie banner) with equal Ja and Nein; nothing is
+  stored before „Ja". [built] (pipeline/personalise/view_checks.py, pipeline/serve/server.py,
+  pipeline/personalise/live.py, templates/personalise.js)
+- Planned: tracking, and tests where a personalised view must beat the default page. [planned]
+  (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
 ## Data and improving over time
 graphic: data_loop

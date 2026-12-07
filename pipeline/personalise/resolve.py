@@ -49,6 +49,21 @@ def _arms(page: dict, arms: dict | None) -> dict:
     return out
 
 
+def with_moves(resolved: dict, spec: dict) -> dict:
+    """Add spec-driven values to a resolved page's view: the in-visit moves (spec
+    signals.stage_rules.moves_up: event -> stage, read by the page script) and the consent bar's
+    privacy link (spec consent.privacy_url -> view["privacy_url"]). Server and Workbench preview
+    both call this."""
+    moves = (((spec or {}).get("signals") or {}).get("stage_rules") or {}).get("moves_up")
+    if isinstance(resolved.get("view"), dict):
+        resolved["view"]["moves"] = {k: v for k, v in (moves or {}).items()
+                                     if isinstance(k, str) and isinstance(v, str)}
+        url = ((spec or {}).get("consent") or {}).get("privacy_url")
+        if isinstance(url, str) and url:
+            resolved["view"]["privacy_url"] = url
+    return resolved
+
+
 def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None = None) -> dict:
     out = copy.deepcopy(page)
     stage = stage if isinstance(stage, str) and stage in _stages(page) else STAGES[0]
@@ -98,22 +113,38 @@ def resolve(page: dict, interest: str, stage: str, arms: dict[str, str] | None =
 
     # second button by stage: keep / none / a step; a missing step keeps the page's
     cta = out.get("cta")
-    if isinstance(cta, dict):
-        stage_alts = _alts(page, "second_cta")
-        key = stage_alts.get(stage, stage_alts.get(DEFAULT, "keep"))
-        old = cta.get("secondary")
+    stage_alts = _alts(page, "second_cta")
+    steps = block.get("steps") or {}
+    old = cta.get("secondary") if isinstance(cta, dict) else None
+
+    def second_for(st: str):
+        """The secondary button for a stage: the page's own (keep), None (none) or a step."""
+        key = stage_alts.get(st, stage_alts.get(DEFAULT, "keep"))
         if key == "none":
-            cta["secondary"] = None
-        elif key != "keep" and key in (block.get("steps") or {}):
-            cta["secondary"] = {**block["steps"][key],
-                                "places": (old or {}).get("places", [])}
+            return None
+        if key != "keep" and key in steps:
+            return {**steps[key], "places": (old or {}).get("places", [])}
+        return old
+
+    if isinstance(cta, dict):
+        cta["secondary"] = second_for(stage)
         # E-swap: the brochure becomes the primary, "Studienplatz sichern" the secondary
-        brochure = (block.get("steps") or {}).get("brochure")
+        brochure = steps.get("brochure")
         if resolved_arms.get("cta_swap") == "swapped" and brochure:
             cta["secondary"] = {"label": cta.get("label"), "href": cta.get("href"),
                                 "places": (old or {}).get("places") or cta.get("places", [])}
             cta["label"], cta["href"] = brochure["label"], brochure["href"]
 
+    # what the page script needs for in-visit moves up (§7a.5): the secondary button of each
+    # LATER stage (label/href, or None). Never other slots' alternatives.
+    order = _stages(page)
+    later = order[order.index(stage) + 1:] if stage in order else []
+    swapped = resolved_arms.get("cta_swap") == "swapped"
+    stage_secondary = {} if swapped or not isinstance(cta, dict) else {
+        st: (lambda b: {"label": b["label"], "href": b["href"]} if b else None)(second_for(st))
+        for st in later}
+
     out["view"] = {"interest": interest, "stage": stage, "arms": resolved_arms,
-                   "personalised": interest != DEFAULT}
+                   "personalised": interest != DEFAULT, "stages": order,
+                   "stage_secondary": stage_secondary}
     return out

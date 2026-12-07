@@ -18,4 +18,8 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-06 · sha256 59115ec6248b114bee3a8cb2db6ee284e3a2508a5da096f94be56d0731e0c56b · How it works v2: config/build.yaml (why per check) and config/settings.yaml (how_it_works) changed; the report records their hashes, nothing else differs
 - 2026-12-06 · sha256 90193157226b40741d8b6d93cf2bc022cc26c14c5f29f07b28d789290c7215b3 · How it works v2 fixes: why texts moved to config/check_why.yaml; build.yaml only the one_primary_cta ui_line changed; the report records the config hashes, nothing else differs
 - 2026-12-06 · sha256 fcae727a07f9288bf5baeb35613727ec17bcec805ea68ff3dd02e6c9962ea5f4 · Merge main 223a100 (How it works v2: config/build.yaml why texts, check_why.yaml) into Personalisation Part B: config hash only
+- 2026-12-07 · sha256 d6ad4903daadb51e62e18636eb6d29045364eefb05ebed976f6d395d0aec7aac · Page script: consent CSS and view-only script hooks moved page.html (static pages gain only the consent-bar CSS and a newline change)
 - 2026-12-07 · sha256 bf01ed5512740b82c65fd9ff31626e61817dca973ece4f24e99194c4981c92f4 · settings.yaml comment now names docs/case_slides.md (config hash in report.json only)
+- 2026-12-07 · sha256 8ac5d1a3d4262fdebba7457d82dc61728305239c0ff029f5d99efb70b2bd19e0 · Merge main ed4a15a (case slides, settings.yaml comment) into Personalisation Part C: config hash
+- 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · report.json gate entries of variants pages carry view_labels (the views each check looked at; map ticks need it)
+- 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · Consent bar text shortened for phones (user 2026-12-07)

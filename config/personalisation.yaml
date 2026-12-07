@@ -41,6 +41,17 @@ interests:
     model_first: {rule: lowest_price}
     slot: {kind: calculator}
 
+# Ad keyword -> interest (decision 12). The keyword is looked up in the programme's keyword map
+# (data/keywords/<slug>.json) to get its topic (config/keyword_templates.yaml topics); the first
+# row with that topic (and, if given, `contains` in the lowercased keyword) names the interest.
+# A topic with no row (basics, navigational, ...) gives no interest. Edit only this table.
+ad_keyword_interest:
+  - {topic: admission, contains: "ohne abitur", interest: no_abitur}
+  - {topic: admission, contains: "master", interest: first_degree}
+  - {topic: cost, interest: cost}
+  - {topic: time_model, contains: "teilzeit", interest: working_professional}
+  - {topic: time_model, contains: "neben dem beruf", interest: working_professional}
+
 # Secondary button by journey stage. The primary is always secure_place (never changes).
 # none = no secondary button.
 stages:
@@ -54,6 +65,13 @@ test_slots:
   lead_form_steps: [2, 1]          # U2
   sticky_bar: ["off", "on"]        # K4
   cta_swap: [standard, swapped]    # E-swap
+
+# Readable names of the test arms for the Workbench journey map (app/variants_view.py).
+test_slot_labels:
+  slot_tool: {finder: "finder tool", calculator: "calculator tool", boxes: "model boxes"}
+  lead_form_steps: {"1": "1-step form"}
+  sticky_bar: {"on": "sticky bar"}
+  cta_swap: {swapped: "CTA swapped"}
 
 # §6.1 as data. Referrer: host only (the full URL is never stored). Category by host suffix.
 signals:
@@ -79,3 +97,5 @@ signals:
       cost_table_opened: comparing
       model_link_opened: comparing
       finder_finished: deciding
+# The consent bar links to IU's privacy page; the user chose this URL on 2026-12-07.
+consent: {privacy_url: "https://www.iu.de/datenschutz/"}

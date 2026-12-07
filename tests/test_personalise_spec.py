@@ -147,3 +147,53 @@ def test_need_that_is_not_a_mapping_names_the_raw_entry():
 
 def test_validate_spec_loads_page_types_when_not_given():
     assert validate_spec(load_spec(), load_build_config(), load_fact_fields()) == []
+
+
+def test_plant_a_step_after_a_stage_with_no_button_is_refused():
+    spec = _spec()
+    spec["stages"] = {"exploring": {"secondary": "brochure"}, "comparing": {"secondary": "none"},
+                      "deciding": {"secondary": "advisor"}}
+    assert any("cannot add a button back" in e for e in _errors(spec))
+
+
+def test_unknown_in_visit_event_is_refused():
+    spec = _spec()
+    spec["signals"]["stage_rules"]["moves_up"]["scrolled_far"] = "comparing"
+    assert any("moves_up" in e and "scrolled_far" in e for e in _errors(spec))
+
+
+def test_in_visit_move_to_unknown_stage_is_refused():
+    spec = _spec()
+    spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "browsing"
+    assert any("moves_up" in e and "'browsing' is not a stage" in e for e in _errors(spec))
+
+
+def test_test_slot_labels_must_name_real_slots_and_arms():
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bars"] = {"on": "x"}
+    assert any("test_slot_labels" in e and "sticky_bars" in e for e in _errors(spec))
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bar"]["onn"] = "typo"
+    assert any("test_slot_labels sticky_bar" in e and "onn" in e for e in _errors(spec))
+    assert _errors(load_spec()) == []
+
+
+def test_test_slot_labels_of_the_wrong_shape_give_errors_not_a_crash():
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bar"] = "sticky"
+    assert any("test_slot_labels sticky_bar" in e for e in _errors(spec))
+    spec["test_slot_labels"] = ["sticky_bar"]
+    assert any("test_slot_labels" in e for e in _errors(spec))
+
+
+@pytest.mark.parametrize("url", ["http://www.iu.de/datenschutz/", "https://evil.example/iu.de",
+                                 "https://iu.de.evil.example/", "javascript:alert(1)", "", None])
+def test_consent_privacy_url_must_be_https_on_iu_de(url):
+    spec = _spec()
+    spec["consent"] = {"privacy_url": url}
+    assert any("consent privacy_url" in e for e in _errors(spec))
+
+
+def test_consent_privacy_url_shipped_value_is_valid():
+    assert load_spec()["consent"]["privacy_url"] == "https://www.iu.de/datenschutz/"
+    assert _errors(_spec()) == []

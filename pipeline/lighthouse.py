@@ -69,16 +69,18 @@ def built_pages(root: Path, slug: str | None = None) -> list[dict]:
     return sorted(out, key=lambda p: (p["slug"], p["rel"]))
 
 
-def lighthouse_views(page: dict, n: int = 3, cfg: dict | None = None) -> list[tuple[str, str]]:
+def lighthouse_views(page: dict, n: int = 3, cfg: dict | None = None,
+                     live=None) -> list[tuple[str, str]]:
     """The (interest, stage) views Lighthouse audits for one page: config `views`, where
     first_interest / last_interest mean the first / last served interest (a non-default
     hero_hook alternative; with none served: default). A page without `variants` has one view,
-    its own."""
+    its own. `live` (interests listed in live_variants.json, None = no such file) limits the served
+    interests to the ones visitors can actually receive (decision 10)."""
     from pipeline.personalise.resolve import DEFAULT, STAGES, _alts
     if "variants" not in page:
         return [(DEFAULT, STAGES[0])]
     cfg = cfg or load_lighthouse_config()
-    served = [i for i in _alts(page, "hero_hook") if i != DEFAULT]
+    served = [i for i in _alts(page, "hero_hook") if i != DEFAULT and (live is None or i in live)]
     pick = {"first_interest": served[0] if served else DEFAULT,
             "last_interest": served[-1] if served else DEFAULT}
     views = [(pick.get(i, i), s) for i, s in cfg.get("views") or [[DEFAULT, STAGES[0]]]]
@@ -211,7 +213,8 @@ def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: 
     for old in shown.glob("*.html"):       # only files this function wrote
         old.unlink(missing_ok=True)
     out = {}
-    for interest, stage in lighthouse_views(page, cfg=cfg):
+    from pipeline.personalise.live import read_live
+    for interest, stage in lighthouse_views(page, cfg=cfg, live=read_live(folder)):
         name = _view_name(interest, stage)
         entry = {"interest": interest, "stage": stage}
         if not (isinstance(interest, str) and isinstance(stage, str)
@@ -226,8 +229,9 @@ def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: 
             continue
         try:
             from pipeline.build.render import render
-            from pipeline.personalise.resolve import resolve
-            html = render(resolve(page, interest, stage))
+            from pipeline.personalise.resolve import resolve, with_moves
+            from pipeline.serve.server import _spec
+            html = render(with_moves(resolve(page, interest, stage), _spec(folder.parents[2])))
             shown.mkdir(parents=True, exist_ok=True)
             (shown / f"{name}.html").write_text(html, encoding="utf-8")
         except Exception as e:  # noqa: BLE001 - a view that cannot be built is an error, never a score

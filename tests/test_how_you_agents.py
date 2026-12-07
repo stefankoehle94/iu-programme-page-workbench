@@ -130,6 +130,7 @@ def test_screen_order_and_content(root):  # noqa: F811
     p2 = _first(items, "How a page is written and checked")
     checks = _first(items, "The checks")
     trust = _first(items, "Why you can trust it")
-    assert case < you < agents < p1 < loop < p2 < checks < trust
-    assert len(at.get("graphviz_chart")) == 2
+    pers = _first(items, "4 · Personalisation")
+    assert case < you < agents < p1 < loop < p2 < checks < pers < trust
+    assert len(at.get("graphviz_chart")) == 4   # pipeline, loop, personalisation, data levels
     assert not [h for h in at.html if "wb-routes" in h.proto.body]

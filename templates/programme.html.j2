@@ -29,14 +29,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.meta_description }}">
-{% for j in ld_json or [] %}<script type="application/ld+json">{{ j | safe }}</script>
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">
+{% endif %}{% for j in ld_json or [] %}<script type="application/ld+json">{{ j | safe }}</script>
 {% endfor %}
 <style>
 {% include "fonts.css" %}
 {{ css | safe }}
 </style>
-</head>
-<body>
+{% if page.view %}<script type="application/json" id="iu-view">{{ page.view | tojson }}</script>
+<script>
+{{ personalise_js | safe }}
+</script>
+{% endif %}</head>
+<body{% if page.view %} data-stage="{{ page.view.stage }}"{% endif %}>
 {# Logo only with the case-study banner (Stefan 2026-12-02). The local server swaps in its own copy. #}
 {% set show_logo = assets.logo and assets.case_banner %}
 {% if assets.case_banner %}<div data-case-banner role="note" class="case-banner">{{ assets.case_banner }}</div>{% endif %}
@@ -130,6 +135,10 @@
 {% endif %}
 {% endfor %}
 </main>
-<footer class="site-footer"><div class="container"><!--STAND-->{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}</div></footer>
-</body>
+<footer class="site-footer"><div class="container"><!--STAND-->{% if show_logo %}<img src="{{ assets.logo }}" alt="IU Internationale Hochschule" width="93" height="32">{% endif %}{% if page.view %}<p class="consent-reopen"><a href="#consent" data-consent-reopen>Deine Speicher-Auswahl ändern</a></p>{% endif %}</div></footer>
+{% if page.view %}<div id="consent" class="consent-bar" role="region" aria-label="Speicher-Auswahl" hidden>
+<p>Darf diese Seite speichern, was Dich interessiert? Dann siehst Du beim nächsten Besuch gleich das Passende. Bei Nein bleibt alles gleich.{% if page.view.privacy_url %} <a href="{{ page.view.privacy_url }}" target="_blank" rel="noopener noreferrer">Datenschutz</a>{% endif %}</p>
+<div class="consent-actions"><button type="button" class="consent-btn" data-consent="ja">Ja</button><button type="button" class="consent-btn" data-consent="nein">Nein</button></div>
+</div>
+{% endif %}</body>
 </html>

@@ -1,8 +1,8 @@
 """Placement (spec §6.1): signals in, (interest, stage, channel, reasons) out. Pure: no file,
 clock or randomness. All rules (host lists, stage table) come from the spec.
 
-Precedence, highest first: saved profile > link params (intent) > default for
-the interest. The stage is the highest of the candidates (it only moves up):
+Precedence, highest first: saved profile > link params (intent) > ad keyword (looked up in the
+programme's keyword map) > default for the interest. The stage is the highest of the candidates (it only moves up):
 link `stage`, profile stage, the start stage of the channel (`ch` link param, else the referrer
 category), and `deciding` for a known lead.
 
@@ -44,6 +44,34 @@ def referrer_category(referrer: str | None, spec: dict) -> str:
     return best
 
 
+def _norm(text) -> str:
+    return " ".join(text.lower().split()) if isinstance(text, str) else ""
+
+
+def _keyword_match(keyword, keyword_map, table) -> tuple[str, str] | None:
+    """(interest, topic) for an ad keyword, or None. The keyword must be a row of the programme's
+    keyword map (case and spaces ignored); its topic picks the first matching table row."""
+    key = _norm(keyword)
+    if not key or not isinstance(keyword_map, list):
+        return None
+    topic = next((r.get("topic") for r in keyword_map
+                  if isinstance(r, dict) and _norm(r.get("keyword")) == key), None)
+    if not topic:
+        return None
+    for row in table if isinstance(table, list) else []:
+        if isinstance(row, dict) and row.get("topic") == topic and \
+                _norm(row.get("contains")) in key:
+            return str(row.get("interest")), str(topic)
+    return None
+
+
+def keyword_interest(keyword, keyword_map, table) -> str | None:  # kept for personalisation spec decision 12
+    """The interest an ad keyword stands for (spec decision 12); None for an unknown keyword or an
+    unmapped topic."""
+    hit = _keyword_match(keyword, keyword_map, table)
+    return hit[0] if hit else None
+
+
 def _stage_order(spec: dict) -> list[str]:
     return list((spec.get("stages") or {})) or ["exploring", "comparing", "deciding"]
 
@@ -63,8 +91,12 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
     # one the page does not offer falls through to the next signal (with a reason)
     interest = DEFAULT
     profile = signals.get("profile") if isinstance(signals.get("profile"), dict) else {}
-    for source, value in (("profile", profile.get("interest")),
-                          ("link", signals.get("intent"))):
+    ad = _keyword_match(signals.get("keyword"), signals.get("keyword_map"),
+                        spec.get("ad_keyword_interest"))
+    for source, value, note in (("profile", profile.get("interest"), "profile"),
+                                ("link", signals.get("intent"), "link"),
+                                ("ad keyword", ad[0] if ad else None,
+                                 f"ad keyword (topic {ad[1]})" if ad else "")):
         if value in (None, ""):
             continue
         if not isinstance(value, str) or value not in interests:
@@ -73,7 +105,7 @@ def place(signals: dict, spec: dict, page: dict) -> dict:
             reasons.append(f"{source} interest not offered on this page, next signal tried")
         else:
             interest = value
-            reasons.append(f"interest from {source}")
+            reasons.append(f"interest from {note}")
             break
 
     # channel (always one of the five categories). `ch` may be a category or a link kind; it is

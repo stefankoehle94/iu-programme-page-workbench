@@ -34,7 +34,7 @@ def test_save_lead_writes_jsonl_with_mock_true(root):
     (line,) = _lines(root)
     assert line == out and out["mock"] is True and out["programme"] == "zz-test"
     assert set(out) == {"at", "programme", "interest", "first_name", "last_name", "email",
-                        "phone", "finder_answers", "mock"}
+                        "phone", "finder_answers", "mock", "token"}
     assert out["finder_answers"] == {"zeit": "Teilzeit"}
 
 
@@ -85,3 +85,8 @@ def test_new_phone_is_a_new_entry(root):
     leads.save_lead("zz-test", {**GOOD, "phone": "0123"}, root=root)
     leads.save_lead("zz-test", {**GOOD, "finder_answers": {"zeit": "Vollzeit"}}, root=root)
     assert len(_lines(root)) == 3
+
+
+def test_known_lead_with_a_broken_settings_file_is_false(root):
+    (root / "config/settings.yaml").write_text("leads: [unclosed\n  - : :", encoding="utf-8")
+    assert leads.known_lead(root, "zz-test", "a" * 32) is False

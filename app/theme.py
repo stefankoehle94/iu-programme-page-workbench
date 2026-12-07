@@ -154,6 +154,25 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--wb-text);outl
 .wb-tag-done{color:var(--wb-success);background:var(--wb-success-light)}
 .wb-tag-progress{color:var(--wb-text);background:var(--wb-accent-light)}
 .wb-tag-neutral{color:var(--wb-muted);background:var(--wb-gray-50);border-color:var(--wb-gray-200)}
+/* personalisation journey map (task E1, mockup approved 2026-12-06) */
+.wb-jmap{border-collapse:separate;border-spacing:6px;width:100%;font:14px/1.4 var(--wb-font);color:var(--wb-text)}
+.wb-jmap th{font:700 14px/1.4 var(--wb-font);text-align:left;padding:4px 6px}
+.wb-jmap th.wb-jstage{background:var(--wb-accent-light);border-radius:6px;text-align:center}
+.wb-jmap th small{display:block;font-weight:400;color:var(--wb-muted)}
+.wb-jentry{font-size:12px;width:230px;vertical-align:top;padding:6px;background:var(--wb-gray-50);border-radius:6px}
+.wb-jmap code,.wb-jbox code{background:var(--wb-gray-50);padding:1px 4px;border-radius:3px}
+a.wb-jcell{display:block;padding:8px;border:1px solid var(--wb-gray-200);border-radius:6px;
+  text-decoration:none;color:var(--wb-text);font-size:12px;min-height:44px}
+a.wb-jcell:hover{border-color:var(--wb-text)}
+a.wb-jcell.wb-jon,a.wb-jarm.wb-jon{border:2px solid var(--wb-text);background:var(--wb-accent-light)}
+a.wb-jcell.wb-jtried{outline:2px dashed var(--wb-text);outline-offset:2px}
+.wb-jok{color:var(--wb-success);font-weight:700}.wb-jbad{color:var(--wb-error);font-weight:700}
+.wb-jnr{color:var(--wb-muted)}
+td.wb-jskip{font-size:12px;color:var(--wb-muted);border:1px dashed var(--wb-gray-200);border-radius:6px;padding:8px}
+.wb-jbox{border:1px solid var(--wb-gray-200);border-radius:8px;padding:12px 14px;font:14px/1.45 var(--wb-font)}
+.wb-jbox ul{margin:4px 0;padding-left:18px}
+.wb-jarms a.wb-jarm{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border:1px solid var(--wb-gray-200);
+  border-radius:12px;font-size:12px;text-decoration:none;color:var(--wb-text)}
 """
 
 
@@ -168,7 +187,14 @@ def resolve_nav(qp: dict, screens, steps) -> dict:
     return {"screen": screen, "page": qp.get("page") or None, "open_step": step,
             "pid": qp.get("pid") or None, "key": None if qp.get("pid") else (qp.get("key") or None),
             "ask": qp.get("ask") if qp.get("ask") in ("new", "improve") else None,
-            "programme": qp.get("programme") or None, "parent": qp.get("parent") or None}
+            "programme": qp.get("programme") or None, "parent": qp.get("parent") or None,
+            # personalisation journey map: only the shape is checked here; the page decides
+            # whether the view / arm is real (app.variants_view.pick_view)
+            "view": qp.get("view") if re.fullmatch(r"[a-z0-9_]+\.[a-z0-9_]+", str(qp.get("view"))) else None,
+            # E1b: mark / unmark an interest live (applied once, then dropped from the URL)
+            "live": qp.get("pz_live") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_live"))) else None,
+            "unlive": qp.get("pz_unlive") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_unlive"))) else None,
+            "arm": qp.get("arm") if re.fullmatch(r"[a-z0-9_]+=[A-Za-z0-9_-]+", str(qp.get("arm"))) else None}
 
 
 def nav_html(screens: dict[str, str], current: str, slug: str | None,

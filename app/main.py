@@ -31,7 +31,7 @@ from pipeline import decisions as decisionlog  # noqa: E402
 from pipeline.images.reuse import images_dir  # noqa: E402
 from pipeline.util import load_yaml as _load_yaml  # noqa: E402
 from pipeline.util import read_yaml
-from app import (advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
+from app import (variants_view, advice, briefs, source_checks, faq_view, leads_view, page_checks, pages_index, data, ui, run_text, fact_view, loop_view, how_view, facts as factsdb, keywords as kwdb, rationale,  # noqa: E402
                  exception_view, overview, page_picker, patterns as patterndb, refresh_view, review,
                  spend_view,
                  rules as rulesdb, theme, workflow)
@@ -597,9 +597,103 @@ def workspace_screen() -> None:
     if slug and rows[slug]["built"]:          # full content width; R3: preview, then detail
         st.subheader("The page")
         page_preview(progs[slug], rows[slug])
+        personalisation_section(slug, rows[slug])
         why_this_page(slug)
         with st.expander("Inputs"):                                      # decision 5
             page_data_panel(progs[slug], nested=True)
+
+
+def personalisation_section(slug: str, row: dict) -> None:
+    """Journey map with one link per view (task E1, mockup approved 2026-12-06): only for a
+    built page whose page.json has `variants`. Any other page, or an unreadable page.json,
+    draws nothing; an unreadable spec or a view that cannot be built draws a not-run card."""
+    from pipeline.build.request import load_page_types
+    from pipeline.build.safe_path import segment
+    from pipeline.personalise.live import live_segments
+    from pipeline.personalise.spec import load_spec
+    try:
+        folder = PAGES / segment(slug)
+        page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8")) \
+            if (folder / "report.json").is_file() else {}
+    except (OSError, ValueError):
+        return
+    if not (isinstance(page, dict) and page.get("variants")):
+        return
+    st.subheader("Personalisation")
+    st.caption("One version per interest and stage. Click a cell to see exactly that version. "
+               "Everything here is read from config/personalisation.yaml and this page's variants.")
+
+    def card(what: str, e: Exception) -> None:
+        st.html(f"<p class='wb-notrun'>not run: {escape(what)} "  # html-safe: type name and message escaped
+                f"({escape(type(e).__name__)}: {escape(str(e))}).</p>")
+    try:
+        spec = load_spec(ROOT / "config" / "personalisation.yaml")
+        if not isinstance(spec, dict):
+            raise ValueError("the spec is not a mapping")
+    except Exception as e:                      # noqa: BLE001 - YAML, OS or shape errors: a card, never a crash
+        return card("the variation spec could not be read", e)
+    notice = ""
+    todo = st.session_state.get("pz_live_todo")
+    if todo and todo[0] == slug:                # E1b: once per page load; the URL is rewritten without it
+        st.session_state["pz_live_todo"] = None
+        notice = variants_view.apply_live(ROOT, slug, todo[1], todo[2])
+    try:
+        pt = load_page_types(ROOT)
+        interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
+                                                        st.session_state.get("pz_arm"))
+        from pipeline.serve.server import _keyword_map
+        kwmap = _keyword_map(ROOT, slug)
+        m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
+                                      selected=(interest, stage), arms=arms, page_types=pt,
+                                      keyword_map=kwmap if isinstance(kwmap, list) else None,
+                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,
+                                      live=live_segments(ROOT, slug))
+        cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
+                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
+                                             live=live_segments(ROOT, slug))
+        preview = variants_view.preview_html(page, interest, stage, arms, spec)
+    except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
+        return card("the personalisation view could not be built", e)
+    st.html(variants_view.map_html(m))
+    if notice:
+        st.html(f"<p class='wb-notrun'>{escape(notice)}</p>")  # html-safe: escaped
+    left, right = st.columns(2, gap="medium")
+    with left:
+        st.html(variants_view.conditions_html(cond, variants_view.arms_html(
+            page, slug, interest, stage, arms, spec, m["arm_fails"])))
+        path = variants_view.try_path(slug, interest, stage)
+        st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"
+                + (f"<br>{escape(cond['try_note'])}" if cond["try_note"] else "") + "</p>")
+        port = _serve_port()
+        if leads_view.server_up(port):
+            st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
+        else:
+            st.caption("The local page server is not running; start it on the System screen.")
+        def run_try() -> None:                      # runs before the rerun, so the map highlights at once
+            ss = st.session_state
+            try:
+                res = variants_view.try_link(ss.get(f"pz_url_{slug}"), ss.get(f"pz_ref_{slug}"), page, spec,
+                                             keyword_map=kwmap if isinstance(kwmap, list) else None,
+                                             live=live_segments(ROOT, slug))
+                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: (res["interest"], res["stage"])}
+                ss["pz_try_res"] = (slug, res)
+            except Exception as e:                  # noqa: BLE001 - a card on the next run, never a crash
+                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: None}
+                ss["pz_try_res"] = (slug, {"error": f"{type(e).__name__}: {e}"})
+        with st.form(f"pz_try_{slug}", border=False):
+            st.caption("Try a link: paste a URL and, if you like, where the visitor came from.")
+            st.text_input("Link", placeholder="/p/" + slug + "/?intent=cost", key=f"pz_url_{slug}")
+            st.text_input("Came from (optional)", placeholder="https://chatgpt.com/", key=f"pz_ref_{slug}")
+            st.form_submit_button("Try", on_click=run_try)
+        got = st.session_state.get("pz_try_res")
+        if got and got[0] == slug:
+            if "error" in got[1]:
+                card("the link could not be tried", RuntimeError(got[1]["error"]))
+            else:
+                st.html(variants_view.try_result_html(got[1], slug))
+    with right:
+        show_annotated(preview, "", slug, f"{slug}-view")
 
 
 def page_detail(prog: dict, row: dict) -> None:
@@ -1829,7 +1923,36 @@ def how_it_works_screen() -> None:
     st.caption("Bold arrows are the cycle: automatic checks, safety check, decision, AI fixer, and "
                "back to the checks. Dashed arrows leave it.")
     checks_list()
+    personalisation_how()
     trust_section()
+
+
+def personalisation_how() -> None:
+    """How it works, section 4 (after "3 · The checks"): what personalisation is here, where it comes from, the user
+    journey, what is stored, how we learn. All of it is read from config/personalisation.yaml and
+    config/page_types.yaml (loop_view), so it stays true when a rule changes."""
+    spec, ptypes = load_yaml("config/personalisation.yaml"), load_yaml("config/page_types.yaml")
+    what, where, made, store, learn = loop_view.personalisation_text(spec, ptypes)
+    st.subheader("4 · Personalisation")
+    st.markdown(what)
+    st.markdown(where)
+    with st.container(key="wb-personalisation"):
+        st.graphviz_chart(loop_view.personalisation_dot(spec, ptypes))
+    st.caption("Left to right: the signals, the interest and stage they give, and the one checked "
+               "view that is served. Dashed arrows: a link or a move during the visit. The "
+               "visitor never picks an interest.")
+    st.markdown("**The user journey.** A visitor moves up the stages, never down. What moves "
+                "them in, and what changes on the page:")
+    st.dataframe(pd.DataFrame([{"Stage": r["stage"], "Starts here when": ", ".join(r["starts"]) or "-",
+                                "Moves here when": ", ".join(r["moves"]) or "-",
+                                "Page change: second button": r["secondary"]}
+                               for r in loop_view.journey_rows(spec, ptypes)]), **WIDE)
+    st.caption("The hook line follows the interest, not the stage. The main button never changes.")
+    st.markdown(made)
+    st.markdown(store)
+    with st.container(key="wb-data-levels"):
+        st.graphviz_chart(loop_view.data_levels_dot())
+    st.markdown(learn)
 
 
 def rejected_panel(doc: dict) -> None:
@@ -2175,7 +2298,10 @@ if not st.session_state.get("_nav_from_url"):
                             {s["key"] for s in workflow.load_steps()})
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
-                            ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"])
+                            ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
+                            pz_view=nav["view"], pz_arm=nav["arm"],
+                            pz_live_todo=((nav["page"], nav["live"] or nav["unlive"], bool(nav["live"]))
+                                          if nav["page"] and (nav["live"] or nav["unlive"]) else None))
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"
@@ -2189,7 +2315,11 @@ def draw_nav() -> None:
     pid = st.session_state.get("pid") if screen == "workspace" else None
     st.query_params.from_dict({"screen": screen, **({"page": page} if page else {}),
                                **({"pid": pid} if pid else {}),
-                               **({"step": step} if step and screen == "workspace" else {})})
+                               **({"step": step} if step and screen == "workspace" else {}),
+                               **({"view": st.session_state["pz_view"]}
+                                  if screen == "workspace" and page and st.session_state.get("pz_view") else {}),
+                               **({"arm": st.session_state["pz_arm"]}
+                                  if screen == "workspace" and page and st.session_state.get("pz_arm") else {})})
     nav_slot.html(theme.nav_html({k: label for k, (label, _) in SCREENS.items()}, screen,
                                  page, step))
 

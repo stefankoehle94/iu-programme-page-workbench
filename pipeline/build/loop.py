@@ -512,7 +512,7 @@ def _ran_with_input(check) -> bool:
     """The check ran with its config and found something to look at: its input is non-empty.
     The merged per-view bookkeeping (`views`, `failing_views`) is not an input."""
     return bool({k: v for k, v in (getattr(check, "input", None) or {}).items()
-                 if k not in ("views", "failing_views")})
+                 if k not in ("views", "failing_views", "view_labels")})
 
 
 def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict,
@@ -979,7 +979,9 @@ def _entry(g, page: dict, judge: dict, glossary: dict, keyword_map, facts_by_id:
     extra = ({"findings": [{k: f.get(k) for k in ("rule", "source", "id", "evidence", "fix")}
                            for f in (g.input or {}).get("findings") or []]}
              if g.name == "tone_voice" and isinstance(g.input, dict) else {})
-    return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1], **extra}
+    labels = ({"view_labels": g.input["view_labels"]}
+              if isinstance(g.input, dict) and g.input.get("view_labels") else {})
+    return {**asdict(g), "status": status(g), "checked": about[0], "input": about[1], **extra, **labels}
 
 
 def alias_keyword_sections(keyword_map: dict | None, aliases: dict | None) -> dict | None:

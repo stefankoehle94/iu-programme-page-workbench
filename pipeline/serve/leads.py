@@ -5,11 +5,15 @@ Nothing leaves the computer. Only the contract's fields are kept: anything else 
 """
 from __future__ import annotations
 
+import hmac
 import json
 import re
+import secrets
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+
+import yaml
 
 from pipeline.util import read_yaml
 
@@ -102,4 +106,32 @@ def adapter(root: Path = ROOT):
 def save_lead(programme: str, entry: dict, root: Path = ROOT) -> dict:
     """Store one lead through the configured adapter; returns the stored entry."""
     store = adapter(root)                      # an unknown adapter fails before anything else
-    return store.save(clean(programme, entry, root))
+    lead = clean(programme, entry, root)
+    lead["token"] = secrets.token_hex(16)     # random, for `?lt=` links; unrelated to the e-mail
+    return store.save(lead)                   # an identical entry sent twice keeps its first token
+
+
+TOKEN = re.compile(r"^[0-9a-f]{32}$")
+
+
+def known_lead(root: Path, programme: str, token: str) -> bool:
+    """True when `token` belongs to a lead saved for this programme (never raises)."""
+    if not isinstance(token, str) or not TOKEN.fullmatch(token):
+        return False
+    if not isinstance(programme, str) or not SLUG.fullmatch(programme):
+        return False
+    try:
+        f = Path(root) / (_settings(Path(root)).get("path") or "data/leads") / f"{programme}.jsonl"
+        lines = f.read_text("utf-8").splitlines()
+    except (OSError, ValueError, yaml.YAMLError):  # no/broken settings, no lead file: nobody is known
+        return False
+    for line in lines:
+        try:
+            lead = json.loads(line)
+        except ValueError:
+            continue
+        stored = lead.get("token") if isinstance(lead, dict) else None
+        if isinstance(stored, str) and hmac.compare_digest(stored.encode("utf-8"),
+                                                          token.encode("utf-8")):
+            return True
+    return False

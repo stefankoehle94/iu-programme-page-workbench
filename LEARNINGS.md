@@ -146,3 +146,9 @@
 - Merging per-view results is where the bugs hid: one view's `input`, repeated issues and lenient not-run rules each broke a downstream consumer (tone split, hook dropping, release excuses). Merge findings, group issues, and keep "not run" strict for real views.
 - A gate only counts if something acts on it: the first `no_layout_shift` was shown everywhere but blocked nothing. Ask "who reads this status?" before calling a gate done.
 - A gate that overrides release status must save and restore the whole earlier decision, or a later pass can release a page blocked for another reason.
+
+## Personalisation Part C + journey map (2026-12-07)
+- A real browser run found what 5000 tests didn't: the map was all grey on a real page because page-wide not-run checks greyed every cell. Do one browser pass on realistic data before calling a UI done.
+- Two coders in one working tree must commit by explicit path; otherwise one commit swallows the other's half-done edits.
+- A gate the user can't satisfy yet (live list before Part D) makes an end-to-end test look broken; give a local, logged switch instead of telling them to edit files.
+
