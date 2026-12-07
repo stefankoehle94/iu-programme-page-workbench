@@ -66,6 +66,9 @@ def _fact_problem(fid: str, facts_by_id: dict, allowed: set, source_urls: dict,
     url = source_urls.get(fact.get("source_id"))
     if not url:
         return f"{fid}: source {fact.get('source_id')!r} has no known URL"
+    from pipeline.user_proof import is_user_fact
+    if is_user_fact(fact):
+        return None       # the user approved this link as proof (F24, 2026-12-07), logged by them
     if tier_for(url, sources_cfg) == "blocked":
         return f"{fid}: source host is blocked or unknown: {url}"
     return None

@@ -1425,7 +1425,8 @@ def _open_action(button: str, label: str, c: dict, row: dict, pid: str, key: str
             gap = next((e for e in row["open_items"]
                         if e.get("exception_kind") == "top_fact_gap"), None)
             _proof_form(key, slug, gap or {"step": "facts", "subject": f"check:{c['name']}",
-                                           "id": None}, "", hosts, "Save source and run again")
+                                           "id": None, "evidence": {"field": keys[0]} if keys else {}},
+                        "", hosts, "Save source and run again")
     elif button == "accept_gap":
         gaps = [e for e in row["open_items"] if e.get("exception_kind") == "top_fact_gap"]
         if not gaps:
@@ -1716,24 +1717,65 @@ def gap_card(slug: str, e: dict, note: str, log: list[dict]) -> None:
 
 
 def _proof_form(key: str, slug: str, e: dict, note: str, hosts: list[str], go: str) -> None:
-    """Add a source: the page address is enough, the page is fetched with the pipeline's own
-    rules (the user 2026-12-07: "why upload HTML link should be enough"). The saved page is
-    only the fallback, for sites that block robots or pages the fetch can't read."""
-    st.caption("Paste the address of the official page that states it. The page is fetched "
-               "from there and then runs again with it. Sites: " + (", ".join(hosts) or
-                                                                    "none listed yet") + ".")
+    """Add the proof. First way (the user 2026-12-07, F24: "past the link let the user approve
+    that this is correct save it as users approved"): paste the link, type what the page states,
+    approve; saved as the user's approval, not machine-checked, nothing fetched. Second way:
+    the Workbench fetches the page (upload only as the fallback)."""
+    from pipeline import user_proof
+    field = (e.get("evidence") or {}).get("field") or (
+        str(e.get("subject", "")).removeprefix("field:") if str(e.get("subject", "")).startswith("field:") else "")
     url = st.text_input("The page's address", key=f"{key}-url",
                         placeholder=f"https://{hosts[0]}/…" if hosts else "https://…")
-    sources_cfg = load_yaml("config/sources.yaml")
-    must_upload = bool(url) and exception_view.upload_needed(url, sources_cfg)
-    if must_upload:
-        st.caption("This site blocks automated visits, so the page can't be fetched from its "
-                   "address. Open it, save it as HTML (browser: File → Save page as) and upload "
-                   "it here. One click then saves it and runs the page again.")
-    up = st.file_uploader("Saved page (.html)" + ("" if must_upload else ": only if the "
-                          "fetch fails"), type=["html", "htm"], key=f"{key}-file")
-    if st.button(go, key=f"{key}-go", disabled=not url or (must_upload and not up)):
-        _save_proof(slug, e, url, up, note, hosts)
+    if field:
+        mine = next((d for d in user_proof.active(decisionlog.load_decisions(DECISIONS, slug))
+                     if d["evidence"]["field"] == field), None)
+        if mine:
+            st.caption("Approved by you, not machine-checked: „"
+                       + exception_view.plain(mine["evidence"]["statement"]) + "“ ("
+                       + exception_view.plain(mine["evidence"]["url"]) + ", "
+                       + exception_view.when(mine["at"]) + ").")
+            if st.button("Withdraw my approval", key=f"{key}-withdraw", type="tertiary",
+                         help="The fact goes again and the gap comes back at the next run."):
+                user_proof.withdraw(DECISIONS, slug, mine["id"])
+                start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
+                st.rerun()
+        statement = st.text_area("What the page states (copy its sentence)", key=f"{key}-stmt",
+                                 max_chars=user_proof.MAX_STATEMENT, height=68,
+                                 help="Saved word for word as the fact. Nothing is added or guessed.")
+        why = st.text_input("Note (optional)", key=f"{key}-why")
+        warn = user_proof.host_note(url, hosts) if url else None
+        if warn:
+            st.caption(exception_view.plain(warn))
+        st.caption("Saved as approved by you, not machine-checked; the page then runs again.")
+        if st.button("Approve as correct and run again", key=f"{key}-approve",   # one primary per card
+                     disabled=not (url and statement and statement.strip())):
+            try:
+                user_proof.approve(DECISIONS, slug, field=field, statement=statement, url=url,
+                                   note=why or note)
+                if e.get("id"):
+                    for kw in exception_view.resolve_lines(
+                            {**e, "_also_closes": list(e.get("_also_closes") or [])},
+                            "the user approved a page as proof"):
+                        decisionlog.append_decision(DECISIONS, slug, **kw)
+            except ValueError as err:
+                st.error(f"Not saved: {exception_view.plain(err)}")
+                return
+            start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
+            st.success("Approved. The page runs again with it.")
+        st.markdown("**Or let the Workbench check the page itself**")
+    with st.container():
+        st.caption("The page is fetched from its address and then runs again with it. Sites: "
+                   + (", ".join(hosts) or "none listed yet") + ".")
+        sources_cfg = load_yaml("config/sources.yaml")
+        must_upload = bool(url) and exception_view.upload_needed(url, sources_cfg)
+        if must_upload:
+            st.caption("This site blocks automated visits, so the page can't be fetched from "
+                       "its address. Open it, save it as HTML (browser: File → Save page as) "
+                       "and upload it here.")
+        up = st.file_uploader("Saved page (.html)" + ("" if must_upload else ": only if the "
+                              "fetch fails"), type=["html", "htm"], key=f"{key}-file")
+        if st.button(go, key=f"{key}-go", disabled=not url or (must_upload and not up)):
+            _save_proof(slug, e, url, up, note, hosts)
 
 
 def _fetch_link(url: str, slug: str) -> tuple[str | None, str | None]:

@@ -1599,8 +1599,9 @@ def merge_with_previous(new_doc: dict, old_doc: dict | None, fields: list[dict] 
             facts.append(f)
     ids = {f["id"] for f in new_doc.get("facts", [])}
     for f in old_facts:
-        if f["id"] in ids:
-            continue
+        from pipeline.user_proof import PREFIX as USER_PREFIX
+        if f["id"] in ids or str(f.get("source_id", "")).startswith(USER_PREFIX):
+            continue          # user-approved links are rebuilt from the decision log each run
         if f["id"] in decided:
             if keep(f):
                 facts.append({**f, "not_refound": True})

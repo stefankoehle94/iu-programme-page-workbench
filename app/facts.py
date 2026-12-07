@@ -46,7 +46,9 @@ def update_fact(facts_dir: Path, sources_dir: Path, fact_id: str, changes: dict,
             if "value" in changes and changes["value"] != fact.get("value") \
                     and "status" not in changes:
                 new["status"] = "needs_review"
-            if ("quote" in changes or "source_id" in changes) and not quote_in_source(
+            from pipeline.user_proof import is_user_fact     # its proof is the user's approval
+            if ("quote" in changes or "source_id" in changes) and not is_user_fact(fact) \
+                    and not quote_in_source(
                     new["quote"], new["source_id"], sources_dir):
                 new["status"] = "needs_source"
             doc["facts"][i] = new

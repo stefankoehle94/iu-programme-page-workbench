@@ -256,8 +256,10 @@ def _facts_one(slug: str, args) -> int:
     doc = merge_with_previous(doc, previous, fields, failed, _load("sources.yaml"),
                               SOURCES_DIR)
     # the pipeline decides every fact itself and logs why (docs/decision_log.md)
-    from pipeline.decisions import DECISIONS_DIR
+    from pipeline.decisions import DECISIONS_DIR, load_decisions as _load_dec
     from pipeline.fact_decide import auto_decide, log_new_decisions
+    from pipeline.user_proof import add_to_doc     # links the user approved as proof (F24)
+    doc = add_to_doc(doc, _load_dec(DECISIONS_DIR, slug), fields, slug)
     prog = next(p for p in _programmes() if p["slug"] == slug)
     doc, decisions = auto_decide(doc, fields, SOURCES_DIR, prog.get("degree", ""),
                                  top_facts_for(_load("settings.yaml").get("top_facts") or [],

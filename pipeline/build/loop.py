@@ -1246,7 +1246,8 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         allowed = allowed | {glossary_terms.STATUS}
         report["terms"] = [glossary_terms.fact_id(t) for t in terms]
     agent_terms = glossary_terms.for_agents(terms)
-    source_urls = dict(source_urls)        # add_term adds to it; the caller's dict stays as given
+    from pipeline.user_proof import source_urls as user_urls     # user-approved links (F24)
+    source_urls = {**source_urls, **user_urls(fact_doc.get("facts") or [])}   # a copy: add_term adds to it
 
     def add_term(entry: dict) -> None:
         """A researched glossary entry, citable from now on in this build."""
