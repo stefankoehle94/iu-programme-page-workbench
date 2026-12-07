@@ -220,8 +220,8 @@ def flow_html(items: list[tuple[str, str, str]]) -> str:
     """One row of chips joined by arrows; all text escaped."""
     from html import escape
     cls = {"you": "wb-chip wb-you", "agent": "wb-chip", "planned": "wb-chip wb-nb"}
-    chips = [f'<div class="{cls.get(k, "wb-chip")}"><b>{escape(t)}</b>'
-             f'<span>{"<br>".join(escape(x) for x in sub.split(chr(10)))}</span></div>'
+    chips = [f'<div class="{cls.get(k, "wb-chip")}"><b>{escape(t)}</b>'  # html-safe: class from a fixed map, text escaped
+             f'<span>{"<br>".join(escape(x) for x in sub.split(chr(10)))}</span></div>'  # html-safe: every part escaped
              for t, sub, k in items]
     return '<div class="wb-slideflow">' + '<i class="wb-arrow">→</i>'.join(chips) + "</div>"
 
