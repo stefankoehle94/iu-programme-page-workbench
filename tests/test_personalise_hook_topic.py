@@ -143,8 +143,12 @@ def test_an_on_topic_alternative_stays_and_the_check_ran(tmp_path):
 
 def test_a_failing_default_hook_still_blocks_even_with_topic_verdicts(tmp_path):
     from tests.test_personalise_hooks import _built
+    # 2026-12-07: at the end a default hook with a claim is replaced by the plain fallback
+    # question (config personalisation.yaml), so the page is released without the claim
     result = _built(tmp_path, {"default": "Ab 259 € im Monat", "cost": CLEAN["cost"]})
-    assert result["status"] == "exception"
+    assert result["status"] == "auto_released"
+    assert "259" not in result["page"]["hero"]["hook"]["text"]
+    assert result["report"]["default_hook_fallback"]["hook"] == result["page"]["hero"]["hook"]["text"]
 
 
 def test_deepcopy_of_judge_is_not_mutated():

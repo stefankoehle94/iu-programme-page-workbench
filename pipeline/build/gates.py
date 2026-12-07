@@ -50,6 +50,8 @@ def check_claims_cited(page: dict, judge: dict | None = None) -> CheckResult:
               for s in _sentences(page) if s.get("type") != "framing" and not s.get("fact_ids")]
     texts = {s["id"]: s["text"] for s in _sentences(page)}
     texts.update({"title": page.get("title", ""), "meta_description": page.get("meta_description", "")})
+    from pipeline.build.basics_checks import hook_entries     # hook ids name their text too
+    texts.update({f"hook:{k}": str(v.get("text") or "") for k, v in hook_entries(page).items()})
     issues += [f"{i}: framing text carries a claim (judge): '{texts.get(i, '')}'"
                for i, v in _verdicts(judge).items() if v == "framing_has_claim"]
     issues += faq_framing
@@ -696,17 +698,19 @@ def check_tone_voice(html: str, rules: dict, glossary: dict, judge: dict | None,
                 issues.append(f"{TONE_LABELS[name]}: {issue}")
     if programme_name:
         chains = keyword_chains(html, programme_name)
+        # a style note, never a fail (the user 2026-12-07: "the names are names ... it should not
+        # fail because of it"; Control 2026-12-07: a name next to „Fernstudium“ held a page back).
+        # The reviser still gets it as a note it may use.
         subs.append({"rule": "keyword_chain", "label": TONE_LABELS["keyword_chain"],
-                     "status": "fail" if chains else "pass", "source": "code",
-                     "checked": f"{len(chains)} bare noun chain(s) with „{programme_name}“"})
+                     "status": "pass", "source": "code",
+                     "checked": f"{len(chains)} bare noun chain(s) with „{programme_name}“ "
+                                "(style notes, never blocking)"})
         for c in chains:
             fix = (f"Schreib es als normales Deutsch und behalte die Wörter: "
                    f"„{programme_name} studieren“ oder „Du studierst {programme_name}“. Der Name "
                    "bleibt wörtlich, wie er ist.")
-            findings.append({"rule": "keyword_chain", "source": "code", "evidence": c,
-                             "issue": f"'{c}'", "fix": fix})
-            issues.append(f"{TONE_LABELS['keyword_chain']}: '{c}' – {fix}")
-            hits.append(c)
+            advisory.append({"rule": "keyword_chain", "kind": "style", "evidence": c, "fix": fix,
+                             "id": None, "why": "style note: never blocks"})
     if not isinstance(judge, dict) or not isinstance(judge.get("tone"), list):
         subs.append({"rule": "style_fit", "label": TONE_LABELS["style_fit"], "status": "not_run",
                      "source": "judge", "checked": "the judge gave no tone answer"})

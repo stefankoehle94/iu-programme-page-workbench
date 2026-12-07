@@ -486,6 +486,19 @@ def assemble(out: dict, programme: dict, usable: list[dict], build_cfg: dict, *,
     return page
 
 
+def _default_hook_fallback(programme: dict) -> str | None:
+    """config/personalisation.yaml interests.default.hook.fallback with the programme's name,
+    verbatim; None when not configured or the spec can't be read."""
+    try:
+        from pipeline.personalise.spec import load_spec
+        tpl = (((load_spec().get("interests") or {}).get("default") or {}).get("hook") or {}).get("fallback")
+    except Exception as e:                      # noqa: BLE001 - no fallback, the old behaviour
+        log.warning("default hook fallback unavailable: %s", e)
+        return None
+    name = str(programme.get("name") or "").strip()
+    return tpl.replace("{programme}", name) if tpl and name else None
+
+
 def _out_hooks(out: dict) -> dict[str, str]:
     """The writer's hook lines by interest, trimmed, empty ones left out. An older output with
     only the single `hook` string is {"default": hook}."""
@@ -747,6 +760,24 @@ def _faq_swap(page, verdict, plan, pick, fails, unanswered, given, report, n, *,
                 out.append((p, "its answer from the fact's quote is not backed for this question", False))
             elif fails[p["id"]] >= 2:
                 out.append((p, "its answer failed the support check twice", False))
+    # out of THIS page too, not only from the next round on: a reverted next round would
+    # otherwise keep the failing answer on the kept page (Control 2026-12-07, real runs)
+    gone_q = {_norm(p["question"]).lower() for p, _, _ in out}
+    gone_ids = {x for k, i in items.items() if k in gone_q for x in i.get("sentence_ids") or []}
+    if gone_q and sec:
+        sec["faq"] = [i for i in sec.get("faq") or [] if _norm(i["question"]).lower() not in gone_q]
+        sec["sentences"] = [s for s in sec.get("sentences") or [] if s["id"] not in gone_ids]
+        verdict["sentences"] = [v for v in verdict.get("sentences") or [] if v.get("id") not in gone_ids]
+        gone_text = {s["text"] for s in (by_id.get(x) for x in gone_ids) if s}
+        if isinstance(verdict.get("tone"), list):      # a removed answer fails no tone check
+            verdict["tone"] = [f for f in verdict["tone"]
+                               if not any(str((f or {}).get("evidence") or "") and
+                                          str(f["evidence"]) in t for t in gone_text)]
+        # no fact answers it = an FAQ gap; a bad answer taken off = removed (both are no miss)
+        page["faq_left_out"] = list(dict.fromkeys(list(page.get("faq_left_out") or [])
+                                                  + [p["id"] for p, _, g in out if g]))
+        page["faq_removed"] = list(dict.fromkeys(list(page.get("faq_removed") or [])
+                                                 + [p["id"] for p, _, g in out if not g]))
     used = {p["id"] for p in plan} | {s["id"] for s in report.get("faq_swapped") or []}
 
     def answerable(r) -> bool:
@@ -1646,6 +1677,12 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page, prefixed = prefix_page(page)       # mechanical slips, fixed in code (2026-12-04)
         for e in prefixed:
             report.setdefault("prefixes", []).append({"round": n, **e})
+        # an outside-world fact sentence without „laut"/„typisch": its publisher is named in
+        # code, so the loop doesn't spend rounds on the writer for it (2026-12-07)
+        from pipeline.build.external_frame import frame_page
+        page, framed = frame_page(page, facts_by_id, build_cfg.get("external_framing"))
+        for e in framed:
+            report.setdefault("external_framed", []).append({"round": n, **e})
         for d in faq_dropped:                       # every question dropped in any round
             if d not in report["faq_dropped"]:
                 report["faq_dropped"].append(d)
@@ -2103,11 +2140,17 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         again without them (the judge reads only what changed), and they go to `skipped`. Only
         the default hook blocks."""
         alts = _failed_hooks(base["page"], base["verdict"], build_cfg, base.get("gates"))
-        alts.pop("default", None)
-        if not alts or not base["page"].get("variants"):
+        default_why = alts.pop("default", None)
+        fallback = (_default_hook_fallback(programme)
+                    if default_why and build_cfg.get("hook_fallback", True) else None)
+        if not alts and not fallback:
             return base
-        out = {**base["out"], "hooks": {k: v for k, v in _out_hooks(base["out"]).items()
-                                        if k not in alts}}
+        if alts and not base["page"].get("variants") and not fallback:
+            return base
+        hooks = {k: v for k, v in _out_hooks(base["out"]).items() if k not in alts}
+        if fallback:          # the default hook still carries a claim: a plain question instead
+            hooks["default"] = fallback
+        out = {**base["out"], "hooks": hooks}
         r = check_step(len(report["rounds"]) + 1, out, base)
         # never worse than the page before (the same rule as the regression guard)
         if fix_loop.worse(fix_loop.standing(set(r["failing"]), r["sc"]["total"], build_cfg),
@@ -2117,6 +2160,9 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         drop_failed_hooks(r["page"], alts)       # the reason: why it failed, not "no hook written"
         r["hooks_dropped"] = alts
         report["hooks_dropped"] = {**report.get("hooks_dropped", {}), **alts}
+        if fallback:
+            report["default_hook_fallback"] = {"why": default_why, "hook": fallback}
+            r["hooks_dropped"] = {**alts, "default": default_why}
         return r
 
     def keep_best_step(base: dict, kind: str) -> dict:

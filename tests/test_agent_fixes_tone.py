@@ -256,6 +256,8 @@ def test_an_answer_failing_support_twice_is_swapped_for_the_next_pick(tmp_path):
     swapped = result["report"]["faq_swapped"]
     assert swapped[0]["id"] == "q_1" and swapped[0]["replaced_by"] == "q_2"
     assert "not backed" in swapped[0]["reason"]      # code-filled: out at once (2026-12-07)
-    assert [i["question"] for i in _faq(result["page"])["faq"]] == [q_rec]
+    # the failing answer leaves THIS page at once (2026-12-07); the reserve follows from the
+    # next round, if there is one
+    assert Q_ABI not in [i["question"] for i in _faq(result["page"])["faq"]]
     last = {g["name"]: g["status"] for g in result["report"]["rounds"][-1]["gates"]}
     assert last["faq_questions"] == "pass"

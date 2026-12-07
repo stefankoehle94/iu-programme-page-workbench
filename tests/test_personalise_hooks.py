@@ -214,9 +214,12 @@ def test_a_clean_alternative_stays(tmp_path):
 
 
 def test_a_failing_default_hook_still_blocks(tmp_path):
+    # 2026-12-07: at the end a default hook with a claim is replaced by the plain fallback
+    # question (config personalisation.yaml), so the page is released without the claim
     result = _built(tmp_path, {"default": "Ab 259 € im Monat", "cost": CLEAN["cost"]})
-    assert result["status"] == "exception"
-    assert "hook_framing" in result["report"]["rounds"][-1]["failed"]
+    assert result["status"] == "auto_released"
+    assert "259" not in result["page"]["hero"]["hook"]["text"]
+    assert result["report"]["default_hook_fallback"]["hook"] == result["page"]["hero"]["hook"]["text"]
 
 
 # ---------- a failure only in one interest's own views drops that hook (final review I4) ----------

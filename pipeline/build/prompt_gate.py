@@ -224,7 +224,10 @@ def run_case(case: dict, runner, models: dict, *, build_cfg: dict, settings: dic
     from pipeline.checks.text import load_rules
     rules = rules or load_rules()
     cfg = {**build_cfg, "sections": [s for s in build_cfg["sections"]
-                                     if s["key"] not in (case.get("skip_sections") or [])]}
+                                     if s["key"] not in (case.get("skip_sections") or [])],
+           # the eval measures the reviser: code's default-hook fallback would hide a reviser
+           # that never fixes the hook (2026-12-07)
+           "hook_fallback": False}
     usable = usable_facts(case["fact_doc"], set(cfg["allowed_statuses"]))
     page = assemble(case["planted_output"], case["programme"], usable, cfg, keyword_map=case.get("keyword_map"))
     res = build_page(case["programme"], case["fact_doc"], runner, settings=settings, build_cfg=cfg,

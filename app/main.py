@@ -833,6 +833,10 @@ def page_detail(prog: dict, row: dict) -> None:
         st.html(f"<p class='wb-small'>{ui.tag_html('needs', 'Last rebuild stopped')} {escape(stale)}</p>")
         stop_ctx = None
     stop = _stop_target(rep, checks, row, pid) if stop_ctx else None   # (button, c, enabled)
+    if stop and _gap_stop_settled(rep, slug, stop[0]):
+        # the missing fact this card asks for is settled since the build (an approved link or
+        # an accepted gap): never ask again; the issue list shows what is still open (F25)
+        stop_ctx, stop = None, None
     stop_leads = bool(stop and stop[2])
     from app.missing_facts import covered_fields, folded
     covered = covered_fields(row["open_items"])        # single gap cards folded into the one card
@@ -1082,6 +1086,16 @@ def how_the_agents_work(progress) -> None:
     step = loop_view.running_step(progress)
     st.markdown((f"Running now: {loop_view.loop_parts()[0][step]}." if step else "No build is running.")
                 + " [How the agents work: the whole pipeline](?screen=how)")
+
+
+def _gap_stop_settled(rep: dict, slug: str, button: str) -> bool:
+    """Is every top-fact gap behind a stop card's gap action settled in the decision log now?"""
+    if button not in ("upload_source", "accept_gap"):
+        return False
+    from pipeline.build.loop import accepted_gaps
+    gaps = list(((rep.get("decision") or {}).get("top_fact_gaps")) or [])
+    done = {a["field"] for a in accepted_gaps(decisionlog.load_decisions(DECISIONS, slug), slug, gaps)}
+    return bool(gaps) and set(gaps) <= done
 
 
 def _stop_target(rep: dict, checks: list[dict], row: dict, pid: str):

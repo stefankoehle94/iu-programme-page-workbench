@@ -83,3 +83,15 @@ def test_left_over_user_fact_is_dropped_by_the_next_facts_run(tmp_path):
     out = merge_with_previous({"facts": [], "rejected": []}, old, fields, [],
                               {"tiers": {}, "blocked": {"domains": []}}, tmp_path)
     assert out["facts"] == [] and out["rejected"] == []
+
+
+def test_stop_card_never_asks_again_for_a_settled_gap(tmp_path, monkeypatch):
+    import app.main as m
+    monkeypatch.setattr(m, "DECISIONS", tmp_path)
+    rep = {"decision": {"top_fact_gaps": ["state_recognition"]}}
+    assert not m._gap_stop_settled(rep, SLUG, "upload_source")
+    up.approve(tmp_path, SLUG, field="state_recognition", url=URL)
+    assert m._gap_stop_settled(rep, SLUG, "upload_source")
+    assert not m._gap_stop_settled(rep, SLUG, "rebuild")          # other stop cards stay
+    assert not m._gap_stop_settled({"decision": {"top_fact_gaps": ["state_recognition", "price"]}},
+                                   SLUG, "accept_gap")             # one still open

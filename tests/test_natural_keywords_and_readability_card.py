@@ -43,9 +43,10 @@ def _html(sentence: str) -> str:
 def test_plant_the_bare_noun_chain_in_a_sentence_is_a_style_finding(chain):
     res = check_tone_voice(_html(chain), {}, fx.EMPTY_GLOSSARY, {"tone": []},
                            programme_name="Soziale Arbeit")
-    assert status(res) == "fail"
-    f = [x for x in res.input["findings"] if x["rule"] == "keyword_chain"]
-    assert f and f[0]["source"] == "code" and f[0]["fix"]
+    # a style note since 2026-12-07 (the user: a name never causes a fail); still found
+    assert status(res) != "fail"
+    f = [x for x in res.input["advisory"] if x["rule"] == "keyword_chain"]
+    assert f and f[0]["fix"]
 
 
 @pytest.mark.parametrize("text", NATURAL + ["Soziale Arbeit ist ein Studium für Menschen."])
@@ -60,16 +61,16 @@ CHAIN = "Regulär kostet das Fernstudium Testprogramm 359 € im Monat."
 NATURAL_PRICE = "Regulär kostet das Fernstudium in Testprogramm 359 € im Monat."
 
 
-def test_eval_the_reviser_fixes_the_chain_and_the_keyword_stays(tmp_path):
+def test_the_chain_is_a_note_and_the_page_releases(tmp_path):
     first = with_sentence(fx.good_writer_output(), PRICE, text=CHAIN)
     fixed = with_sentence(fx.good_writer_output(), PRICE, text=NATURAL_PRICE)
     runner = FakeRunner(writer_outputs=[first], reviser_outputs=[fixed])
     result = run(runner, tmp_path=tmp_path, max_rounds=3)
-    r1, r2 = result["report"]["rounds"][:2]
-    assert "tone_voice" in r1["failed"]
+    # the chain is a style note (2026-12-07): it never blocks, the reviser sees it as a note
+    r1 = result["report"]["rounds"][0]
+    assert "tone_voice" not in r1["failed"]
     tone1 = next(g for g in r1["gates"] if g["name"] == "tone_voice")
     assert "Fernstudium Testprogramm" in json.dumps(tone1, ensure_ascii=False)
-    assert "tone_voice" not in r2["failed"]
     assert matches("fernstudium", NATURAL_PRICE)
     assert result["status"] == "auto_released"
 
