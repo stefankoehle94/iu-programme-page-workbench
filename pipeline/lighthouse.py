@@ -209,7 +209,8 @@ def _page_json(folder: Path) -> dict:
     return page if isinstance(page, dict) else {}
 
 
-def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: dict) -> dict:
+def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: dict,
+                 live=None) -> dict:
     """Per-view results for a page with variations. The default x exploring view is the page
     itself (its results are reused); every other view is resolved, rendered into
     <page dir>/.views/<interest>-<stage>.html and audited there. Never raises."""
@@ -221,8 +222,7 @@ def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: 
     for old in shown.glob("*.html"):       # only files this function wrote
         old.unlink(missing_ok=True)
     out = {}
-    from pipeline.personalise.live import read_live
-    for interest, stage in lighthouse_views(page, cfg=cfg, live=read_live(folder)):
+    for interest, stage in lighthouse_views(page, cfg=cfg, live=live):
         name = _view_name(interest, stage)
         entry = {"interest": interest, "stage": stage}
         if not (isinstance(interest, str) and isinstance(stage, str)
@@ -262,16 +262,18 @@ def audit_pages(root: Path, cfg: dict, *, pages: list[dict], base_url: str, run,
         folder = Path(root) / "data" / "pages" / p["slug"] / p["rel"]
         url = f"{base_url}/audit/{p['slug']}/" + (f"{p['rel']}/" if p["rel"] else "")
         sha = page_sha256(folder / "default.html")
+        from pipeline.personalise.live import read_live
+        live = read_live(folder)         # read once: the views and doc["live"] use the same set
         doc = {"page": {"slug": p["slug"], "rel": p["rel"]}, "audited_at": _ts(now),
                "page_sha256": sha,
                "label": "built page", "measurement": cfg.get("measurement", {}),
                "results": {ff: _safe_audit(url, ff, cfg, chrome, run, deadline)
                            for ff in cfg["form_factors"]}}
-        views = _audit_views(folder, url, cfg, chrome, run, deadline, doc["results"])
+        views = _audit_views(folder, url, cfg, chrome, run, deadline, doc["results"], live)
         if views:
             doc["views"] = views
             doc["variants_sha256"] = variants_sha256(folder)
-            doc["live"] = live_set(folder)       # the views follow the served interests
+            doc["live"] = None if live is None else sorted(live)   # the set the views followed
         try:
             _write(folder / "lighthouse.json", doc)
         except OSError as e:

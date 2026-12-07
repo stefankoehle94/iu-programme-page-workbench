@@ -616,6 +616,9 @@ def personalisation_section(slug: str, row: dict) -> None:
         page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
         report = json.loads((folder / "report.json").read_text(encoding="utf-8")) \
             if (folder / "report.json").is_file() else {}
+        import hashlib
+        page_sha = hashlib.sha256((folder / "default.html").read_bytes()).hexdigest() \
+            if (folder / "default.html").is_file() else None
         try:
             recheck = json.loads((folder / "recheck.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -652,7 +655,7 @@ def personalisation_section(slug: str, row: dict) -> None:
                                                         st.session_state.get("pz_arm"))
         from pipeline.serve.server import _keyword_map
         kwmap = _keyword_map(ROOT, slug)
-        m = variants_view.journey_map(page, spec, variants_view.results_from_report(report, recheck), slug=slug,
+        m = variants_view.journey_map(page, spec, variants_view.results_from_report(report, recheck, page_sha), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
                                       tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,

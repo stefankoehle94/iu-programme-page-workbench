@@ -299,6 +299,15 @@ def cmd_import_source(args) -> int:
     return 0
 
 
+def _layout_not_checked(slug: str) -> None:
+    """Lighthouse did not run on a page with variations: open the "Layout not checked" card."""
+    from pipeline.build import command
+    try:
+        command.layout_gate_without_audit(f"{slug}__overview")
+    except Exception as e:     # noqa: BLE001 - the build stands; the missing card is said
+        print(f"layout gate not applied: {type(e).__name__}: {e}")
+
+
 def cmd_build(args) -> int:
     from pipeline.build import command
     from pipeline.llm import ClaudeUnavailable, cached_runner, claude_code_runner
@@ -324,6 +333,9 @@ def cmd_build(args) -> int:
                 summary += f" · lighthouse {lh['status']}"
             except Exception as e:     # noqa: BLE001 - a score, never a gate: the build stands
                 summary += f" · lighthouse not run: {type(e).__name__}: {e}"
+                _layout_not_checked(slug)
+        elif code == 0:
+            _layout_not_checked(slug)
     except ClaudeUnavailable as e:
         print(f"STOPPED: {e}")
         return 3

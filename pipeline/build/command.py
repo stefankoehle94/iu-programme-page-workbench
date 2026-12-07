@@ -461,10 +461,9 @@ def _shift_cards(decisions_dir: Path, slug: str) -> list[dict]:
     out = []
     for e in open_exceptions(load_decisions(decisions_dir, slug)):
         ev = e.get("evidence") if isinstance(e.get("evidence"), dict) else {}
-        names = list(ev.get("failed") or []) + [
-            c.get("name") for c in ev.get("open_checks") or [] if isinstance(c, dict)]
+        # only a card that names this gate as what failed (another gate's card stays open)
         if e.get("exception_kind") == "release_blocked" and e.get("subject") == "run:write" \
-                and "no_layout_shift" in names:
+                and "no_layout_shift" in (ev.get("failed") or []):
             out.append(e)
     return out
 
@@ -483,6 +482,33 @@ def _resolve_not_checked(decisions_dir: Path, slug: str, why: str) -> bool:
         append_decision(decisions_dir, slug, step="write", subject="run:write",
                         action="resolve", reason=why, evidence={}, overrules=e["id"])
     return bool(cards)
+
+
+def layout_gate_without_audit(page_id: str, root: Path | None = None) -> bool:
+    """Lighthouse did not run (it raised, or it was switched off): apply the layout gate to what
+    is on disk (a result of another page or live set is "not run"), so a page with variations
+    gets the "Layout not checked" card instead of silence. True when report.json changed."""
+    from pipeline.checks.lighthouse import check_no_layout_shift, load_result
+    from pipeline.lighthouse import load_lighthouse_config
+    root = Path(root or ROOT)
+    slug, entry = _page_entry(page_id, root)
+    folder = _page_folder(entry, root)
+    try:
+        page = json.loads((folder / "page.json").read_text(encoding="utf-8"))
+        rep_path = folder / "report.json"
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not (isinstance(page, dict) and "variants" in page and isinstance(rep, dict)):
+        return False
+    shift = check_no_layout_shift(load_result(folder), load_lighthouse_config())
+    if not apply_layout_shift_gate(rep, shift, slug, page_id, str(rep_path.relative_to(root)),
+                                   root / "data" / "decisions",
+                                   load_build_config(root / "config/build.yaml")):
+        return False
+    rep_path.write_text(json.dumps(rep, ensure_ascii=False, indent=2, default=_plain),
+                        encoding="utf-8")
+    return True
 
 
 def apply_layout_shift_gate(rep: dict, shift, slug: str, page_id: str, report_rel: str,

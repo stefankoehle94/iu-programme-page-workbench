@@ -161,7 +161,7 @@ def _layout_shift_row(report, recheck) -> dict | None:
     return row
 
 
-def results_from_report(report, recheck=None) -> list[dict]:
+def results_from_report(report, recheck=None, page_sha256=None) -> list[dict]:
     """The kept round's check results of a report.json as plain {name, status, issues} rows,
     plus the layout-shift gate (report.json's Lighthouse audit, or recheck.json when newer);
     [] when there is no usable report or no recorded kept round (every cell then reads "not run")."""
@@ -173,6 +173,8 @@ def results_from_report(report, recheck=None) -> list[dict]:
             out.append({"name": g["name"], "status": _status_of(g),
                         "issues": [str(i) for i in g.get("issues") or []],
                         "view_labels": g.get("view_labels")})
+    if page_sha256 and isinstance(recheck, dict) and recheck.get("page_sha256") != page_sha256:
+        recheck = None                       # made on another version of the page: not its verdict
     shift = _layout_shift_row(report, recheck) if rnd else None
     return out + [shift] if shift else out
 
@@ -518,7 +520,12 @@ def apply_live(root, slug: str, interest: str, live: bool, recheck=None) -> str:
     import json
     from pathlib import Path
     from pipeline.decisions import append_decision
-    from pipeline.personalise.live import approval_hash, set_live
+    from pipeline.personalise.live import FILE, approval_hash, set_live
+    live_file = Path(root) / "data" / "pages" / slug / FILE
+    try:
+        was = live_file.read_bytes()
+    except OSError:
+        was = None
     try:
         set_live(root, slug, interest, live)
     except ValueError as e:
@@ -538,9 +545,12 @@ def apply_live(root, slug: str, interest: str, live: bool, recheck=None) -> str:
                         f"local test: unmarked {interest} (no longer live) by the user",
                         who="user", evidence=ev)
     except (OSError, ValueError) as e:
-        try:
-            set_live(root, slug, interest, not live)
-        except ValueError:
+        try:                       # the file exactly as it was (no new hash of the current text)
+            if was is None:
+                live_file.unlink(missing_ok=True)
+            else:
+                live_file.write_bytes(was)
+        except OSError:
             pass
         return f"not run: {interest} stays as it was, the decision could not be logged ({type(e).__name__}: {e})"
     note = f"{interest} is now {'live' if live else 'not live'} (local test only)."

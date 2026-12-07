@@ -363,3 +363,104 @@ def test_a_gate_already_blocking_keeps_its_block_when_a_later_audit_does_not_run
     command.recheck_page(PID, root=root, audit=_unaudited)            # not run: never a pass
     assert _report(d)["status"] == "exception" and len(_cards(root, "release_blocked")) == 1
     assert _cards(root, "layout_not_checked") == []
+
+
+# ---------- review fixes ----------
+
+def test_a_layout_pass_leaves_another_gates_release_card_open(env):
+    """Review 1: a card blocked by top_facts that merely lists no_layout_shift among its open
+    checks is not the layout gate's card."""
+    from pipeline.decisions import append_decision
+    root, runner, chrome, d = env
+    append_decision(root / "data/decisions", SLUG, step="write", subject="run:write",
+                    action="exception", exception_kind="release_blocked", reason="top facts missing",
+                    evidence={"failed": ["top_facts"], "open_checks": [
+                        {"name": "top_facts"}, {"name": "no_layout_shift"}]})
+    chrome.cls = {"cost-": 0.3}
+    command.recheck_page(PID, root=root, audit=chrome.audit)
+    chrome.cls = {}
+    command.recheck_page(PID, root=root, audit=chrome.audit)            # layout pass
+    left = [e["reason"] for e in _cards(root, "release_blocked")]
+    assert left == ["top facts missing"]
+
+
+def test_the_map_ignores_a_recheck_made_on_another_page_version():
+    from tests.test_app_variants_view import make_page
+    page = make_page()
+    from tests.test_app_variants_view import VV, ALL_LABELS, cells, jm
+    rep = {"kept_round": 1, "rounds": [{"round": 1, "gates": [
+        {"name": "du", "status": "pass", "issues": [], "view_labels": ALL_LABELS}]}],
+        "lighthouse": {"at": "2026-12-07T08:00:00+00:00", "no_layout_shift": {"status": "pass", "issues": []}}}
+    old_fail = {"checked_at": "2026-12-07T09:00:00+00:00", "page_sha256": "OLD", "checks": [{
+        "name": "no_layout_shift", "status": "fail",
+        "issues": ["view cost × deciding (mobile): layout shift 0.4 is above 0.1"]}]}
+    res = VV.results_from_report(rep, old_fail, "NEW")
+    assert {c["status"] for c in cells(jm(page, results=res))} == {"pass"}     # RED: a fail cell
+    res = VV.results_from_report(rep, {**old_fail, "page_sha256": "NEW"}, "NEW")
+    assert any(c["status"] == "fail" for c in cells(jm(page, results=res)))
+
+
+def test_the_audit_uses_one_live_set_for_views_and_record(env):
+    """Review 3: the live file changes while Lighthouse runs: the record names the set the views used."""
+    from pipeline import lighthouse as L
+    from pipeline.personalise.live import set_live
+    root, runner, chrome, d = env
+    set_live(root, SLUG, "cost", True)
+    calls = []
+    inner = chrome.run
+
+    def run(args, timeout, chr_):
+        if not calls:
+            set_live(root, SLUG, "working_professional", True)       # changes mid-audit
+        calls.append(args[0])
+        return inner(args, timeout, chr_)
+    L.audit_pages(root, L.load_lighthouse_config(), pages=[{"slug": SLUG, "rel": ""}],
+                  base_url="http://fake", run=run, chrome=None, now="2026-12-07T00:00:00Z")
+    doc = json.loads((d / "lighthouse.json").read_text())
+    assert doc["live"] == ["cost"]
+    assert not any("working_professional" in k for k in doc["views"])
+
+
+def test_a_failed_log_restores_the_live_file_byte_for_byte(env, monkeypatch):
+    """Review 4: an undo must not re-hash the page's current text."""
+    from app import variants_view
+    from pipeline.personalise import live
+    import pipeline.decisions as dec
+    root, runner, chrome, d = env
+    live.set_live(root, SLUG, "cost", True)
+    _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"].update(text="Neu."))
+    before = (d / "live_variants.json").read_bytes()
+    monkeypatch.setattr(dec, "append_decision", lambda *a, **k: (_ for _ in ()).throw(OSError("disk full")))
+    note = variants_view.apply_live(root, SLUG, "working_professional", True)
+    assert "stays as it was" in note
+    assert (d / "live_variants.json").read_bytes() == before
+    (d / "live_variants.json").unlink()
+    variants_view.apply_live(root, SLUG, "cost", True)
+    assert not (d / "live_variants.json").exists()                # was absent: absent again
+
+
+def test_a_lighthouse_that_raised_still_opens_the_not_checked_card(env, monkeypatch):
+    """Review 5: run.py's build path, lighthouse_fix raises."""
+    from types import SimpleNamespace as A
+    from pipeline import create, run
+    root, runner, chrome, d = env
+    monkeypatch.setattr(create, "PAGES_DIR", root / "data/pages")
+    monkeypatch.setattr(command, "rebuild_page", lambda pid, r: (0, "built"))
+    monkeypatch.setattr(command, "lighthouse_fix", lambda *a, **k: (_ for _ in ()).throw(OSError("no chrome")))
+    monkeypatch.setattr(command, "ROOT", root)
+    monkeypatch.setattr(run, "_programmes", lambda: [{"slug": SLUG}])
+    assert run.cmd_build(A(page=PID, programme=None, no_lighthouse=False)) == 0
+    assert len(_cards(root, "layout_not_checked")) == 1
+    assert _report(d)["status"] == "auto_released"
+
+
+def test_lighthouse_switched_off_on_a_variants_page_opens_the_card_too(env, monkeypatch):
+    from types import SimpleNamespace as A
+    from pipeline import create, run
+    root, runner, chrome, d = env
+    monkeypatch.setattr(create, "PAGES_DIR", root / "data/pages")
+    monkeypatch.setattr(command, "rebuild_page", lambda pid, r: (0, "built"))
+    monkeypatch.setattr(command, "ROOT", root)
+    monkeypatch.setattr(run, "_programmes", lambda: [{"slug": SLUG}])
+    assert run.cmd_build(A(page=PID, programme=None, no_lighthouse=True)) == 0
+    assert len(_cards(root, "layout_not_checked")) == 1
