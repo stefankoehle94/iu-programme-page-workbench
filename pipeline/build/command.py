@@ -91,10 +91,8 @@ def source_hash(root: Path, source_id: str) -> str | None:
     A glossary term fact (source_id "term:<id>", pipeline/build/terms.py) has no saved source
     folder: None, and no path is built from it (F3 2026-12-07: it crashed every rebuild)."""
     from pipeline.build.terms import PREFIX as TERM_PREFIX
-    from pipeline.user_proof import PREFIX as USER_PREFIX, proof_hash
-    if isinstance(source_id, str) and source_id.startswith(USER_PREFIX):
-        return proof_hash(root, source_id)     # the user's approval: stale once withdrawn
-    if isinstance(source_id, str) and source_id.startswith(TERM_PREFIX):
+    from pipeline.user_proof import PREFIX as USER_PREFIX   # F24 facts left from one build
+    if isinstance(source_id, str) and source_id.startswith((TERM_PREFIX, USER_PREFIX)):
         return None
     d = root / "data" / "sources" / segment(source_id)
     for name in ("text.txt", "snapshot.html"):

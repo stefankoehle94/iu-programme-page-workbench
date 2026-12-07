@@ -1064,11 +1064,13 @@ def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
     """Top-fact gaps the user accepted in the Workbench ("Accept as gap"; Stefan: "Publish
     without it"): a who=user resolve that overrules a top_fact_gap exception of that field and
     programme. A pipeline resolve, another field, programme or exception kind doesn't count."""
+    from pipeline.user_proof import active as approved_links, withdrawn_resolves
     log = [d for d in decisions or [] if d.get("slug") == slug]
     by_id = {d.get("id"): d for d in log}
+    undone = withdrawn_resolves(log)          # a withdrawn link approval accepts nothing (F25)
     out = []
     for d in log:
-        if d.get("who") != "user" or d.get("action") != "resolve":
+        if d.get("who") != "user" or d.get("action") != "resolve" or d.get("id") in undone:
             continue
         e = by_id.get(d.get("overrules")) or {}
         if e.get("action") != "exception" or e.get("exception_kind") != "top_fact_gap":
@@ -1081,6 +1083,12 @@ def accepted_gaps(decisions: list[dict] | None, slug: str, gaps: list[str],
         if field in gaps and field not in {a["field"] for a in out}:
             out.append({"field": field, "who": "user", "when": d.get("at"),
                         "reason": d.get("reason"), "decision_id": d.get("id")})
+    for a in approved_links(log):             # the user's link settles the field (F25)
+        ev = a["evidence"]
+        if ev["field"] in gaps and ev["field"] not in {x["field"] for x in out}:
+            out.append({"field": ev["field"], "who": "user", "when": a.get("at"),
+                        "reason": f"the user approved {ev['url']} as proof (not machine-checked)",
+                        "decision_id": a.get("id")})
     return out
 
 
@@ -1246,8 +1254,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         allowed = allowed | {glossary_terms.STATUS}
         report["terms"] = [glossary_terms.fact_id(t) for t in terms]
     agent_terms = glossary_terms.for_agents(terms)
-    from pipeline.user_proof import source_urls as user_urls     # user-approved links (F24)
-    source_urls = {**source_urls, **user_urls(fact_doc.get("facts") or [])}   # a copy: add_term adds to it
+    source_urls = dict(source_urls)        # add_term adds to it; the caller's dict stays as given
 
     def add_term(entry: dict) -> None:
         """A researched glossary entry, citable from now on in this build."""

@@ -1730,38 +1730,27 @@ def _proof_form(key: str, slug: str, e: dict, note: str, hosts: list[str], go: s
         mine = next((d for d in user_proof.active(decisionlog.load_decisions(DECISIONS, slug))
                      if d["evidence"]["field"] == field), None)
         if mine:
-            st.caption("Approved by you, not machine-checked: „"
-                       + exception_view.plain(mine["evidence"]["statement"]) + "“ ("
-                       + exception_view.plain(mine["evidence"]["url"]) + ", "
+            st.caption("Approved by you, not machine-checked: "
+                       + exception_view.plain(mine["evidence"]["url"]) + " ("
                        + exception_view.when(mine["at"]) + ").")
             if st.button("Withdraw my approval", key=f"{key}-withdraw", type="tertiary",
-                         help="The fact goes again and the gap comes back at the next run."):
+                         help="The item is open again."):
                 user_proof.withdraw(DECISIONS, slug, mine["id"])
-                start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
                 st.rerun()
-        statement = st.text_area("What the page states (copy its sentence)", key=f"{key}-stmt",
-                                 max_chars=user_proof.MAX_STATEMENT, height=68,
-                                 help="Saved word for word as the fact. Nothing is added or guessed.")
         why = st.text_input("Note (optional)", key=f"{key}-why")
         warn = user_proof.host_note(url, hosts) if url else None
         if warn:
             st.caption(exception_view.plain(warn))
-        st.caption("Saved as approved by you, not machine-checked; the page then runs again.")
-        if st.button("Approve as correct and run again", key=f"{key}-approve",   # one primary per card
-                     disabled=not (url and statement and statement.strip())):
+        st.caption("Your link settles it right away, like accepting it: saved as approved by "
+                   "you, not machine-checked. The page adds nothing new about it.")
+        if st.button("Approve link", key=f"{key}-approve",   # one primary per card
+                     disabled=not url):
             try:
-                user_proof.approve(DECISIONS, slug, field=field, statement=statement, url=url,
-                                   note=why or note)
-                if e.get("id"):
-                    for kw in exception_view.resolve_lines(
-                            {**e, "_also_closes": list(e.get("_also_closes") or [])},
-                            "the user approved a page as proof"):
-                        decisionlog.append_decision(DECISIONS, slug, **kw)
+                user_proof.approve(DECISIONS, slug, field=field, url=url, note=why or note)
             except ValueError as err:
                 st.error(f"Not saved: {exception_view.plain(err)}")
                 return
-            start_run(f"create-{slug}", [PY, "-m", "pipeline.run", "create", "--programme", slug])
-            st.success("Approved. The page runs again with it.")
+            st.rerun()                    # settled now, like an accept: no run (the user, F25)
         st.markdown("**Or let the Workbench check the page itself**")
     with st.container():
         st.caption("The page is fetched from its address and then runs again with it. Sites: "
