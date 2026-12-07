@@ -600,7 +600,7 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
             else:
                 extra = {"role": page.get("role", "independent"), "for_programme": prog,
                          "render": bool(page.get("render"))}
-                for k in ("rule", "term", "job", "job_id"):   # which rule found it, for which job
+                for k in ("rule", "term", "job", "job_id", "added_by"):   # who/which rule found it
                     if page.get(k):
                         extra[k] = page[k]
                 sid = snap(page["url"], extra)
@@ -611,6 +611,22 @@ def fetch_all(programmes: list[dict], iu_wide: list[dict], sources_cfg: dict,
     (out_dir / name).write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
                                 encoding="utf-8")
     return manifest
+
+
+# ---------- a page address the user gave (the user 2026-12-07: "link should be enough") ----------
+
+def fetch_source(url: str, sources_cfg: dict, out_dir: Path, programme: str | None = None,
+                 **kw) -> tuple[str | None, str | None]:
+    """Fetch one official page the user named, with exactly the pipeline's rules (fetch_all:
+    tier 2 only, hand-saved-only hosts never requested, robots.txt, every redirect hop
+    re-checked, private addresses refused, snapshot quality). (source_id, None) when saved,
+    (None, why) when not: then the user saves the page by hand (import_source)."""
+    m = fetch_all([], [], sources_cfg, out_dir, manifest_name="manifest_user_link.json",
+                  independent=[{"url": url, "programme": programme, "added_by": "user"}], **kw)
+    sid = (m["independent"] or [{}])[0].get("id")
+    if sid:
+        return sid, None
+    return None, next((f["reason"] for f in m["failures"] if f["url"] == url), "not fetched")
 
 
 # ---------- hand-saved official pages (Stefan, 2026-12-02) ----------

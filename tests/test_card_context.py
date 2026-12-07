@@ -39,7 +39,7 @@ def test_gap_card_names_page_section_tries_why_and_ways():
     assert any("43 facts" in t for t in c["tried"])
     assert any("hochschulkompass" in t for t in c["tried"])
     assert c["why_not"]
-    assert c["ways"] == ["Add the proof: upload the official page that states it",
+    assert c["ways"] == ["Add the proof: give the address of the official page that states it",
                          "Close as known gap: the page says nothing about it"]
 
 
