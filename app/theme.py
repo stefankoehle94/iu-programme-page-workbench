@@ -158,6 +158,7 @@ a.wb-jcell{display:block;padding:8px;border:1px solid var(--wb-gray-200);border-
   text-decoration:none;color:var(--wb-text);font-size:12px;min-height:44px}
 a.wb-jcell:hover{border-color:var(--wb-text)}
 a.wb-jcell.wb-jon,a.wb-jarm.wb-jon{border:2px solid var(--wb-text);background:var(--wb-accent-light)}
+a.wb-jcell.wb-jtried{outline:2px dashed var(--wb-text);outline-offset:2px}
 .wb-jok{color:var(--wb-success);font-weight:700}.wb-jbad{color:var(--wb-error);font-weight:700}
 .wb-jnr{color:var(--wb-muted)}
 td.wb-jskip{font-size:12px;color:var(--wb-muted);border:1px dashed var(--wb-gray-200);border-radius:6px;padding:8px}

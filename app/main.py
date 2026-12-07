@@ -644,7 +644,8 @@ def personalisation_section(slug: str, row: dict) -> None:
             kwmap = None
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
-                                      keyword_map=kwmap if isinstance(kwmap, list) else None)
+                                      keyword_map=kwmap if isinstance(kwmap, list) else None,
+                                      tried=tuple(st.session_state.get("pz_tried") or ()) or None)
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
                                              build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
                                              live=live_segments(ROOT, slug))
@@ -664,6 +665,28 @@ def personalisation_section(slug: str, row: dict) -> None:
             st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
         else:
             st.caption("The local page server is not running; start it on the System screen.")
+        def run_try() -> None:                      # runs before the rerun, so the map highlights at once
+            ss = st.session_state
+            try:
+                res = variants_view.try_link(ss.get(f"pz_url_{slug}"), ss.get(f"pz_ref_{slug}"), page, spec,
+                                             keyword_map=kwmap if isinstance(kwmap, list) else None,
+                                             live=live_segments(ROOT, slug))
+                ss["pz_tried"] = (res["interest"], res["stage"])
+                ss["pz_try_res"] = (slug, res)
+            except Exception as e:                  # noqa: BLE001 - a card on the next run, never a crash
+                ss["pz_tried"] = None
+                ss["pz_try_res"] = (slug, {"error": f"{type(e).__name__}: {e}"})
+        with st.form(f"pz_try_{slug}", border=False):
+            st.caption("Try a link: paste a URL and, if you like, where the visitor came from.")
+            st.text_input("Link", placeholder="/p/" + slug + "/?intent=cost", key=f"pz_url_{slug}")
+            st.text_input("Came from (optional)", placeholder="https://chatgpt.com/", key=f"pz_ref_{slug}")
+            st.form_submit_button("Try", on_click=run_try)
+        got = st.session_state.get("pz_try_res")
+        if got and got[0] == slug:
+            if "error" in got[1]:
+                card("the link could not be tried", RuntimeError(got[1]["error"]))
+            else:
+                st.html(variants_view.try_result_html(got[1], slug))
     with right:
         show_annotated(preview, "", slug, f"{slug}-view")
 

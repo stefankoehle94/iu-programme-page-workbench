@@ -460,3 +460,77 @@ def test_not_run_only_in_an_arm_view_marks_the_chip_not_run(page):
     assert m["arm_fails"]["cta_swap=swapped"] == "not_run" and m["arm_fails"]["sticky_bar=on"] == 0
     assert "not run</span>" in VV.arms_html(page, "x", "default", "exploring", {}, SPEC, m["arm_fails"])
     assert {c["status"] for c in cells(m)} == {"pass"}
+
+
+# ---------- E2: the trigger tester ----------
+
+KMAP = [{"keyword": "studium ohne abitur", "topic": "admission"},
+        {"keyword": "was kostet ein fernstudium", "topic": "cost"}]
+
+
+def test_try_link_ai_referrer_is_comparing(page):
+    r = VV.try_link("/p/x/", "https://chatgpt.com/", page, SPEC)
+    assert (r["interest"], r["stage"]) == (DEFAULT, "comparing")
+    assert r["label"] == "default · comparing" and r["reasons"]
+
+
+def test_try_link_ad_keyword_gives_its_interest(page):
+    r = VV.try_link("https://iu.de/p/x/?utm_term=Studium%20ohne%20Abitur", None, page, SPEC, keyword_map=KMAP)
+    assert r["interest"] == "no_abitur"
+    assert any("ad keyword" in x for x in r["reasons"])
+
+
+def test_try_link_ad_keyword_without_map_says_so(page):
+    r = VV.try_link("?keyword=studium ohne abitur", None, page, SPEC, keyword_map=None)
+    assert r["interest"] == DEFAULT and any("keyword map missing" in x for x in r["reasons"])
+
+
+def test_try_link_intent_beats_keyword(page):
+    r = VV.try_link("/p/x/?intent=cost&keyword=studium+ohne+abitur", None, page, SPEC, keyword_map=KMAP)
+    assert r["interest"] == "cost"
+
+
+def test_try_link_hostile_params_default_with_reason_never_echoed(page):
+    evil = "<script>alert(1)</script>"
+    r = VV.try_link(f"/p/x/?intent={evil}&stage={evil}&ch={evil}&lt={evil}", evil, page, SPEC)
+    assert (r["interest"], r["stage"]) == (DEFAULT, "exploring")
+    assert r["reasons"] and evil not in "".join(r["reasons"]) and "<script" not in VV.try_result_html(r, "x")
+    assert any("checked on the server" in x for x in r["reasons"])
+
+
+@pytest.mark.parametrize("bad", [None, 5, "", "http://[bad", "?" + "a=1&" * 50, "x" * 100000])
+def test_try_link_garbage_never_raises(page, bad):
+    r = VV.try_link(bad, bad, page, SPEC)
+    assert r["interest"] in set(SPEC["interests"]) and r["stage"] in SPEC["stages"]
+
+
+def test_try_link_not_live_interest_falls_back(page):
+    r = VV.try_link("/p/x/?intent=cost", None, page, SPEC, live=set())
+    assert r["interest"] == DEFAULT and any("not live" in x for x in r["reasons"])
+    assert VV.try_link("/p/x/?intent=cost", None, page, SPEC, live={"cost"})["interest"] == "cost"
+
+
+def test_try_result_links_to_the_cell_and_escapes(page):
+    r = VV.try_link("/p/x/?intent=cost", None, page, SPEC)
+    h = VV.try_result_html(r, "a<b")
+    assert "view=cost.exploring" in h and "a<b" not in h
+
+
+def test_map_marks_the_tried_cell(page):
+    m = VV.journey_map(page, SPEC, [], slug="x", tried=("cost", "exploring"))
+    assert VV.map_html(m).count("wb-jtried") == 1
+
+
+def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
+    _write_page(root, page)
+    at = _run(root, screen="workspace", page=SLUG)
+    link = next(t for t in at.text_input if t.label == "Link")
+    ref = next(t for t in at.text_input if t.label == "Came from (optional)")
+    ref.set_value("https://chatgpt.com/")
+    link.set_value("<script>x</script>")
+    next(b for b in at.button if b.label == "Try").click()
+    at.run()
+    assert not at.exception, at.exception
+    body = _html(at)
+    assert "This link shows: default · comparing" in body and "wb-jtried" in body
+    assert "<script>x" not in body

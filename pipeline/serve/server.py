@@ -38,7 +38,7 @@ SIGNAL_PARAMS = ("intent", "stage", "ch", "lt")
 KEYWORD_PARAMS = ("keyword", "utm_term")     # the ad keyword; `keyword` wins over `utm_term`
 
 
-def _query(raw_path: str) -> dict[str, str]:
+def query_params(raw_path: str) -> dict[str, str]:
     """The four known params, first value each, capped; a broken query reads as empty."""
     try:
         q = parse_qs(urlsplit(raw_path).query, max_num_fields=20)
@@ -50,6 +50,29 @@ def _query(raw_path: str) -> dict[str, str]:
             out["keyword"] = q[k][0][:MAX_PARAM]
             break
     return out
+
+
+def signals_from_query(params: dict, referrer: str | None, *, lead_known: bool | None,
+                       keyword_map: list | None) -> tuple[dict, list[str]]:
+    """The signals `place` reads, from the parsed query (query_params) and the referrer. Shared by
+    the server and the Workbench link tester. `lead_known`: True/False = the token was checked
+    against the lead file; None = it cannot be checked here (the tester). `keyword_map`: the
+    programme's rows, None when missing or broken. Reasons name signal kinds, never values."""
+    token = params.get("lt")
+    signals = {"intent": params.get("intent"), "stage": params.get("stage"),
+               "ch": params.get("ch"), "referrer": referrer,
+               "lead_token": token if token and lead_known else None}
+    reasons = []
+    if params.get("keyword"):
+        if keyword_map is None:
+            reasons.append("keyword map missing or broken, ad keyword ignored")
+        else:
+            signals["keyword"], signals["keyword_map"] = params["keyword"], keyword_map
+    if token and lead_known is None:
+        reasons.append("lead links are checked on the server, not here")
+    elif token and not lead_known:
+        reasons.append("lead token not recognised, ignored")
+    return signals, reasons
 
 
 def _keyword_map(root: Path, slug: str) -> list | None:
@@ -90,18 +113,9 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
     if not isinstance(page.get("variants"), dict):
         return None, ["no variants: static page"]
     token = params.get("lt")
-    signals = {"intent": params.get("intent"), "stage": params.get("stage"),
-               "ch": params.get("ch"), "referrer": referrer,
-               "lead_token": token if token and leads.known_lead(root, slug, token) else None}
-    reasons = []
-    if params.get("keyword"):
-        kmap = _keyword_map(root, slug)
-        if kmap is None:
-            reasons.append("keyword map missing or broken, ad keyword ignored")
-        else:
-            signals["keyword"], signals["keyword_map"] = params["keyword"], kmap
-    if token and not signals["lead_token"]:
-        reasons.append("lead token not recognised, ignored")
+    signals, reasons = signals_from_query(
+        params, referrer, lead_known=bool(token) and leads.known_lead(root, slug, token),
+        keyword_map=_keyword_map(root, slug) if params.get("keyword") else None)
     placed = place(signals, _spec(root), page)
     reasons += placed["reasons"]
     interest = placed["interest"]
@@ -159,7 +173,7 @@ def make_handler(root: Path):
                 has_query = bool(urlsplit(self.path).query)
                 canonical = f"/p/{slug}/" if has_query else None
                 try:
-                    html, reasons = personalised_html(root, slug, _query(self.path),
+                    html, reasons = personalised_html(root, slug, query_params(self.path),
                                                       self.headers.get("Referer"), canonical)
                 except Exception as e:  # noqa: BLE001 - a view that cannot be built falls back to the built page
                     html, reasons = None, [f"view not built ({type(e).__name__}), default page served"]

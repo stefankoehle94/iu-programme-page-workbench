@@ -155,7 +155,7 @@ def _examples(spec: dict, interest: str, keyword_map) -> list[str]:
 
 def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", selected=None,
                 arms: dict | None = None, page_types: dict | None = None,
-                keyword_map: list | None = None) -> dict:
+                keyword_map: list | None = None, tried=None) -> dict:
     pt = _page_types(page_types)
     stages = list((spec.get("stages") or {}))
     interests = set(spec.get("interests") or {})
@@ -186,6 +186,7 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
                 "interest": interest, "stage": s, "fails": fails, "wide": wide, "status": status,
                 "text": f"{interest} · {_stage_secondary(spec, pt, s) or 'no 2nd button'}",
                 "selected": tuple(selected or ()) == (interest, s),
+                "tried": tuple(tried or ()) == (interest, s),
                 "href": _href(slug, interest, s, arms)})
         rows.append(row)
     arm_fails = {}
@@ -259,7 +260,7 @@ def map_html(m: dict) -> str:
                 if c is None:
                     row += "<td class='wb-jskip'>no view</td>"
                     continue
-                row += (f"<td><a class='wb-jcell{' wb-jon' if c['selected'] else ''}' "
+                row += (f"<td><a class='wb-jcell{' wb-jon' if c['selected'] else ''}{' wb-jtried' if c.get('tried') else ''}' "
                         f"href='{escape(c['href'], quote=True)}' target='_self'>"
                         f"{escape(c['text'])}<br>{_status_html(c)}</a></td>")  # html-safe: status html is built from numbers and fixed words
         body += f"{row}</tr>"  # html-safe: row is built above with escape()
@@ -399,3 +400,46 @@ def try_path(slug: str, interest: str, stage: str) -> str:
     """The local-server path that shows this view (pipeline/serve/server.py reads intent, stage)."""
     q = ([f"intent={quote(interest, safe='')}"] if interest != DEFAULT else []) + [f"stage={quote(stage, safe='')}"]
     return f"/p/{quote(slug, safe='')}/?" + "&".join(q)
+
+
+# ---------- the trigger tester (E2) ----------
+
+MAX_URL = 2000
+
+
+def try_link(url, referrer, page: dict, spec: dict, *, keyword_map: list | None = None,
+             live: set | None = None) -> dict:
+    """What a visitor arriving by `url` (with this referrer) would get: the server's own steps
+    (query -> signals -> place -> live check), without a server. {"interest", "stage", "channel",
+    "label", "reasons"}. `live`: the live interests (None = not checked). Lead links cannot be
+    verified here (a note says so). Reasons name signal kinds, never the typed values."""
+    from pipeline.personalise.place import place
+    from pipeline.serve.server import query_params, signals_from_query
+    raw = url.strip()[:MAX_URL] if isinstance(url, str) else ""
+    if "?" not in raw and "=" in raw:
+        raw = "?" + raw                          # a bare query string
+    ref = referrer.strip()[:MAX_URL] if isinstance(referrer, str) and referrer.strip() else None
+    params = query_params(raw)
+    signals, reasons = signals_from_query(params, ref, lead_known=None if params.get("lt") else False,
+                                          keyword_map=keyword_map if params.get("keyword") else None)
+    placed = place(signals, spec, page)
+    reasons += placed["reasons"]
+    interest = placed["interest"]
+    if live is not None and interest != DEFAULT and interest not in live:
+        reasons.append("interest not live, default served")
+        interest = DEFAULT
+    stage = placed["stage"]
+    if (interest, stage) not in set(reachable_views(page)):
+        reasons.append("this view is not built, default view shown")
+        interest, stage = DEFAULT, STAGES[0]
+    return {"interest": interest, "stage": stage, "channel": placed.get("channel"),
+            "label": f"{interest} · {stage}", "reasons": reasons}
+
+
+def try_result_html(r: dict, slug: str) -> str:
+    """The tester's answer: the view, the reasons in plain words, a link that selects its cell."""
+    items = "".join(f"<li>{escape(str(x))}</li>" for x in r.get("reasons") or [])
+    href = _href(slug, r["interest"], r["stage"], None)
+    return (f"<p class='wb-small'><b>This link shows: {escape(r['label'])}</b> "
+            f"(<a href='{escape(href, quote=True)}' target='_self'>select this cell on the map</a>)</p>"
+            f"<ul class='wb-small'>{items}</ul>")  # html-safe: label, href and reasons escaped
