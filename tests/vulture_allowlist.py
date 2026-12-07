@@ -48,3 +48,4 @@ keyword_interest   # pipeline/personalise/place.py: spec decision 12 interface (
 # ---- Workbench personalisation map (app/variants_view.py) ----
 map_html            # static table of the map; the Workbench draws buttons from the same pieces; tests read it as text
 arms_html           # static arm links; the Workbench draws buttons from arm_chips; tests read it as text
+set_live            # pipeline/personalise/live.py: the Workbench Mark live UI was removed 2026-12-07 (F7); the writer stays until the user decides on the live gate

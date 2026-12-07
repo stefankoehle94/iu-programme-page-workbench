@@ -190,9 +190,6 @@ def resolve_nav(qp: dict, screens, steps) -> dict:
             # personalisation journey map: only the shape is checked here; the page decides
             # whether the view / arm is real (app.variants_view.pick_view)
             "view": qp.get("view") if re.fullmatch(r"[a-z0-9_]+\.[a-z0-9_]+", str(qp.get("view"))) else None,
-            # E1b: mark / unmark an interest live (applied once, then dropped from the URL)
-            "live": qp.get("pz_live") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_live"))) else None,
-            "unlive": qp.get("pz_unlive") if re.fullmatch(r"[a-z0-9_]+", str(qp.get("pz_unlive"))) else None,
             "arm": qp.get("arm") if re.fullmatch(r"[a-z0-9_]+=[A-Za-z0-9_-]+", str(qp.get("arm"))) else None}
 
 

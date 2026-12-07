@@ -377,24 +377,6 @@ def test_arm_view_failure_shows_on_its_chip(page):
     assert {c["status"] for c in cells(m)} == {"pass"}                 # arm views are no cells
 
 
-def test_live_condition_and_try_note(page):
-    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live=set())
-    assert c["live"] is False and "default page until this interest is live" in c["try_note"]
-    assert "Live for this programme: <b>no</b>" in VV.conditions_html(c)
-    c = VV.view_conditions(SPEC, "cost", "comparing", page=page, page_types=PAGE_TYPES, live={"cost"})
-    assert c["live"] is True and c["try_note"] == ""
-    assert VV.view_conditions(SPEC, DEFAULT, "exploring", page_types=PAGE_TYPES, live=set())["live"] is True
-
-
-def test_workspace_reads_live_from_the_root(root, page):   # noqa: F811
-    _write_page(root, page)
-    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert "Live for this programme: <b>no</b>" in body and "until this interest is live" in body
-    (root / "data" / "pages" / SLUG / "live_variants.json").write_text(json.dumps({"interests": ["cost"]}))
-    body = _html(_run(root, screen="workspace", page=SLUG, view="cost.comparing"))
-    assert "Live for this programme: <b>yes</b>" in body and "until this interest is live" not in body
-
-
 def test_a_broken_spec_file_shows_a_not_run_card(root, page):   # noqa: F811
     _write_page(root, page)
     (root / "config" / "personalisation.yaml").write_text("interests: [unclosed\n  - : :")
@@ -596,27 +578,13 @@ def test_skipped_row_failure_is_on_its_row_only_and_counts_checks(page):
     assert row["skipped_fails"] == 1 and m["page_wide"] == []
 
 
-# ---------- E1b: mark an interest live (local test only) ----------
+# ---------- F7: no Mark live in the Workbench; the server's live gate stays ----------
 
-from pipeline.decisions import load_decisions  # noqa: E402
 from pipeline.personalise.live import live_segments, set_live  # noqa: E402
 
 
 def _live_file(root):                 # noqa: F811
     return root / "data" / "pages" / SLUG / "live_variants.json"
-
-
-def test_row_header_has_mark_and_unmark_links_only_for_offered_interests(page):
-    m = jm(page, slug="musterfach", live={"cost"})
-    rows = {r["interest"]: r for r in m["rows"]}
-    assert rows["cost"]["live"] is True and rows["no_abitur"]["live"] is False
-    assert rows["default"]["live"] is None and rows["career_changer"]["live"] is None and rows["first_degree"]["live"] is None   # skipped row
-    html = VV.map_html(m)
-    assert "href='?screen=workspace&amp;page=musterfach&amp;pz_unlive=cost'" in html and ">Unmark<" in html
-    assert "pz_live=no_abitur" in html and ">Mark live (local test only)<" in html
-    assert "pz_live=default" not in html and "pz_live=career_changer" not in html
-    assert "Live: yes" in html and "Live: no" in html and "<button" not in html
-    assert "pz_live" not in VV.map_html(jm(page, slug="musterfach"))     # live unknown: no link
 
 
 def test_set_live_writes_sorted_keeps_other_keys_and_refuses_bad_input(root, page):   # noqa: F811
@@ -640,45 +608,6 @@ def test_set_live_creates_the_file_when_missing(root, page):   # noqa: F811
     _write_page(root, page)
     _live_file(root).unlink(missing_ok=True)
     assert set_live(root, SLUG, "cost", True) == {"cost"} and live_segments(root, SLUG) == {"cost"}
-
-
-def test_live_link_marks_logs_and_a_reload_does_not_toggle(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    at = _run(root, screen="workspace", page=SLUG, pz_live="cost")
-    assert live_segments(root, SLUG) == {"cost"}
-    body = _html(at)
-    assert "Live: yes" in body and ">Unmark<" in body and "cost is now live (local test only)" in body
-    assert "pz_live" not in "".join(f"{k}={v}" for k, v in at.query_params.items())
-    log = load_decisions(root / "data" / "decisions", SLUG)
-    assert log[-1]["subject"] == "live:cost" and log[-1]["who"] == "user" \
-        and log[-1]["reason"] == "local test: marked cost live by the user"
-    n = len(log)
-    # a plain reload of the URL the app now shows changes nothing and logs nothing
-    _run(root, **{k: v for k, v in at.query_params.items()})
-    assert live_segments(root, SLUG) == {"cost"} and len(load_decisions(root / "data" / "decisions", SLUG)) == n
-    # the unmark link
-    _run(root, screen="workspace", page=SLUG, pz_unlive="cost")
-    assert live_segments(root, SLUG) == set()
-    assert load_decisions(root / "data" / "decisions", SLUG)[-1]["action"] == "unmark_live"
-
-
-def test_live_link_for_an_interest_the_page_does_not_offer_is_refused(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    for bad in ("career_changer", "default", "nope"):
-        body = _html(_run(root, screen="workspace", page=SLUG, pz_live=bad))
-        assert "not run: mark live" in body
-    assert not _live_file(root).exists()
-    assert not any(d["subject"].startswith("live:") for d in load_decisions(root / "data" / "decisions", SLUG))
-
-
-def test_a_hostile_live_param_is_ignored(root, page):   # noqa: F811
-    _write_page(root, page)
-    _live_file(root).unlink(missing_ok=True)
-    body = _html(_run(root, screen="workspace", page=SLUG, pz_live="<script>x</script>"))
-    assert "<script>x" not in body and not _live_file(root).exists()
-    assert resolve_nav({"pz_live": "../x", "pz_unlive": "a b"}, {"how": 1}, set())["live"] is None
 
 
 # ---------- Task F 3: the layout gate reaches the journey map ----------
@@ -769,3 +698,14 @@ def test_clicking_an_arm_chip_keeps_the_view_and_sets_the_arm(root, page):   # n
     assert not at.exception, at.exception
     assert at.session_state["pz_view"] == "cost.comparing" and "=" in at.session_state["pz_arm"]
     assert at.query_params["arm"] == at.session_state["pz_arm"]
+
+
+def test_the_workbench_has_no_mark_live_ui_and_ignores_the_old_link(root, page):   # noqa: F811
+    _write_page(root, page)
+    _live_file(root).unlink(missing_ok=True)
+    at = _run(root, screen="workspace", page=SLUG, view="cost.comparing", pz_live="cost")
+    body = _html(at) + " ".join(b.label for b in at.button)
+    for gone in ("Mark live", "Unmark", "Live: ", "Live for this programme", "Changed since marked live",
+                 "until this interest is live"):
+        assert gone not in body
+    assert not _live_file(root).exists()                                # the old URL param does nothing

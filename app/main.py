@@ -652,7 +652,7 @@ def page_and_versions(prog: dict, row: dict) -> None:
     lives in session_state and in the URL (?view=, ?arm=), so a shared link opens the same version."""
     from pipeline.build.request import load_page_types
     from pipeline.build.safe_path import segment
-    from pipeline.personalise.live import changed_live, live_segments
+    from pipeline.personalise.live import live_segments
     from pipeline.personalise.spec import load_spec
     slug = prog["slug"]
     try:
@@ -686,15 +686,6 @@ def page_and_versions(prog: dict, row: dict) -> None:
             raise ValueError("the spec is not a mapping")
     except Exception as e:                      # noqa: BLE001 - YAML, OS or shape errors: a card, never a crash
         return fail("the variation spec could not be read", e)
-    notice = ""
-    todo = st.session_state.get("pz_live_todo")
-    if todo and todo[0] == slug:                # E1b: once per page load; the URL is rewritten without it
-        st.session_state["pz_live_todo"] = None
-        pid = f"{slug}__overview"
-        notice = variants_view.apply_live(
-            ROOT, slug, todo[1], todo[2],      # the live set changed: audit the views again
-            recheck=lambda: start_run(f"recheck-{pid}",
-                                      [PY, "-m", "pipeline.run", "recheck", "--page", pid]))
     try:
         pt = load_page_types(ROOT)
         interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
@@ -704,12 +695,9 @@ def page_and_versions(prog: dict, row: dict) -> None:
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report, recheck, page_sha), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None,
-                                      live=live_segments(ROOT, slug),
-                                      changed=changed_live(PAGES / segment(slug)))
+                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None)
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
-                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
-                                             live=live_segments(ROOT, slug))
+                                             build_cfg=read_yaml(ROOT / "config" / "build.yaml"))
         preview = variants_view.preview_html(page, interest, stage, arms, spec)
     except Exception as e:                      # noqa: BLE001 - a broken page shows a card, never a crash
         return fail("the personalisation view could not be built", e)
@@ -722,8 +710,6 @@ def page_and_versions(prog: dict, row: dict) -> None:
         st.html(variants_view.notes_html(m))
     with st.container(key="wb-pzgrid"):
         _map_grid(m)
-    if notice:
-        st.html(f"<p class='wb-notrun'>{escape(notice)}</p>")  # html-safe: escaped
     left, right = st.columns(2, gap="medium")
     with left:
         st.html(variants_view.conditions_html(cond))
@@ -736,7 +722,7 @@ def page_and_versions(prog: dict, row: dict) -> None:
     with right:
         path = variants_view.try_path(slug, interest, stage)
         st.html(f"<p class='wb-small'>Try a link: <code>{escape(path)}</code>"
-                + (f"<br>{escape(cond['try_note'])}" if cond["try_note"] else "") + "</p>")
+                + "</p>")
         port = _serve_port()
         if leads_view.server_up(port):
             st.link_button("Open this version locally (new tab)", f"http://127.0.0.1:{int(port)}{path}")
@@ -2375,9 +2361,7 @@ if not st.session_state.get("_nav_from_url"):
     st.session_state.update(screen=nav["screen"], open_step=nav["open_step"],
                             pid=nav["pid"], page_key=nav["key"], _nav_from_url=True,
                             ask=nav["ask"], ask_programme=nav["programme"], ask_parent=nav["parent"],
-                            pz_view=nav["view"], pz_arm=nav["arm"],
-                            pz_live_todo=((nav["page"], nav["live"] or nav["unlive"], bool(nav["live"]))
-                                          if nav["page"] and (nav["live"] or nav["unlive"]) else None))
+                            pz_view=nav["view"], pz_arm=nav["arm"])
     if nav["page"]:
         st.session_state["page"] = nav["page"]
 screen = st.session_state["screen"] if st.session_state.get("screen") in SCREENS else "how"

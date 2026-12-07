@@ -202,9 +202,7 @@ def _examples(spec: dict, interest: str, keyword_map) -> list[str]:
 
 def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", selected=None,
                 arms: dict | None = None, page_types: dict | None = None,
-                keyword_map: list | None = None, tried=None, live=None, changed=None) -> dict:
-    """live: the programme's live interests (live_segments); None = not known (no live links).
-    changed: interests marked live whose hook or rule changed since (changed_live)."""
+                keyword_map: list | None = None, tried=None) -> dict:
     pt = _page_types(page_types)
     stages = list((spec.get("stages") or {}))
     interests = set(spec.get("interests") or {})
@@ -223,11 +221,6 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
                          "examples": _examples(spec, interest, keyword_map)}}
         built = [s for s in stages if (interest, s) in reach]
         row["skipped_fails"] = 0
-        row["live"] = None if live is None or interest == DEFAULT or not built else interest in live
-        row["changed"] = bool(changed) and interest in changed
-        row["live_href"] = (f"?screen=workspace&page={quote(slug, safe='')}&pz_" +
-                            ("unlive" if row["live"] else "live") + f"={quote(interest, safe='')}"
-                            if row["live"] is not None and slug else None)
         if not built:
             row["skipped"] = str(skipped.get(interest) or _GAP)
             # a failing "<interest>: …" issue of a row with no view shows on its Not built cell
@@ -328,13 +321,6 @@ def entry_html(r: dict) -> str:
         ent += f"<br>e.g. „{escape(ex)}“"
     if r["interest"] == DEFAULT:
         ent += "<br>no signal; the page Google sees"
-    if r.get("live") is not None:
-        ent += f"<br>Live: {'yes' if r['live'] else 'no'}"
-        if r.get("changed"):
-            ent += "<br><span class='wb-jbad'>Changed since marked live — mark live again</span>"
-        if r.get("live_href"):
-            ent += (f" · <a class='wb-jlive' href='{escape(r['live_href'], quote=True)}' target='_self'>"
-                    f"{'Unmark' if r['live'] else 'Mark live (local test only)'}</a>")
     return ent  # html-safe: built above with escape()
 
 
@@ -386,8 +372,7 @@ def map_html(m: dict) -> str:
 
 def view_conditions(spec: dict, interest: str, stage: str, *, page: dict | None = None,
                     page_types: dict | None = None, arms: dict | None = None,
-                    build_cfg: dict | None = None, live=None) -> dict:
-    """live: the programme's live interests (live_segments); None = not known (nothing said)."""
+                    build_cfg: dict | None = None) -> dict:
     pt = _page_types(page_types)
     arms = arms or {}
     rules = (spec.get("signals") or {}).get("stage_rules") or {}
@@ -422,28 +407,23 @@ def view_conditions(spec: dict, interest: str, stage: str, *, page: dict | None 
     if arms.get("slot_tool"):
         tool = f"{arms['slot_tool']} (test arm)"
     arm_note = [arm_label(spec, k, v) for k, v in arms.items()]
-    live_now = interest == DEFAULT or (None if live is None else interest in live)
     return {"interest": interest, "stage": stage,
             "when_interest": when_i, "when_stage": when_s,
             "changes": {"hook": hook or (f"about: {(rule.get('hook') or {}).get('topic')}" if rule else
                                          "the page's own hook"),
                         "order": order, "tool": tool, "buttons": f"Primary: {primary} · Secondary: {sec}"},
-            "arm_note": arm_note, "never_changes": list(NEVER_CHANGES),
-            "live": live_now,
-            "try_note": ("serves the default page until this interest is live" if live_now is False else "")}
+            "arm_note": arm_note, "never_changes": list(NEVER_CHANGES)}
 
 
 def conditions_html(c: dict, arms_block: str = "") -> str:
     ch = c["changes"]
     items = "".join(f"<li>{escape(label)}: {escape(str(v))}</li>" for label, v in (
         ("Hook", ch["hook"]), ("Section order", ch["order"]), ("Tool", ch["tool"]), ("Buttons", ch["buttons"])))
-    live = "" if c.get("live") is None else \
-        f"<li>Live for this programme: <b>{'yes' if c['live'] else 'no'}</b></li>"
     note = f"<br>Test arm: {escape(', '.join(c['arm_note']))}" if c.get("arm_note") else ""
     return ("<div class='wb-jbox'>"
             f"<b>Conditions for this version: {escape(c['interest'])} × {escape(c['stage'])}</b><ul>"
             f"<li><b>Interest {escape(c['interest'])}</b> when: {escape(c['when_interest'])}</li>"
-            f"<li><b>Stage {escape(c['stage'])}</b> when: {escape(c['when_stage'])}</li>{live}</ul>"
+            f"<li><b>Stage {escape(c['stage'])}</b> when: {escape(c['when_stage'])}</li></ul>"
             f"<b>What changes</b><ul>{items}</ul>"
             f"<b>Never changes:</b> {escape(', '.join(c['never_changes']))}.{note}<br><br>"
             f"<b>Test arms</b> (A/B, preview only):{arms_block}</div>")  # html-safe: every dynamic part is escaped; arms_block comes from arms_html
@@ -562,58 +542,3 @@ def try_result_html(r: dict, slug: str) -> str:
     return (f"<p class='wb-small'><b>This link shows: {escape(r['label'])}</b> "
             f"(<a href='{escape(href, quote=True)}' target='_self'>select this cell on the map</a>)</p>"
             f"<ul class='wb-small'>{items}</ul>")  # html-safe: label, href and reasons escaped
-
-
-# ---------- mark an interest live for local testing (E1b) ----------
-
-def apply_live(root, slug: str, interest: str, live: bool, recheck=None) -> str:
-    """Write live_variants.json through set_live and log the decision (with the hash of the
-    approved hook text); returns one notice line. A refusal or a failed log line writes nothing
-    (a failed log undoes the write). `recheck` (no arguments; returns True when a run started)
-    starts the page's re-check in the background: the set of live interests changed, so the
-    views Lighthouse audited are stale."""
-    import json
-    from pathlib import Path
-    from pipeline.decisions import append_decision
-    from pipeline.personalise.live import FILE, approval_hash, set_live
-    live_file = Path(root) / "data" / "pages" / slug / FILE
-    try:
-        was = live_file.read_bytes()
-    except OSError:
-        was = None
-    try:
-        set_live(root, slug, interest, live)
-    except ValueError as e:
-        return f"not run: {'mark live' if live else 'unmark'} {interest}: {e}"
-    verb = "marked" if live else "unmarked"
-    try:
-        page = json.loads((Path(root) / "data" / "pages" / slug / "page.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        page = None
-    ev = {"interest": interest, "live": live, "local_test": True, "recheck_requested": recheck is not None}
-    if live:
-        ev["approved_hash"] = approval_hash(page, interest)        # the hook text approved
-    try:
-        append_decision(Path(root) / "data" / "decisions", slug, step="variants",
-                        subject=f"live:{interest}", action="mark_live" if live else "unmark_live",
-                        reason=f"local test: {verb} {interest} live by the user" if live else
-                        f"local test: unmarked {interest} (no longer live) by the user",
-                        who="user", evidence=ev)
-    except (OSError, ValueError) as e:
-        try:                       # the file exactly as it was (no new hash of the current text)
-            if was is None:
-                live_file.unlink(missing_ok=True)
-            else:
-                live_file.write_bytes(was)
-        except OSError:
-            pass
-        return f"not run: {interest} stays as it was, the decision could not be logged ({type(e).__name__}: {e})"
-    note = f"{interest} is now {'live' if live else 'not live'} (local test only)."
-    if recheck is not None:
-        try:
-            started = recheck()
-        except Exception as e:     # noqa: BLE001 - a failed start is said, never a crash
-            started, note = False, note + f" ({type(e).__name__}: {e})"
-        note += (" The checks run again in the background." if started else
-                 " The checks could not be started: use Re-run checks on this page.")
-    return note

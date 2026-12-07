@@ -185,36 +185,6 @@ def test_an_older_audit_without_a_live_set_is_stale_only_when_something_is_live_
     assert status(_shift(root, d)) == "not_run"
 
 
-def test_mark_live_and_unmark_start_the_recheck_and_log_it(env):
-    from app import variants_view
-    from pipeline.decisions import load_decisions
-    root, runner, chrome, d = env
-    started = []
-    note = variants_view.apply_live(root, SLUG, "cost", True, recheck=lambda: started.append(1) or True)
-    assert started == [1] and "background" in note
-    note = variants_view.apply_live(root, SLUG, "cost", False, recheck=lambda: started.append(2) or True)
-    assert started == [1, 2]
-    # a refusal starts nothing
-    note = variants_view.apply_live(root, SLUG, "default", True, recheck=lambda: started.append(3) or True)
-    assert started == [1, 2] and note.startswith("not run")
-    logged = [e for e in load_decisions(root / "data/decisions", SLUG)
-              if e.get("action") in ("mark_live", "unmark_live")]
-    assert [e["action"] for e in logged] == ["mark_live", "unmark_live"]
-    assert all(e["evidence"]["recheck_requested"] for e in logged)
-    assert logged[0]["evidence"]["approved_hash"]
-
-
-def test_a_recheck_that_cannot_start_is_said_with_a_working_way_out(env):
-    from app import variants_view
-    root, runner, chrome, d = env
-    note = variants_view.apply_live(root, SLUG, "cost", True, recheck=lambda: False)
-    assert "could not be started" in note and "Re-run checks" in note
-    def boom():
-        raise OSError("no process")
-    note = variants_view.apply_live(root, SLUG, "cost", False, recheck=boom)
-    assert "could not be started" in note and "no process" in note
-
-
 def test_mark_live_recheck_audits_the_views_of_the_new_live_set(env):
     """The recheck that Mark live starts (the same code as Re-run checks) audits the new set."""
     from pipeline.personalise.live import set_live
@@ -275,23 +245,6 @@ def test_a_promoted_version_with_another_hook_unlives_that_interest(env):
     assert live.live_segments(root, SLUG) == {"cost"}      # the live page is unchanged: still live
     refresh.promote_version(SLUG, "20261207T000002Z", root)
     assert live.live_segments(root, SLUG) == set() and live.changed_live(d) == {"cost"}
-
-
-def test_the_map_says_changed_since_marked_live(env):
-    from app import variants_view as VV
-    from pipeline.build.request import load_page_types
-    from pipeline.personalise import live
-    from pipeline.personalise.spec import load_spec
-    root, runner, chrome, d = env
-    live.set_live(root, SLUG, "cost", True)
-    _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"].update(text="Neu."))
-    page = json.loads((d / "page.json").read_text())
-    m = VV.journey_map(page, load_spec(), [], slug=SLUG, page_types=load_page_types(),
-                       live=live.live_segments(root, SLUG), changed=live.changed_live(d))
-    html = VV.map_html(m)
-    assert html.count("Changed since marked live — mark live again") == 1
-    rows = {r["interest"]: r for r in m["rows"]}
-    assert rows["cost"]["live"] is False and rows["cost"]["changed"] and not rows["working_professional"]["changed"]
 
 
 # ---------- item B: a layout gate that did not run opens a card, never a block ----------
@@ -419,24 +372,6 @@ def test_the_audit_uses_one_live_set_for_views_and_record(env):
     doc = json.loads((d / "lighthouse.json").read_text())
     assert doc["live"] == ["cost"]
     assert not any("working_professional" in k for k in doc["views"])
-
-
-def test_a_failed_log_restores_the_live_file_byte_for_byte(env, monkeypatch):
-    """Review 4: an undo must not re-hash the page's current text."""
-    from app import variants_view
-    from pipeline.personalise import live
-    import pipeline.decisions as dec
-    root, runner, chrome, d = env
-    live.set_live(root, SLUG, "cost", True)
-    _edit_page(d, lambda p: p["variants"]["slots"]["hero_hook"]["alternatives"]["cost"].update(text="Neu."))
-    before = (d / "live_variants.json").read_bytes()
-    monkeypatch.setattr(dec, "append_decision", lambda *a, **k: (_ for _ in ()).throw(OSError("disk full")))
-    note = variants_view.apply_live(root, SLUG, "working_professional", True)
-    assert "stays as it was" in note
-    assert (d / "live_variants.json").read_bytes() == before
-    (d / "live_variants.json").unlink()
-    variants_view.apply_live(root, SLUG, "cost", True)
-    assert not (d / "live_variants.json").exists()                # was absent: absent again
 
 
 def test_a_lighthouse_that_raised_still_opens_the_not_checked_card(env, monkeypatch):
