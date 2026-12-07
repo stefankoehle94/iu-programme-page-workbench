@@ -11,6 +11,7 @@ from pipeline.personalise.resolve import DEFAULT, STAGES
 from pipeline.personalise.variants import _need_met
 
 SAME_FACTS, SPEC_FITS, PRIMARY_LABEL = "same_facts_every_view", "variant_spec_fits", "primary_cta_label"
+HOOK_TOPIC = "hook_matches_interest"
 
 
 def _label(key) -> str:
@@ -110,3 +111,30 @@ def check_primary_cta_label(html: str, arms: dict | None, build_cfg: dict | None
     return CheckResult(PRIMARY_LABEL, "gate", not issues, None, issues,
                        input={"primary": len(found), "cta_swap": "swapped" if swapped else "standard"},
                        checked=f"{len(found)} primary button(s) read „{want}“")
+
+
+def check_hook_matches_interest(page: dict, judge: dict | None) -> CheckResult:
+    """Each alternative hook speaks to its interest's topic (cost hook: cost and funding, not
+    something generic). The verdict comes from the judge call (`topic` on `hook:<interest>`); a
+    hook with no verdict is "not run", never a pass. The default hook is always applicable
+    (topic "the programme in general") and is not read here."""
+    from pipeline.build.basics_checks import hook_entries
+    alts = [n for n in hook_entries(page) if n != DEFAULT]
+    if not alts:
+        return not_run(HOOK_TOPIC, "gate", "the page has no alternative hook to check", {"hooks": 0})
+    if not isinstance(judge, dict):
+        return not_run(HOOK_TOPIC, "gate", "the judge was not asked", {"hooks": len(alts)})
+    verdicts = {v.get("id"): v for v in judge.get("sentences") or [] if isinstance(v, dict)}
+    issues: list[str] = []
+    missing: list[str] = []
+    for name in alts:
+        v = verdicts.get(f"hook:{name}") or {}
+        if v.get("topic") == "off_topic":
+            issues.append(f"hook:{name}: the hook does not speak to its interest "
+                          f"({v.get('reason') or 'off topic'})")
+        elif v.get("topic") != "on_topic":
+            missing.append(f"hook:{name}: the judge gave no topic verdict")
+    if not issues and missing:
+        return not_run(HOOK_TOPIC, "gate", "; ".join(missing), {"hooks": len(alts)})
+    return CheckResult(HOOK_TOPIC, "gate", not issues, None, issues, input={"hooks": len(alts)},
+                       checked=f"{len(alts)} alternative hook(s) against their interest's topic")

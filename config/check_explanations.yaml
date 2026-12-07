@@ -53,6 +53,11 @@ variant_spec_fits:
   what: "The variations still match the variation spec and today's facts."
   how: "Every rule names a section and a model the page has; every shown interest still meets its needs in config/personalisation.yaml with today's facts; no interest that was skipped is shown."
   threshold: "Gate: 0 findings. Needs: config/personalisation.yaml (interests.<name>.needs)"
+hook_matches_interest:
+  label: "Each variation's hook speaks to its interest"
+  what: "A personalised opening line is about the interest it is shown to (a cost hook about cost and funding), not something generic."
+  how: "In the same judge call that checks every hook for claims, the judge says for each alternative hook whether it speaks to that interest's hook topic. The default hook (the programme in general) is always fine. A hook with no verdict is not run, never a pass. A failing alternative hook is dropped from the variations and never blocks the page."
+  threshold: "Gate: every alternative hook is on topic. Topics: config/personalisation.yaml (interests.<name>.hook.topic)"
 primary_cta_label:
   label: "Primary button label per variation"
   what: "The one primary button keeps its standard label in every view; only the brochure test arm may swap it."

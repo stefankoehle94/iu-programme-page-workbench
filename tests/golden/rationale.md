@@ -102,7 +102,7 @@
 | price_label | pass | price_label |
 | keyword_minimum | pass | keyword_minimum |
 | fact_once | pass | fact_once |
-| hook_framing | not_run | not run: the hero has no hook line |
+| hook_framing | pass | hook_framing |
 | faq_answer_first | not_run | not run: the page has no FAQ questions |
 | no_risk_stats | pass | no_risk_stats |
 | layer_cards | pass | layer_cards |
@@ -119,7 +119,7 @@
 | hard_fact_first | pass | hard_fact_first |
 | fact_density | pass | fact_density |
 | vague_filler | pass | vague_filler |
-| hook_chips | not_run | not run: the hero has no hook line |
+| hook_chips | pass | hook_chips |
 | tradeoff_numbers | not_run | not run: no trade-off word on the page |
 | cta_roles | pass | cta_roles |
 | internal_links | not_run | not run: no study model pages, no fact-named IU pages and no links to check |
@@ -130,6 +130,7 @@
 | primary_cta_label | pass | primary_cta_label |
 | same_facts_every_view | pass | same_facts_every_view |
 | variant_spec_fits | pass | variant_spec_fits |
+| hook_matches_interest | pass | hook_matches_interest |
 | top_facts | pass | 5 top facts against 17 facts |
 | keyword_fit | pass | 2 must_appear keywords |
 | score:support | scored | 1.0 × 0.4 = 40 points, lost 0 |

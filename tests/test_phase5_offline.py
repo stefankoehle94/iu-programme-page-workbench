@@ -26,6 +26,18 @@ FIX = ROOT / "tests/fixtures/real"
 REAL_SLUGS = sorted(p.stem for p in (FIX / "data/facts").glob("*.json"))
 
 
+# Sample hook lines the demo writer gives each interest (framing: no digit, no claim): the demo
+# page then shows the variations. An interest not listed here gets no hook.
+SAMPLE_HOOKS = {
+    "default": "Finde heraus, ob dieses Studium zu Dir passt.",
+    "no_abitur": "Dein Weg ins Studium, auch ohne Abitur.",
+    "working_professional": "Studieren neben dem Beruf, passend zu Deinem Alltag.",
+    "career_changer": "Ein neuer Berufsweg beginnt mit dem ersten Schritt.",
+    "first_degree": "Aufbauen auf Deinem ersten Abschluss.",
+    "cost": "Was das Studium kostet und wie Du es finanzierst.",
+}
+
+
 class EchoRunner:
     """Generic fake for any programme: the writer says each section's first fact quote, marked
     as a fact sentence citing it (plus a framing next step); the judge calls every fact sentence
@@ -41,7 +53,9 @@ class EchoRunner:
         data = json.loads(user)
         if role == "judge":
             sents = [{"id": s["id"], "reason": "ok",
-                      "verdict": "supported" if s["type"] == "fact" else "framing_ok"}
+                      "verdict": "supported" if s["type"] == "fact" else "framing_ok",
+                      # an alternative hook comes with its interest's topic: the demo judge says on topic
+                      **({"topic": "on_topic"} if s.get("interest_topic") else {})}
                      for s in data["sentences"]]
             return {"tone": [], "sentences": sents,
                     "coverage": [{"section": q["key"], "answer": "yes", "reason": "ok"}
@@ -67,6 +81,10 @@ class EchoRunner:
         self.out = {"title": f"{data['programme']} studieren",
                     "meta_description": f"Infos, wenn Du {data['programme']} studieren willst.",
                     "sections": sections, "faq": []}
+        listed = [r["interest"] for r in data.get("interests") or [] if r["interest"] in SAMPLE_HOOKS]
+        if listed and any(sec["key"] == "hero" for sec in data["sections"]):
+            self.out["hooks"] = {"default": SAMPLE_HOOKS["default"],
+                                 **{name: SAMPLE_HOOKS[name] for name in listed}}
         return json.loads(json.dumps(self.out))
 
 

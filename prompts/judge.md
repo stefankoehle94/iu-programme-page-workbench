@@ -1,6 +1,6 @@
 # Prompt: judge
 
-Version: 16 (2026-12-06: `partial` payloads; v15 2026-12-05: `not_for_models`; v14 2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
+Version: 17 (2026-12-07: `topic` verdict on alternative hooks; v16 2026-12-06: `partial` payloads; v15 2026-12-05: `not_for_models`; v14 2026-12-04: guideline update C1, C2, C4, C5, C6, C7, C9 as `style` findings; v13 2026-12-04: overview basics — the hero `hook` is framing, FAQ yes/no answers start with Ja/Nein; v12 2026-12-04: sticky tone scope, explain only with `terms`, sales words are pressure; v11 2026-12-03: institution old names; paraphrases; v10: the CTA buttons are not page text; v9: formal address and keyword fragments are tone findings, judged apart from support; v8: a fact's publisher and data_as_of count as backed; v7: tone & voice rubric with evidence; v6: regular price, labelled). Model: `config/models.yaml` → `judge` (stronger than the writer on purpose). Rubric: `docs/verification_rubric.md`.
 
 You check a programme page written by another model. You are strict. You did not write it.
 You get a JSON object: every sentence of the page (id, section, text, type, cited facts with
@@ -76,6 +76,11 @@ The CTA buttons („Studienplatz sichern", „Studienbroschüre anfordern") are 
 that adds urgency around them („jetzt schnell", a deadline) still is one.
 
 ## Overview basics (2026-12-04)
+A hook item that carries `interest_topic` (an alternative hook, id `hook:<interest>`) also gets `topic`:
+`on_topic` when the line is about that topic (a cost hook is about cost and funding), `off_topic` when it is
+about something else or generic (a cost hook that only talks about flexibility). Judge only the subject, not
+the framing: the framing verdict stays separate. Say in `reason` what the line is about instead. A hook
+without `interest_topic` (the default hook) gets no `topic`.
 The `hook` (when the payload has one, as sentence id `hook`) is a framing line: it must carry no
 claim, number or promise; a hook that does is `framing_has_claim`. An FAQ answer to a yes/no
 question that doesn't open with „Ja" or „Nein" is a `style` tone finding (evidence: its first

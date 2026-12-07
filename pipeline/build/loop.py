@@ -11,6 +11,7 @@ exception     = anything else; the best page (never worse than an earlier one) i
 from __future__ import annotations
 
 import copy
+import logging
 import re
 from html import escape as html_escape
 from dataclasses import asdict
@@ -28,7 +29,10 @@ from pipeline.build.inputs import (field_labels, heading_for, is_regular_price, 
 from pipeline.build.render import render
 from pipeline.build import fix_loop, sticky, terms as glossary_terms
 from pipeline.build.tone_prefix import prefix_page
+
 from pipeline.checks.text import CheckResult, check_glossary, paragraph_readability, check_readability, check_seo, fixed_terms, load_glossary, load_rules, readability_reach
+
+log = logging.getLogger(__name__)
 
 COVERAGE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
 SUPPORT = {"supported": 1.0, "partly": 0.5}
@@ -520,6 +524,18 @@ def _hook_interests(usable: list[dict]) -> dict:
     return {"interests": rows} if rows else {}
 
 
+def _interest_topics() -> dict[str, str]:
+    """Interest -> the topic its hook must speak to (config/personalisation.yaml hook.topic). A
+    broken spec = none: the judge then gives no topic verdict and the check is "not run"."""
+    try:
+        from pipeline.personalise.spec import load_spec
+        return {name: str((rule.get("hook") or {}).get("topic") or "")
+                for name, rule in (load_spec().get("interests") or {}).items()}
+    except Exception as e:                      # noqa: BLE001 - the judge call must still go out
+        log.warning("interest topics unavailable, no topic verdicts: %s", e)
+        return {}
+
+
 def _ran_with_input(check) -> bool:
     """The check ran with its config and found something to look at: its input is non-empty.
     The merged per-view bookkeeping (`views`, `failing_views`) is not an input."""
@@ -541,6 +557,10 @@ def _failed_hooks(page: dict, verdict: dict | None, build_cfg: dict,
     for v in (verdict or {}).get("sentences") or []:
         if str(v.get("id", "")).startswith("hook:") and v.get("verdict") != "framing_ok":
             failed.setdefault(v["id"][5:], str(v.get("reason") or v.get("verdict")))
+        elif str(v.get("id", "")).startswith("hook:") and v.get("topic") == "off_topic" \
+                and v["id"] != "hook:default":
+            failed.setdefault(v["id"][5:], "the hook does not speak to its interest's topic: "
+                              + str(v.get("reason") or "off topic"))
     for g in gates or []:
         views = (g.input or {}).get("failing_views") if isinstance(g.input, dict) else None
         if status(g) != "fail" or not views:
@@ -765,9 +785,13 @@ def _judge_payload(page: dict, facts_by_id: dict, source_urls: dict,
     # the hero hook and every interest's alternative are framing: the judge checks each for
     # claims and hype (id hook:<interest>)
     from pipeline.build.basics_checks import hook_entries
+    topics = _interest_topics()
     for name, h in hook_entries(page).items():
         head.append({"id": f"hook:{name}", "section": "hero", "text": str(h["text"]).strip(),
-                     "type": "framing", "cited_facts": []})
+                     "type": "framing", "cited_facts": [],
+                     # V1: an alternative hook also gets a `topic` verdict on this topic
+                     **({"interest_topic": topics[name]} if topics.get(name) and name != "default"
+                        else {})})
     question_of = {sid: q["question"] for sec in page["sections"] for q in sec.get("faq") or []
                    for sid in q["sentence_ids"]}
     copied = [{"id": vid, "section": where, "type": "fact", "cited_facts": cited([e["fact_id"]]),

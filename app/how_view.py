@@ -66,6 +66,7 @@ PLAIN_CHECK_NAMES = {
     "one_primary_cta": "One clear next step (call-to-action button)",
     "headings": "Headings ask the visitor's question", "page_design": "IU page look (page design)",
     "fact_once": "Each fact said once", "hook_framing": "Opening line only names the topic (hook)",
+    "hook_matches_interest": "Each personalised opening line fits its interest",
     "faq_answer_first": "FAQ answers start with the answer",
     "layer_cards": "A card for every study model", "faq": "FAQ answers the questions people ask",
     "lighthouse": "Fast and accessible (Lighthouse)",
