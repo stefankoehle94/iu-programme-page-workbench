@@ -28,6 +28,9 @@ def load_fact_fields() -> dict:
 
 
 SLOT_KINDS = ("finder", "calculator", "boxes")
+# In-visit events the page script (templates/personalise.js) can report: code, like the model
+# rules. Which stage each one moves to is config (stage_rules.moves_up).
+IN_VISIT_EVENTS = ("cost_table_opened", "model_link_opened", "finder_finished")
 
 
 def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
@@ -100,6 +103,10 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
         for key, value in (mapping or {}).items():
             if value not in stages:
                 errors.append(f"signals stage_rules {group}.{key}: '{value}' is not a stage {stages}")
+    for event in rules.get("moves_up") or {}:
+        if event not in IN_VISIT_EVENTS:
+            errors.append(f"signals stage_rules moves_up: '{event}' is not an event the page script "
+                          f"reports {list(IN_VISIT_EVENTS)}")
     topics = set((read_yaml(KEYWORD_TEMPLATES_PATH).get("topics")) or {})
     for i, row in enumerate(spec.get("ad_keyword_interest") or []):
         row = row if isinstance(row, dict) else {}
@@ -113,4 +120,13 @@ def validate_spec(spec: dict, build_cfg: dict, fact_fields: dict,
     for name, values in (spec.get("test_slots") or {}).items():
         if not isinstance(values, list) or not values:
             errors.append(f"test_slots {name}: must be a non-empty list, got {values!r}")
+    slots = spec.get("test_slots") or {}
+    for slot, arms in (spec.get("test_slot_labels") or {}).items():
+        if slot not in slots:
+            errors.append(f"test_slot_labels: '{slot}' is not a test slot {sorted(slots)}")
+            continue
+        allowed = [str(v) for v in slots[slot]] if isinstance(slots[slot], list) else []
+        for arm in arms or {}:
+            if str(arm) not in allowed:
+                errors.append(f"test_slot_labels {slot}: arm '{arm}' is not one of {allowed}")
     return errors

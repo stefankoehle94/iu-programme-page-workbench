@@ -46,7 +46,7 @@ def _page():
 
 
 def _serve(tmp_path, page, interests=None):
-    (tmp_path / "config").mkdir()
+    (tmp_path / "config").mkdir(exist_ok=True)
     shutil.copy(REPO / "config/settings.yaml", tmp_path / "config/settings.yaml")
     (tmp_path / "config/programmes.yaml").write_text(
         yaml.safe_dump({"programmes": [{"slug": "zz-test", "name": "Test"}]}), encoding="utf-8")
@@ -310,6 +310,45 @@ def test_swapped_arm_keeps_its_primary_after_a_stage_move(ctx, tmp_path):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+@needs_browser
+def test_moves_come_from_the_spec_not_the_script(ctx, tmp_path):
+    """Planted: the cost table moves to deciding in a tmp spec; the page follows the spec."""
+    spec = yaml.safe_load((REPO / "config/personalisation.yaml").read_text("utf-8"))
+    spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "deciding"
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/personalisation.yaml").write_text(yaml.safe_dump(spec), "utf-8")
+    srv = _serve(tmp_path, _page())
+    try:
+        page = open_page(ctx, srv.server_address[1])
+        open_cost(page)
+        assert stage(page) == "deciding" and secondaries(page) == []
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+@needs_browser
+def test_event_missing_from_the_spec_moves_nothing(ctx, tmp_path):
+    spec = yaml.safe_load((REPO / "config/personalisation.yaml").read_text("utf-8"))
+    del spec["signals"]["stage_rules"]["moves_up"]["model_link_opened"]
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/personalisation.yaml").write_text(yaml.safe_dump(spec), "utf-8")
+    srv = _serve(tmp_path, _page())
+    try:
+        page = open_page(ctx, srv.server_address[1])
+        click_model_link(page)
+        assert stage(page) == "exploring"
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_script_names_no_stage():
+    js = (REPO / "templates/personalise.js").read_text("utf-8")
+    for name in ("exploring", "comparing", "deciding"):
+        assert f'"{name}"' not in js
 
 
 def _count_navigations(page):

@@ -700,7 +700,7 @@ def personalisation_dot(spec: dict | None = None, page_types: dict | None = None
 # pipeline/serve/leads.py (level 2). Level 3 is not built: leads.py stores only the brochure form.
 DATA_LEVELS = [("Level 0: anonymous", "link, referrer category, in-visit behaviour:\\nthis visit only, no device storage", True),
                ("Level 1: consented", "visitor ID, visits, interest, stage,\\nfinder answers, model: browser storage,\\nonly after Ja, 30 days", True),
-               ("Level 2: brochure lead", "first and last name, email, phone,\\ninterest, finder answers: mock file,\\nuntil deleted", True),
+               ("Level 2: brochure lead", "first and last name, email, phone,\\ninterest, finder answers: kept in\\na local mock file", True),
                ("Level 3: application", "planned: iu.de's own Studienplatz\\nfields (not built)", False)]
 
 
@@ -741,13 +741,13 @@ def personalisation_text(spec: dict | None = None, page_types: dict | None = Non
         f"**Never changes:** the main button stays \"{_md(primary)}\" (except in the CTA-swap test "
         f"arm), no section or fact is removed or altered, and no pressure tactics are used. "
         f"The visitor never picks an interest.",
-        "**Where it comes from.** Precedence for the interest: saved profile (only after Ja), then "
+        "**Where it comes from.** Precedence for the interest: saved profile (applied by the page script as a redirect, only after Ja), then "
         "the link (`?intent`), then an ad keyword looked up in the programme's keyword map "
         "(keyword, then topic, then interest), then the default. The stage is the highest of: "
         "the link (`?stage`), the entry (`?ch` or the referrer category: the host only, never the "
-        "full address), the saved profile, and a known lead; it only moves up. Entry rules and "
-        "the ad table come from config/personalisation.yaml; in-visit moves are in the page "
-        "script. No signal means the default page, and that is what Google sees: every URL with "
+        "full address), the saved profile, and a known lead; it only moves up. Entry rules, "
+        "in-visit moves and the ad table come from config/personalisation.yaml. No signal "
+        "means the default page, and that is what Google sees: every URL with "
         "a link signal carries a canonical link to the plain page.",
         "**How a view is made.** The spec lists each interest with the facts it needs; an "
         "interest whose facts are missing is skipped and recorded. The writer writes one hook "

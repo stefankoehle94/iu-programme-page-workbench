@@ -270,3 +270,12 @@ def test_lighthouse_views_prefer_live_interests(tmp_path):
     assert {i for i, _ in got if i != "default"} == {"no_abitur"}
     assert lighthouse.lighthouse_views(page, 3, cfg, live=[]) == [
         ("default", s) for _, s in lighthouse.lighthouse_views(page, 3, cfg)]
+
+
+def test_view_data_carries_the_in_visit_moves_from_config(site):
+    import re
+    _, port = site
+    _, _, body = get(port, "/p/zz-test/?intent=cost")
+    view = json.loads(re.search(r'id="iu-view"[^>]*>(.*?)</script>', body, re.S).group(1))
+    assert view["moves"] == {"cost_table_opened": "comparing", "model_link_opened": "comparing",
+                             "finder_finished": "deciding"}

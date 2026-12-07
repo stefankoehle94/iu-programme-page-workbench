@@ -154,3 +154,25 @@ def test_plant_a_step_after_a_stage_with_no_button_is_refused():
     spec["stages"] = {"exploring": {"secondary": "brochure"}, "comparing": {"secondary": "none"},
                       "deciding": {"secondary": "advisor"}}
     assert any("cannot add a button back" in e for e in _errors(spec))
+
+
+def test_unknown_in_visit_event_is_refused():
+    spec = _spec()
+    spec["signals"]["stage_rules"]["moves_up"]["scrolled_far"] = "comparing"
+    assert any("moves_up" in e and "scrolled_far" in e for e in _errors(spec))
+
+
+def test_in_visit_move_to_unknown_stage_is_refused():
+    spec = _spec()
+    spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "browsing"
+    assert any("moves_up" in e and "'browsing' is not a stage" in e for e in _errors(spec))
+
+
+def test_test_slot_labels_must_name_real_slots_and_arms():
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bars"] = {"on": "x"}
+    assert any("test_slot_labels" in e and "sticky_bars" in e for e in _errors(spec))
+    spec = _spec()
+    spec["test_slot_labels"]["sticky_bar"]["onn"] = "typo"
+    assert any("test_slot_labels sticky_bar" in e and "onn" in e for e in _errors(spec))
+    assert _errors(load_spec()) == []

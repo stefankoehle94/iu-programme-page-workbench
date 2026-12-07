@@ -108,7 +108,13 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
     if interest != DEFAULT and interest not in live_segments(root, slug):
         reasons.append("interest not live, default served")      # decision 10
         interest = DEFAULT
-    return render(resolve(page, interest, placed["stage"]), canonical=canonical), reasons
+    resolved = resolve(page, interest, placed["stage"])
+    # in-visit moves are config (stage_rules.moves_up); the page script reads them from the view
+    moves = ((_spec(root).get("signals") or {}).get("stage_rules") or {}).get("moves_up")
+    if isinstance(resolved.get("view"), dict):
+        resolved["view"]["moves"] = {k: v for k, v in (moves or {}).items()
+                                     if isinstance(k, str) and isinstance(v, str)}
+    return render(resolved, canonical=canonical), reasons
 
 
 def make_handler(root: Path):

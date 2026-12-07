@@ -130,9 +130,9 @@ Where a visitor is in the journey changes the page. **[being built]**
   or ask an AI chat, and IU is one result among others. Why: the page must answer those field
   questions very well and capture them. **[given]** What exists: the FAQ is built from the questions
   people ask **[built]** (pipeline/build/faq.py), and a visitor who comes from an AI assistant starts
-  at the comparing stage, and an ad or search link can carry the interest **[being built]**
-  (config/personalisation.yaml, pipeline/personalise/place.py). Depending on the question they
-  asked, personalisation kicks in, especially on paid search pages. **[being built]** If wrong: the
+  at the comparing stage, and an ad or search link can carry the interest **[built]**
+  (config/personalisation.yaml, pipeline/personalise/place.py, pipeline/serve/server.py). Depending on the question they
+  asked, personalisation kicks in, especially on paid search pages. **[built]** (same files) If wrong: the
   default view still answers the five questions.
 - **One overview page per programme.** Why: the brief asks for programme detail pages; one page that
   shows every study model keeps facts in one place. If wrong: study-model pages may return

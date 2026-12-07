@@ -80,6 +80,13 @@
       b.setAttribute("href", step.href);
     }
   }
+  /* An in-visit event moves the stage to the one the spec names for it (view.moves, from
+     config/personalisation.yaml). An event the spec does not list moves nothing. */
+  function onEvent(name) {
+    var moves = view.moves;
+    if (!moves || !Object.prototype.hasOwnProperty.call(moves, name)) return;
+    if (typeof moves[name] === "string") moveTo(moves[name]);
+  }
   function moveTo(next) {
     if (rank(next) <= rank(stage) || rank(next) < 0) return;      // only up
     stage = next;
@@ -108,11 +115,11 @@
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest("a[data-model-link]")) { moveTo("comparing"); return; }
-      if (t.closest('[data-cost-time], [data-section="cost_time"], [data-section="cost"]')) moveTo("comparing");
+      if (t.closest("a[data-model-link]")) { onEvent("model_link_opened"); return; }
+      if (t.closest('[data-cost-time], [data-section="cost_time"], [data-section="cost"]')) onEvent("cost_table_opened");
     });
     window.addEventListener("hashchange", function () {
-      if (/^#(cost_time|cost)$/.test(window.location.hash)) moveTo("comparing");
+      if (/^#(cost_time|cost)$/.test(window.location.hash)) onEvent("cost_table_opened");
     });
 
     var form = document.querySelector('[data-interactive="finder"]');
@@ -125,7 +132,7 @@
       finder = picked;
       var match = document.querySelector("[data-model-cards] .match");
       model = match ? (match.getAttribute("data-model") || "") : "";
-      if (all) moveTo("deciding"); else save();
+      if (all) onEvent("finder_finished"); else save();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
