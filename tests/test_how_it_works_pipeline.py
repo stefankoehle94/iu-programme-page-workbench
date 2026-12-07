@@ -33,7 +33,8 @@ def _running(root, prog=RUNNING):  # noqa: F811
 def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
     at = _run(screen="how")
     charts = _charts(at)
-    assert len(charts) == 2 and "step:research" in charts[0] and '"revise"' in charts[1]
+    # pipeline, loop, then the two personalisation pictures (section 4)
+    assert len(charts) == 4 and "step:research" in charts[0] and '"revise"' in charts[1]
     assert "(running now)" not in "".join(charts)
     assert not [h for h in at.html if "wb-routes" in h.proto.body]
     t = _text(at)
@@ -47,7 +48,7 @@ def test_how_it_works_draws_the_pipeline_not_the_old_boxes(root):  # noqa: F811
 def test_plant_a_running_build_is_marked_on_the_how_screen(root):  # noqa: F811
     _running(root)
     at = _run(screen="how")
-    overview, loop = _charts(at)
+    overview, loop = _charts(at)[:2]
     assert loop.count("(running now)") == 1 and "(running now)" in _line(loop, "checks")
     assert overview.count("(running now)") == 1 and "(running now)" in _line(overview, "step:write")
     assert f"Running now: {NAME} at {loop_view.loop_parts()[0]['checks']}" in _text(at)

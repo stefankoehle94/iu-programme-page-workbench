@@ -595,6 +595,146 @@ def loop_dot(step=None, models: dict | None = None, max_rounds: int | None = Non
     return "\n".join(out)
 
 
+# ---------- Personalisation (How it works, section 3): generated from config/personalisation.yaml
+# and config/page_types.yaml, never from a hard-coded list (the user 2026-12-06) ----------
+
+def _pers_cfg(spec: dict | None, page_types: dict | None) -> tuple[dict, dict]:
+    return (spec if spec is not None else _load_cfg("personalisation.yaml"),
+            page_types if page_types is not None else _load_cfg("page_types.yaml"))
+
+
+def _words(key: str) -> str:
+    return str(key).replace("_", " ")
+
+
+def _button(page_types: dict, key: str) -> str:
+    """A secondary button's visible label (page_types next_steps); none = no second button."""
+    if key in (None, "none"):
+        return "no second button"
+    return str(((page_types.get("next_steps") or {}).get(key) or {}).get("label") or _words(key))
+
+
+def journey_rows(spec: dict | None = None, page_types: dict | None = None) -> list[dict]:
+    """The journey strip, one row per stage in the spec's order: what moves a visitor into the
+    stage (starting entries and in-visit moves, from stage_rules) and what changes on the page
+    (the secondary button). The primary button never changes."""
+    spec, page_types = _pers_cfg(spec, page_types)
+    rules = (spec.get("signals") or {}).get("stage_rules") or {}
+    rows = []
+    for stage, rule in (spec.get("stages") or {}).items():
+        rows.append({
+            "stage": stage,
+            "starts": [_words(k) for k, v in (rules.get("start") or {}).items() if v == stage],
+            "moves": [_words(k) for k, v in (rules.get("moves_up") or {}).items() if v == stage],
+            "secondary": _button(page_types, (rule or {}).get("secondary", "none")),
+        })
+    return rows
+
+
+def personalisation_dot(spec: dict | None = None, page_types: dict | None = None) -> str:
+    """Picture: signals -> interest + stage -> the checked view. Every node comes from the spec:
+    the referrer categories, the ad-keyword rows, the entry and in-visit stage rules, each
+    interest (with the section it moves up) and each stage (with its secondary button)."""
+    spec, page_types = _pers_cfg(spec, page_types)
+    sig = spec.get("signals") or {}
+    rules = sig.get("stage_rules") or {}
+    interests = spec.get("interests") or {}
+    stages = spec.get("stages") or {}
+    out = ["digraph personalisation {", "  rankdir=LR; nodesep=0.2; ranksep=0.5;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];',
+           '  edge [fontname="Helvetica", fontsize=10];']
+    out.append('  "link" [label="Link: ?intent or ?stage", fillcolor="#e3f2fd"];')
+    for cat in (sig.get("referrer_categories") or {}):
+        out.append(f'  "ref:{_q(cat)}" [label="Referrer: {_q(_words(cat))}\\n(host only)", fillcolor="#e3f2fd"];')
+    for i, row in enumerate(spec.get("ad_keyword_interest") or []):
+        what = f'Ad keyword: {_words(row.get("topic"))}' + (f' + "{row["contains"]}"' if row.get("contains") else "")
+        out.append(f'  "ad:{i}" [label="{_q(what)}", fillcolor="#e3f2fd"];')
+        if row.get("interest") in interests:
+            out.append(f'  "ad:{i}" -> "interest:{_q(row["interest"])}";')
+    for key in (rules.get("start") or {}):
+        if key not in (sig.get("referrer_categories") or {}):
+            out.append(f'  "entry:{_q(key)}" [label="Entry: {_q(_words(key))}", fillcolor="#e3f2fd"];')
+    for key in (rules.get("moves_up") or {}):
+        out.append(f'  "move:{_q(key)}" [label="In visit: {_q(_words(key))}", fillcolor="#fff3e0"];')
+    for name, rule in interests.items():
+        up = (rule or {}).get("move_up")
+        out.append(f'  "interest:{_q(name)}" [label="Interest: {_q(_words(name))}'
+                   + (f'\\nmoves up: {_q(_words(up))}' if up else "") + '", fillcolor="#e8e3ff"];')
+        out.append(f'  "link" -> "interest:{_q(name)}" [style=dashed];')
+        out.append(f'  "interest:{_q(name)}" -> "view";')
+    for name, rule in stages.items():
+        out.append(f'  "stage:{_q(name)}" [label="Stage: {_q(name)}\\n2nd button: '
+                   f'{_q(_button(page_types, (rule or {}).get("secondary", "none")))}", fillcolor="#e8e3ff"];')
+        out.append(f'  "stage:{_q(name)}" -> "view";')
+    for key, stage in (rules.get("start") or {}).items():
+        src = f"ref:{key}" if key in (sig.get("referrer_categories") or {}) else f"entry:{key}"
+        if stage in stages:
+            out.append(f'  "{_q(src)}" -> "stage:{_q(stage)}";')
+    for key, stage in (rules.get("moves_up") or {}).items():
+        if stage in stages:
+            out.append(f'  "move:{_q(key)}" -> "stage:{_q(stage)}" [style=dashed];')
+    out.append('  "view" [label="One checked view\\nserved only after the user\\napproves a winner", fillcolor="#c8e6c9"];')
+    out.append("}")
+    return "\n".join(out)
+
+
+# The data levels of spec section 6.2 (docs/superpowers/specs/2026-12-06-personalisation-design.md).
+# The levels are a design decision, not config; the picture is code so it is never stored as a file.
+DATA_LEVELS = [("Level 0: anonymous", "link, referrer category, in-visit behaviour:\\nthis visit only, no device storage"),
+               ("Level 1: consented", "random visitor ID, last interest and stage:\\nonly after Ja, 30 days"),
+               ("Level 2: brochure lead", "name, email: the visitor's own request,\\nuntil deleted (mock store)"),
+               ("Level 3: application", "iu.de's own Studienplatz fields:\\nthe visitor's own request (mock store)")]
+
+
+def data_levels_dot() -> str:
+    """Picture: what is stored at each data level, a plain chain from least to most personal."""
+    out = ["digraph data_levels {", "  rankdir=LR; nodesep=0.25; ranksep=0.4;",
+           '  node [shape=box, style="rounded,filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=11, margin="0.1,0.05"];']
+    for i, (name, what) in enumerate(DATA_LEVELS):
+        out.append(f'  "l{i}" [label="{_q(name)}\\n{what}"];')
+    out += [f'  "l{i}" -> "l{i + 1}";' for i in range(len(DATA_LEVELS) - 1)]
+    out.append("}")
+    return "\n".join(out)
+
+
+def personalisation_text(spec: dict | None = None, page_types: dict | None = None) -> list[str]:
+    """The five parts of spec 6.10 as short markdown paragraphs, read from the spec: what it is
+    and what never changes, where it comes from, how the views are made, what is stored, how we
+    learn. The numbers and names come from config; the rules stay in config."""
+    spec, page_types = _pers_cfg(spec, page_types)
+    interests = list((spec.get("interests") or {}))
+    stages = list((spec.get("stages") or {}))
+    ups = sorted({_words(r["move_up"]) for r in (spec.get("interests") or {}).values() if (r or {}).get("move_up")})
+    slots = spec.get("test_slots") or {}
+    primary = _button(page_types, "secure_place")
+    return [
+        f"**What it is.** One page per programme with a few swappable parts, not separate pages. "
+        f"A view changes only: the hook line (by interest: {', '.join(_words(i) for i in interests)}), "
+        f"the section placed right after the hero ({', '.join(ups)}), the order of the study-model "
+        f"cards, the tool slot, and the second button (by stage: {', '.join(stages)}). "
+        f"**Never changes:** the main button stays \"{primary}\", no section or fact is removed or "
+        f"altered, and no pressure tactics are used. The visitor never picks an interest.",
+        "**Where it comes from.** The link the visitor used (`?intent`, `?stage`), an ad keyword "
+        "looked up in the programme's keyword map (keyword, then topic, then interest), and the "
+        "referrer category: the host only, never the full address. Stage rules and the ad table "
+        "live in config/personalisation.yaml. No signal means the default page, and that is "
+        "what Google sees: every URL with a link signal carries a canonical link to the plain "
+        "page, so search engines see the default view.",
+        "**How a view is made.** The spec lists each interest with the facts it needs; an "
+        "interest whose facts are missing is skipped and recorded. The writer writes one hook "
+        "per interest from those facts, code applies the order rules, and the checks run on each "
+        "reachable view (interest × stage), never on all alternatives at once. The default page "
+        "stays live; a personalised view goes live only after the user approves it as a winner.",
+        "**What we store.** Three data levels, from least to most personal (picture below). "
+        "Nothing is written to the browser before the visitor says Ja; Nein gives exactly the "
+        "same page. Everything is local: no CRM, no consent platform, no real traffic yet.",
+        "**How we learn.** A/B tests on the swappable parts ("
+        + ", ".join(_words(k) for k in slots)
+        + "): the first value of each is the control. Visitors are simulated and labelled "
+        "SIMULATED; the user approves every winner.",
+    ]
+
+
 # ---------- 'What the agents did': two short lines (Control 2026-12-04, the user: "easy to read
 # and the section should be quite short") ----------
 

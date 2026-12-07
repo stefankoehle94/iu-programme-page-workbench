@@ -63,6 +63,7 @@ Where a visitor is in the journey changes the page. **[being built]**
   Part D). An interest whose facts are
   missing is skipped and recorded with its reason. One view is chosen from the visitor's signals
   (pipeline/personalise/).
+- The How it works screen explains personalisation (signals, interest and stage, the user journey, what never changes, what is stored) from the spec. **[built]** (app/main.py personalisation_how, app/loop_view.py, config/personalisation.yaml)
 - Not built yet **[planned]**: serving the right view per visitor, the consent bar, checks on each
   view, the Workbench views (docs/superpowers/plans/2026-12-06-personalisation.md, Parts B to E).
 

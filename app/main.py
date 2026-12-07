@@ -1863,7 +1863,36 @@ def how_it_works_screen() -> None:
     st.caption("Bold arrows are the loop: checks, guard, decide, reviser, and back to the checks. "
                "Dashed arrows leave it.")
     checks_list()
+    personalisation_how()
     trust_section()
+
+
+def personalisation_how() -> None:
+    """How it works, section 4 (after "3 · The checks"): what personalisation is here, where it comes from, the user
+    journey, what is stored, how we learn. All of it is read from config/personalisation.yaml and
+    config/page_types.yaml (loop_view), so it stays true when a rule changes."""
+    spec, ptypes = load_yaml("config/personalisation.yaml"), load_yaml("config/page_types.yaml")
+    what, where, made, store, learn = loop_view.personalisation_text(spec, ptypes)
+    st.subheader("4 · Personalisation")
+    st.markdown(what)
+    st.markdown(where)
+    with st.container(key="wb-personalisation"):
+        st.graphviz_chart(loop_view.personalisation_dot(spec, ptypes))
+    st.caption("Left to right: the signals, the interest and stage they give, and the one checked "
+               "view that is served. Dashed arrows: a link or a move during the visit. The "
+               "visitor never picks an interest.")
+    st.markdown("**The user journey.** A visitor moves up the stages, never down. What moves "
+                "them in, and what changes on the page:")
+    st.dataframe(pd.DataFrame([{"Stage": r["stage"], "Starts here when": ", ".join(r["starts"]) or "-",
+                                "Moves here when": ", ".join(r["moves"]) or "-",
+                                "Page change: second button": r["secondary"]}
+                               for r in loop_view.journey_rows(spec, ptypes)]), **WIDE)
+    st.caption("The hook line follows the interest, not the stage. The main button never changes.")
+    st.markdown(made)
+    st.markdown(store)
+    with st.container(key="wb-data-levels"):
+        st.graphviz_chart(loop_view.data_levels_dot())
+    st.markdown(learn)
 
 
 def rejected_panel(doc: dict) -> None:
