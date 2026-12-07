@@ -1491,7 +1491,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         v, _ = _overrule_framing(v, r["page"], programme, keyword_map, usable, build_cfg)
         # an alternative hook is soft (Control ruling 2026-12-06): one this read flags leaves the
         # page with its interest, like at the end of the loop; only the default hook blocks
-        # (2026-12-07: Psychologie held back by hook:no_abitur alone)
+        # (2026-12-07: a page held back by one alternative hook alone)
         alt_bad = {x["id"][5:]: f"{x['verdict']}: {x.get('reason', '')}" for x in v["sentences"]
                    if str(x.get("id", "")).startswith("hook:") and x["id"] != "hook:default"
                    and x["verdict"] == "framing_has_claim"}
