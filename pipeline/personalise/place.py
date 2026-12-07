@@ -72,6 +72,22 @@ def keyword_interest(keyword, keyword_map, table) -> str | None:  # kept for per
     return hit[0] if hit else None
 
 
+def interest_keywords(keyword_map, table, limit: int = 2) -> dict[str, list[str]]:
+    """Interest -> its top `limit` keywords of the programme's keyword map (highest volume first,
+    map order for ties; unknown volume last), by the same ad_keyword_interest table place() uses.
+    For the writer: the searcher's words in that interest's hook."""
+    rows = (keyword_map.get("keywords") if isinstance(keyword_map, dict) else keyword_map) or []
+    rows = [r for r in rows if isinstance(r, dict)]
+    found: dict[str, list[tuple[float, str]]] = {}
+    for r in rows:
+        hit = _keyword_match(r.get("keyword"), rows, table)
+        if hit:
+            vol = r.get("volume")
+            found.setdefault(hit[0], []).append((-(vol if isinstance(vol, (int, float)) else -1),
+                                                 str(r["keyword"]).strip()))
+    return {i: [k for _, k in sorted(v, key=lambda x: x[0])[:limit]] for i, v in found.items()}
+
+
 def _stage_order(spec: dict) -> list[str]:
     return list((spec.get("stages") or {})) or ["exploring", "comparing", "deciding"]
 

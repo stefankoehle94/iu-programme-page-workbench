@@ -506,18 +506,21 @@ def _keep_given_hooks(out: dict, page: dict) -> dict:
     return {**out, "hooks": {**hooks, **missing}}
 
 
-def _hook_interests(usable: list[dict]) -> dict:
+def _hook_interests(usable: list[dict], keyword_map: dict | None = None) -> dict:
     """The writer's list of interests whose needs hold for this programme: each with its hook
     topic and the facts of its from_fields (spec §6.3). A broken spec = no list (default hook
     only); the variants block logs the spec problem itself."""
     try:
         from pipeline.build.inputs import _brief
         from pipeline.personalise.spec import load_spec
+        from pipeline.personalise.place import interest_keywords
         from pipeline.personalise.variants import eligible_interests
-        rows = [{"interest": name, "topic": (rule.get("hook") or {}).get("topic"),
+        spec = load_spec()
+        kws = interest_keywords(keyword_map, spec.get("ad_keyword_interest"))
+        rows = [{"interest": name, **({"keywords": kws[name]} if kws.get(name) else {}), "topic": (rule.get("hook") or {}).get("topic"),
                  "facts": [_brief(f) for f in usable
                            if f["field"] in ((rule.get("hook") or {}).get("from_fields") or [])]}
-                for name, rule in eligible_interests(load_spec(), usable)]
+                for name, rule in eligible_interests(spec, usable)]
     except Exception as e:                      # noqa: BLE001 - the page must still build
         log.warning("hook interests unavailable, default hook only: %s", e)
         return {}
@@ -1253,7 +1256,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
     if agent_terms:
         given["terms"] = agent_terms
     if build_cfg.get("basics"):
-        given.update(_hook_interests(writable))
+        given.update(_hook_interests(writable, keyword_map))
     # the user's feedback from "Improve with the agent": wording / structure wishes, never a
     # fact; each wish's change as the writer or reviser reported it goes to the rationale
     from pipeline.build.feedback import applied as _fb_applied
