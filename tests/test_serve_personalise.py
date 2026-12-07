@@ -279,3 +279,9 @@ def test_view_data_carries_the_in_visit_moves_from_config(site):
     view = json.loads(re.search(r'id="iu-view"[^>]*>(.*?)</script>', body, re.S).group(1))
     assert view["moves"] == {"cost_table_opened": "comparing", "model_link_opened": "comparing",
                              "finder_finished": "deciding"}
+
+
+def test_personalised_html_refuses_a_hostile_slug(tmp_path):
+    for bad in ("../x", "a/b", "..", ""):
+        with pytest.raises(ValueError):
+            server.personalised_html(tmp_path, bad, {}, None, None)

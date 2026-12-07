@@ -300,3 +300,32 @@ def test_two_issues_of_one_rule_in_different_sentences_both_survive_the_merge():
                                 ("view cost × exploring", False, _tone([a, b]))], [])
     assert res.issues == ["in all views: Satz 1: Sie", "in all views: Satz 2: Sie"]
     assert len(res.input["findings"]) == 2
+
+
+def test_merged_result_names_the_views_it_checked(env):
+    page = with_variants(fx.good_page(), interests=("default", "cost"), arms=False)
+    g = next(iter(view_gates(page, env).values()))
+    assert g.input["view_labels"] == sorted(f"view {i} × {s}" for i in ("default", "cost")
+                                            for s in ("exploring", "comparing", "deciding"))
+
+
+def test_view_labels_are_not_an_input_for_the_loop(env):
+    from pipeline.build.loop import _ran_with_input
+    class G:
+        input = {"views": 3, "failing_views": ["x"], "view_labels": ["view a × b"]}
+    assert not _ran_with_input(G())
+
+
+def test_checked_html_carries_the_moves_the_server_serves(env, monkeypatch):
+    import pipeline.build.render as R
+    from pipeline.personalise.spec import load_spec
+    seen = []
+    real = R.render
+    monkeypatch.setattr(R, "render", lambda v, *a, **k: seen.append(v["view"].get("moves")) or real(v, *a, **k))
+    page = with_variants(fx.good_page(), interests=("default",), arms=False)
+    spec = load_spec()
+    html = render(page, env["facts"], env["urls"], build_cfg=fx.legacy_build_cfg())
+    run_view_gates(page, html, env["facts"], fx.ALLOWED, env["urls"], fx.SOURCES_CFG, spec=spec,
+                   **fx.gate_cfg(), judge=fx.judge_ok(page), glossary=fx.CLEAN_GLOSSARY,
+                   keyword_map=fx.keyword_map_primary())
+    assert seen and all(m == spec["signals"]["stage_rules"]["moves_up"] for m in seen)

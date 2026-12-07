@@ -12,6 +12,7 @@ import re
 from html import escape
 from urllib.parse import quote
 
+from pipeline.personalise.place import _norm
 from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve
 
 # kept for personalisation spec §6.5: same_facts_every_view makes this true, resolve only
@@ -98,15 +99,26 @@ def _wide_fails(c: dict) -> list[str]:
     return list(dict.fromkeys(n for n, _, k in c["fail"] if k == "wide"))
 
 
-def _cell_state(c: dict, interest: str, stage: str, have_results: bool) -> tuple[str, int, bool]:
-    """(status, the view's own failing issues, a page-wide check fails too)."""
+def _checked_labels(results: list) -> set[str]:
+    """The view labels ("view i × s") the checks of this report say they looked at."""
+    out: set[str] = set()
+    for r in results:
+        inp = _get(r, "input")
+        labels = _get(r, "view_labels") or (inp.get("view_labels") if isinstance(inp, dict) else None)
+        out |= {x for x in labels or [] if isinstance(x, str)}
+    return out
+
+
+def _cell_state(c: dict, interest: str, stage: str, checked: set[str]) -> tuple[str, int, bool]:
+    """(status, the view's own failing checks, a page-wide check fails too). A cell is a tick
+    only when a check names its view as looked at (`checked`): else it is "not run"."""
     label = f"{interest} × {stage}"
-    fails = sum(1 for _, i, k in c["fail"] if (k == "row" and i.split(": ", 1)[0] == interest)
-                or (k == "view" and _names_view(i, label)))
+    fails = len({n for n, i, k in c["fail"] if (k == "row" and i.split(": ", 1)[0] == interest)
+                 or (k == "view" and _names_view(i, label))})
     wide = bool(_wide_fails(c))
     if fails or wide:
         return "fail", fails, wide
-    if not have_results:
+    if f"view {label}" not in checked:
         return "not_run", 0, False
     # a check that did not run in this view, or in no view in particular, is never a pass
     if any(k == "wide" or _names_view(i, label) or (k == "row" and i.split(": ", 1)[0] == interest)
@@ -124,7 +136,8 @@ def results_from_report(report) -> list[dict]:
     for g in (rnd or {}).get("gates") or []:
         if isinstance(g, dict) and isinstance(g.get("name"), str):
             out.append({"name": g["name"], "status": _status_of(g),
-                        "issues": [str(i) for i in g.get("issues") or []]})
+                        "issues": [str(i) for i in g.get("issues") or []],
+                        "view_labels": g.get("view_labels")})
     return out
 
 
@@ -133,10 +146,6 @@ def results_from_report(report) -> list[dict]:
 def _href(slug: str, interest: str, stage: str, arms: dict | None) -> str:
     arm = "".join(f"&arm={quote(k, safe='')}={quote(str(v), safe='')}" for k, v in (arms or {}).items())
     return f"?screen=workspace&page={quote(slug, safe='')}&view={quote(interest, safe='')}.{quote(stage, safe='')}{arm}"
-
-
-def _norm(text) -> str:
-    return " ".join(text.lower().split()) if isinstance(text, str) else ""
 
 
 def _examples(spec: dict, interest: str, keyword_map) -> list[str]:
@@ -166,7 +175,7 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
     cols = [{"key": s, "label": f"{n} · {_words(s).capitalize()}",
              "secondary": _stage_secondary(spec, pt, s)} for n, s in enumerate(stages, 1)]
     rows = []
-    skipped_checks: list[str] = []
+    checked = _checked_labels(results)
     for interest in (spec.get("interests") or {}):
         row = {"interest": interest, "cells": [], "skipped": None,
                "entry": {"intent": None if interest == DEFAULT else f"?intent={interest}",
@@ -178,10 +187,9 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
             row["skipped"] = str(skipped.get(interest) or _GAP)
             # a failing "<interest>: …" issue of a row with no view shows on its Not built cell
             mine = [(n, i) for n, i, k in cls["fail"] if k == "row" and i.split(": ", 1)[0] == interest]
-            row["skipped_fails"] = len(mine)
-            skipped_checks += [n for n, _ in mine]
+            row["skipped_fails"] = len({n for n, _ in mine})
         for s in built:
-            status, fails, wide = _cell_state(cls, interest, s, bool(results))
+            status, fails, wide = _cell_state(cls, interest, s, checked)
             row["cells"].append({
                 "interest": interest, "stage": s, "fails": fails, "wide": wide, "status": status,
                 "text": f"{interest} · {_stage_secondary(spec, pt, s) or 'no 2nd button'}",
@@ -198,7 +206,7 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
             "not_run" if any(k == "view" and _names_view(i, label) for _, i, k in cls["not_run"]) else 0)
     off = sorted(f"{i} × {s}" for i, s in reach if i not in interests or s not in stages)
     return {"stages": cols, "rows": rows, "explainer": _explainer(spec), "arm_fails": arm_fails,
-            "page_wide": list(dict.fromkeys(_wide_fails(cls) + skipped_checks)), "off_spec": off}
+            "page_wide": list(dict.fromkeys(_wide_fails(cls))), "off_spec": off}
 
 
 def _explainer(spec: dict) -> list[str]:
@@ -416,7 +424,7 @@ def try_link(url, referrer, page: dict, spec: dict, *, keyword_map: list | None 
     "label", "reasons"}. `live`: the live interests (None = not checked). Lead links cannot be
     verified here (a note says so). Reasons name signal kinds, never the typed values."""
     from pipeline.personalise.place import place
-    from pipeline.serve.server import query_params, signals_from_query
+    from pipeline.serve.server import effective_view, query_params, signals_from_query
     raw = url.strip()[:MAX_URL] if isinstance(url, str) else ""
     if "?" not in raw and "=" in raw:
         raw = "?" + raw                          # a bare query string
@@ -426,14 +434,8 @@ def try_link(url, referrer, page: dict, spec: dict, *, keyword_map: list | None 
                                           keyword_map=keyword_map if params.get("keyword") else None)
     placed = place(signals, spec, page)
     reasons += placed["reasons"]
-    interest = placed["interest"]
-    if live is not None and interest != DEFAULT and interest not in live:
-        reasons.append("interest not live, default served")
-        interest = DEFAULT
-    stage = placed["stage"]
-    if (interest, stage) not in set(reachable_views(page)):
-        reasons.append("this view is not built, default view shown")
-        interest, stage = DEFAULT, STAGES[0]
+    interest, stage, more = effective_view(page, placed, live)
+    reasons += more
     return {"interest": interest, "stage": stage, "channel": placed.get("channel"),
             "label": f"{interest} · {stage}", "reasons": reasons}
 

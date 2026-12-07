@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlsplit
 from pipeline.build.safe_path import segment
 from pipeline.personalise.live import live_segments
 from pipeline.personalise.place import place
-from pipeline.personalise.resolve import DEFAULT, resolve, with_moves
+from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve, with_moves
 from pipeline.personalise.spec import SPEC_PATH, load_spec
 from pipeline.serve import leads, pages
 
@@ -102,13 +102,33 @@ def _page_json(folder: Path) -> dict:
     return page if isinstance(page, dict) else {}
 
 
+def effective_view(page: dict, placed: dict, live: set | None) -> tuple[str, str, list[str]]:
+    """(interest, stage, reasons) actually served for what `place` returned: the live gate
+    (decision 10; `live` None = not checked, the Workbench tester), then the reachable fallback
+    (an interest the page has no hook for -> default; a stage it has no view for -> the first
+    stage, the interest kept). The server and the Workbench link tester both call this."""
+    reasons: list[str] = []
+    interest, stage = placed["interest"], placed["stage"]
+    if live is not None and interest != DEFAULT and interest not in live:
+        reasons.append("interest not live, default served")
+        interest = DEFAULT
+    views = reachable_views(page)
+    if interest not in {i for i, _ in views}:
+        reasons.append("this interest is not built, default view shown")
+        interest = DEFAULT
+    if stage not in {s for _, s in views}:
+        reasons.append("this stage is not built, first stage shown")
+        stage = STAGES[0]
+    return interest, stage, reasons
+
+
 def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
                       canonical: str | None) -> tuple[str | None, list[str]]:
     """(html, reasons) for a page with variants; (None, reasons) when the page has none or the view
     cannot be built (the caller then serves the built default.html). Reasons name signal kinds,
     never request values."""
     from pipeline.build.render import render
-    folder = root / "data" / "pages" / slug
+    folder = root / "data" / "pages" / segment(slug)
     page = _page_json(folder)
     if not isinstance(page.get("variants"), dict):
         return None, ["no variants: static page"]
@@ -119,11 +139,9 @@ def personalised_html(root: Path, slug: str, params: dict, referrer: str | None,
     spec = _spec(root)
     placed = place(signals, spec, page)
     reasons += placed["reasons"]
-    interest = placed["interest"]
-    if interest != DEFAULT and interest not in live_segments(root, slug):
-        reasons.append("interest not live, default served")      # decision 10
-        interest = DEFAULT
-    resolved = with_moves(resolve(page, interest, placed["stage"]), spec)
+    interest, stage, more = effective_view(page, placed, live_segments(root, slug))
+    reasons += more
+    resolved = with_moves(resolve(page, interest, stage), spec)
     return render(resolved, canonical=canonical), reasons
 
 

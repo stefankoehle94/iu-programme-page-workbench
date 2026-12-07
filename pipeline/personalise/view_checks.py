@@ -16,7 +16,7 @@ import re
 
 from pipeline.checks.text import CheckResult, load_rules
 from pipeline.personalise import checks as vc
-from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve
+from pipeline.personalise.resolve import DEFAULT, STAGES, reachable_views, resolve, with_moves
 
 log = logging.getLogger(__name__)
 _ORDER = {"pass": 0, "not_run": 1, "fail": 2}
@@ -115,7 +115,8 @@ def _merge(name: str, rows: list[tuple[str, bool, CheckResult]], crashed: list[s
         inp = {**inp, "failing_views": [label for label, _, r in rows if status(r) == "fail"]}
     n = len({label for label, _, _ in rows}) + len(crashed)
     return CheckResult(name, shown.kind, worst == "pass", shown.score, issues, warnings, hits,
-                       status=worst, input={**inp, "views": n},
+                       status=worst,
+                       input={**inp, "views": n, "view_labels": sorted(labels)},
                        checked=f"{shown.checked} ({n} views)".strip())
 
 
@@ -140,7 +141,7 @@ def run_view_gates(page: dict, html: str, facts_by_id: dict, allowed: set, sourc
             view = resolve(page, interest, stage, arms)
             vj = _view_judge(judge, interest)
             views[(interest, stage) if not arms else label] = view
-            htmls = [render(view, facts_by_id, source_urls, source_info, kw.get("build_cfg"))]
+            htmls = [render(with_moves(view, spec), facts_by_id, source_urls, source_info, kw.get("build_cfg"))]
             if (interest, stage, arms) == (DEFAULT, STAGES[0], {}):
                 # the page as the caller shows it: its html is checked too, so an edit made to
                 # that html is caught, and so is the resolved view (its secondary button)

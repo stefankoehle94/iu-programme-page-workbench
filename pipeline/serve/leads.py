@@ -13,6 +13,8 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
+import yaml
+
 from pipeline.util import read_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -121,7 +123,7 @@ def known_lead(root: Path, programme: str, token: str) -> bool:
     try:
         f = Path(root) / (_settings(Path(root)).get("path") or "data/leads") / f"{programme}.jsonl"
         lines = f.read_text("utf-8").splitlines()
-    except (OSError, ValueError):                 # no settings / no lead file: nobody is known
+    except (OSError, ValueError, yaml.YAMLError):  # no/broken settings, no lead file: nobody is known
         return False
     for line in lines:
         try:

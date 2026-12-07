@@ -507,3 +507,13 @@ def test_audit_decides_the_layout_row_over_the_not_run_member_the_build_wrote():
         return [r for r in collapse(rows, bcfg) if r.get("name") == "no_layout_shift"]
     assert shown(ok) == []                                     # pass: hidden, not "not run"
     assert shown(bad)[0]["status"] == "fail"
+
+
+def test_lighthouse_views_are_rendered_with_the_server_moves(tmp_path, cfg, monkeypatch):
+    import pipeline.build.render as R
+    seen = []
+    real = R.render
+    monkeypatch.setattr(R, "render", lambda v, *a, **k: seen.append(v["view"].get("moves")) or real(v, *a, **k))
+    build(tmp_path, variants_page())
+    audit(tmp_path, cfg, stub())
+    assert seen and all(m for m in seen)

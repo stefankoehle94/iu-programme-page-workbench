@@ -637,15 +637,12 @@ def personalisation_section(slug: str, row: dict) -> None:
         pt = load_page_types(ROOT)
         interest, stage, arms = variants_view.pick_view(page, st.session_state.get("pz_view"),
                                                         st.session_state.get("pz_arm"))
-        try:
-            kwmap = json.loads((ROOT / "data" / "keywords" / f"{segment(slug)}.json")
-                               .read_text(encoding="utf-8")).get("keywords")
-        except (OSError, ValueError, AttributeError):
-            kwmap = None
+        from pipeline.serve.server import _keyword_map
+        kwmap = _keyword_map(ROOT, slug)
         m = variants_view.journey_map(page, spec, variants_view.results_from_report(report), slug=slug,
                                       selected=(interest, stage), arms=arms, page_types=pt,
                                       keyword_map=kwmap if isinstance(kwmap, list) else None,
-                                      tried=tuple(st.session_state.get("pz_tried") or ()) or None)
+                                      tried=tuple((st.session_state.get("pz_tried") or {}).get(slug) or ()) or None)
         cond = variants_view.view_conditions(spec, interest, stage, page=page, page_types=pt, arms=arms,
                                              build_cfg=read_yaml(ROOT / "config" / "build.yaml"),
                                              live=live_segments(ROOT, slug))
@@ -671,10 +668,10 @@ def personalisation_section(slug: str, row: dict) -> None:
                 res = variants_view.try_link(ss.get(f"pz_url_{slug}"), ss.get(f"pz_ref_{slug}"), page, spec,
                                              keyword_map=kwmap if isinstance(kwmap, list) else None,
                                              live=live_segments(ROOT, slug))
-                ss["pz_tried"] = (res["interest"], res["stage"])
+                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: (res["interest"], res["stage"])}
                 ss["pz_try_res"] = (slug, res)
             except Exception as e:                  # noqa: BLE001 - a card on the next run, never a crash
-                ss["pz_tried"] = None
+                ss["pz_tried"] = {**(ss.get("pz_tried") or {}), slug: None}
                 ss["pz_try_res"] = (slug, {"error": f"{type(e).__name__}: {e}"})
         with st.form(f"pz_try_{slug}", border=False):
             st.caption("Try a link: paste a URL and, if you like, where the visitor came from.")

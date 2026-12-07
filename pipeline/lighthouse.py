@@ -229,8 +229,9 @@ def _audit_views(folder: Path, url: str, cfg: dict, chrome, run, deadline, own: 
             continue
         try:
             from pipeline.build.render import render
-            from pipeline.personalise.resolve import resolve
-            html = render(resolve(page, interest, stage))
+            from pipeline.personalise.resolve import resolve, with_moves
+            from pipeline.serve.server import _spec
+            html = render(with_moves(resolve(page, interest, stage), _spec(folder.parents[2])))
             shown.mkdir(parents=True, exist_ok=True)
             (shown / f"{name}.html").write_text(html, encoding="utf-8")
         except Exception as e:  # noqa: BLE001 - a view that cannot be built is an error, never a score

@@ -144,7 +144,17 @@
           "hits": [],
           "status": "pass",
           "input": "page sentences + judge verdicts",
-          "checked": "8 sentences, 7 fact sentences"
+          "checked": "8 sentences, 7 fact sentences",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "facts_allowed",
@@ -156,7 +166,17 @@
           "hits": [],
           "status": "pass",
           "input": "data/facts/<slug>.json + config/sources.yaml",
-          "checked": "13 cited fact ids"
+          "checked": "13 cited fact ids",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "numbers_in_facts",
@@ -168,7 +188,17 @@
           "hits": [],
           "status": "pass",
           "input": "fact quotes",
-          "checked": "8 sentences + title/meta + 5 fact-box values"
+          "checked": "8 sentences + title/meta + 5 fact-box values",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "no_unsupported",
@@ -180,7 +210,17 @@
           "hits": [],
           "status": "pass",
           "input": "judge answer",
-          "checked": "25 judge verdicts on facts"
+          "checked": "25 judge verdicts on facts",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "no_proof_on_page",
@@ -192,7 +232,17 @@
           "hits": [],
           "status": "pass",
           "input": "rendered HTML",
-          "checked": "rendered HTML"
+          "checked": "rendered HTML",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "tone_voice",
@@ -205,7 +255,17 @@
           "status": "pass",
           "input": "config/text_rules.yaml, docs/glossary.yaml, config/build.yaml tone_voice",
           "checked": "visible text, title, meta + the judge's tone findings",
-          "findings": []
+          "findings": [],
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "one_primary_cta",
@@ -217,7 +277,17 @@
           "hits": [],
           "status": "pass",
           "input": "config/text_rules.yaml cta",
-          "checked": "primary CTAs in the HTML"
+          "checked": "primary CTAs in the HTML",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "no_keyword_stuffing",
@@ -229,7 +299,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "no_keyword_stuffing"
+          "checked": "no_keyword_stuffing",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "keyword_placement",
@@ -241,7 +321,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "keyword_placement"
+          "checked": "keyword_placement",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "page_design",
@@ -253,7 +343,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "page_design"
+          "checked": "page_design",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "headings",
@@ -265,7 +365,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "headings"
+          "checked": "headings",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "external_framing",
@@ -279,7 +389,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "external_framing"
+          "checked": "external_framing",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "price_label",
@@ -291,7 +411,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "price_label"
+          "checked": "price_label",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "keyword_minimum",
@@ -303,7 +433,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "keyword_minimum"
+          "checked": "keyword_minimum",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "fact_once",
@@ -315,7 +455,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "fact_once"
+          "checked": "fact_once",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "hook_framing",
@@ -329,7 +479,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "hook_framing"
+          "checked": "hook_framing",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "faq_answer_first",
@@ -343,7 +503,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "faq_answer_first"
+          "checked": "faq_answer_first",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "no_risk_stats",
@@ -355,7 +525,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "no_risk_stats"
+          "checked": "no_risk_stats",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "layer_cards",
@@ -367,7 +547,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "layer_cards"
+          "checked": "layer_cards",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "mock_honest",
@@ -379,7 +569,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "mock_honest"
+          "checked": "mock_honest",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "images_logged",
@@ -393,7 +593,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "images_logged"
+          "checked": "images_logged",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "stand_line",
@@ -407,7 +617,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "stand_line"
+          "checked": "stand_line",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "finder_text",
@@ -421,7 +641,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "finder_text"
+          "checked": "finder_text",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "lead_form",
@@ -433,7 +663,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "lead_form"
+          "checked": "lead_form",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "deciding_open",
@@ -445,7 +685,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "deciding_open"
+          "checked": "deciding_open",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "continue_cue",
@@ -457,7 +707,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "continue_cue"
+          "checked": "continue_cue",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "model_equal_weight",
@@ -469,7 +729,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "model_equal_weight"
+          "checked": "model_equal_weight",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "sticky_bars",
@@ -481,7 +751,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "sticky_bars"
+          "checked": "sticky_bars",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "finder_rules",
@@ -495,7 +775,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "finder_rules"
+          "checked": "finder_rules",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "hard_fact_first",
@@ -507,7 +797,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "hard_fact_first"
+          "checked": "hard_fact_first",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "fact_density",
@@ -519,7 +819,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "fact_density"
+          "checked": "fact_density",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "vague_filler",
@@ -531,7 +841,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "vague_filler"
+          "checked": "vague_filler",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "hook_chips",
@@ -545,7 +865,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "hook_chips"
+          "checked": "hook_chips",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "tradeoff_numbers",
@@ -559,7 +889,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "tradeoff_numbers"
+          "checked": "tradeoff_numbers",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "cta_roles",
@@ -571,7 +911,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "cta_roles"
+          "checked": "cta_roles",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "internal_links",
@@ -585,7 +935,17 @@
           "hits": [],
           "status": "not_run",
           "input": "-",
-          "checked": "internal_links"
+          "checked": "internal_links",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "heading_order",
@@ -597,7 +957,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "heading_order"
+          "checked": "heading_order",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "title_meta_length",
@@ -609,7 +979,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "title_meta_length"
+          "checked": "title_meta_length",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "structured_data",
@@ -621,7 +1001,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "structured_data"
+          "checked": "structured_data",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "image_alt",
@@ -633,7 +1023,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "image_alt"
+          "checked": "image_alt",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "primary_cta_label",
@@ -645,7 +1045,17 @@
           "hits": [],
           "status": "pass",
           "input": "-",
-          "checked": "primary_cta_label"
+          "checked": "primary_cta_label",
+          "view_labels": [
+            "view default × comparing",
+            "view default × deciding",
+            "view default × exploring",
+            "view default × exploring [cta_swap=swapped]",
+            "view default × exploring [lead_form_steps=1]",
+            "view default × exploring [slot_tool=boxes]",
+            "view default × exploring [slot_tool=calculator]",
+            "view default × exploring [sticky_bar=on]"
+          ]
         },
         {
           "name": "same_facts_every_view",

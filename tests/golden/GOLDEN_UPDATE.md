@@ -21,3 +21,4 @@ tests/test_hygiene.py fails when the golden files don't match the last line's ha
 - 2026-12-07 · sha256 d6ad4903daadb51e62e18636eb6d29045364eefb05ebed976f6d395d0aec7aac · Page script: consent CSS and view-only script hooks moved page.html (static pages gain only the consent-bar CSS and a newline change)
 - 2026-12-07 · sha256 bf01ed5512740b82c65fd9ff31626e61817dca973ece4f24e99194c4981c92f4 · settings.yaml comment now names docs/case_slides.md (config hash in report.json only)
 - 2026-12-07 · sha256 8ac5d1a3d4262fdebba7457d82dc61728305239c0ff029f5d99efb70b2bd19e0 · Merge main ed4a15a (case slides, settings.yaml comment) into Personalisation Part C: config hash
+- 2026-12-07 · sha256 086e4eed007ec05acc93bfdc7d9d93f40bb94b132c2a03e64bbf960920357238 · report.json gate entries of variants pages carry view_labels (the views each check looked at; map ticks need it)

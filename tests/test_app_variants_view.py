@@ -47,6 +47,9 @@ def page():
     return make_page()
 
 
+ALL_LABELS = [f"view {i} × {s}" for i, s in reachable_views(make_page())]
+
+
 def jm(page, spec=SPEC, results=(), **kw):
     return VV.journey_map(page, spec, list(results), page_types=PAGE_TYPES, **kw)
 
@@ -112,17 +115,17 @@ def test_selected_cell_is_marked_and_arm_kept_in_links(page):
 def test_cell_status_from_the_last_report(page):
     base = jm(page)
     assert {c["status"] for c in cells(base)} == {"not_run"}          # no report: never a pass
-    ok = [CheckResult("same_facts_every_view", "gate", True)]
+    ok = [CheckResult("same_facts_every_view", "gate", True, input={"view_labels": ALL_LABELS})]
     assert {c["status"] for c in cells(jm(page, results=ok))} == {"pass"}
     bad = [CheckResult("same_facts_every_view", "gate", False,
                        issues=["view cost × deciding: section admission is missing",
                                "views cost × deciding, no_abitur × exploring: x: y"]),
            CheckResult("du", "gate", False, issues=["in all views: Sie found"])]
     by = {(c["interest"], c["stage"]): c for c in cells(jm(page, results=bad))}
-    assert by[("cost", "deciding")]["status"] == "fail" and by[("cost", "deciding")]["fails"] == 3
+    assert by[("cost", "deciding")]["status"] == "fail" and by[("cost", "deciding")]["fails"] == 2   # checks, not issue lines
     assert by[("no_abitur", "exploring")]["fails"] == 2
     assert by[("default", "exploring")]["fails"] == 1                  # only the all-views issue
-    assert "✗ 3" in VV.map_html(jm(page, results=bad))
+    assert "✗ 2" in VV.map_html(jm(page, results=bad))
 
 
 def test_results_from_report_reads_the_kept_round():
@@ -312,7 +315,7 @@ def test_a_variants_block_that_cannot_be_resolved_shows_a_card_not_a_crash(root,
 # ---------- fix round 1 ----------
 
 def _res(name, status, *issues):
-    return {"name": name, "status": status, "issues": list(issues)}
+    return {"name": name, "status": status, "issues": list(issues), "view_labels": ALL_LABELS}
 
 
 def test_a_not_run_gate_never_shows_a_tick(page):
@@ -441,7 +444,7 @@ def test_failing_issue_of_a_skipped_row_shows_on_its_not_built_cell_and_in_the_l
     assert row["skipped"] and row["skipped_fails"] == 1
     html = VV.map_html(m)
     assert "Not built:" in html and "✗ 1 failing</span></td>" in html
-    assert m["page_wide"] == ["variant_spec_fits"] and "1 page-wide checks failing" in html
+    assert m["page_wide"] == [] and "page-wide checks failing" not in html
 
 
 def test_cell_shows_own_count_and_page_wide_marker_separately(page):
@@ -535,6 +538,7 @@ def test_workspace_try_form_runs_and_highlights(root, page):   # noqa: F811
     body = _html(at)
     assert "This link shows: default · comparing" in body and "wb-jtried" in body
     assert "<script>x" not in body
+    assert at.session_state["pz_tried"] == {SLUG: ("default", "comparing")}      # keyed by page
 
 
 def test_preview_carries_the_same_moves_as_the_server(page):
@@ -545,3 +549,26 @@ def test_preview_carries_the_same_moves_as_the_server(page):
         spec["signals"]["stage_rules"]["moves_up"]
     spec["signals"]["stage_rules"]["moves_up"]["cost_table_opened"] = "deciding"
     assert moves(VV.preview_html(page, "cost", "comparing", {}, spec))["cost_table_opened"] == "deciding"
+
+
+def test_a_cell_is_a_tick_only_when_its_view_was_checked(page):
+    """An old report (no view labels) or one that lacks this cell's label never shows a tick."""
+    old = [{"name": "du", "status": "pass", "issues": []}]
+    assert {c["status"] for c in cells(jm(page, results=old))} == {"not_run"}
+    some = [{**_res("du", "pass"), "view_labels": ["view cost × deciding"]}]
+    by = {(c["interest"], c["stage"]): c["status"] for c in cells(jm(page, results=some))}
+    assert by[("cost", "deciding")] == "pass" and by[("default", "exploring")] == "not_run"
+    assert "✓" not in VV.map_html(jm(page, results=old))
+
+
+def test_results_from_report_keeps_the_checked_view_labels():
+    rep = {"kept_round": 1, "rounds": [{"round": 1, "gates": [
+        {"name": "du", "status": "pass", "issues": [], "view_labels": ["view default × exploring"]}]}]}
+    assert VV.results_from_report(rep)[0]["view_labels"] == ["view default × exploring"]
+
+
+def test_skipped_row_failure_is_on_its_row_only_and_counts_checks(page):
+    rs = [_res("variant_spec_fits", "fail", "working_professional: a", "working_professional: b")]
+    m = jm(page, results=rs)
+    row = next(x for x in m["rows"] if x["interest"] == "working_professional")
+    assert row["skipped_fails"] == 1 and m["page_wide"] == []
