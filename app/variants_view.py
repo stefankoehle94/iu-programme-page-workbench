@@ -173,6 +173,8 @@ def results_from_report(report, recheck=None, page_sha256=None) -> list[dict]:
         recheck = None                       # made on another version of the page: not its verdict
     from pipeline.lighthouse import lighthouse_enabled   # switched off (the user 2026-12-07): no row
     shift = _layout_shift_row(report, recheck) if rnd and lighthouse_enabled() else None
+    from app.page_checks import nothing_to_check
+    out = [r for r in out if not nothing_to_check(r["name"], r["status"], r["issues"])]
     return out + [shift] if shift else out
 
 
@@ -221,6 +223,10 @@ def journey_map(page: dict, spec: dict, results: list, *, slug: str = "", select
             # a failing "<interest>: …" issue of a row with no view shows on its Not built cell
             mine = [(n, i) for n, i, k in cls["fail"] if k == "row" and i.split(": ", 1)[0] == interest]
             row["skipped_fails"] = len({n for n, _ in mine})
+            # config hide_when_not_built: e.g. Master-only on a Bachelor page is no gap, no row
+            if ((spec["interests"][interest] or {}).get("hide_when_not_built")
+                    and not row["skipped_fails"]):
+                continue
         for s in built:
             status, fails, wide = _cell_state(cls, interest, s, checked)
             row["cells"].append({
@@ -262,21 +268,6 @@ def _status_html(c: dict) -> str:
     return out
 
 
-def status_text(c: dict) -> str:
-    """The same status as _status_html, as plain words for a button label."""
-    if c["status"] == "fail":
-        own = f"{int(c['fails'])} failing" if c["fails"] else ""
-        both = " + " if c["fails"] and c.get("wide") else ""
-        out = f"✗ {own}{both}{'page-wide' if c.get('wide') else ''}"
-    elif c["status"] == "pass":
-        out = "✓ pass"
-    else:
-        out = "not run"
-    if c.get("wide_nr"):
-        out += f" · page-wide: {int(c['wide_nr'])} not run"
-    return out
-
-
 def notes_html(m: dict) -> str:
     """The lines above the map: page-wide fails, page-wide not run, views without a cell."""
     notes = ""
@@ -298,17 +289,15 @@ def stage_head_html(s: dict) -> str:
 
 
 def entry_html(r: dict) -> str:
-    """The row header: the interest and how a visitor arrives in it."""
-    ent = f"<b>{escape(r['interest'])}</b>"
-    if r["entry"]["intent"]:
-        ent += f"<br><code>{escape(r['entry']['intent'])}</code>"
-    for ad in r["entry"]["ads"]:
-        ent += f"<br>ad keyword {escape(ad)}"
-    for ex in r["entry"].get("examples") or []:
-        ent += f"<br>e.g. „{escape(ex)}“"
+    """The row header: the interest's name; how a visitor arrives in it shows on hover (the map
+    stays one line a row; the user, 2026-12-07)."""
+    how = [r["entry"]["intent"]] if r["entry"]["intent"] else []
+    how += [f"ad keyword {ad}" for ad in r["entry"]["ads"]]
+    how += [f"e.g. „{ex}“" for ex in r["entry"].get("examples") or []]
     if r["interest"] == DEFAULT:
-        ent += "<br>no signal; the page Google sees"
-    return ent  # html-safe: built above with escape()
+        how.append("no signal; the page Google sees")
+    return (f"<span title='{escape(' · '.join(how), quote=True)}'>"
+            f"<b>{escape(r['interest'])}</b></span>")  # html-safe: both parts escaped
 
 
 def skipped_html(r: dict) -> str:
@@ -321,8 +310,12 @@ def explainer_html(m: dict) -> str:
 
 
 def cell_label(c: dict) -> str:
-    """The text of one cell button: the view and its status."""
-    return f"{c['text']} · {status_text(c)}"
+    """The text of one cell button. Only this version's own result: what fails or did not run on
+    the whole page is said once above the map, never on every button (the user, 2026-12-07)."""
+    word = "Showing" if c["selected"] else "Show"
+    if c["fails"]:
+        return f"{word} · ✗ {int(c['fails'])}"
+    return f"{word} · not run" if c["status"] == "not_run" else word
 
 
 def view_value(c: dict) -> str:
