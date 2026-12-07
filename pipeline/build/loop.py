@@ -1503,6 +1503,14 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         findings = [f"{x['id']}: {x['verdict']}: {x.get('reason', '')}" for x in v["sentences"]
                     if x["verdict"] in ("unsupported", "framing_has_claim")
                     and not (str(x["id"]).startswith("hook:") and x["id"][5:] in alt_bad)]
+        if isinstance(v.get("tone"), list):
+            v["tone"] = tone_kinds.mark_iu_wording(v["tone"], r["page"], facts_by_id, blocking)
+            from pipeline.build.code_settle import trim_role_cards
+            r["page"], v["tone"], trims = trim_role_cards(r["page"], v["tone"], blocking)
+            if trims:      # the released page is the trimmed one
+                r["html"] = render(r["page"], facts_by_id, source_urls, source_info, build_cfg)
+                report.setdefault("role_cards_trimmed", []).extend(
+                    {"round": r["n"], "fresh_check": True, **e} for e in trims)
         tone = check_tone_voice(r["html"], rules, glossary, v,
                                 (build_cfg.get("tone_voice") or {}).get("judge_rules")
                                 or TONE_JUDGE_RULES, programme.get("name"), blocking)
@@ -1696,6 +1704,11 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         page, framed = frame_page(page, facts_by_id, build_cfg.get("external_framing"))
         for e in framed:
             report.setdefault("external_framed", []).append({"round": n, **e})
+        # a fact cited in two sections: dropped where the sentence still has another (fact_once)
+        from pipeline.build.code_settle import dedupe_citations, trim_role_cards
+        page, deduped = dedupe_citations(page)
+        for e in deduped:
+            report.setdefault("citations_deduped", []).append({"round": n, **e})
         for d in faq_dropped:                       # every question dropped in any round
             if d not in report["faq_dropped"]:
                 report["faq_dropped"].append(d)
@@ -1740,6 +1753,10 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         if judged:
             page, dropped, verdict = _drop_unsupported_values(page, verdict)
         page, verdict, routed = route_tone_cells(page, verdict, plain_cells)
+        if isinstance(verdict.get("tone"), list):     # a code-built role card can't be revised
+            page, verdict["tone"], trims = trim_role_cards(page, verdict["tone"], blocking)
+            for e in trims:
+                report.setdefault("role_cards_trimmed", []).append({"round": n, **e})
         if faq_plan:
             _faq_swap(page, verdict, faq_plan, faq_pick, faq_fails, unanswered, given, report, n,
                       openers=build_cfg.get("faq_yes_no_openers"), facts_by_id=facts_by_id,
