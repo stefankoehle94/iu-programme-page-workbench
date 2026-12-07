@@ -22,10 +22,10 @@ def _top(issue, action_label="Upload the IU page that shows the state_recognitio
 
 def test_external_gap_recommends_the_official_page_with_hosts():
     a = advice.for_check(_top("top fact is a gap: state_recognition"), FIELDS, HOSTS, research=NF)
-    assert a["recommendation"] == ("Upload the official page that states Staatliche Anerkennung "
+    assert a["recommendation"] == ("Paste the address of the official page that states Staatliche Anerkennung "
                                    "(allowed: www.hochschulkompass.de), or close it as a known gap.")
     assert a["missing"] == "Staatliche Anerkennung has no source the page may use."
-    assert a["label"] == "Upload the official page that states Staatliche Anerkennung"
+    assert a["label"] == "Add the official page that states Staatliche Anerkennung"
 
 
 def test_plant_no_field_key_and_never_the_iu_page_for_an_external_fact():
@@ -38,7 +38,7 @@ def test_plant_no_field_key_and_never_the_iu_page_for_an_external_fact():
 def test_iu_field_keeps_the_iu_page():
     a = advice.for_check(_top("top fact is a gap: price", "Upload the IU page that shows the price"),
                          FIELDS, HOSTS, research=NF)
-    assert a["label"] == "Upload the IU page that states Preis"
+    assert a["label"] == "Add the IU page that states Preis"
 
 
 def test_research_found_means_nothing_to_do_but_rebuild():
@@ -114,7 +114,7 @@ def test_plant_page_view_row_has_recommendation_label_and_official_page(root):  
     (page / "report.json").write_text(json.dumps(rep))
     t = _text(_run(screen="workspace", page=SLUG, pid=f"{SLUG}__overview"))
     line = t.split("<b>Recommendation:</b>")[1].split("</p>")[0]
-    assert "Upload the official page that states Staatliche Anerkennung" in line
+    assert "Paste the address of the official page that states Staatliche Anerkennung" in line
     assert "state_recognition" not in line and "IU page" not in line
 
 

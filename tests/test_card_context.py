@@ -108,7 +108,7 @@ def test_plant_ways_out_name_only_buttons_that_exist(root):  # noqa: F811
 def test_cards_lead_with_recommendation_and_missing_in_plain_words():
     tried = {"results": {"state_recognition": {"status": "not_found"}}}     # research found nothing
     c = card_context(GAP, "Soziale Arbeit", SECTIONS, FIELDS, None, SRC_CFG, [], research=tried)
-    assert c["recommendation"].startswith("Upload the official page that states Staatliche Anerkennung")
+    assert c["recommendation"].startswith("Paste the address of the official page that states Staatliche Anerkennung")
     assert c["missing"] == "Staatliche Anerkennung has no source the page may use."
     h = card_html(c)
     assert h.index("Recommendation") < h.index("What's missing") < h.index("About")
