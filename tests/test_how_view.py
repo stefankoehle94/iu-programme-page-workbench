@@ -8,7 +8,7 @@ import pytest
 import yaml
 from streamlit.testing.v1 import AppTest
 
-from app import how_view, theme
+from app import how_view, loop_view, theme
 from pipeline.build import fix_loop
 from pipeline.util import load_yaml
 from tests.test_sixth_programme import root  # noqa: F401
@@ -341,3 +341,38 @@ def test_dynamic_text_is_markdown_escaped():
     cfg = {"loop": {"tiers": ["hard_gate"], "checks": {"<b>x</b>": {"tier": "hard_gate"}}}}
     md = how_view.tiers_md(cfg)
     assert "<b>" not in md and "\\<b\\>" in md
+
+
+FIRST_PERSON = re.compile(r"\b(we|our|ours|us|I|my)\b", re.I)
+
+
+def first_person_lines(texts, allowed=()) -> list[str]:
+    """Lines that speak as 'we' or 'I' (the user 2026-12-07: "there is no we, there is no I").
+    `allowed` are quotes kept word for word (IU's own principles)."""
+    out = []
+    for text in texts:
+        for line in str(text).splitlines():
+            if FIRST_PERSON.search(line.replace("(I)", "")) and not any(q in line for q in allowed):
+                out.append(line.strip())
+    return out
+
+
+def _principles():
+    brief = (how_view.ROOT / "docs" / "principles.md").read_text("utf-8")
+    return re.findall(r"^\d\. (.+)$", brief.split("## Our rules")[0], re.M)
+
+
+def test_how_it_works_speaks_neutrally(root):  # noqa: F811
+    at = _run(screen="how")
+    texts = [e.value for kind in ("title", "subheader", "caption", "markdown") for e in at.get(kind)]
+    for title, body, graphic in how_view.case_slides():
+        texts += [title, how_view.slide_text(body)]
+        if graphic:
+            texts += [" ".join(item) for item in how_view.GRAPHICS[graphic]()]
+    texts += [loop_view.loop_dot(), loop_view.overview_dot()]
+    assert first_person_lines(texts, allowed=_principles()) == []
+
+
+def test_plant_a_we_line_is_caught():
+    assert first_person_lines(["What we add: SEO.", "Added: SEO.", "1. We never invent a fact."],
+                              allowed=["We never invent a fact."]) == ["What we add: SEO."]

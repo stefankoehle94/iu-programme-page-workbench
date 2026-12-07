@@ -3,7 +3,7 @@
 # GATED), so a wording edit there would re-run the live loop evals. One entry per visible check row
 # of config/build.yaml `checks`; tests/test_how_it_works_v2.py fails on a missing or orphan key.
 # Every text names where the reason comes from.
-claims_backed: 'IU principle 1: we never invent a fact; every claim can be traced to a source (docs/principles.md).'
+claims_backed: 'IU principle 1: no fact is ever invented; every claim can be traced to a source (docs/principles.md).'
 facts_allowed: 'Principle 1: only facts that passed the fact checks and come from an allowed source (config/build.yaml allowed_statuses)
   may be said.'
 numbers_in_facts: 'Principle 1: a number that is in no fact is an invented number.'
@@ -21,7 +21,7 @@ keywords_on_page: The planned keywords are how people find the page; a keyword w
 title_meta_h1: The page title and the main heading (H1) carry the main keyword, so people and search engines see what the page is about (docs/seo_rules.md).
 no_keyword_stuffing: Google's spam policy treats unnatural keyword repetition as spam (docs/seo_rules.md).
 internal_links: Link text that says where a link goes helps readers and search engines (docs/seo_rules.md).
-heading_order: A clear heading structure helps people who use screen readers (accessibility); this is our own rule, Google has none (docs/seo_rules.md).
+heading_order: A clear heading structure helps people who use screen readers (accessibility); a rule of this system, Google has none (docs/seo_rules.md).
 title_meta_length: Search results cut long titles and descriptions (docs/seo_rules.md).
 structured_data: The hidden data for search engines (structured data) must match what the page shows (docs/seo_rules.md).
 image_alt: A text description of a picture (alt text) is an accessibility rule (WCAG 1.1.1) and helps picture search (docs/seo_rules.md).

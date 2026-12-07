@@ -72,6 +72,9 @@ PLAIN_CHECK_NAMES = {
 }
 # the same for the one-line "what it checks" of rows whose build.yaml line has a technical term
 PLAIN_CHECK_WHAT = {
+    "readability": "The page's sentences are easy to read.",
+    "internal_links": "Every study model page and the IU pages the facts come from are linked, with link text "
+                      "that says where it goes.",
     "title_meta_h1": "The page title and the main heading (H1) carry the main keyword; the title, a German "
                      "search-result text (meta description), one main heading, the page language set to German "
                      "(lang=de) and no instruction that hides the page from Google (noindex) are there.",
@@ -241,7 +244,7 @@ def _how_items() -> list[tuple[str, str, str]]:
 ENTRY_WORDS = {"search": "a Google search", "social": "social media", "none": "a direct visit",
                "ai_assistant": "an AI chat", "email": "an email", "cost_search": "a search about cost",
                "model_ad": "a study-model ad", "brand_search": "a search for IU",
-               "known_lead": "a contact we already know (known lead)", "cost_table_opened": "opened the costs",
+               "known_lead": "a contact IU already knows (known lead)", "cost_table_opened": "opened the costs",
                "model_link_opened": "opened a study model", "finder_finished": "finished the study finder"}
 SECOND_WORDS = {"brochure": "brochure button", "advisor": "advisor button",
                 "none": "only Studienplatz sichern"}

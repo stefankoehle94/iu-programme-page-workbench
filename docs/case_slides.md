@@ -14,8 +14,8 @@
 
 ## What was asked and the solution
 - What was asked: programme detail pages (text and images) for five bachelor programmes, built from
-  the public iu.de pages; make the journey personal; show how we worked. [given]
-- The solution, a proposed approach based on the data we have now: several AI helpers, each with
+  the public iu.de pages; make the journey personal; show how the work was done. [given]
+- The solution, a proposed approach based on the data available now: several AI helpers, each with
   one job, working together in one system (a multi-agent Python pipeline). It uses writing rules
   (style guides), word lists (glossaries), IU's principles, rules for being found in Google (SEO
   rules) and clear automatic checks to produce pages that can go out quickly. [built]
@@ -25,7 +25,7 @@
   the tests. [planned]
   (docs/superpowers/plans/2026-12-06-personalisation.md, Parts C and D)
 
-## How we do it
+## How the pages are made
 graphic: how
 - Several AI helpers (agents), each with one job. [built] (app/loop_view.py, config/models.yaml)
 - Four kinds of checks, most important first: [built] (config/build.yaml, config/check_why.yaml)
@@ -47,13 +47,13 @@ graphic: how
   3. Every page has one clear next step.
   4. Personalisation helps the visitor decide. It never pressures or misleads.
   5. Use only public data. No real personal data.
-- What we add: rules for being found in Google (SEO rules). [built] (docs/seo_rules.md)
-- What we add: a style guide (writing rules) and a glossary (a word list). [built] (docs/style_guide.md, docs/glossary.yaml)
-- What we add: a missing fact is a gap (left empty), never filled in. [built] (docs/principles.md)
+- Added: rules for being found in Google (SEO rules). [built] (docs/seo_rules.md)
+- Added: a style guide (writing rules) and a glossary (a word list). [built] (docs/style_guide.md, docs/glossary.yaml)
+- Added: a missing fact is a gap (left empty), never filled in. [built] (docs/principles.md)
 
 ## Assumptions
-We don't have the data yet; seeing it is important for clear decisions. Based on what we know,
-these are our assumptions.
+There is no traffic data yet; seeing it is important for clear decisions. Based on what is known,
+these are the assumptions.
 - People deciding what to study search the programme or the field, or ask an AI chat, not "IU".
   The page must answer those questions very well. [given]
 - One overview page per programme. iu.de is the main source; outside facts need an official
@@ -99,7 +99,7 @@ graphic: data_loop
 ## Success metrics
 - Real pages live, and sign-ups of better quality, not just more brochure clicks. [given]
 - Most traffic is paid today (paid search ads, SEM). Being found in Google without paying (SEO)
-  matters when we scale, so people can find the pages: keywords come from a keyword service where
+  matters at scale, so people can find the pages: keywords come from a keyword service where
   no fact means no keyword. [given] [built]
   (pipeline/keywords/service.py)
 - Checks that exist today: SEO health (the SEO checks and the Lighthouse check, Google's tool for

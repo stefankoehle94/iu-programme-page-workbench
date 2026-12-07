@@ -783,11 +783,11 @@ def personalisation_text(spec: dict | None = None, page_types: dict | None = Non
         "reachable view (interest × stage), never on all alternatives at once. The server "
         "serves a personalised interest only when it is listed live; otherwise the default page. "
         f"The user approving a winner is planned ({PLAN_D}).",
-        f"**What we store.** {built} of {n_levels} data levels are built, from least to most "
+        f"**What is stored.** {built} of {n_levels} data levels are built, from least to most "
         "personal (picture below). Nothing is written to the browser before the visitor says "
         "Ja; Nein gives exactly the same page. Everything is local: no CRM, no consent "
         "platform, no real traffic yet.",
-        "**How we learn.** Test slots are defined in the spec: "
+        "**How the system learns.** Test slots are defined in the spec: "
         + _md(", ".join(_words(k) for k in slots))
         + ". Running the tests, the tracker, simulated visitors and the user approving winners "
         f"are planned ({PLAN_D}).",
