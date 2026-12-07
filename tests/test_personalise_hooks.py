@@ -245,3 +245,33 @@ def test_failed_hooks_sees_a_check_failing_only_in_one_interests_views():
     page = _page(CLEAN)
     assert set(_failed_hooks(page, None, CFG, [only_cost])) == {"cost"}
     assert _failed_hooks(page, None, CFG, [both]) == {}
+
+
+def test_plant_fresh_check_flagging_only_an_alternative_hook_drops_it_and_releases(tmp_path):
+    """2026-12-07: Psychologie passed every gate, then the fresh check flagged hook:no_abitur and
+    the page was held back. An alternative hook is soft: it leaves; only the default blocks."""
+    import json as _json
+    from tests.test_basics_prompts import basics_output
+    from pipeline.build.loop import build_page
+    from tests.planted_errors.build import fixtures as fx
+    from tests.test_build_loop import FakeRunner
+
+    class FreshFlagsCost(FakeRunner):
+        def __call__(self, *, system, user, schema, model):
+            out = super().__call__(system=system, user=user, schema=schema, model=model)
+            if "sentences" in out and _json.loads(user).get("fresh_check"):
+                out["sentences"] = [v for v in out["sentences"] if v.get("id") != "hook:cost"] + [
+                    {"id": "hook:cost", "verdict": "framing_has_claim", "reason": "planted claim"}]
+            return out
+    out = basics_output()
+    out.pop("hook")
+    out["hooks"] = {"default": CLEAN["default"], "cost": CLEAN["cost"]}
+    cfg = fx.real_build_cfg()
+    cfg["sections"] = [s for s in cfg["sections"] if s["key"] != "content"]
+    result = build_page(fx.PROGRAMME, fx.fact_doc(), FreshFlagsCost(writer_outputs=[out], reviser_outputs=[out]),
+                        settings=fx.settings(), build_cfg=cfg, models=fx.MODELS,
+                        source_urls=fx.make_sources(tmp_path), sources_cfg=fx.SOURCES_CFG,
+                        keyword_map=fx.keyword_map_primary(), glossary=fx.CLEAN_GLOSSARY)
+    assert result["status"] == "auto_released", result["report"].get("reason")
+    assert "cost" in result["report"]["hooks_dropped"]
+    assert "cost" not in result["page"]["variants"]["slots"]["hero_hook"]["alternatives"]

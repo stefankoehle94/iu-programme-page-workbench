@@ -1489,8 +1489,20 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         v = _complete_judge(agents.fresh_check(runner, models.get("fresh_check") or models["judge"],
                                                payload), r["page"])
         v, _ = _overrule_framing(v, r["page"], programme, keyword_map, usable, build_cfg)
+        # an alternative hook is soft (Control ruling 2026-12-06): one this read flags leaves the
+        # page with its interest, like at the end of the loop; only the default hook blocks
+        # (2026-12-07: Psychologie held back by hook:no_abitur alone)
+        alt_bad = {x["id"][5:]: f"{x['verdict']}: {x.get('reason', '')}" for x in v["sentences"]
+                   if str(x.get("id", "")).startswith("hook:") and x["id"] != "hook:default"
+                   and x["verdict"] == "framing_has_claim"}
+        if alt_bad:
+            from pipeline.personalise.variants import drop_failed_hooks
+            drop_failed_hooks(r["page"], alt_bad)
+            r["hooks_dropped"] = {**r.get("hooks_dropped", {}), **alt_bad}
+            report["hooks_dropped"] = {**report.get("hooks_dropped", {}), **alt_bad}
         findings = [f"{x['id']}: {x['verdict']}: {x.get('reason', '')}" for x in v["sentences"]
-                    if x["verdict"] in ("unsupported", "framing_has_claim")]
+                    if x["verdict"] in ("unsupported", "framing_has_claim")
+                    and not (str(x["id"]).startswith("hook:") and x["id"][5:] in alt_bad)]
         tone = check_tone_voice(r["html"], rules, glossary, v,
                                 (build_cfg.get("tone_voice") or {}).get("judge_rules")
                                 or TONE_JUDGE_RULES, programme.get("name"), blocking)
@@ -1507,6 +1519,7 @@ def _build_page(programme: dict, fact_doc: dict, runner, *, settings: dict, buil
         notes += [f"style note ({a['rule']}): '{a['evidence']}'" + (
             f" – {a['fix']}" if a.get("fix") else "")
             for a in (tone.input or {}).get("advisory") or []]
+        notes += [f"alternative hook dropped ({k}): {why}" for k, why in alt_bad.items()]
         fc = {"round": r["n"], "agree": not findings, "findings": findings, "notes": notes,
               "partly": [x["id"] for x in v["sentences"] if x["verdict"] == "partly"]}
         report.setdefault("fresh_checks", []).append(fc)
